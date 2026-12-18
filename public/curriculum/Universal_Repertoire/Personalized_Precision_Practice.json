@@ -1,0 +1,2089 @@
+{
+  "version": "personalized-v4-pilot-1",
+  "source_checkpoint": "Advanced_English_Course_V4_Art_History_Checkpoint.zip",
+  "status": "retained precision practice; original pilot archived; context links are stable",
+  "source_anchors": [],
+  "existing_lexical_candidate_groups": [
+    {
+      "normalized_label": "devote resources to",
+      "topic_count": 4,
+      "occurrences": 4,
+      "members": [
+        {
+          "topic": "Space",
+          "unit": "SE-V4-U01",
+          "id": "SE-V4-U01-L06",
+          "target": "devote resources to",
+          "meaning": "Allocate resources to a purpose",
+          "example": "Governments could devote resources to improving satellite services.",
+          "register": "neutral; to + noun or gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Crime",
+          "unit": "CR-V4-U15",
+          "id": "CR-V4-U15-L10",
+          "target": "devote resources to",
+          "meaning": "assign resources for a purpose",
+          "example": "Authorities may devote resources to services that support vulnerable families.",
+          "register": "N/A; to + noun/gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Culture",
+          "unit": "LC-V4-U13",
+          "id": "LC-V4-U13-L12",
+          "target": "devote resources to",
+          "meaning": "Allocate resources for a particular purpose",
+          "example": "Local organizations can devote resources to training teachers.",
+          "register": "neutral; to + NP/gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Education",
+          "unit": "ED-V4-U14",
+          "id": "ED-V4-U14-L18",
+          "target": "devote resources to",
+          "meaning": "Allocate resources to an activity",
+          "example": "Schools may devote resources to maintaining musical instruments.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "devote time to",
+      "topic_count": 1,
+      "occurrences": 1,
+      "members": [
+        {
+          "topic": "Psychology",
+          "unit": "PS-V4-U20",
+          "id": "PS-V4-U20-L13",
+          "target": "devote time to",
+          "meaning": "Allocate time to a purpose or activity",
+          "example": "An employer should allow workers to devote time to recovery.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "be conducive to",
+      "topic_count": 17,
+      "occurrences": 20,
+      "members": [
+        {
+          "topic": "Space",
+          "unit": "SE-V4-U15",
+          "id": "SE-V4-U15-L14",
+          "target": "be conducive to",
+          "meaning": "Help create conditions favorable to an outcome",
+          "example": "A predictable routine may be conducive to wellbeing.",
+          "register": "neutral-formal; to + noun/gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Sports",
+          "unit": "SP-V4-U01",
+          "id": "SP-V4-U01-L04",
+          "target": "be conducive to",
+          "meaning": "Create conditions favorable to something",
+          "example": "A supportive environment may be conducive to steady improvement.",
+          "register": "Task 2; to + noun/gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Crime",
+          "unit": "CR-V4-U02",
+          "id": "CR-V4-U02-L10",
+          "target": "be conducive to",
+          "meaning": "promote favorable conditions for",
+          "example": "Stable surroundings can be conducive to better self-regulation.",
+          "register": "A; to + noun or gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Technology",
+          "unit": "TE-V4-U03",
+          "id": "TE-V4-U03-L12",
+          "target": "be conducive to",
+          "meaning": "create favorable conditions for",
+          "example": "A short delay can be conducive to active retrieval.",
+          "register": "A; to + noun or gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Technology",
+          "unit": "TE-V4-U11",
+          "id": "TE-V4-U11-L11",
+          "target": "be conducive to",
+          "meaning": "create favorable conditions for",
+          "example": "Clear stopping points may be conducive to deliberate use.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Science",
+          "unit": "SC-V4-U11",
+          "id": "SC-V4-U11-L15",
+          "target": "be conducive to",
+          "meaning": "help create favorable conditions for",
+          "example": "Careful scaffolding can be conducive to productive inquiry.",
+          "register": "A; to noun/-ing",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Health",
+          "unit": "HE-V4-U10",
+          "id": "HE-V4-U10-L10",
+          "target": "be conducive to",
+          "meaning": "provide conditions favorable for",
+          "example": "Safe pavements may be conducive to walking.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Culture",
+          "unit": "LC-V4-U05",
+          "id": "LC-V4-U05-L11",
+          "target": "be conducive to",
+          "meaning": "Create favorable conditions for something",
+          "example": "A familiar language may be conducive to classroom participation.",
+          "register": "formal-neutral; to + NP/gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Family",
+          "unit": "FA-V4-U01",
+          "id": "FA-V4-U01-L16",
+          "target": "be conducive to",
+          "meaning": "Help create favorable conditions for",
+          "example": "A safe space can be conducive to experimentation.",
+          "register": "A; to + noun/gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Psychology",
+          "unit": "PS-V4-U04",
+          "id": "PS-V4-U04-L11",
+          "target": "be conducive to",
+          "meaning": "Help create conditions favorable for an outcome",
+          "example": "A quiet room may be conducive to sustained concentration.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Relationships",
+          "unit": "RL-V4-U02",
+          "id": "RL-V4-U02-L16",
+          "target": "be conducive to",
+          "meaning": "Create favorable conditions for something",
+          "example": "Recurring group activities can be conducive to friendship formation.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Work",
+          "unit": "WK-V4-U07",
+          "id": "WK-V4-U07-L16",
+          "target": "be conducive to",
+          "meaning": "Provide favorable conditions for",
+          "example": "Reliable transport can be conducive to wider access to jobs.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Work",
+          "unit": "WK-V4-U13",
+          "id": "WK-V4-U13-L12",
+          "target": "be conducive to",
+          "meaning": "Create favorable conditions for",
+          "example": "Predictable schedules may be conducive to recovery.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Work",
+          "unit": "WK-V4-U18",
+          "id": "WK-V4-U18-L15",
+          "target": "be conducive to",
+          "meaning": "Create favorable conditions for",
+          "example": "Portable qualifications can be conducive to mobility.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Education",
+          "unit": "ED-V4-U01",
+          "id": "ED-V4-U01-L13",
+          "target": "be conducive to",
+          "meaning": "Create favorable conditions for",
+          "example": "Respectful disagreement can be conducive to intellectual growth.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Environment",
+          "unit": "EN-V4-U08",
+          "id": "EN-V4-U08-L13",
+          "target": "be conducive to",
+          "meaning": "help create favorable conditions for",
+          "example": "Secure tenure may be conducive to long-term stewardship.",
+          "register": "A; conducive to noun/gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Animals",
+          "unit": "AN-V4-U08",
+          "id": "AN-V4-U08-L15",
+          "target": "be conducive to",
+          "meaning": "help create conditions favorable to something",
+          "example": "Secure rights may be conducive to long-term cooperation.",
+          "register": "A; to + noun/gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Food",
+          "unit": "FO-V4-U01",
+          "id": "FO-V4-U01-L14",
+          "target": "be conducive to",
+          "meaning": "help create conditions favorable to something",
+          "example": "Warm, moist conditions may be conducive to fungal growth.",
+          "register": "A/N; to + noun/gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Economics",
+          "unit": "EC-V4-U23",
+          "id": "EC-V4-U23-L13",
+          "target": "be conducive to",
+          "meaning": "create conditions favorable to an outcome",
+          "example": "Reliable infrastructure is conducive to productive investment.",
+          "register": "formal analytical",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        },
+        {
+          "topic": "Government",
+          "unit": "GV-V4-U01",
+          "id": "GV-V4-U01-L11",
+          "target": "be conducive to",
+          "meaning": "help create favorable conditions for",
+          "example": "Predictable regulation is generally conducive to long-term planning.",
+          "register": "formal",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "be contingent on",
+      "topic_count": 17,
+      "occurrences": 19,
+      "members": [
+        {
+          "topic": "Space",
+          "unit": "SE-V4-U04",
+          "id": "SE-V4-U04-L15",
+          "target": "be contingent on",
+          "meaning": "Depend on a condition",
+          "example": "The usefulness of a map may be contingent on its timeliness.",
+          "register": "neutral-formal",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Sports",
+          "unit": "SP-V4-U09",
+          "id": "SP-V4-U09-L14",
+          "target": "be contingent on",
+          "meaning": "Depend on a condition",
+          "example": "Access should not be contingent on a family's ability to purchase expensive equipment.",
+          "register": "neutral",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Crime",
+          "unit": "CR-V4-U12",
+          "id": "CR-V4-U12-L11",
+          "target": "be contingent on",
+          "meaning": "depend on a condition",
+          "example": "The effect may be contingent on how the policy is implemented.",
+          "register": "A; on",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Technology",
+          "unit": "TE-V4-U01",
+          "id": "TE-V4-U01-L10",
+          "target": "be contingent on",
+          "meaning": "depend on a condition",
+          "example": "The benefits may be contingent on staff training.",
+          "register": "A; on",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Technology",
+          "unit": "TE-V4-U14",
+          "id": "TE-V4-U14-L15",
+          "target": "be contingent on",
+          "meaning": "depend on a specified condition",
+          "example": "Reliability may be contingent on the setting in which the tool is used.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Science",
+          "unit": "SC-V4-U04",
+          "id": "SC-V4-U04-L16",
+          "target": "be contingent on",
+          "meaning": "depend upon a condition",
+          "example": "The benefit may be contingent on how the program is implemented.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Health",
+          "unit": "HE-V4-U15",
+          "id": "HE-V4-U15-L14",
+          "target": "be contingent on",
+          "meaning": "depend on a condition",
+          "example": "Participation should not be contingent on a person's ability to climb stairs.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Culture",
+          "unit": "LC-V4-U05",
+          "id": "LC-V4-U05-L15",
+          "target": "be contingent on",
+          "meaning": "Depend on a condition",
+          "example": "The benefits may be contingent on adequate teacher preparation.",
+          "register": "formal-neutral; on",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Family",
+          "unit": "FA-V4-U03",
+          "id": "FA-V4-U03-L14",
+          "target": "be contingent on",
+          "meaning": "Depend on a specified condition",
+          "example": "A caregiver's availability may be contingent on their work schedule.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Psychology",
+          "unit": "PS-V4-U03",
+          "id": "PS-V4-U03-L16",
+          "target": "be contingent on",
+          "meaning": "Depend on a particular condition",
+          "example": "The interpretation may be contingent on the circumstances.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Relationships",
+          "unit": "RL-V4-U14",
+          "id": "RL-V4-U14-L16",
+          "target": "be contingent on",
+          "meaning": "Depend on a condition",
+          "example": "Renewed trust may be contingent on evidence of change.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Work",
+          "unit": "WK-V4-U03",
+          "id": "WK-V4-U03-L12",
+          "target": "be contingent on",
+          "meaning": "Depend on a condition",
+          "example": "The proposed promotion would be contingent on meeting certain requirements.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Work",
+          "unit": "WK-V4-U18",
+          "id": "WK-V4-U18-L16",
+          "target": "be contingent on",
+          "meaning": "Depend on a condition",
+          "example": "Access to a profession may be contingent on local registration.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Education",
+          "unit": "ED-V4-U20",
+          "id": "ED-V4-U20-L15",
+          "target": "be contingent on",
+          "meaning": "Depend on a specified condition",
+          "example": "The benefits may be contingent on teacher training.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Environment",
+          "unit": "EN-V4-U04",
+          "id": "EN-V4-U04-L13",
+          "target": "be contingent on",
+          "meaning": "depend on a condition",
+          "example": "Reliable operation may be contingent on additional grid capacity.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Animals",
+          "unit": "AN-V4-U10",
+          "id": "AN-V4-U10-L12",
+          "target": "be contingent on",
+          "meaning": "depend on a particular condition",
+          "example": "Conservation benefits may be contingent on credible monitoring.",
+          "register": "A; on + noun/gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Food",
+          "unit": "FO-V4-U03",
+          "id": "FO-V4-U03-L15",
+          "target": "be contingent on",
+          "meaning": "depend on a particular condition",
+          "example": "The success of mechanization may be contingent on access to maintenance services.",
+          "register": "A; on + noun/gerund",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Lifestyle",
+          "unit": "LI-V4-U03",
+          "id": "LI-V4-U03-L15",
+          "target": "be contingent on",
+          "meaning": "depend on a specified condition",
+          "example": "Real freedom may be contingent on access to affordable services.",
+          "register": "A",
+          "priority": "productive",
+          "transferability": "cross-domain"
+        },
+        {
+          "topic": "International",
+          "unit": "IN-V4-U28",
+          "id": "IN-V4-U28-L10",
+          "target": "be contingent on",
+          "meaning": "depend on a condition",
+          "example": "Effective distribution is contingent on reliable local infrastructure.",
+          "register": "analytical",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "be contingent upon",
+      "topic_count": 2,
+      "occurrences": 2,
+      "members": [
+        {
+          "topic": "Family",
+          "unit": "FA-V4-U17",
+          "id": "FA-V4-U17-L15",
+          "target": "be contingent upon",
+          "meaning": "Depend on a particular condition",
+          "example": "Eligibility may be contingent upon an income assessment.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Work",
+          "unit": "WK-V4-U14",
+          "id": "WK-V4-U14-L17",
+          "target": "be contingent upon",
+          "meaning": "Depend on a stated condition",
+          "example": "Continued access may be contingent upon maintaining a rating.",
+          "register": "A; contingent on is also common",
+          "priority": null,
+          "transferability": null
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "be commensurate with",
+      "topic_count": 10,
+      "occurrences": 10,
+      "members": [
+        {
+          "topic": "Sports",
+          "unit": "SP-V4-U11",
+          "id": "SP-V4-U11-L12",
+          "target": "be commensurate with",
+          "meaning": "Be proportionate to a specified degree or amount",
+          "example": "A restriction should be commensurate with the risk it addresses.",
+          "register": "formal; with, not to",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Crime",
+          "unit": "CR-V4-U01",
+          "id": "CR-V4-U01-L06",
+          "target": "be commensurate with",
+          "meaning": "be proportionate to",
+          "example": "The burden should be commensurate with the seriousness of the wrongdoing.",
+          "register": "A; with, not to",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Technology",
+          "unit": "TE-V4-U09",
+          "id": "TE-V4-U09-L13",
+          "target": "be commensurate with",
+          "meaning": "be proportionate to",
+          "example": "Verification requirements should be commensurate with the stakes.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Science",
+          "unit": "SC-V4-U05",
+          "id": "SC-V4-U05-L17",
+          "target": "be commensurate with",
+          "meaning": "be proportionate to",
+          "example": "The cost should be commensurate with the expected benefit.",
+          "register": "A; with is the usual complement",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Family",
+          "unit": "FA-V4-U06",
+          "id": "FA-V4-U06-L13",
+          "target": "be commensurate with",
+          "meaning": "Be proportionate to",
+          "example": "Restrictions should be commensurate with the risk involved.",
+          "register": "A; with",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Psychology",
+          "unit": "PS-V4-U12",
+          "id": "PS-V4-U12-L14",
+          "target": "be commensurate with",
+          "meaning": "Be proportionate to something",
+          "example": "The time spent on revision should be commensurate with its benefits.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Relationships",
+          "unit": "RL-V4-U05",
+          "id": "RL-V4-U05-L14",
+          "target": "be commensurate with",
+          "meaning": "Correspond proportionately to something",
+          "example": "The contribution need not be commensurate with the financial value of the help received.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Work",
+          "unit": "WK-V4-U06",
+          "id": "WK-V4-U06-L11",
+          "target": "be commensurate with",
+          "meaning": "Be proportionate to",
+          "example": "Compensation ought to be commensurate with the responsibilities involved.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Education",
+          "unit": "ED-V4-U19",
+          "id": "ED-V4-U19-L12",
+          "target": "be commensurate with",
+          "meaning": "Be appropriate in proportion to something",
+          "example": "Pay should be commensurate with professional responsibilities.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Economics",
+          "unit": "EC-V4-U24",
+          "id": "EC-V4-U24-L14",
+          "target": "be commensurate with",
+          "meaning": "be proportionate to something",
+          "example": "The penalty should be commensurate with the harm caused.",
+          "register": "formal analytical",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "be susceptible to",
+      "topic_count": 8,
+      "occurrences": 9,
+      "members": [
+        {
+          "topic": "Sports",
+          "unit": "SP-V4-U15",
+          "id": "SP-V4-U15-L13",
+          "target": "be susceptible to",
+          "meaning": "Be vulnerable to a specified influence or harm",
+          "example": "Athletes may be susceptible to social pressure.",
+          "register": "neutral",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Health",
+          "unit": "HE-V4-U05",
+          "id": "HE-V4-U05-L11",
+          "target": "be susceptible to",
+          "meaning": "be vulnerable to a condition or infection",
+          "example": "People without relevant immunity may be susceptible to infection.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Family",
+          "unit": "FA-V4-U18",
+          "id": "FA-V4-U18-L10",
+          "target": "be susceptible to",
+          "meaning": "Be vulnerable to a particular influence or harm",
+          "example": "Children may be susceptible to deceptive online messages.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Psychology",
+          "unit": "PS-V4-U08",
+          "id": "PS-V4-U08-L12",
+          "target": "be susceptible to",
+          "meaning": "Be vulnerable to an influence or problem",
+          "example": "Judgments may be susceptible to selective recall.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Psychology",
+          "unit": "PS-V4-U11",
+          "id": "PS-V4-U11-L12",
+          "target": "be susceptible to",
+          "meaning": "Be vulnerable to an adverse influence",
+          "example": "Anyone may be susceptible to stress in difficult circumstances.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Relationships",
+          "unit": "RL-V4-U10",
+          "id": "RL-V4-U10-L12",
+          "target": "be susceptible to",
+          "meaning": "Be vulnerable to being affected by something",
+          "example": "People may be susceptible to loneliness during major transitions.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Work",
+          "unit": "WK-V4-U15",
+          "id": "WK-V4-U15-L12",
+          "target": "be susceptible to",
+          "meaning": "Be vulnerable or responsive to a particular influence",
+          "example": "Routine tasks may be susceptible to automation.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Environment",
+          "unit": "EN-V4-U09",
+          "id": "EN-V4-U09-L10",
+          "target": "be susceptible to",
+          "meaning": "be liable to suffer or undergo a particular effect",
+          "example": "Low-lying areas may be susceptible to flooding.",
+          "register": "A; vulnerability rather than certainty",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Food",
+          "unit": "FO-V4-U02",
+          "id": "FO-V4-U02-L13",
+          "target": "be susceptible to",
+          "meaning": "be vulnerable or likely to be affected by",
+          "example": "The variety may be susceptible to fungal disease.",
+          "register": "A/N; to + noun",
+          "priority": null,
+          "transferability": null
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "fall within the jurisdiction of",
+      "topic_count": 1,
+      "occurrences": 1,
+      "members": [
+        {
+          "topic": "International",
+          "unit": "IN-V4-U04",
+          "id": "IN-V4-U04-L07",
+          "target": "fall within the jurisdiction of",
+          "meaning": "be subject to the authority of",
+          "example": "The dispute does not necessarily fall within the jurisdiction of that court.",
+          "register": "legal",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "local jurisdiction",
+      "topic_count": 1,
+      "occurrences": 1,
+      "members": [
+        {
+          "topic": "Government",
+          "unit": "GV-V4-U14",
+          "id": "GV-V4-U14-L02",
+          "target": "local jurisdiction",
+          "meaning": "an area's legal or administrative authority",
+          "example": "Waste collection falls within local jurisdiction in this example.",
+          "register": "legal",
+          "priority": "productive",
+          "transferability": "unclassified"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "settle in a host country",
+      "topic_count": 1,
+      "occurrences": 1,
+      "members": [
+        {
+          "topic": "International",
+          "unit": "IN-V4-U19",
+          "id": "IN-V4-U19-L04",
+          "target": "settle in a host country",
+          "meaning": "establish a life in a destination country",
+          "example": "Language classes can help newcomers settle in a host country.",
+          "register": "neutral",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "a crewed spacecraft",
+      "topic_count": 1,
+      "occurrences": 1,
+      "members": [
+        {
+          "topic": "Space",
+          "unit": "SE-V4-U02",
+          "id": "SE-V4-U02-L04",
+          "target": "a crewed spacecraft",
+          "meaning": "Vehicle carrying people in space",
+          "example": "Unlike a robotic probe, a crewed spacecraft requires life-support systems.",
+          "register": "neutral; crewed not necessarily manned",
+          "priority": null,
+          "transferability": null
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "a reusable spacecraft",
+      "topic_count": 1,
+      "occurrences": 1,
+      "members": [
+        {
+          "topic": "Space",
+          "unit": "SE-V4-U16",
+          "id": "SE-V4-U16-L04",
+          "target": "a reusable spacecraft",
+          "meaning": "Vehicle capable of being used for multiple missions",
+          "example": "The Shuttle was designed as a reusable spacecraft.",
+          "register": "neutral",
+          "priority": null,
+          "transferability": null
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "adaptive equipment",
+      "topic_count": 1,
+      "occurrences": 1,
+      "members": [
+        {
+          "topic": "Sports",
+          "unit": "SP-V4-U11",
+          "id": "SP-V4-U11-L06",
+          "target": "adaptive equipment",
+          "meaning": "Equipment modified or designed for a person's access needs",
+          "example": "Some participants require adaptive equipment.",
+          "register": "neutral",
+          "priority": null,
+          "transferability": null
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "basic research",
+      "topic_count": 2,
+      "occurrences": 2,
+      "members": [
+        {
+          "topic": "Space",
+          "unit": "SE-V4-U01",
+          "id": "SE-V4-U01-L03",
+          "target": "basic research",
+          "meaning": "Research primarily aimed at understanding",
+          "example": "Commercial incentives may favor applications over basic research.",
+          "register": "neutral",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Science",
+          "unit": "SC-V4-U07",
+          "id": "SC-V4-U07-L01",
+          "target": "basic research",
+          "meaning": "systematic inquiry primarily intended to develop fundamental understanding",
+          "example": "Public laboratories often undertake basic research.",
+          "register": "N/A; uncountable",
+          "priority": null,
+          "transferability": null
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "be borne out by evidence",
+      "topic_count": 2,
+      "occurrences": 2,
+      "members": [
+        {
+          "topic": "Technology",
+          "unit": "TE-V4-U20",
+          "id": "TE-V4-U20-L14",
+          "target": "be borne out by evidence",
+          "meaning": "be confirmed or supported by evidence",
+          "example": "The predicted safety gains must be borne out by evidence.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Health",
+          "unit": "HE-V4-U19",
+          "id": "HE-V4-U19-L13",
+          "target": "be borne out by evidence",
+          "meaning": "be confirmed or supported by evidence",
+          "example": "The early prediction may not be borne out by evidence.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "social infrastructure",
+      "topic_count": 2,
+      "occurrences": 2,
+      "members": [
+        {
+          "topic": "Relationships",
+          "unit": "RL-V4-U11",
+          "id": "RL-V4-U11-L03",
+          "target": "social infrastructure",
+          "meaning": "Places and institutions that facilitate social interaction",
+          "example": "Libraries contribute to social infrastructure.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Society",
+          "unit": "SO-V4-U19",
+          "id": "SO-V4-U19-L01",
+          "target": "social infrastructure",
+          "meaning": "places and arrangements supporting social interaction",
+          "example": "Libraries are an important part of social infrastructure.",
+          "register": "policy",
+          "priority": "productive",
+          "transferability": "unclassified"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "enact legislation",
+      "topic_count": 1,
+      "occurrences": 1,
+      "members": [
+        {
+          "topic": "Government",
+          "unit": "GV-V4-U07",
+          "id": "GV-V4-U07-L02",
+          "target": "enact legislation",
+          "meaning": "formally make legislation into law",
+          "example": "The legislature may enact legislation after debate and approval.",
+          "register": "legal",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "social mobility",
+      "topic_count": 1,
+      "occurrences": 1,
+      "members": [
+        {
+          "topic": "Society",
+          "unit": "SO-V4-U03",
+          "id": "SO-V4-U03-L01",
+          "target": "social mobility",
+          "meaning": "movement between socioeconomic positions",
+          "example": "Access to high-quality education can facilitate social mobility, though it cannot guarantee it.",
+          "register": "core academic and general",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "overlap substantially",
+      "topic_count": 1,
+      "occurrences": 1,
+      "members": [
+        {
+          "topic": "Psychology",
+          "unit": "PS-V4-U01",
+          "id": "PS-V4-U01-L13",
+          "target": "overlap substantially",
+          "meaning": "Share a considerable part of their range",
+          "example": "Happiness and life satisfaction may overlap substantially.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "revise substantially",
+      "topic_count": 1,
+      "occurrences": 1,
+      "members": [
+        {
+          "topic": "Media",
+          "unit": "ME-V4-U35",
+          "id": "ME-V4-U35-L12",
+          "target": "revise substantially",
+          "meaning": "make major changes to a work",
+          "example": "The author had to revise substantially after receiving feedback.",
+          "register": "neutral",
+          "priority": "productive",
+          "transferability": "selected functional or broadly reusable"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "be disproportionately affected by",
+      "topic_count": 13,
+      "occurrences": 13,
+      "members": [
+        {
+          "topic": "Sports",
+          "unit": "SP-V4-U09",
+          "id": "SP-V4-U09-L13",
+          "target": "be disproportionately affected by",
+          "meaning": "Experience an effect to a greater relative degree",
+          "example": "Low-income households may be disproportionately affected by rising fees.",
+          "register": "neutral",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Crime",
+          "unit": "CR-V4-U13",
+          "id": "CR-V4-U13-L12",
+          "target": "be disproportionately affected by",
+          "meaning": "experience an unequal share of an effect",
+          "example": "People with limited resources may be disproportionately affected by a costly sanction.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Technology",
+          "unit": "TE-V4-U13",
+          "id": "TE-V4-U13-L13",
+          "target": "be disproportionately affected by",
+          "meaning": "experience greater effects than relevant comparison groups",
+          "example": "Rural users may be disproportionately affected by outages.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Science",
+          "unit": "SC-V4-U20",
+          "id": "SC-V4-U20-L13",
+          "target": "be disproportionately affected by",
+          "meaning": "experience an unequal share of the consequences of",
+          "example": "Small-scale farmers may be disproportionately affected by a price shock.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Culture",
+          "unit": "LC-V4-U14",
+          "id": "LC-V4-U14-L15",
+          "target": "be disproportionately affected by",
+          "meaning": "Experience a greater relative impact from something",
+          "example": "New learners may be disproportionately affected by stricter publication requirements.",
+          "register": "analytical; evidence required in factual claims",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Family",
+          "unit": "FA-V4-U10",
+          "id": "FA-V4-U10-L12",
+          "target": "be disproportionately affected by",
+          "meaning": "Experience a larger share of an effect",
+          "example": "One child may be disproportionately affected by a change in household income.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Relationships",
+          "unit": "RL-V4-U19",
+          "id": "RL-V4-U19-L15",
+          "target": "be disproportionately affected by",
+          "meaning": "Experience a greater share of an effect than other groups",
+          "example": "Some members may be disproportionately affected by the fee.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Work",
+          "unit": "WK-V4-U17",
+          "id": "WK-V4-U17-L11",
+          "target": "be disproportionately affected by",
+          "meaning": "Experience a greater impact relative to others",
+          "example": "Workers with caring duties may be disproportionately affected by unpredictable schedules.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Environment",
+          "unit": "EN-V4-U06",
+          "id": "EN-V4-U06-L13",
+          "target": "be disproportionately affected by",
+          "meaning": "experience a greater share of the adverse effects of",
+          "example": "People with limited housing options may be disproportionately affected by pollution.",
+          "register": "A; comparison must be clear",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Animals",
+          "unit": "AN-V4-U05",
+          "id": "AN-V4-U05-L14",
+          "target": "be disproportionately affected by",
+          "meaning": "experience a greater relative impact than others",
+          "example": "Small populations can be disproportionately affected by random losses.",
+          "register": "A; specify comparison",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Food",
+          "unit": "FO-V4-U11",
+          "id": "FO-V4-U11-L11",
+          "target": "be disproportionately affected by",
+          "meaning": "experience a greater relative impact than others",
+          "example": "Low-income households may be disproportionately affected by higher prices.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Geography",
+          "unit": "GE-V4-U18",
+          "id": "GE-V4-U18-L13",
+          "target": "be disproportionately affected by",
+          "meaning": "experience relatively greater adverse effects from something",
+          "example": "Low-income renters may be disproportionately affected by flooding.",
+          "register": "A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Society",
+          "unit": "SO-V4-U07",
+          "id": "SO-V4-U07-L13",
+          "target": "be disproportionately affected by",
+          "meaning": "experience an effect to a greater relative extent than others",
+          "example": "Workers with irregular hours may be disproportionately affected by limited childcare provision.",
+          "register": "analytical",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "a disproportionate burden",
+      "topic_count": 2,
+      "occurrences": 2,
+      "members": [
+        {
+          "topic": "Economics",
+          "unit": "EC-V4-U10",
+          "id": "EC-V4-U10-L12",
+          "target": "a disproportionate burden",
+          "meaning": "burden falling relatively heavily on a group",
+          "example": "A flat consumption levy may place a disproportionate burden on poorer households relative to income.",
+          "register": "analytical",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        },
+        {
+          "topic": "Government",
+          "unit": "GV-V4-U08",
+          "id": "GV-V4-U08-L15",
+          "target": "a disproportionate burden",
+          "meaning": "a burden excessive relative to a relevant comparison or objective",
+          "example": "Complex filing procedures may impose a disproportionate burden on small claimants.",
+          "register": "analytical",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "fall short of",
+      "topic_count": 4,
+      "occurrences": 4,
+      "members": [
+        {
+          "topic": "Science",
+          "unit": "SC-V4-U06",
+          "id": "SC-V4-U06-L17",
+          "target": "fall short of",
+          "meaning": "fail to reach a specified standard",
+          "example": "The paper may fall short of accepted reporting standards.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Family",
+          "unit": "FA-V4-U07",
+          "id": "FA-V4-U07-L12",
+          "target": "fall short of",
+          "meaning": "Fail to reach a standard",
+          "example": "A student can fall short of a target without being a failure.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Work",
+          "unit": "WK-V4-U15",
+          "id": "WK-V4-U15-L13",
+          "target": "fall short of",
+          "meaning": "Fail to reach a required level",
+          "example": "The system may fall short of the accuracy required for the task.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Society",
+          "unit": "SO-V4-U01",
+          "id": "SO-V4-U01-L15",
+          "target": "fall short of",
+          "meaning": "fail to reach a standard or requirement",
+          "example": "The benefit payment falls short of the amount needed to cover rent.",
+          "register": "neutral analytical",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    },
+    {
+      "normalized_label": "bear the brunt of",
+      "topic_count": 10,
+      "occurrences": 10,
+      "members": [
+        {
+          "topic": "Science",
+          "unit": "SC-V4-U28",
+          "id": "SC-V4-U28-L16",
+          "target": "bear the brunt of",
+          "meaning": "experience the greatest share of adverse effects",
+          "example": "Coastal communities may bear the brunt of resource decline.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Health",
+          "unit": "HE-V4-U07",
+          "id": "HE-V4-U07-L09",
+          "target": "bear the brunt of",
+          "meaning": "suffer the greatest share of harm",
+          "example": "Low-income neighborhoods may bear the brunt of environmental hazards.",
+          "register": "N/A, strong; substantiate comparison",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Culture",
+          "unit": "LC-V4-U03",
+          "id": "LC-V4-U03-L09",
+          "target": "bear the brunt of",
+          "meaning": "Suffer the greatest share of an adverse impact",
+          "example": "Isolated communities may bear the brunt of disruptions to public services.",
+          "register": "neutral; adverse effects",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Family",
+          "unit": "FA-V4-U17",
+          "id": "FA-V4-U17-L08",
+          "target": "bear the brunt of",
+          "meaning": "Suffer the greatest share of a negative effect",
+          "example": "Children may bear the brunt of disruptions they did not cause.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Work",
+          "unit": "WK-V4-U18",
+          "id": "WK-V4-U18-L12",
+          "target": "bear the brunt of",
+          "meaning": "Experience the greatest adverse impact",
+          "example": "Subcontracted workers may bear the brunt of sudden order cancellations.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Education",
+          "unit": "ED-V4-U23",
+          "id": "ED-V4-U23-L17",
+          "target": "bear the brunt of",
+          "meaning": "Experience the largest part of a harmful effect",
+          "example": "Under-resourced schools may bear the brunt of budget cuts.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Environment",
+          "unit": "EN-V4-U14",
+          "id": "EN-V4-U14-L07",
+          "target": "bear the brunt of",
+          "meaning": "suffer the largest or most severe share of harm",
+          "example": "People with insecure housing may bear the brunt of extreme heat.",
+          "register": "N/A; stronger than simply be affected",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Animals",
+          "unit": "AN-V4-U09",
+          "id": "AN-V4-U09-L12",
+          "target": "bear the brunt of",
+          "meaning": "experience the greatest share of harm or burden",
+          "example": "Farmers near a reserve may bear the brunt of wildlife-related losses.",
+          "register": "N/A",
+          "priority": null,
+          "transferability": null
+        },
+        {
+          "topic": "Economics",
+          "unit": "EC-V4-U24",
+          "id": "EC-V4-U24-L09",
+          "target": "bear the brunt of",
+          "meaning": "experience the worst or largest share of an adverse impact",
+          "example": "Low-income workers may bear the brunt of an abrupt industrial transition.",
+          "register": "neutral analytical",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        },
+        {
+          "topic": "International",
+          "unit": "IN-V4-U16",
+          "id": "IN-V4-U16-L02",
+          "target": "bear the brunt of",
+          "meaning": "suffer the main or heaviest impact of something",
+          "example": "Workers without income protection often bear the brunt of a downturn.",
+          "register": "neutral",
+          "priority": "productive",
+          "transferability": "cross-domain selected"
+        }
+      ],
+      "status": "candidate; no automatic sense merge"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "PERSONAL-V4-N01",
+      "focus": "Noun grammar",
+      "prompt": "Repair only the noun form and agreement: Three spacecrafts was launched during the mission.",
+      "answer_guidance": "Three spacecraft were launched during the mission.",
+      "editorial_note": "Spacecraft is countable with an invariant plural.",
+      "existing_candidate_label": "a crewed spacecraft",
+      "existing_context_ids": [
+        "SE-V4-U02-L04"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-N02",
+      "focus": "Noun grammar",
+      "prompt": "Repair: The laboratory acquired several new equipments.",
+      "answer_guidance": "The laboratory acquired several new pieces of equipment. / The laboratory acquired some new equipment.",
+      "editorial_note": "The first preserves the explicit plurality more closely; some is less precise about quantity. Equipment is normally mass.",
+      "existing_candidate_label": "adaptive equipment",
+      "existing_context_ids": [
+        "SP-V4-U11-L06"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-N03",
+      "focus": "Noun grammar",
+      "prompt": "Complete in two ways: The report presents ___ (evidence) supporting the claim. Use a mass construction and a countable unit construction.",
+      "answer_guidance": "some evidence / several pieces of evidence",
+      "editorial_note": "The quantifiers express different quantities; do not treat them as exact paraphrases without context.",
+      "existing_candidate_label": "be borne out by evidence",
+      "existing_context_ids": [
+        "TE-V4-U20-L14",
+        "HE-V4-U19-L13"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-N04",
+      "focus": "Noun grammar",
+      "prompt": "The researchers conducted three separately designed investigations. Rewrite with STUDY, then describe their work using RESEARCH without claiming the same number.",
+      "answer_guidance": "The researchers conducted three studies. / The researchers conducted research.",
+      "editorial_note": "Research normally mass; study countable. The second version omits the number by instruction.",
+      "existing_candidate_label": "basic research",
+      "existing_context_ids": [
+        "SE-V4-U01-L03",
+        "SC-V4-U07-L01"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-N05",
+      "focus": "Noun grammar",
+      "prompt": "Choose the appropriate form in each context: The council invested in new (infrastructure / infrastructures) for the neighborhood. The two regions have distinct transport and energy (infrastructure / infrastructures).",
+      "answer_guidance": "infrastructure; either infrastructure (collectively) or infrastructures (distinct systems, more technical).",
+      "editorial_note": "Do not teach a blanket ban on plural infrastructure.",
+      "existing_candidate_label": "social infrastructure",
+      "existing_context_ids": [
+        "RL-V4-U11-L03",
+        "SO-V4-U19-L01"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-N06",
+      "focus": "Noun grammar",
+      "prompt": "Repair: The legislature passed three new legislations. Preserve the number of separate legal measures.",
+      "answer_guidance": "The legislature passed three new laws. / The legislature passed three pieces of legislation.",
+      "editorial_note": "Legislation is normally mass when referring to laws collectively.",
+      "existing_candidate_label": "enact legislation",
+      "existing_context_ids": [
+        "GV-V4-U07-L02"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-N07",
+      "focus": "Noun grammar",
+      "prompt": "Explain the contrast: She has considerable experience in teaching. / She described three formative experiences.",
+      "answer_guidance": "Experience as accumulated knowledge or practice is mass; an experience is an event or episode.",
+      "editorial_note": "Countability depends on sense, not only spelling.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-N08",
+      "focus": "Noun grammar",
+      "prompt": "Repair agreement: The criteria is clear, but the main criterion have not been met.",
+      "answer_guidance": "The criteria are clear, but the main criterion has not been met.",
+      "editorial_note": "Criterion singular; criteria plural.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-R01",
+      "focus": "Referent and paraphrase",
+      "prompt": "Choose country, nation, state, government, jurisdiction, or economy: The company moved its registration to a ___ with a different tax regime. Explain why this is more precise than country.",
+      "answer_guidance": "jurisdiction",
+      "editorial_note": "A distinct legal regime can exist within a country; country is possible in some real cases but not entailed.",
+      "existing_candidate_label": "local jurisdiction",
+      "existing_context_ids": [
+        "GV-V4-U14-L02"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-R02",
+      "focus": "Referent and paraphrase",
+      "prompt": "The cabinet has approved an increase in public spending. Replace cabinet with a broader noun only if the result still identifies the policy-making actor.",
+      "answer_guidance": "The government has approved an increase in public spending.",
+      "editorial_note": "Government is broader than cabinet; it loses the specific decision-making body. Retain cabinet if that specificity matters.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-R03",
+      "focus": "Referent and paraphrase",
+      "prompt": "Replace the second country without changing the referent: The company exports to five countries. Two of these countries impose additional duties.",
+      "answer_guidance": "The company exports to five countries. Two of them impose additional duties.",
+      "editorial_note": "Pronoun reference is preferable to decorative synonym substitution.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-R04",
+      "focus": "Referent and paraphrase",
+      "prompt": "Select a term for an independent political entity in a treaty: The agreement is binding on the ___ that have ratified it.",
+      "answer_guidance": "states / countries (if all parties are countries).",
+      "editorial_note": "States is conventional legal terminology. The agreement may have other parties; check scope.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-R05",
+      "focus": "Referent and paraphrase",
+      "prompt": "The issue concerns the emergence of a political form claiming to represent a national community. Should nation-state replace country here? Explain.",
+      "answer_guidance": "Nation-state is appropriate for the political form under discussion.",
+      "editorial_note": "Not every state is a nation-state, and a nation need not have its own state.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-R06",
+      "focus": "Referent and paraphrase",
+      "prompt": "Identify the meaning shift: The country has experienced rapid output growth. → The nation has experienced rapid output growth. Suggest a precise alternative.",
+      "answer_guidance": "The economy has grown rapidly.",
+      "editorial_note": "Nation foregrounds a people/political community; economy foregrounds output and economic activity.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-R07",
+      "focus": "Referent and paraphrase",
+      "prompt": "The court has no authority to hear this type of case. Recast using JURISDICTION.",
+      "answer_guidance": "The court has no jurisdiction over this type of case. / The case falls outside the court’s jurisdiction.",
+      "editorial_note": "Jurisdiction can mean legal authority, not just territory.",
+      "existing_candidate_label": "fall within the jurisdiction of",
+      "existing_context_ids": [
+        "IN-V4-U04-L07"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-R08",
+      "focus": "Referent and paraphrase",
+      "prompt": "Compare: The residents of the country protested. / Citizens of the country protested. Is the substitution safe?",
+      "answer_guidance": "No. Residents include people who may not hold citizenship; citizens may live abroad.",
+      "editorial_note": "Distinguish residence, citizenship, nationality and legal status.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-C01",
+      "focus": "Collocation and complementation",
+      "prompt": "Use DEVOTE to express: She allocates two hours each day to reading research.",
+      "answer_guidance": "She devotes two hours each day to reading research.",
+      "editorial_note": "Devote + resource/time + to + noun or gerund.",
+      "existing_candidate_label": "devote time to",
+      "existing_context_ids": [
+        "PS-V4-U20-L13"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-C02",
+      "focus": "Collocation and complementation",
+      "prompt": "Recast using devote + resources + to + -ing: The agency allocated more resources to the improvement of access to legal aid.",
+      "answer_guidance": "The agency devoted more resources to improving access to legal aid.",
+      "editorial_note": "To is a preposition in this complement frame; a purpose infinitive can occur with a different syntactic attachment.",
+      "existing_candidate_label": "devote resources to",
+      "existing_context_ids": [
+        "SE-V4-U01-L06",
+        "CR-V4-U15-L10",
+        "LC-V4-U13-L12",
+        "ED-V4-U14-L18"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-C03",
+      "focus": "Collocation and complementation",
+      "prompt": "A predictable schedule creates favorable conditions for sustained practice. Use CONDUCIVE.",
+      "answer_guidance": "A predictable schedule is conducive to sustained practice.",
+      "editorial_note": "Conducive to + noun/-ing; not a guarantee of success.",
+      "existing_candidate_label": "be conducive to",
+      "existing_context_ids": [
+        "SE-V4-U15-L14",
+        "SP-V4-U01-L04",
+        "CR-V4-U02-L10",
+        "TE-V4-U03-L12",
+        "TE-V4-U11-L11",
+        "SC-V4-U11-L15",
+        "HE-V4-U10-L10",
+        "LC-V4-U05-L11",
+        "FA-V4-U01-L16",
+        "PS-V4-U04-L11",
+        "RL-V4-U02-L16",
+        "WK-V4-U07-L16",
+        "WK-V4-U13-L12",
+        "WK-V4-U18-L15",
+        "ED-V4-U01-L13",
+        "EN-V4-U08-L13",
+        "AN-V4-U08-L15",
+        "FO-V4-U01-L14",
+        "EC-V4-U23-L13",
+        "GV-V4-U01-L11"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-C04",
+      "focus": "Collocation and complementation",
+      "prompt": "The project can proceed only if external funding is secured. Use CONTINGENT.",
+      "answer_guidance": "The project’s ability to proceed is contingent on securing external funding.",
+      "editorial_note": "Contingent on/upon; do not turn the necessary condition into a sufficient one.",
+      "existing_candidate_label": "be contingent on",
+      "existing_context_ids": [
+        "SE-V4-U04-L15",
+        "SP-V4-U09-L14",
+        "CR-V4-U12-L11",
+        "TE-V4-U01-L10",
+        "TE-V4-U14-L15",
+        "SC-V4-U04-L16",
+        "HE-V4-U15-L14",
+        "LC-V4-U05-L15",
+        "FA-V4-U03-L14",
+        "PS-V4-U03-L16",
+        "RL-V4-U14-L16",
+        "WK-V4-U03-L12",
+        "WK-V4-U18-L16",
+        "ED-V4-U20-L15",
+        "EN-V4-U04-L13",
+        "AN-V4-U10-L12",
+        "FO-V4-U03-L15",
+        "LI-V4-U03-L15",
+        "IN-V4-U28-L10"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-C05",
+      "focus": "Collocation and complementation",
+      "prompt": "A penalty should be proportionate to the seriousness of the offense. Use COMMENSURATE.",
+      "answer_guidance": "A penalty should be commensurate with the seriousness of the offense.",
+      "editorial_note": "Commensurate with; degree of correspondence.",
+      "existing_candidate_label": "be commensurate with",
+      "existing_context_ids": [
+        "SP-V4-U11-L12",
+        "CR-V4-U01-L06",
+        "TE-V4-U09-L13",
+        "SC-V4-U05-L17",
+        "FA-V4-U06-L13",
+        "PS-V4-U12-L14",
+        "RL-V4-U05-L14",
+        "WK-V4-U06-L11",
+        "ED-V4-U19-L12",
+        "EC-V4-U24-L14"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-C06",
+      "focus": "Collocation and complementation",
+      "prompt": "The system is vulnerable to manipulation. Use SUSCEPTIBLE.",
+      "answer_guidance": "The system is susceptible to manipulation.",
+      "editorial_note": "Susceptible to + noun/-ing; not proof that manipulation occurred.",
+      "existing_candidate_label": "be susceptible to",
+      "existing_context_ids": [
+        "SP-V4-U15-L13",
+        "HE-V4-U05-L11",
+        "FA-V4-U18-L10",
+        "PS-V4-U08-L12",
+        "PS-V4-U11-L12",
+        "RL-V4-U10-L12",
+        "WK-V4-U15-L12",
+        "EN-V4-U09-L10",
+        "FO-V4-U02-L13"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-C07",
+      "focus": "Collocation and complementation",
+      "prompt": "Repair the collocation: The program achieved great strides in reducing waste.",
+      "answer_guidance": "The program made great strides in reducing waste. / The program achieved substantial reductions in waste.",
+      "editorial_note": "Make strides; achieve reductions. The two versions differ slightly in focus.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-C08",
+      "focus": "Collocation and complementation",
+      "prompt": "Choose between bear, incur and shoulder: The repair company ___ costs when parts need replacing. Then express a moral obligation using a different verb.",
+      "answer_guidance": "incurs costs; shoulders responsibility / bears responsibility.",
+      "editorial_note": "Incur costs describes coming to bear expenses; shoulder often implies taking on responsibility.",
+      "existing_candidate_label": "bear the brunt of",
+      "existing_context_ids": [
+        "SC-V4-U28-L16",
+        "HE-V4-U07-L09",
+        "LC-V4-U03-L09",
+        "FA-V4-U17-L08",
+        "WK-V4-U18-L12",
+        "ED-V4-U23-L17",
+        "EN-V4-U14-L07",
+        "AN-V4-U09-L12",
+        "EC-V4-U24-L09",
+        "IN-V4-U16-L02"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-A01",
+      "focus": "Adjectives and adverbs",
+      "prompt": "Rewrite with an adjective and then an adverb: The difference between the two estimates is large enough to be important.",
+      "answer_guidance": "There is a substantial difference between the estimates. / The estimates differ substantially.",
+      "editorial_note": "Substantial is a magnitude assessment, not statistical significance.",
+      "existing_candidate_label": "overlap substantially",
+      "existing_context_ids": [
+        "PS-V4-U01-L13"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-A02",
+      "focus": "Adjectives and adverbs",
+      "prompt": "The study reports a small effect with p = .01. Is “a substantial effect” a warranted paraphrase of “a statistically significant effect”?",
+      "answer_guidance": "No. Statistical significance and effect size are different.",
+      "editorial_note": "Do not replace a technical descriptor with a magnitude adjective without evidence.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-A03",
+      "focus": "Adjectives and adverbs",
+      "prompt": "Choose the more informative wording when the contrast is readily noticeable: a pronounced contrast / a pronounced quantity of funding.",
+      "answer_guidance": "a pronounced contrast",
+      "editorial_note": "Pronounced commonly describes noticeable features, differences or effects; a substantial amount of funding is natural.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-A04",
+      "focus": "Adjectives and adverbs",
+      "prompt": "Rewrite without changing the direction or magnitude claim: The two groups differ noticeably in their access to services. Use MARKEDLY.",
+      "answer_guidance": "The two groups differ markedly in their access to services.",
+      "editorial_note": "Markedly indicates a clear or considerable difference; not necessarily statistical significance.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-A05",
+      "focus": "Adjectives and adverbs",
+      "prompt": "Compare: The reform is potentially harmful. / The reform is considerably harmful. / The reform could cause considerable harm. Which wording preserves mere possibility without claiming magnitude?",
+      "answer_guidance": "The reform is potentially harmful.",
+      "editorial_note": "Potentially marks possibility; considerable marks magnitude. The third adds a magnitude claim.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-A06",
+      "focus": "Adjectives and adverbs",
+      "prompt": "A fee affects low-income households more severely relative to their income than it affects wealthy households. Use DISPROPORTIONATELY.",
+      "answer_guidance": "The fee disproportionately affects low-income households relative to their income.",
+      "editorial_note": "Specify comparison or denominator when relevant.",
+      "existing_candidate_label": "be disproportionately affected by",
+      "existing_context_ids": [
+        "SP-V4-U09-L13",
+        "CR-V4-U13-L12",
+        "TE-V4-U13-L13",
+        "SC-V4-U20-L13",
+        "LC-V4-U14-L15",
+        "FA-V4-U10-L12",
+        "RL-V4-U19-L15",
+        "WK-V4-U17-L11",
+        "EN-V4-U06-L13",
+        "AN-V4-U05-L14",
+        "FO-V4-U11-L11",
+        "GE-V4-U18-L13",
+        "SO-V4-U07-L13"
+      ],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-A07",
+      "focus": "Adjectives and adverbs",
+      "prompt": "The intervention appears to work. Recast with an adverb without turning apparent effectiveness into proven effectiveness.",
+      "answer_guidance": "The intervention is apparently effective.",
+      "editorial_note": "Apparently signals inference or appearance, not certainty.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-A08",
+      "focus": "Adjectives and adverbs",
+      "prompt": "Distinguish meaning: The equipment is highly reliable. / The equipment is reasonably reliable.",
+      "answer_guidance": "Highly conveys a high degree; reasonably conveys an acceptable or moderate degree.",
+      "editorial_note": "Choose strength deliberately; avoid replacing intensifiers mechanically.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-S01",
+      "focus": "Sentence architecture",
+      "prompt": "Split without losing the contrast: Although free admission removes a financial barrier to museum attendance, it does not address transportation costs or inconvenient opening hours, which can prevent residents from visiting even when admission costs nothing.",
+      "answer_guidance": "Free admission removes a financial barrier to museum attendance. Transportation costs and inconvenient opening hours can still prevent residents from visiting.",
+      "editorial_note": "Keep concession and remaining barriers; remove repetition.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-S02",
+      "focus": "Sentence architecture",
+      "prompt": "Combine: The costs are difficult to estimate. The benefits are also difficult to estimate. Use AS.",
+      "answer_guidance": "The costs are difficult to estimate, as are the benefits.",
+      "editorial_note": "Additive inversion; preserve subject agreement.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-S03",
+      "focus": "Sentence architecture",
+      "prompt": "Recast with end focus: The system’s inability to process applications quickly is the main problem.",
+      "answer_guidance": "The main problem is the system’s inability to process applications quickly.",
+      "editorial_note": "The new information receives end focus; both are acceptable.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-S04",
+      "focus": "Sentence architecture",
+      "prompt": "Edit for agency and concision: The implementation of the initiative was carried out by local authorities.",
+      "answer_guidance": "Local authorities implemented the initiative.",
+      "editorial_note": "Prefer an active finite verb when the agent matters.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-S05",
+      "focus": "Sentence architecture",
+      "prompt": "Repair the modifier: Having reviewed the budget, several inconsistencies were identified by the auditor.",
+      "answer_guidance": "Having reviewed the budget, the auditor identified several inconsistencies.",
+      "editorial_note": "The subject of the participial clause must be the auditor.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-S06",
+      "focus": "Sentence architecture",
+      "prompt": "Make the comparison parallel: The costs of repairing the bridge are lower than replacing it.",
+      "answer_guidance": "Repairing the bridge costs less than replacing it. / The costs of repairing the bridge are lower than those of replacing it.",
+      "editorial_note": "Compare activities with activities or costs with costs.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-S07",
+      "focus": "Sentence architecture",
+      "prompt": "Write two versions with different emphasis: Free access is necessary for some users. It is insufficient on its own to ensure equal participation.",
+      "answer_guidance": "For some users, free access is necessary. It is not sufficient to ensure equal participation. / Necessary though free access is for some users, it cannot by itself ensure equal participation.",
+      "editorial_note": "The concessive version preserves both claims without adding may. Neither is inherently superior.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-S08",
+      "focus": "Sentence architecture",
+      "prompt": "Remove unnecessary complexity: The fact that the results were not consistent with the predictions made it necessary for the researchers to reconsider the assumptions on which the model was based.",
+      "answer_guidance": "Because the results did not match the predictions, the researchers had to reconsider the assumptions underlying the model.",
+      "editorial_note": "Preserve the necessity and causal relationship.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "accepted_variants_and_semantic_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-P01",
+      "focus": "Paragraph and essay craft",
+      "prompt": "Write 100–130 words arguing that free museum admission alone does not guarantee equal participation. No supplied target vocabulary. Then revise by splitting one overloaded sentence.",
+      "answer_guidance": "Open response. Preserve the claim; identify a mechanism and distinguish affordability from access. Review original before reading models.",
+      "editorial_note": "Assess clarity, development and sentence focus; do not require a preset structure.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "rubric_and_teacher_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-P02",
+      "focus": "Paragraph and essay craft",
+      "prompt": "Write two 70–100-word paragraphs about the same idea: one example-first, one principle-first. Explain why you would choose either.",
+      "answer_guidance": "Open response. Example-first must develop a general principle; principle-first must make the example serve its claim.",
+      "editorial_note": "Do not score paragraph architecture merely by presence of a topic sentence.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "rubric_and_teacher_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-P03",
+      "focus": "Paragraph and essay craft",
+      "prompt": "Draft a paragraph explaining why foreign investment may not lead to domestic technological upgrading. Then revise references to investors, firms, host country and economy.",
+      "answer_guidance": "Open response. Check that MNCs, investors and host institutions remain distinct actors; preserve causal qualification.",
+      "editorial_note": "Track referents before replacing repeated nouns.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "rubric_and_teacher_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    },
+    {
+      "id": "PERSONAL-V4-P04",
+      "focus": "Paragraph and essay craft",
+      "prompt": "Write a 250–320-word response to: Should governments subsidize local journalism? Then make an outline of what your draft actually argues. Revise one paragraph that does not advance that argument.",
+      "answer_guidance": "Open response. Evaluate public benefit, financing alternatives and editorial independence; accept multiple defensible positions.",
+      "editorial_note": "Use reverse outlining rather than enforce a fixed essay template.",
+      "existing_candidate_label": null,
+      "existing_context_ids": [],
+      "evaluation": "rubric_and_teacher_review",
+      "status": "pilot_not_canonical",
+      "provenance": "original practice; linked labels are candidates, not approved sense merges"
+    }
+  ],
+  "counts": {
+    "exercises": 44,
+    "candidate_groups": 24,
+    "candidate_contexts": 110,
+    "verified_archived_excerpts": 6
+  },
+  "review_policy": {
+    "initial_priority": "learner-reported; update using actual independent writing and speaking",
+    "separate_feedback_labels": [
+      "error",
+      "meaning_shift",
+      "awkward_collocation",
+      "register_mismatch",
+      "unclear_reference",
+      "style_option",
+      "successful_use"
+    ],
+    "mastery_evidence": [
+      "independent recall",
+      "unseen contextual transfer",
+      "unprompted production"
+    ],
+    "do_not": [
+      "force synonyms",
+      "reward complexity by sentence length",
+      "mark acceptable stylistic variants wrong",
+      "promote AI-proposed items without review"
+    ],
+    "references": [
+      "https://dictionary.cambridge.org/us/dictionary/english/spacecraft",
+      "https://owl.purdue.edu/owl/general_writing/academic_writing/sentence_variety/"
+    ]
+  },
+  "scope_note": "Standalone personalized exercises retained; context links scoped to Topics 01–23. Original source anchors and full pilot are in private recovery."
+}

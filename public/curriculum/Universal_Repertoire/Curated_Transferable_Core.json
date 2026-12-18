@@ -1,0 +1,3379 @@
+[
+  {
+    "id": "UV-0001",
+    "function": "Evidence, inference and epistemic restraint",
+    "form": "be indicative of",
+    "meaning": "suggest a condition without establishing it",
+    "example": "A persistent cough may be indicative of an underlying condition.",
+    "usage_constraint": "be proof of is stronger; indicative of does not identify a unique cause.",
+    "form_index_links": [
+      "FORM-77B84CB7B2835C"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The pattern suggests an underlying problem, but does not prove one.",
+      "cue": "be indicative of",
+      "model_answer": "The pattern may be indicative of an underlying problem.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0002",
+    "function": "Evidence, inference and epistemic restraint",
+    "form": "be borne out by",
+    "meaning": "be supported by subsequent evidence or experience",
+    "example": "The initial prediction was borne out by the results of a longer trial.",
+    "usage_constraint": "Use for evidence supporting an earlier claim; not merely a result consistent with many explanations.",
+    "form_index_links": [
+      "FORM-0A174E562696A2"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The subsequent interviews supported the earlier assessment.",
+      "cue": "be borne out by",
+      "model_answer": "The earlier assessment was borne out by the subsequent interviews.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0003",
+    "function": "Evidence, inference and epistemic restraint",
+    "form": "substantiate a claim",
+    "meaning": "provide evidence supporting an assertion",
+    "example": "The manufacturer must substantiate its claims about battery life.",
+    "usage_constraint": "To make a claim is not to substantiate it; use evidence or reasons.",
+    "form_index_links": [
+      "FORM-31926527FF4983"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The authors provide evidence for their assertion that costs fell.",
+      "cue": "substantiate a claim",
+      "model_answer": "The authors substantiate their claim that costs fell.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0004",
+    "function": "Evidence, inference and epistemic restraint",
+    "form": "lend credence to",
+    "meaning": "make a claim more credible",
+    "example": "The newly discovered letters lend credence to the historian's interpretation.",
+    "usage_constraint": "Does not mean establish conclusively.",
+    "form_index_links": [
+      "FORM-0E717502B39696"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The independent measurements make that explanation more believable.",
+      "cue": "lend credence to",
+      "model_answer": "The independent measurements lend credence to that explanation.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0005",
+    "function": "Evidence, inference and epistemic restraint",
+    "form": "be consistent with",
+    "meaning": "fit a claim or explanation without necessarily proving it",
+    "example": "The decline in demand is consistent with the proposed explanation.",
+    "usage_constraint": "Several incompatible explanations may be consistent with the same observation.",
+    "form_index_links": [
+      "FORM-B68EDDCEDB5BDE"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The observed behavior fits the theory but does not prove it.",
+      "cue": "be consistent with",
+      "model_answer": "The observed behavior is consistent with the theory.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0006",
+    "function": "Evidence, inference and epistemic restraint",
+    "form": "call into question",
+    "meaning": "give grounds for doubting something",
+    "example": "The discrepancy calls into question the reliability of the estimate.",
+    "usage_constraint": "Stronger than raise a question about in contexts of doubt.",
+    "form_index_links": [
+      "FORM-1A15E37769F51B"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The errors make the accuracy of the report doubtful.",
+      "cue": "call into question",
+      "model_answer": "The errors call into question the accuracy of the report.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0007",
+    "function": "Evidence, inference and epistemic restraint",
+    "form": "warrant closer scrutiny",
+    "meaning": "justify more careful examination",
+    "example": "The unexpected disparity warrants closer scrutiny.",
+    "usage_constraint": "Warrant takes a noun or -ing; it does not require for.",
+    "form_index_links": [
+      "FORM-066E5D0981E6EB"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The unusual result justifies more careful examination.",
+      "cue": "warrant closer scrutiny",
+      "model_answer": "The unusual result warrants closer scrutiny.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0008",
+    "function": "Evidence, inference and epistemic restraint",
+    "form": "draw an unwarranted inference",
+    "meaning": "reach a conclusion not sufficiently supported",
+    "example": "We would draw an unwarranted inference if we treated attendance as evidence of learning.",
+    "usage_constraint": "Unwarranted concerns justification, not whether the conclusion happens to be false.",
+    "form_index_links": [
+      "FORM-81DFCD2758DCB3"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "It would be unjustified to conclude from one complaint that the entire system fails.",
+      "cue": "draw an unwarranted inference",
+      "model_answer": "We would draw an unwarranted inference if we concluded from one complaint that the entire system fails.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0009",
+    "function": "Evidence, inference and epistemic restraint",
+    "form": "withhold judgment",
+    "meaning": "refrain from reaching a conclusion for now",
+    "example": "I would withhold judgment until the full findings are available.",
+    "usage_constraint": "Not the same as disapprove or reject.",
+    "form_index_links": [
+      "FORM-B7D67F06E488C7"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "I am not ready to form an opinion before I see the evidence.",
+      "cue": "withhold judgment",
+      "model_answer": "I would withhold judgment until I see the evidence.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0010",
+    "function": "Evidence, inference and epistemic restraint",
+    "form": "be open to challenge",
+    "meaning": "be susceptible to reasoned questioning or objection",
+    "example": "The assumption that attendance measures comprehension is open to challenge.",
+    "usage_constraint": "Does not imply the assumption is false.",
+    "form_index_links": [
+      "FORM-F7F20BF9C6870D"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The interpretation can reasonably be questioned.",
+      "cue": "be open to challenge",
+      "model_answer": "The interpretation is open to challenge.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0011",
+    "function": "Causation and mechanisms",
+    "form": "be attributable to",
+    "meaning": "be explained or caused by a specified factor",
+    "example": "Part of the increase is attributable to improved reporting.",
+    "usage_constraint": "Stronger causal commitment than be associated with; use may be attributable to if uncertain.",
+    "form_index_links": [
+      "FORM-40713AE8CAF6D1"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The decline resulted partly from lower demand.",
+      "cue": "be attributable to",
+      "model_answer": "Part of the decline was attributable to lower demand.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0012",
+    "function": "Causation and mechanisms",
+    "form": "give rise to",
+    "meaning": "cause something to emerge",
+    "example": "The ambiguity gave rise to a prolonged dispute.",
+    "usage_constraint": "Often takes an outcome, problem, concern or opportunity.",
+    "form_index_links": [
+      "FORM-FBD34C5287828A"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The new rules caused unexpected disputes.",
+      "cue": "give rise to",
+      "model_answer": "The new rules gave rise to unexpected disputes.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0013",
+    "function": "Causation and mechanisms",
+    "form": "be conducive to",
+    "meaning": "help create conditions favorable to something",
+    "example": "A quiet, predictable routine is conducive to sustained concentration.",
+    "usage_constraint": "To is a preposition: noun or -ing. Does not guarantee the result.",
+    "form_index_links": [
+      "FORM-D89807E9A99012"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Regular opportunities for feedback create favorable conditions for improvement.",
+      "cue": "be conducive to",
+      "model_answer": "Regular opportunities for feedback are conducive to improvement.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0014",
+    "function": "Causation and mechanisms",
+    "form": "be instrumental in",
+    "meaning": "play an important part in achieving an outcome",
+    "example": "The local library was instrumental in helping newcomers establish social connections.",
+    "usage_constraint": "In + noun/-ing; implies an important role, not merely possible association.",
+    "form_index_links": [
+      "FORM-2E958C05E4B4B7"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The mentoring program played a major role in reducing turnover.",
+      "cue": "be instrumental in",
+      "model_answer": "The mentoring program was instrumental in reducing turnover.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0015",
+    "function": "Causation and mechanisms",
+    "form": "translate into",
+    "meaning": "result in a concrete or corresponding change",
+    "example": "Higher enrollment does not automatically translate into better educational outcomes.",
+    "usage_constraint": "Do not assume the conversion succeeds; specify the resulting outcome.",
+    "form_index_links": [
+      "FORM-6655C3CFF2992F"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "More visitors may not produce more income for local businesses.",
+      "cue": "translate into",
+      "model_answer": "More visitors may not translate into more income for local businesses.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0016",
+    "function": "Causation and mechanisms",
+    "form": "have a bearing on",
+    "meaning": "be relevant to or influence something",
+    "example": "A child's prior knowledge has a bearing on how the material should be taught.",
+    "usage_constraint": "Bearing on is broader than cause.",
+    "form_index_links": [
+      "FORM-3AFF10877F1F77"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Housing costs are relevant to a worker's choice of job.",
+      "cue": "have a bearing on",
+      "model_answer": "Housing costs have a bearing on a worker's choice of job.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0017",
+    "function": "Causation and mechanisms",
+    "form": "be bound up with",
+    "meaning": "be closely interconnected with something",
+    "example": "The future of the craft is bound up with the livelihoods of its practitioners.",
+    "usage_constraint": "Often reciprocal or complex; not necessarily a one-way causal claim.",
+    "form_index_links": [
+      "FORM-88F4567E613E94"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Local identity is closely intertwined with the history of the neighborhood.",
+      "cue": "be bound up with",
+      "model_answer": "Local identity is bound up with the history of the neighborhood.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0018",
+    "function": "Causation and mechanisms",
+    "form": "compound",
+    "meaning": "make an existing difficulty worse or add to it",
+    "example": "Delayed payments compounded the firm's cash-flow difficulties.",
+    "usage_constraint": "A difficulty must already exist; do not confuse with simply cause.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "A staff shortage made the existing delays worse.",
+      "cue": "compound",
+      "model_answer": "A staff shortage compounded the existing delays.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0019",
+    "function": "Causation and mechanisms",
+    "form": "spill over into",
+    "meaning": "extend beyond the original domain or group",
+    "example": "The dispute spilled over into other areas of public life.",
+    "usage_constraint": "Can describe beneficial or harmful effects.",
+    "form_index_links": [
+      "FORM-BF0E21999541E5"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The tension began affecting other parts of the workplace.",
+      "cue": "spill over into",
+      "model_answer": "The tension spilled over into other parts of the workplace.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0020",
+    "function": "Causation and mechanisms",
+    "form": "be rooted in",
+    "meaning": "have a deep or underlying origin in something",
+    "example": "The disagreement is rooted in different understandings of fairness.",
+    "usage_constraint": "Often suggests a deeper basis than arise from.",
+    "form_index_links": [
+      "FORM-A5E641DA8BEBF4"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The distrust has its origins in years of inconsistent enforcement.",
+      "cue": "be rooted in",
+      "model_answer": "The distrust is rooted in years of inconsistent enforcement.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0021",
+    "function": "Conditions, constraints and trade-offs",
+    "form": "be contingent on",
+    "meaning": "depend on a condition",
+    "example": "The scheme's success is contingent on reliable long-term funding.",
+    "usage_constraint": "On + noun/-ing or whether-clause; contingent on marks dependency, not merely relevance.",
+    "form_index_links": [
+      "FORM-A5211AEF7D247E"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The project's viability depends on maintaining demand.",
+      "cue": "be contingent on",
+      "model_answer": "The project's viability is contingent on maintaining demand.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0022",
+    "function": "Conditions, constraints and trade-offs",
+    "form": "be predicated on",
+    "meaning": "rest on an underlying assumption or condition",
+    "example": "The forecast is predicated on a steady rise in household income.",
+    "usage_constraint": "Predicated on foregrounds the basis of an argument or arrangement.",
+    "form_index_links": [
+      "FORM-B78FBE910DA3AF"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The proposal rests on the assumption that costs will decline.",
+      "cue": "be predicated on",
+      "model_answer": "The proposal is predicated on the assumption that costs will decline.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0023",
+    "function": "Conditions, constraints and trade-offs",
+    "form": "strike a balance between",
+    "meaning": "find a workable accommodation between competing aims",
+    "example": "A museum must strike a balance between accessibility and conservation.",
+    "usage_constraint": "Not necessarily an equal division.",
+    "form_index_links": [
+      "FORM-EFB7E49037873C"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The policy should reconcile privacy with public safety.",
+      "cue": "strike a balance between",
+      "model_answer": "The policy should strike a balance between privacy and public safety.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0024",
+    "function": "Conditions, constraints and trade-offs",
+    "form": "at the expense of",
+    "meaning": "with a cost or disadvantage to another interest",
+    "example": "The school expanded its facilities at the expense of its maintenance budget.",
+    "usage_constraint": "Specifies what is sacrificed, not simply an additional cost.",
+    "form_index_links": [
+      "FORM-45E5B1DB394BF0"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The firm improved speed while sacrificing reliability.",
+      "cue": "at the expense of",
+      "model_answer": "The firm improved speed at the expense of reliability.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0025",
+    "function": "Conditions, constraints and trade-offs",
+    "form": "take precedence over",
+    "meaning": "be given higher priority than something else",
+    "example": "Immediate safety concerns should take precedence over aesthetic preferences.",
+    "usage_constraint": "Not equivalent to have more value in all contexts.",
+    "form_index_links": [
+      "FORM-0056E01FEDE89D"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Emergency repairs should be prioritized over cosmetic work.",
+      "cue": "take precedence over",
+      "model_answer": "Emergency repairs should take precedence over cosmetic work.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0026",
+    "function": "Conditions, constraints and trade-offs",
+    "form": "crowd out",
+    "meaning": "displace another activity or use of resources",
+    "example": "Constant administrative work can crowd out time for lesson preparation.",
+    "usage_constraint": "Displacement requires a constrained resource such as time or funding.",
+    "form_index_links": [
+      "FORM-A2E5EAA1BC3CA3"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The additional meetings leave less time for independent research.",
+      "cue": "crowd out",
+      "model_answer": "The additional meetings crowd out time for independent research.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0027",
+    "function": "Conditions, constraints and trade-offs",
+    "form": "preclude someone from",
+    "meaning": "make it impossible or prevent someone from doing something",
+    "example": "Visa requirements may preclude some applicants from attending the conference.",
+    "usage_constraint": "From + -ing; stronger than discourage.",
+    "form_index_links": [
+      "FORM-75DC5964E8BE0F"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The rule prevents nonmembers from voting.",
+      "cue": "preclude someone from",
+      "model_answer": "The rule precludes nonmembers from voting.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0028",
+    "function": "Conditions, constraints and trade-offs",
+    "form": "be ill-equipped to",
+    "meaning": "lack the resources or skills needed to do something",
+    "example": "Small municipalities may be ill-equipped to manage a prolonged emergency.",
+    "usage_constraint": "To + infinitive; not necessarily incapable in all circumstances.",
+    "form_index_links": [
+      "FORM-FCA1AF3749D1A1"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The clinic lacks the staff and resources needed to handle the surge.",
+      "cue": "be ill-equipped to",
+      "model_answer": "The clinic is ill-equipped to handle the surge.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0029",
+    "function": "Conditions, constraints and trade-offs",
+    "form": "be ill-suited to",
+    "meaning": "be a poor fit for a purpose, person or situation",
+    "example": "A rigid timetable is ill-suited to unpredictable shift work.",
+    "usage_constraint": "To + noun/-ing; distinguish lack of capacity from poor suitability.",
+    "form_index_links": [
+      "FORM-B9756074335ACC"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "A lecture format is not well adapted to collaborative problem-solving.",
+      "cue": "be ill-suited to",
+      "model_answer": "A lecture format is ill-suited to collaborative problem-solving.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0030",
+    "function": "Conditions, constraints and trade-offs",
+    "form": "be prohibitively expensive",
+    "meaning": "cost so much that purchase or participation is effectively prevented",
+    "example": "Installing an elevator may be prohibitively expensive for a small property owner.",
+    "usage_constraint": "Stronger than very expensive; explain for whom.",
+    "form_index_links": [
+      "FORM-E19334BF8BB9D2"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The treatment costs so much that many uninsured patients cannot afford it.",
+      "cue": "be prohibitively expensive",
+      "model_answer": "The treatment is prohibitively expensive for many uninsured patients.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0031",
+    "function": "Evaluation, proportion and limits",
+    "form": "fall short of",
+    "meaning": "fail to reach a specified or expected standard",
+    "example": "The results fell short of the researchers' expectations.",
+    "usage_constraint": "Of + target/standard; leave much to be desired does not require a defined benchmark.",
+    "form_index_links": [
+      "FORM-2A948A6EE41794"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The program did not meet its stated objectives.",
+      "cue": "fall short of",
+      "model_answer": "The program fell short of its stated objectives.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0032",
+    "function": "Evaluation, proportion and limits",
+    "form": "fall well short of",
+    "meaning": "fail to reach a standard by a considerable margin",
+    "example": "The amount raised fell well short of the cost of restoring the building.",
+    "usage_constraint": "Well intensifies the gap; use only if the difference is substantial.",
+    "form_index_links": [
+      "FORM-A4897F4EC4F1B4"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The donations were far below the amount required.",
+      "cue": "fall well short of",
+      "model_answer": "The donations fell well short of the amount required.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0033",
+    "function": "Evaluation, proportion and limits",
+    "form": "be commensurate with",
+    "meaning": "correspond appropriately in degree or scale",
+    "example": "The compensation should be commensurate with the responsibilities involved.",
+    "usage_constraint": "Often normative; not identical to equal.",
+    "form_index_links": [
+      "FORM-4976E02A9E71B3"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The resources should be proportionate to the scale of the task.",
+      "cue": "be commensurate with",
+      "model_answer": "The resources should be commensurate with the scale of the task.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0034",
+    "function": "Evaluation, proportion and limits",
+    "form": "be tantamount to",
+    "meaning": "amount in effect or significance to something else",
+    "example": "A restriction that makes all lawful alternatives inaccessible may be tantamount to a ban.",
+    "usage_constraint": "Strong equivalence, often critical; not interchangeable with resemble.",
+    "form_index_links": [
+      "FORM-3A19B944DB9634"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Under those conditions, the rule effectively amounts to a prohibition.",
+      "cue": "be tantamount to",
+      "model_answer": "Under those conditions, the rule is tantamount to a prohibition.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0035",
+    "function": "Evaluation, proportion and limits",
+    "form": "be a far cry from",
+    "meaning": "be very different from another thing",
+    "example": "Completing a supervised exercise is a far cry from solving an unfamiliar problem independently.",
+    "usage_constraint": "Neutral-conversational; often unfavorable contrast.",
+    "form_index_links": [
+      "FORM-84F377D7C7919A",
+      "FORM-7E8087C54A2347"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Working on a small prototype differs greatly from maintaining a commercial service.",
+      "cue": "be a far cry from",
+      "model_answer": "Working on a small prototype is a far cry from maintaining a commercial service.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0036",
+    "function": "Evaluation, proportion and limits",
+    "form": "be no substitute for",
+    "meaning": "not adequately replace an important thing",
+    "example": "An online checklist is no substitute for professional judgment in a complex case.",
+    "usage_constraint": "Does not deny all usefulness of the substitute.",
+    "form_index_links": [
+      "FORM-094A94A26E9331"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Reading about negotiation cannot adequately replace practical experience.",
+      "cue": "be no substitute for",
+      "model_answer": "Reading about negotiation is no substitute for practical experience.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0037",
+    "function": "Evaluation, proportion and limits",
+    "form": "be fit for purpose",
+    "meaning": "be suitable for the intended function",
+    "example": "The survey must be fit for purpose before it is used to evaluate learning.",
+    "usage_constraint": "Evaluate against an explicit purpose; not just good in general.",
+    "form_index_links": [
+      "FORM-E09007BB2CEC23"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The tool is suitable for the task it was designed to perform.",
+      "cue": "be fit for purpose",
+      "model_answer": "The tool is fit for purpose.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0038",
+    "function": "Evaluation, proportion and limits",
+    "form": "be counterproductive",
+    "meaning": "work against an intended objective",
+    "example": "Giving feedback on every minor stylistic variation can be counterproductive.",
+    "usage_constraint": "Implies undermining the goal, not simply failing to help.",
+    "form_index_links": [
+      "FORM-CEBCB6F667210F"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The extra restrictions may undermine the very goal they were intended to achieve.",
+      "cue": "be counterproductive",
+      "model_answer": "The extra restrictions may be counterproductive.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0039",
+    "function": "Evaluation, proportion and limits",
+    "form": "leave room for",
+    "meaning": "allow scope or possibility for something",
+    "example": "The schedule should leave room for unexpected delays.",
+    "usage_constraint": "Can be practical allowance or logical possibility.",
+    "form_index_links": [
+      "FORM-E08C96FF45D6AA"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The evidence still allows for alternative explanations.",
+      "cue": "leave room for",
+      "model_answer": "The evidence leaves room for alternative explanations.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0040",
+    "function": "Evaluation, proportion and limits",
+    "form": "be put to better use",
+    "meaning": "be employed in a more valuable or effective way",
+    "example": "Some of the unused office space could be put to better use as a training room.",
+    "usage_constraint": "Comparative judgment requires an alternative.",
+    "form_index_links": [
+      "FORM-210A7051A696DD"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The funds could be used more effectively for maintenance.",
+      "cue": "be put to better use",
+      "model_answer": "The funds could be put to better use maintaining the facilities.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0041",
+    "function": "Distribution, fairness and vulnerability",
+    "form": "bear the brunt of",
+    "meaning": "suffer the main or most severe part of a burden",
+    "example": "Frontline workers often bear the brunt of sudden policy changes.",
+    "usage_constraint": "Usually adverse effects; not merely be involved.",
+    "form_index_links": [
+      "FORM-1DEF05C93A5C94"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Low-income households suffered most from the price increase.",
+      "cue": "bear the brunt of",
+      "model_answer": "Low-income households bore the brunt of the price increase.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0042",
+    "function": "Distribution, fairness and vulnerability",
+    "form": "be disproportionately affected by",
+    "meaning": "experience a larger effect relative to a relevant comparison",
+    "example": "People without reliable transportation are disproportionately affected by the closure.",
+    "usage_constraint": "Specify compared with whom or what denominator where relevant.",
+    "form_index_links": [
+      "FORM-F40761D037AEB4"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The cuts affect rural residents more severely relative to other groups.",
+      "cue": "be disproportionately affected by",
+      "model_answer": "Rural residents are disproportionately affected by the cuts.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0043",
+    "function": "Distribution, fairness and vulnerability",
+    "form": "accrue to",
+    "meaning": "come to or accumulate for a beneficiary",
+    "example": "Many of the benefits accrue to property owners rather than tenants.",
+    "usage_constraint": "Often benefits, returns, savings; in finance interest can accrue over time.",
+    "form_index_links": [
+      "FORM-A328AD3C53C960"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The long-term gains go mainly to existing shareholders.",
+      "cue": "accrue to",
+      "model_answer": "The long-term gains accrue mainly to existing shareholders.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0044",
+    "function": "Distribution, fairness and vulnerability",
+    "form": "level the playing field",
+    "meaning": "make competitive conditions more equal",
+    "example": "Accessible assessment procedures can help level the playing field for applicants.",
+    "usage_constraint": "Metaphorical; does not guarantee identical outcomes.",
+    "form_index_links": [
+      "FORM-ABA8392D15353E"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Providing the necessary equipment makes the competition fairer.",
+      "cue": "level the playing field",
+      "model_answer": "Providing the necessary equipment helps level the playing field.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0045",
+    "function": "Distribution, fairness and vulnerability",
+    "form": "fall through the cracks",
+    "meaning": "be overlooked by a system meant to provide help or oversight",
+    "example": "People with irregular employment histories may fall through the cracks of existing support programs.",
+    "usage_constraint": "American idiom; often gaps in systems or procedures.",
+    "form_index_links": [
+      "FORM-559E9890C2BA71"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Some eligible families are missed by the assistance system.",
+      "cue": "fall through the cracks",
+      "model_answer": "Some eligible families fall through the cracks.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0046",
+    "function": "Distribution, fairness and vulnerability",
+    "form": "be priced out of",
+    "meaning": "be unable to afford entry or continued participation",
+    "example": "Young residents are being priced out of the neighborhood.",
+    "usage_constraint": "Not limited to an initial purchase.",
+    "form_index_links": [
+      "FORM-1E3E202487921D"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Rising fees may make the course unaffordable for some students.",
+      "cue": "be priced out of",
+      "model_answer": "Some students may be priced out of the course by rising fees.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0047",
+    "function": "Distribution, fairness and vulnerability",
+    "form": "shift the burden onto",
+    "meaning": "transfer responsibility or cost to another party",
+    "example": "The new arrangement shifts the burden of administration onto applicants.",
+    "usage_constraint": "Specify whether cost, effort, risk or responsibility.",
+    "form_index_links": [
+      "FORM-ADFE64C46899AD"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The company transferred the cost of delivery to customers.",
+      "cue": "shift the burden onto",
+      "model_answer": "The company shifted the burden of delivery costs onto customers.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0048",
+    "function": "Distribution, fairness and vulnerability",
+    "form": "be at the mercy of",
+    "meaning": "depend on forces beyond one's control in a vulnerable way",
+    "example": "Independent creators can be at the mercy of abrupt platform changes.",
+    "usage_constraint": "Expresses vulnerability, not neutral dependence.",
+    "form_index_links": [
+      "FORM-BB56382B748A1F"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Farmers have little control over the weather on which their income depends.",
+      "cue": "be at the mercy of",
+      "model_answer": "Farmers are at the mercy of the weather.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0049",
+    "function": "Distribution, fairness and vulnerability",
+    "form": "be susceptible to",
+    "meaning": "be vulnerable or responsive to an influence",
+    "example": "Small studies may be susceptible to selection bias.",
+    "usage_constraint": "To + noun/-ing; possibility or vulnerability, not certainty.",
+    "form_index_links": [
+      "FORM-A2F62FA36013B2"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The measurement can easily be distorted by unusual observations.",
+      "cue": "be susceptible to",
+      "model_answer": "The measurement is susceptible to distortion by unusual observations.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0050",
+    "function": "Distribution, fairness and vulnerability",
+    "form": "be predisposed to",
+    "meaning": "have an existing tendency toward something",
+    "example": "Someone predisposed to anxiety may find uncertain schedules particularly stressful.",
+    "usage_constraint": "To + noun/-ing or to-infinitive in appropriate frames; not a guarantee.",
+    "form_index_links": [
+      "FORM-6EF27885D5083E"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "He has an existing tendency to interpret criticism negatively.",
+      "cue": "be predisposed to",
+      "model_answer": "He is predisposed to interpreting criticism negatively.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0051",
+    "function": "Implementation and institutional action",
+    "form": "give effect to",
+    "meaning": "implement or make a formal commitment operative",
+    "example": "The agency lacks the resources needed to give effect to the new rules.",
+    "usage_constraint": "Formal legal/policy; distinct from enact or announce.",
+    "form_index_links": [
+      "FORM-FDCD416227ADE5"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The legislation needs administrative measures to put its provisions into practice.",
+      "cue": "give effect to",
+      "model_answer": "Administrative measures are needed to give effect to the legislation's provisions.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0052",
+    "function": "Implementation and institutional action",
+    "form": "make provision for",
+    "meaning": "arrange in advance to meet a need",
+    "example": "The budget makes provision for unexpected repairs.",
+    "usage_constraint": "For + noun; implies planned accommodation.",
+    "form_index_links": [
+      "FORM-DCCB8E016ED668"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The plan includes resources for emergency housing.",
+      "cue": "make provision for",
+      "model_answer": "The plan makes provision for emergency housing.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0053",
+    "function": "Implementation and institutional action",
+    "form": "make allowances for",
+    "meaning": "take particular circumstances into account",
+    "example": "The schedule makes allowances for students who work irregular hours.",
+    "usage_constraint": "Often accommodating variation or limitations; not grant an allowance in the financial sense.",
+    "form_index_links": [
+      "FORM-7E4D86A3FD4463"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The assessment takes differences in prior experience into account.",
+      "cue": "make allowances for",
+      "model_answer": "The assessment makes allowances for differences in prior experience.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0054",
+    "function": "Implementation and institutional action",
+    "form": "be geared toward",
+    "meaning": "be designed or oriented toward an objective",
+    "example": "The program is geared toward adults returning to education.",
+    "usage_constraint": "Toward + noun/-ing; orientation, not proof of results.",
+    "form_index_links": [
+      "FORM-0843128EE632A8"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The course is designed to develop independent research skills.",
+      "cue": "be geared toward",
+      "model_answer": "The course is geared toward developing independent research skills.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0055",
+    "function": "Implementation and institutional action",
+    "form": "be accountable to",
+    "meaning": "be required to answer to a person or body",
+    "example": "The board is accountable to its members.",
+    "usage_constraint": "Accountable for an action, to an authority.",
+    "form_index_links": [
+      "FORM-FB9134B0A31164"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The committee must answer to the residents it represents.",
+      "cue": "be accountable to",
+      "model_answer": "The committee is accountable to the residents it represents.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0056",
+    "function": "Implementation and institutional action",
+    "form": "be subject to",
+    "meaning": "be governed by a rule or required procedure",
+    "example": "The application is subject to independent review.",
+    "usage_constraint": "In this sense: subject to independent review or regulation. Compare conditional and exposure senses in the polysemy bank.",
+    "form_index_links": [
+      "FORM-A6B777D4694643"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "All contracts must undergo legal review.",
+      "cue": "be subject to",
+      "model_answer": "All contracts are subject to legal review.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0057",
+    "function": "Implementation and institutional action",
+    "form": "be entitled to",
+    "meaning": "have a legal or recognized right to something",
+    "example": "Eligible employees are entitled to paid leave.",
+    "usage_constraint": "To + noun/infinitive; does not establish that the right is practically accessible.",
+    "form_index_links": [
+      "FORM-EE9802FDDD2D78"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Residents have the right to request a copy of the decision.",
+      "cue": "be entitled to",
+      "model_answer": "Residents are entitled to request a copy of the decision.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0058",
+    "function": "Implementation and institutional action",
+    "form": "be at liberty to",
+    "meaning": "be permitted or free to do something",
+    "example": "Participants are at liberty to withdraw at any time.",
+    "usage_constraint": "Formal; at liberty to + infinitive.",
+    "form_index_links": [
+      "FORM-71275F67B6906C"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Members are free to decline the invitation.",
+      "cue": "be at liberty to",
+      "model_answer": "Members are at liberty to decline the invitation.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0059",
+    "function": "Implementation and institutional action",
+    "form": "be beholden to",
+    "meaning": "be under an obligation or dependent in a way that may constrain independence",
+    "example": "A news outlet should not be beholden to its principal advertisers.",
+    "usage_constraint": "Usually implies obligation or dependence; stronger than receive funding from.",
+    "form_index_links": [
+      "FORM-DE9914062919C7"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The agency risks becoming dependent on those whose conduct it oversees.",
+      "cue": "be beholden to",
+      "model_answer": "The agency risks becoming beholden to those whose conduct it oversees.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0060",
+    "function": "Change and progress",
+    "form": "gain traction",
+    "meaning": "begin to attract support or momentum",
+    "example": "The proposal gained traction after the initial trial.",
+    "usage_constraint": "Not synonymous with be formally adopted.",
+    "form_index_links": [
+      "FORM-8257145714829D"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The idea began attracting substantial support.",
+      "cue": "gain traction",
+      "model_answer": "The idea began gaining traction.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0061",
+    "function": "Change and progress",
+    "form": "make great strides in",
+    "meaning": "make substantial progress in a field or activity",
+    "example": "Researchers have made great strides in developing more efficient batteries.",
+    "usage_constraint": "In + noun/-ing; implies appreciable progress.",
+    "form_index_links": [
+      "FORM-ED7C9993123649"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The team has made substantial progress in improving accessibility.",
+      "cue": "make great strides in",
+      "model_answer": "The team has made great strides in improving accessibility.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0062",
+    "function": "Change and progress",
+    "form": "give way to",
+    "meaning": "be replaced by something else",
+    "example": "Informal arrangements gradually gave way to written procedures.",
+    "usage_constraint": "Does not necessarily imply improvement.",
+    "form_index_links": [
+      "FORM-7958E714DC293C"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Printed notices were gradually replaced by online announcements.",
+      "cue": "give way to",
+      "model_answer": "Printed notices gradually gave way to online announcements.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0063",
+    "function": "Change and progress",
+    "form": "stem the decline",
+    "meaning": "check or halt a downward trend",
+    "example": "The additional services helped stem the decline in membership.",
+    "usage_constraint": "Does not mean reverse; slow is clearer for a mere reduction in decline rate.",
+    "form_index_links": [
+      "FORM-D0A9C7CD40BEF7"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The intervention stopped the decline in participation.",
+      "cue": "stem the decline",
+      "model_answer": "The intervention stemmed the decline in participation.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0064",
+    "function": "Change and progress",
+    "form": "reap the benefits of",
+    "meaning": "receive advantages resulting from earlier action",
+    "example": "Residents are beginning to reap the benefits of investment in public transit.",
+    "usage_constraint": "Often implies benefits materialize after effort or investment.",
+    "form_index_links": [
+      "FORM-64C78D3FF55496"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The team is now enjoying the advantages of its earlier training.",
+      "cue": "reap the benefits of",
+      "model_answer": "The team is now reaping the benefits of its earlier training.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0065",
+    "function": "Change and progress",
+    "form": "hold out the prospect of",
+    "meaning": "offer the possibility of a desirable future outcome",
+    "example": "The new technique holds out the prospect of more accurate diagnoses.",
+    "usage_constraint": "Does not guarantee the outcome; rather formal.",
+    "form_index_links": [
+      "FORM-1203AD2209B513"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The discovery offers the possibility of cheaper storage in the future.",
+      "cue": "hold out the prospect of",
+      "model_answer": "The discovery holds out the prospect of cheaper storage.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0066",
+    "function": "Change and progress",
+    "form": "become entrenched",
+    "meaning": "become firmly established and difficult to change",
+    "example": "Informal selection practices can become entrenched over time.",
+    "usage_constraint": "Often institutional practices, attitudes, disadvantage.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The existing habits grew increasingly difficult to change.",
+      "cue": "become entrenched",
+      "model_answer": "The existing habits became increasingly entrenched.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0067",
+    "function": "Change and progress",
+    "form": "come to be regarded as",
+    "meaning": "gradually acquire a particular reputation or interpretation",
+    "example": "The building came to be regarded as a symbol of the town's industrial heritage.",
+    "usage_constraint": "Reports perception, not objective status.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "Over time people began treating the practice as unacceptable.",
+      "cue": "come to be regarded as",
+      "model_answer": "The practice came to be regarded as unacceptable.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0068",
+    "function": "Practical constraints and everyday experience",
+    "form": "make ends meet",
+    "meaning": "have enough money to cover basic expenses",
+    "example": "She works two jobs to make ends meet.",
+    "usage_constraint": "Not synonymous with save money or thrive.",
+    "form_index_links": [
+      "FORM-7975E34478C6E1"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Many households struggle to cover their ordinary expenses.",
+      "cue": "make ends meet",
+      "model_answer": "Many households struggle to make ends meet.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0069",
+    "function": "Practical constraints and everyday experience",
+    "form": "make do with",
+    "meaning": "manage using what is available, even if it is not ideal",
+    "example": "We made do with an older projector until the replacement arrived.",
+    "usage_constraint": "Usually implies compromise or limitation.",
+    "form_index_links": [
+      "FORM-DA7F01342B5B5A"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "We managed using the equipment we already had.",
+      "cue": "make do with",
+      "model_answer": "We made do with the equipment we already had.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0070",
+    "function": "Practical constraints and everyday experience",
+    "form": "cut back on",
+    "meaning": "reduce consumption, spending or activity",
+    "example": "I've been trying to cut back on unnecessary subscriptions.",
+    "usage_constraint": "On + noun/-ing; less formal than reduce.",
+    "form_index_links": [
+      "FORM-988CD2FB7E326B"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "We are spending less on takeout.",
+      "cue": "cut back on",
+      "model_answer": "We are cutting back on takeout.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0071",
+    "function": "Practical constraints and everyday experience",
+    "form": "come in handy",
+    "meaning": "prove useful in a particular situation",
+    "example": "A small power bank comes in handy on long journeys.",
+    "usage_constraint": "Conversational; not necessarily essential.",
+    "form_index_links": [
+      "FORM-7408DC33F7032C"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The extra charger proved useful during the trip.",
+      "cue": "come in handy",
+      "model_answer": "The extra charger came in handy during the trip.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0072",
+    "function": "Practical constraints and everyday experience",
+    "form": "have little to show for",
+    "meaning": "have few tangible results after time, effort or money spent",
+    "example": "After months of meetings, the team had little to show for its work.",
+    "usage_constraint": "Critical evaluation of outcomes relative to inputs.",
+    "form_index_links": [
+      "FORM-793884343CD15F"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "They spent a lot of money but obtained few visible results.",
+      "cue": "have little to show for",
+      "model_answer": "They spent a lot of money and had little to show for it.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0073",
+    "function": "Practical constraints and everyday experience",
+    "form": "take a toll on",
+    "meaning": "cause cumulative harm or strain",
+    "example": "The unpredictable schedule took a toll on her health.",
+    "usage_constraint": "Usually adverse cumulative effect, not a single minor inconvenience.",
+    "form_index_links": [
+      "FORM-E9B3304BF82E1C"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Months of uncertainty damaged the team's morale.",
+      "cue": "take a toll on",
+      "model_answer": "Months of uncertainty took a toll on the team's morale.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0074",
+    "function": "Practical constraints and everyday experience",
+    "form": "come to terms with",
+    "meaning": "gradually accept or adjust to a difficult reality",
+    "example": "It took him time to come to terms with the change in his career plans.",
+    "usage_constraint": "Does not imply liking or forgetting the situation.",
+    "form_index_links": [
+      "FORM-6AF4A5F94F2048"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "She gradually accepted that the project would not go ahead.",
+      "cue": "come to terms with",
+      "model_answer": "She gradually came to terms with the fact that the project would not go ahead.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0075",
+    "function": "Practical constraints and everyday experience",
+    "form": "lose sight of",
+    "meaning": "forget or neglect something important while focusing elsewhere",
+    "example": "In trying to make the course more efficient, we should not lose sight of its educational purpose.",
+    "usage_constraint": "Figurative; distinct from physically lose visual contact.",
+    "form_index_links": [
+      "FORM-4A2E4FCCA7816F"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The team became so focused on metrics that it neglected its original objective.",
+      "cue": "lose sight of",
+      "model_answer": "The team became so focused on metrics that it lost sight of its original objective.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0076",
+    "function": "Practical constraints and everyday experience",
+    "form": "be under no illusion about",
+    "meaning": "fully recognize an unpleasant or challenging reality",
+    "example": "I'm under no illusion about how much work the project will require.",
+    "usage_constraint": "Commonly followed by about + noun/wh-clause; not simply know.",
+    "form_index_links": [
+      "FORM-89EBB64BC7C8F3"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "She is fully aware that the transition will be difficult.",
+      "cue": "be under no illusion about",
+      "model_answer": "She is under no illusion about how difficult the transition will be.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0077",
+    "function": "Practical constraints and everyday experience",
+    "form": "won't cut it anymore",
+    "meaning": "will no longer be adequate",
+    "example": "A generic cover letter won't cut it anymore in a competitive market.",
+    "usage_constraint": "Informal American English; use is no longer sufficient in formal prose.",
+    "form_index_links": [
+      "FORM-6D20C0B399FC3A"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The old equipment is no longer adequate for the work.",
+      "cue": "won't cut it anymore",
+      "model_answer": "The old equipment won't cut it anymore.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0078",
+    "function": "Personal response and social connection",
+    "form": "put down roots",
+    "meaning": "establish lasting ties and a settled life in a place",
+    "example": "After moving several times, she was ready to put down roots.",
+    "usage_constraint": "More enduring than settle in.",
+    "form_index_links": [
+      "FORM-A4CA276274F7FB"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "They want to establish lasting ties in the new neighborhood.",
+      "cue": "put down roots",
+      "model_answer": "They want to put down roots in the new neighborhood.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0079",
+    "function": "Personal response and social connection",
+    "form": "find one's feet",
+    "meaning": "become comfortable or competent in a new situation",
+    "example": "It took me a few weeks to find my feet at my new job.",
+    "usage_constraint": "Often about initial adjustment; natural in British and American use.",
+    "form_index_links": [
+      "FORM-854511E04681DF"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "I gradually became comfortable in the new role.",
+      "cue": "find one's feet",
+      "model_answer": "I gradually found my feet in the new role.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0080",
+    "function": "Personal response and social connection",
+    "form": "strike up a conversation",
+    "meaning": "initiate a conversation, often with someone unfamiliar",
+    "example": "He struck up a conversation with the person next to him.",
+    "usage_constraint": "Do not confuse with keep a conversation going.",
+    "form_index_links": [
+      "FORM-B1E350C1C55278"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "She began talking to a stranger while waiting for the bus.",
+      "cue": "strike up a conversation",
+      "model_answer": "She struck up a conversation with a stranger while waiting for the bus.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0081",
+    "function": "Personal response and social connection",
+    "form": "give someone the benefit of the doubt",
+    "meaning": "interpret someone's actions favorably when evidence is uncertain",
+    "example": "I gave her the benefit of the doubt and assumed the delay was accidental.",
+    "usage_constraint": "Not unconditional trust; allow for a favorable interpretation.",
+    "form_index_links": [
+      "FORM-CA7198A2B037F1"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "I decided not to assume that his mistake was deliberate.",
+      "cue": "give someone the benefit of the doubt",
+      "model_answer": "I gave him the benefit of the doubt and decided not to assume the mistake was deliberate.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0082",
+    "function": "Personal response and social connection",
+    "form": "a sense of belonging",
+    "meaning": "a feeling of being accepted and connected to a group or place",
+    "example": "Shared routines can foster a sense of belonging among newcomers.",
+    "usage_constraint": "Not equivalent to formal membership.",
+    "form_index_links": [
+      "FORM-EB48D8E9F3F1AA"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The club helped me feel accepted as part of a community.",
+      "cue": "a sense of belonging",
+      "model_answer": "The club helped foster a sense of belonging.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0083",
+    "function": "Personal response and social connection",
+    "form": "strike a chord with",
+    "meaning": "resonate emotionally or intellectually with someone",
+    "example": "The essay struck a chord with readers who had recently changed careers.",
+    "usage_constraint": "Not merely attract attention; suggests recognition or connection.",
+    "form_index_links": [
+      "FORM-504DE4811B318D"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The story resonated with people who had faced similar difficulties.",
+      "cue": "strike a chord with",
+      "model_answer": "The story struck a chord with people who had faced similar difficulties.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0084",
+    "function": "Personal response and social connection",
+    "form": "have mixed feelings about",
+    "meaning": "experience conflicting attitudes or emotions toward something",
+    "example": "I have mixed feelings about turning a hobby into a business.",
+    "usage_constraint": "Does not simply mean lack information.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "I'm both excited and apprehensive about moving abroad.",
+      "cue": "have mixed feelings about",
+      "model_answer": "I have mixed feelings about moving abroad.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0085",
+    "function": "Personal response and social connection",
+    "form": "be drawn to",
+    "meaning": "feel attracted to something or someone",
+    "example": "I've always been drawn to quiet, character-driven stories.",
+    "usage_constraint": "To + noun/-ing; often describes inclination, not a definite choice.",
+    "form_index_links": [
+      "FORM-C243724B59FAFD"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "I naturally gravitate toward books with complex characters.",
+      "cue": "be drawn to",
+      "model_answer": "I'm drawn to books with complex characters.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0086",
+    "function": "Personal response and social connection",
+    "form": "have a soft spot for",
+    "meaning": "feel particular affection for something",
+    "example": "I've always had a soft spot for neighborhood bookstores.",
+    "usage_constraint": "Conversational, affectionate, not necessarily a considered preference.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "I'm especially fond of old animated films.",
+      "cue": "have a soft spot for",
+      "model_answer": "I have a soft spot for old animated films.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0087",
+    "function": "Personal response and social connection",
+    "form": "put things into perspective",
+    "meaning": "view a situation in a broader or more balanced context",
+    "example": "Talking to someone who had faced similar setbacks helped me put things into perspective.",
+    "usage_constraint": "Not necessarily minimize the problem.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The experience helped me see the setback in a broader context.",
+      "cue": "put things into perspective",
+      "model_answer": "The experience helped me put things into perspective.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0088",
+    "function": "Argument and contrast",
+    "form": "be at odds with",
+    "meaning": "be in conflict or inconsistent with something",
+    "example": "The proposed restrictions are at odds with the stated goal of greater participation.",
+    "usage_constraint": "At odds with signals tension or inconsistency, not simply difference.",
+    "form_index_links": [
+      "FORM-79A4D92BFCA23F"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The new requirements conflict with the institution's stated commitments.",
+      "cue": "be at odds with",
+      "model_answer": "The new requirements are at odds with the institution's stated commitments.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0089",
+    "function": "Argument and contrast",
+    "form": "be compatible with",
+    "meaning": "be capable of coexisting without contradiction",
+    "example": "A demanding career can be compatible with a fulfilling personal life.",
+    "usage_constraint": "Does not imply one promotes the other.",
+    "form_index_links": [
+      "FORM-EF244D11E58691"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The two objectives can coexist without conflict.",
+      "cue": "be compatible with",
+      "model_answer": "The two objectives are compatible with each other.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0090",
+    "function": "Argument and contrast",
+    "form": "complement rather than supplant",
+    "meaning": "add to rather than replace something",
+    "example": "Digital resources can complement rather than supplant classroom instruction.",
+    "usage_constraint": "Complement means enhance or complete; compliment means praise.",
+    "form_index_links": [
+      "FORM-AF9EFC11449F0D"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The new tool should add to existing services instead of replacing them.",
+      "cue": "complement rather than supplant",
+      "model_answer": "The new tool should complement rather than supplant existing services.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0091",
+    "function": "Argument and contrast",
+    "form": "be confined to",
+    "meaning": "be restricted to a defined scope",
+    "example": "The effects were confined to the regions included in the trial.",
+    "usage_constraint": "Stronger than mainly observed in.",
+    "form_index_links": [
+      "FORM-29C38CCC12E724"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The change affected only the first stage of the process.",
+      "cue": "be confined to",
+      "model_answer": "The change was confined to the first stage of the process.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0092",
+    "function": "Argument and contrast",
+    "form": "be a case in point",
+    "meaning": "be a particularly relevant example of a stated general idea",
+    "example": "Effective conservation sometimes requires sustained community participation. The restoration project is a case in point.",
+    "usage_constraint": "Needs an antecedent claim; not merely a random example.",
+    "form_index_links": [
+      "FORM-B527D8A243666E"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "This example illustrates the preceding observation especially well.",
+      "cue": "be a case in point",
+      "model_answer": "This example is a case in point.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0093",
+    "function": "Argument and contrast",
+    "form": "by no means",
+    "meaning": "emphatically not; not at all",
+    "example": "A high salary is by no means a guarantee of job satisfaction.",
+    "usage_constraint": "Not equivalent to not necessarily, which is weaker.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The result is definitely not conclusive.",
+      "cue": "by no means",
+      "model_answer": "The result is by no means conclusive.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0094",
+    "function": "Argument and contrast",
+    "form": "not in itself",
+    "meaning": "not on its own sufficient to establish something",
+    "example": "The presence of a library does not in itself ensure that residents use it.",
+    "usage_constraint": "Separates one factor from sufficient evidence or condition.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "Having a qualification alone does not establish competence.",
+      "cue": "not in itself",
+      "model_answer": "Having a qualification does not in itself establish competence.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0095",
+    "function": "Argument and contrast",
+    "form": "only insofar as",
+    "meaning": "only to the extent or in the respect that something is true",
+    "example": "The two projects are comparable only insofar as they pursue similar objectives.",
+    "usage_constraint": "Restricts scope; may be stronger than in part.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The comparison is valid only in the respects in which the circumstances are alike.",
+      "cue": "only insofar as",
+      "model_answer": "The comparison is valid only insofar as the circumstances are alike.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0096",
+    "function": "Argument and contrast",
+    "form": "to the extent that",
+    "meaning": "in the degree or circumstances in which something holds",
+    "example": "The intervention is useful to the extent that it addresses the actual barrier.",
+    "usage_constraint": "Do not equate with because in every use; can qualify extent.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The usefulness of the advice depends on how closely it fits the situation.",
+      "cue": "to the extent that",
+      "model_answer": "The advice is useful to the extent that it fits the situation.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0097",
+    "function": "Argument and contrast",
+    "form": "for all",
+    "meaning": "despite a considerable or notable quality",
+    "example": "For all its sophistication, the system remains difficult to use.",
+    "usage_constraint": "Concessive for all + noun phrase; not ordinary quantification.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "Despite its remarkable precision, the instrument has important limitations.",
+      "cue": "for all",
+      "model_answer": "For all its remarkable precision, the instrument has important limitations.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0098",
+    "function": "Collocation and complementation",
+    "form": "devote resources to",
+    "meaning": "allocate available resources to a purpose or activity",
+    "example": "The organization devotes substantial resources to training new staff.",
+    "usage_constraint": "To + noun/-ing, not bare infinitive in this frame.",
+    "form_index_links": [
+      "FORM-B1898535E67F74"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The organization allocates money and staff time to improving safety.",
+      "cue": "devote resources to",
+      "model_answer": "The organization devotes resources to improving safety.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0099",
+    "function": "Collocation and complementation",
+    "form": "lend itself to",
+    "meaning": "be naturally suitable for a particular use or treatment",
+    "example": "The material lends itself to visual explanation.",
+    "usage_constraint": "To + noun/-ing; suitability rather than necessity.",
+    "form_index_links": [
+      "FORM-888705EAFAFD17"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "This topic is particularly suitable for illustrating with diagrams.",
+      "cue": "lend itself to",
+      "model_answer": "This topic lends itself to illustration with diagrams.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0100",
+    "function": "Collocation and complementation",
+    "form": "be amenable to",
+    "meaning": "be suitable for a process or procedure",
+    "example": "The problem is amenable to a relatively simple statistical analysis.",
+    "usage_constraint": "To + noun/-ing; this sense concerns a problem or process. See the separate receptive-to-a-proposal sense.",
+    "form_index_links": [
+      "FORM-BD9EAB60C0B670"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The issue can be addressed through mediation.",
+      "cue": "be amenable to",
+      "model_answer": "The issue is amenable to mediation.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0101",
+    "function": "Collocation and complementation",
+    "form": "be proportionate to",
+    "meaning": "correspond appropriately to the extent of something",
+    "example": "The penalty should be proportionate to the severity of the offense.",
+    "usage_constraint": "Often fairness or degree; not necessarily exact numerical ratio.",
+    "form_index_links": [
+      "FORM-9E366B96A1E68B"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The response should correspond to the seriousness of the risk.",
+      "cue": "be proportionate to",
+      "model_answer": "The response should be proportionate to the seriousness of the risk.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0102",
+    "function": "Collocation and complementation",
+    "form": "encroach on",
+    "meaning": "gradually intrude upon an area, right or resource",
+    "example": "Administrative demands can encroach on time reserved for research.",
+    "usage_constraint": "Often gradual and unwelcome; on/upon.",
+    "form_index_links": [
+      "FORM-E4F08262C5116C"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The new development is gradually intruding on protected land.",
+      "cue": "encroach on",
+      "model_answer": "The new development is encroaching on protected land.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0103",
+    "function": "Collocation and complementation",
+    "form": "do justice to",
+    "meaning": "represent or treat something adequately or fairly",
+    "example": "A short summary cannot do justice to the complexity of the argument.",
+    "usage_constraint": "To + noun; not necessarily related to courts.",
+    "form_index_links": [
+      "FORM-22FA0306DDE467"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "A film adaptation may fail to represent the novel's richness adequately.",
+      "cue": "do justice to",
+      "model_answer": "A film adaptation may fail to do justice to the novel's richness.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0104",
+    "function": "Collocation and complementation",
+    "form": "be exposed to",
+    "meaning": "come into contact with a substance, influence or experience",
+    "example": "Students benefit from being exposed to a variety of writing styles.",
+    "usage_constraint": "Neutral exposure can be beneficial or harmful; not necessarily adverse.",
+    "form_index_links": [
+      "FORM-0640312969A720"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The trainees encounter a range of professional situations.",
+      "cue": "be exposed to",
+      "model_answer": "The trainees are exposed to a range of professional situations.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0105",
+    "function": "Collocation and complementation",
+    "form": "be implicated in",
+    "meaning": "be involved in or connected to an adverse action or process",
+    "example": "The audit found that several procedural weaknesses were implicated in the failure.",
+    "usage_constraint": "Often adverse; not automatically proven responsible.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The investigation connected the faulty procedure to the incident.",
+      "cue": "be implicated in",
+      "model_answer": "The investigation found that the faulty procedure was implicated in the incident.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0106",
+    "function": "Description, degree and precision",
+    "form": "a pronounced disparity",
+    "meaning": "a clearly marked difference between groups",
+    "example": "There is a pronounced disparity in access to specialist care.",
+    "usage_constraint": "Pronounced stresses conspicuous degree; not necessarily a statistical result.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "There is a clearly noticeable gap in educational access.",
+      "cue": "a pronounced disparity",
+      "model_answer": "There is a pronounced disparity in educational access.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0107",
+    "function": "Description, degree and precision",
+    "form": "a substantial improvement",
+    "meaning": "a considerable improvement in size or extent",
+    "example": "The new process produced a substantial improvement in reliability.",
+    "usage_constraint": "Substantial denotes magnitude, not statistical significance.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The project considerably improved the quality of the service.",
+      "cue": "a substantial improvement",
+      "model_answer": "The project produced a substantial improvement in the quality of the service.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0108",
+    "function": "Description, degree and precision",
+    "form": "a marginal benefit",
+    "meaning": "a small advantage in ordinary usage",
+    "example": "The second intervention offered only a marginal benefit in this comparison.",
+    "usage_constraint": "In economics, marginal benefit is incremental benefit, not necessarily small. See the separate economics sense.",
+    "form_index_links": [
+      "FORM-28AB164CFE8867"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The second adjustment brought only a very small improvement.",
+      "cue": "a marginal benefit",
+      "model_answer": "The second adjustment offered only a marginal benefit.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0109",
+    "function": "Description, degree and precision",
+    "form": "a plausible explanation",
+    "meaning": "an explanation that is reasonably believable",
+    "example": "Differences in prior experience offer a plausible explanation for the result.",
+    "usage_constraint": "Plausible does not mean probable or established.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The suggested mechanism seems reasonably believable.",
+      "cue": "a plausible explanation",
+      "model_answer": "The suggested mechanism offers a plausible explanation.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0110",
+    "function": "Description, degree and precision",
+    "form": "compelling evidence",
+    "meaning": "evidence that strongly supports a conclusion",
+    "example": "The repeated measurements provide compelling evidence of a genuine change.",
+    "usage_constraint": "Stronger than suggestive evidence; not automatically conclusive.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The observations provide very strong support for the proposed relationship.",
+      "cue": "compelling evidence",
+      "model_answer": "The observations provide compelling evidence of the proposed relationship.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0111",
+    "function": "Description, degree and precision",
+    "form": "a tentative conclusion",
+    "meaning": "a provisional conclusion that may be revised",
+    "example": "The investigators reached a tentative conclusion after the first interviews.",
+    "usage_constraint": "Tentative marks provisional status; not necessarily weakly argued.",
+    "form_index_links": [
+      "FORM-2F2E8CF9B49DF6"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The researchers reached a provisional conclusion that may be revised.",
+      "cue": "a tentative conclusion",
+      "model_answer": "The researchers reached a tentative conclusion.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0112",
+    "function": "Description, degree and precision",
+    "form": "deeply entrenched",
+    "meaning": "firmly established and difficult to change",
+    "example": "Deeply entrenched attitudes may survive formal institutional reform.",
+    "usage_constraint": "Typical with attitudes, practices, inequalities; avoid multiplying intensifiers.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The existing prejudices have become very firmly established.",
+      "cue": "deeply entrenched",
+      "model_answer": "The existing prejudices are deeply entrenched.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0113",
+    "function": "Description, degree and precision",
+    "form": "readily available",
+    "meaning": "easy to obtain or access",
+    "example": "Reliable data on local conditions are not readily available.",
+    "usage_constraint": "Readily concerns ease or immediacy, not merely existence.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "Suitable equipment can be obtained without difficulty.",
+      "cue": "readily available",
+      "model_answer": "Suitable equipment is readily available.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0114",
+    "function": "Description, degree and precision",
+    "form": "broadly comparable",
+    "meaning": "similar in relevant respects despite differences",
+    "example": "The two samples are broadly comparable in age and educational background.",
+    "usage_constraint": "Specify dimensions; comparable does not mean identical.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The two sets of figures are generally comparable in scale.",
+      "cue": "broadly comparable",
+      "model_answer": "The two sets of figures are broadly comparable in scale.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0115",
+    "function": "Description, degree and precision",
+    "form": "undue emphasis",
+    "meaning": "more emphasis than is justified",
+    "example": "The ranking system places undue emphasis on publication counts.",
+    "usage_constraint": "Undue conveys a negative evaluative judgment, not just considerable.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The assessment gives more weight to speed than is justified.",
+      "cue": "undue emphasis",
+      "model_answer": "The assessment places undue emphasis on speed.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0116",
+    "function": "More analytical and everyday expressions",
+    "form": "be a prerequisite for",
+    "meaning": "be a necessary prior condition for something",
+    "example": "Reliable electricity is a prerequisite for running the equipment.",
+    "usage_constraint": "Necessary does not mean sufficient.",
+    "form_index_links": [
+      "FORM-37DC1B1372580B",
+      "FORM-D32A9C80245FC6"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "A basic knowledge of statistics is required before taking the course.",
+      "cue": "be a prerequisite for",
+      "model_answer": "A basic knowledge of statistics is a prerequisite for taking the course.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0117",
+    "function": "More analytical and everyday expressions",
+    "form": "a conflict of interest",
+    "meaning": "a situation in which competing interests could impair impartial judgment",
+    "example": "A reviewer who owns shares in the company faces a conflict of interest.",
+    "usage_constraint": "A conflict creates a risk; does not establish misconduct.",
+    "form_index_links": [
+      "FORM-6C88C5BE0ACD88"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The evaluator has a financial interest that could undermine impartiality.",
+      "cue": "a conflict of interest",
+      "model_answer": "The evaluator has a conflict of interest.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0118",
+    "function": "More analytical and everyday expressions",
+    "form": "an opportunity cost",
+    "meaning": "the value of the best forgone alternative",
+    "example": "Attending the evening class has an opportunity cost if it displaces paid work.",
+    "usage_constraint": "Not simply the cash price; compare feasible alternatives.",
+    "form_index_links": [
+      "FORM-D25222EBF10E40"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Using the room for storage means forgoing its best alternative use as a classroom.",
+      "cue": "an opportunity cost",
+      "model_answer": "Using the room for storage entails an opportunity cost if its best alternative use is as a classroom.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0119",
+    "function": "More analytical and everyday expressions",
+    "form": "be a foregone conclusion",
+    "meaning": "be an outcome regarded as virtually certain in advance",
+    "example": "The outcome of the vote is not a foregone conclusion.",
+    "usage_constraint": "Do not confuse with a distant prospect or a necessary result.",
+    "form_index_links": [
+      "FORM-44FEEFD945B7F9"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The result was regarded as almost certain before the event.",
+      "cue": "be a foregone conclusion",
+      "model_answer": "The result was regarded as a foregone conclusion.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0120",
+    "function": "More analytical and everyday expressions",
+    "form": "be a far more distant prospect",
+    "meaning": "be much further away in time",
+    "example": "A comprehensive redesign remains a far more distant prospect.",
+    "usage_constraint": "Prospect can also indicate likelihood; distant here marks timing in context.",
+    "form_index_links": [
+      "FORM-5CCCD3FCEBF3A1"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Full implementation is expected much later than the preliminary trial.",
+      "cue": "be a far more distant prospect",
+      "model_answer": "Full implementation is a far more distant prospect than the preliminary trial.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0121",
+    "function": "More analytical and everyday expressions",
+    "form": "be a step in the right direction",
+    "meaning": "represent some progress toward a desired objective",
+    "example": "The new guidelines are a step in the right direction, though implementation remains uneven.",
+    "usage_constraint": "Positive but limited evaluation.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The reform represents partial progress toward the desired goal.",
+      "cue": "be a step in the right direction",
+      "model_answer": "The reform is a step in the right direction.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0122",
+    "function": "More analytical and everyday expressions",
+    "form": "go some way toward",
+    "meaning": "contribute partially to achieving a goal",
+    "example": "Flexible opening hours would go some way toward improving access.",
+    "usage_constraint": "Toward + noun/-ing; does not promise completion.",
+    "form_index_links": [
+      "FORM-A01CA4DF28A2C0"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The initiative would partly address the shortage of affordable housing.",
+      "cue": "go some way toward",
+      "model_answer": "The initiative would go some way toward addressing the shortage of affordable housing.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0123",
+    "function": "More analytical and everyday expressions",
+    "form": "have the virtue of",
+    "meaning": "possess a particular positive quality or advantage",
+    "example": "The simpler procedure has the virtue of being easy to explain.",
+    "usage_constraint": "Often a concession about one advantage rather than endorsement of the whole.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "One advantage of the proposal is that it can be implemented quickly.",
+      "cue": "have the virtue of",
+      "model_answer": "The proposal has the virtue of being quick to implement.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0124",
+    "function": "More analytical and everyday expressions",
+    "form": "a sense of continuity",
+    "meaning": "a feeling or impression of connection over time",
+    "example": "Retaining familiar buildings gives the neighborhood a sense of continuity.",
+    "usage_constraint": "Not the same as stability or lack of change.",
+    "form_index_links": [
+      "FORM-3C63A968B8EC60"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The tradition helps families feel connected to their past.",
+      "cue": "a sense of continuity",
+      "model_answer": "The tradition gives families a sense of continuity with their past.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0125",
+    "function": "More analytical and everyday expressions",
+    "form": "get one's foot in the door",
+    "meaning": "gain an initial opportunity to enter a field",
+    "example": "A small freelance assignment helped her get her foot in the door.",
+    "usage_constraint": "Conversational; entry does not ensure advancement.",
+    "form_index_links": [
+      "FORM-E2F3C5B0708B6A"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The placement helped him gain an initial opportunity in the industry.",
+      "cue": "get one's foot in the door",
+      "model_answer": "The placement helped him get his foot in the door.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0126",
+    "function": "Conversational precision and personal choices",
+    "form": "be on the fence about",
+    "meaning": "remain undecided between alternatives",
+    "example": "I'm still on the fence about taking the intensive course.",
+    "usage_constraint": "Informal; implies unresolved decision rather than opposition.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "I'm undecided about whether to buy the more expensive version.",
+      "cue": "be on the fence about",
+      "model_answer": "I'm still on the fence about buying the more expensive version.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0127",
+    "function": "Conversational precision and personal choices",
+    "form": "have second thoughts about",
+    "meaning": "begin reconsidering a decision or intention",
+    "example": "I started having second thoughts about moving when I saw the rent.",
+    "usage_constraint": "Suggests reconsideration, not initial indecision.",
+    "form_index_links": [
+      "FORM-C1E4FCDD2D13F8"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "After seeing the schedule, she began to reconsider enrolling.",
+      "cue": "have second thoughts about",
+      "model_answer": "After seeing the schedule, she started having second thoughts about enrolling.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0128",
+    "function": "Conversational precision and personal choices",
+    "form": "be inclined to",
+    "meaning": "tend or feel disposed to do something",
+    "example": "I'd be inclined to choose the quieter neighborhood.",
+    "usage_constraint": "More tentative than intend or decide.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "Given the choice, I would probably keep the original arrangement.",
+      "cue": "be inclined to",
+      "model_answer": "Given the choice, I'd be inclined to keep the original arrangement.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0129",
+    "function": "Conversational precision and personal choices",
+    "form": "I could see myself",
+    "meaning": "imagine oneself plausibly doing or being something",
+    "example": "I could see myself teaching a few small classes from home.",
+    "usage_constraint": "Normally followed by -ing or a complement describing a possible state; not a firm plan.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "I can imagine living there permanently.",
+      "cue": "I could see myself",
+      "model_answer": "I could see myself living there permanently.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0130",
+    "function": "Conversational precision and personal choices",
+    "form": "settle for",
+    "meaning": "accept an option that is less desirable than hoped",
+    "example": "I didn't want to settle for a course that wasn't a good fit.",
+    "usage_constraint": "Different from settle on, which means choose after consideration.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "We accepted a less convenient location because the preferred one was unavailable.",
+      "cue": "settle for",
+      "model_answer": "We settled for a less convenient location.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0131",
+    "function": "Conversational precision and personal choices",
+    "form": "settle on",
+    "meaning": "make a choice after considering alternatives",
+    "example": "We eventually settled on a simple layout.",
+    "usage_constraint": "Does not imply an inferior compromise.",
+    "form_index_links": [
+      "FORM-A6BB5B2BA95CED"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "After comparing several options, we chose the smaller room.",
+      "cue": "settle on",
+      "model_answer": "After comparing several options, we settled on the smaller room.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0132",
+    "function": "Conversational precision and personal choices",
+    "form": "be worth the effort",
+    "meaning": "justify the effort required",
+    "example": "Learning the shortcuts takes time, but it's worth the effort.",
+    "usage_constraint": "Worth + noun/-ing; not worth to do.",
+    "form_index_links": [
+      "FORM-56230A76D9ACED"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The results justify the time and work involved.",
+      "cue": "be worth the effort",
+      "model_answer": "The results are worth the effort.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0133",
+    "function": "Conversational precision and personal choices",
+    "form": "be taken aback by",
+    "meaning": "be surprised or disconcerted by something",
+    "example": "I was taken aback by how expensive the meal was.",
+    "usage_constraint": "Often unexpected or unsettling; not necessarily offended.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The sudden change in price surprised me.",
+      "cue": "be taken aback by",
+      "model_answer": "I was taken aback by the sudden change in price.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0134",
+    "function": "Conversational precision and personal choices",
+    "form": "get carried away",
+    "meaning": "become excessively enthusiastic or involved",
+    "example": "I got carried away with the design and spent more time on it than I'd planned.",
+    "usage_constraint": "Often mild self-criticism; not simply be excited.",
+    "form_index_links": [
+      "FORM-144F9E86303A87"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "I became so enthusiastic that I went beyond my budget.",
+      "cue": "get carried away",
+      "model_answer": "I got carried away and went beyond my budget.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0135",
+    "function": "Conversational precision and personal choices",
+    "form": "be set in one's ways",
+    "meaning": "be accustomed to established habits and reluctant to change",
+    "example": "My grandfather is fairly set in his ways when it comes to cooking.",
+    "usage_constraint": "Can sound critical; avoid using it simply for a preference.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "He is reluctant to change his established routines.",
+      "cue": "be set in one's ways",
+      "model_answer": "He's rather set in his ways.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0136",
+    "function": "Interaction and reflective expression",
+    "form": "get one's point across",
+    "meaning": "communicate the intended idea successfully",
+    "example": "A simple diagram helped me get my point across.",
+    "usage_constraint": "Focuses on successful communication, not agreement.",
+    "form_index_links": [
+      "FORM-7937640188BBE6"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "She managed to communicate her main idea clearly.",
+      "cue": "get one's point across",
+      "model_answer": "She managed to get her point across.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0137",
+    "function": "Interaction and reflective expression",
+    "form": "talk past each other",
+    "meaning": "fail to engage with one another's actual points",
+    "example": "They were talking past each other because they meant different things by fairness.",
+    "usage_constraint": "Not merely disagree; each addresses a different issue.",
+    "form_index_links": [
+      "FORM-D7E719BB534E48"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "They responded to different arguments without addressing the other's concern.",
+      "cue": "talk past each other",
+      "model_answer": "They were talking past each other.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0138",
+    "function": "Interaction and reflective expression",
+    "form": "put one's finger on",
+    "meaning": "identify precisely what something is",
+    "example": "Something about the explanation bothered me, but I couldn't put my finger on it.",
+    "usage_constraint": "Often negative or interrogative; conversational.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "I couldn't identify exactly why the ending felt wrong.",
+      "cue": "put one's finger on",
+      "model_answer": "I couldn't quite put my finger on why the ending felt wrong.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0139",
+    "function": "Interaction and reflective expression",
+    "form": "read too much into",
+    "meaning": "interpret something as more significant than evidence warrants",
+    "example": "I may have read too much into her brief reply.",
+    "usage_constraint": "Not the same as read between the lines, which can be justified.",
+    "form_index_links": [
+      "FORM-2964291B8955A9"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "He interpreted the delay as more significant than the evidence warranted.",
+      "cue": "read too much into",
+      "model_answer": "He read too much into the delay.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0140",
+    "function": "Interaction and reflective expression",
+    "form": "clear up a misunderstanding",
+    "meaning": "resolve an incorrect interpretation between people",
+    "example": "A brief conversation cleared up the misunderstanding.",
+    "usage_constraint": "Clear up can also resolve confusion; not necessarily settle a disagreement.",
+    "form_index_links": [
+      "FORM-C425562ADD8ED3"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "They explained what they meant and resolved the mistaken interpretation.",
+      "cue": "clear up a misunderstanding",
+      "model_answer": "They cleared up the misunderstanding.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0141",
+    "function": "Interaction and reflective expression",
+    "form": "come across as",
+    "meaning": "give a particular impression",
+    "example": "His email came across as rather abrupt.",
+    "usage_constraint": "Describes perception, not necessarily intention.",
+    "form_index_links": [
+      "FORM-13209961785144"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The presenter gave the impression of being unusually confident.",
+      "cue": "come across as",
+      "model_answer": "The presenter came across as unusually confident.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0142",
+    "function": "Interaction and reflective expression",
+    "form": "open up to",
+    "meaning": "begin sharing feelings or personal thoughts with someone",
+    "example": "It took her time to open up to her new colleagues.",
+    "usage_constraint": "Personal openness, not merely disclose a fact.",
+    "form_index_links": [
+      "FORM-A49E21F60872FA"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "He gradually felt comfortable sharing his worries with his friend.",
+      "cue": "open up to",
+      "model_answer": "He gradually opened up to his friend.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0143",
+    "function": "Interaction and reflective expression",
+    "form": "take something in stride",
+    "meaning": "deal calmly with a difficulty or unexpected development",
+    "example": "She took the cancellation in stride and made other plans.",
+    "usage_constraint": "US idiom; not imply no disappointment.",
+    "form_index_links": [
+      "FORM-0C207E1FD1FA04"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "He dealt calmly with the unexpected criticism.",
+      "cue": "take something in stride",
+      "model_answer": "He took the unexpected criticism in stride.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0144",
+    "function": "Interaction and reflective expression",
+    "form": "be caught off guard",
+    "meaning": "be surprised and unprepared",
+    "example": "I was caught off guard by the follow-up question.",
+    "usage_constraint": "Does not necessarily imply fear.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The announcement surprised her before she could prepare.",
+      "cue": "be caught off guard",
+      "model_answer": "The announcement caught her off guard.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0145",
+    "function": "Interaction and reflective expression",
+    "form": "with the benefit of hindsight",
+    "meaning": "using knowledge acquired after an event",
+    "example": "With the benefit of hindsight, I would have asked for clearer instructions.",
+    "usage_constraint": "Avoid judging a past decision solely by information unavailable then.",
+    "form_index_links": [
+      "FORM-41E9D0BA8800B7"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Knowing what I learned afterward, I would make a different choice.",
+      "cue": "with the benefit of hindsight",
+      "model_answer": "With the benefit of hindsight, I would make a different choice.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0146",
+    "function": "Description and emotional nuance",
+    "form": "be steeped in",
+    "meaning": "be thoroughly imbued with or strongly shaped by something",
+    "example": "The old district is steeped in local history.",
+    "usage_constraint": "Often history, tradition, culture; not a synonym for simply contain.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The town's architecture reflects centuries of local tradition.",
+      "cue": "be steeped in",
+      "model_answer": "The town's architecture is steeped in local tradition.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0147",
+    "function": "Description and emotional nuance",
+    "form": "fall into disrepair",
+    "meaning": "deteriorate through insufficient care or maintenance",
+    "example": "Several historic houses fell into disrepair after their owners moved away.",
+    "usage_constraint": "Disrepair concerns physical condition, not necessarily demolition.",
+    "form_index_links": [
+      "FORM-EC09331F8E4932"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The station deteriorated because maintenance was neglected.",
+      "cue": "fall into disrepair",
+      "model_answer": "The station fell into disrepair.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0148",
+    "function": "Description and emotional nuance",
+    "form": "understated elegance",
+    "meaning": "refined beauty expressed without conspicuous display",
+    "example": "The room has an understated elegance, with simple furniture and soft lighting.",
+    "usage_constraint": "Understated is restrained, not unremarkable.",
+    "form_index_links": [
+      "FORM-352757D64EEE7E"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The design is refined without being showy.",
+      "cue": "understated elegance",
+      "model_answer": "The design has an understated elegance.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0149",
+    "function": "Description and emotional nuance",
+    "form": "evocative imagery",
+    "meaning": "imagery that vividly brings experiences, scenes or feelings to mind",
+    "example": "The opening chapter uses evocative imagery to convey the isolation of winter.",
+    "usage_constraint": "Does not require literal visual description; can evoke other senses.",
+    "form_index_links": [
+      "FORM-FC9E543BA9F65F"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The writer's descriptions vividly bring the landscape to mind.",
+      "cue": "evocative imagery",
+      "model_answer": "The writer uses evocative imagery to bring the landscape to mind.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0150",
+    "function": "Description and emotional nuance",
+    "form": "linger in one's mind",
+    "meaning": "remain in memory or thought after an experience",
+    "example": "The final scene lingered in my mind long after the film ended.",
+    "usage_constraint": "Not necessarily a conscious decision to remember.",
+    "form_index_links": [
+      "FORM-8AD6E8E4DF250E"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The melody remained in my thoughts for days.",
+      "cue": "linger in one's mind",
+      "model_answer": "The melody lingered in my mind for days.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0151",
+    "function": "Description and emotional nuance",
+    "form": "evoke a sense of nostalgia",
+    "meaning": "bring about a sentimental longing for the past",
+    "example": "The old photographs evoke a sense of nostalgia.",
+    "usage_constraint": "Nostalgia can be bittersweet; not any memory of the past.",
+    "form_index_links": [
+      "FORM-5C3C6479CB866F"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The familiar tune brought back a longing for earlier years.",
+      "cue": "evoke a sense of nostalgia",
+      "model_answer": "The familiar tune evoked a sense of nostalgia.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0152",
+    "function": "Description and emotional nuance",
+    "form": "stand the test of time",
+    "meaning": "remain effective, relevant or valued despite the passage of time",
+    "example": "The novel's central themes have stood the test of time.",
+    "usage_constraint": "Implies evidence of durability or sustained relevance, not merely age.",
+    "form_index_links": [
+      "FORM-7BAEBA13B6B143"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The design remains useful decades later.",
+      "cue": "stand the test of time",
+      "model_answer": "The design has stood the test of time.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0153",
+    "function": "Description and emotional nuance",
+    "form": "marry form and function",
+    "meaning": "combine attractive or appropriate design with practical usefulness",
+    "example": "The chair marries form and function without sacrificing comfort.",
+    "usage_constraint": "Does not imply both qualities are identical.",
+    "form_index_links": [
+      "FORM-57A245D1A70D07"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The building combines visual appeal with practical design.",
+      "cue": "marry form and function",
+      "model_answer": "The building marries form and function.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0154",
+    "function": "Description and emotional nuance",
+    "form": "be a labor of love",
+    "meaning": "be work undertaken principally out of enjoyment or dedication",
+    "example": "Restoring the photographs was a labor of love for her.",
+    "usage_constraint": "Can involve substantial effort or payment; emphasizes motivation.",
+    "form_index_links": [
+      "FORM-98D0CE1F68FF85"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "He devoted himself to the project primarily because he cared deeply about it.",
+      "cue": "be a labor of love",
+      "model_answer": "The project was a labor of love for him.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0155",
+    "function": "Description and emotional nuance",
+    "form": "be painstaking",
+    "meaning": "require or display careful sustained effort",
+    "example": "The restoration involved painstaking work on the original woodwork.",
+    "usage_constraint": "Painstaking implies care, not just time or suffering.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The transcription required meticulous and sustained effort.",
+      "cue": "be painstaking",
+      "model_answer": "The transcription required painstaking work.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0156",
+    "function": "Degrees of certainty and assessment",
+    "form": "be far from",
+    "meaning": "not nearly meet a stated description",
+    "example": "The problem is far from resolved.",
+    "usage_constraint": "Stronger than not yet in many contexts.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The work is nowhere near complete.",
+      "cue": "be far from",
+      "model_answer": "The work is far from complete.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0157",
+    "function": "Degrees of certainty and assessment",
+    "form": "be largely attributable to",
+    "meaning": "be caused predominantly by a stated factor",
+    "example": "The reduction was largely attributable to lower energy consumption.",
+    "usage_constraint": "Largely indicates a main contribution, not exclusive causation.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "Most of the improvement resulted from shorter delays.",
+      "cue": "be largely attributable to",
+      "model_answer": "The improvement was largely attributable to shorter delays.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0158",
+    "function": "Degrees of certainty and assessment",
+    "form": "be broadly consistent with",
+    "meaning": "agree in general with another account or finding",
+    "example": "The interview findings are broadly consistent with the survey results.",
+    "usage_constraint": "Allows differences; does not claim identity.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The two sets of results generally agree despite some differences.",
+      "cue": "be broadly consistent with",
+      "model_answer": "The two sets of results are broadly consistent with each other.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0159",
+    "function": "Degrees of certainty and assessment",
+    "form": "be highly unlikely",
+    "meaning": "have a very low probability",
+    "example": "It is highly unlikely that all the applicants will accept the offer.",
+    "usage_constraint": "Probability judgment, not impossibility.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "There is very little chance of meeting the target this month.",
+      "cue": "be highly unlikely",
+      "model_answer": "It is highly unlikely that we will meet the target this month.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0160",
+    "function": "Degrees of certainty and assessment",
+    "form": "be inherently limited",
+    "meaning": "have a limitation arising from the nature of something",
+    "example": "A single cross-sectional survey is inherently limited as a tool for establishing temporal order.",
+    "usage_constraint": "Use only when limitation follows from the method or object itself.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The method has limitations arising from its design.",
+      "cue": "be inherently limited",
+      "model_answer": "The method is inherently limited by its design.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0161",
+    "function": "Degrees of certainty and assessment",
+    "form": "be closely intertwined with",
+    "meaning": "be closely connected in ways difficult to separate",
+    "example": "Housing policy is closely intertwined with transportation planning.",
+    "usage_constraint": "Does not specify a single causal direction.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The two issues are closely connected and difficult to separate.",
+      "cue": "be closely intertwined with",
+      "model_answer": "The two issues are closely intertwined.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0162",
+    "function": "Degrees of certainty and assessment",
+    "form": "be disproportionately large",
+    "meaning": "be larger relative to a relevant baseline than expected",
+    "example": "The administrative costs are disproportionately large relative to the grant.",
+    "usage_constraint": "Specify comparison or baseline.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The cost takes up an unusually large share of the small budget.",
+      "cue": "be disproportionately large",
+      "model_answer": "The cost is disproportionately large relative to the budget.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0163",
+    "function": "Degrees of certainty and assessment",
+    "form": "be readily identifiable",
+    "meaning": "be easy to recognize or distinguish",
+    "example": "The source of the error is readily identifiable in the logs.",
+    "usage_constraint": "Readily means easily, not necessarily immediately.",
+    "form_index_links": [
+      "FORM-2FD58D70393B66"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The cause of the discrepancy can easily be identified.",
+      "cue": "be readily identifiable",
+      "model_answer": "The cause of the discrepancy is readily identifiable.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0164",
+    "function": "Degrees of certainty and assessment",
+    "form": "be genuinely viable",
+    "meaning": "be capable of sustained operation or success in practice",
+    "example": "The proposal needs a genuinely viable funding model.",
+    "usage_constraint": "Viable is stronger than merely feasible in principle.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The service needs a plan that can actually sustain its operation.",
+      "cue": "be genuinely viable",
+      "model_answer": "The service needs a genuinely viable operating plan.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0165",
+    "function": "Degrees of certainty and assessment",
+    "form": "be ethically defensible",
+    "meaning": "be capable of justification on ethical grounds",
+    "example": "The restriction may be ethically defensible if it is proportionate and necessary.",
+    "usage_constraint": "Defensible does not imply uniquely right or beyond criticism.",
+    "form_index_links": [
+      "FORM-05DC49BED8672D",
+      "FORM-F873FD15FB3BF1"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The decision can be justified under the stated moral principles.",
+      "cue": "be ethically defensible",
+      "model_answer": "The decision is ethically defensible under the stated moral principles.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0166",
+    "function": "Precision in policy, people and institutions",
+    "form": "social mobility",
+    "meaning": "movement between socioeconomic positions",
+    "example": "Access to education can facilitate upward social mobility, but outcomes also depend on employment opportunities.",
+    "usage_constraint": "Not equivalent to geographic mobility or improvement in income alone; specify absolute or relative mobility where relevant.",
+    "form_index_links": [
+      "FORM-5958D65C2599FE"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "Education may help people move into higher socioeconomic positions.",
+      "cue": "social mobility",
+      "model_answer": "Education may facilitate upward social mobility.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0167",
+    "function": "Precision in policy, people and institutions",
+    "form": "be at risk of",
+    "meaning": "face a possibility of an adverse outcome",
+    "example": "Small independent publishers may be at risk of closure.",
+    "usage_constraint": "Risk does not mean actual occurrence; distinguish risk of from exposure to.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The residents face the possibility of losing their homes.",
+      "cue": "be at risk of",
+      "model_answer": "The residents are at risk of losing their homes.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0168",
+    "function": "Precision in policy, people and institutions",
+    "form": "be reliant on",
+    "meaning": "depend on something for continued operation or support",
+    "example": "The organization is heavily reliant on a single source of funding.",
+    "usage_constraint": "Neutral dependence can become a vulnerability; distinguish reliant on and reliable.",
+    "form_index_links": [
+      "FORM-BE5BC02976C6D9"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The program depends heavily on volunteers.",
+      "cue": "be reliant on",
+      "model_answer": "The program is heavily reliant on volunteers.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0169",
+    "function": "Precision in policy, people and institutions",
+    "form": "be held to account",
+    "meaning": "be required to explain or justify one's actions and accept consequences",
+    "example": "Public officials should be held to account for the use of public funds.",
+    "usage_constraint": "Not necessarily punishment; implies accountability.",
+    "form_index_links": [
+      "FORM-CFD21D2572497C"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The directors should be required to explain their conduct.",
+      "cue": "be held to account",
+      "model_answer": "The directors should be held to account for their conduct.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0170",
+    "function": "Precision in policy, people and institutions",
+    "form": "follow through on",
+    "meaning": "carry an intention, promise or plan into action",
+    "example": "The organization needs to follow through on its commitment to accessibility.",
+    "usage_constraint": "Do not confuse with follow up on, investigate or pursue further.",
+    "form_index_links": [
+      "FORM-A85D98C599DA03"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "The council must implement the changes it promised.",
+      "cue": "follow through on",
+      "model_answer": "The council must follow through on its promise to implement the changes.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0171",
+    "function": "Precision in policy, people and institutions",
+    "form": "fall back on",
+    "meaning": "resort to an alternative when a preferred option fails",
+    "example": "When the online system failed, the staff fell back on paper records.",
+    "usage_constraint": "Distinct from fall short of.",
+    "form_index_links": [
+      "FORM-929B7302CE0899"
+    ],
+    "link_status": "form-level candidate contexts; preserve sense distinctions",
+    "controlled_transfer": {
+      "prompt": "They used their backup procedure when the main system stopped working.",
+      "cue": "fall back on",
+      "model_answer": "They fell back on their backup procedure.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0172",
+    "function": "Precision in policy, people and institutions",
+    "form": "address the underlying causes",
+    "meaning": "deal with the factors responsible for the problem rather than its symptoms alone",
+    "example": "Emergency assistance can relieve hardship without addressing its underlying causes.",
+    "usage_constraint": "Requires a defensible causal analysis; not every symptom-based intervention is ineffective.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "The response deals with the immediate effects but not the factors producing them.",
+      "cue": "address the underlying causes",
+      "model_answer": "The response deals with the immediate effects but does not address the underlying causes.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  },
+  {
+    "id": "UV-0173",
+    "function": "Precision in policy, people and institutions",
+    "form": "be underpinned by",
+    "meaning": "be supported or given a foundation by something",
+    "example": "The evaluation is underpinned by a clear theory of how the intervention works.",
+    "usage_constraint": "Distinguish supporting basis from incidental association.",
+    "form_index_links": [],
+    "link_status": "standalone; no linked context in Topics 01–23",
+    "controlled_transfer": {
+      "prompt": "A common set of principles forms the basis of both proposals.",
+      "cue": "be underpinned by",
+      "model_answer": "Both proposals are underpinned by a common set of principles.",
+      "scoring": "check intended meaning and natural form; accept valid variants"
+    },
+    "priority": "core productive",
+    "editorial_status": "authored and targeted editorial review; not independent external certification"
+  }
+]

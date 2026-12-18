@@ -1,0 +1,879 @@
+[
+  {
+    "form": "country",
+    "meaning": "a geographic or political entity in general usage",
+    "example": "The company sells its products in several countries.",
+    "constraint": "Do not use jurisdiction merely to avoid repetition.",
+    "id": "LEX-001",
+    "group": "Political entities and people",
+    "form_index_links": []
+  },
+  {
+    "form": "nation",
+    "meaning": "a people with a shared national identity, or a country in ordinary political usage",
+    "example": "The speech appealed to the nation's sense of solidarity.",
+    "constraint": "Emphasizes collective identity in contrastive use; often overlaps with country in ordinary language.",
+    "id": "LEX-002",
+    "group": "Political entities and people",
+    "form_index_links": []
+  },
+  {
+    "form": "state",
+    "meaning": "a political entity with governing institutions; also a subnational unit in some systems",
+    "example": "The treaty creates obligations for the states that ratify it.",
+    "constraint": "Distinguish the enduring state from the current government.",
+    "id": "LEX-003",
+    "group": "Political entities and people",
+    "form_index_links": []
+  },
+  {
+    "form": "nation-state",
+    "meaning": "a state understood as representing a national community",
+    "example": "The emergence of nation-states reshaped political identities.",
+    "constraint": "Do not assume that every state has one homogeneous nation.",
+    "id": "LEX-004",
+    "group": "Political entities and people",
+    "form_index_links": []
+  },
+  {
+    "form": "jurisdiction",
+    "meaning": "the scope of legal authority or a territory subject to a legal regime",
+    "example": "The contract is governed by the law of a different jurisdiction.",
+    "constraint": "A jurisdiction need not be a sovereign state.",
+    "id": "LEX-005",
+    "group": "Political entities and people",
+    "form_index_links": []
+  },
+  {
+    "form": "government",
+    "meaning": "the governing authorities or system of governing",
+    "example": "The government allocated additional funds to local services.",
+    "constraint": "Not identical to the territory or population.",
+    "id": "LEX-006",
+    "group": "Political entities and people",
+    "form_index_links": []
+  },
+  {
+    "form": "economy",
+    "meaning": "the system or activity of production, exchange and consumption",
+    "example": "The economy became more dependent on service industries.",
+    "constraint": "The country has an economy; it is not invariably an economy in every context.",
+    "id": "LEX-007",
+    "group": "Political entities and people",
+    "form_index_links": []
+  },
+  {
+    "form": "society",
+    "meaning": "people considered in their social relationships and institutions",
+    "example": "The reform prompted a wider debate about the kind of society people wanted to build.",
+    "constraint": "Not a substitute for state when legal authority is at issue.",
+    "id": "LEX-008",
+    "group": "Political entities and people",
+    "form_index_links": []
+  },
+  {
+    "form": "polity",
+    "meaning": "an organized political community",
+    "example": "The constitution sets out the institutional arrangements of the polity.",
+    "constraint": "Specialized political vocabulary; seldom needed in casual speech.",
+    "id": "LEX-009",
+    "group": "Political entities and people",
+    "form_index_links": []
+  },
+  {
+    "form": "citizen",
+    "meaning": "a person who holds citizenship",
+    "example": "Citizens may be entitled to vote under the applicable rules.",
+    "constraint": "A resident need not be a citizen.",
+    "id": "LEX-010",
+    "group": "Membership and population",
+    "form_index_links": []
+  },
+  {
+    "form": "resident",
+    "meaning": "someone who lives in a place",
+    "example": "Local residents objected to the proposed closure.",
+    "constraint": "Residence need not entail citizenship; legal residence has jurisdiction-specific meanings.",
+    "id": "LEX-011",
+    "group": "Membership and population",
+    "form_index_links": []
+  },
+  {
+    "form": "inhabitant",
+    "meaning": "a person or animal living in a place",
+    "example": "The island has fewer than a thousand permanent inhabitants.",
+    "constraint": "Often geographic or descriptive; resident is more natural for local policy.",
+    "id": "LEX-012",
+    "group": "Membership and population",
+    "form_index_links": []
+  },
+  {
+    "form": "national",
+    "meaning": "a person having the nationality of a state",
+    "example": "The consulate issued guidance for its nationals overseas.",
+    "constraint": "Legal definitions of nationality and citizenship can differ.",
+    "id": "LEX-013",
+    "group": "Membership and population",
+    "form_index_links": []
+  },
+  {
+    "form": "population",
+    "meaning": "the people or organisms in a defined group or area",
+    "example": "The survey sampled the adult population of the region.",
+    "constraint": "Population refers to a group, not an individual person.",
+    "id": "LEX-014",
+    "group": "Membership and population",
+    "form_index_links": []
+  },
+  {
+    "form": "cause",
+    "meaning": "something that produces an effect",
+    "example": "The investigators identified a fault as the immediate cause of the failure.",
+    "constraint": "Do not call every associated factor a cause.",
+    "id": "LEX-015",
+    "group": "Causes and reasoning",
+    "form_index_links": []
+  },
+  {
+    "form": "factor",
+    "meaning": "an element that contributes to or helps explain an outcome",
+    "example": "Travel time is one factor in students' decisions.",
+    "constraint": "Broader and often less causally committed than cause.",
+    "id": "LEX-016",
+    "group": "Causes and reasoning",
+    "form_index_links": []
+  },
+  {
+    "form": "determinant",
+    "meaning": "a factor understood to influence or determine an outcome",
+    "example": "Housing costs are an important determinant of residential choices.",
+    "constraint": "Technical usage; does not always mean a fully deterministic relationship.",
+    "id": "LEX-017",
+    "group": "Causes and reasoning",
+    "form_index_links": []
+  },
+  {
+    "form": "mechanism",
+    "meaning": "the process through which an effect occurs",
+    "example": "The mechanism links higher borrowing costs to lower investment.",
+    "constraint": "A mechanism is not just another name for a factor.",
+    "id": "LEX-018",
+    "group": "Causes and reasoning",
+    "form_index_links": []
+  },
+  {
+    "form": "rationale",
+    "meaning": "the reasoning or justification for a decision",
+    "example": "The rationale for the subsidy is to widen access.",
+    "constraint": "Distinguish a stated justification from an actual cause or motive.",
+    "id": "LEX-019",
+    "group": "Causes and reasoning",
+    "form_index_links": []
+  },
+  {
+    "form": "issue",
+    "meaning": "a subject requiring consideration or a matter of concern",
+    "example": "The council discussed the issue of inadequate transportation.",
+    "constraint": "Broad and neutral; not always a problem.",
+    "id": "LEX-020",
+    "group": "Problems and limitations",
+    "form_index_links": []
+  },
+  {
+    "form": "problem",
+    "meaning": "a difficulty or undesirable condition requiring attention",
+    "example": "Unreliable service is a persistent problem for commuters.",
+    "constraint": "Does not specify what kind of difficulty.",
+    "id": "LEX-021",
+    "group": "Problems and limitations",
+    "form_index_links": []
+  },
+  {
+    "form": "challenge",
+    "meaning": "a demanding task or difficulty to be overcome",
+    "example": "The main challenge is maintaining service during the transition.",
+    "constraint": "May frame a difficulty constructively; not necessarily an obstruction.",
+    "id": "LEX-022",
+    "group": "Problems and limitations",
+    "form_index_links": []
+  },
+  {
+    "form": "obstacle",
+    "meaning": "something that obstructs progress",
+    "example": "High application fees are an obstacle to participation.",
+    "constraint": "Focuses on impediment to an objective.",
+    "id": "LEX-023",
+    "group": "Problems and limitations",
+    "form_index_links": []
+  },
+  {
+    "form": "constraint",
+    "meaning": "a limitation that restricts feasible choices",
+    "example": "Staffing constraints limit the number of available appointments.",
+    "constraint": "A constraint need not prevent action altogether.",
+    "id": "LEX-024",
+    "group": "Problems and limitations",
+    "form_index_links": []
+  },
+  {
+    "form": "shortcoming",
+    "meaning": "a deficiency in something relative to an expected standard",
+    "example": "The report acknowledges several shortcomings in the assessment design.",
+    "constraint": "Often evaluative of a system, method or performance.",
+    "id": "LEX-025",
+    "group": "Problems and limitations",
+    "form_index_links": []
+  },
+  {
+    "form": "concern",
+    "meaning": "a worry or matter deserving attention",
+    "example": "Privacy remains a concern for many users.",
+    "constraint": "Can express perceived risk even without established harm.",
+    "id": "LEX-026",
+    "group": "Problems and limitations",
+    "form_index_links": []
+  },
+  {
+    "form": "effect",
+    "meaning": "a change produced by something",
+    "example": "The study estimates the effect of reduced class sizes on attendance.",
+    "constraint": "A causal effect requires appropriate evidence.",
+    "id": "LEX-027",
+    "group": "Effects and implications",
+    "form_index_links": []
+  },
+  {
+    "form": "impact",
+    "meaning": "an influence or effect, often considered significant",
+    "example": "The closure had a substantial impact on nearby businesses.",
+    "constraint": "Do not use impact to imply magnitude where none has been established.",
+    "id": "LEX-028",
+    "group": "Effects and implications",
+    "form_index_links": []
+  },
+  {
+    "form": "implication",
+    "meaning": "a consequence or inference that follows or may follow",
+    "example": "The finding has implications for how the survey should be interpreted.",
+    "constraint": "Can be logical or practical, not necessarily an observed event.",
+    "id": "LEX-029",
+    "group": "Effects and implications",
+    "form_index_links": []
+  },
+  {
+    "form": "repercussion",
+    "meaning": "a later, often adverse consequence",
+    "example": "The dispute had repercussions for the wider organization.",
+    "constraint": "Typically consequential and negative.",
+    "id": "LEX-030",
+    "group": "Effects and implications",
+    "form_index_links": []
+  },
+  {
+    "form": "ramification",
+    "meaning": "a further consequence, often one among several complex ones",
+    "example": "The decision has legal and financial ramifications.",
+    "constraint": "Emphasizes branching consequences; more formal.",
+    "id": "LEX-031",
+    "group": "Effects and implications",
+    "form_index_links": []
+  },
+  {
+    "form": "outcome",
+    "meaning": "a result or eventual state",
+    "example": "The evaluation examined educational outcomes rather than attendance alone.",
+    "constraint": "Does not itself specify the cause of the result.",
+    "id": "LEX-032",
+    "group": "Effects and implications",
+    "form_index_links": []
+  },
+  {
+    "form": "shift",
+    "meaning": "a change in direction, emphasis, position or pattern",
+    "example": "There has been a shift toward online distribution.",
+    "constraint": "Does not necessarily imply comprehensive transformation.",
+    "id": "LEX-033",
+    "group": "Changes and development",
+    "form_index_links": []
+  },
+  {
+    "form": "transition",
+    "meaning": "a process or period of moving from one state to another",
+    "example": "The transition to a different energy system requires investment.",
+    "constraint": "Focuses on movement between states, often over time.",
+    "id": "LEX-034",
+    "group": "Changes and development",
+    "form_index_links": []
+  },
+  {
+    "form": "transformation",
+    "meaning": "a fundamental or extensive change",
+    "example": "The railway contributed to the economic transformation of the region.",
+    "constraint": "Stronger than shift; do not use for minor adjustments.",
+    "id": "LEX-035",
+    "group": "Changes and development",
+    "form_index_links": []
+  },
+  {
+    "form": "development",
+    "meaning": "a change, event or process of growth",
+    "example": "The new evidence is an important development in the inquiry.",
+    "constraint": "Multiple senses; not always improvement.",
+    "id": "LEX-036",
+    "group": "Changes and development",
+    "form_index_links": []
+  },
+  {
+    "form": "departure",
+    "meaning": "a deviation or break from an established pattern",
+    "example": "The design represents a departure from conventional practice.",
+    "constraint": "Usually departure from a norm, not a neutral synonym for change.",
+    "id": "LEX-037",
+    "group": "Changes and development",
+    "form_index_links": []
+  },
+  {
+    "form": "evidence",
+    "meaning": "information supporting or bearing on a claim",
+    "example": "There is insufficient evidence to establish the mechanism.",
+    "constraint": "Usually noncount in general and academic prose; a piece/body of evidence.",
+    "id": "LEX-038",
+    "group": "Evidence and argument",
+    "form_index_links": []
+  },
+  {
+    "form": "proof",
+    "meaning": "evidence or reasoning establishing a claim to the relevant standard",
+    "example": "The document provides proof of ownership.",
+    "constraint": "Can be countable in mathematics; avoid equating suggestive evidence with proof.",
+    "id": "LEX-039",
+    "group": "Evidence and argument",
+    "form_index_links": []
+  },
+  {
+    "form": "indication",
+    "meaning": "a sign suggesting a condition or development",
+    "example": "The figures offer an early indication of rising demand.",
+    "constraint": "Not necessarily evidence strong enough to establish a claim.",
+    "id": "LEX-040",
+    "group": "Evidence and argument",
+    "form_index_links": []
+  },
+  {
+    "form": "finding",
+    "meaning": "a result established or reported by an investigation",
+    "example": "One finding concerns differences between age groups.",
+    "constraint": "Findings can be provisional; do not confuse with raw observations.",
+    "id": "LEX-041",
+    "group": "Evidence and argument",
+    "form_index_links": []
+  },
+  {
+    "form": "observation",
+    "meaning": "something noticed, recorded or stated",
+    "example": "The initial observation prompted a more systematic study.",
+    "constraint": "Does not automatically establish a causal explanation.",
+    "id": "LEX-042",
+    "group": "Evidence and argument",
+    "form_index_links": []
+  },
+  {
+    "form": "measure",
+    "meaning": "an action intended to achieve an objective",
+    "example": "The council introduced measures to reduce traffic congestion.",
+    "constraint": "Also a metric; specify sense.",
+    "id": "LEX-043",
+    "group": "Policy instruments",
+    "form_index_links": []
+  },
+  {
+    "form": "intervention",
+    "meaning": "an action deliberately introduced to alter a situation",
+    "example": "The intervention reduced the time needed to complete the task.",
+    "constraint": "Intervention does not imply that it succeeded unless stated.",
+    "id": "LEX-044",
+    "group": "Policy instruments",
+    "form_index_links": []
+  },
+  {
+    "form": "initiative",
+    "meaning": "a newly organized effort or project",
+    "example": "A community-led initiative created a shared garden.",
+    "constraint": "Often foregrounds launch or agency.",
+    "id": "LEX-045",
+    "group": "Policy instruments",
+    "form_index_links": []
+  },
+  {
+    "form": "policy",
+    "meaning": "an adopted approach or guiding rule",
+    "example": "The institution revised its admissions policy.",
+    "constraint": "A policy can include multiple measures; an announcement is not implementation.",
+    "id": "LEX-046",
+    "group": "Policy instruments",
+    "form_index_links": []
+  },
+  {
+    "form": "provision",
+    "meaning": "an arrangement for supplying something, or a specific clause in a rule",
+    "example": "The budget includes provision for equipment replacement.",
+    "constraint": "Provision of a service is supply; a provision in a law is countable.",
+    "id": "LEX-047",
+    "group": "Policy instruments",
+    "form_index_links": []
+  },
+  {
+    "form": "institution",
+    "meaning": "an established organization or enduring social arrangement",
+    "example": "The judiciary is an institution with a distinct public role.",
+    "constraint": "Marriage can also be an institution without being an organization.",
+    "id": "LEX-048",
+    "group": "Institutions and authority",
+    "form_index_links": []
+  },
+  {
+    "form": "organization",
+    "meaning": "a group arranged to pursue a purpose",
+    "example": "The organization runs a network of local services.",
+    "constraint": "Not every institution is a formal organization.",
+    "id": "LEX-049",
+    "group": "Institutions and authority",
+    "form_index_links": []
+  },
+  {
+    "form": "establishment",
+    "meaning": "a business or institution, often a physical venue; also an entrenched elite",
+    "example": "Several small food establishments operate near the station.",
+    "constraint": "Do not use indiscriminately for every organization.",
+    "id": "LEX-050",
+    "group": "Institutions and authority",
+    "form_index_links": []
+  },
+  {
+    "form": "authority",
+    "meaning": "power or the body/person possessing it",
+    "example": "The local authority is responsible for maintaining the road.",
+    "constraint": "The authority to act is abstract; an authority may be a body or expert.",
+    "id": "LEX-051",
+    "group": "Institutions and authority",
+    "form_index_links": []
+  },
+  {
+    "form": "body",
+    "meaning": "an organized group with a particular function",
+    "example": "An independent body reviews the decisions.",
+    "constraint": "Broad formal term; specify type or remit.",
+    "id": "LEX-052",
+    "group": "Institutions and authority",
+    "form_index_links": []
+  },
+  {
+    "form": "assumption",
+    "meaning": "something taken to be true for the purposes of reasoning",
+    "example": "The forecast rests on an assumption about future prices.",
+    "constraint": "May be justified or unjustified.",
+    "id": "LEX-053",
+    "group": "Belief and reasoning",
+    "form_index_links": []
+  },
+  {
+    "form": "premise",
+    "meaning": "a proposition from which an argument proceeds",
+    "example": "The argument's conclusion follows only if its premises are accepted.",
+    "constraint": "Not merely a personal opinion.",
+    "id": "LEX-054",
+    "group": "Belief and reasoning",
+    "form_index_links": []
+  },
+  {
+    "form": "conviction",
+    "meaning": "a firmly held belief",
+    "example": "Her conviction that education should be accessible shaped her work.",
+    "constraint": "Strong belief is not necessarily true or evidentially supported.",
+    "id": "LEX-055",
+    "group": "Belief and reasoning",
+    "form_index_links": []
+  },
+  {
+    "form": "perception",
+    "meaning": "the way something is experienced or interpreted",
+    "example": "Public perceptions of safety can differ from recorded risk.",
+    "constraint": "Perception does not establish the objective state of affairs.",
+    "id": "LEX-056",
+    "group": "Belief and reasoning",
+    "form_index_links": []
+  },
+  {
+    "form": "proposition",
+    "meaning": "a statement or idea put forward for consideration",
+    "example": "The essay examines the proposition that freedom requires security.",
+    "constraint": "In logic a proposition is truth-evaluable; not synonymous with assumption in every context.",
+    "id": "LEX-057",
+    "group": "Belief and reasoning",
+    "form_index_links": []
+  },
+  {
+    "form": "capacity",
+    "meaning": "ability, resources or maximum amount that can be handled",
+    "example": "The hospital has limited capacity to accommodate additional patients.",
+    "constraint": "Often quantitative or institutional ability.",
+    "id": "LEX-058",
+    "group": "Ability and competence",
+    "form_index_links": []
+  },
+  {
+    "form": "capability",
+    "meaning": "ability or means to perform a particular function",
+    "example": "The firm is developing domestic manufacturing capabilities.",
+    "constraint": "Frequently countable when referring to specific functions.",
+    "id": "LEX-059",
+    "group": "Ability and competence",
+    "form_index_links": []
+  },
+  {
+    "form": "competence",
+    "meaning": "adequate or effective ability to perform a task",
+    "example": "The assessment measures professional competence.",
+    "constraint": "May also refer to legal authority; competence not necessarily exceptional mastery.",
+    "id": "LEX-060",
+    "group": "Ability and competence",
+    "form_index_links": []
+  },
+  {
+    "form": "proficiency",
+    "meaning": "a high or specified level of skill",
+    "example": "She achieved a high level of proficiency in Mandarin.",
+    "constraint": "Usually in + field/skill, often language.",
+    "id": "LEX-061",
+    "group": "Ability and competence",
+    "form_index_links": []
+  },
+  {
+    "form": "aptitude",
+    "meaning": "a natural or developed suitability for acquiring a skill",
+    "example": "The test aims to identify aptitude for technical work.",
+    "constraint": "Potential for learning, not already demonstrated proficiency.",
+    "id": "LEX-062",
+    "group": "Ability and competence",
+    "form_index_links": []
+  },
+  {
+    "form": "worth",
+    "meaning": "value or deservingness",
+    "example": "The project is worth pursuing if the expected benefits justify the effort.",
+    "constraint": "Worth + noun/-ing; not worth to pursue.",
+    "id": "LEX-063",
+    "group": "Value and evaluation",
+    "form_index_links": []
+  },
+  {
+    "form": "merit",
+    "meaning": "a quality deserving approval or consideration",
+    "example": "The proposal has merit, despite its practical limitations.",
+    "constraint": "Often evaluation of a particular argument or idea.",
+    "id": "LEX-064",
+    "group": "Value and evaluation",
+    "form_index_links": []
+  },
+  {
+    "form": "significance",
+    "meaning": "importance or meaning in relation to something",
+    "example": "The discovery has considerable historical significance.",
+    "constraint": "Statistical significance is a technical sense, not magnitude or importance.",
+    "id": "LEX-065",
+    "group": "Value and evaluation",
+    "form_index_links": []
+  },
+  {
+    "form": "importance",
+    "meaning": "the quality of mattering",
+    "example": "The author emphasizes the importance of clear feedback.",
+    "constraint": "General evaluative noun; no requirement of symbolic or technical meaning.",
+    "id": "LEX-066",
+    "group": "Value and evaluation",
+    "form_index_links": []
+  },
+  {
+    "form": "utility",
+    "meaning": "usefulness or, in economics, a measure/representation of preferences or welfare",
+    "example": "The practical utility of the tool depends on its reliability.",
+    "constraint": "Technical economic utility is not simply ordinary usefulness.",
+    "id": "LEX-067",
+    "group": "Value and evaluation",
+    "form_index_links": []
+  },
+  {
+    "form": "risk",
+    "meaning": "possibility of an adverse outcome, sometimes quantified",
+    "example": "The change increases the risk of delays.",
+    "constraint": "Not the harm itself; offset losses differs from reducing risk.",
+    "id": "LEX-068",
+    "group": "Risk, harm and uncertainty",
+    "form_index_links": []
+  },
+  {
+    "form": "hazard",
+    "meaning": "a source or condition capable of causing harm",
+    "example": "Exposed electrical wiring is a safety hazard.",
+    "constraint": "A hazard can exist even if exposure and risk are low.",
+    "id": "LEX-069",
+    "group": "Risk, harm and uncertainty",
+    "form_index_links": []
+  },
+  {
+    "form": "vulnerability",
+    "meaning": "susceptibility to harm",
+    "example": "Poor insulation increases households' vulnerability to extreme heat.",
+    "constraint": "Distinct from exposure to the hazard.",
+    "id": "LEX-070",
+    "group": "Risk, harm and uncertainty",
+    "form_index_links": [
+      "FORM-32CEACC06E8970"
+    ]
+  },
+  {
+    "form": "exposure",
+    "meaning": "contact with or presence in the reach of a hazard or influence",
+    "example": "Workers' exposure to noise varies by task.",
+    "constraint": "Exposure need not cause harm; can be positive in educational usage.",
+    "id": "LEX-071",
+    "group": "Risk, harm and uncertainty",
+    "form_index_links": []
+  },
+  {
+    "form": "uncertainty",
+    "meaning": "lack of certainty about conditions or outcomes",
+    "example": "There is uncertainty about the duration of the disruption.",
+    "constraint": "May be hard to quantify; not synonymous with danger.",
+    "id": "LEX-072",
+    "group": "Risk, harm and uncertainty",
+    "form_index_links": []
+  },
+  {
+    "form": "substantial",
+    "meaning": "considerable in size, amount or extent",
+    "example": "The reform produced a substantial reduction in waiting times.",
+    "constraint": "Does not establish statistical significance.",
+    "id": "LEX-073",
+    "group": "Quantity, degree and evidence",
+    "form_index_links": []
+  },
+  {
+    "form": "significant",
+    "meaning": "important or noticeable; technical statistical meaning in research",
+    "example": "The delay has significant implications for the project.",
+    "constraint": "Specify statistically significant when referring to a statistical result.",
+    "id": "LEX-074",
+    "group": "Quantity, degree and evidence",
+    "form_index_links": []
+  },
+  {
+    "form": "pronounced",
+    "meaning": "clearly noticeable or marked",
+    "example": "The contrast was particularly pronounced in rural areas.",
+    "constraint": "Emphasizes conspicuousness rather than an exact amount.",
+    "id": "LEX-075",
+    "group": "Quantity, degree and evidence",
+    "form_index_links": []
+  },
+  {
+    "form": "marginal",
+    "meaning": "small in ordinary evaluation; incremental in economics",
+    "example": "The additional feature made only a marginal difference.",
+    "constraint": "Marginal cost/benefit need not be small.",
+    "id": "LEX-076",
+    "group": "Quantity, degree and evidence",
+    "form_index_links": []
+  },
+  {
+    "form": "marked",
+    "meaning": "clearly apparent or noticeable",
+    "example": "There was a marked improvement in reliability.",
+    "constraint": "Often changes or differences; not necessarily large by every metric.",
+    "id": "LEX-077",
+    "group": "Quantity, degree and evidence",
+    "form_index_links": []
+  },
+  {
+    "form": "plausible",
+    "meaning": "reasonably believable",
+    "example": "The explanation is plausible but has not been independently tested.",
+    "constraint": "Weaker than probable; not equivalent to true.",
+    "id": "LEX-078",
+    "group": "Accuracy and intellectual caution",
+    "form_index_links": []
+  },
+  {
+    "form": "probable",
+    "meaning": "more likely than not in ordinary usage, or likely under the relevant assessment",
+    "example": "A temporary disruption is the most probable explanation.",
+    "constraint": "Do not claim probability where only plausibility is established.",
+    "id": "LEX-079",
+    "group": "Accuracy and intellectual caution",
+    "form_index_links": []
+  },
+  {
+    "form": "possible",
+    "meaning": "capable of occurring or being true",
+    "example": "A measurement error is one possible explanation.",
+    "constraint": "Does not assert high likelihood.",
+    "id": "LEX-080",
+    "group": "Accuracy and intellectual caution",
+    "form_index_links": []
+  },
+  {
+    "form": "credible",
+    "meaning": "worthy of belief or trust",
+    "example": "The report offers a credible account of the incident.",
+    "constraint": "Often concerns source or account reliability, not necessarily probability alone.",
+    "id": "LEX-081",
+    "group": "Accuracy and intellectual caution",
+    "form_index_links": []
+  },
+  {
+    "form": "conclusive",
+    "meaning": "sufficient to settle the relevant question",
+    "example": "The available evidence is not conclusive.",
+    "constraint": "Stronger than compelling; depends on evidential standard.",
+    "id": "LEX-082",
+    "group": "Accuracy and intellectual caution",
+    "form_index_links": []
+  },
+  {
+    "form": "responsibility",
+    "meaning": "a duty or accountability for an action or outcome",
+    "example": "The manager has responsibility for staff training.",
+    "constraint": "Causal responsibility and moral responsibility can diverge.",
+    "id": "LEX-083",
+    "group": "Agency and obligation",
+    "form_index_links": []
+  },
+  {
+    "form": "obligation",
+    "meaning": "a moral, legal or contractual requirement",
+    "example": "The contract imposes an obligation to disclose defects.",
+    "constraint": "Stronger than a preference or voluntary commitment.",
+    "id": "LEX-084",
+    "group": "Agency and obligation",
+    "form_index_links": []
+  },
+  {
+    "form": "commitment",
+    "meaning": "a promise, decision or sustained dedication",
+    "example": "The agency made a commitment to improve access.",
+    "constraint": "A commitment does not establish implementation.",
+    "id": "LEX-085",
+    "group": "Agency and obligation",
+    "form_index_links": []
+  },
+  {
+    "form": "mandate",
+    "meaning": "authority or an instruction to carry out a function",
+    "example": "The commission's mandate includes investigating complaints.",
+    "constraint": "Not every objective is a formal mandate.",
+    "id": "LEX-086",
+    "group": "Agency and obligation",
+    "form_index_links": []
+  },
+  {
+    "form": "accountability",
+    "meaning": "the condition of being answerable for conduct or results",
+    "example": "Clear reporting requirements improve accountability.",
+    "constraint": "Distinct from simply holding responsibility.",
+    "id": "LEX-087",
+    "group": "Agency and obligation",
+    "form_index_links": [
+      "FORM-03939FBEAA4A9D"
+    ]
+  },
+  {
+    "form": "feasible",
+    "meaning": "capable of being done under stated conditions",
+    "example": "The trial is technically feasible with existing equipment.",
+    "constraint": "One-off feasibility does not guarantee sustained operation.",
+    "id": "LEX-088",
+    "group": "Limits and outcomes",
+    "form_index_links": []
+  },
+  {
+    "form": "viable",
+    "meaning": "capable of functioning or succeeding sustainably in the relevant context",
+    "example": "The service needs a financially viable operating model.",
+    "constraint": "Often commercial or ongoing feasibility; not synonymous with possible.",
+    "id": "LEX-089",
+    "group": "Limits and outcomes",
+    "form_index_links": []
+  },
+  {
+    "form": "effective",
+    "meaning": "successful in producing the intended effect",
+    "example": "The treatment was effective at reducing symptoms in the trial.",
+    "constraint": "Effectiveness is distinct from cost or efficiency.",
+    "id": "LEX-090",
+    "group": "Limits and outcomes",
+    "form_index_links": []
+  },
+  {
+    "form": "efficient",
+    "meaning": "achieving a result with relatively little waste or input",
+    "example": "The revised process uses staff time more efficiently.",
+    "constraint": "An efficient process may pursue the wrong objective.",
+    "id": "LEX-091",
+    "group": "Limits and outcomes",
+    "form_index_links": []
+  },
+  {
+    "form": "sustainable",
+    "meaning": "capable of continuing without unacceptable depletion or harm",
+    "example": "The organization needs a sustainable funding arrangement.",
+    "constraint": "Specify environmental, financial or institutional sense.",
+    "id": "LEX-092",
+    "group": "Limits and outcomes",
+    "form_index_links": []
+  },
+  {
+    "form": "familiarity",
+    "meaning": "knowledge or recognition resulting from exposure",
+    "example": "Repeated visits gave her a sense of familiarity with the neighborhood.",
+    "constraint": "Familiarity does not necessarily imply deep understanding or affection.",
+    "id": "LEX-093",
+    "group": "Appreciation, knowledge and identity",
+    "form_index_links": []
+  },
+  {
+    "form": "understanding",
+    "meaning": "comprehension of meaning, causes or relationships",
+    "example": "The course aims to develop a deeper understanding of market failure.",
+    "constraint": "Can be countable in a particular understanding of something.",
+    "id": "LEX-094",
+    "group": "Appreciation, knowledge and identity",
+    "form_index_links": []
+  },
+  {
+    "form": "awareness",
+    "meaning": "recognition that something exists or matters",
+    "example": "The campaign raised awareness of the accessibility problem.",
+    "constraint": "Awareness need not change behavior.",
+    "id": "LEX-095",
+    "group": "Appreciation, knowledge and identity",
+    "form_index_links": []
+  },
+  {
+    "form": "appreciation",
+    "meaning": "recognition of value, understanding or gratitude",
+    "example": "The exhibition deepened my appreciation of traditional craftsmanship.",
+    "constraint": "Also increase in financial value; specify the sense.",
+    "id": "LEX-096",
+    "group": "Appreciation, knowledge and identity",
+    "form_index_links": []
+  },
+  {
+    "form": "attachment",
+    "meaning": "an emotional bond or connection",
+    "example": "Residents developed a strong attachment to the old market.",
+    "constraint": "Different from legal ownership or formal membership.",
+    "id": "LEX-097",
+    "group": "Appreciation, knowledge and identity",
+    "form_index_links": []
+  }
+]

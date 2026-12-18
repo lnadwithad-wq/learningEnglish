@@ -1,0 +1,140 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { loadTopics } from './data/curriculumLoader';
+import { LearnerProvider, useLearner } from './context/LearnerContext';
+import type { TopicMeta } from './types/curriculum';
+import { Sidebar, type NavTab } from './components/Sidebar';
+import { TodayPage } from './pages/TodayPage';
+import { TopicsPage } from './pages/TopicsPage';
+import { UnitWorkspace } from './pages/UnitWorkspace';
+import { VocabularyPage } from './pages/VocabularyPage';
+import { GrammarPage } from './pages/GrammarPage';
+import { ReadingPage } from './pages/ReadingPage';
+import { WritingPage } from './pages/WritingPage';
+import { SpeakingPage } from './pages/SpeakingPage';
+import { ReviewPage } from './pages/ReviewPage';
+import { CollectionPage } from './pages/CollectionPage';
+import { NotebookPage } from './pages/NotebookPage';
+import { PortfolioPage } from './pages/PortfolioPage';
+import { ProgressPage } from './pages/ProgressPage';
+import { getLocalDateKey, SR_INTERVALS } from './data/learnerDb';
+
+function AppInner() {
+  const { ready, snapshot, toastMessage } = useLearner();
+  const [topics, setTopics] = useState<TopicMeta[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<NavTab>('today');
+  const [activeUnitView, setActiveUnitView] = useState<{
+    topicId: string;
+    unitId?: string;
+  } | null>(null);
+
+  useEffect(() => {
+    loadTopics()
+      .then(setTopics)
+      .catch((err) => setError(String(err)));
+  }, []);
+
+  const reviewDueCount = useMemo(() => {
+    const now = Date.now();
+    const todayKey = getLocalDateKey();
+    const vocabDue = Object.values(snapshot.mastery).filter(
+      (m) => m.nextReviewAt <= now || m.wrongCount > m.correctCount
+    ).length;
+    const spacedDue = snapshot.spacedItems.filter(
+      (it) => it.stageIndex < SR_INTERVALS.length && it.nextDueDate <= todayKey
+    ).length;
+    return vocabDue + spacedDue;
+  }, [snapshot.mastery, snapshot.spacedItems]);
+
+  const activeTopicMeta = activeUnitView
+    ? topics.find((t) => t.topic_id === activeUnitView.topicId) ?? null
+    : null;
+
+  const openUnit = (topicId: string, unitId?: string) => {
+    setActiveUnitView({ topicId, unitId });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (error) {
+    return (
+      <div className="workspace" style={{ display: 'block', padding: 40 }}>
+        <h2>Could not load curriculum data</h2>
+        <p className="muted" style={{ marginTop: 8 }}>
+          {error}
+        </p>
+      </div>
+    );
+  }
+
+  if (!ready || topics.length === 0) {
+    return (
+      <div className="workspace" style={{ display: 'grid', placeItems: 'center', padding: 40 }}>
+        <p className="muted">Loading Mandy's Class — Advanced English...</p>
+      </div>
+    );
+  }
+
+  // Khan-style full-frame Unit Workspace when inside a topic/unit
+  if (activeTopicMeta && activeUnitView) {
+    return (
+      <>
+        <div className="workspace unit-mode">
+          <UnitWorkspace
+            topicMeta={activeTopicMeta}
+            initialUnitId={activeUnitView.unitId}
+            onExit={() => {
+              setActiveUnitView(null);
+              setActiveTab('topics');
+            }}
+          />
+        </div>
+        {toastMessage && <div className="toast">{toastMessage}</div>}
+      </>
+    );
+  }
+
+  return (
+    <>
+      <div className="workspace">
+        <Sidebar
+          active={activeTab}
+          onNavigate={(tab) => {
+            setActiveTab(tab);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          reviewDueCount={reviewDueCount}
+        />
+
+        <div className="main-area">
+          {activeTab === 'today' && (
+            <TodayPage topics={topics} onNavigate={setActiveTab} onOpenUnit={openUnit} />
+          )}
+          {activeTab === 'progress' && <ProgressPage topics={topics} />}
+          {activeTab === 'topics' && (
+            <TopicsPage topics={topics} onOpenTopic={(tid) => openUnit(tid)} />
+          )}
+          {activeTab === 'vocabulary' && (
+            <VocabularyPage topics={topics} onOpenUnit={openUnit} />
+          )}
+          {activeTab === 'grammar' && <GrammarPage topics={topics} />}
+          {activeTab === 'reading' && <ReadingPage topics={topics} />}
+          {activeTab === 'writing' && <WritingPage topics={topics} />}
+          {activeTab === 'speaking' && <SpeakingPage topics={topics} />}
+          {activeTab === 'review' && <ReviewPage topics={topics} />}
+          {activeTab === 'collection' && <CollectionPage onOpenUnit={openUnit} />}
+          {activeTab === 'notebook' && <NotebookPage />}
+          {activeTab === 'portfolio' && <PortfolioPage />}
+        </div>
+      </div>
+      {toastMessage && <div className="toast">{toastMessage}</div>}
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <LearnerProvider>
+      <AppInner />
+    </LearnerProvider>
+  );
+}

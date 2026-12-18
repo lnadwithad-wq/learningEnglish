@@ -1,0 +1,410 @@
+[
+  {
+    "id": "GAP-02",
+    "topic_number": 2,
+    "topic": "Sports",
+    "title": "Betting, sponsorship and sporting integrity",
+    "knowledge": "The commercialization of sport can extend to gambling sponsorship and betting on sporting events. Revenue from sponsorship may help finance leagues and clubs, but a close association between gambling and sports can normalize gambling for young audiences. Harm can include financial distress and strain on relationships. Another concern is the integrity of competition: a financial interest in the outcome creates incentives that must be carefully managed, especially for participants who can influence results. Distinguish gambling-related harm, a conflict of interest and an actual breach of competition rules. Regulation may address advertising, access and safeguards, but its design and enforcement vary by jurisdiction.",
+    "reference": "https://www.who.int/news-room/fact-sheets/detail/gambling",
+    "language": [
+      {
+        "id": "GAP-02-L01",
+        "form": "sports betting",
+        "meaning": "wagering on sporting outcomes",
+        "example": "Sports betting has become intertwined with the promotion of some sporting events.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-02-L02",
+        "form": "commercial sponsorship",
+        "meaning": "financial or material support provided in exchange for promotional benefits",
+        "example": "Commercial sponsorship can provide an important source of revenue for clubs.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-02-L03",
+        "form": "normalize gambling",
+        "meaning": "make gambling appear ordinary or socially accepted",
+        "example": "Repeated exposure to betting advertisements may normalize gambling.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-02-L04",
+        "form": "safeguard sporting integrity",
+        "meaning": "protect the fairness and credibility of competition",
+        "example": "Leagues need transparent rules to safeguard sporting integrity.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-02-L05",
+        "form": "conflict of interest",
+        "meaning": "competing interests that may compromise impartial judgment",
+        "example": "A financial stake in a result can create a conflict of interest.",
+        "context_form_id": null
+      }
+    ],
+    "recall": {
+      "question": "Why might sponsorship revenue and public-health considerations point toward different policies?",
+      "guidance": "A restriction can reduce a source of funding while limiting exposure to promotional messages. Compare incremental harm and feasible alternative funding, rather than treating all sponsorship as equivalent."
+    },
+    "production_prompt": "Should advertising for gambling be prohibited during sporting events? Explain both the commercial and public-health considerations.",
+    "status": "targeted editorial supplement, not a new full V4 unit"
+  },
+  {
+    "id": "GAP-04",
+    "topic_number": 4,
+    "topic": "Technology",
+    "title": "Repairability, switching costs and lock-in",
+    "knowledge": "Buying a device does not guarantee that its owner will have access to the tools, components or information required to repair it. A manufacturer may provide a reliable authorized repair service while making independent repair more difficult. This can create a trade-off between quality assurance and consumer choice. Repairability also has environmental implications: replacing a product when a single component fails may increase resource consumption. Separately, switching costs can arise from incompatible file formats, services, accessories or learned routines. Vendor lock-in is a broader dependency on a supplier, not simply a preference for its products. Evaluate the costs of staying and leaving, the availability of alternatives, and safety or security requirements.",
+    "reference": "https://www.ftc.gov/news-events/news/press-releases/2021/05/ftc-report-congress-examines-anti-competitive-repair-restrictions-recommends-ways-expand-consumers",
+    "language": [
+      {
+        "id": "GAP-04-L01",
+        "form": "repairability",
+        "meaning": "the extent to which a product can be repaired",
+        "example": "Repairability should be considered alongside purchase price.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-04-L02",
+        "form": "spare parts",
+        "meaning": "replacement components",
+        "example": "Independent technicians need access to suitable spare parts.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-04-L03",
+        "form": "proprietary component",
+        "meaning": "a component designed or controlled by a particular supplier",
+        "example": "A proprietary component can make replacement more difficult.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-04-L04",
+        "form": "switching costs",
+        "meaning": "costs associated with changing providers or systems",
+        "example": "Moving to another platform may entail considerable switching costs.",
+        "context_form_id": "FORM-E8F6E3350B0227"
+      },
+      {
+        "id": "GAP-04-L05",
+        "form": "vendor lock-in",
+        "meaning": "dependence on a supplier that makes switching difficult",
+        "example": "Incompatible data formats can contribute to vendor lock-in.",
+        "context_form_id": null
+      }
+    ],
+    "recall": {
+      "question": "Why can a cheap device be expensive to own over time?",
+      "guidance": "Compare purchase price with repair costs, useful life and replacement expenses. A low initial outlay may be offset by substantial later costs."
+    },
+    "production_prompt": "Should manufacturers be required to make repair information and replacement parts available to independent repairers?",
+    "status": "targeted editorial supplement, not a new full V4 unit"
+  },
+  {
+    "id": "GAP-06",
+    "topic_number": 6,
+    "topic": "Health",
+    "title": "Organ donation and transplantation",
+    "knowledge": "Transplantation can replace a failing organ or tissue with a suitable donated counterpart. Demand for donated organs can exceed supply, so transparent allocation criteria and clinical assessment matter. Living donors need meaningful consent and protection from coercion; deceased donation raises questions about consent frameworks, family communication and trust. These arrangements differ by jurisdiction. Ethical allocation may consider compatibility, urgency, expected clinical benefit and fairness. A system that maximizes one objective need not satisfy every other principle of justice. Public policy can improve donation services through infrastructure, coordination and public information while protecting donors and patients. Donation must not be reduced to an ordinary commercial transaction; the WHO emphasizes voluntary donation and ethical safeguards.",
+    "reference": "https://www.who.int/health-topics/transplantation",
+    "language": [
+      {
+        "id": "GAP-06-L01",
+        "form": "organ donation",
+        "meaning": "the voluntary provision of an organ for transplantation",
+        "example": "Public trust is central to a functioning organ donation system.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-06-L02",
+        "form": "transplant recipient",
+        "meaning": "a person receiving a transplant",
+        "example": "A transplant recipient needs appropriate follow-up care.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-06-L03",
+        "form": "a waiting list",
+        "meaning": "a list of people awaiting a service or treatment",
+        "example": "Patients may be placed on a waiting list following clinical assessment.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-06-L04",
+        "form": "clinical compatibility",
+        "meaning": "medical suitability between donor and recipient",
+        "example": "Clinical compatibility is one consideration in allocation decisions.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-06-L05",
+        "form": "undue influence",
+        "meaning": "improper pressure that compromises a person's independent decision",
+        "example": "Safeguards should protect living donors from undue influence.",
+        "context_form_id": "FORM-ABF0C1981BF424"
+      }
+    ],
+    "recall": {
+      "question": "Why is ability to pay not a sufficient criterion for allocating scarce donated organs?",
+      "guidance": "Distinguish clinical benefit, urgency and fairness from financial resources. Discuss transparent criteria and protection against coercion; do not assert a single universally correct allocation rule."
+    },
+    "production_prompt": "How should societies encourage organ donation while respecting individual autonomy and maintaining public trust?",
+    "status": "targeted editorial supplement, not a new full V4 unit"
+  },
+  {
+    "id": "GAP-13",
+    "topic_number": 13,
+    "topic": "Environment",
+    "title": "Urban heat and light pollution",
+    "knowledge": "Built environments can retain heat, especially where dark surfaces and dense structures absorb solar energy and release it slowly. Vegetation and shade can reduce some forms of heat exposure, while building design and access to cooling affect individual vulnerability. A neighborhood's average temperature does not fully describe the heat experienced by pedestrians, outdoor workers or residents of poorly insulated homes. Artificial light at night is a separate environmental issue: poorly directed or excessive lighting can affect the nighttime environment and interfere with people's experience of darkness. Policy choices should distinguish necessary illumination from avoidable spill and glare. Street safety, accessibility, energy consumption and ecological concerns all matter; a blanket reduction in lighting is not always appropriate.",
+    "reference": "https://www.epa.gov/heatislands/what-are-heat-islands",
+    "language": [
+      {
+        "id": "GAP-13-L01",
+        "form": "urban heat island",
+        "meaning": "an urban area that is warmer than surrounding areas under relevant conditions",
+        "example": "The urban heat island effect can compound the discomfort caused by a heat wave.",
+        "context_form_id": "FORM-B6A7CE6F93961E"
+      },
+      {
+        "id": "GAP-13-L02",
+        "form": "heat exposure",
+        "meaning": "contact with elevated temperatures",
+        "example": "Shade can reduce pedestrians' heat exposure.",
+        "context_form_id": "FORM-7DE6A9296FF3CC"
+      },
+      {
+        "id": "GAP-13-L03",
+        "form": "heat retention",
+        "meaning": "the tendency to retain thermal energy",
+        "example": "Building materials influence heat retention after sunset.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-13-L04",
+        "form": "light pollution",
+        "meaning": "excessive or intrusive artificial light in the nighttime environment",
+        "example": "Poorly directed outdoor lighting can contribute to light pollution.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-13-L05",
+        "form": "shielded lighting",
+        "meaning": "lighting designed to direct light where needed and limit spill",
+        "example": "Shielded lighting can reduce unwanted glare.",
+        "context_form_id": null
+      }
+    ],
+    "recall": {
+      "question": "Why might a citywide average conceal important differences in heat risk?",
+      "guidance": "Separate hazard, exposure and vulnerability; compare outdoor work, shaded routes, housing and access to cooling."
+    },
+    "production_prompt": "Should cities prioritize trees and shaded public spaces over other measures for adapting to rising temperatures?",
+    "status": "targeted editorial supplement, not a new full V4 unit"
+  },
+  {
+    "id": "GAP-15",
+    "topic_number": 15,
+    "topic": "Food",
+    "title": "Dietary needs, allergies and date labels",
+    "knowledge": "A dietary restriction can arise from a medical condition, religious practice, ethical commitment or preference. These are not interchangeable reasons. A food allergy involves an immune reaction, whereas an intolerance does not necessarily involve the same mechanism. Menus and ingredient labels can help people make informed decisions, but the absence of an ingredient from a recipe does not in itself exclude accidental cross-contact during preparation. Food-date labels also require care: quality-oriented dates and safety-oriented instructions differ, and terminology and rules depend on jurisdiction. Avoid universal claims that food is safe after a particular date. A useful public policy balances clear communication, appropriate food-safety precautions and efforts to reduce avoidable waste.",
+    "reference": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies ; https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety",
+    "language": [
+      {
+        "id": "GAP-15-L01",
+        "form": "food allergy",
+        "meaning": "an immune-mediated adverse reaction to food",
+        "example": "Clear ingredient information is especially important for people with food allergies.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-15-L02",
+        "form": "food intolerance",
+        "meaning": "an adverse reaction to food that does not necessarily involve an allergic immune response",
+        "example": "Food intolerance and food allergy should not be treated as synonyms.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-15-L03",
+        "form": "dietary restriction",
+        "meaning": "a limitation on foods a person can or chooses to consume",
+        "example": "The restaurant offers options for several dietary restrictions.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-15-L04",
+        "form": "cross-contact",
+        "meaning": "unintended transfer of an allergen from one food or surface to another",
+        "example": "Preparation procedures may be needed to prevent allergen cross-contact.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-15-L05",
+        "form": "quality-based date label",
+        "meaning": "a date indicating expected product quality rather than necessarily a universal safety deadline",
+        "example": "Consumers may misunderstand a quality-based date label.",
+        "context_form_id": null
+      }
+    ],
+    "recall": {
+      "question": "Why does offering a dish without a listed allergen not necessarily make it suitable for someone with an allergy?",
+      "guidance": "Distinguish ingredients, preparation conditions and cross-contact; do not infer medical safety from a label alone."
+    },
+    "production_prompt": "How can clearer food labeling help reduce waste without undermining food safety?",
+    "status": "targeted editorial supplement, not a new full V4 unit"
+  },
+  {
+    "id": "GAP-17",
+    "topic_number": 17,
+    "topic": "Lifestyle",
+    "title": "Travel disruptions and consumer remedies",
+    "knowledge": "A journey can be disrupted by weather, a canceled service, illness or an administrative problem. A refund returns some or all of a payment, whereas compensation addresses a loss or inconvenience and is not necessarily a refund. Rebooking changes an existing arrangement; reimbursement covers an eligible expense already incurred. Travel insurance transfers specified financial risks subject to terms, exclusions and conditions, rather than guaranteeing payment for every disruption. A traveler should distinguish contractual rights, statutory entitlements and discretionary assistance. The availability of each remedy depends on the provider, jurisdiction and circumstances. When discussing a difficult journey, establish what actually happened before explaining its consequences or how it was resolved.",
+    "reference": "General conceptual language; no jurisdiction-specific entitlement asserted.",
+    "language": [
+      {
+        "id": "GAP-17-L01",
+        "form": "rebook a flight",
+        "meaning": "arrange a replacement or revised flight booking",
+        "example": "The airline offered to rebook the passengers on a later flight.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-17-L02",
+        "form": "incur additional expenses",
+        "meaning": "become liable for further costs",
+        "example": "The delay forced us to incur additional expenses.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-17-L03",
+        "form": "be eligible for reimbursement",
+        "meaning": "meet the conditions for repayment of an expense",
+        "example": "Passengers may be eligible for reimbursement under the applicable terms.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-17-L04",
+        "form": "a policy exclusion",
+        "meaning": "a condition or risk not covered by insurance",
+        "example": "The policy exclusion was stated in the contract.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-17-L05",
+        "form": "seek redress",
+        "meaning": "pursue a remedy for a wrong or loss",
+        "example": "Customers can seek redress through the appropriate complaint procedure.",
+        "context_form_id": "FORM-8F0B216D16DBEE"
+      }
+    ],
+    "recall": {
+      "question": "How do refunds, reimbursement and compensation differ?",
+      "guidance": "A refund concerns the original payment; reimbursement concerns eligible expenses already incurred; compensation concerns a loss or inconvenience. They may overlap in practice but are not synonyms."
+    },
+    "production_prompt": "Describe a journey that did not go according to plan. Explain what happened, what you did and how you felt.",
+    "status": "targeted editorial supplement, not a new full V4 unit"
+  },
+  {
+    "id": "GAP-18",
+    "topic_number": 18,
+    "topic": "Economics",
+    "title": "Credit history, compounding and insolvency",
+    "knowledge": "Creditworthiness concerns an assessment of a borrower's ability and willingness to meet financial obligations. A credit history may provide information for that assessment but is not a guarantee of future repayment. Compound interest arises when interest is calculated on a balance that includes previously accumulated interest; its effect depends on the rate, compounding period and payments. Financial distress can occur before formal insolvency. A household may experience a temporary liquidity problem despite owning assets, while persistent inability to meet obligations or an unfavorable balance sheet can indicate more serious financial difficulties. Bankruptcy is a formal legal process in relevant jurisdictions, not simply a synonym for having little money. Discuss responsible borrowing, consumer information and opportunities for rehabilitation without assuming that every legal framework operates identically.",
+    "reference": "General finance concepts; cross-link EC-V4-U13 to U15 and GV-V4-U08; no individualized investment advice or specific legal claim.",
+    "language": [
+      {
+        "id": "GAP-18-L01",
+        "form": "creditworthiness",
+        "meaning": "assessed ability and willingness to meet debt obligations",
+        "example": "Lenders consider multiple factors when assessing creditworthiness.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-18-L02",
+        "form": "credit history",
+        "meaning": "record of relevant borrowing and repayment behavior",
+        "example": "A limited credit history can make assessment more difficult.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-18-L03",
+        "form": "compound interest",
+        "meaning": "interest calculated on principal and accumulated interest",
+        "example": "Compound interest can affect both savings and borrowing costs.",
+        "context_form_id": "FORM-62CA5125EBD2A9"
+      },
+      {
+        "id": "GAP-18-L04",
+        "form": "financial distress",
+        "meaning": "difficulty meeting financial commitments",
+        "example": "A temporary loss of income can lead to financial distress.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-18-L05",
+        "form": "insolvency",
+        "meaning": "inability to meet financial obligations under an applicable test",
+        "example": "Insolvency and bankruptcy are related but distinct concepts.",
+        "context_form_id": null
+      }
+    ],
+    "recall": {
+      "question": "Why does a lower monthly payment not necessarily mean a cheaper loan?",
+      "guidance": "A longer repayment period may lower monthly payments while increasing interest paid overall; compare like-for-like borrowing terms and other costs."
+    },
+    "production_prompt": "Should financial literacy education place more emphasis on everyday borrowing decisions than on investment products?",
+    "status": "targeted editorial supplement, not a new full V4 unit"
+  },
+  {
+    "id": "GAP-20",
+    "topic_number": 20,
+    "topic": "Government",
+    "title": "Civic duties, voting and jury service",
+    "knowledge": "Civic participation can be encouraged through education, accessible institutions and voluntary engagement, or required by particular legal arrangements. Compulsory voting raises questions about political participation, individual freedom and the distinction between attending a polling process and supporting a particular candidate. Jury service, where it exists, involves participation in the administration of justice by eligible members of the public. Its procedures and exemptions vary by legal system. The state may impose duties that generate collective benefits, but the burden of fulfilling them is not always evenly distributed. A person with flexible employment may be able to participate more readily than someone facing a loss of wages or caring obligations. Evaluate the aim of a civic duty, the fairness of its design and the accommodations needed to make participation practicable.",
+    "reference": "General comparative concepts; no particular jurisdiction's legal requirements asserted. Cross-link GV-V4-U04, GV-V4-U23 and GV-V4-U24.",
+    "language": [
+      {
+        "id": "GAP-20-L01",
+        "form": "civic duty",
+        "meaning": "an obligation connected with participation in public life",
+        "example": "The debate concerns the extent to which voting should be regarded as a civic duty.",
+        "context_form_id": "FORM-18DF2BC807E12E"
+      },
+      {
+        "id": "GAP-20-L02",
+        "form": "compulsory voting",
+        "meaning": "a legal requirement to participate in an electoral process under specified rules",
+        "example": "Compulsory voting is defended on grounds of broader participation.",
+        "context_form_id": "FORM-61D8B92B13C889"
+      },
+      {
+        "id": "GAP-20-L03",
+        "form": "jury service",
+        "meaning": "participation as a juror under applicable legal rules",
+        "example": "Jury service can require arrangements for work and caregiving.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-20-L04",
+        "form": "be exempt from",
+        "meaning": "not be subject to a specified obligation",
+        "example": "Some individuals may be exempt from a particular duty under applicable rules.",
+        "context_form_id": null
+      },
+      {
+        "id": "GAP-20-L05",
+        "form": "accommodate competing obligations",
+        "meaning": "make practical allowance for conflicting responsibilities",
+        "example": "Public institutions should consider how to accommodate competing obligations.",
+        "context_form_id": null
+      }
+    ],
+    "recall": {
+      "question": "Why might a formally equal civic obligation impose unequal practical burdens?",
+      "guidance": "Time, income, accessibility and caregiving constraints differ. An identical duty can therefore carry different opportunity costs."
+    },
+    "production_prompt": "Should participation in certain civic activities be compulsory, or should governments rely on voluntary engagement?",
+    "status": "targeted editorial supplement, not a new full V4 unit"
+  }
+]

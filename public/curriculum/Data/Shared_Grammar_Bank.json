@@ -1,0 +1,977 @@
+{
+  "version": "2.0",
+  "note": "Canonical grammar and discourse definitions. Each source-specific formulation is a variant, not a separate mastery card. Topic banks refer to the shared IDs. Existing local IDs are preserved for migration.",
+  "grammar_targets": [
+    {
+      "id": "GRA-01",
+      "function": "Concession",
+      "construction": "Although X, Y; even if X, Y may still hold; however difficult X may be, Y.",
+      "control": "Actual concession grants a proposition; hypothetical concession does not establish it. Do not add therefore unless a separate inference is intended.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G01",
+          "function": "Concession under actual or hypothetical conditions",
+          "construction": "Although X, Y / Despite X, Y / Even if X, Y / X though it is, Y",
+          "control": "Actual concession differs from hypothetical concession. Avoid attaching therefore to a conclusion that does not follow.",
+          "sources": [
+            "B",
+            "H",
+            "E"
+          ],
+          "topic": "Space",
+          "legacy_id": "G01"
+        },
+        {
+          "id": "SP-G03",
+          "function": "Concessive scope",
+          "construction": "While X, Y / X, though Y, Z / X, however limited, Y",
+          "control": "Concede actual fact; even if instead posits a condition.",
+          "topic": "Sports",
+          "legacy_id": "G03"
+        },
+        {
+          "id": "SP-G04",
+          "function": "Conditional concession",
+          "construction": "Even if X, Y may still hold",
+          "control": "Do not infer Y from X just because it follows in the sentence.",
+          "topic": "Sports",
+          "legacy_id": "G04"
+        },
+        {
+          "id": "CR-G03",
+          "function": "Concessive hypothetical",
+          "construction": "Even if X, Y still holds",
+          "control": "Even if does not establish X as fact; avoid a redundant or misleading therefore.",
+          "topic": "Crime",
+          "legacy_id": "CR-G03"
+        },
+        {
+          "id": "CR-G04",
+          "function": "Actual concession",
+          "construction": "While / although X, Y",
+          "control": "Concede a fact or accepted proposition; contrast without causal inference.",
+          "topic": "Crime",
+          "legacy_id": "CR-G04"
+        },
+        {
+          "id": "TE-G02",
+          "function": "Concessive conditional",
+          "construction": "Even if X, Y may still hold",
+          "control": "Do not insert therefore to mark the same relationship; distinguish even if (hypothetical) from even though (accepted fact).",
+          "topic": "Technology",
+          "legacy_id": "TE-G02"
+        },
+        {
+          "id": "TE-G03",
+          "function": "Concessive fronting",
+          "construction": "However + adjective/adverb + subject + verb",
+          "control": "Use a complete main clause; however convenient it is, ...",
+          "topic": "Technology",
+          "legacy_id": "TE-G03"
+        },
+        {
+          "id": "TE-G12",
+          "function": "Concessive evidence",
+          "construction": "Although study A found X, study B found Y",
+          "control": "Different contexts may explain differences; no forced contradiction.",
+          "topic": "Technology",
+          "legacy_id": "TE-G12"
+        }
+      ]
+    },
+    {
+      "id": "GRA-02",
+      "function": "Negation and scope",
+      "construction": "Not all X are Y; not necessarily; neither X nor Y.",
+      "control": "Distinguish partial negation from universal denial. Check the scope of not and the meaning of neither/nor.",
+      "variants": [
+        {
+          "id": "SP-G02",
+          "function": "Negative scope",
+          "construction": "Not every X is Y / X does not necessarily imply Y",
+          "control": "Partial negation is not universal negation.",
+          "topic": "Sports",
+          "legacy_id": "G02"
+        },
+        {
+          "id": "CR-G13",
+          "function": "Scope of negation",
+          "construction": "not necessarily / not entirely / not all",
+          "control": "Partial negation is not the negation of every case.",
+          "topic": "Crime",
+          "legacy_id": "CR-G13"
+        }
+      ]
+    },
+    {
+      "id": "GRA-03",
+      "function": "Negative inversion",
+      "construction": "Nor does X; neither can Y; under no circumstances should X.",
+      "control": "A fronted negative can require auxiliary-subject inversion; no double negation.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G02",
+          "function": "Negative scope and additive inversion",
+          "construction": "Not necessarily X; nor does Y / Neither is Y",
+          "control": "Check scope of not; nor requires an appropriate negative antecedent.",
+          "sources": [
+            "B",
+            "K"
+          ],
+          "topic": "Space",
+          "legacy_id": "G02"
+        },
+        {
+          "id": "CR-G05",
+          "function": "Negative inversion",
+          "construction": "Nor does X / neither can X",
+          "control": "Auxiliary before subject after fronted negative; no double negative.",
+          "topic": "Crime",
+          "legacy_id": "CR-G05"
+        },
+        {
+          "id": "TE-G04",
+          "function": "Negative coordination",
+          "construction": "Neither X nor Y; nor + auxiliary + subject",
+          "control": "Maintain parallelism and correct inversion after clause-initial nor.",
+          "topic": "Technology",
+          "legacy_id": "TE-G04"
+        }
+      ]
+    },
+    {
+      "id": "GRA-04",
+      "function": "Counterfactual reasoning",
+      "construction": "Had X happened, Y might have happened; if X were different, Y might follow.",
+      "control": "Match time reference and modal certainty. Counterfactual outcomes are not observed facts.",
+      "variants": [
+        {
+          "id": "SP-G06",
+          "function": "Counterfactual past",
+          "construction": "Had X happened, Y might have happened",
+          "control": "Avoid certainty about unobserved alternative history.",
+          "topic": "Sports",
+          "legacy_id": "G06"
+        },
+        {
+          "id": "CR-G10",
+          "function": "Counterfactual past",
+          "construction": "Had X happened, Y might have happened",
+          "control": "Third conditional; uncertainty in the alternative outcome.",
+          "topic": "Crime",
+          "legacy_id": "CR-G10"
+        }
+      ]
+    },
+    {
+      "id": "GRA-05",
+      "function": "Inverted and elliptical conditionals",
+      "construction": "Should X happen, Y; were it not for X; if so; if not.",
+      "control": "Recover the intended antecedent; inversion is not interrogative here.",
+      "variants": [
+        {
+          "id": "SP-G01",
+          "function": "Inverted conditional",
+          "construction": "Should X happen, Y will/may follow",
+          "control": "Formal if-clause alternative; not a question; match modal and tense.",
+          "topic": "Sports",
+          "legacy_id": "G01"
+        },
+        {
+          "id": "CR-G08",
+          "function": "Elliptical conditional",
+          "construction": "If so / if not / if anything",
+          "control": "Recover the correct antecedent; if anything can reverse an expected implication.",
+          "topic": "Crime",
+          "legacy_id": "CR-G08"
+        },
+        {
+          "id": "TE-G05",
+          "function": "Inverted conditional",
+          "construction": "Were it not for X / Had X happened ...",
+          "control": "Present hypothetical vs past counterfactual; no if in the inverted form.",
+          "topic": "Technology",
+          "legacy_id": "TE-G05"
+        }
+      ]
+    },
+    {
+      "id": "GRA-06",
+      "function": "Contrastive and corrective focus",
+      "construction": "Not because X but because Y; it is not X that matters but Y; what matters is Y.",
+      "control": "Keep contrasted constituents parallel; distinguish rejecting a cause from rejecting the claim itself.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G05",
+          "function": "Contrast and corrective focus",
+          "construction": "Not because X but because Y / Not X but Y",
+          "control": "Preserve syntactic parallelism and the scope of negation.",
+          "sources": [
+            "B"
+          ],
+          "topic": "Space",
+          "legacy_id": "G05"
+        },
+        {
+          "id": "SP-G10",
+          "function": "Comparative correction",
+          "construction": "Less a matter of X than of Y",
+          "control": "Reweights explanations; does not necessarily exclude X.",
+          "topic": "Sports",
+          "legacy_id": "G10"
+        },
+        {
+          "id": "CR-G01",
+          "function": "Contrastive focus",
+          "construction": "It is not X that Y, but Z",
+          "control": "Preserve scope; do not convert a relative comparison into absolute negation.",
+          "topic": "Crime",
+          "legacy_id": "CR-G01"
+        },
+        {
+          "id": "CR-G15",
+          "function": "Rather than / not merely",
+          "construction": "X rather than Y / not merely X but Y",
+          "control": "Maintain parallel grammatical categories.",
+          "topic": "Crime",
+          "legacy_id": "CR-G15"
+        },
+        {
+          "id": "TE-G01",
+          "function": "Contrastive focus",
+          "construction": "It is not X that Y, but Z / What matters is not X but Y",
+          "control": "Ensure the two contrasted constituents have parallel grammatical roles.",
+          "topic": "Technology",
+          "legacy_id": "TE-G01"
+        },
+        {
+          "id": "TE-G10",
+          "function": "Contrast of functions",
+          "construction": "not so much X as Y / rather than",
+          "control": "Distinguish primary emphasis from outright denial.",
+          "topic": "Technology",
+          "legacy_id": "TE-G10"
+        },
+        {
+          "id": "TE-G19",
+          "function": "Balanced antithesis",
+          "construction": "X may be A; it need not be B",
+          "control": "Use a semicolon, full stop or appropriate conjunction.",
+          "topic": "Technology",
+          "legacy_id": "TE-G19"
+        }
+      ]
+    },
+    {
+      "id": "GRA-07",
+      "function": "Parallelism",
+      "construction": "Whether X, whether Y; to do X, to do Y; repeated conditional clauses.",
+      "control": "Repeat comparable grammatical units where repetition serves meaning or rhythm.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G08",
+          "function": "Conditional accumulation and parallelism",
+          "construction": "If X; if Y; if Z; then Q",
+          "control": "Keep the main clause identifiable; avoid accidentally asserting that every condition is necessary.",
+          "sources": [
+            "B"
+          ],
+          "topic": "Space",
+          "legacy_id": "G08"
+        },
+        {
+          "id": "SP-G09",
+          "function": "Parallelism",
+          "construction": "Not merely X but also Y / X, Y and Z",
+          "control": "Coordinate grammatical equivalents and preserve scope.",
+          "topic": "Sports",
+          "legacy_id": "G09"
+        },
+        {
+          "id": "CR-G16",
+          "function": "Parallelism",
+          "construction": "whether X, whether Y / to do X, to do Y",
+          "control": "Keep comparable syntactic units.",
+          "topic": "Crime",
+          "legacy_id": "CR-G16"
+        }
+      ]
+    },
+    {
+      "id": "GRA-08",
+      "function": "Embedded questions",
+      "construction": "It remains unclear whether X; ask how X can be done.",
+      "control": "Embedded questions normally use declarative word order.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G03",
+          "function": "Embedded questions",
+          "construction": "It remains unclear whether X / Ask how X can be done",
+          "control": "Use statement word order after whether or an embedded wh-word.",
+          "sources": [
+            "B",
+            "K"
+          ],
+          "topic": "Space",
+          "legacy_id": "G03"
+        },
+        {
+          "id": "CR-G11",
+          "function": "Embedded questions",
+          "construction": "whether / how far / what exactly X means",
+          "control": "Statement word order, not interrogative inversion.",
+          "topic": "Crime",
+          "legacy_id": "CR-G11"
+        },
+        {
+          "id": "TE-G06",
+          "function": "Embedded questions",
+          "construction": "whether X is worthwhile / how X can be done",
+          "control": "Use statement order, not question inversion.",
+          "topic": "Technology",
+          "legacy_id": "TE-G06"
+        }
+      ]
+    },
+    {
+      "id": "GRA-09",
+      "function": "Nominal clauses",
+      "construction": "That X occurs does not establish Y; what X does is Y.",
+      "control": "Check the grammatical role of the entire clause and agreement.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G07",
+          "function": "Nominal clauses as subjects",
+          "construction": "That X does not mean that Y / What X means and what Y means are distinct",
+          "control": "Use singular agreement with one clause; coordinated clauses may require plural agreement.",
+          "sources": [
+            "K",
+            "H"
+          ],
+          "topic": "Space",
+          "legacy_id": "G07"
+        },
+        {
+          "id": "CR-G12",
+          "function": "Nominal clause subject",
+          "construction": "That X occurs does not establish Y",
+          "control": "Use a singular verb for a clause functioning as subject.",
+          "topic": "Crime",
+          "legacy_id": "CR-G12"
+        }
+      ]
+    },
+    {
+      "id": "GRA-10",
+      "function": "Parenthetical qualification",
+      "construction": "X (however limited) remains useful; X, though limited, remains useful.",
+      "control": "A supplementary aside must not disrupt the syntax of its host clause.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G10",
+          "function": "Supplementary phrases and clauses",
+          "construction": "X aside / With X doing Y / X, necessitating Y",
+          "control": "An aside brackets an issue, not resolves it. A participial result must follow logically from the main proposition.",
+          "sources": [
+            "B",
+            "K"
+          ],
+          "topic": "Space",
+          "legacy_id": "G10"
+        },
+        {
+          "id": "SP-G11",
+          "function": "Emphatic parenthesis",
+          "construction": "X (qualification or aside), Y",
+          "control": "Remove aside to check grammatical spine; not required in formal essay.",
+          "topic": "Sports",
+          "legacy_id": "G11"
+        },
+        {
+          "id": "CR-G19",
+          "function": "Parenthetical qualification",
+          "construction": "X: however limited: Y",
+          "control": "Punctuation and interruption must preserve the underlying syntax.",
+          "topic": "Crime",
+          "legacy_id": "CR-G19"
+        }
+      ]
+    },
+    {
+      "id": "GRA-11",
+      "function": "Hedging, modality and stance",
+      "construction": "May well; appears to; evidence suggests; X argues that.",
+      "control": "Calibrate certainty and distinguish attribution from endorsement.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G04",
+          "function": "Evaluative stance",
+          "construction": "It is not at all obvious that X / It seems likely that X",
+          "control": "Calibrate the claim to the evidence; not obvious is not the same as false.",
+          "sources": [
+            "B"
+          ],
+          "topic": "Space",
+          "legacy_id": "G04"
+        },
+        {
+          "group": "B",
+          "id": "SE-G18",
+          "function": "Evidence and future application",
+          "construction": "The findings suggest X / Help establish whether, and how, Y / A first step toward X",
+          "control": "A demonstration supports a limited claim; avoid overgeneralizing.",
+          "sources": [
+            "N10",
+            "N14",
+            "N15"
+          ],
+          "topic": "Space",
+          "legacy_id": "G18"
+        },
+        {
+          "id": "SP-G14",
+          "function": "Degree of certainty",
+          "construction": "May/could/might; is compatible with; is sufficient to",
+          "control": "Possibility, consistency and proof are not interchangeable.",
+          "topic": "Sports",
+          "legacy_id": "G14"
+        },
+        {
+          "id": "CR-G06",
+          "function": "Modal inference",
+          "construction": "may well / might well / cannot reasonably",
+          "control": "Calibrate confidence; may well is not certainty.",
+          "topic": "Crime",
+          "legacy_id": "CR-G06"
+        },
+        {
+          "id": "CR-G17",
+          "function": "Attribution and stance",
+          "construction": "X contends that / X acknowledges that",
+          "control": "Distinguish what the writer accepts from what is reported.",
+          "topic": "Crime",
+          "legacy_id": "CR-G17"
+        },
+        {
+          "id": "CR-G21",
+          "function": "Distancing and assumption",
+          "construction": "what appears to be / putatively / alleged",
+          "control": "Do not turn an allegation into established guilt.",
+          "topic": "Crime",
+          "legacy_id": "CR-G21"
+        },
+        {
+          "id": "TE-G21",
+          "function": "Calibration",
+          "construction": "may, might, could, appears to, evidence suggests",
+          "control": "Choose degree of certainty appropriate to evidence.",
+          "topic": "Technology",
+          "legacy_id": "TE-G21"
+        }
+      ]
+    },
+    {
+      "id": "GRA-12",
+      "function": "Comparison and degree",
+      "construction": "The more X, the more Y; X, if not Y; at the very least X.",
+      "control": "Check comparability and the direction of the comparison; if not may introduce a stronger possibility.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G06",
+          "function": "Correlative comparatives",
+          "construction": "The more X, the more/less Y",
+          "control": "Both clauses need appropriate comparative forms; not every correlation implies causation.",
+          "sources": [
+            "K"
+          ],
+          "topic": "Space",
+          "legacy_id": "G06"
+        },
+        {
+          "id": "SP-G17",
+          "function": "Scalar qualification",
+          "construction": "X, if not Y / at the very least X",
+          "control": "Y is a stronger possibility; not simple negation.",
+          "topic": "Sports",
+          "legacy_id": "G17"
+        },
+        {
+          "id": "TE-G08",
+          "function": "Scalar comparison",
+          "construction": "no more X than Y / let alone",
+          "control": "Establish the intended comparison and a plausible scale.",
+          "topic": "Technology",
+          "legacy_id": "TE-G08"
+        },
+        {
+          "id": "TE-G09",
+          "function": "Progressive comparison",
+          "construction": "the more X, the more Y",
+          "control": "Correlation or mechanism needs qualification; not proof of causation.",
+          "topic": "Technology",
+          "legacy_id": "TE-G09"
+        }
+      ]
+    },
+    {
+      "id": "GRA-13",
+      "function": "Causality and inference",
+      "construction": "X stems from Y; X gives rise to Y; X may lead to Y, which in turn may lead to Z.",
+      "control": "Preserve causal direction. Separate empirical association, proposed mechanism, and inference.",
+      "variants": [
+        {
+          "group": "B",
+          "id": "SE-G14",
+          "function": "Source and causal direction",
+          "construction": "Stem from / be derived from / give rise to",
+          "control": "Causes give rise to outcomes; outcomes stem from causes.",
+          "sources": [
+            "N8",
+            "N9"
+          ],
+          "topic": "Space",
+          "legacy_id": "G14"
+        },
+        {
+          "id": "TE-G11",
+          "function": "Causal sequence",
+          "construction": "X may lead to Y, which in turn may ...",
+          "control": "Keep causal assumptions explicit and avoid comma splices.",
+          "topic": "Technology",
+          "legacy_id": "TE-G11"
+        }
+      ]
+    },
+    {
+      "id": "GRA-14",
+      "function": "Necessary and sufficient conditions",
+      "construction": "Y only if X; X is necessary but not sufficient for Y.",
+      "control": "Do not reverse implication or mistake possibility for necessity.",
+      "variants": [
+        {
+          "group": "B",
+          "id": "SE-G16",
+          "function": "Conditions and limitations",
+          "construction": "Provided that X, Y / Not X unless Y / Without compromising X",
+          "control": "A condition is not a guaranteed sufficient cause; avoid unnecessary absolute claims.",
+          "sources": [
+            "N5",
+            "N8",
+            "N10"
+          ],
+          "topic": "Space",
+          "legacy_id": "G16"
+        },
+        {
+          "id": "CR-G02",
+          "function": "Conditional exclusion",
+          "construction": "Unless X, Y / only if X",
+          "control": "Only if introduces a necessary condition, not sufficient proof.",
+          "topic": "Crime",
+          "legacy_id": "CR-G02"
+        },
+        {
+          "id": "CR-G09",
+          "function": "Necessary versus sufficient",
+          "construction": "X is necessary for Y but not sufficient",
+          "control": "Do not reverse the direction of implication.",
+          "topic": "Crime",
+          "legacy_id": "CR-G09"
+        },
+        {
+          "id": "TE-G07",
+          "function": "Necessary conditions",
+          "construction": "Y only if X / Y unless X",
+          "control": "Do not reverse necessity and sufficiency; check scope of negatives.",
+          "topic": "Technology",
+          "legacy_id": "TE-G07"
+        },
+        {
+          "id": "TE-G18",
+          "function": "Distinguishing implication",
+          "construction": "The fact that X does not establish Y",
+          "control": "Do not imply absence of evidence is proof of absence.",
+          "topic": "Technology",
+          "legacy_id": "TE-G18"
+        }
+      ]
+    },
+    {
+      "id": "GRA-15",
+      "function": "Information structure and emphasis",
+      "construction": "What troubles me is X; X is what matters; apposition and selective fronting.",
+      "control": "Place important information deliberately; avoid an overloaded or ambiguous subject.",
+      "variants": [
+        {
+          "id": "SP-G16",
+          "function": "Fronted emphasis",
+          "construction": "What X does is Y / What matters is whether X",
+          "control": "Embedded questions use statement word order.",
+          "topic": "Sports",
+          "legacy_id": "G16"
+        },
+        {
+          "id": "TE-G13",
+          "function": "Cleft and pseudo-cleft",
+          "construction": "What troubles me is ... / It is X that ...",
+          "control": "Focus a precise constituent, not a redundant whole proposition.",
+          "topic": "Technology",
+          "legacy_id": "TE-G13"
+        },
+        {
+          "id": "TE-G20",
+          "function": "Information packaging",
+          "construction": "a noun phrase in apposition / a nonrestrictive which-clause",
+          "control": "Make the antecedent clear; avoid overloaded sentences.",
+          "topic": "Technology",
+          "legacy_id": "TE-G20"
+        }
+      ]
+    },
+    {
+      "id": "GRA-16",
+      "function": "Reference, substitution and ellipsis",
+      "construction": "The cost of X exceeds that of Y; if so; one/ones.",
+      "control": "Ensure the referent is recoverable and the grammatical form matches it.",
+      "variants": []
+    },
+    {
+      "id": "GRA-17",
+      "function": "Subordination and clause architecture",
+      "construction": "By doing X, the subject can Y; with X doing Y; too X to Y; such a noun that Y.",
+      "control": "Avoid dangling modifiers, incompatible complement patterns, and redundant resumptive objects.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G09",
+          "function": "Lexical complementation and result structures",
+          "construction": "Too + adjective + to-infinitive / Such + noun phrase + that-clause",
+          "control": "Do not blend too ... that; no resumptive object after infinitive when it is already understood.",
+          "sources": [
+            "B"
+          ],
+          "topic": "Space",
+          "legacy_id": "G09"
+        },
+        {
+          "id": "SP-G07",
+          "function": "Nonfinite supplement",
+          "construction": "X, rendering Y unable to Z",
+          "control": "Result must attach clearly to the preceding event; avoid dangling participles.",
+          "topic": "Sports",
+          "legacy_id": "G07"
+        },
+        {
+          "id": "SP-G15",
+          "function": "Alternative structures",
+          "construction": "Too X to Y / so X that Y / such a X that Y",
+          "control": "Avoid blended complements and redundant object pronouns.",
+          "topic": "Sports",
+          "legacy_id": "G15"
+        },
+        {
+          "id": "CR-G18",
+          "function": "Complex complement control",
+          "construction": "too + adjective + to / such + noun + that",
+          "control": "Avoid mixing structures or adding redundant object pronouns.",
+          "topic": "Crime",
+          "legacy_id": "CR-G18"
+        },
+        {
+          "id": "TE-G14",
+          "function": "Participial clauses",
+          "construction": "By doing X, the subject can Y / Faced with X, the subject ...",
+          "control": "The implied subject must match the main subject.",
+          "topic": "Technology",
+          "legacy_id": "TE-G14"
+        }
+      ]
+    },
+    {
+      "id": "GRA-18",
+      "function": "Compression and concision",
+      "construction": "Use a compact contrast, controlled fragment, or supplementary clause.",
+      "control": "Do not omit qualifications that affect meaning; fragments are deliberate stylistic choices, not a default.",
+      "variants": [
+        {
+          "group": "B",
+          "id": "SE-G19",
+          "function": "Scientific comparison and compression",
+          "construction": "Not limited to X / Rather than X / X, which enables Y",
+          "control": "Keep referents clear and compare comparable entities.",
+          "sources": [
+            "N7",
+            "N9",
+            "N14"
+          ],
+          "topic": "Space",
+          "legacy_id": "G19"
+        },
+        {
+          "id": "SP-G12",
+          "function": "Contrastive fragment",
+          "construction": "The last straw? No. A heavy one.",
+          "control": "Deliberate essayistic rhythm; avoid accidental fragments.",
+          "topic": "Sports",
+          "legacy_id": "G12"
+        },
+        {
+          "id": "TE-G22",
+          "function": "Economy and rhythm",
+          "construction": "short sentence after extended exposition; selective ellipsis",
+          "control": "Short fragments may be deliberate in essays, not required in formal exam prose.",
+          "topic": "Technology",
+          "legacy_id": "TE-G22"
+        }
+      ]
+    },
+    {
+      "id": "GRA-19",
+      "function": "Quantification and generalization",
+      "construction": "Range from X to Y; some X while others Y; all else equal.",
+      "control": "Specify the population, conditions and extent of a claim.",
+      "variants": [
+        {
+          "group": "B",
+          "id": "SE-G15",
+          "function": "Range, classification and parallelism",
+          "construction": "Range from X to Y / Some X, while others Y / As diverse as X and Y",
+          "control": "List equivalent categories; separate established benefits from prospective ones.",
+          "sources": [
+            "N9"
+          ],
+          "topic": "Space",
+          "legacy_id": "G15"
+        },
+        {
+          "id": "SP-G05",
+          "function": "Degree and proportion",
+          "construction": "Insofar as X, Y / only insofar as X",
+          "control": "Limits the respect or condition under which a claim holds.",
+          "topic": "Sports",
+          "legacy_id": "G05"
+        },
+        {
+          "id": "SP-G08",
+          "function": "Absolute construction",
+          "construction": "All other variables held constant, X",
+          "control": "State an assumption, not evidence it holds.",
+          "topic": "Sports",
+          "legacy_id": "G08"
+        },
+        {
+          "id": "CR-G07",
+          "function": "Degree limitation",
+          "construction": "to the extent that / insofar as",
+          "control": "Limit the scope or degree of a claim.",
+          "topic": "Crime",
+          "legacy_id": "CR-G07"
+        },
+        {
+          "id": "TE-G16",
+          "function": "Conditional scope",
+          "construction": "To the extent that X, Y / insofar as X",
+          "control": "Limit the claim to the stated degree or condition.",
+          "topic": "Technology",
+          "legacy_id": "TE-G16"
+        }
+      ]
+    },
+    {
+      "id": "GRA-20",
+      "function": "Coordination and logical cohesion",
+      "construction": "That said; nevertheless; by contrast; after all; therefore.",
+      "control": "Choose a relation rather than a prestigious connector. Distinguish reason, result, concession and correction.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G11",
+          "function": "Discourse and logical moves",
+          "construction": "After all / all the same / in any event / on the contrary / not least",
+          "control": "Reason, concession, independence from preceding issue, direct reversal, emphatic inclusion respectively.",
+          "sources": [
+            "B"
+          ],
+          "topic": "Space",
+          "legacy_id": "G11"
+        },
+        {
+          "id": "SP-G18",
+          "function": "Cohesion without formula",
+          "construction": "Concrete referent → implication → contrast",
+          "control": "Use pronouns/reference with clear antecedents; do not insert however/therefore mechanically.",
+          "topic": "Sports",
+          "legacy_id": "G18"
+        },
+        {
+          "id": "CR-G20",
+          "function": "Discourse repair",
+          "construction": "That said / nevertheless / by contrast / therefore",
+          "control": "Choose relation, not prestige; cause, concession, contrast and inference differ.",
+          "topic": "Crime",
+          "legacy_id": "CR-G20"
+        }
+      ]
+    },
+    {
+      "id": "GRA-21",
+      "function": "Purpose and mechanism",
+      "construction": "To do X; in order to X; X, enabling Y.",
+      "control": "Distinguish intended purpose from demonstrated consequence and identify the agent.",
+      "variants": [
+        {
+          "group": "B",
+          "id": "SE-G13",
+          "function": "Scientific purpose and mechanism",
+          "construction": "To do X / In order to X / X, enabling Y",
+          "control": "Distinguish intended function from demonstrated outcome.",
+          "sources": [
+            "N2",
+            "N3",
+            "N7"
+          ],
+          "topic": "Space",
+          "legacy_id": "G13"
+        }
+      ]
+    },
+    {
+      "id": "GRA-22",
+      "function": "Temporal development",
+      "construction": "Since YEAR, X has occurred; as X accumulates, Y changes; by the time X occurs, Y may already have occurred.",
+      "control": "Use tense and aspect to preserve chronology; do not infer causality solely from temporal succession.",
+      "variants": [
+        {
+          "group": "B",
+          "id": "SE-G17",
+          "function": "Accumulation and temporal development",
+          "construction": "As errors accumulate, X / Initially X; subsequently Y",
+          "control": "Separate temporal sequence from causal attribution; use clear reference.",
+          "sources": [
+            "N3",
+            "N8"
+          ],
+          "topic": "Space",
+          "legacy_id": "G17"
+        },
+        {
+          "group": "B",
+          "id": "SE-G20",
+          "function": "Historical achievement and present relevance",
+          "construction": "Since YEAR, X has ... / In YEAR, X did ... / Paved the way for Y",
+          "control": "Present perfect for a continuing period; simple past for a completed dated event.",
+          "sources": [
+            "N5",
+            "N12",
+            "N13"
+          ],
+          "topic": "Space",
+          "legacy_id": "G20"
+        },
+        {
+          "id": "TE-G15",
+          "function": "Temporal subordination",
+          "construction": "By the time X has happened, Y may already ...",
+          "control": "Check tense and temporal reference.",
+          "topic": "Technology",
+          "legacy_id": "TE-G15"
+        }
+      ]
+    },
+    {
+      "id": "GRA-23",
+      "function": "Hypothetical illustration",
+      "construction": "Suppose X; imagine that X; for the sake of argument, assume X.",
+      "control": "Make the premise explicitly hypothetical. Distinguish an illustration from evidence.",
+      "variants": [
+        {
+          "id": "CR-G14",
+          "function": "Assumption for argument",
+          "construction": "Suppose X / say, for the sake of argument, that X",
+          "control": "Mark hypothetical premises rather than factual findings.",
+          "topic": "Crime",
+          "legacy_id": "CR-G14"
+        },
+        {
+          "id": "TE-G17",
+          "function": "Hypothetical illustration",
+          "construction": "Imagine that X. Suppose Y. Given that stipulation ...",
+          "control": "Separate imagined examples from empirical findings.",
+          "topic": "Technology",
+          "legacy_id": "TE-G17"
+        }
+      ]
+    },
+    {
+      "id": "GRA-24",
+      "function": "Register and rhetoric",
+      "construction": "Recast a neutral statement as natural educated speech or controlled essayistic prose.",
+      "control": "Match the audience and intention; an idiom is not automatically an improvement.",
+      "variants": [
+        {
+          "id": "TE-G23",
+          "function": "Register",
+          "construction": "from neutral to idiomatic educated speech",
+          "control": "Avoid copying technical or literary words into speech where they sound forced.",
+          "topic": "Technology",
+          "legacy_id": "TE-G23"
+        }
+      ]
+    },
+    {
+      "id": "GRA-25",
+      "function": "Agreement and grammatical reference",
+      "construction": "X and Y are; X, coupled with Y, is.",
+      "control": "Identify the true grammatical head and avoid treating a supplement as a coordinated subject.",
+      "variants": [
+        {
+          "group": "A",
+          "id": "SE-G12",
+          "function": "Comparison, coordination and agreement",
+          "construction": "The cost of X exceeds that of Y / X, coupled with Y, is ... / X and Y are ...",
+          "control": "Compare like with like; identify the head subject, not the nearest noun.",
+          "sources": [
+            "B",
+            "H",
+            "E"
+          ],
+          "topic": "Space",
+          "legacy_id": "G12"
+        },
+        {
+          "id": "SP-G13",
+          "function": "Subject reference and agreement",
+          "construction": "The extent to which X matters depends on Y",
+          "control": "Identify head noun; not nearest plural.",
+          "topic": "Sports",
+          "legacy_id": "G13"
+        }
+      ]
+    },
+    {
+      "id": "GRA-26",
+      "function": "Aggregate and individual inference",
+      "construction": "Even if a rule serves X overall, an individual case may differ.",
+      "control": "Separate a system-level justification from a local application, and population patterns from individual outcomes.",
+      "variants": [
+        {
+          "id": "CR-G22",
+          "function": "Policy-level vs case-level inference",
+          "construction": "Even if a rule serves X overall, in a given case Y",
+          "control": "Separate aggregate justification from application.",
+          "topic": "Crime",
+          "legacy_id": "CR-G22"
+        }
+      ]
+    }
+  ]
+}
