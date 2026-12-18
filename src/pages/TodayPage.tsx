@@ -1,6 +1,7 @@
-import React from 'react';
-import { ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
+import React, { useMemo } from 'react';
+import { ArrowRight, Pause, Play } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
+import { getDailyReviewSummary } from '../data/learnerDb';
 import type { TopicMeta } from '../types/curriculum';
 import type { NavTab } from '../components/Sidebar';
 import { formatDuration } from '../components/Sidebar';
@@ -28,17 +29,9 @@ export function TodayPage({ topics, onNavigate, onOpenUnit }: TodayPageProps) {
   const totalStepsInTopic = continueTopic ? continueTopic.counts.units * 4 : 1;
   const topicPct = Math.min(100, Math.round((completedInTopic / totalStepsInTopic) * 100));
 
-  const now = Date.now();
-  const masteryList = Object.values(snapshot.mastery);
-  const dueVocab = masteryList.filter(
-    (m) => m.nextReviewAt <= now || m.wrongCount > m.correctCount
-  ).length;
-  const duePrecision = Object.values(snapshot.attempts).filter(
-    (a) =>
-      (a.kind === 'precision' || a.kind === 'rewrite' || a.kind === 'grammar_rewrite') &&
-      (!a.correct || a.assisted)
-  ).length;
+  const reviewSummary = useMemo(() => getDailyReviewSummary(snapshot), [snapshot]);
 
+  const masteryList = Object.values(snapshot.mastery);
   const recentMastery = [...masteryList]
     .sort((a, b) => b.updatedAt - a.updatedAt)
     .slice(0, 6);
@@ -90,40 +83,45 @@ export function TodayPage({ topics, onNavigate, onOpenUnit }: TodayPageProps) {
         </section>
       )}
 
-      {/* Spaced Repetition right below Continue Learning — zero friction */}
+      {/* Clean "What else I learned today" capture bar */}
       <SpacedRepetitionPanel showFilters={false} />
 
-      {/* Your Review */}
-      <section className="card stack-md">
-        <div className="row-between">
-          <div className="eyebrow">Your review</div>
-          <button type="button" className="ghost" onClick={() => onNavigate('review')}>
-            <RotateCcw size={14} />
-            Open Review
-          </button>
-        </div>
-        <div className="stack-sm">
-          <div
-            className="card-flat row-between"
-            style={{ cursor: 'pointer' }}
-            onClick={() => onNavigate('review')}
-          >
-            <span>Vocabulary retrieval</span>
-            <span className="pill">
-              {dueVocab > 0 ? `${dueVocab} due` : `${masteryList.length} tracked`}
-            </span>
+      {/* Unified Your Review card pooling everything due today */}
+      <section className="card stack-sm">
+        <div className="eyebrow">Your review</div>
+        {reviewSummary.totalDue === 0 ? (
+          <p style={{ fontSize: 15.5, fontWeight: 600 }}>You have nothing to review today.</p>
+        ) : (
+          <div className="row-between" style={{ alignItems: 'center', gap: 14 }}>
+            <div className="stack-xs">
+              <p style={{ fontSize: 16, fontWeight: 700 }}>
+                You have {reviewSummary.totalDue}{' '}
+                {reviewSummary.totalDue === 1 ? 'item' : 'items'} to review today.
+              </p>
+              <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
+                {reviewSummary.dueExercises.length > 0 && (
+                  <span className="pill pill-peach">
+                    {reviewSummary.dueExercises.length} exercises
+                  </span>
+                )}
+                {reviewSummary.dueVocab.length > 0 && (
+                  <span className="pill pill-blue">
+                    {reviewSummary.dueVocab.length} vocabulary
+                  </span>
+                )}
+                {(reviewSummary.dueNotes.length + reviewSummary.dueSpaced.length) > 0 && (
+                  <span className="pill pill-gold">
+                    {reviewSummary.dueNotes.length + reviewSummary.dueSpaced.length} notes
+                  </span>
+                )}
+              </div>
+            </div>
+            <button type="button" className="primary" onClick={() => onNavigate('review')}>
+              Let's review
+              <ArrowRight size={15} />
+            </button>
           </div>
-          <div
-            className="card-flat row-between"
-            style={{ cursor: 'pointer' }}
-            onClick={() => onNavigate('grammar')}
-          >
-            <span>Grammar & precision</span>
-            <span className="pill">
-              {duePrecision > 0 ? `${duePrecision} to revisit` : 'Ready to practice'}
-            </span>
-          </div>
-        </div>
+        )}
       </section>
 
       {/* Recent Learning */}

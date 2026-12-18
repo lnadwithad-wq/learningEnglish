@@ -7,6 +7,8 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, RotateCcw, X } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
+import { playCorrect, playWrong } from '../../utils/soundEngine';
+import { SpeakButton } from '../SpeakButton';
 
 export interface ChoiceOption {
   value: string;
@@ -69,6 +71,8 @@ export function ChoiceExercise({
   const handleCheck = async () => {
     setChecked(true);
     const right = selected.trim() === correctValue.trim();
+    if (right) playCorrect();
+    else playWrong();
     if (itemId && topicId) {
       await logAttempt({
         itemId,
@@ -78,6 +82,7 @@ export function ChoiceExercise({
         correct: right,
         assisted: false,
         answer: selected,
+        rating: right ? 'correct' : 'revisit',
       });
     }
     onChecked?.(right);
@@ -134,9 +139,12 @@ export function ChoiceExercise({
 
       {checked && (
         <div className="card-flat stack-sm" style={{ background: 'var(--ivory)', padding: '12px 14px' }}>
-          <div className="row" style={{ gap: 6 }}>
-            {isCorrect ? <Check size={16} color="#2A5C30" /> : <X size={16} color="#9E475B" />}
-            <strong>{isCorrect ? 'Correct' : `Target: ${correctValue}`}</strong>
+          <div className="row-between" style={{ gap: 6 }}>
+            <div className="row" style={{ gap: 6 }}>
+              {isCorrect ? <Check size={16} color="#2A5C30" /> : <X size={16} color="#9E475B" />}
+              <strong>{isCorrect ? 'Correct' : `Target: ${correctValue}`}</strong>
+            </div>
+            <SpeakButton text={correctValue} label="Listen" />
           </div>
           {note && <p style={{ fontSize: 13.5, lineHeight: 1.55 }}>{note}</p>}
           {displayOptions.map((opt) =>

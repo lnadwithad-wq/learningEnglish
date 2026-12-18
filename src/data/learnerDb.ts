@@ -78,6 +78,12 @@ export interface AttemptRecord {
   correct: boolean;
   assisted: boolean;
   answer: string;
+  /** Explicit self-rating for open-ended cards: 'correct' | 'close' | 'revisit' */
+  rating?: 'correct' | 'close' | 'revisit';
+  /** Spaced review stage index (0..6 => +0,+1,+3,+7,+14,+30) */
+  reviewStageIndex?: number;
+  /** Next due review date (YYYY-MM-DD) for Daily Review exercises */
+  nextReviewDate?: string;
   updatedAt: number;
 }
 
@@ -94,13 +100,21 @@ export interface BookmarkRecord {
   createdAt: number;
 }
 
+export type NoteScope = 'general' | 'unit' | 'vocabulary' | 'reading' | 'construct' | 'learned';
+
 export interface NoteRecord {
   id: string;
-  scope: 'general' | 'unit' | 'vocabulary' | 'reading';
+  scope: NoteScope;
   refId?: string;
   title: string;
   topicId?: string;
+  unitId?: string;
   content: string;
+  /** Spaced review scheduling (+0, +1, +3, +7, +14, +30) */
+  reviewStageIndex?: number;
+  nextReviewDate?: string;
+  /** Links a Notebook entry to a "What else I learned today" item so they stay synced */
+  linkedSpacedId?: string;
   updatedAt: number;
 }
 
@@ -142,13 +156,13 @@ export interface LastLocation {
   updatedAt: number;
 }
 
-export const SR_INTERVALS = [1, 3, 7, 14, 30] as const;
+export const SR_INTERVALS = [0, 1, 3, 7, 14, 30] as const;
 
 export interface SpacedItem {
   id: string;
   text: string;
   createdDate: string; // YYYY-MM-DD
-  stageIndex: number;  // 0..4 => +1,+3,+7,+14,+30; 5 => completed
+  stageIndex: number;  // 0..5 => +0,+1,+3,+7,+14,+30; 6 => completed
   nextDueDate: string; // YYYY-MM-DD
   completedDates: string[];
   createdAt: number;
@@ -270,9 +284,43 @@ export async function upsertMastery(params: {
   return next;
 }
 
-export async function recordAttempt(attempt: Omit<AttemptRecord, 'updatedAt'>): Promise<void> {
+export async function recordAttempt(attempt: Omit<AttemptRecord, 'updatedAt'>): Promise<AttemptRecord> {
   const db = await getDb();
-  await db.put('attempts', { ...attempt, updatedAt: Date.now() });
+  const existing = await db.get('attempts', attempt.itemId);
+  const today = getLocalDateKey();
+
+  // Compute spaced-review scheduling for exercises automatically:
+  // - Missed or marked "Revisit in Review" -> due today (+0d)
+  // - Marked "Close" or assisted -> due tomorrow (+1d)
+  // - Answered correctly -> advance spaced stage (+1, +3, +7, +14, +30)
+  let reviewStageIndex = attempt.reviewStageIndex ?? existing?.reviewStageIndex ?? 0;
+  let nextReviewDate = attempt.nextReviewDate;
+
+  if (!nextReviewDate) {
+    if (attempt.rating === 'revisit' || !attempt.correct) {
+      reviewStageIndex = 0;
+      nextReviewDate = today;
+    } else if (attempt.rating === 'close' || attempt.assisted) {
+      reviewStageIndex = Math.max(1, reviewStageIndex);
+      nextReviewDate = addDaysToDateKey(today, SR_INTERVALS[Math.min(reviewStageIndex, SR_INTERVALS.length - 1)]);
+    } else {
+      const nextStage = Math.min(SR_INTERVALS.length, (existing?.reviewStageIndex ?? 0) + 1);
+      reviewStageIndex = nextStage;
+      nextReviewDate =
+        nextStage < SR_INTERVALS.length
+          ? addDaysToDateKey(today, SR_INTERVALS[nextStage])
+          : addDaysToDateKey(today, 30);
+    }
+  }
+
+  const full: AttemptRecord = {
+    ...attempt,
+    reviewStageIndex,
+    nextReviewDate,
+    updatedAt: Date.now(),
+  };
+  await db.put('attempts', full);
+  return full;
 }
 
 export async function deleteAttempts(itemIds: string[]): Promise<void> {
@@ -316,14 +364,74 @@ export async function toggleBookmark(item: Omit<BookmarkRecord, 'key' | 'created
 
 export async function saveNote(note: Omit<NoteRecord, 'updatedAt'>): Promise<NoteRecord> {
   const db = await getDb();
-  const full: NoteRecord = { ...note, updatedAt: Date.now() };
+  const existing = await db.get('notes', note.id);
+  const today = getLocalDateKey();
+  const full: NoteRecord = {
+    ...note,
+    reviewStageIndex: note.reviewStageIndex ?? existing?.reviewStageIndex ?? 0,
+    nextReviewDate: note.nextReviewDate ?? existing?.nextReviewDate ?? today,
+    linkedSpacedId: note.linkedSpacedId ?? existing?.linkedSpacedId,
+    updatedAt: Date.now(),
+  };
   await db.put('notes', full);
+  // Keep linked "What else I learned today" text synced if edited in Notebook
+  if (full.linkedSpacedId) {
+    const linked = await db.get('spacedItems', full.linkedSpacedId);
+    if (linked && linked.text !== full.content.trim()) {
+      await db.put('spacedItems', {
+        ...linked,
+        text: full.content.trim(),
+        updatedAt: Date.now(),
+      });
+    }
+  }
   return full;
+}
+
+export async function markNoteReviewed(id: string): Promise<NoteRecord | null> {
+  const db = await getDb();
+  const existing = await db.get('notes', id);
+  if (!existing) return null;
+  const today = getLocalDateKey();
+  const currStage = existing.reviewStageIndex ?? 0;
+  const nextStage = Math.min(SR_INTERVALS.length, currStage + 1);
+  const nextDue =
+    nextStage < SR_INTERVALS.length
+      ? addDaysToDateKey(today, SR_INTERVALS[nextStage])
+      : today;
+  const updated: NoteRecord = {
+    ...existing,
+    reviewStageIndex: nextStage,
+    nextReviewDate: nextDue,
+    updatedAt: Date.now(),
+  };
+  await db.put('notes', updated);
+  return updated;
+}
+
+export async function snoozeNoteToTomorrow(id: string): Promise<NoteRecord | null> {
+  const db = await getDb();
+  const existing = await db.get('notes', id);
+  if (!existing) return null;
+  const today = getLocalDateKey();
+  const currDue = existing.nextReviewDate ?? today;
+  const base = currDue > today ? currDue : today;
+  const updated: NoteRecord = {
+    ...existing,
+    nextReviewDate: addDaysToDateKey(base, 1),
+    updatedAt: Date.now(),
+  };
+  await db.put('notes', updated);
+  return updated;
 }
 
 export async function deleteNote(id: string): Promise<void> {
   const db = await getDb();
+  const existing = await db.get('notes', id);
   await db.delete('notes', id);
+  if (existing?.linkedSpacedId) {
+    await db.delete('spacedItems', existing.linkedSpacedId);
+  }
 }
 
 export async function savePortfolioEntry(
@@ -379,22 +487,37 @@ export async function setSetting<T>(key: string, value: T): Promise<void> {
   await db.put('settings', { key, value });
 }
 
-export async function addSpacedItem(text: string): Promise<SpacedItem> {
+export async function addSpacedItem(text: string): Promise<{ item: SpacedItem; note: NoteRecord }> {
   const db = await getDb();
   const today = getLocalDateKey();
   const now = Date.now();
+  const cleanText = text.trim();
   const item: SpacedItem = {
     id: `sr:${now}:${Math.random().toString(36).slice(2, 6)}`,
-    text: text.trim(),
+    text: cleanText,
     createdDate: today,
-    stageIndex: 0, // starts at +1 day
+    stageIndex: 0, // starts at +0 (due today!)
     nextDueDate: addDaysToDateKey(today, SR_INTERVALS[0]),
     completedDates: [],
     createdAt: now,
     updatedAt: now,
   };
   await db.put('spacedItems', item);
-  return item;
+
+  // Sync automatically to Notebook so "What else I learned today" lives there too
+  const note: NoteRecord = {
+    id: `learned:${item.id}`,
+    scope: 'learned',
+    title: 'What else I learned today',
+    content: cleanText,
+    reviewStageIndex: 0,
+    nextReviewDate: item.nextDueDate,
+    linkedSpacedId: item.id,
+    updatedAt: now,
+  };
+  await db.put('notes', note);
+
+  return { item, note };
 }
 
 export async function markSpacedItemReviewed(id: string): Promise<SpacedItem | null> {
@@ -415,6 +538,17 @@ export async function markSpacedItemReviewed(id: string): Promise<SpacedItem | n
     updatedAt: Date.now(),
   };
   await db.put('spacedItems', updated);
+
+  // Keep synced Notebook entry updated
+  const linkedNote = await db.get('notes', `learned:${id}`);
+  if (linkedNote) {
+    await db.put('notes', {
+      ...linkedNote,
+      reviewStageIndex: nextStage,
+      nextReviewDate: nextDue,
+      updatedAt: Date.now(),
+    });
+  }
   return updated;
 }
 
@@ -424,18 +558,29 @@ export async function snoozeSpacedItemToTomorrow(id: string): Promise<SpacedItem
   if (!existing) return null;
   const today = getLocalDateKey();
   const base = existing.nextDueDate > today ? existing.nextDueDate : today;
+  const nextDue = addDaysToDateKey(base, 1);
   const updated: SpacedItem = {
     ...existing,
-    nextDueDate: addDaysToDateKey(base, 1),
+    nextDueDate: nextDue,
     updatedAt: Date.now(),
   };
   await db.put('spacedItems', updated);
+
+  const linkedNote = await db.get('notes', `learned:${id}`);
+  if (linkedNote) {
+    await db.put('notes', {
+      ...linkedNote,
+      nextReviewDate: nextDue,
+      updatedAt: Date.now(),
+    });
+  }
   return updated;
 }
 
 export async function deleteSpacedItem(id: string): Promise<void> {
   const db = await getDb();
   await db.delete('spacedItems', id);
+  await db.delete('notes', `learned:${id}`);
 }
 
 export interface LearnerSnapshot {
@@ -450,6 +595,55 @@ export interface LearnerSnapshot {
   lastLocation: LastLocation | null;
   topicCovers: Record<string, string>;
   spacedItems: SpacedItem[];
+  soundEnabled: boolean;
+}
+
+/**
+ * Single source of truth for Daily Review due items across Sidebar, Today, and Review.
+ * Pools:
+ *  - Exercises missed / marked "Revisit in Review" / due today
+ *  - Vocabulary items due for review
+ *  - Notebook notes due today (+0,+1,+3,+7,+14,+30) (excluding linkedSpaced duplicates)
+ *  - "What else I learned today" items due today (+0,+1,+3,+7,+14,+30)
+ */
+export function getDailyReviewSummary(snapshot: LearnerSnapshot) {
+  const todayKey = getLocalDateKey();
+  const now = Date.now();
+
+  const dueExercises = Object.values(snapshot.attempts).filter((a) => {
+    if (a.kind === 'matching') return false;
+    if (a.rating === 'revisit') return true;
+    if (!a.correct) return true;
+    if (a.nextReviewDate && a.nextReviewDate <= todayKey && (a.reviewStageIndex ?? 0) < SR_INTERVALS.length) {
+      return true;
+    }
+    return false;
+  });
+
+  const dueVocab = Object.values(snapshot.mastery).filter(
+    (m) => m.nextReviewAt <= now || m.wrongCount > m.correctCount
+  );
+
+  const dueSpaced = snapshot.spacedItems.filter(
+    (it) => it.stageIndex < SR_INTERVALS.length && it.nextDueDate <= todayKey
+  );
+
+  const dueNotes = snapshot.notes.filter((n) => {
+    if (n.linkedSpacedId) return false; // already counted in dueSpaced
+    if (!n.content.trim()) return false;
+    const stage = n.reviewStageIndex ?? 0;
+    if (stage >= SR_INTERVALS.length) return false;
+    const dueDate = n.nextReviewDate ?? todayKey;
+    return dueDate <= todayKey;
+  });
+
+  return {
+    dueExercises,
+    dueVocab,
+    dueSpaced,
+    dueNotes,
+    totalDue: dueExercises.length + dueVocab.length + dueSpaced.length + dueNotes.length,
+  };
 }
 
 export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
@@ -474,10 +668,11 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     db.getAll('spacedItems'),
   ]);
 
-  const [weeklyPlan, lastLocation, topicCovers] = await Promise.all([
+  const [weeklyPlan, lastLocation, topicCovers, soundEnabled] = await Promise.all([
     getSetting<WeeklyPlan>('weeklyPlan', DEFAULT_WEEKLY_PLAN),
     getSetting<LastLocation | null>('lastLocation', null),
     getSetting<Record<string, string>>('topicCovers', {}),
+    getSetting<boolean>('soundEnabled', true),
   ]);
 
   return {
@@ -492,6 +687,7 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     lastLocation,
     topicCovers,
     spacedItems: spacedItems.sort((a, b) => a.nextDueDate.localeCompare(b.nextDueDate)),
+    soundEnabled,
   };
 }
 

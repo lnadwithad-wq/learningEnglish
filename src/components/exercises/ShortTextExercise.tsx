@@ -10,6 +10,8 @@ import { Bookmark, Check, HelpCircle, Lightbulb, RotateCcw, X } from 'lucide-rea
 import { useLearner } from '../../context/LearnerContext';
 import { extractCleanNotes } from '../../data/curriculumLoader';
 import type { BookmarkType, MasteryStage } from '../../data/learnerDb';
+import { playCorrect, playWrong } from '../../utils/soundEngine';
+import { SpeakButton } from '../SpeakButton';
 
 function normalizeAnswer(str: string): string {
   return str
@@ -50,6 +52,7 @@ interface ShortTextExerciseProps {
   eyebrow: string;
   meaning?: string;
   contextPrompt: string;
+  fullExampleSentence?: string;
   maskedHint?: string;
   canonicalAnswer: string;
   acceptedAnswers?: string[];
@@ -68,6 +71,7 @@ export function ShortTextExercise({
   eyebrow,
   meaning,
   contextPrompt,
+  fullExampleSentence,
   maskedHint,
   canonicalAnswer,
   acceptedAnswers,
@@ -105,6 +109,8 @@ export function ShortTextExercise({
     const usedAssistance = hintLevel > 0 || revealed;
 
     setStatus(isRight ? (usedAssistance ? 'assisted' : 'correct') : 'wrong');
+    if (isRight) playCorrect();
+    else playWrong();
 
     await logAttempt({
       itemId,
@@ -114,6 +120,7 @@ export function ShortTextExercise({
       correct: isRight,
       assisted: usedAssistance,
       answer: value,
+      rating: isRight ? (usedAssistance ? 'close' : 'correct') : 'revisit',
     });
 
     if (contextId && unitId) {
@@ -147,6 +154,7 @@ export function ShortTextExercise({
       correct: false,
       assisted: true,
       answer: '',
+      rating: 'revisit',
     });
     if (contextId && unitId) {
       await markMastery({
@@ -305,13 +313,25 @@ export function ShortTextExercise({
             padding: '12px 14px',
           }}
         >
-          <div className="row" style={{ gap: 6 }}>
-            {status === 'correct' ? (
-              <Check size={16} color="#2A5C30" />
-            ) : status === 'wrong' ? (
-              <X size={16} color="#9E475B" />
-            ) : null}
-            <strong>Target: {canonicalAnswer}</strong>
+          <div className="row-between" style={{ gap: 8 }}>
+            <div className="row" style={{ gap: 6 }}>
+              {status === 'correct' ? (
+                <Check size={16} color="#2A5C30" />
+              ) : status === 'wrong' ? (
+                <X size={16} color="#9E475B" />
+              ) : null}
+              <strong>Target: {canonicalAnswer}</strong>
+            </div>
+            <div className="row" style={{ gap: 4 }}>
+              <SpeakButton text={canonicalAnswer} label="Listen" title="Pronounce target expression" />
+              {fullExampleSentence && (
+                <SpeakButton
+                  text={fullExampleSentence}
+                  label="Sentence"
+                  title="Listen to full example sentence"
+                />
+              )}
+            </div>
           </div>
           {alternateAnswers.length > 0 && (
             <div style={{ fontSize: 12.5 }} className="muted">

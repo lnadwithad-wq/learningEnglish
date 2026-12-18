@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { loadTopics } from './data/curriculumLoader';
 import { LearnerProvider, useLearner } from './context/LearnerContext';
 import type { TopicMeta } from './types/curriculum';
@@ -16,7 +16,8 @@ import { CollectionPage } from './pages/CollectionPage';
 import { NotebookPage } from './pages/NotebookPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { ProgressPage } from './pages/ProgressPage';
-import { getLocalDateKey, SR_INTERVALS } from './data/learnerDb';
+import { getDailyReviewSummary } from './data/learnerDb';
+import { playPop } from './utils/soundEngine';
 
 function AppInner() {
   const { ready, snapshot, toastMessage } = useLearner();
@@ -27,6 +28,7 @@ function AppInner() {
     topicId: string;
     unitId?: string;
   } | null>(null);
+  const mainAreaRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     loadTopics()
@@ -34,17 +36,25 @@ function AppInner() {
       .catch((err) => setError(String(err)));
   }, []);
 
-  const reviewDueCount = useMemo(() => {
-    const now = Date.now();
-    const todayKey = getLocalDateKey();
-    const vocabDue = Object.values(snapshot.mastery).filter(
-      (m) => m.nextReviewAt <= now || m.wrongCount > m.correctCount
-    ).length;
-    const spacedDue = snapshot.spacedItems.filter(
-      (it) => it.stageIndex < SR_INTERVALS.length && it.nextDueDate <= todayKey
-    ).length;
-    return vocabDue + spacedDue;
-  }, [snapshot.mastery, snapshot.spacedItems]);
+  // Gentle tactile "pop" on interactive button clicks (respects global sound toggle)
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const btn = target.closest('button, [role="button"]') as HTMLElement | null;
+      if (!btn) return;
+      if ((btn as HTMLButtonElement).disabled || btn.getAttribute('aria-disabled') === 'true') return;
+      if (btn.classList.contains('speak-btn') || btn.classList.contains('match-card')) return;
+      playPop();
+    };
+    document.addEventListener('click', handleClick, true);
+    return () => document.removeEventListener('click', handleClick, true);
+  }, []);
+
+  const reviewDueCount = useMemo(
+    () => getDailyReviewSummary(snapshot).totalDue,
+    [snapshot]
+  );
 
   const activeTopicMeta = activeUnitView
     ? topics.find((t) => t.topic_id === activeUnitView.topicId) ?? null
@@ -100,12 +110,13 @@ function AppInner() {
           active={activeTab}
           onNavigate={(tab) => {
             setActiveTab(tab);
+            mainAreaRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           reviewDueCount={reviewDueCount}
         />
 
-        <div className="main-area">
+        <div className="main-area" ref={mainAreaRef}>
           {activeTab === 'today' && (
             <TodayPage topics={topics} onNavigate={setActiveTab} onOpenUnit={openUnit} />
           )}

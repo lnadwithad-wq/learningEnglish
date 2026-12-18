@@ -1,15 +1,20 @@
 /**
  * SpacedRepetitionPage.tsx
  *
- * Reusable Spaced Repetition widget (+1d, +3d, +7d, +14d, +30d) embedded directly
- * inside Today (below Continue learning) and Review — zero navigation friction.
+ * Unified Note Capture & Spaced Repetition Review Schedule (+0, +1, +3, +7, +14, +30).
+ *  - On Today: renders the exact clean Notebook "New note" box ("What else I learned today")
+ *    so anything you jot down saves straight into Notebook AND enters Daily Review automatically.
+ *  - On Review: shows all Notebook notes (plus any legacy spaced items) on the +0/+1/+3/+7/+14/+30 schedule.
  */
 import React, { useMemo, useState } from 'react';
 import { CalendarArrowUp, Check, Plus, Trash2 } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
-import { getLocalDateKey, SR_INTERVALS, type SpacedItem } from '../data/learnerDb';
+import { getLocalDateKey, SR_INTERVALS, type NoteRecord } from '../data/learnerDb';
+import { playCorrect } from '../utils/soundEngine';
+import { SpeakButton } from '../components/SpeakButton';
+import { NoteEditor } from '../components/NoteEditor';
 
-function daysBetween(fromKey: string, toKey: string): number {
+export function daysBetween(fromKey: string, toKey: string): number {
   const [y1, m1, d1] = fromKey.split('-').map(Number);
   const [y2, m2, d2] = toKey.split('-').map(Number);
   const t1 = new Date(y1, m1 - 1, d1).getTime();
@@ -17,55 +22,70 @@ function daysBetween(fromKey: string, toKey: string): number {
   return Math.round((t2 - t1) / (1000 * 60 * 60 * 24));
 }
 
-function formatDueBadge(item: SpacedItem, todayKey: string): { label: string; cls: string } {
-  if (item.stageIndex >= SR_INTERVALS.length) {
+export function formatDueBadge(
+  stageIndex: number,
+  nextDueDate: string,
+  todayKey: string
+): { label: string; cls: string } {
+  if (stageIndex >= SR_INTERVALS.length) {
     return { label: 'Completed', cls: 'pill-green' };
   }
-  const diff = daysBetween(todayKey, item.nextDueDate);
+  const diff = daysBetween(todayKey, nextDueDate);
   if (diff < 0) return { label: `${Math.abs(diff)}d overdue`, cls: 'pill-rose' };
   if (diff === 0) return { label: 'Due today', cls: 'pill-peach' };
   if (diff === 1) return { label: 'Tomorrow', cls: 'pill-gold' };
   return { label: `In ${diff} days`, cls: '' };
 }
 
-export function SpacedItemBar({
-  item,
+export function SpacedReviewCard({
+  title,
+  body,
+  tag,
+  stageIndex,
+  nextDueDate,
   todayKey,
   onReview,
   onSnooze,
   onDelete,
-  compact = false,
 }: {
-  item: SpacedItem;
+  title?: string;
+  body: string;
+  tag?: string;
+  stageIndex: number;
+  nextDueDate: string;
   todayKey: string;
-  onReview: (id: string) => void;
-  onSnooze: (id: string) => void;
-  onDelete?: (id: string) => void;
-  compact?: boolean;
+  onReview: () => void;
+  onSnooze: () => void;
+  onDelete?: () => void;
 }) {
-  const isDone = item.stageIndex >= SR_INTERVALS.length;
-  const isDue = !isDone && item.nextDueDate <= todayKey;
-  const badge = formatDueBadge(item, todayKey);
+  const isDone = stageIndex >= SR_INTERVALS.length;
+  const isDue = !isDone && nextDueDate <= todayKey;
+  const badge = formatDueBadge(stageIndex, nextDueDate, todayKey);
 
   return (
     <div
       className="card-flat row-between"
       style={{
-        padding: compact ? '10px 14px' : '13px 16px',
-        background: isDue ? 'rgba(255, 250, 244, 0.96)' : 'rgba(255, 255, 255, 0.82)',
-        borderColor: isDue ? 'rgba(154, 102, 102, 0.35)' : undefined,
+        padding: '13px 16px',
+        background: isDue ? 'rgba(255, 250, 244, 0.96)' : 'rgba(255, 255, 255, 0.84)',
+        borderColor: isDue ? 'rgba(154, 102, 102, 0.32)' : undefined,
+        alignItems: 'flex-start',
       }}
     >
-      <div className="stack-sm" style={{ gap: 5, flex: 1, minWidth: 200 }}>
-        <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
-          <strong style={{ fontSize: 14.5 }}>{item.text}</strong>
+      <div className="stack-xs" style={{ flex: 1, minWidth: 200 }}>
+        <div className="row" style={{ flexWrap: 'wrap', gap: 7 }}>
+          {tag && <span className="pill">{tag}</span>}
+          {title && <strong style={{ fontSize: 14.5 }}>{title}</strong>}
           <span className={`pill ${badge.cls}`}>{badge.label}</span>
+          <SpeakButton text={body} title="Listen" />
         </div>
 
-        <div className="row" style={{ flexWrap: 'wrap', gap: 5 }}>
+        <p style={{ fontSize: 14.5, lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>{body}</p>
+
+        <div className="row" style={{ flexWrap: 'wrap', gap: 5, marginTop: 2 }}>
           {SR_INTERVALS.map((days, idx) => {
-            const done = idx < item.stageIndex;
-            const current = idx === item.stageIndex;
+            const done = idx < stageIndex;
+            const current = idx === stageIndex;
             return (
               <span
                 key={days}
@@ -73,7 +93,7 @@ export function SpacedItemBar({
                 style={{
                   fontSize: 11,
                   padding: '2px 8px',
-                  opacity: !done && !current ? 0.5 : 1,
+                  opacity: !done && !current ? 0.45 : 1,
                 }}
               >
                 +{days}d
@@ -90,7 +110,10 @@ export function SpacedItemBar({
               type="button"
               className={isDue ? 'primary' : ''}
               style={{ padding: '6px 11px', fontSize: 12.5 }}
-              onClick={() => onReview(item.id)}
+              onClick={() => {
+                playCorrect();
+                onReview();
+              }}
             >
               <Check size={14} />
               Reviewed
@@ -98,7 +121,7 @@ export function SpacedItemBar({
             <button
               type="button"
               style={{ padding: '6px 10px', fontSize: 12.5 }}
-              onClick={() => onSnooze(item.id)}
+              onClick={onSnooze}
               title="Move reminder to tomorrow"
             >
               <CalendarArrowUp size={14} />
@@ -111,7 +134,7 @@ export function SpacedItemBar({
             type="button"
             className="ghost"
             style={{ padding: 6 }}
-            onClick={() => onDelete(item.id)}
+            onClick={onDelete}
             title="Delete item"
           >
             <Trash2 size={14} />
@@ -122,145 +145,165 @@ export function SpacedItemBar({
   );
 }
 
-export function SpacedRepetitionPanel({
-  showFilters = false,
-}: {
-  showFilters?: boolean;
-}) {
-  const { snapshot, createSpacedItem, reviewSpacedItem, snoozeSpacedItem, removeSpacedItem } =
-    useLearner();
-  const [input, setInput] = useState('');
-  const [showUpcoming, setShowUpcoming] = useState(showFilters);
-  const [filter, setFilter] = useState<'all' | 'due' | 'upcoming' | 'done'>('all');
+/**
+ * Today mode (showFilters = false):
+ *   Clean Notebook-style "What else I learned today" card (Title + NoteEditor + "+ Add note")
+ *   that saves directly to Notebook and schedules into Daily Review (+0/+1/+3/+7/+14/+30).
+ *
+ * Review mode (showFilters = true):
+ *   Displays all Notebook notes (and any legacy spaced items) across Due today / Upcoming / Completed.
+ */
+export function SpacedRepetitionPanel({ showFilters = false }: { showFilters?: boolean }) {
+  const {
+    snapshot,
+    upsertNote,
+    reviewSpacedItem,
+    snoozeSpacedItem,
+    removeSpacedItem,
+    reviewNote,
+    snoozeNote,
+    removeNote,
+    showToast,
+  } = useLearner();
+
+  const [title, setTitle] = useState('');
+  const [content, setContent] = useState('');
+  const [filter, setFilter] = useState<'due' | 'upcoming' | 'done'>('due');
 
   const todayKey = getLocalDateKey();
 
-  const dueItems = useMemo(
-    () =>
-      snapshot.spacedItems.filter(
-        (it) => it.stageIndex < SR_INTERVALS.length && it.nextDueDate <= todayKey
-      ),
-    [snapshot.spacedItems, todayKey]
-  );
-
-  const upcomingItems = useMemo(
-    () =>
-      snapshot.spacedItems.filter(
-        (it) => it.stageIndex < SR_INTERVALS.length && it.nextDueDate > todayKey
-      ),
-    [snapshot.spacedItems, todayKey]
-  );
-
-  const doneItems = useMemo(
-    () => snapshot.spacedItems.filter((it) => it.stageIndex >= SR_INTERVALS.length),
-    [snapshot.spacedItems]
-  );
-
-  const handleAdd = async (e: React.FormEvent) => {
+  const handleAddNote = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
-    await createSpacedItem(input);
-    setInput('');
-    if (!showFilters) setShowUpcoming(true);
+    if (!title.trim() && !content.trim()) return;
+    await upsertNote({
+      id: `general:${Date.now()}`,
+      scope: 'general',
+      title: title.trim() || 'What I learned today',
+      content: content.trim() || title.trim(),
+    });
+    setTitle('');
+    setContent('');
+    playCorrect();
+    showToast('Saved to Notebook & Spaced Repetition');
   };
+
+  // Today page: clean Notebook-style New Note box right below Continue Learning
+  if (!showFilters) {
+    return (
+      <section className="card stack-sm">
+        <div className="eyebrow">What else I learned today</div>
+        <form className="stack-sm" onSubmit={handleAddNote}>
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Title (e.g., In the same vein, Concession vs. Condition, Speaking phrases)..."
+          />
+          <NoteEditor
+            rows={3}
+            value={content}
+            onChange={setContent}
+            placeholder="Write your explanation, comparison, pronunciation cue, or example sentences..."
+          />
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <button
+              type="submit"
+              className="primary"
+              disabled={!title.trim() && !content.trim()}
+            >
+              <Plus size={14} />
+              Add note
+            </button>
+          </div>
+        </form>
+      </section>
+    );
+  }
+
+  // Review page -> Notes schedule
+  const nonLinkedNotes = useMemo(
+    () => snapshot.notes.filter((n) => !n.linkedSpacedId && n.content.trim().length > 0),
+    [snapshot.notes]
+  );
+
+  const matchFilter = (stageIndex: number, dueDate: string) => {
+    const isDone = stageIndex >= SR_INTERVALS.length;
+    if (filter === 'done') return isDone;
+    if (filter === 'due') return !isDone && dueDate <= todayKey;
+    return !isDone && dueDate > todayKey;
+  };
+
+  const filteredSpaced = snapshot.spacedItems.filter((it) =>
+    matchFilter(it.stageIndex, it.nextDueDate)
+  );
+  const filteredNotes = nonLinkedNotes.filter((n: NoteRecord) =>
+    matchFilter(n.reviewStageIndex ?? 0, n.nextReviewDate ?? todayKey)
+  );
 
   return (
     <section className="card stack-md">
       <div className="row-between">
-        <div className="eyebrow">Spaced repetition</div>
-        {showFilters ? (
-          <div className="segmented">
-            <button type="button" className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>
-              All
-            </button>
-            <button type="button" className={filter === 'due' ? 'active' : ''} onClick={() => setFilter('due')}>
-              Due today
-            </button>
-            <button type="button" className={filter === 'upcoming' ? 'active' : ''} onClick={() => setFilter('upcoming')}>
-              Upcoming
-            </button>
-            <button type="button" className={filter === 'done' ? 'active' : ''} onClick={() => setFilter('done')}>
-              Completed
-            </button>
-          </div>
-        ) : (
-          upcomingItems.length + doneItems.length > 0 && (
-            <button
-              type="button"
-              className="ghost"
-              style={{ fontSize: 12.5, padding: '4px 9px' }}
-              onClick={() => setShowUpcoming((v) => !v)}
-            >
-              {showUpcoming ? 'Hide scheduled' : `Scheduled (${upcomingItems.length})`}
-            </button>
-          )
-        )}
+        <div className="eyebrow">Notes spaced repetition</div>
+        <div className="segmented">
+          <button
+            type="button"
+            className={filter === 'due' ? 'active' : ''}
+            onClick={() => setFilter('due')}
+          >
+            Due today
+          </button>
+          <button
+            type="button"
+            className={filter === 'upcoming' ? 'active' : ''}
+            onClick={() => setFilter('upcoming')}
+          >
+            Upcoming
+          </button>
+          <button
+            type="button"
+            className={filter === 'done' ? 'active' : ''}
+            onClick={() => setFilter('done')}
+          >
+            Completed
+          </button>
+        </div>
       </div>
 
-      {/* Zero-friction quick-add bar */}
-      <form className="row" onSubmit={handleAdd} style={{ gap: 8 }}>
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Log what you learned today (e.g., Writing Topic 1, Speaking 6-10)..."
-          style={{ flex: 1 }}
-        />
-        <button type="submit" className="primary" disabled={!input.trim()}>
-          <Plus size={15} />
-          Add
-        </button>
-      </form>
-
-      {/* Due Today */}
-      {(!showFilters || filter === 'all' || filter === 'due') && dueItems.length > 0 && (
+      {filteredSpaced.length === 0 && filteredNotes.length === 0 ? (
+        <p className="muted" style={{ fontSize: 14 }}>
+          {filter === 'due'
+            ? 'No notes due today.'
+            : filter === 'upcoming'
+            ? 'Nothing scheduled ahead yet.'
+            : 'No notes have completed the full 30-day cycle yet.'}
+        </p>
+      ) : (
         <div className="stack-sm">
-          {dueItems.map((item) => (
-            <SpacedItemBar
-              key={item.id}
-              item={item}
+          {filteredNotes.map((note) => (
+            <SpacedReviewCard
+              key={note.id}
+              tag={note.scope}
+              title={note.title}
+              body={note.content}
+              stageIndex={note.reviewStageIndex ?? 0}
+              nextDueDate={note.nextReviewDate ?? todayKey}
               todayKey={todayKey}
-              onReview={reviewSpacedItem}
-              onSnooze={snoozeSpacedItem}
-              onDelete={removeSpacedItem}
-              compact={!showFilters}
+              onReview={() => reviewNote(note.id)}
+              onSnooze={() => snoozeNote(note.id)}
+              onDelete={() => removeNote(note.id)}
             />
           ))}
-        </div>
-      )}
-
-      {/* Upcoming */}
-      {((showFilters && (filter === 'all' || filter === 'upcoming')) ||
-        (!showFilters && showUpcoming)) &&
-        upcomingItems.length > 0 && (
-          <div className="stack-sm">
-            {dueItems.length > 0 && <div className="eyebrow">Upcoming</div>}
-            {upcomingItems.map((item) => (
-              <SpacedItemBar
-                key={item.id}
-                item={item}
-                todayKey={todayKey}
-                onReview={reviewSpacedItem}
-                onSnooze={snoozeSpacedItem}
-                onDelete={removeSpacedItem}
-                compact={!showFilters}
-              />
-            ))}
-          </div>
-        )}
-
-      {/* Completed */}
-      {showFilters && (filter === 'all' || filter === 'done') && doneItems.length > 0 && (
-        <div className="stack-sm">
-          <div className="eyebrow">Completed</div>
-          {doneItems.map((item) => (
-            <SpacedItemBar
+          {filteredSpaced.map((item) => (
+            <SpacedReviewCard
               key={item.id}
-              item={item}
+              tag="note"
+              body={item.text}
+              stageIndex={item.stageIndex}
+              nextDueDate={item.nextDueDate}
               todayKey={todayKey}
-              onReview={reviewSpacedItem}
-              onSnooze={snoozeSpacedItem}
-              onDelete={removeSpacedItem}
+              onReview={() => reviewSpacedItem(item.id)}
+              onSnooze={() => snoozeSpacedItem(item.id)}
+              onDelete={() => removeSpacedItem(item.id)}
             />
           ))}
         </div>

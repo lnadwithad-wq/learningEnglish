@@ -7,6 +7,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Mic, Save, Square, Trash2 } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
+import { playCorrect } from '../../utils/soundEngine';
+import { DictateButton } from '../DictateButton';
 
 interface AudioRecorderProps {
   promptId: string;
@@ -33,11 +35,13 @@ export function AudioRecorder({
   const [blob, setBlob] = useState<Blob | null>(existing?.audioBlob ?? null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [notes, setNotes] = useState(existing?.text ?? '');
+  const [interim, setInterim] = useState('');
   const [error, setError] = useState<string | null>(null);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const timerRef = useRef<number | null>(null);
+  const speechRecRef = useRef<{ stop: () => void } | null>(null);
 
   useEffect(() => {
     if (!blob) {
@@ -72,6 +76,65 @@ export function AudioRecorder({
       setElapsed(0);
       setRecording(true);
       timerRef.current = window.setInterval(() => setElapsed((s) => s + 1), 1000);
+
+      // Start live Chrome speech-to-text transcript alongside audio recording when supported
+      try {
+        const w = window as unknown as {
+          SpeechRecognition?: new () => {
+            continuous: boolean;
+            interimResults: boolean;
+            lang: string;
+            onresult: ((ev: {
+              resultIndex: number;
+              results: { length: number; [i: number]: { isFinal: boolean; [j: number]: { transcript: string } } };
+            }) => void) | null;
+            onerror: (() => void) | null;
+            onend: (() => void) | null;
+            start: () => void;
+            stop: () => void;
+          };
+          webkitSpeechRecognition?: new () => {
+            continuous: boolean;
+            interimResults: boolean;
+            lang: string;
+            onresult: ((ev: {
+              resultIndex: number;
+              results: { length: number; [i: number]: { isFinal: boolean; [j: number]: { transcript: string } } };
+            }) => void) | null;
+            onerror: (() => void) | null;
+            onend: (() => void) | null;
+            start: () => void;
+            stop: () => void;
+          };
+        };
+        const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+        if (Ctor) {
+          const rec = new Ctor();
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.lang = 'en-US';
+          rec.onresult = (ev) => {
+            let finalText = '';
+            let interimText = '';
+            for (let i = ev.resultIndex; i < ev.results.length; i++) {
+              const r = ev.results[i];
+              const chunk = r[0]?.transcript ?? '';
+              if (r.isFinal) finalText += chunk;
+              else interimText += chunk;
+            }
+            setInterim(interimText.trim());
+            if (finalText.trim()) {
+              setNotes((prev) => (prev.trim() ? `${prev.trim()} ${finalText.trim()}` : finalText.trim()));
+            }
+          };
+          rec.onerror = () => {};
+          rec.onend = () => setInterim('');
+          rec.start();
+          speechRecRef.current = rec;
+        }
+      } catch {
+        // Live transcript is best-effort; recording continues unaffected
+      }
     } catch {
       setError('Microphone access was denied. You can still type spoken outline notes below.');
     }
@@ -81,6 +144,13 @@ export function AudioRecorder({
     if (mediaRecorderRef.current && recording) {
       mediaRecorderRef.current.stop();
     }
+    try {
+      speechRecRef.current?.stop();
+    } catch {
+      // ignore
+    }
+    speechRecRef.current = null;
+    setInterim('');
     if (timerRef.current) window.clearInterval(timerRef.current);
     setRecording(false);
   };
@@ -100,6 +170,7 @@ export function AudioRecorder({
       audioMime: blob?.type,
       durationSec: elapsed || existing?.durationSec || 0,
     });
+    playCorrect();
     showToast('Speaking response saved to Portfolio');
     onSaved?.();
   };
@@ -137,6 +208,16 @@ export function AudioRecorder({
           </button>
         )}
 
+        {!recording && (
+          <DictateButton
+            label="Dictate transcript"
+            onInterimChange={setInterim}
+            onTranscriptCommit={(chunk) =>
+              setNotes((prev) => (prev.trim() ? `${prev.trim()} ${chunk}` : chunk))
+            }
+          />
+        )}
+
         {blob && !recording && (
           <button type="button" className="ghost" onClick={() => setBlob(null)}>
             <Trash2 size={14} />
@@ -149,11 +230,17 @@ export function AudioRecorder({
         <audio controls src={audioUrl} style={{ width: '100%', height: 40 }} />
       )}
 
+      {interim && (
+        <div className="muted" style={{ fontSize: 12.5, fontStyle: 'italic' }}>
+          Transcribing: {interim}...
+        </div>
+      )}
+
       <textarea
-        rows={3}
+        rows={4}
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
-        placeholder="Optional speaking outline, key expressions used, or self-feedback after listening..."
+        placeholder="Live transcript appears here as you speak — or type your outline & self-feedback..."
         style={{ width: '100%', resize: 'vertical', fontSize: 14 }}
       />
 

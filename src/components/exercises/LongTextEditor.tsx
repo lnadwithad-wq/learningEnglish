@@ -11,6 +11,8 @@ import React, { useMemo, useState } from 'react';
 import { Save } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
 import type { LanguageItem } from '../../types/curriculum';
+import { playCorrect } from '../../utils/soundEngine';
+import { DictateButton } from '../DictateButton';
 
 interface LongTextEditorProps {
   promptId: string;
@@ -180,6 +182,7 @@ export function LongTextEditor({
   const existing = snapshot.portfolio.find((p) => p.promptId === promptId && p.kind === 'writing');
 
   const [text, setText] = useState(existing?.text ?? '');
+  const [interim, setInterim] = useState('');
 
   const wordCount = useMemo(
     () => text.trim().split(/\s+/).filter(Boolean).length,
@@ -219,6 +222,7 @@ export function LongTextEditor({
       }
     }
 
+    playCorrect();
     showToast('Saved to Portfolio');
     onSaved?.();
   };
@@ -270,14 +274,28 @@ export function LongTextEditor({
         rows={6}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Write your response here..."
+        placeholder="Write or dictate your response here..."
         style={{ width: '100%', resize: 'vertical', lineHeight: 1.65 }}
       />
 
+      {interim && (
+        <div className="muted" style={{ fontSize: 12.5, fontStyle: 'italic' }}>
+          Hearing: {interim}...
+        </div>
+      )}
+
       <div className="row-between">
-        <span className="muted" style={{ fontSize: 12 }}>
-          {existing ? `Saved ${new Date(existing.updatedAt).toLocaleString()}` : ''}
-        </span>
+        <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}>
+          <DictateButton
+            onInterimChange={setInterim}
+            onTranscriptCommit={(chunk) =>
+              setText((prev) => (prev.trim() ? `${prev.trim()} ${chunk}` : chunk))
+            }
+          />
+          <span className="muted" style={{ fontSize: 12 }}>
+            {existing ? `Saved ${new Date(existing.updatedAt).toLocaleString()}` : ''}
+          </span>
+        </div>
         <button type="button" className="primary" onClick={handleSave} disabled={!text.trim()}>
           <Save size={14} />
           Save to Portfolio

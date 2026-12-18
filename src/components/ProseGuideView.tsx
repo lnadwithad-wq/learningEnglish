@@ -13,8 +13,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, ExternalLink, PenLine, Save } from 'lucide-react';
 import { cleanProseGuideMarkdown } from '../data/curriculumLoader';
 import { useLearner } from '../context/LearnerContext';
+import { playCorrect } from '../utils/soundEngine';
 import { LongTextEditor } from './exercises/LongTextEditor';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import { NoteEditor } from './NoteEditor';
 
 interface EssaySection {
   id: string;
@@ -104,7 +106,7 @@ function isSubHeading(title: string): boolean {
   return /^(Four scales of study|Writing technique exercise)/i.test(title.trim());
 }
 
-function parseProseGuide(rawMd: string): ParsedGuide {
+export function parseProseGuide(rawMd: string): ParsedGuide {
   const cleaned = cleanProseGuideMarkdown(rawMd);
   if (!cleaned) return { essays: [], extras: [] };
 
@@ -276,25 +278,32 @@ export function ProseGuideView({
   const [personalPassage, setPersonalPassage] = useState('');
   const [readingNote, setReadingNote] = useState('');
 
+  const activeEssay = parsed.essays[activeEssayIdx] ?? parsed.essays[0] ?? null;
+  const activeEssayNoteId = activeEssay ? `prose:${topicId}:${activeEssay.id}` : `reading:${topicId}`;
+
   useEffect(() => {
     setActiveEssayIdx(0);
     setShowImitationEditor(false);
-    const existing = snapshot.notes.find((n) => n.id === `reading:${topicId}`);
-    setReadingNote(existing?.content ?? '');
   }, [topicId]);
 
-  const activeEssay = parsed.essays[activeEssayIdx] ?? parsed.essays[0] ?? null;
+  useEffect(() => {
+    const existing = snapshot.notes.find((n) => n.id === activeEssayNoteId);
+    setReadingNote(existing?.content ?? '');
+  }, [activeEssayNoteId, snapshot.notes]);
 
   const handleSaveReadingNote = async () => {
+    const trimmed = readingNote.trim();
+    if (!trimmed) return;
     await upsertNote({
-      id: `reading:${topicId}`,
+      id: activeEssayNoteId,
       scope: 'reading',
-      refId: topicId,
-      title: `Reading notes: ${topicTitle}`,
+      refId: activeEssay?.id ?? topicId,
+      title: activeEssay ? `Prose: ${activeEssay.shortName}` : `Reading notes: ${topicTitle}`,
       topicId,
-      content: readingNote,
+      content: trimmed,
     });
-    showToast('Reading notes saved');
+    playCorrect();
+    showToast('Essay note saved');
   };
 
   if (parsed.essays.length === 0) {
@@ -343,21 +352,38 @@ export function ProseGuideView({
       {/* Essay Switcher Bar */}
       {parsed.essays.length > 1 && (
         <div className="prose-essay-tabs" role="tablist" aria-label="Topic essays">
-          {parsed.essays.map((essay, idx) => (
-            <button
-              key={essay.id}
-              type="button"
-              role="tab"
-              aria-selected={idx === activeEssayIdx}
-              className={`prose-essay-tab ${idx === activeEssayIdx ? 'active' : ''}`}
-              onClick={() => {
-                setActiveEssayIdx(idx);
-                setShowImitationEditor(false);
-              }}
-            >
-              {essay.shortName}
-            </button>
-          ))}
+          {parsed.essays.map((essay, idx) => {
+            const hasNote = snapshot.notes.some(
+              (n) => n.id === `prose:${topicId}:${essay.id}` && n.content.trim().length > 0
+            );
+            return (
+              <button
+                key={essay.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeEssayIdx}
+                className={`prose-essay-tab ${idx === activeEssayIdx ? 'active' : ''}`}
+                onClick={() => {
+                  setActiveEssayIdx(idx);
+                  setShowImitationEditor(false);
+                }}
+              >
+                <span>{essay.shortName}</span>
+                {hasNote && (
+                  <span
+                    style={{
+                      width: 7,
+                      height: 7,
+                      borderRadius: '50%',
+                      background: idx === activeEssayIdx ? '#B3D6B6' : '#67996C',
+                      display: 'inline-block',
+                    }}
+                    title="Notes saved"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
       )}
 
@@ -508,20 +534,33 @@ export function ProseGuideView({
         )}
       </div>
 
-      {/* Reading Notes */}
+      {/* Per-Essay Reading Notes (saves to Notebook & fills Prose Guide battery) */}
       <section className="card stack-sm">
-        <div className="eyebrow">Reading notes</div>
-        <textarea
+        <div className="row-between">
+          <div className="eyebrow">
+            {activeEssay ? `Notes for ${activeEssay.shortName}` : 'Reading notes'}
+          </div>
+          <span className="muted" style={{ fontSize: 12 }}>
+            Take notes to mark this essay complete
+          </span>
+        </div>
+        <NoteEditor
           rows={4}
           value={readingNote}
-          onChange={(e) => setReadingNote(e.target.value)}
-          placeholder="What stands out about these essays?"
-          style={{ width: '100%', resize: 'vertical' }}
+          onChange={setReadingNote}
+          placeholder="What stands out about this essay's phrasing, structure, or ideas?"
         />
-        <button type="button" onClick={handleSaveReadingNote} style={{ justifySelf: 'start' }}>
-          <Save size={14} />
-          Save reading notes
-        </button>
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <button
+            type="button"
+            className="primary"
+            onClick={handleSaveReadingNote}
+            disabled={!readingNote.trim()}
+          >
+            <Save size={14} />
+            Save essay note
+          </button>
+        </div>
       </section>
     </div>
   );

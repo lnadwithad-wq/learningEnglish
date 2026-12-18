@@ -11,26 +11,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
+import { playCelebration, playScaleNote, playWrong } from '../../utils/soundEngine';
 import type { LanguageItem, MatchingOption } from '../../types/curriculum';
-
-// Ascending C-major scale frequencies across two octaves (C4 -> C6)
-const SCALE_NOTES = [
-  261.63, // C4 (do)
-  293.66, // D4 (re)
-  329.63, // E4 (mi)
-  349.23, // F4 (fa)
-  392.0,  // G4 (sol)
-  440.0,  // A4 (la)
-  493.88, // B4 (ti)
-  523.25, // C5 (do)
-  587.33, // D5 (re)
-  659.25, // E5 (mi)
-  698.46, // F5 (fa)
-  783.99, // G5 (sol)
-  880.0,  // A5 (la)
-  987.77, // B5 (ti)
-  1046.5, // C6 (do)
-];
 
 function shuffleArray<T>(items: T[]): T[] {
   const arr = [...items];
@@ -138,7 +120,6 @@ export function MatchingExercise({
   const [missedIds, setMissedIds] = useState<Record<string, boolean>>({});
   const [soundEnabled, setSoundEnabled] = useState(true);
 
-  const audioCtxRef = useRef<AudioContext | null>(null);
   const wrongTimerRef = useRef<number | null>(null);
   const lastUnitIdRef = useRef<string>(unitId);
 
@@ -171,88 +152,6 @@ export function MatchingExercise({
     return map;
   }, [matchedByExpr]);
 
-  const getAudioCtx = (): AudioContext | null => {
-    if (!soundEnabled) return null;
-    try {
-      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!Ctx) return null;
-      if (!audioCtxRef.current) audioCtxRef.current = new Ctx();
-      if (audioCtxRef.current.state === 'suspended') {
-        audioCtxRef.current.resume().catch(() => {});
-      }
-      return audioCtxRef.current;
-    } catch {
-      return null;
-    }
-  };
-
-  const playNote = (stepIndex: number) => {
-    const ctx = getAudioCtx();
-    if (!ctx) return;
-    try {
-      const freq = SCALE_NOTES[stepIndex % SCALE_NOTES.length];
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.18, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.36);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.38);
-    } catch {
-      // Audio playback failure should never break matching state
-    }
-  };
-
-  const playVictoryChord = () => {
-    const ctx = getAudioCtx();
-    if (!ctx) return;
-    try {
-      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-        const now = ctx.currentTime + i * 0.07;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.5);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.52);
-      });
-    } catch {
-      // Ignore audio errors
-    }
-  };
-
-  const playWrongTone = () => {
-    const ctx = getAudioCtx();
-    if (!ctx) return;
-    try {
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(195, now);
-      osc.frequency.exponentialRampToValueAtTime(145, now + 0.16);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.12, now + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.2);
-    } catch {
-      // Ignore audio errors
-    }
-  };
-
   const evaluatePair = (exprId: string, optLabel: string) => {
     // Strictly ignore already-frozen items
     if (matchedByExpr[exprId] || matchedOptToPairNum[optLabel] !== undefined) {
@@ -282,11 +181,11 @@ export function MatchingExercise({
       setWrongPair(null);
 
       if (nextPairNum === language.length) {
-        playVictoryChord();
+        playCelebration(soundEnabled);
         const firstTryCorrect = language.filter((l) => !missedIds[l.id]).length;
         onComplete?.(firstTryCorrect, language.length);
       } else {
-        playNote(prevCount);
+        playScaleNote(prevCount, language.length, soundEnabled);
       }
 
       const hadMiss = Boolean(missedIds[expr.id]);
@@ -309,7 +208,7 @@ export function MatchingExercise({
         outcome: hadMiss ? 'assisted' : 'correct',
       });
     } else {
-      playWrongTone();
+      if (soundEnabled) playWrong();
       setMissedIds((prev) => ({ ...prev, [expr.id]: true }));
       setWrongPair({ exprId: expr.id, optLabel: opt.label });
       if (wrongTimerRef.current) window.clearTimeout(wrongTimerRef.current);

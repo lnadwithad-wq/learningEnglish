@@ -1,20 +1,26 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BookA,
   Bookmark,
   BookOpen,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Eye,
+  Feather,
+  FileCheck2,
   Layers,
+  Lightbulb,
   Lock,
   NotebookPen,
-  Pause,
   PenLine,
-  Play,
+  Plus,
   Save,
+  Sparkles,
+  Trash2,
+  type LucideIcon,
 } from 'lucide-react';
 import {
   extractCleanNotes,
@@ -34,8 +40,13 @@ import { SentenceEditor } from '../components/exercises/SentenceEditor';
 import { LongTextEditor } from '../components/exercises/LongTextEditor';
 import { AudioRecorder } from '../components/exercises/AudioRecorder';
 import { ChoiceExercise } from '../components/exercises/ChoiceAndOrdering';
-import { formatDuration } from '../components/Sidebar';
+import { SidebarFooter } from '../components/SidebarFooter';
 import { TopicReadingHub, type ReadingSubTab } from '../components/TopicReadingHub';
+import { PinkBattery } from '../components/PinkBattery';
+import { NoteEditor } from '../components/NoteEditor';
+import { SpeakButton } from '../components/SpeakButton';
+import { parseProseGuide } from '../components/ProseGuideView';
+import { playCorrect } from '../utils/soundEngine';
 
 type WorkspacePanel =
   | UnitStepId
@@ -53,12 +64,12 @@ interface UnitWorkspaceProps {
   onExit: () => void;
 }
 
-const CORE_STEPS: Array<{ id: UnitStepId; label: string }> = [
-  { id: 'understand', label: 'Understand' },
-  { id: 'language', label: 'Language' },
-  { id: 'practice', label: 'Practice' },
-  { id: 'produce', label: 'Produce' },
-  { id: 'summary', label: 'Summary' },
+const CORE_STEPS: Array<{ id: UnitStepId; label: string; Icon: LucideIcon }> = [
+  { id: 'understand', label: 'Understand', Icon: Lightbulb },
+  { id: 'language', label: 'Vocabulary', Icon: BookA },
+  { id: 'practice', label: 'Practice', Icon: PenLine },
+  { id: 'produce', label: 'Produce', Icon: Feather },
+  { id: 'summary', label: 'Summary', Icon: FileCheck2 },
 ];
 
 export function UnitWorkspace({
@@ -74,11 +85,9 @@ export function UnitWorkspace({
     toggleSaved,
     isSaved,
     upsertNote,
+    removeNote,
     updateLastLocation,
     showToast,
-    timerRunning,
-    todayTotalSeconds,
-    toggleTimer,
   } = useLearner();
 
   const [overlay, setOverlay] = useState<NormalizedTopicOverlay | null>(null);
@@ -95,6 +104,14 @@ export function UnitWorkspace({
   const [unitNoteText, setUnitNoteText] = useState('');
   const [activeVocabNoteId, setActiveVocabNoteId] = useState<string | null>(null);
   const [vocabNoteDraft, setVocabNoteDraft] = useState('');
+  const [newExtraTitle, setNewExtraTitle] = useState('');
+  const [newExtraBody, setNewExtraBody] = useState('');
+  const scrollAreaRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollUnitTop = () => {
+    scrollAreaRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -207,6 +224,153 @@ export function UnitWorkspace({
   const isStepDone = (step: UnitStepId) =>
     unit ? Boolean(snapshot.unitSteps[`${unit.id}:${step}`]?.completed) : false;
 
+  const proseEssays = useMemo(() => parseProseGuide(sectionBMd).essays, [sectionBMd]);
+
+  // Real proportional ratios (0..1) driving each pink segmented battery indicator
+  const stepRatios = useMemo(() => {
+    if (!overlay || !unit) {
+      return {
+        understand: 0,
+        language: 0,
+        practice: 0,
+        produce: 0,
+        summary: 0,
+        prose: 0,
+        constructs: 0,
+        constructPractice: 0,
+      };
+    }
+
+    // 1. Understand: complete automatically once a non-empty Understand note is saved
+    const understandDone = snapshot.notes.some(
+      (n) => n.id === `unit:${unit.id}` && n.content.trim().length > 0
+    );
+
+    // 2. Vocabulary: proportion of expressions marked studied (stage >= 1)
+    const vocabTotal = unit.language.length;
+    const vocabDone = unit.language.filter((l) => (snapshot.mastery[l.id]?.stage ?? 0) >= 1).length;
+
+    // 3. Practice: ALL matching + recall + precision + rated rewrites + rated transfers + meaning checks
+    let practiceTotal = 0;
+    let practiceDone = 0;
+    for (const l of unit.language) {
+      practiceTotal += 2; // matching + recall
+      if (snapshot.attempts[`${l.id}-MATCH`]?.answer) practiceDone += 1;
+      const recallId = l.recall_id || `${l.id}-RECALL`;
+      if (snapshot.attempts[recallId]) practiceDone += 1;
+    }
+    for (const p of unit.precision) {
+      practiceTotal += 1;
+      if (snapshot.attempts[p.id]) practiceDone += 1;
+    }
+    for (const rw of unit.rewrites) {
+      practiceTotal += 1;
+      if (snapshot.attempts[rw.id]?.rating) practiceDone += 1;
+    }
+    for (const tr of unitTransfers) {
+      practiceTotal += 1;
+      if (snapshot.attempts[tr.id]?.rating) practiceDone += 1;
+    }
+    for (const md of overlay.meaningDiscrimination) {
+      practiceTotal += 1;
+      if (snapshot.attempts[md.id]) practiceDone += 1;
+    }
+
+    // 4. Produce: ALL writing + craft + niche prompts + speaking + rated bridge tasks
+    const portfolioPromptIds = new Set(snapshot.portfolio.map((p) => p.promptId));
+    let produceTotal = 0;
+    let produceDone = 0;
+    if (unit.craft) {
+      produceTotal += 1;
+      if (portfolioPromptIds.has(unit.craft.id)) produceDone += 1;
+    }
+    for (const w of unit.writing) {
+      produceTotal += 1;
+      if (portfolioPromptIds.has(w.id)) produceDone += 1;
+    }
+    for (const nq of unitNichePrompts) {
+      produceTotal += 1;
+      if (portfolioPromptIds.has(nq.id)) produceDone += 1;
+    }
+    for (const bt of unitBridgeTasks) {
+      produceTotal += 1;
+      if (snapshot.attempts[bt.id]?.rating) produceDone += 1;
+    }
+    for (const s of unit.speaking) {
+      produceTotal += 1;
+      if (portfolioPromptIds.has(s.id)) produceDone += 1;
+    }
+
+    // 5. Prose Guide: hits full ONLY when ALL prose essays in the topic have notes
+    let proseRatio = 0;
+    if (proseEssays.length > 0) {
+      const doneEssays = proseEssays.filter((e) =>
+        snapshot.notes.some(
+          (n) => n.id === `prose:${topicMeta.topic_id}:${e.id}` && n.content.trim().length > 0
+        )
+      ).length;
+      proseRatio = doneEssays / proseEssays.length;
+    } else {
+      proseRatio = snapshot.notes.some(
+        (n) => n.id === `reading:${topicMeta.topic_id}` && n.content.trim().length > 0
+      )
+        ? 1
+        : 0;
+    }
+
+    // 6. Constructs: studied or noted
+    const constructsTotal = overlay.sourceMining.length;
+    const constructsDone = overlay.sourceMining.filter(
+      (m) =>
+        (snapshot.mastery[m.id]?.stage ?? 0) >= 1 ||
+        snapshot.notes.some((n) => n.id === `construct:${m.id}` && n.content.trim().length > 0)
+    ).length;
+
+    // 7. Construct Practice: explicitly rated items
+    const cpTotal = overlay.sourceRewrites.length;
+    const cpDone = overlay.sourceRewrites.filter((rw) => Boolean(snapshot.attempts[rw.id]?.rating)).length;
+
+    return {
+      understand: understandDone ? 1 : 0,
+      language: vocabTotal > 0 ? vocabDone / vocabTotal : 0,
+      practice: practiceTotal > 0 ? practiceDone / practiceTotal : 0,
+      produce: produceTotal > 0 ? produceDone / produceTotal : 0,
+      summary: isStepDone('summary') ? 1 : 0,
+      prose: proseRatio,
+      constructs: constructsTotal > 0 ? constructsDone / constructsTotal : 0,
+      constructPractice: cpTotal > 0 ? cpDone / cpTotal : 0,
+    };
+  }, [
+    overlay,
+    unit,
+    snapshot.notes,
+    snapshot.mastery,
+    snapshot.attempts,
+    snapshot.portfolio,
+    snapshot.unitSteps,
+    unitTransfers,
+    unitNichePrompts,
+    unitBridgeTasks,
+    proseEssays,
+    topicMeta.topic_id,
+  ]);
+
+  // All notes belonging to this unit OR topic (Understand, Vocabulary, Prose, Constructs, Extra)
+  const unitAllNotes = useMemo(() => {
+    if (!unit) return [];
+    const unitVocabIds = new Set(unit.language.map((l) => `vocab:${l.id}`));
+    return snapshot.notes.filter((n) => {
+      if (!n.content.trim()) return false;
+      if (n.id === `unit:${unit.id}`) return true;
+      if (n.unitId === unit.id) return true;
+      if (unitVocabIds.has(n.id)) return true;
+      if (n.topicId === topicMeta.topic_id && (n.scope === 'reading' || n.scope === 'construct')) {
+        return true;
+      }
+      return false;
+    });
+  }, [snapshot.notes, unit, topicMeta.topic_id]);
+
   if (!overlay || !unit) {
     return (
       <div className="unit-shell">
@@ -235,19 +399,44 @@ export function UnitWorkspace({
     if (nextIdx < 0 || nextIdx >= overlay.units.length) return;
     setUnitIndex(nextIdx);
     setPanel('understand');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setPracticeTab('matching');
+    scrollUnitTop();
   };
 
   const handleSaveUnitNote = async () => {
+    const trimmed = unitNoteText.trim();
+    if (!trimmed) return;
     await upsertNote({
       id: `unit:${unit.id}`,
       scope: 'unit',
       refId: unit.id,
       title: `Unit ${unit.number}: ${unit.title}`,
       topicId: topicMeta.topic_id,
-      content: unitNoteText,
+      unitId: unit.id,
+      content: trimmed,
     });
-    showToast('Unit note saved');
+    await completeUnitStep(unit.id, topicMeta.topic_id, 'understand', true);
+    playCorrect();
+    showToast('Understand note saved & synced to Notebook');
+  };
+
+  const handleAddExtraUnitNote = async () => {
+    const body = newExtraBody.trim();
+    if (!body) return;
+    const title = newExtraTitle.trim() || `Unit ${unit.number} note`;
+    await upsertNote({
+      id: `unitnote:${unit.id}:${Date.now()}`,
+      scope: 'unit',
+      refId: unit.id,
+      title,
+      topicId: topicMeta.topic_id,
+      unitId: unit.id,
+      content: body,
+    });
+    setNewExtraTitle('');
+    setNewExtraBody('');
+    playCorrect();
+    showToast('Added to Unit Notes, Notebook & Review');
   };
 
   const openVocabNote = (langId: string) => {
@@ -261,13 +450,15 @@ export function UnitWorkspace({
   };
 
   const saveVocabNote = async (langId: string, target: string) => {
+    if (!vocabNoteDraft.trim()) return;
     await upsertNote({
       id: `vocab:${langId}`,
       scope: 'vocabulary',
       refId: langId,
       title: target,
       topicId: topicMeta.topic_id,
-      content: vocabNoteDraft,
+      unitId: unit.id,
+      content: vocabNoteDraft.trim(),
     });
     showToast('Vocabulary note saved');
     setActiveVocabNoteId(null);
@@ -275,9 +466,26 @@ export function UnitWorkspace({
 
   const unitBookmarked = isSaved('unit', unit.id);
 
+  // Ordered available practice tabs for stepping cleanly with "Up next"
+  const availablePracticeTabs: Array<{ id: PracticeSubTab; label: string }> = [
+    { id: 'matching', label: 'Matching' },
+    { id: 'recall', label: 'Recall' },
+    ...(unit.precision.length > 0 ? [{ id: 'precision' as const, label: 'Precision' }] : []),
+    ...(unit.rewrites.length > 0 ? [{ id: 'rewrites' as const, label: 'Rewrites' }] : []),
+    ...(unitTransfers.length > 0 ? [{ id: 'transfer' as const, label: 'Transfer' }] : []),
+    ...(overlay.meaningDiscrimination.length > 0
+      ? [{ id: 'meaning' as const, label: 'Meaning' }]
+      : []),
+  ];
+  const currentPracticeIdx = availablePracticeTabs.findIndex((t) => t.id === practiceTab);
+  const nextPracticeTab =
+    currentPracticeIdx >= 0 && currentPracticeIdx < availablePracticeTabs.length - 1
+      ? availablePracticeTabs[currentPracticeIdx + 1]
+      : null;
+
   return (
     <div className="unit-shell">
-      {/* Top Topic Bar (no unit dropdown) */}
+      {/* Top Topic Bar (clean — study timer lives in the bottom-left sidebar footer) */}
       <header className="unit-topbar">
         <div className="row">
           <button type="button" onClick={onExit}>
@@ -289,142 +497,180 @@ export function UnitWorkspace({
             {String(topicMeta.number).padStart(2, '0')}. {topicMeta.title}
           </strong>
         </div>
-
-        <button type="button" onClick={toggleTimer} title="Toggle study timer">
-          {timerRunning ? <Pause size={14} /> : <Play size={14} />}
-          {formatDuration(todayTotalSeconds)}
-        </button>
+        <div />
       </header>
 
       <div className="unit-grid">
-        {/* Khan-style Left Unit Sidebar */}
+        {/* Sticky Left Unit Sidebar with pinned bottom-left Today's Study + Sound */}
         <aside className="unit-sidebar">
-          {/* Unit Number Bar with attached Back & Next arrows */}
-          <div className="unit-number-bar">
-            <button
-              type="button"
-              onClick={() => handleUnitChange(unitIndex - 1)}
-              disabled={unitIndex === 0}
-              aria-label="Previous unit"
-              title="Previous unit"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <span>
-              Unit {unit.number} / {String(overlay.units.length).padStart(2, '0')}
-            </span>
-            <button
-              type="button"
-              onClick={() => handleUnitChange(unitIndex + 1)}
-              disabled={unitIndex === overlay.units.length - 1}
-              aria-label="Next unit"
-              title="Next unit"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
-
-          {/* Separate clean Unit Name box directly below */}
-          <div className="unit-name-box">
-            <div className="row-between" style={{ alignItems: 'flex-start', gap: 6 }}>
-              <div className="unit-title">{unit.title}</div>
+          <div className="unit-sidebar-scroll">
+            {/* Unit Number Bar with attached Back & Next arrows */}
+            <div className="unit-number-bar">
               <button
                 type="button"
-                className="ghost"
-                style={{ padding: 4 }}
-                onClick={() =>
-                  toggleSaved({
-                    type: 'unit',
-                    id: unit.id,
-                    title: `Unit ${unit.number}: ${unit.title}`,
-                    subtitle: topicMeta.title,
-                    topicId: topicMeta.topic_id,
-                    unitId: unit.id,
-                  })
-                }
-                title="Bookmark this unit"
+                onClick={() => handleUnitChange(unitIndex - 1)}
+                disabled={unitIndex === 0}
+                aria-label="Previous unit"
+                title="Previous unit"
               >
-                <Bookmark size={15} fill={unitBookmarked ? 'currentColor' : 'none'} />
+                <ChevronLeft size={16} />
               </button>
-            </div>
-          </div>
-
-          {/* 5 Core Steps */}
-          <div className="stack-sm" style={{ gap: 4 }}>
-            {CORE_STEPS.map((s) => (
+              <span>
+                Unit {unit.number} / {String(overlay.units.length).padStart(2, '0')}
+              </span>
               <button
-                key={s.id}
                 type="button"
-                className={`unit-step-btn ${panel === s.id ? 'active' : ''}`}
-                onClick={() => setPanel(s.id)}
+                onClick={() => handleUnitChange(unitIndex + 1)}
+                disabled={unitIndex === overlay.units.length - 1}
+                aria-label="Next unit"
+                title="Next unit"
               >
-                <span>{s.label}</span>
-                {isStepDone(s.id) && <CheckCircle2 size={15} className="step-check" />}
+                <ChevronRight size={16} />
               </button>
-            ))}
-          </div>
-
-          {/* TOPIC READINGS (Consistent icons, zero counts) */}
-          <div style={{ borderTop: '1px solid var(--divider)', paddingTop: 10, marginTop: 4 }}>
-            <div className="eyebrow" style={{ padding: '0 10px 6px' }}>
-              Topic Readings
             </div>
+
+            {/* Separate clean Unit Name box directly below */}
+            <div className="unit-name-box">
+              <div className="row-between" style={{ alignItems: 'flex-start', gap: 6 }}>
+                <div className="unit-title">{unit.title}</div>
+                <button
+                  type="button"
+                  className="ghost"
+                  style={{ padding: 4 }}
+                  onClick={() =>
+                    toggleSaved({
+                      type: 'unit',
+                      id: unit.id,
+                      title: `Unit ${unit.number}: ${unit.title}`,
+                      subtitle: topicMeta.title,
+                      topicId: topicMeta.topic_id,
+                      unitId: unit.id,
+                    })
+                  }
+                  title="Bookmark this unit"
+                >
+                  <Bookmark size={15} fill={unitBookmarked ? 'currentColor' : 'none'} />
+                </button>
+              </div>
+            </div>
+
+            {/* 5 Core Steps with consistent icons + pink segmented battery */}
             <div className="stack-sm" style={{ gap: 4 }}>
-              <button
-                type="button"
-                className={`unit-step-btn ${panel === 'reading_guide' || panel === 'readings' ? 'active' : ''}`}
-                onClick={() => setPanel('reading_guide')}
-              >
-                <BookOpen size={15} />
-                <span>Prose Guide</span>
-              </button>
-              <button
-                type="button"
-                className={`unit-step-btn ${panel === 'reading_constructs' ? 'active' : ''}`}
-                onClick={() => setPanel('reading_constructs')}
-              >
-                <Layers size={15} />
-                <span>Constructs</span>
-              </button>
-              <button
-                type="button"
-                className={`unit-step-btn ${panel === 'reading_practice' ? 'active' : ''}`}
-                onClick={() => setPanel('reading_practice')}
-              >
-                <PenLine size={15} />
-                <span>Construct Practice</span>
-              </button>
+              {CORE_STEPS.map(({ id, label, Icon }) => {
+                const ratio =
+                  id === 'understand'
+                    ? stepRatios.understand
+                    : id === 'language'
+                    ? stepRatios.language
+                    : id === 'practice'
+                    ? stepRatios.practice
+                    : id === 'produce'
+                    ? stepRatios.produce
+                    : stepRatios.summary;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    className={`unit-step-btn ${panel === id ? 'active' : ''}`}
+                    onClick={() => {
+                      setPanel(id);
+                      scrollUnitTop();
+                    }}
+                  >
+                    <Icon size={15} />
+                    <span>{label}</span>
+                    <PinkBattery ratio={ratio} title={`${label} progress`} />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* TOPIC READINGS (Consistent icons + pink segmented battery) */}
+            <div style={{ borderTop: '1px solid var(--divider)', paddingTop: 10, marginTop: 4 }}>
+              <div className="eyebrow" style={{ padding: '0 10px 6px' }}>
+                Topic Readings
+              </div>
+              <div className="stack-sm" style={{ gap: 4 }}>
+                <button
+                  type="button"
+                  className={`unit-step-btn ${panel === 'reading_guide' || panel === 'readings' ? 'active' : ''}`}
+                  onClick={() => {
+                    setPanel('reading_guide');
+                    scrollUnitTop();
+                  }}
+                >
+                  <BookOpen size={15} />
+                  <span>Prose Guide</span>
+                  <PinkBattery ratio={stepRatios.prose} title="Prose Guide progress" />
+                </button>
+                <button
+                  type="button"
+                  className={`unit-step-btn ${panel === 'reading_constructs' ? 'active' : ''}`}
+                  onClick={() => {
+                    setPanel('reading_constructs');
+                    scrollUnitTop();
+                  }}
+                >
+                  <Layers size={15} />
+                  <span>Constructs</span>
+                  <PinkBattery ratio={stepRatios.constructs} title="Constructs progress" />
+                </button>
+                <button
+                  type="button"
+                  className={`unit-step-btn ${panel === 'reading_practice' ? 'active' : ''}`}
+                  onClick={() => {
+                    setPanel('reading_practice');
+                    scrollUnitTop();
+                  }}
+                >
+                  <Sparkles size={15} />
+                  <span>Construct Practice</span>
+                  <PinkBattery
+                    ratio={stepRatios.constructPractice}
+                    title="Construct Practice progress"
+                  />
+                </button>
+              </div>
+            </div>
+
+            {/* UNIT RESOURCES */}
+            <div style={{ borderTop: '1px solid var(--divider)', paddingTop: 10, marginTop: 4 }}>
+              <div className="eyebrow" style={{ padding: '0 10px 6px' }}>
+                Resources
+              </div>
+              <div className="stack-sm" style={{ gap: 4 }}>
+                <button
+                  type="button"
+                  className={`unit-step-btn ${panel === 'unit_notes' ? 'active' : ''}`}
+                  onClick={() => {
+                    setPanel('unit_notes');
+                    scrollUnitTop();
+                  }}
+                >
+                  <NotebookPen size={15} />
+                  <span>Unit notes</span>
+                </button>
+                <button
+                  type="button"
+                  className={`unit-step-btn ${panel === 'saved_items' ? 'active' : ''}`}
+                  onClick={() => {
+                    setPanel('saved_items');
+                    scrollUnitTop();
+                  }}
+                >
+                  <Bookmark size={15} />
+                  <span>Saved items</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* UNIT RESOURCES */}
-          <div style={{ borderTop: '1px solid var(--divider)', paddingTop: 10, marginTop: 4 }}>
-            <div className="eyebrow" style={{ padding: '0 10px 6px' }}>
-              Resources
-            </div>
-            <div className="stack-sm" style={{ gap: 4 }}>
-              <button
-                type="button"
-                className={`unit-step-btn ${panel === 'unit_notes' ? 'active' : ''}`}
-                onClick={() => setPanel('unit_notes')}
-              >
-                <NotebookPen size={15} />
-                <span>Unit notes</span>
-              </button>
-              <button
-                type="button"
-                className={`unit-step-btn ${panel === 'saved_items' ? 'active' : ''}`}
-                onClick={() => setPanel('saved_items')}
-              >
-                <Bookmark size={15} />
-                <span>Saved items</span>
-              </button>
-            </div>
-          </div>
+          <SidebarFooter />
         </aside>
 
-        {/* Main Content Pane */}
-        <main className="unit-main">
+        {/* Scrollable Right Main Content Pane */}
+        <div className="unit-scroll-area" ref={scrollAreaRef}>
+          <main className="unit-main">
           {/* STEP 1: UNDERSTAND */}
           {panel === 'understand' && (
             <div className="stack-lg">
@@ -506,58 +752,58 @@ export function UnitWorkspace({
                 </section>
               )}
 
+              {/* Understand Notes right at the end — saving a note completes Understand automatically */}
+              <section className="card stack-sm">
+                <div className="row-between">
+                  <div className="eyebrow">Understand notes</div>
+                  <span className="muted" style={{ fontSize: 12 }}>
+                    Take notes to complete the Understand section
+                  </span>
+                </div>
+                <NoteEditor
+                  rows={5}
+                  value={unitNoteText}
+                  onChange={setUnitNoteText}
+                  placeholder="Summarize the key ideas, distinctions, or arguments in your own words..."
+                />
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <button
+                    type="button"
+                    className="primary"
+                    onClick={handleSaveUnitNote}
+                    disabled={!unitNoteText.trim()}
+                  >
+                    <Save size={14} />
+                    Save note
+                  </button>
+                </div>
+              </section>
+
               <div className="row-between">
-                <button
-                  type="button"
-                  onClick={() => completeUnitStep(unit.id, topicMeta.topic_id, 'understand', !isStepDone('understand'))}
-                >
-                  <CheckCircle2 size={15} />
-                  {isStepDone('understand') ? 'Marked understood' : 'Mark Understand complete'}
-                </button>
+                <span className="muted" style={{ fontSize: 12.5 }}>
+                  {stepRatios.understand >= 1 ? 'Understand notes saved' : 'Save a note above to complete Understand'}
+                </span>
                 <button
                   type="button"
                   className="primary"
-                  onClick={async () => {
-                    await completeUnitStep(unit.id, topicMeta.topic_id, 'understand', true);
+                  onClick={() => {
                     setPanel('language');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    scrollUnitTop();
                   }}
                 >
-                  Up next: Language
+                  Up next: Vocabulary
                   <ArrowRight size={15} />
                 </button>
               </div>
             </div>
           )}
 
-          {/* STEP 2: LANGUAGE */}
+          {/* STEP 2: VOCABULARY */}
           {panel === 'language' && (
             <div className="stack-lg">
-              <div className="row-between">
-                <div>
-                  <div className="eyebrow">Unit {unit.number}: Language</div>
-                  <h1 style={{ marginTop: 4 }}>Target expressions</h1>
-                </div>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    for (const item of unit.language) {
-                      await markMastery({
-                        contextId: item.id,
-                        topicId: topicMeta.topic_id,
-                        unitId: unit.id,
-                        target: item.target,
-                        meaning: item.meaning,
-                        minStage: 1,
-                      });
-                    }
-                    await completeUnitStep(unit.id, topicMeta.topic_id, 'language', true);
-                    showToast('Marked all expressions as Encountered');
-                  }}
-                >
-                  <CheckCircle2 size={15} />
-                  Mark all as Encountered
-                </button>
+              <div>
+                <div className="eyebrow">Unit {unit.number}: Vocabulary</div>
+                <h1 style={{ marginTop: 4 }}>Target expressions</h1>
               </div>
 
               <div className="stack-md">
@@ -607,6 +853,7 @@ export function UnitWorkspace({
                               Mark studied
                             </button>
                           )}
+                          <SpeakButton text={item.target} title="Listen to pronunciation" />
                           <button
                             type="button"
                             className="ghost"
@@ -642,10 +889,11 @@ export function UnitWorkspace({
                       </div>
 
                       <div
-                        className="card-flat"
-                        style={{ padding: '9px 13px', background: 'var(--ivory)', fontSize: 14.5 }}
+                        className="card-flat row-between"
+                        style={{ padding: '9px 13px', background: 'var(--ivory)', fontSize: 14.5, gap: 10 }}
                       >
-                        {item.example}
+                        <span>{item.example}</span>
+                        <SpeakButton text={item.example} title="Listen to example sentence" />
                       </div>
 
                       {/* Warm pinkish-beige Notes box (without repeating register bubble) */}
@@ -667,21 +915,23 @@ export function UnitWorkspace({
                       )}
 
                       {activeVocabNoteId === item.id && (
-                        <div className="row" style={{ marginTop: 4 }}>
-                          <input
-                            type="text"
+                        <div className="stack-xs" style={{ marginTop: 4 }}>
+                          <NoteEditor
+                            rows={2}
                             value={vocabNoteDraft}
-                            onChange={(e) => setVocabNoteDraft(e.target.value)}
-                            placeholder="Write your own example or reminder..."
-                            style={{ flex: 1, fontSize: 13.5 }}
+                            onChange={setVocabNoteDraft}
+                            placeholder="Write your own example, pronunciation cue, or reminder..."
                           />
-                          <button
-                            type="button"
-                            className="primary"
-                            onClick={() => saveVocabNote(item.id, item.target)}
-                          >
-                            Save
-                          </button>
+                          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                            <button
+                              type="button"
+                              className="primary"
+                              disabled={!vocabNoteDraft.trim()}
+                              onClick={() => saveVocabNote(item.id, item.target)}
+                            >
+                              Save note
+                            </button>
+                          </div>
                         </div>
                       )}
                     </article>
@@ -690,22 +940,51 @@ export function UnitWorkspace({
               </div>
 
               <div className="row-between">
-                <button type="button" onClick={() => setPanel('understand')}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPanel('understand');
+                    scrollUnitTop();
+                  }}
+                >
                   <ArrowLeft size={15} />
                   Understand
                 </button>
-                <button
-                  type="button"
-                  className="primary"
-                  onClick={async () => {
-                    await completeUnitStep(unit.id, topicMeta.topic_id, 'language', true);
-                    setPanel('practice');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                >
-                  Up next: Practice
-                  <ArrowRight size={15} />
-                </button>
+                <div className="row" style={{ flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      for (const item of unit.language) {
+                        await markMastery({
+                          contextId: item.id,
+                          topicId: topicMeta.topic_id,
+                          unitId: unit.id,
+                          target: item.target,
+                          meaning: item.meaning,
+                          minStage: 1,
+                        });
+                      }
+                      await completeUnitStep(unit.id, topicMeta.topic_id, 'language', true);
+                      playCorrect();
+                      showToast('Marked all expressions as Encountered');
+                    }}
+                  >
+                    <CheckCircle2 size={15} />
+                    Mark all as Encountered
+                  </button>
+                  <button
+                    type="button"
+                    className="primary"
+                    onClick={() => {
+                      setPanel('practice');
+                      setPracticeTab('matching');
+                      scrollUnitTop();
+                    }}
+                  >
+                    Up next: Practice
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -799,6 +1078,7 @@ export function UnitWorkspace({
                         eyebrow={String(idx + 1)}
                         meaning={item.meaning}
                         contextPrompt={item.recall_prompt}
+                        fullExampleSentence={item.example}
                         canonicalAnswer={expected.canonical}
                         acceptedAnswers={expected.accepted}
                         explanation={item.register}
@@ -904,22 +1184,48 @@ export function UnitWorkspace({
               )}
 
               <div className="row-between">
-                <button type="button" onClick={() => setPanel('language')}>
-                  <ArrowLeft size={15} />
-                  Language
-                </button>
                 <button
                   type="button"
-                  className="primary"
-                  onClick={async () => {
-                    await completeUnitStep(unit.id, topicMeta.topic_id, 'practice', true);
-                    setPanel('produce');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  onClick={() => {
+                    if (currentPracticeIdx > 0) {
+                      setPracticeTab(availablePracticeTabs[currentPracticeIdx - 1].id);
+                      scrollUnitTop();
+                    } else {
+                      setPanel('language');
+                      scrollUnitTop();
+                    }
                   }}
                 >
-                  Up next: Produce
-                  <ArrowRight size={15} />
+                  <ArrowLeft size={15} />
+                  {currentPracticeIdx > 0
+                    ? availablePracticeTabs[currentPracticeIdx - 1].label
+                    : 'Vocabulary'}
                 </button>
+                {nextPracticeTab ? (
+                  <button
+                    type="button"
+                    className="primary"
+                    onClick={() => {
+                      setPracticeTab(nextPracticeTab.id);
+                      scrollUnitTop();
+                    }}
+                  >
+                    Up next: {nextPracticeTab.label}
+                    <ArrowRight size={15} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="primary"
+                    onClick={() => {
+                      setPanel('produce');
+                      scrollUnitTop();
+                    }}
+                  >
+                    Up next: Produce
+                    <ArrowRight size={15} />
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -1034,17 +1340,22 @@ export function UnitWorkspace({
               </section>
 
               <div className="row-between">
-                <button type="button" onClick={() => setPanel('practice')}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPanel('practice');
+                    scrollUnitTop();
+                  }}
+                >
                   <ArrowLeft size={15} />
                   Practice
                 </button>
                 <button
                   type="button"
                   className="primary"
-                  onClick={async () => {
-                    await completeUnitStep(unit.id, topicMeta.topic_id, 'produce', true);
+                  onClick={() => {
                     setPanel('summary');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    scrollUnitTop();
                   }}
                 >
                   Up next: Summary
@@ -1172,30 +1483,80 @@ export function UnitWorkspace({
             />
           )}
 
-          {/* RESOURCE: UNIT NOTES */}
+          {/* RESOURCE: UNIT NOTES (All notes across Understand, Vocabulary, Reading, Constructs + Add note) */}
           {panel === 'unit_notes' && (
-            <div className="stack-md">
+            <div className="stack-lg">
               <div>
                 <div className="eyebrow">Unit {unit.number}: Notes</div>
                 <h1 style={{ marginTop: 4 }}>Unit notes</h1>
               </div>
-              <div className="card stack-md">
-                <textarea
-                  rows={12}
-                  value={unitNoteText}
-                  onChange={(e) => setUnitNoteText(e.target.value)}
-                  placeholder="Write summaries, personal examples, or reflections for this unit..."
-                  style={{ width: '100%', resize: 'vertical', lineHeight: 1.65 }}
+
+              {/* Add any custom note right inside the unit */}
+              <div className="card stack-sm">
+                <div className="eyebrow">Add note</div>
+                <input
+                  type="text"
+                  value={newExtraTitle}
+                  onChange={(e) => setNewExtraTitle(e.target.value)}
+                  placeholder="Optional title (e.g., Pronunciation tip, grammar cue)..."
                 />
-                <div className="row-between">
-                  <span className="muted" style={{ fontSize: 12.5 }}>
-                    Synced with your Notebook.
-                  </span>
-                  <button type="button" className="primary" onClick={handleSaveUnitNote}>
-                    <Save size={14} />
-                    Save unit note
+                <NoteEditor
+                  rows={3}
+                  value={newExtraBody}
+                  onChange={setNewExtraBody}
+                  placeholder="Jot down anything for this unit — pronunciation notes, silly reminders, personal examples..."
+                />
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <button
+                    type="button"
+                    className="primary"
+                    disabled={!newExtraBody.trim()}
+                    onClick={handleAddExtraUnitNote}
+                  >
+                    <Plus size={14} />
+                    Add note
                   </button>
                 </div>
+              </div>
+
+              {/* All synced notes from Understand, Vocabulary, Prose Guide, Constructs & Custom */}
+              <div className="stack-sm">
+                <div className="eyebrow">All notes in this unit & topic</div>
+                {unitAllNotes.length === 0 ? (
+                  <div className="card">
+                    <p className="muted">
+                      No notes saved here yet. Add one above, or write notes in Understand, Vocabulary, Prose Guide, or Constructs; they all appear here automatically.
+                    </p>
+                  </div>
+                ) : (
+                  unitAllNotes.map((n) => (
+                    <article key={n.id} className="card stack-sm" style={{ padding: '14px 18px' }}>
+                      <div className="row-between">
+                        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                          <span className="pill">{n.scope}</span>
+                          <strong>{n.title}</strong>
+                        </div>
+                        <div className="row" style={{ gap: 6 }}>
+                          <span className="muted" style={{ fontSize: 11.5 }}>
+                            {new Date(n.updatedAt).toLocaleDateString()}
+                          </span>
+                          <button
+                            type="button"
+                            className="ghost"
+                            style={{ padding: 5 }}
+                            onClick={() => removeNote(n.id)}
+                            title="Delete note"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </div>
+                      <p style={{ whiteSpace: 'pre-wrap', fontSize: 14.5, lineHeight: 1.65 }}>
+                        {n.content}
+                      </p>
+                    </article>
+                  ))
+                )}
               </div>
             </div>
           )}
@@ -1235,7 +1596,8 @@ export function UnitWorkspace({
               )}
             </div>
           )}
-        </main>
+          </main>
+        </div>
       </div>
     </div>
   );

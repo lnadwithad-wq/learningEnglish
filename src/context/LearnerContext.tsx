@@ -20,6 +20,7 @@ import {
   getLocalDateKey,
   importLearnerBackup,
   loadLearnerSnapshot,
+  markNoteReviewed,
   markSpacedItemReviewed,
   recordAttempt,
   saveNote,
@@ -27,7 +28,9 @@ import {
   setDayPlannedMinutes,
   setSetting,
   setUnitStepCompleted,
+  snoozeNoteToTomorrow,
   snoozeSpacedItemToTomorrow,
+  SR_INTERVALS,
   toggleBookmark,
   upsertMastery,
   type AttemptRecord,
@@ -40,6 +43,7 @@ import {
   type UnitStepId,
   type WeeklyPlan,
 } from '../data/learnerDb';
+import { setGlobalSoundEnabled } from '../utils/soundEngine';
 
 interface LearnerContextValue {
   ready: boolean;
@@ -74,6 +78,8 @@ interface LearnerContextValue {
   toggleSaved: (item: Omit<BookmarkRecord, 'key' | 'createdAt'>) => Promise<boolean>;
   isSaved: (type: BookmarkRecord['type'], id: string) => boolean;
   upsertNote: (note: Omit<NoteRecord, 'updatedAt'>) => Promise<void>;
+  reviewNote: (id: string) => Promise<void>;
+  snoozeNote: (id: string) => Promise<void>;
   removeNote: (id: string) => Promise<void>;
   upsertPortfolio: (
     entry: Omit<PortfolioEntry, 'createdAt' | 'updatedAt'> & { createdAt?: number }
@@ -85,6 +91,8 @@ interface LearnerContextValue {
   reviewSpacedItem: (id: string) => Promise<void>;
   snoozeSpacedItem: (id: string) => Promise<void>;
   removeSpacedItem: (id: string) => Promise<void>;
+  soundEnabled: boolean;
+  toggleSound: () => Promise<void>;
   exportBackup: () => Promise<string>;
   importBackup: (json: string) => Promise<void>;
   refresh: () => Promise<void>;
@@ -102,6 +110,7 @@ const EMPTY_SNAPSHOT: LearnerSnapshot = {
   lastLocation: null,
   topicCovers: {},
   spacedItems: [],
+  soundEnabled: true,
 };
 
 const LearnerContext = createContext<LearnerContextValue | null>(null);
@@ -119,6 +128,7 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
 
   const refresh = useCallback(async () => {
     const snap = await loadLearnerSnapshot();
+    setGlobalSoundEnabled(snap.soundEnabled);
     setSnapshot(snap);
     setReady(true);
   }, []);
@@ -263,8 +273,7 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
 
   const logAttempt = useCallback<LearnerContextValue['logAttempt']>(
     async (attempt) => {
-      await recordAttempt(attempt);
-      const full: AttemptRecord = { ...attempt, updatedAt: Date.now() };
+      const full = await recordAttempt(attempt);
       setSnapshot((prev) => ({
         ...prev,
         attempts: { ...prev.attempts, [full.itemId]: full },
@@ -336,22 +345,63 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
       setSnapshot((prev) => ({
         ...prev,
         notes: [saved, ...prev.notes.filter((n) => n.id !== saved.id)],
+        spacedItems: saved.linkedSpacedId
+          ? prev.spacedItems.map((it) =>
+              it.id === saved.linkedSpacedId ? { ...it, text: saved.content.trim() } : it
+            )
+          : prev.spacedItems,
       }));
       notifyOtherTabs();
     },
     [notifyOtherTabs]
   );
 
+  const reviewNote = useCallback(
+    async (id: string) => {
+      const updated = await markNoteReviewed(id);
+      if (!updated) return;
+      setSnapshot((prev) => ({
+        ...prev,
+        notes: prev.notes.map((n) => (n.id === id ? updated : n)),
+      }));
+      notifyOtherTabs();
+      showToast(
+        (updated.reviewStageIndex ?? 0) >= SR_INTERVALS.length
+          ? 'Completed 30-day cycle'
+          : 'Note reviewed'
+      );
+    },
+    [notifyOtherTabs, showToast]
+  );
+
+  const snoozeNote = useCallback(
+    async (id: string) => {
+      const updated = await snoozeNoteToTomorrow(id);
+      if (!updated) return;
+      setSnapshot((prev) => ({
+        ...prev,
+        notes: prev.notes.map((n) => (n.id === id ? updated : n)),
+      }));
+      notifyOtherTabs();
+      showToast('Moved to tomorrow');
+    },
+    [notifyOtherTabs, showToast]
+  );
+
   const removeNote = useCallback(
     async (id: string) => {
+      const target = snapshot.notes.find((n) => n.id === id);
       await deleteNote(id);
       setSnapshot((prev) => ({
         ...prev,
         notes: prev.notes.filter((n) => n.id !== id),
+        spacedItems: target?.linkedSpacedId
+          ? prev.spacedItems.filter((it) => it.id !== target.linkedSpacedId)
+          : prev.spacedItems,
       }));
       notifyOtherTabs();
     },
-    [notifyOtherTabs]
+    [notifyOtherTabs, snapshot.notes]
   );
 
   const upsertPortfolio = useCallback<LearnerContextValue['upsertPortfolio']>(
@@ -403,15 +453,16 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
   const createSpacedItem = useCallback(
     async (text: string) => {
       if (!text.trim()) return;
-      const item = await addSpacedItem(text);
+      const { item, note } = await addSpacedItem(text);
       setSnapshot((prev) => ({
         ...prev,
         spacedItems: [item, ...prev.spacedItems].sort((a, b) =>
           a.nextDueDate.localeCompare(b.nextDueDate)
         ),
+        notes: [note, ...prev.notes.filter((n) => n.id !== note.id)],
       }));
       notifyOtherTabs();
-      showToast('Added to Spaced Repetition (+1d)');
+      showToast('Added to Today & Notebook');
     },
     [showToast, notifyOtherTabs]
   );
@@ -425,9 +476,16 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         spacedItems: prev.spacedItems
           .map((it) => (it.id === id ? updated : it))
           .sort((a, b) => a.nextDueDate.localeCompare(b.nextDueDate)),
+        notes: prev.notes.map((n) =>
+          n.linkedSpacedId === id
+            ? { ...n, reviewStageIndex: updated.stageIndex, nextReviewDate: updated.nextDueDate }
+            : n
+        ),
       }));
       notifyOtherTabs();
-      showToast(updated.stageIndex >= 5 ? 'Completed 30-day cycle' : 'Marked reviewed');
+      showToast(
+        updated.stageIndex >= SR_INTERVALS.length ? 'Completed 30-day cycle' : 'Marked reviewed'
+      );
     },
     [showToast, notifyOtherTabs]
   );
@@ -441,6 +499,9 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         spacedItems: prev.spacedItems
           .map((it) => (it.id === id ? updated : it))
           .sort((a, b) => a.nextDueDate.localeCompare(b.nextDueDate)),
+        notes: prev.notes.map((n) =>
+          n.linkedSpacedId === id ? { ...n, nextReviewDate: updated.nextDueDate } : n
+        ),
       }));
       notifyOtherTabs();
       showToast('Moved to tomorrow');
@@ -454,11 +515,20 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
       setSnapshot((prev) => ({
         ...prev,
         spacedItems: prev.spacedItems.filter((it) => it.id !== id),
+        notes: prev.notes.filter((n) => n.linkedSpacedId !== id),
       }));
       notifyOtherTabs();
     },
     [notifyOtherTabs]
   );
+
+  const toggleSound = useCallback(async () => {
+    const next = !snapshot.soundEnabled;
+    setGlobalSoundEnabled(next);
+    await setSetting('soundEnabled', next);
+    setSnapshot((prev) => ({ ...prev, soundEnabled: next }));
+    notifyOtherTabs();
+  }, [snapshot.soundEnabled, notifyOtherTabs]);
 
   const exportBackup = useCallback(async () => exportLearnerBackup(), []);
 
@@ -493,6 +563,8 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         toggleSaved,
         isSaved,
         upsertNote,
+        reviewNote,
+        snoozeNote,
         removeNote,
         upsertPortfolio,
         removePortfolio,
@@ -502,6 +574,8 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         reviewSpacedItem,
         snoozeSpacedItem,
         removeSpacedItem,
+        soundEnabled: snapshot.soundEnabled,
+        toggleSound,
         exportBackup,
         importBackup,
         refresh,

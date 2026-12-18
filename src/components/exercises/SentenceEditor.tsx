@@ -11,6 +11,9 @@ import React, { useState } from 'react';
 import { Bookmark, CheckCircle2, Eye, FolderPlus, Lightbulb, RotateCcw } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
 import type { AttemptKind } from '../../data/learnerDb';
+import { playCorrect } from '../../utils/soundEngine';
+import { SpeakButton } from '../SpeakButton';
+import { DictateButton } from '../DictateButton';
 
 interface SentenceEditorProps {
   itemId: string;
@@ -64,12 +67,13 @@ export function SentenceEditor({
   const savedAttempt = snapshot.attempts[itemId];
 
   const [draft, setDraft] = useState(() => savedAttempt?.answer ?? '');
+  const [interim, setInterim] = useState('');
   const [cueRevealed, setCueRevealed] = useState(() => !hideCueByDefault || Boolean(savedAttempt));
   const [revealed, setRevealed] = useState(() => Boolean(savedAttempt));
-  const [rated, setRated] = useState<'independent' | 'assisted' | 'review' | null>(() => {
+  const [rated, setRated] = useState<'correct' | 'close' | 'revisit' | null>(() => {
     if (!savedAttempt) return null;
-    if (!savedAttempt.correct) return 'review';
-    return savedAttempt.assisted ? 'assisted' : 'independent';
+    if (savedAttempt.rating) return savedAttempt.rating;
+    return null;
   });
 
   const saved = isSaved('grammar', itemId);
@@ -77,7 +81,7 @@ export function SentenceEditor({
 
   const handleReveal = async () => {
     setRevealed(true);
-    // Persist the draft immediately so switching tabs never loses typed work
+    // Persist typed draft immediately without setting `rating` until explicitly self-rated
     if (!savedAttempt && draft.trim()) {
       await logAttempt({
         itemId,
@@ -94,15 +98,17 @@ export function SentenceEditor({
   const handleReset = async () => {
     await clearAttempts([itemId]);
     setDraft('');
+    setInterim('');
     setCueRevealed(!hideCueByDefault);
     setRevealed(false);
     setRated(null);
   };
 
-  const handleRate = async (rating: 'independent' | 'assisted' | 'review') => {
+  const handleRate = async (rating: 'correct' | 'close' | 'revisit') => {
     setRated(rating);
-    const isRight = rating !== 'review';
-    const isAssisted = rating === 'assisted' || (hideCueByDefault && cueRevealed);
+    const isRight = rating !== 'revisit';
+    const isAssisted = rating === 'close' || (hideCueByDefault && cueRevealed);
+    if (rating === 'correct') playCorrect();
 
     await logAttempt({
       itemId,
@@ -112,6 +118,7 @@ export function SentenceEditor({
       correct: isRight,
       assisted: isAssisted,
       answer: draft,
+      rating,
     });
 
     if (contextId && unitId) {
@@ -120,8 +127,8 @@ export function SentenceEditor({
         topicId,
         unitId,
         target: targetLabel || cue || itemId,
-        minStage: rating === 'independent' ? 4 : rating === 'assisted' ? 3 : 2,
-        outcome: rating === 'independent' ? 'correct' : rating === 'assisted' ? 'assisted' : 'wrong',
+        minStage: rating === 'correct' ? 4 : rating === 'close' ? 3 : 2,
+        outcome: rating === 'correct' ? 'correct' : rating === 'close' ? 'assisted' : 'wrong',
       });
     }
 
@@ -158,7 +165,7 @@ export function SentenceEditor({
   return (
     <div
       className={`exercise-box ${
-        rated === 'independent' ? 'correct' : rated === 'review' ? 'wrong' : ''
+        rated === 'correct' ? 'correct' : rated === 'revisit' ? 'wrong' : ''
       }`}
     >
       <div className="row-between">
@@ -220,14 +227,29 @@ export function SentenceEditor({
         rows={3}
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
-        placeholder="Write your response before comparing..."
+        placeholder="Write or dictate your response before comparing..."
         style={{ width: '100%', resize: 'vertical' }}
       />
 
+      {interim && (
+        <div className="muted" style={{ fontSize: 12.5, fontStyle: 'italic' }}>
+          Hearing: {interim}...
+        </div>
+      )}
+
       <div className="row-between">
-        <span className="muted" style={{ fontSize: 12.5 }}>
-          {draft.trim() ? `${draft.trim().split(/\s+/).length} words` : 'Attempt first to reveal'}
-        </span>
+        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+          <DictateButton
+            compact
+            onInterimChange={setInterim}
+            onTranscriptCommit={(chunk) =>
+              setDraft((prev) => (prev.trim() ? `${prev.trim()} ${chunk}` : chunk))
+            }
+          />
+          <span className="muted" style={{ fontSize: 12.5 }}>
+            {draft.trim() ? `${draft.trim().split(/\s+/).length} words` : 'Attempt first to reveal'}
+          </span>
+        </div>
         <div className="row">
           {(revealed || draft.trim()) && (
             <button type="button" className="ghost" onClick={handleReset} title="Clear saved response">
@@ -279,7 +301,10 @@ export function SentenceEditor({
             </>
           ) : (
             <>
-              <div className="eyebrow">Reference model</div>
+              <div className="row-between">
+                <div className="eyebrow">Reference model</div>
+                <SpeakButton text={modelAnswer} label="Listen" title="Listen to model sentence" />
+              </div>
               <p style={{ fontWeight: 700, fontSize: 15, whiteSpace: 'pre-wrap' }}>{modelAnswer}</p>
               {guidance && (
                 <p className="muted" style={{ fontSize: 13.5, whiteSpace: 'pre-wrap' }}>
@@ -296,23 +321,23 @@ export function SentenceEditor({
             <div className="row" style={{ flexWrap: 'wrap' }}>
               <button
                 type="button"
-                className={rated === 'independent' ? 'primary' : ''}
-                onClick={() => handleRate('independent')}
+                className={rated === 'correct' ? 'primary' : ''}
+                onClick={() => handleRate('correct')}
               >
                 <CheckCircle2 size={14} />
-                Accurate & natural
+                Correct
               </button>
               <button
                 type="button"
-                className={rated === 'assisted' ? 'primary' : ''}
-                onClick={() => handleRate('assisted')}
+                className={rated === 'close' ? 'primary' : ''}
+                onClick={() => handleRate('close')}
               >
-                Close (needs small tweak)
+                Close
               </button>
               <button
                 type="button"
-                className={rated === 'review' ? 'primary' : ''}
-                onClick={() => handleRate('review')}
+                className={rated === 'revisit' ? 'primary' : ''}
+                onClick={() => handleRate('revisit')}
               >
                 Revisit in Review
               </button>

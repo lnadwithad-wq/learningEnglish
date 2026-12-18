@@ -20,6 +20,7 @@ import type {
 } from '../types/curriculum';
 import { SentenceEditor } from '../components/exercises/SentenceEditor';
 import { CleanSelect } from '../components/CleanSelect';
+import { SpeakButton } from '../components/SpeakButton';
 
 type VocabTab = 'all' | 'core' | 'contrast' | 'senses' | 'nouns';
 
@@ -203,6 +204,7 @@ export function VocabularyPage({ topics, onOpenUnit }: VocabularyPageProps) {
                 >
                   <div className="row" style={{ flexWrap: 'wrap' }}>
                     <strong>{group.label}</strong>
+                    <SpeakButton text={group.label} title="Listen to pronunciation" />
                     {group.contexts.length > 1 && (
                       <span className="pill pill-purple">
                         {group.contexts.length} separate contexts

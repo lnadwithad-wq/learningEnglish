@@ -28,6 +28,8 @@ import type { NormalizedTopicOverlay, RewriteItem, SourceMiningItem } from '../t
 import { ProseGuideView } from './ProseGuideView';
 import { SentenceEditor } from './exercises/SentenceEditor';
 import { CleanSelect } from './CleanSelect';
+import { SpeakButton } from './SpeakButton';
+import { NoteEditor } from './NoteEditor';
 
 export type ReadingSubTab = 'guide' | 'constructs' | 'practice';
 
@@ -200,13 +202,14 @@ export function TopicReadingHub({
   };
 
   const saveConstructNote = async (m: SourceMiningItem) => {
+    if (!noteDraft.trim()) return;
     await upsertNote({
       id: `construct:${m.id}`,
-      scope: 'reading',
+      scope: 'construct',
       refId: m.id,
       title: m.pattern,
       topicId: topicMeta.topic_id,
-      content: noteDraft,
+      content: noteDraft.trim(),
     });
     showToast('Note saved');
     setActiveNoteId(null);
@@ -392,6 +395,8 @@ export function TopicReadingHub({
                         </button>
                       )}
 
+                      <SpeakButton text={m.pattern} title="Listen to construct" />
+
                       <button
                         type="button"
                         className="ghost"
@@ -427,10 +432,11 @@ export function TopicReadingHub({
                   </div>
 
                   <div
-                    className="card-flat"
-                    style={{ padding: '9px 13px', background: 'var(--ivory)', fontSize: 14.5 }}
+                    className="card-flat row-between"
+                    style={{ padding: '9px 13px', background: 'var(--ivory)', fontSize: 14.5, gap: 10 }}
                   >
-                    {m.originalExample}
+                    <span>{m.originalExample}</span>
+                    <SpeakButton text={m.originalExample} title="Listen to example" />
                   </div>
 
                   {noteLines.length > 0 && (
@@ -464,21 +470,23 @@ export function TopicReadingHub({
                   )}
 
                   {activeNoteId === m.id && (
-                    <div className="row" style={{ marginTop: 4 }}>
-                      <input
-                        type="text"
+                    <div className="stack-xs" style={{ marginTop: 4 }}>
+                      <NoteEditor
+                        rows={2}
                         value={noteDraft}
-                        onChange={(e) => setNoteDraft(e.target.value)}
-                        placeholder="Write your own example or reminder..."
-                        style={{ flex: 1, fontSize: 13.5 }}
+                        onChange={setNoteDraft}
+                        placeholder="Write your own example, pronunciation cue, or reminder..."
                       />
-                      <button
-                        type="button"
-                        className="primary"
-                        onClick={() => saveConstructNote(m)}
-                      >
-                        Save
-                      </button>
+                      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                        <button
+                          type="button"
+                          className="primary"
+                          disabled={!noteDraft.trim()}
+                          onClick={() => saveConstructNote(m)}
+                        >
+                          Save note
+                        </button>
+                      </div>
                     </div>
                   )}
                 </article>
