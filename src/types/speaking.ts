@@ -36,6 +36,18 @@ export interface SpeakingInventoryPhrase {
   partTitle?: string;
 }
 
+export interface SpeakingInventorySentence {
+  id: string;
+  kind: 'sp1' | 'sp2';
+  sourceId: string;
+  sourceNumber: number;
+  sourceTitle: string;
+  file: string;
+  sentence: string;
+  sourceType: 'gap_fill' | 'reconstruction';
+  partTitle?: string;
+}
+
 export interface SpeakingMatchItem {
   id: string;
   round?: number;
@@ -209,4 +221,8 @@ export interface SpeakingReviewQueueItem {
   last_status: SpeakingAiStatus;
   saved_feedback: SpeakingAiFeedback;
   pushed_at: string;
+  /** Spaced repetition tracking (+0, +1, +3, +7, +14, +30; 6 = graduated) */
+  reviewStageIndex?: number;
+  nextReviewDate?: string;
+  lastReviewedDate?: string;
 }

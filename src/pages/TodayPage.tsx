@@ -191,6 +191,12 @@ export function TodayPage({
                     {reviewSummary.dueNotes.length + reviewSummary.dueSpaced.length} notes
                   </span>
                 )}
+                {reviewSummary.dueErrorLogs.length > 0 && (
+                  <span className="pill pill-rose">
+                    {reviewSummary.dueErrorLogs.length}{' '}
+                    {reviewSummary.dueErrorLogs.length === 1 ? 'error' : 'errors'}
+                  </span>
+                )}
               </div>
             </div>
             <button type="button" className="primary" onClick={() => onNavigate('review')}>

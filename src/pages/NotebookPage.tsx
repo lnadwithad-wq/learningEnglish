@@ -6,26 +6,30 @@ import { NoteEditor } from '../components/NoteEditor';
 import { SpeakButton } from '../components/SpeakButton';
 import { playCorrect } from '../utils/soundEngine';
 
-const SCOPE_LABELS: Record<'all' | NoteScope, string> = {
+type NotebookFilter = 'all' | 'speaking' | 'general' | 'writing';
+
+function noteToGroup(scope: NoteScope): Exclude<NotebookFilter, 'all'> {
+  if (scope === 'speaking') return 'speaking';
+  if (scope === 'general' || scope === 'learned') return 'general';
+  return 'writing';
+}
+
+const GROUP_LABELS: Record<NotebookFilter, string> = {
   all: 'All',
-  general: 'General',
   speaking: 'Speaking',
-  unit: 'Unit',
-  vocabulary: 'Vocabulary',
-  reading: 'Reading',
-  construct: 'Constructs',
-  learned: 'Learned',
+  general: 'General',
+  writing: 'Writing',
 };
 
 export function NotebookPage() {
   const { snapshot, upsertNote, removeNote, showToast } = useLearner();
-  const [scopeFilter, setScopeFilter] = useState<'all' | NoteScope>('all');
+  const [scopeFilter, setScopeFilter] = useState<NotebookFilter>('all');
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [editingNote, setEditingNote] = useState<NoteRecord | null>(null);
 
   const visibleNotes = snapshot.notes.filter(
-    (n) => scopeFilter === 'all' || n.scope === scopeFilter
+    (n) => scopeFilter === 'all' || noteToGroup(n.scope) === scopeFilter
   );
 
   const handleSave = async () => {
@@ -48,7 +52,7 @@ export function NotebookPage() {
     setContent('');
     setEditingNote(null);
     playCorrect();
-    showToast('Note saved & synced to Review');
+    showToast('Note saved');
   };
 
   return (
@@ -58,18 +62,16 @@ export function NotebookPage() {
           <h1>Notebook</h1>
         </div>
         <div className="segmented">
-          {(['all', 'speaking', 'unit', 'vocabulary', 'reading', 'construct', 'general'] as const).map(
-            (s) => (
-              <button
-                key={s}
-                type="button"
-                className={scopeFilter === s ? 'active' : ''}
-                onClick={() => setScopeFilter(s)}
-              >
-                {SCOPE_LABELS[s]}
-              </button>
-            )
-          )}
+          {(['all', 'speaking', 'general', 'writing'] as const).map((s) => (
+            <button
+              key={s}
+              type="button"
+              className={scopeFilter === s ? 'active' : ''}
+              onClick={() => setScopeFilter(s)}
+            >
+              {GROUP_LABELS[s]}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -117,13 +119,11 @@ export function NotebookPage() {
           </div>
         ) : (
           visibleNotes.map((n) => {
+            const group = noteToGroup(n.scope);
             const surfaceCls =
-              n.scope === 'speaking'
+              group === 'speaking'
                 ? 'surface-speaking'
-                : n.scope === 'unit' ||
-                  n.scope === 'vocabulary' ||
-                  n.scope === 'reading' ||
-                  n.scope === 'construct'
+                : group === 'writing'
                 ? 'surface-writing'
                 : '';
             return (
@@ -132,39 +132,41 @@ export function NotebookPage() {
                 className={`card ${surfaceCls} stack-sm`}
                 style={{ padding: '16px 20px' }}
               >
-              <div className="row-between">
-                <div>
-                  <span className="eyebrow">{SCOPE_LABELS[n.scope] || n.scope}</span>
-                  <h3 style={{ marginTop: 2 }}>{n.title}</h3>
+                <div className="row-between">
+                  <div>
+                    <span className="eyebrow">{GROUP_LABELS[group]}</span>
+                    <h3 style={{ marginTop: 2 }}>{n.title}</h3>
+                  </div>
+                  <div className="row" style={{ gap: 6 }}>
+                    <SpeakButton text={n.content} title="Listen to note" />
+                    <span className="muted" style={{ fontSize: 12 }}>
+                      {new Date(n.updatedAt).toLocaleDateString()}
+                    </span>
+                    <button
+                      type="button"
+                      className="ghost"
+                      onClick={() => {
+                        setEditingNote(n);
+                        setTitle(n.title);
+                        setContent(n.content);
+                      }}
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      className="ghost"
+                      onClick={() => removeNote(n.id)}
+                      title="Delete note"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
                 </div>
-                <div className="row" style={{ gap: 6 }}>
-                  <SpeakButton text={n.content} title="Listen to note" />
-                  <span className="muted" style={{ fontSize: 12 }}>
-                    {new Date(n.updatedAt).toLocaleDateString()}
-                  </span>
-                  <button
-                    type="button"
-                    className="ghost"
-                    onClick={() => {
-                      setEditingNote(n);
-                      setTitle(n.title);
-                      setContent(n.content);
-                    }}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    className="ghost"
-                    onClick={() => removeNote(n.id)}
-                    title="Delete note"
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                </div>
-              </div>
-              <p style={{ whiteSpace: 'pre-wrap', fontSize: 14.5, lineHeight: 1.65 }}>{n.content}</p>
-            </article>
+                <p style={{ whiteSpace: 'pre-wrap', fontSize: 14.5, lineHeight: 1.65 }}>
+                  {n.content}
+                </p>
+              </article>
             );
           })
         )}

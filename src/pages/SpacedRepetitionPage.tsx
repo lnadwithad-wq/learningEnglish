@@ -45,7 +45,9 @@ export function SpacedReviewCard({
   stageIndex,
   nextDueDate,
   todayKey,
+  exiting = false,
   onReview,
+  onResetToday,
   onSnooze,
   onDelete,
 }: {
@@ -56,7 +58,9 @@ export function SpacedReviewCard({
   stageIndex: number;
   nextDueDate: string;
   todayKey: string;
+  exiting?: boolean;
   onReview: () => void;
+  onResetToday?: () => void;
   onSnooze: () => void;
   onDelete?: () => void;
 }) {
@@ -72,7 +76,7 @@ export function SpacedReviewCard({
 
   return (
     <div
-      className={`card-flat row-between ${surfaceCls}`}
+      className={`card-flat row-between ${surfaceCls} ${exiting ? 'review-card-exiting' : ''}`}
       style={{
         padding: '14px 16px',
         alignItems: 'flex-start',
@@ -113,6 +117,17 @@ export function SpacedReviewCard({
               <CalendarArrowUp size={14} />
               Tomorrow
             </button>
+            {onResetToday && stageIndex > 0 && (
+              <button
+                type="button"
+                className="ghost"
+                style={{ padding: '6px 9px', fontSize: 12.5 }}
+                onClick={onResetToday}
+                title="Reset back to today (+0)"
+              >
+                Reset
+              </button>
+            )}
           </>
         )}
         {onDelete && (

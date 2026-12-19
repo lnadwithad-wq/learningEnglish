@@ -1257,3 +1257,117 @@ input:focus, textarea:focus, select:focus {
   .match-card { padding: 10px 11px; font-size: 13px; }
   .match-card.match-term { font-size: 14px; }
 }
+
+/* =========================================================
+   TOP BAR QUICK TOOLS (FLOATING NOTE + ERROR LOG POPOVERS)
+   ========================================================= */
+.topbar-quick-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.topbar-emoji-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 245, 247, 0.24);
+  background: rgba(255, 245, 247, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.topbar-emoji-btn:hover {
+  background: rgba(255, 245, 247, 0.24);
+  transform: translateY(-1px);
+}
+
+.topbar-emoji-btn.active {
+  background: var(--petal);
+  border-color: var(--petal);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.topbar-popover {
+  position: fixed;
+  top: 68px;
+  right: 26px;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  z-index: 90;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(62, 39, 35, 0.16);
+  box-shadow: 0 18px 46px rgba(62, 39, 35, 0.24);
+  color: var(--espresso);
+  display: grid;
+  gap: 12px;
+  backdrop-filter: blur(18px);
+}
+.topbar-popover.surface-writing {
+  background: rgba(247, 250, 244, 0.97) !important;
+}
+.topbar-popover.surface-speaking {
+  background: rgba(253, 247, 248, 0.97) !important;
+}
+
+.topbar-popover input[type='text'],
+.topbar-popover textarea,
+.error-log-page input[type='text'],
+.error-log-page textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.topbar-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* =========================================================
+   ERROR LOG CARDS & REVIEW SMOOTH GREEN EXIT
+   ========================================================= */
+.error-log-block {
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: grid;
+  gap: 4px;
+}
+
+.error-log-problem {
+  background: rgba(198, 93, 93, 0.08);
+  border: 1px solid rgba(198, 93, 93, 0.18);
+}
+
+.error-log-fix {
+  background: rgba(74, 124, 89, 0.09);
+  border: 1px solid rgba(74, 124, 89, 0.2);
+}
+
+.error-log-takeaway {
+  background: rgba(62, 39, 35, 0.045);
+  border: 1px solid rgba(62, 39, 35, 0.08);
+}
+
+.review-card-exiting,
+.review-card-exiting.surface-writing,
+.review-card-exiting.surface-speaking,
+.review-card-exiting .exercise-box {
+  background: #D5EED8 !important;
+  border-color: #4D8F5A !important;
+  box-shadow: 0 0 0 3px rgba(77, 143, 90, 0.22) !important;
+  transition: background 0.18s ease, border-color 0.18s ease, opacity 0.42s ease 0.78s, transform 0.42s ease 0.78s;
+  opacity: 0.12;
+  transform: scale(0.985);
+  pointer-events: none;
+}

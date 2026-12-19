@@ -1,35 +1,60 @@
 /**
  * ReviewPage.tsx
  *
- * Unified Daily Review hub pooling BOTH Writing & Speaking:
- *  - Every Writing exercise card starts completely BLANK & unrevealed (`freshReviewMode`)
- *    with only a quiet "Last time: Close / Revisit" hint so Mandy tests herself fresh!
- *  - Every Speaking AI review card shows ONLY the question + cue points + target phrases
- *    on the front (NO old transcript, NO feedback yet); clicking "Check yourself" flips to
- *    saved feedback from last time + collapsible model answer, with "Got it" or "Re-grade with AI".
- *  - Every Note card is ultra-minimalist (no tacky +0/+1/+3... pills), gently tinted
- *    sheer blush-beige for Speaking notes and sheer sage-beige for Writing notes.
+ * Unified Daily Review hub pooling BOTH Writing & Speaking (+0, +1, +3, +7, +14, +30):
+ *  - Smooth 1.2-second green confirmation hold before any passed/reviewed card fades out!
+ *  - Wrong / "Still tricky" / "Revisit in Review" resets strictly back to +0d (due today) and stays visible.
+ *  - Speaking Prompts (SP1 Questions & SP2 2-Minute Speaking): whatever Gemini returns on Re-grade,
+ *    moves to the next spaced repetition day (+1 -> +3 -> +7 -> +14 -> +30 -> graduated).
+ *  - Error Log entries appear as recall cards (Problem -> Reveal fix -> Got it / Still tricky).
+ *  - Speaking local missed drills (Gap-Fill, Error Correction, Reconstruction) appear as fresh interactive cards.
+ *  - Every Writing & Speaking exercise card starts completely BLANK & unrevealed (`freshReviewMode`).
  */
-import React, { useEffect, useMemo, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CalendarArrowUp, Check, Eye, RefreshCw, RotateCcw, X } from 'lucide-react';
 import {
   extractExpectedRecallAnswer,
   loadCompleteContextIndex,
   loadTopicOverlay,
   loadTransferPractice,
 } from '../data/curriculumLoader';
+import { loadSpeakingFile } from '../data/speakingLoader';
 import { useLearner } from '../context/LearnerContext';
-import { getDailyReviewSummary, getLocalDateKey, type AttemptRecord } from '../data/learnerDb';
+import {
+  getDailyReviewSummary,
+  getLocalDateKey,
+  type AttemptRecord,
+  type ErrorLogEntry,
+} from '../data/learnerDb';
 import type {
   ContextOccurrence,
   NormalizedTopicOverlay,
   TopicMeta,
   TransferPracticeItem,
 } from '../types/curriculum';
+import type {
+  Sp1TopicData,
+  Sp2CardData,
+  SpeakingErrorCorrectionItem,
+  SpeakingExerciseBlock,
+  SpeakingGapFillItem,
+  SpeakingReconstructionItem,
+  SpeakingReviewQueueItem,
+} from '../types/speaking';
+import {
+  gradeErrorCorrection,
+  gradeGapFill,
+  gradeReconstruction,
+} from '../utils/speakingLocalGrader';
 import { ShortTextExercise } from '../components/exercises/ShortTextExercise';
 import { SentenceEditor } from '../components/exercises/SentenceEditor';
 import { SpeakingReviewCard } from '../components/SpeakingFeedbackBox';
+import { SpeakButton } from '../components/SpeakButton';
+import { DictateButton, stopAllDictation } from '../components/DictateButton';
 import { SpacedRepetitionPanel, SpacedReviewCard } from './SpacedRepetitionPage';
+import { playCorrect, playWrong } from '../utils/soundEngine';
+
+const EXIT_HOLD_MS = 1200;
 
 function lastHintForAttempt(att: AttemptRecord): string | undefined {
   if (att.rating === 'close') return 'Last time: Close';
@@ -37,17 +62,302 @@ function lastHintForAttempt(att: AttemptRecord): string | undefined {
   return undefined;
 }
 
+/* =========================================================
+   ERROR LOG REVIEW CARD (Problem -> Reveal fix -> SR action)
+   ========================================================= */
+function ErrorLogReviewCard({
+  entry,
+  exiting,
+  onGotIt,
+  onResetToday,
+  onSnooze,
+}: {
+  entry: ErrorLogEntry;
+  exiting: boolean;
+  onGotIt: () => void;
+  onResetToday: () => void;
+  onSnooze: () => void;
+}) {
+  const [revealed, setRevealed] = useState(false);
+  const surfaceCls = entry.skill === 'speaking' ? 'surface-speaking' : 'surface-writing';
+
+  return (
+    <div
+      className={`card ${surfaceCls} stack-sm ${exiting ? 'review-card-exiting' : ''}`}
+      style={{ padding: '16px 20px' }}
+    >
+      <div className="row-between" style={{ gap: 8 }}>
+        <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+          <span className="pill pill-accent">
+            🩹 {entry.skill === 'speaking' ? 'Speaking' : 'Writing'}
+          </span>
+          <span className="pill">{entry.category}</span>
+          {entry.contextLabel && (
+            <span className="muted" style={{ fontSize: 12 }}>
+              {entry.contextLabel}
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          className="ghost"
+          style={{ padding: '5px 10px', fontSize: 12.5 }}
+          onClick={() => setRevealed((v) => !v)}
+        >
+          <Eye size={14} />
+          {revealed ? 'Hide fix' : 'Reveal fix'}
+        </button>
+      </div>
+
+      {entry.problem && (
+        <div className="error-log-block error-log-problem">
+          <div className="eyebrow" style={{ fontSize: 10 }}>
+            Problem
+          </div>
+          <div style={{ fontSize: 14.5, lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>
+            {entry.problem}
+          </div>
+        </div>
+      )}
+
+      {revealed && (
+        <div className="stack-xs">
+          {entry.fix && (
+            <div className="error-log-block error-log-fix">
+              <div className="row-between">
+                <div className="eyebrow" style={{ fontSize: 10 }}>
+                  Fix
+                </div>
+                <SpeakButton text={entry.fix} title="Listen to fix" />
+              </div>
+              <div style={{ fontSize: 14.5, fontWeight: 500, lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>
+                {entry.fix}
+              </div>
+            </div>
+          )}
+          {entry.takeaway && (
+            <div className="error-log-block error-log-takeaway">
+              <div className="eyebrow" style={{ fontSize: 10 }}>
+                Takeaway
+              </div>
+              <div style={{ fontSize: 14, lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>
+                {entry.takeaway}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="row" style={{ justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          className="ghost"
+          style={{ padding: '6px 10px', fontSize: 12.5 }}
+          onClick={onSnooze}
+        >
+          <CalendarArrowUp size={14} />
+          Tomorrow
+        </button>
+        <button
+          type="button"
+          className="ghost"
+          style={{ padding: '6px 10px', fontSize: 12.5 }}
+          onClick={() => {
+            playWrong();
+            onResetToday();
+          }}
+        >
+          <RotateCcw size={14} />
+          Still tricky
+        </button>
+        <button
+          type="button"
+          className="primary"
+          style={{ padding: '6px 12px', fontSize: 12.5 }}
+          onClick={() => {
+            playCorrect();
+            onGotIt();
+          }}
+        >
+          <Check size={14} />
+          Got it
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================
+   SPEAKING LOCAL DRILL FRESH REVIEW CARD
+   ========================================================= */
+interface ResolvedSpeakingLocalItem {
+  itemId: string;
+  kind: 'sp_gap_fill' | 'sp_error_correction' | 'sp_reconstruction';
+  topicId: string;
+  topicTitle: string;
+  prompt: string;
+  cues?: string[];
+  targetSentence: string;
+  helperNote?: string;
+  checkFn: (val: string) => { passed: boolean; score: number };
+}
+
+function SpeakingLocalReviewCard({
+  item,
+  lastHint,
+  exiting,
+  onPassed,
+  onMissed,
+}: {
+  item: ResolvedSpeakingLocalItem;
+  lastHint?: string;
+  exiting: boolean;
+  onPassed: (answer: string) => void;
+  onMissed: (answer: string) => void;
+}) {
+  const [value, setValue] = useState('');
+  const [interim, setInterim] = useState('');
+  const [checked, setChecked] = useState(false);
+  const [passed, setPassed] = useState(false);
+
+  const label =
+    item.kind === 'sp_gap_fill'
+      ? 'Speaking Gap-Fill'
+      : item.kind === 'sp_error_correction'
+      ? 'Speaking Error Correction'
+      : 'Speaking Reconstruction';
+
+  const handleCheck = () => {
+    stopAllDictation();
+    const res = item.checkFn(value);
+    setChecked(true);
+    setPassed(res.passed);
+    if (res.passed) {
+      playCorrect();
+      onPassed(value);
+    } else {
+      playWrong();
+      onMissed(value);
+    }
+  };
+
+  return (
+    <div
+      className={`exercise-box surface-speaking ${
+        checked ? (passed ? 'correct' : 'wrong') : ''
+      } ${exiting ? 'review-card-exiting' : ''}`}
+    >
+      <div className="row-between" style={{ gap: 8 }}>
+        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+          <span className="eyebrow">
+            {label} — {item.topicTitle}
+          </span>
+          {lastHint && (
+            <span className="pill" style={{ fontSize: 11 }}>
+              {lastHint}
+            </span>
+          )}
+        </div>
+        {checked && (
+          <span className={`pill ${passed ? 'pill-green' : 'pill-rose'}`}>
+            {passed ? 'Natural match' : 'Reset to today'}
+          </span>
+        )}
+      </div>
+
+      {item.prompt && (
+        <p style={{ fontSize: 15.5, fontWeight: 600, lineHeight: 1.55 }}>{item.prompt}</p>
+      )}
+
+      {item.cues && item.cues.length > 0 && (
+        <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
+          {item.cues.map((c, i) => (
+            <span key={i} className="pill pill-rose" style={{ fontSize: 12 }}>
+              {c}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <textarea
+        rows={2}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder="Speak fresh using the mic (or type the sentence)..."
+        style={{ width: '100%', resize: 'vertical' }}
+      />
+
+      {interim && (
+        <div className="muted" style={{ fontSize: 12.5, fontStyle: 'italic' }}>
+          Hearing: {interim}...
+        </div>
+      )}
+
+      <div className="row-between" style={{ gap: 8 }}>
+        <DictateButton
+          compact
+          label="Speak"
+          onInterimChange={setInterim}
+          onTranscriptCommit={(chunk) =>
+            setValue((prev) => (prev.trim() ? `${prev.trim()} ${chunk}` : chunk))
+          }
+        />
+        <button
+          type="button"
+          className="primary"
+          disabled={!value.trim()}
+          onClick={handleCheck}
+        >
+          Check
+        </button>
+      </div>
+
+      {checked && (
+        <div
+          className="card-flat stack-xs"
+          style={{ padding: '12px 14px', background: passed ? 'var(--green)' : 'var(--ivory)' }}
+        >
+          <div className="row-between" style={{ gap: 8 }}>
+            <div className="row" style={{ gap: 6 }}>
+              {passed ? <Check size={15} color="#2A5C30" /> : <X size={15} color="#9E475B" />}
+              <span className="eyebrow" style={{ fontSize: 10 }}>
+                Target sentence
+              </span>
+            </div>
+            <SpeakButton text={item.targetSentence} label="Listen" title="Listen to target" />
+          </div>
+          <p style={{ fontWeight: 700, fontSize: 14.5, lineHeight: 1.55 }}>{item.targetSentence}</p>
+          {item.helperNote && (
+            <div className="muted" style={{ fontSize: 13 }}>
+              {item.helperNote}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* =========================================================
+   MAIN REVIEW PAGE
+   ========================================================= */
 export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
   const {
     snapshot,
+    logAttempt,
     reviewSpacedItem,
+    resetSpacedItem,
     snoozeSpacedItem,
     removeSpacedItem,
     reviewNote,
+    resetNote,
     snoozeNote,
     removeNote,
-    removeSpeakingReview,
-    pushSpeakingReview,
+    reviewErrorLog,
+    resetErrorLog,
+    snoozeErrorLog,
+    advanceSpeakingReview,
+    resetSpeakingReviewToToday,
     saveSpeakingFeedbackBatch,
   } = useLearner();
 
@@ -55,7 +365,49 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
   const [contextMap, setContextMap] = useState<Record<string, ContextOccurrence>>({});
   const [transfers, setTransfers] = useState<TransferPracticeItem[]>([]);
   const [overlaysByTopic, setOverlaysByTopic] = useState<Record<string, NormalizedTopicOverlay>>({});
+  const [speakingFilesByName, setSpeakingFilesByName] = useState<
+    Record<string, Sp1TopicData | Sp2CardData>
+  >({});
   const [shuffleSeed, setShuffleSeed] = useState(0);
+
+  // Smooth 1.2s green-hold exit IDs so cards turn green & stay briefly before gliding out
+  const [exitingIds, setExitingIds] = useState<Record<string, boolean>>({});
+  // Keep Speaking AI cards visible right after Re-grade so Mandy can read Gemini's feedback before dismissing
+  const [pinnedSpeakingMap, setPinnedSpeakingMap] = useState<
+    Record<string, SpeakingReviewQueueItem>
+  >({});
+  const timersRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    return () => {
+      for (const t of timersRef.current) window.clearTimeout(t);
+    };
+  }, []);
+
+  const triggerDelayedExit = useCallback((id: string, commitFn: () => void | Promise<void>) => {
+    setExitingIds((prev) => ({ ...prev, [id]: true }));
+    const tid = window.setTimeout(async () => {
+      await commitFn();
+      setExitingIds((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+    }, EXIT_HOLD_MS);
+    timersRef.current.push(tid);
+  }, []);
+
+  const markVisualExitingOnly = useCallback((id: string) => {
+    setExitingIds((prev) => ({ ...prev, [id]: true }));
+    const tid = window.setTimeout(() => {
+      setExitingIds((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+    }, EXIT_HOLD_MS + 150);
+    timersRef.current.push(tid);
+  }, []);
 
   const todayKey = getLocalDateKey();
   const summary = useMemo(() => getDailyReviewSummary(snapshot), [snapshot]);
@@ -71,10 +423,15 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
     });
   }, []);
 
+  // Load needed Writing topic overlays for due Writing exercises
   useEffect(() => {
     const neededTopicIds = new Set<string>();
     for (const att of summary.dueExercises) {
-      if (att.topicId && !overlaysByTopic[att.topicId]) {
+      if (
+        att.topicId &&
+        !att.kind.startsWith('sp_') &&
+        !overlaysByTopic[att.topicId]
+      ) {
         neededTopicIds.add(att.topicId);
       }
     }
@@ -97,6 +454,41 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
     };
   }, [summary.dueExercises, topics, overlaysByTopic]);
 
+  // Load needed Speaking JSON files for due Speaking local drills (sp_gap_fill, sp_error_correction, sp_reconstruction)
+  useEffect(() => {
+    const neededFiles = new Set<string>();
+    for (const att of summary.dueExercises) {
+      if (att.kind.startsWith('sp_')) {
+        const fileName = att.itemId.split(':')[0];
+        if (fileName && fileName.endsWith('.json') && !speakingFilesByName[fileName]) {
+          neededFiles.add(fileName);
+        }
+      }
+    }
+    if (neededFiles.size === 0) return;
+
+    let cancelled = false;
+    Promise.all(
+      Array.from(neededFiles).map((fname) =>
+        loadSpeakingFile(fname)
+          .then((loaded) => [fname, loaded] as const)
+          .catch(() => null)
+      )
+    ).then((results) => {
+      if (cancelled) return;
+      setSpeakingFilesByName((prev) => {
+        const next = { ...prev };
+        for (const row of results) {
+          if (row) next[row[0]] = row[1];
+        }
+        return next;
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [summary.dueExercises, speakingFilesByName]);
+
   const topicIdByName = useMemo(() => {
     const map: Record<string, string> = {};
     for (const t of topics) map[t.key.toLowerCase()] = t.topic_id;
@@ -108,16 +500,157 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
     [transfers]
   );
 
-  // Resolve any due Writing exercise attempt into a FRESH (blank, unrevealed) interactive card
-  const renderDueAttemptCard = (att: AttemptRecord, idx: number): React.ReactNode => {
+  // Resolve a missed Speaking local drill from its loaded JSON file
+  const resolveSpeakingLocalAttempt = (att: AttemptRecord): ResolvedSpeakingLocalItem | null => {
+    if (
+      att.kind !== 'sp_gap_fill' &&
+      att.kind !== 'sp_error_correction' &&
+      att.kind !== 'sp_reconstruction'
+    ) {
+      return null;
+    }
+    const parts = att.itemId.split(':');
+    if (parts.length < 4) return null;
+    const [fileName, secId, , rawId] = parts;
+    const loaded = speakingFilesByName[fileName];
+    if (!loaded) return null;
+
+    const isSp1 = 'exercises' in loaded;
+    const topicTitle = isSp1 ? (loaded as Sp1TopicData).topic : (loaded as Sp2CardData).prompt;
+    let targetBlock: SpeakingExerciseBlock | undefined;
+
+    if (isSp1) {
+      const orderNum = Number(secId.replace(/^ex_/, ''));
+      targetBlock = (loaded as Sp1TopicData).exercises?.find((e) => e.order === orderNum);
+    } else {
+      const sp2 = loaded as Sp2CardData;
+      if (secId.startsWith('cons_')) {
+        const orderNum = Number(secId.replace(/^cons_/, ''));
+        targetBlock = sp2.consolidation_exercises?.find((e) => e.order === orderNum);
+      } else {
+        for (const part of sp2.parts || []) {
+          for (const ex of part.exercises || []) {
+            if (`${part.part_id}_ex_${ex.order}` === secId) {
+              targetBlock = ex;
+              break;
+            }
+          }
+          if (targetBlock) break;
+        }
+      }
+    }
+    if (!targetBlock) return null;
+
+    if (att.kind === 'sp_gap_fill') {
+      const it = (targetBlock.items as SpeakingGapFillItem[]).find((x) => x.id === rawId);
+      if (!it) return null;
+      return {
+        itemId: att.itemId,
+        kind: 'sp_gap_fill',
+        topicId: att.topicId,
+        topicTitle,
+        prompt: it.prompt,
+        targetSentence: it.full_sentence,
+        helperNote: it.note,
+        checkFn: (val) => gradeGapFill(val, it.answers, it.full_sentence),
+      };
+    }
+
+    if (att.kind === 'sp_error_correction') {
+      const it = (targetBlock.items as SpeakingErrorCorrectionItem[]).find((x) => x.id === rawId);
+      if (!it) return null;
+      return {
+        itemId: att.itemId,
+        kind: 'sp_error_correction',
+        topicId: att.topicId,
+        topicTitle,
+        prompt: it.flawed,
+        targetSentence: it.corrected,
+        helperNote: it.focus,
+        checkFn: (val) => gradeErrorCorrection(val, it.flawed, it.corrected),
+      };
+    }
+
+    const it = (targetBlock.items as SpeakingReconstructionItem[]).find((x) => x.id === rawId);
+    if (!it) return null;
+    return {
+      itemId: att.itemId,
+      kind: 'sp_reconstruction',
+      topicId: att.topicId,
+      topicTitle,
+      prompt: 'Rebuild the complete natural sentence from these cues:',
+      cues: it.cues,
+      targetSentence: it.answer,
+      checkFn: (val) => gradeReconstruction(val, it.answer),
+    };
+  };
+
+  // Resolve any due Writing or Speaking local exercise attempt into a FRESH interactive card
+  const renderDueAttemptCard = (att: AttemptRecord, idx: number, useDelay: boolean): React.ReactNode => {
     const hint = lastHintForAttempt(att);
+    const cardKey = `att:${att.itemId}`;
+    const isExiting = Boolean(exitingIds[cardKey]);
+    const delayMs = useDelay ? EXIT_HOLD_MS : 0;
+
+    if (att.kind.startsWith('sp_')) {
+      const resolved = resolveSpeakingLocalAttempt(att);
+      if (!resolved) return null;
+      return (
+        <SpeakingLocalReviewCard
+          key={`due-${att.itemId}-${shuffleSeed}`}
+          item={resolved}
+          lastHint={hint}
+          exiting={isExiting}
+          onPassed={(answer) => {
+            if (useDelay) {
+              triggerDelayedExit(cardKey, () =>
+                logAttempt({
+                  itemId: att.itemId,
+                  kind: att.kind,
+                  topicId: att.topicId,
+                  correct: true,
+                  assisted: false,
+                  answer,
+                  rating: 'correct',
+                })
+              );
+            } else {
+              logAttempt({
+                itemId: att.itemId,
+                kind: att.kind,
+                topicId: att.topicId,
+                correct: true,
+                assisted: false,
+                answer,
+                rating: 'correct',
+              });
+            }
+          }}
+          onMissed={(answer) => {
+            logAttempt({
+              itemId: att.itemId,
+              kind: att.kind,
+              topicId: att.topicId,
+              correct: false,
+              assisted: false,
+              answer,
+              rating: 'revisit',
+            });
+          }}
+        />
+      );
+    }
 
     if (att.kind === 'transfer') {
       const tr = transferById.get(att.itemId);
       if (tr) {
         const occ = contextMap[tr.target_context_id];
         return (
-          <div key={`due-${att.itemId}-${shuffleSeed}`} className="surface-writing" style={{ borderRadius: 16 }}>
+          <div
+            key={`due-${att.itemId}-${shuffleSeed}`}
+            className={`surface-writing ${isExiting ? 'review-card-exiting' : ''}`}
+            style={{ borderRadius: 16 }}
+          >
             <SentenceEditor
               itemId={tr.id}
               kind="transfer"
@@ -129,6 +662,10 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
               badgeText={`New context: ${tr.new_context}`}
               lastStatusHint={hint}
               freshReviewMode
+              deferPersistMs={delayMs}
+              onRated={(ok) => {
+                if (ok && useDelay) markVisualExitingOnly(cardKey);
+              }}
               originalPrompt={tr.prompt}
               cue={tr.optional_cue || occ?.target}
               hideCueByDefault={tr.cue_mode === 'uncued'}
@@ -145,7 +682,11 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
       const sr = ov.sourceRewrites.find((r) => r.id === att.itemId);
       if (sr) {
         return (
-          <div key={`due-${att.itemId}-${shuffleSeed}`} className="surface-writing" style={{ borderRadius: 16 }}>
+          <div
+            key={`due-${att.itemId}-${shuffleSeed}`}
+            className={`surface-writing ${isExiting ? 'review-card-exiting' : ''}`}
+            style={{ borderRadius: 16 }}
+          >
             <SentenceEditor
               itemId={sr.id}
               kind="source_rewrite"
@@ -153,6 +694,10 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
               eyebrow={`Construct ${idx + 1}`}
               lastStatusHint={hint}
               freshReviewMode
+              deferPersistMs={delayMs}
+              onRated={(ok) => {
+                if (ok && useDelay) markVisualExitingOnly(cardKey);
+              }}
               originalPrompt={sr.prompt}
               cue={sr.cue}
               hideCueByDefault={sr.hideCueByDefault}
@@ -178,7 +723,11 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
             lang.target
           );
           return (
-            <div key={`due-${att.itemId}-${shuffleSeed}`} className="surface-writing" style={{ borderRadius: 16 }}>
+            <div
+              key={`due-${att.itemId}-${shuffleSeed}`}
+              className={`surface-writing ${isExiting ? 'review-card-exiting' : ''}`}
+              style={{ borderRadius: 16 }}
+            >
               <ShortTextExercise
                 itemId={att.itemId}
                 kind="recall"
@@ -188,6 +737,10 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                 eyebrow={`Recall ${idx + 1}`}
                 lastStatusHint={hint}
                 freshReviewMode
+                deferPersistMs={delayMs}
+                onResult={(ok) => {
+                  if (ok && useDelay) markVisualExitingOnly(cardKey);
+                }}
                 meaning={lang.meaning}
                 contextPrompt={lang.recall_prompt}
                 fullExampleSentence={lang.example}
@@ -204,7 +757,11 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
         const prec = u.precision.find((p) => p.id === att.itemId);
         if (prec) {
           return (
-            <div key={`due-${att.itemId}-${shuffleSeed}`} className="surface-writing" style={{ borderRadius: 16 }}>
+            <div
+              key={`due-${att.itemId}-${shuffleSeed}`}
+              className={`surface-writing ${isExiting ? 'review-card-exiting' : ''}`}
+              style={{ borderRadius: 16 }}
+            >
               <ShortTextExercise
                 itemId={prec.id}
                 kind="precision"
@@ -213,6 +770,10 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                 eyebrow={`Precision ${idx + 1}`}
                 lastStatusHint={hint}
                 freshReviewMode
+                deferPersistMs={delayMs}
+                onResult={(ok) => {
+                  if (ok && useDelay) markVisualExitingOnly(cardKey);
+                }}
                 contextPrompt={prec.prompt}
                 canonicalAnswer={prec.answer}
                 acceptedAnswers={prec.accepted_answers}
@@ -225,7 +786,11 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
         const rw = u.rewrites.find((r) => r.id === att.itemId);
         if (rw) {
           return (
-            <div key={`due-${att.itemId}-${shuffleSeed}`} className="surface-writing" style={{ borderRadius: 16 }}>
+            <div
+              key={`due-${att.itemId}-${shuffleSeed}`}
+              className={`surface-writing ${isExiting ? 'review-card-exiting' : ''}`}
+              style={{ borderRadius: 16 }}
+            >
               <SentenceEditor
                 itemId={rw.id}
                 kind="rewrite"
@@ -235,6 +800,10 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                 eyebrow={`Rewrite ${idx + 1}`}
                 lastStatusHint={hint}
                 freshReviewMode
+                deferPersistMs={delayMs}
+                onRated={(ok) => {
+                  if (ok && useDelay) markVisualExitingOnly(cardKey);
+                }}
                 originalPrompt={rw.prompt}
                 cue={rw.cue}
                 modelAnswer={rw.answer}
@@ -264,6 +833,16 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
     [summary.dueVocab, dueRecallContextIds]
   );
 
+  // Combine due Speaking AI items + any item Mandy just re-graded in this session so feedback stays readable
+  const visibleDueSpeaking = useMemo(() => {
+    const map = new Map<string, SpeakingReviewQueueItem>();
+    for (const it of summary.dueSpeakingReview) map.set(it.queue_id, it);
+    for (const [qid, pinned] of Object.entries(pinnedSpeakingMap)) {
+      if (!map.has(qid)) map.set(qid, pinned);
+    }
+    return Array.from(map.values());
+  }, [summary.dueSpeakingReview, pinnedSpeakingMap]);
+
   const practiceVocabDeck = useMemo(() => {
     const now = Date.now();
     const list = Object.values(snapshot.mastery);
@@ -285,7 +864,11 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
   }, [transfers, snapshot.mastery, shuffleSeed]);
 
   const dueExerciseCards = summary.dueExercises
-    .map((att, idx) => renderDueAttemptCard(att, idx))
+    .map((att, idx) => renderDueAttemptCard(att, idx, true))
+    .filter(Boolean);
+
+  const practiceExerciseCards = summary.dueExercises
+    .map((att, idx) => renderDueAttemptCard(att, idx, false))
     .filter(Boolean);
 
   return (
@@ -296,7 +879,11 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
         </div>
         <div className="row" style={{ flexWrap: 'wrap' }}>
           <div className="segmented">
-            <button type="button" className={mode === 'due' ? 'active' : ''} onClick={() => setMode('due')}>
+            <button
+              type="button"
+              className={mode === 'due' ? 'active' : ''}
+              onClick={() => setMode('due')}
+            >
               Due today ({summary.totalDue})
             </button>
             <button
@@ -306,7 +893,11 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
             >
               Exercises
             </button>
-            <button type="button" className={mode === 'notes' ? 'active' : ''} onClick={() => setMode('notes')}>
+            <button
+              type="button"
+              className={mode === 'notes' ? 'active' : ''}
+              onClick={() => setMode('notes')}
+            >
               Notes
             </button>
           </div>
@@ -319,44 +910,98 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
         </div>
       </div>
 
-      {/* TAB 1: UNIFIED DAILY REVIEW (FRESH CARDS — NO PAST ANSWERS SHOWN) */}
+      {/* TAB 1: UNIFIED DAILY REVIEW (FRESH CARDS + 1.2s GREEN HOLD + WRONG -> +0) */}
       {mode === 'due' && (
         <div className="stack-lg">
-          {summary.totalDue === 0 ? (
+          {summary.totalDue === 0 && visibleDueSpeaking.length === 0 ? (
             <div className="card stack-sm">
               <h3>You have nothing to review today.</h3>
               <p className="muted" style={{ fontSize: 14.5 }}>
-                All scheduled Speaking, Writing, vocabulary, and notes are caught up.
+                All scheduled Speaking, Writing, vocabulary, error logs, and notes are caught up.
               </p>
             </div>
           ) : (
             <>
-              {/* 1. Speaking Review Cards (fresh front -> flip to saved AI feedback) */}
-              {summary.dueSpeakingReview.length > 0 && (
+              {/* 1. Speaking Prompts & Transfers due today */}
+              {visibleDueSpeaking.length > 0 && (
                 <section className="stack-md">
                   <div className="eyebrow">Speaking due today</div>
-                  {summary.dueSpeakingReview.map((item) => (
-                    <SpeakingReviewCard
-                      key={item.queue_id}
-                      item={item}
-                      onGotIt={() => removeSpeakingReview(item.queue_id)}
-                      onUpdatedFeedback={async (updated) => {
-                        await saveSpeakingFeedbackBatch({ [item.queue_id]: updated });
-                        await pushSpeakingReview({
-                          ...item,
-                          last_status: updated.status,
-                          saved_feedback: updated,
-                        });
-                      }}
-                    />
-                  ))}
+                  {visibleDueSpeaking.map((item) => {
+                    const cardKey = `spai:${item.queue_id}`;
+                    const wasPinned = Boolean(pinnedSpeakingMap[item.queue_id]);
+                    return (
+                      <SpeakingReviewCard
+                        key={item.queue_id}
+                        item={item}
+                        exiting={Boolean(exitingIds[cardKey])}
+                        onGotIt={() => {
+                          triggerDelayedExit(cardKey, async () => {
+                            if (wasPinned) {
+                              setPinnedSpeakingMap((prev) => {
+                                const next = { ...prev };
+                                delete next[item.queue_id];
+                                return next;
+                              });
+                            } else {
+                              await advanceSpeakingReview(item.queue_id);
+                            }
+                          });
+                        }}
+                        onResetToday={() => {
+                          setPinnedSpeakingMap((prev) => {
+                            const next = { ...prev };
+                            delete next[item.queue_id];
+                            return next;
+                          });
+                          resetSpeakingReviewToToday(item.queue_id);
+                        }}
+                        onUpdatedFeedback={async (updated) => {
+                          await saveSpeakingFeedbackBatch({ [item.queue_id]: updated });
+                          // Keep card visible so Mandy can read Gemini's fresh feedback while advancing SR!
+                          setPinnedSpeakingMap((prev) => ({
+                            ...prev,
+                            [item.queue_id]: {
+                              ...item,
+                              last_status: updated.status,
+                              saved_feedback: updated,
+                            },
+                          }));
+                          await advanceSpeakingReview(item.queue_id, updated);
+                        }}
+                      />
+                    );
+                  })}
                 </section>
               )}
 
-              {/* 2. Writing & Vocabulary Exercises due today (starts blank!) */}
+              {/* 2. Error Log items due today */}
+              {summary.dueErrorLogs.length > 0 && (
+                <section className="stack-md">
+                  <div className="eyebrow">Error log due today</div>
+                  <div className="stack-sm">
+                    {summary.dueErrorLogs.map((entry) => {
+                      const cardKey = `err:${entry.id}`;
+                      return (
+                        <ErrorLogReviewCard
+                          key={entry.id}
+                          entry={entry}
+                          exiting={Boolean(exitingIds[cardKey])}
+                          onGotIt={() =>
+                            triggerDelayedExit(cardKey, () => reviewErrorLog(entry.id))
+                          }
+                          onResetToday={() => resetErrorLog(entry.id)}
+                          onSnooze={() => snoozeErrorLog(entry.id)}
+                        />
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {/* 3. Writing, Vocabulary & Speaking Local Exercises due today */}
               {(dueExerciseCards.length > 0 || dueVocabCards.length > 0) && (
                 <section className="stack-md">
-                  <div className="eyebrow">Writing & vocabulary due today</div>
+                  <div className="eyebrow">Exercises & vocabulary due today</div>
                   {dueExerciseCards}
                   {dueVocabCards.map((m, idx) => {
                     const occ = contextMap[m.contextId];
@@ -368,8 +1013,15 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                       occ.surface_answer,
                       occ.target
                     );
+                    const cardKey = `vocab:${m.contextId}`;
                     return (
-                      <div key={`due-v-${m.contextId}-${shuffleSeed}`} className="surface-writing" style={{ borderRadius: 16 }}>
+                      <div
+                        key={`due-v-${m.contextId}-${shuffleSeed}`}
+                        className={`surface-writing ${
+                          exitingIds[cardKey] ? 'review-card-exiting' : ''
+                        }`}
+                        style={{ borderRadius: 16 }}
+                      >
                         <ShortTextExercise
                           itemId={`${m.contextId}-REV`}
                           kind="recall"
@@ -378,6 +1030,10 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                           contextId={occ.id}
                           eyebrow={`Vocabulary ${idx + 1}`}
                           freshReviewMode
+                          deferPersistMs={EXIT_HOLD_MS}
+                          onResult={(ok) => {
+                            if (ok) markVisualExitingOnly(cardKey);
+                          }}
                           meaning={occ.meaning}
                           contextPrompt={occ.recall_prompt}
                           fullExampleSentence={occ.example}
@@ -393,45 +1049,59 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                 </section>
               )}
 
-              {/* 3. Notes due today (minimalist — no +0/+1/+3... pills) */}
+              {/* 4. Notes due today (1.2s green hold on Reviewed) */}
               {(summary.dueSpaced.length > 0 || summary.dueNotes.length > 0) && (
                 <section className="stack-md">
                   <div className="eyebrow">Notes due today</div>
                   <div className="stack-sm">
-                    {summary.dueNotes.map((note) => (
-                      <SpacedReviewCard
-                        key={note.id}
-                        tag={note.scope}
-                        variant={
-                          note.scope === 'speaking'
-                            ? 'speaking'
-                            : note.scope === 'general' || note.scope === 'learned'
-                            ? 'neutral'
-                            : 'writing'
-                        }
-                        title={note.title}
-                        body={note.content}
-                        stageIndex={note.reviewStageIndex ?? 0}
-                        nextDueDate={note.nextReviewDate ?? todayKey}
-                        todayKey={todayKey}
-                        onReview={() => reviewNote(note.id)}
-                        onSnooze={() => snoozeNote(note.id)}
-                        onDelete={() => removeNote(note.id)}
-                      />
-                    ))}
-                    {summary.dueSpaced.map((item) => (
-                      <SpacedReviewCard
-                        key={item.id}
-                        tag="note"
-                        body={item.text}
-                        stageIndex={item.stageIndex}
-                        nextDueDate={item.nextDueDate}
-                        todayKey={todayKey}
-                        onReview={() => reviewSpacedItem(item.id)}
-                        onSnooze={() => snoozeSpacedItem(item.id)}
-                        onDelete={() => removeSpacedItem(item.id)}
-                      />
-                    ))}
+                    {summary.dueNotes.map((note) => {
+                      const cardKey = `note:${note.id}`;
+                      return (
+                        <SpacedReviewCard
+                          key={note.id}
+                          tag={note.scope === 'speaking' ? 'speaking' : note.scope === 'general' || note.scope === 'learned' ? 'general' : 'writing'}
+                          variant={
+                            note.scope === 'speaking'
+                              ? 'speaking'
+                              : note.scope === 'general' || note.scope === 'learned'
+                              ? 'neutral'
+                              : 'writing'
+                          }
+                          title={note.title}
+                          body={note.content}
+                          stageIndex={note.reviewStageIndex ?? 0}
+                          nextDueDate={note.nextReviewDate ?? todayKey}
+                          todayKey={todayKey}
+                          exiting={Boolean(exitingIds[cardKey])}
+                          onReview={() =>
+                            triggerDelayedExit(cardKey, () => reviewNote(note.id))
+                          }
+                          onResetToday={() => resetNote(note.id)}
+                          onSnooze={() => snoozeNote(note.id)}
+                          onDelete={() => removeNote(note.id)}
+                        />
+                      );
+                    })}
+                    {summary.dueSpaced.map((item) => {
+                      const cardKey = `sr:${item.id}`;
+                      return (
+                        <SpacedReviewCard
+                          key={item.id}
+                          tag="general"
+                          body={item.text}
+                          stageIndex={item.stageIndex}
+                          nextDueDate={item.nextDueDate}
+                          todayKey={todayKey}
+                          exiting={Boolean(exitingIds[cardKey])}
+                          onReview={() =>
+                            triggerDelayedExit(cardKey, () => reviewSpacedItem(item.id))
+                          }
+                          onResetToday={() => resetSpacedItem(item.id)}
+                          onSnooze={() => snoozeSpacedItem(item.id)}
+                          onDelete={() => removeSpacedItem(item.id)}
+                        />
+                      );
+                    })}
                   </div>
                 </section>
               )}
@@ -443,31 +1113,28 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
       {/* TAB 2: ANYTIME INTERACTIVE EXERCISES */}
       {mode === 'exercises' && (
         <div className="stack-lg">
-          {summary.dueSpeakingReview.length > 0 && (
+          {snapshot.speakingReviewQueue.length > 0 && (
             <section className="stack-md">
-              <div className="eyebrow">Speaking review queue</div>
-              {summary.dueSpeakingReview.map((item) => (
+              <div className="eyebrow">Speaking review deck</div>
+              {snapshot.speakingReviewQueue.map((item) => (
                 <SpeakingReviewCard
                   key={item.queue_id}
                   item={item}
-                  onGotIt={() => removeSpeakingReview(item.queue_id)}
+                  onGotIt={() => advanceSpeakingReview(item.queue_id)}
+                  onResetToday={() => resetSpeakingReviewToToday(item.queue_id)}
                   onUpdatedFeedback={async (updated) => {
                     await saveSpeakingFeedbackBatch({ [item.queue_id]: updated });
-                    await pushSpeakingReview({
-                      ...item,
-                      last_status: updated.status,
-                      saved_feedback: updated,
-                    });
+                    await advanceSpeakingReview(item.queue_id, updated);
                   }}
                 />
               ))}
             </section>
           )}
 
-          {dueExerciseCards.length > 0 && (
+          {practiceExerciseCards.length > 0 && (
             <section className="stack-md">
               <div className="eyebrow">Marked to revisit & missed exercises</div>
-              {dueExerciseCards}
+              {practiceExerciseCards}
             </section>
           )}
 

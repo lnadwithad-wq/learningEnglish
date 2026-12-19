@@ -46,6 +46,7 @@ import { PinkBattery } from '../components/PinkBattery';
 import { NoteEditor } from '../components/NoteEditor';
 import { SpeakButton } from '../components/SpeakButton';
 import { parseProseGuide } from '../components/ProseGuideView';
+import { TopBarQuickTools } from '../components/TopBarQuickTools';
 import { playCorrect } from '../utils/soundEngine';
 
 type WorkspacePanel =
@@ -497,7 +498,13 @@ export function UnitWorkspace({
             {String(topicMeta.number).padStart(2, '0')}. {topicMeta.title}
           </strong>
         </div>
-        <div />
+        <TopBarQuickTools
+          defaultSkill="writing"
+          topicId={topicMeta.topic_id}
+          unitId={unit.id}
+          contextLabel={`${topicMeta.title} — Unit ${unit.number}: ${unit.title}`}
+          noteScope="unit"
+        />
       </header>
 
       <div className="unit-grid">

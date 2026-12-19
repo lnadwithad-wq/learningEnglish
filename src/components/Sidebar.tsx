@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  AlertCircle,
   BarChart3,
   BookMarked,
   Compass,
@@ -28,7 +29,8 @@ export type NavTab =
   | 'review'
   | 'collection'
   | 'notebook'
-  | 'portfolio';
+  | 'portfolio'
+  | 'error_log';
 
 interface SidebarProps {
   active: NavTab;
@@ -76,6 +78,7 @@ export function Sidebar({ active, onNavigate, reviewDueCount }: SidebarProps) {
         {renderBtn('collection', 'Collection', BookMarked)}
         {renderBtn('notebook', 'Notebook', NotebookPen)}
         {renderBtn('portfolio', 'Portfolio', FolderOpen)}
+        {renderBtn('error_log', 'Error Log', AlertCircle)}
       </div>
 
       <SidebarFooter />

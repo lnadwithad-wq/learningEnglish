@@ -61,6 +61,8 @@ interface ShortTextExerciseProps {
   bookmarkTitle?: string;
   /** When true (in Review), always start blank & unrevealed so Mandy tests herself fresh */
   freshReviewMode?: boolean;
+  /** Optional delay (ms) before persisting a passing answer so green confirmation stays visible */
+  deferPersistMs?: number;
   lastStatusHint?: string;
   onResult?: (correct: boolean, assisted: boolean) => void;
 }
@@ -82,6 +84,7 @@ export function ShortTextExercise({
   bookmarkType,
   bookmarkTitle,
   freshReviewMode = false,
+  deferPersistMs = 0,
   lastStatusHint,
   onResult,
 }: ShortTextExerciseProps) {
@@ -119,31 +122,41 @@ export function ShortTextExercise({
     if (isRight) playCorrect();
     else playWrong();
 
-    await logAttempt({
-      itemId,
-      kind,
-      topicId,
-      unitId,
-      correct: isRight,
-      assisted: usedAssistance,
-      answer: value,
-      rating: isRight ? (usedAssistance ? 'close' : 'correct') : 'revisit',
-    });
+    onResult?.(isRight, usedAssistance);
 
-    if (contextId && unitId) {
-      const stage: MasteryStage = isRight ? 3 : 2;
-      await markMastery({
-        contextId,
+    const persist = async () => {
+      await logAttempt({
+        itemId,
+        kind,
         topicId,
         unitId,
-        target: canonicalAnswer,
-        meaning,
-        minStage: stage,
-        outcome: isRight ? (usedAssistance ? 'assisted' : 'correct') : 'wrong',
+        correct: isRight,
+        assisted: usedAssistance,
+        answer: value,
+        rating: isRight ? (usedAssistance ? 'close' : 'correct') : 'revisit',
       });
-    }
 
-    onResult?.(isRight, usedAssistance);
+      if (contextId && unitId) {
+        const stage: MasteryStage = isRight ? 3 : 2;
+        await markMastery({
+          contextId,
+          topicId,
+          unitId,
+          target: canonicalAnswer,
+          meaning,
+          minStage: stage,
+          outcome: isRight ? (usedAssistance ? 'assisted' : 'correct') : 'wrong',
+        });
+      }
+    };
+
+    if (isRight && deferPersistMs > 0) {
+      window.setTimeout(() => {
+        persist();
+      }, deferPersistMs);
+    } else {
+      await persist();
+    }
   };
 
   const handleHint = () => {

@@ -12,11 +12,14 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BookA,
+  Bookmark,
   BookOpen,
   Check,
   ChevronLeft,
   ChevronRight,
   Clock,
+  FolderPlus,
   Layers,
   Mic,
   NotebookPen,
@@ -49,6 +52,7 @@ import { SpeakButton } from '../components/SpeakButton';
 import { DictateButton, stopAllDictation } from '../components/DictateButton';
 import { NoteEditor } from '../components/NoteEditor';
 import { SpeakingFeedbackBox } from '../components/SpeakingFeedbackBox';
+import { TopBarQuickTools } from '../components/TopBarQuickTools';
 import {
   gradeErrorCorrection,
   gradeGapFill,
@@ -292,30 +296,65 @@ function LocalVoiceCard({
   itemId,
   kind,
   topicId,
+  topicTitle,
   eyebrow,
   prompt,
   cues,
   targetSentence,
   helperNote,
+  allowSaveToCollection,
+  allowSaveToPortfolio,
   checkFn,
 }: {
   itemId: string;
   kind: 'sp_gap_fill' | 'sp_error_correction' | 'sp_reconstruction';
   topicId: string;
+  topicTitle?: string;
   eyebrow: string;
   prompt: string;
   cues?: string[];
   targetSentence: string;
   helperNote?: string;
+  allowSaveToCollection?: boolean;
+  allowSaveToPortfolio?: boolean;
   checkFn: (val: string) => { passed: boolean; score: number };
 }) {
-  const { snapshot, logAttempt, clearAttempts } = useLearner();
+  const {
+    snapshot,
+    logAttempt,
+    clearAttempts,
+    toggleSaved,
+    isSaved,
+    upsertPortfolio,
+    showToast,
+  } = useLearner();
   const saved = snapshot.attempts[itemId];
 
   const [value, setValue] = useState(() => saved?.answer ?? '');
   const [interim, setInterim] = useState('');
   const [checked, setChecked] = useState(() => Boolean(saved));
   const [passed, setPassed] = useState(() => Boolean(saved?.correct));
+
+  const bookmarkId = `sp-sent:${itemId}`;
+  const bookmarked = isSaved('vocabulary', bookmarkId);
+
+  const handleSaveToPortfolio = async () => {
+    const text = (value.trim() || targetSentence).trim();
+    if (!text) return;
+    const words = text.split(/\s+/).filter(Boolean).length;
+    await upsertPortfolio({
+      id: `sp-transfer:${itemId}`,
+      kind: 'speaking_transfer',
+      promptId: itemId,
+      promptText: cues && cues.length > 0 ? `Reconstruction: ${cues.join(' / ')}` : prompt,
+      topicId: topicTitle || topicId,
+      text,
+      wordCount: words,
+      selfNotes: targetSentence ? `Target: ${targetSentence}` : undefined,
+    });
+    playCorrect();
+    showToast('Saved to Portfolio (Speaking Transfer)');
+  };
 
   const handleCheck = async () => {
     stopAllDictation();
@@ -349,11 +388,32 @@ function LocalVoiceCard({
     <div className={`exercise-box ${checked ? (passed ? 'correct' : 'wrong') : ''}`}>
       <div className="row-between">
         <span className="eyebrow">{eyebrow}</span>
-        {checked && (
-          <span className={`pill ${passed ? 'pill-green' : 'pill-rose'}`}>
-            {passed ? 'Natural match' : 'Try again'}
-          </span>
-        )}
+        <div className="row" style={{ gap: 6 }}>
+          {checked && (
+            <span className={`pill ${passed ? 'pill-green' : 'pill-rose'}`}>
+              {passed ? 'Natural match' : 'Try again'}
+            </span>
+          )}
+          {allowSaveToCollection && targetSentence && (
+            <button
+              type="button"
+              className="ghost"
+              style={{ padding: 5 }}
+              onClick={() =>
+                toggleSaved({
+                  type: 'vocabulary',
+                  id: bookmarkId,
+                  title: targetSentence,
+                  subtitle: topicTitle || 'Speaking sentence',
+                  topicId,
+                })
+              }
+              title={bookmarked ? 'Remove from Collection' : 'Save sentence to Collection'}
+            >
+              <Bookmark size={14} fill={bookmarked ? 'currentColor' : 'none'} />
+            </button>
+          )}
+        </div>
       </div>
 
       {prompt && (
@@ -402,6 +462,12 @@ function LocalVoiceCard({
             <button type="button" className="ghost" onClick={handleReset}>
               <RotateCcw size={14} />
               Reset
+            </button>
+          )}
+          {allowSaveToPortfolio && value.trim() && (
+            <button type="button" className="ghost" onClick={handleSaveToPortfolio}>
+              <FolderPlus size={14} />
+              Save to Portfolio
             </button>
           )}
         </div>
@@ -461,6 +527,7 @@ function ContextTransferBatchSection({
     clearSpeakingFeedbackKeys,
     pushSpeakingReview,
     removeSpeakingReview,
+    upsertPortfolio,
     showToast,
   } = useLearner();
 
@@ -639,7 +706,7 @@ function ContextTransferBatchSection({
                     </div>
                   )}
 
-                  <div className="row" style={{ gap: 8 }}>
+                  <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
                     <DictateButton
                       compact
                       label="Record"
@@ -655,6 +722,30 @@ function ContextTransferBatchSection({
                         }))
                       }
                     />
+                    {(transcripts[item_id] ?? '').trim() && (
+                      <button
+                        type="button"
+                        className="ghost"
+                        onClick={async () => {
+                          const txt = (transcripts[item_id] ?? '').trim();
+                          await upsertPortfolio({
+                            id: `sp-transfer:${storageKey}`,
+                            kind: 'speaking_transfer',
+                            promptId: storageKey,
+                            promptText: `${tr.prompt} (${block.target_frame})`,
+                            topicId: stripParentheticalSubject(manifestItem.title),
+                            text: txt,
+                            wordCount: txt.split(/\s+/).filter(Boolean).length,
+                            selfNotes: modelAns ? `Model: ${modelAns}` : undefined,
+                          });
+                          playCorrect();
+                          showToast('Saved to Portfolio (Speaking Transfer)');
+                        }}
+                      >
+                        <FolderPlus size={14} />
+                        Save to Portfolio
+                      </button>
+                    )}
                   </div>
 
                   {fb && (
@@ -730,6 +821,7 @@ function SpeakingPromptBatchSection({
     clearSpeakingFeedbackKeys,
     pushSpeakingReview,
     removeSpeakingReview,
+    upsertPortfolio,
     showToast,
   } = useLearner();
 
@@ -799,25 +891,28 @@ function SpeakingPromptBatchSection({
                 ? 'close'
                 : 'revisit',
           });
-        }
 
-        if (res.status === 'needs_polish' || res.status === 'works_missing_target') {
-          await pushSpeakingReview({
-            queue_id: storageKey,
-            file: manifestItem.file,
-            sourceId: manifestItem.id,
-            kind: manifestItem.kind,
-            topic_title: manifestItem.title,
-            template: 'speaking_prompt',
-            item_id: it.id,
-            question: it.question,
-            target: it.target_phrases || [],
-            cue_points: it.cue_points || [],
-            model_answer: it.model_answer || '',
-            last_status: res.status,
-            saved_feedback: res,
-            pushed_at: new Date().toISOString(),
-          });
+          // SP1 Questions & SP2 2-Minute Speaking are ALWAYS subject to Spaced Repetition:
+          // whatever Gemini returns, save the feedback and move to the next SR day!
+          await pushSpeakingReview(
+            {
+              queue_id: storageKey,
+              file: manifestItem.file,
+              sourceId: manifestItem.id,
+              kind: manifestItem.kind,
+              topic_title: manifestItem.title,
+              template: 'speaking_prompt',
+              item_id: it.id,
+              question: it.question,
+              target: it.target_phrases || [],
+              cue_points: it.cue_points || [],
+              model_answer: it.model_answer || '',
+              last_status: res.status,
+              saved_feedback: res,
+              pushed_at: new Date().toISOString(),
+            },
+            { advanceToNextSrDay: true }
+          );
         }
       }
 
@@ -932,7 +1027,7 @@ function SpeakingPromptBatchSection({
               </div>
             )}
 
-            <div className="row">
+            <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
               <DictateButton
                 label="Record answer"
                 onInterimChange={(txt) => setInterims((prev) => ({ ...prev, [it.id]: txt }))}
@@ -943,6 +1038,30 @@ function SpeakingPromptBatchSection({
                   }))
                 }
               />
+              {(transcripts[it.id] ?? '').trim() && (
+                <button
+                  type="button"
+                  className="ghost"
+                  onClick={async () => {
+                    const txt = (transcripts[it.id] ?? '').trim();
+                    await upsertPortfolio({
+                      id: `sp-prompt:${storageKey}`,
+                      kind: 'speaking',
+                      promptId: storageKey,
+                      promptText: it.question,
+                      topicId: stripParentheticalSubject(manifestItem.title),
+                      text: txt,
+                      wordCount: txt.split(/\s+/).filter(Boolean).length,
+                      selfNotes: fb?.verdict ? `Feedback: ${fb.verdict}` : undefined,
+                    });
+                    playCorrect();
+                    showToast('Saved to Portfolio (Prompt)');
+                  }}
+                >
+                  <FolderPlus size={14} />
+                  Save to Portfolio
+                </button>
+              )}
             </div>
 
             {fb && (
@@ -999,6 +1118,287 @@ function SpeakingPromptBatchSection({
 }
 
 /* =========================================================
+   SPEAKING LANGUAGE STUDY SECTION (Phrases + Core Sentences)
+   ========================================================= */
+interface SpeakingLangPhrase {
+  id: string;
+  phrase: string;
+  meaning: string;
+  type?: string;
+  partLabel?: string;
+}
+
+interface SpeakingLangSentence {
+  id: string;
+  sentence: string;
+  sourceLabel: string;
+  partLabel?: string;
+}
+
+function SpeakingLanguageSection({
+  manifestItem,
+  phrases,
+  sentences,
+}: {
+  manifestItem: SpeakingManifestItem;
+  phrases: SpeakingLangPhrase[];
+  sentences: SpeakingLangSentence[];
+}) {
+  const { snapshot, toggleSaved, isSaved, upsertNote, showToast } = useLearner();
+  const [subTab, setSubTab] = useState<'phrases' | 'sentences'>('phrases');
+  const [openNoteId, setOpenNoteId] = useState<string | null>(null);
+  const [noteDraft, setNoteDraft] = useState('');
+  const cleanTitle = stripParentheticalSubject(manifestItem.title);
+
+  const openNoteFor = (noteId: string) => {
+    if (openNoteId === noteId) {
+      setOpenNoteId(null);
+      return;
+    }
+    const existing = snapshot.notes.find((n) => n.id === noteId);
+    setNoteDraft(existing?.content ?? '');
+    setOpenNoteId(noteId);
+  };
+
+  const saveItemNote = async (noteId: string, title: string) => {
+    if (!noteDraft.trim()) return;
+    await upsertNote({
+      id: noteId,
+      scope: 'speaking',
+      refId: noteId,
+      topicId: manifestItem.id,
+      title,
+      content: noteDraft.trim(),
+    });
+    playCorrect();
+    showToast('Saved to Notebook');
+    setOpenNoteId(null);
+  };
+
+  return (
+    <div className="stack-md">
+      <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+        <div className="segmented">
+          <button
+            type="button"
+            className={subTab === 'phrases' ? 'active' : ''}
+            onClick={() => setSubTab('phrases')}
+          >
+            Phrases
+          </button>
+          <button
+            type="button"
+            className={subTab === 'sentences' ? 'active' : ''}
+            onClick={() => setSubTab('sentences')}
+          >
+            Core Sentences
+          </button>
+        </div>
+      </div>
+
+      {subTab === 'phrases' ? (
+        phrases.length === 0 ? (
+          <div className="card">
+            <p className="muted">No phrases listed in this lesson.</p>
+          </div>
+        ) : (
+          <div className="stack-sm">
+            {phrases.map((p) => {
+              const bmId = `sp-phrase:${manifestItem.id}:${p.id}`;
+              const saved = isSaved('vocabulary', bmId);
+              const noteId = `sp-lang:${manifestItem.id}:${p.id}`;
+              const existingNote = snapshot.notes.find((n) => n.id === noteId);
+
+              return (
+                <article key={p.id} className="card stack-sm" style={{ padding: '16px 20px' }}>
+                  <div className="row-between" style={{ alignItems: 'flex-start', gap: 10 }}>
+                    <div className="stack-xs" style={{ gap: 4 }}>
+                      <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                        <strong style={{ fontSize: 17 }}>{p.phrase}</strong>
+                        <SpeakButton text={p.phrase} title="Listen to phrase" />
+                        {p.type && (
+                          <span className="pill" style={{ fontSize: 11.5 }}>
+                            {p.type.replace(/_/g, ' ')}
+                          </span>
+                        )}
+                        {p.partLabel && (
+                          <span className="muted" style={{ fontSize: 12 }}>
+                            {p.partLabel}
+                          </span>
+                        )}
+                      </div>
+                      <p style={{ fontSize: 14.5, lineHeight: 1.55 }}>{p.meaning}</p>
+                    </div>
+
+                    <div className="row" style={{ gap: 4, flexShrink: 0 }}>
+                      <button
+                        type="button"
+                        className="ghost"
+                        style={{ padding: 6 }}
+                        onClick={() => openNoteFor(noteId)}
+                        title="Add personal note"
+                      >
+                        <NotebookPen size={14} />
+                      </button>
+                      <button
+                        type="button"
+                        className="ghost"
+                        style={{ padding: 6 }}
+                        onClick={() =>
+                          toggleSaved({
+                            type: 'vocabulary',
+                            id: bmId,
+                            title: p.phrase,
+                            subtitle: `${p.meaning} — ${cleanTitle}`,
+                            topicId: manifestItem.id,
+                          })
+                        }
+                        title={saved ? 'Remove from Collection' : 'Save to Collection'}
+                      >
+                        <Bookmark size={15} fill={saved ? 'currentColor' : 'none'} />
+                      </button>
+                    </div>
+                  </div>
+
+                  {existingNote && openNoteId !== noteId && (
+                    <div
+                      className="card-flat"
+                      style={{ padding: '8px 12px', fontSize: 13.5, whiteSpace: 'pre-wrap' }}
+                    >
+                      {existingNote.content}
+                    </div>
+                  )}
+
+                  {openNoteId === noteId && (
+                    <div className="stack-xs">
+                      <NoteEditor
+                        rows={2}
+                        value={noteDraft}
+                        onChange={setNoteDraft}
+                        placeholder="Add your own speaking example or pronunciation cue..."
+                        autoFocus
+                      />
+                      <div className="row" style={{ justifyContent: 'flex-end', gap: 6 }}>
+                        <button type="button" className="ghost" onClick={() => setOpenNoteId(null)}>
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          className="primary"
+                          disabled={!noteDraft.trim()}
+                          onClick={() => saveItemNote(noteId, p.phrase)}
+                        >
+                          Save note
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )
+      ) : sentences.length === 0 ? (
+        <div className="card">
+          <p className="muted">No core sentences extracted for this lesson.</p>
+        </div>
+      ) : (
+        <div className="stack-sm">
+          {sentences.map((s, idx) => {
+            const bmId = `sp-sent:${manifestItem.id}:${s.id}`;
+            const saved = isSaved('vocabulary', bmId);
+            const noteId = `sp-sentnote:${manifestItem.id}:${s.id}`;
+            const existingNote = snapshot.notes.find((n) => n.id === noteId);
+
+            return (
+              <article key={s.id} className="card stack-sm" style={{ padding: '15px 18px' }}>
+                <div className="row-between" style={{ alignItems: 'flex-start', gap: 10 }}>
+                  <div className="stack-xs" style={{ gap: 4 }}>
+                    <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                      <span className="eyebrow">{idx + 1}</span>
+                      {s.partLabel && (
+                        <span className="pill" style={{ fontSize: 11 }}>
+                          {s.partLabel}
+                        </span>
+                      )}
+                    </div>
+                    <p style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.6 }}>{s.sentence}</p>
+                  </div>
+
+                  <div className="row" style={{ gap: 4, flexShrink: 0 }}>
+                    <SpeakButton text={s.sentence} title="Listen to sentence" />
+                    <button
+                      type="button"
+                      className="ghost"
+                      style={{ padding: 6 }}
+                      onClick={() => openNoteFor(noteId)}
+                      title="Add note"
+                    >
+                      <NotebookPen size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className="ghost"
+                      style={{ padding: 6 }}
+                      onClick={() =>
+                        toggleSaved({
+                          type: 'vocabulary',
+                          id: bmId,
+                          title: s.sentence,
+                          subtitle: cleanTitle,
+                          topicId: manifestItem.id,
+                        })
+                      }
+                      title={saved ? 'Remove from Collection' : 'Save sentence to Collection'}
+                    >
+                      <Bookmark size={15} fill={saved ? 'currentColor' : 'none'} />
+                    </button>
+                  </div>
+                </div>
+
+                {existingNote && openNoteId !== noteId && (
+                  <div
+                    className="card-flat"
+                    style={{ padding: '8px 12px', fontSize: 13.5, whiteSpace: 'pre-wrap' }}
+                  >
+                    {existingNote.content}
+                  </div>
+                )}
+
+                {openNoteId === noteId && (
+                  <div className="stack-xs">
+                    <NoteEditor
+                      rows={2}
+                      value={noteDraft}
+                      onChange={setNoteDraft}
+                      placeholder="Write a note on phrasing, rhythm, or stress..."
+                      autoFocus
+                    />
+                    <div className="row" style={{ justifyContent: 'flex-end', gap: 6 }}>
+                      <button type="button" className="ghost" onClick={() => setOpenNoteId(null)}>
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        className="primary"
+                        disabled={!noteDraft.trim()}
+                        onClick={() => saveItemNote(noteId, cleanTitle)}
+                      >
+                        Save note
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* =========================================================
    MAIN SPEAKING WORKSPACE
    ========================================================= */
 interface SpeakingWorkspaceProps {
@@ -1014,6 +1414,7 @@ interface SidebarSection {
   instructions?: string;
   block?: SpeakingExerciseBlock;
   partLabel?: string;
+  isLanguage?: boolean;
   isNotes?: boolean;
 }
 
@@ -1071,13 +1472,102 @@ export function SpeakingWorkspace({
   const displayNumber = itemIdx + 1;
   const cleanPromptTitle = stripParentheticalSubject(activeItem.title);
 
+  // Extract deduplicated phrases (Matching) + core sentences (Gap-Fill 1-3 & SP2 Reconstruction) for the Language step
+  const speakingLanguage = useMemo(() => {
+    const phrases: SpeakingLangPhrase[] = [];
+    const sentences: SpeakingLangSentence[] = [];
+    const seenPhrases = new Set<string>();
+    const seenSentences = new Set<string>();
+    if (!data) return { phrases, sentences };
+
+    const collectBlock = (ex: SpeakingExerciseBlock, partLabel?: string) => {
+      if (ex.template === 'matching') {
+        for (const it of (ex.items as SpeakingMatchItem[]) || []) {
+          const key = (it.phrase || '').trim().toLowerCase();
+          if (!key || seenPhrases.has(key)) continue;
+          seenPhrases.add(key);
+          phrases.push({
+            id: it.id || key,
+            phrase: it.phrase.trim(),
+            meaning: it.meaning,
+            type: it.type,
+            partLabel,
+          });
+        }
+      } else if (ex.template === 'gap_fill') {
+        for (const it of (ex.items as SpeakingGapFillItem[]) || []) {
+          const sent = (it.full_sentence || '').trim();
+          const key = sent.toLowerCase();
+          if (!key || seenSentences.has(key)) continue;
+          seenSentences.add(key);
+          sentences.push({
+            id: it.sentence_id || it.id || String(sentences.length + 1),
+            sentence: sent,
+            sourceLabel: 'Gap-Fill',
+            partLabel,
+          });
+        }
+      } else if (ex.template === 'reconstruction' && activeItem.kind === 'sp2') {
+        for (const it of (ex.items as SpeakingReconstructionItem[]) || []) {
+          const sent = (it.answer || '').trim();
+          const key = sent.toLowerCase();
+          if (!key || seenSentences.has(key)) continue;
+          seenSentences.add(key);
+          sentences.push({
+            id: it.sentence_id || it.id || String(sentences.length + 1),
+            sentence: sent,
+            sourceLabel: 'Reconstruction',
+            partLabel,
+          });
+        }
+      }
+    };
+
+    if (activeItem.kind === 'sp1') {
+      for (const ex of (data as Sp1TopicData).exercises || []) {
+        collectBlock(ex);
+      }
+    } else {
+      const sp2 = data as Sp2CardData;
+      for (const part of sp2.parts || []) {
+        const pLabel = `Part ${part.part_number}: ${part.title}`;
+        for (const ex of part.exercises || []) {
+          collectBlock(ex, pLabel);
+        }
+      }
+    }
+
+    return { phrases, sentences };
+  }, [data, activeItem.kind]);
+
   // Build ordered sidebar sections cleanly with cohesive short titles
   const sections: SidebarSection[] = useMemo(() => {
     if (!data) return [];
-    const list: SidebarSection[] = [];
+    const list: SidebarSection[] = [
+      {
+        id: 'speaking_language',
+        label: 'Language',
+        heading: 'Language',
+        isLanguage: true,
+      },
+    ];
+
     if (activeItem.kind === 'sp1') {
       const sp1 = data as Sp1TopicData;
-      for (const ex of sp1.exercises || []) {
+      // Order SP1 so Questions (speaking_prompt) comes BEFORE Context Transfer!
+      const templateRank = (ex: SpeakingExerciseBlock): number => {
+        if (ex.template === 'matching') return 1;
+        if (ex.template === 'gap_fill') return 2 + getGapFillPassNumber(ex) * 0.1;
+        if (ex.template === 'error_correction') return 3;
+        if (ex.template === 'reconstruction') return 4;
+        if (ex.template === 'speaking_prompt') return 5;
+        if (ex.template === 'context_transfer') return 6;
+        return 7;
+      };
+      const ordered = [...(sp1.exercises || [])].sort(
+        (a, b) => templateRank(a) - templateRank(b) || a.order - b.order
+      );
+      for (const ex of ordered) {
         let label = ex.title;
         let heading = ex.title;
         if (ex.template === 'matching') {
@@ -1093,12 +1583,12 @@ export function SpeakingWorkspace({
         } else if (ex.template === 'reconstruction') {
           label = 'Reconstruction';
           heading = 'Sentence Reconstruction';
+        } else if (ex.template === 'speaking_prompt') {
+          label = 'Questions';
+          heading = 'Questions';
         } else if (ex.template === 'context_transfer') {
           label = 'Context Transfer';
           heading = 'Context Transfer';
-        } else if (ex.template === 'speaking_prompt') {
-          label = 'Speaking Prompts';
-          heading = 'Speaking Prompts';
         }
         list.push({
           id: `ex_${ex.order}`,
@@ -1171,6 +1661,18 @@ export function SpeakingWorkspace({
   }, [sections, activeSecId]);
 
   const computeSectionRatio = (sec: SidebarSection): number => {
+    if (sec.isLanguage) {
+      const total = speakingLanguage.phrases.length + speakingLanguage.sentences.length;
+      if (total === 0) return 0;
+      const touched =
+        speakingLanguage.phrases.filter((p) =>
+          Boolean(snapshot.bookmarks[`vocabulary:sp-phrase:${activeItem.id}:${p.id}`])
+        ).length +
+        speakingLanguage.sentences.filter((s) =>
+          Boolean(snapshot.bookmarks[`vocabulary:sp-sent:${activeItem.id}:${s.id}`])
+        ).length;
+      return touched > 0 ? Math.min(1, Math.max(0.25, touched / Math.min(total, 6))) : 0;
+    }
     if (sec.isNotes) {
       return snapshot.notes.some((n) => n.topicId === activeItem.id && n.content.trim()) ? 1 : 0;
     }
@@ -1275,7 +1777,12 @@ export function SpeakingWorkspace({
               : `Prompt ${String(displayNumber).padStart(2, '0')} — ${cleanPromptTitle}`}
           </strong>
         </div>
-        <div />
+        <TopBarQuickTools
+          defaultSkill="speaking"
+          topicId={activeItem.id}
+          contextLabel={cleanPromptTitle}
+          noteScope="speaking"
+        />
       </header>
 
       <div className="unit-grid">
@@ -1324,7 +1831,9 @@ export function SpeakingWorkspace({
 
             <div className="stack-sm" style={{ gap: 3 }}>
               {sections.map((sec) => {
-                const Icon = sec.isNotes
+                const Icon = sec.isLanguage
+                  ? BookA
+                  : sec.isNotes
                   ? NotebookPen
                   : sec.block?.template === 'matching'
                   ? Layers
@@ -1365,6 +1874,34 @@ export function SpeakingWorkspace({
           <main className="unit-main">
             {!data || !activeSec ? (
               <p className="muted">Loading speaking exercises...</p>
+            ) : activeSec.isLanguage ? (
+              <div className="stack-lg">
+                <div>
+                  <div className="eyebrow">{cleanPromptTitle}</div>
+                  <h1 style={{ marginTop: 4 }}>Language</h1>
+                </div>
+                <SpeakingLanguageSection
+                  manifestItem={activeItem}
+                  phrases={speakingLanguage.phrases}
+                  sentences={speakingLanguage.sentences}
+                />
+                {nextSec && (
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: 6 }}>
+                    <button
+                      type="button"
+                      className="primary"
+                      onClick={() => {
+                        stopAllDictation();
+                        setActiveSecId(nextSec.id);
+                        scrollTop();
+                      }}
+                    >
+                      Up next: {nextSec.label}
+                      <ArrowRight size={15} />
+                    </button>
+                  </div>
+                )}
+              </div>
             ) : activeSec.isNotes ? (
               <div className="stack-lg">
                 <div>
@@ -1449,10 +1986,12 @@ export function SpeakingWorkspace({
                         itemId={`${activeItem.file}:${activeSec.id}:gf:${it.id}`}
                         kind="sp_gap_fill"
                         topicId={activeItem.id}
+                        topicTitle={cleanPromptTitle}
                         eyebrow={String(idx + 1)}
                         prompt={it.prompt}
                         targetSentence={it.full_sentence}
                         helperNote={it.note}
+                        allowSaveToCollection
                         checkFn={(val) => gradeGapFill(val, it.answers, it.full_sentence)}
                       />
                     ))}
@@ -1468,10 +2007,12 @@ export function SpeakingWorkspace({
                           itemId={`${activeItem.file}:${activeSec.id}:ec:${it.id}`}
                           kind="sp_error_correction"
                           topicId={activeItem.id}
+                          topicTitle={cleanPromptTitle}
                           eyebrow={String(idx + 1)}
                           prompt={it.flawed}
                           targetSentence={it.corrected}
                           helperNote={it.focus}
+                          allowSaveToCollection
                           checkFn={(val) => gradeErrorCorrection(val, it.flawed, it.corrected)}
                         />
                       )
@@ -1488,10 +2029,13 @@ export function SpeakingWorkspace({
                           itemId={`${activeItem.file}:${activeSec.id}:rc:${it.id}`}
                           kind="sp_reconstruction"
                           topicId={activeItem.id}
+                          topicTitle={cleanPromptTitle}
                           eyebrow={String(idx + 1)}
                           prompt="Rebuild the complete natural sentence from these cues:"
                           cues={it.cues}
                           targetSentence={it.answer}
+                          allowSaveToCollection
+                          allowSaveToPortfolio
                           checkFn={(val) => gradeReconstruction(val, it.answer)}
                         />
                       )

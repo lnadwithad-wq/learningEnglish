@@ -7,6 +7,7 @@ import type {
   Sp1TopicData,
   Sp2CardData,
   SpeakingInventoryPhrase,
+  SpeakingInventorySentence,
   SpeakingManifest,
   SpeakingManifestItem,
 } from '../types/speaking';
@@ -51,6 +52,7 @@ export function computeSpeakingProgress(
 
 let manifestCache: Promise<SpeakingManifest> | null = null;
 let inventoryCache: Promise<SpeakingInventoryPhrase[]> | null = null;
+let sentencesCache: Promise<SpeakingInventorySentence[]> | null = null;
 const fileCache = new Map<string, Promise<Sp1TopicData | Sp2CardData>>();
 
 export function loadSpeakingManifest(): Promise<SpeakingManifest> {
@@ -71,6 +73,16 @@ export function loadSpeakingInventory(): Promise<SpeakingInventoryPhrase[]> {
     });
   }
   return inventoryCache;
+}
+
+export function loadSpeakingSentences(): Promise<SpeakingInventorySentence[]> {
+  if (!sentencesCache) {
+    sentencesCache = fetch(`${BASE}/sentences.json`).then((res) => {
+      if (!res.ok) throw new Error(`Failed to load speaking sentences (${res.status})`);
+      return res.json();
+    });
+  }
+  return sentencesCache;
 }
 
 export function loadSpeakingFile<T extends Sp1TopicData | Sp2CardData>(filename: string): Promise<T> {

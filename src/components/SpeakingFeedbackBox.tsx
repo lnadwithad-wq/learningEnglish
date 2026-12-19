@@ -219,17 +219,22 @@ export function SpeakingFeedbackBox({
 
 export function SpeakingReviewCard({
   item,
+  exiting = false,
   onGotIt,
+  onResetToday,
   onUpdatedFeedback,
 }: {
   item: SpeakingReviewQueueItem;
+  exiting?: boolean;
   onGotIt: () => void;
+  onResetToday?: () => void;
   onUpdatedFeedback: (updated: SpeakingAiFeedback) => void;
 }) {
   const [freshDraft, setFreshDraft] = useState('');
   const [interim, setInterim] = useState('');
   const [flipped, setFlipped] = useState(false);
   const [grading, setGrading] = useState(false);
+  const [justGraded, setJustGraded] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [latestFeedback, setLatestFeedback] = useState<SpeakingAiFeedback>(item.saved_feedback);
 
@@ -269,6 +274,7 @@ export function SpeakingReviewCard({
       if (res[0]) {
         setLatestFeedback(res[0]);
         setFlipped(true);
+        setJustGraded(true);
         onUpdatedFeedback(res[0]);
         if (res[0].status === 'natural') playCorrect();
       }
@@ -280,7 +286,7 @@ export function SpeakingReviewCard({
   };
 
   return (
-    <div className="exercise-box surface-speaking">
+    <div className={`exercise-box surface-speaking ${exiting ? 'review-card-exiting' : ''}`}>
       <div className="row-between" style={{ gap: 8 }}>
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           <span className="eyebrow">
@@ -289,6 +295,11 @@ export function SpeakingReviewCard({
           <span className={`pill ${meta.cls}`} style={{ fontSize: 11 }}>
             Last time: {meta.label}
           </span>
+          {justGraded && (
+            <span className="pill pill-green" style={{ fontSize: 11 }}>
+              Moved to next review day
+            </span>
+          )}
         </div>
         <SpeakButton text={item.question} title="Listen to question" />
       </div>
@@ -361,6 +372,20 @@ export function SpeakingReviewCard({
             <RefreshCw size={14} />
             {grading ? 'Grading...' : 'Re-grade with AI'}
           </button>
+          {onResetToday && (
+            <button
+              type="button"
+              className="ghost"
+              onClick={() => {
+                stopAllDictation();
+                onResetToday();
+              }}
+              title="Reset back to today (+0)"
+            >
+              <RotateCcw size={14} />
+              Still tricky
+            </button>
+          )}
           <button
             type="button"
             className="primary"
@@ -371,7 +396,7 @@ export function SpeakingReviewCard({
             }}
           >
             <Check size={14} />
-            Got it
+            {justGraded ? 'Done' : 'Got it'}
           </button>
         </div>
       </div>

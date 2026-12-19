@@ -17,6 +17,7 @@ import { ReviewPage } from './pages/ReviewPage';
 import { CollectionPage } from './pages/CollectionPage';
 import { NotebookPage } from './pages/NotebookPage';
 import { PortfolioPage } from './pages/PortfolioPage';
+import { ErrorLogPage } from './pages/ErrorLogPage';
 import { ProgressPage } from './pages/ProgressPage';
 import { getDailyReviewSummary } from './data/learnerDb';
 import { playPop } from './utils/soundEngine';
@@ -208,6 +209,7 @@ function AppInner() {
           {activeTab === 'collection' && <CollectionPage onOpenUnit={openUnit} />}
           {activeTab === 'notebook' && <NotebookPage />}
           {activeTab === 'portfolio' && <PortfolioPage />}
+          {activeTab === 'error_log' && <ErrorLogPage />}
         </div>
       </div>
       {toastMessage && <div className="toast">{toastMessage}</div>}

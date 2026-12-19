@@ -34,6 +34,8 @@ interface SentenceEditorProps {
   referenceIllustration?: string;
   /** When true (in Review), always start blank & unrevealed so Mandy tests herself fresh */
   freshReviewMode?: boolean;
+  /** Optional delay (ms) before persisting a passing self-rating so green stays visible */
+  deferPersistMs?: number;
   /** Optional quiet badge showing previous self-rating (e.g., "Last time: Close") without showing past text */
   lastStatusHint?: string;
   onRated?: (correct: boolean) => void;
@@ -57,6 +59,7 @@ export function SentenceEditor({
   criteria,
   referenceIllustration,
   freshReviewMode = false,
+  deferPersistMs = 0,
   lastStatusHint,
   onRated,
 }: SentenceEditorProps) {
@@ -121,29 +124,39 @@ export function SentenceEditor({
     const isAssisted = rating === 'close' || (hideCueByDefault && cueRevealed);
     if (rating === 'correct') playCorrect();
 
-    await logAttempt({
-      itemId,
-      kind,
-      topicId,
-      unitId,
-      correct: isRight,
-      assisted: isAssisted,
-      answer: draft,
-      rating,
-    });
+    onRated?.(isRight);
 
-    if (contextId && unitId) {
-      await markMastery({
-        contextId,
+    const persist = async () => {
+      await logAttempt({
+        itemId,
+        kind,
         topicId,
         unitId,
-        target: targetLabel || cue || itemId,
-        minStage: rating === 'correct' ? 4 : rating === 'close' ? 3 : 2,
-        outcome: rating === 'correct' ? 'correct' : rating === 'close' ? 'assisted' : 'wrong',
+        correct: isRight,
+        assisted: isAssisted,
+        answer: draft,
+        rating,
       });
-    }
 
-    onRated?.(isRight);
+      if (contextId && unitId) {
+        await markMastery({
+          contextId,
+          topicId,
+          unitId,
+          target: targetLabel || cue || itemId,
+          minStage: rating === 'correct' ? 4 : rating === 'close' ? 3 : 2,
+          outcome: rating === 'correct' ? 'correct' : rating === 'close' ? 'assisted' : 'wrong',
+        });
+      }
+    };
+
+    if (isRight && deferPersistMs > 0) {
+      window.setTimeout(() => {
+        persist();
+      }, deferPersistMs);
+    } else {
+      await persist();
+    }
   };
 
   const handleSaveToPortfolio = async () => {

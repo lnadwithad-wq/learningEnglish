@@ -11,8 +11,10 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import {
   addSpacedItem,
   addStudySeconds,
+  computeNextReviewTransition,
   DEFAULT_WEEKLY_PLAN,
   deleteAttempts,
+  deleteErrorLog,
   deleteNote,
   deletePortfolioEntry,
   deleteSpacedItem,
@@ -20,21 +22,29 @@ import {
   getLocalDateKey,
   importLearnerBackup,
   loadLearnerSnapshot,
+  markErrorLogReviewed,
   markNoteReviewed,
   markSpacedItemReviewed,
   recordAttempt,
+  resetErrorLogToToday,
+  resetNoteToToday,
+  resetSpacedItemToToday,
+  saveErrorLog,
   saveNote,
   savePortfolioEntry,
   setDayPlannedMinutes,
   setSetting,
   setUnitStepCompleted,
+  snoozeErrorLogToTomorrow,
   snoozeNoteToTomorrow,
   snoozeSpacedItemToTomorrow,
+  SR_GRADUATED_STAGE,
   SR_INTERVALS,
   toggleBookmark,
   upsertMastery,
   type AttemptRecord,
   type BookmarkRecord,
+  type ErrorLogEntry,
   type LastLocation,
   type LastSpeakingLocation,
   type LearnerSnapshot,
@@ -81,8 +91,24 @@ interface LearnerContextValue {
   isSaved: (type: BookmarkRecord['type'], id: string) => boolean;
   upsertNote: (note: Omit<NoteRecord, 'updatedAt'>) => Promise<void>;
   reviewNote: (id: string) => Promise<void>;
+  resetNote: (id: string) => Promise<void>;
   snoozeNote: (id: string) => Promise<void>;
   removeNote: (id: string) => Promise<void>;
+  upsertErrorLog: (
+    entry: Omit<
+      ErrorLogEntry,
+      'createdAt' | 'updatedAt' | 'reviewStageIndex' | 'nextReviewDate' | 'lastReviewedDate'
+    > & {
+      createdAt?: number;
+      reviewStageIndex?: number;
+      nextReviewDate?: string;
+      lastReviewedDate?: string;
+    }
+  ) => Promise<void>;
+  reviewErrorLog: (id: string) => Promise<void>;
+  resetErrorLog: (id: string) => Promise<void>;
+  snoozeErrorLog: (id: string) => Promise<void>;
+  removeErrorLog: (id: string) => Promise<void>;
   upsertPortfolio: (
     entry: Omit<PortfolioEntry, 'createdAt' | 'updatedAt'> & { createdAt?: number }
   ) => Promise<void>;
@@ -91,11 +117,20 @@ interface LearnerContextValue {
   updateLastSpeakingLocation: (loc: LastSpeakingLocation) => Promise<void>;
   saveSpeakingFeedbackBatch: (entries: Record<string, SpeakingAiFeedback>) => Promise<void>;
   clearSpeakingFeedbackKeys: (keys: string[]) => Promise<void>;
-  pushSpeakingReview: (item: SpeakingReviewQueueItem) => Promise<void>;
+  pushSpeakingReview: (
+    item: SpeakingReviewQueueItem,
+    options?: { advanceToNextSrDay?: boolean }
+  ) => Promise<void>;
+  advanceSpeakingReview: (
+    queueId: string,
+    updatedFeedback?: SpeakingAiFeedback
+  ) => Promise<void>;
+  resetSpeakingReviewToToday: (queueId: string) => Promise<void>;
   removeSpeakingReview: (queueId: string) => Promise<void>;
   setTopicCover: (topicId: string, dataUrl: string | null) => Promise<void>;
   createSpacedItem: (text: string) => Promise<void>;
   reviewSpacedItem: (id: string) => Promise<void>;
+  resetSpacedItem: (id: string) => Promise<void>;
   snoozeSpacedItem: (id: string) => Promise<void>;
   removeSpacedItem: (id: string) => Promise<void>;
   soundEnabled: boolean;
@@ -112,6 +147,7 @@ const EMPTY_SNAPSHOT: LearnerSnapshot = {
   bookmarks: {},
   notes: [],
   portfolio: [],
+  errorLogs: [],
   studyLogs: {},
   weeklyPlan: DEFAULT_WEEKLY_PLAN,
   lastLocation: null,
@@ -384,6 +420,20 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
     [notifyOtherTabs, showToast]
   );
 
+  const resetNote = useCallback(
+    async (id: string) => {
+      const updated = await resetNoteToToday(id);
+      if (!updated) return;
+      setSnapshot((prev) => ({
+        ...prev,
+        notes: prev.notes.map((n) => (n.id === id ? updated : n)),
+      }));
+      notifyOtherTabs();
+      showToast('Reset to review again today');
+    },
+    [notifyOtherTabs, showToast]
+  );
+
   const snoozeNote = useCallback(
     async (id: string) => {
       const updated = await snoozeNoteToTomorrow(id);
@@ -412,6 +462,78 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
       notifyOtherTabs();
     },
     [notifyOtherTabs, snapshot.notes]
+  );
+
+  const upsertErrorLog = useCallback<LearnerContextValue['upsertErrorLog']>(
+    async (entry) => {
+      const saved = await saveErrorLog(entry);
+      setSnapshot((prev) => ({
+        ...prev,
+        errorLogs: [saved, ...prev.errorLogs.filter((e) => e.id !== saved.id)].sort(
+          (a, b) => b.createdAt - a.createdAt
+        ),
+      }));
+      notifyOtherTabs();
+    },
+    [notifyOtherTabs]
+  );
+
+  const reviewErrorLog = useCallback(
+    async (id: string) => {
+      const updated = await markErrorLogReviewed(id);
+      if (!updated) return;
+      setSnapshot((prev) => ({
+        ...prev,
+        errorLogs: prev.errorLogs.map((e) => (e.id === id ? updated : e)),
+      }));
+      notifyOtherTabs();
+      showToast(
+        updated.reviewStageIndex >= SR_GRADUATED_STAGE
+          ? 'Completed 30-day cycle'
+          : 'Scheduled for next review'
+      );
+    },
+    [notifyOtherTabs, showToast]
+  );
+
+  const resetErrorLog = useCallback(
+    async (id: string) => {
+      const updated = await resetErrorLogToToday(id);
+      if (!updated) return;
+      setSnapshot((prev) => ({
+        ...prev,
+        errorLogs: prev.errorLogs.map((e) => (e.id === id ? updated : e)),
+      }));
+      notifyOtherTabs();
+      showToast('Reset to review again today');
+    },
+    [notifyOtherTabs, showToast]
+  );
+
+  const snoozeErrorLog = useCallback(
+    async (id: string) => {
+      const updated = await snoozeErrorLogToTomorrow(id);
+      if (!updated) return;
+      setSnapshot((prev) => ({
+        ...prev,
+        errorLogs: prev.errorLogs.map((e) => (e.id === id ? updated : e)),
+      }));
+      notifyOtherTabs();
+      showToast('Moved to tomorrow');
+    },
+    [notifyOtherTabs, showToast]
+  );
+
+  const removeErrorLog = useCallback(
+    async (id: string) => {
+      await deleteErrorLog(id);
+      setSnapshot((prev) => ({
+        ...prev,
+        errorLogs: prev.errorLogs.filter((e) => e.id !== id),
+      }));
+      notifyOtherTabs();
+    },
+    [notifyOtherTabs]
   );
 
   const upsertPortfolio = useCallback<LearnerContextValue['upsertPortfolio']>(
@@ -481,9 +603,41 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
   );
 
   const pushSpeakingReview = useCallback(
-    async (item: SpeakingReviewQueueItem) => {
+    async (item: SpeakingReviewQueueItem, options?: { advanceToNextSrDay?: boolean }) => {
+      const today = getLocalDateKey();
       setSnapshot((prev) => {
-        const next = [item, ...prev.speakingReviewQueue.filter((q) => q.queue_id !== item.queue_id)];
+        const existing = prev.speakingReviewQueue.find((q) => q.queue_id === item.queue_id);
+        let reviewStageIndex = item.reviewStageIndex ?? existing?.reviewStageIndex ?? 0;
+        let nextReviewDate: string | undefined =
+          item.nextReviewDate ?? existing?.nextReviewDate ?? today;
+        let lastReviewedDate = item.lastReviewedDate ?? existing?.lastReviewedDate;
+
+        if (options?.advanceToNextSrDay) {
+          const tr = computeNextReviewTransition({
+            currentStage: existing?.reviewStageIndex ?? 0,
+            currentNextReviewDate: existing?.nextReviewDate,
+            lastReviewedDate: existing?.lastReviewedDate,
+            outcome: 'pass',
+            todayKey: today,
+            allowSameDayAdvance: true,
+          });
+          reviewStageIndex = tr.stageIndex;
+          nextReviewDate = tr.nextReviewDate;
+          lastReviewedDate = tr.lastReviewedDate;
+        } else {
+          // Explicit push to review (e.g., "Send to Review" on context transfer) -> due today (+0d)
+          reviewStageIndex = 0;
+          nextReviewDate = today;
+          lastReviewedDate = undefined;
+        }
+
+        const merged: SpeakingReviewQueueItem = {
+          ...item,
+          reviewStageIndex,
+          nextReviewDate,
+          lastReviewedDate,
+        };
+        const next = [merged, ...prev.speakingReviewQueue.filter((q) => q.queue_id !== item.queue_id)];
         try {
           localStorage.setItem('speaking_review_queue', JSON.stringify(next));
         } catch {
@@ -494,6 +648,72 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
       });
     },
     [notifyOtherTabs]
+  );
+
+  const advanceSpeakingReview = useCallback(
+    async (queueId: string, updatedFeedback?: SpeakingAiFeedback) => {
+      const today = getLocalDateKey();
+      setSnapshot((prev) => {
+        const next = prev.speakingReviewQueue.map((q) => {
+          if (q.queue_id !== queueId) return q;
+          const tr = computeNextReviewTransition({
+            currentStage: q.reviewStageIndex ?? 0,
+            currentNextReviewDate: q.nextReviewDate,
+            lastReviewedDate: q.lastReviewedDate,
+            outcome: 'pass',
+            todayKey: today,
+            allowSameDayAdvance: Boolean(updatedFeedback),
+          });
+          return {
+            ...q,
+            last_status: updatedFeedback ? updatedFeedback.status : q.last_status,
+            saved_feedback: updatedFeedback ?? q.saved_feedback,
+            reviewStageIndex: tr.stageIndex,
+            nextReviewDate: tr.nextReviewDate,
+            lastReviewedDate: tr.lastReviewedDate,
+          };
+        });
+        try {
+          localStorage.setItem('speaking_review_queue', JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        setSetting('speakingReviewQueue', next).then(notifyOtherTabs);
+        return { ...prev, speakingReviewQueue: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const resetSpeakingReviewToToday = useCallback(
+    async (queueId: string) => {
+      const today = getLocalDateKey();
+      setSnapshot((prev) => {
+        const next = prev.speakingReviewQueue.map((q) => {
+          if (q.queue_id !== queueId) return q;
+          const tr = computeNextReviewTransition({
+            currentStage: q.reviewStageIndex ?? 0,
+            outcome: 'wrong',
+            todayKey: today,
+          });
+          return {
+            ...q,
+            reviewStageIndex: tr.stageIndex,
+            nextReviewDate: tr.nextReviewDate,
+            lastReviewedDate: tr.lastReviewedDate,
+          };
+        });
+        try {
+          localStorage.setItem('speaking_review_queue', JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        setSetting('speakingReviewQueue', next).then(notifyOtherTabs);
+        return { ...prev, speakingReviewQueue: next };
+      });
+      showToast('Reset to review again today');
+    },
+    [notifyOtherTabs, showToast]
   );
 
   const removeSpeakingReview = useCallback(
@@ -561,6 +781,27 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
       showToast(
         updated.stageIndex >= SR_INTERVALS.length ? 'Completed 30-day cycle' : 'Marked reviewed'
       );
+    },
+    [showToast, notifyOtherTabs]
+  );
+
+  const resetSpacedItem = useCallback(
+    async (id: string) => {
+      const updated = await resetSpacedItemToToday(id);
+      if (!updated) return;
+      setSnapshot((prev) => ({
+        ...prev,
+        spacedItems: prev.spacedItems
+          .map((it) => (it.id === id ? updated : it))
+          .sort((a, b) => a.nextDueDate.localeCompare(b.nextDueDate)),
+        notes: prev.notes.map((n) =>
+          n.linkedSpacedId === id
+            ? { ...n, reviewStageIndex: updated.stageIndex, nextReviewDate: updated.nextDueDate }
+            : n
+        ),
+      }));
+      notifyOtherTabs();
+      showToast('Reset to review again today');
     },
     [showToast, notifyOtherTabs]
   );
@@ -639,8 +880,14 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         isSaved,
         upsertNote,
         reviewNote,
+        resetNote,
         snoozeNote,
         removeNote,
+        upsertErrorLog,
+        reviewErrorLog,
+        resetErrorLog,
+        snoozeErrorLog,
+        removeErrorLog,
         upsertPortfolio,
         removePortfolio,
         updateLastLocation,
@@ -648,10 +895,13 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         saveSpeakingFeedbackBatch,
         clearSpeakingFeedbackKeys,
         pushSpeakingReview,
+        advanceSpeakingReview,
+        resetSpeakingReviewToToday,
         removeSpeakingReview,
         setTopicCover,
         createSpacedItem,
         reviewSpacedItem,
+        resetSpacedItem,
         snoozeSpacedItem,
         removeSpacedItem,
         soundEnabled: snapshot.soundEnabled,

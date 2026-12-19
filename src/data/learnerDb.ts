@@ -13,6 +13,24 @@
  */
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { SpeakingAiFeedback, SpeakingReviewQueueItem } from '../types/speaking';
+import {
+  addDaysToDateKey,
+  computeNextReviewTransition,
+  dateKeyToLocalMidnightMs,
+  getLocalDateKey,
+  isSrDueToday,
+  SR_GRADUATED_STAGE,
+  SR_INTERVALS,
+} from '../utils/spacedRepetition';
+
+export {
+  addDaysToDateKey,
+  computeNextReviewTransition,
+  getLocalDateKey,
+  isSrDueToday,
+  SR_GRADUATED_STAGE,
+  SR_INTERVALS,
+};
 
 export type MasteryStage = 1 | 2 | 3 | 4 | 5;
 
@@ -50,6 +68,9 @@ export interface MasteryRecord {
   nextReviewAt: number;
   /** Local calendar YYYY-MM-DD due date aligned with +0/+1/+3/+7/+14/+30 */
   nextReviewDate?: string;
+  /** Spaced repetition stage (0..5 => +0,+1,+3,+7,+14,+30; 6 => graduated) */
+  reviewStageIndex?: number;
+  lastReviewedDate?: string;
 }
 
 export type UnitStepId = 'understand' | 'language' | 'practice' | 'produce' | 'summary' | 'readings';
@@ -141,7 +162,7 @@ export interface NoteRecord {
 
 export interface PortfolioEntry {
   id: string;
-  kind: 'writing' | 'speaking' | 'rewrite';
+  kind: 'writing' | 'speaking' | 'rewrite' | 'speaking_transfer';
   promptId: string;
   promptText: string;
   topicId?: string;
@@ -155,6 +176,54 @@ export interface PortfolioEntry {
   selfNotes?: string;
   createdAt: number;
   updatedAt: number;
+}
+
+export type ErrorSkill = 'writing' | 'speaking';
+
+export const ERROR_CATEGORIES_SHARED = [
+  'GRA',
+  'LR',
+  'Natural Phrasing',
+  'Cohesion & Flow',
+  'Task & Logic',
+  'Tone & Register',
+] as const;
+
+export const ERROR_CATEGORIES_WRITING = [
+  ...ERROR_CATEGORIES_SHARED,
+  'Spelling & Punctuation',
+] as const;
+
+export const ERROR_CATEGORIES_SPEAKING = [
+  ...ERROR_CATEGORIES_SHARED,
+  'Pronunciation',
+  'Fluency',
+] as const;
+
+export type ErrorCategory =
+  | (typeof ERROR_CATEGORIES_WRITING)[number]
+  | (typeof ERROR_CATEGORIES_SPEAKING)[number];
+
+export function getErrorCategoriesForSkill(skill: ErrorSkill): readonly string[] {
+  return skill === 'writing' ? ERROR_CATEGORIES_WRITING : ERROR_CATEGORIES_SPEAKING;
+}
+
+export interface ErrorLogEntry {
+  id: string;
+  skill: ErrorSkill;
+  category: string;
+  problem: string;
+  fix: string;
+  takeaway: string;
+  topicId?: string;
+  unitId?: string;
+  contextLabel?: string;
+  createdAt: number;
+  updatedAt: number;
+  /** Spaced repetition (+0, +1, +3, +7, +14, +30; 6 => graduated) */
+  reviewStageIndex: number;
+  nextReviewDate?: string;
+  lastReviewedDate?: string;
 }
 
 export interface StudyDayLog {
@@ -187,14 +256,13 @@ export interface LastSpeakingLocation {
   updatedAt: number;
 }
 
-export const SR_INTERVALS = [0, 1, 3, 7, 14, 30] as const;
-
 export interface SpacedItem {
   id: string;
   text: string;
   createdDate: string; // YYYY-MM-DD
   stageIndex: number;  // 0..5 => +0,+1,+3,+7,+14,+30; 6 => completed
   nextDueDate: string; // YYYY-MM-DD
+  lastReviewedDate?: string;
   completedDates: string[];
   createdAt: number;
   updatedAt: number;
@@ -210,13 +278,14 @@ interface LearnerDBSchema extends DBSchema {
   studyLogs: { key: string; value: StudyDayLog };
   settings: { key: string; value: { key: string; value: unknown } };
   spacedItems: { key: string; value: SpacedItem };
+  errorLogs: { key: string; value: ErrorLogEntry };
 }
 
 let dbPromise: Promise<IDBPDatabase<LearnerDBSchema>> | null = null;
 
 export function getDb(): Promise<IDBPDatabase<LearnerDBSchema>> {
   if (!dbPromise) {
-    dbPromise = openDB<LearnerDBSchema>('advanced-english-v4-learner', 2, {
+    dbPromise = openDB<LearnerDBSchema>('advanced-english-v4-learner', 3, {
       upgrade(db) {
         if (!db.objectStoreNames.contains('mastery')) db.createObjectStore('mastery', { keyPath: 'contextId' });
         if (!db.objectStoreNames.contains('unitSteps')) db.createObjectStore('unitSteps', { keyPath: 'key' });
@@ -227,24 +296,11 @@ export function getDb(): Promise<IDBPDatabase<LearnerDBSchema>> {
         if (!db.objectStoreNames.contains('studyLogs')) db.createObjectStore('studyLogs', { keyPath: 'date' });
         if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'key' });
         if (!db.objectStoreNames.contains('spacedItems')) db.createObjectStore('spacedItems', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('errorLogs')) db.createObjectStore('errorLogs', { keyPath: 'id' });
       },
     });
   }
   return dbPromise;
-}
-
-export function addDaysToDateKey(dateKey: string, days: number): string {
-  const [y, m, d] = dateKey.split('-').map(Number);
-  const dt = new Date(y, m - 1, d);
-  dt.setDate(dt.getDate() + days);
-  return getLocalDateKey(dt);
-}
-
-export function getLocalDateKey(d = new Date()): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
 }
 
 export const DEFAULT_WEEKLY_PLAN: WeeklyPlan = {
@@ -256,19 +312,6 @@ export const DEFAULT_WEEKLY_PLAN: WeeklyPlan = {
   6: 90, // Sat
   0: 60, // Sun
 };
-
-const REVIEW_INTERVAL_DAYS: Record<MasteryStage, number> = {
-  1: 1,  // +1d
-  2: 3,  // +3d
-  3: 7,  // +7d
-  4: 14, // +14d
-  5: 30, // +30d
-};
-
-function dateKeyToLocalMidnightMs(dateKey: string): number {
-  const [y, m, d] = dateKey.split('-').map(Number);
-  return new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
-}
 
 export async function upsertMastery(params: {
   contextId: string;
@@ -300,15 +343,58 @@ export async function upsertMastery(params: {
   if (params.outcome === 'assisted') assistedCount += 1;
   if (params.outcome === 'wrong') wrongCount += 1;
 
-  // Calendar-day +0 / +1 / +3 / +7 / +14 / +30 scheduling (no 24h clock-hour drift)
-  const days =
-    params.outcome === 'wrong'
-      ? 0
-      : params.outcome === 'assisted'
-      ? 1
-      : REVIEW_INTERVAL_DAYS[stage];
-  const nextReviewDate = addDaysToDateKey(today, days);
-  const nextReviewAt = dateKeyToLocalMidnightMs(nextReviewDate);
+  // Unified calendar-day +0 / +1 / +3 / +7 / +14 / +30 state machine
+  const currSrStage =
+    existing?.reviewStageIndex ??
+    (existing ? Math.min(SR_GRADUATED_STAGE - 1, Math.max(0, existing.stage - 1)) : 0);
+
+  let srStageIndex = currSrStage;
+  let nextReviewDate = existing?.nextReviewDate;
+  let lastReviewedDate = existing?.lastReviewedDate;
+
+  if (params.outcome === 'wrong') {
+    const tr = computeNextReviewTransition({
+      currentStage: currSrStage,
+      currentNextReviewDate: existing?.nextReviewDate,
+      lastReviewedDate: existing?.lastReviewedDate,
+      outcome: 'wrong',
+      todayKey: today,
+    });
+    srStageIndex = tr.stageIndex;
+    nextReviewDate = tr.nextReviewDate;
+    lastReviewedDate = tr.lastReviewedDate;
+  } else if (params.outcome === 'assisted') {
+    const tr = computeNextReviewTransition({
+      currentStage: currSrStage,
+      currentNextReviewDate: existing?.nextReviewDate,
+      lastReviewedDate: existing?.lastReviewedDate,
+      outcome: 'close',
+      todayKey: today,
+    });
+    srStageIndex = tr.stageIndex;
+    nextReviewDate = tr.nextReviewDate;
+    lastReviewedDate = tr.lastReviewedDate;
+  } else if (params.outcome === 'correct') {
+    const tr = computeNextReviewTransition({
+      currentStage: currSrStage,
+      currentNextReviewDate: existing?.nextReviewDate,
+      lastReviewedDate: existing?.lastReviewedDate,
+      outcome: 'pass',
+      todayKey: today,
+    });
+    srStageIndex = tr.stageIndex;
+    nextReviewDate = tr.nextReviewDate;
+    lastReviewedDate = tr.lastReviewedDate;
+  } else if (!existing) {
+    // First passive encounter (e.g., studying Language tab) -> schedule +1d
+    srStageIndex = 1;
+    nextReviewDate = addDaysToDateKey(today, SR_INTERVALS[1]);
+    lastReviewedDate = today;
+  }
+
+  const nextReviewAt = nextReviewDate
+    ? dateKeyToLocalMidnightMs(nextReviewDate)
+    : now + 365 * 86400000;
 
   const next: MasteryRecord = {
     contextId: params.contextId,
@@ -323,6 +409,8 @@ export async function upsertMastery(params: {
     updatedAt: now,
     nextReviewAt,
     nextReviewDate,
+    reviewStageIndex: srStageIndex,
+    lastReviewedDate,
   };
 
   await db.put('mastery', next);
@@ -349,45 +437,48 @@ export async function recordAttempt(attempt: Omit<AttemptRecord, 'updatedAt'>): 
 
   if (!nextReviewDate) {
     if (attempt.rating === 'revisit' || !attempt.correct) {
-      // Missed or marked "Revisit in Review" -> reset to +0d (due today)
-      inReview = true;
-      reviewStageIndex = 0;
-      nextReviewDate = today;
-      lastReviewedDate = today;
+      // Missed or marked "Revisit in Review" -> ALWAYS reset strictly back to +0d (due today)
+      const tr = computeNextReviewTransition({
+        currentStage: existing?.reviewStageIndex ?? 0,
+        currentNextReviewDate: existing?.nextReviewDate,
+        lastReviewedDate: existing?.lastReviewedDate,
+        outcome: 'wrong',
+        todayKey: today,
+      });
+      inReview = tr.inReview;
+      reviewStageIndex = tr.stageIndex;
+      nextReviewDate = tr.nextReviewDate;
+      lastReviewedDate = tr.lastReviewedDate;
     } else if (attempt.rating === 'close' || attempt.assisted) {
       // Marked "Close" or assisted -> schedule +1d (tomorrow)
-      inReview = true;
-      reviewStageIndex = 1;
-      nextReviewDate = addDaysToDateKey(today, SR_INTERVALS[1]);
-      lastReviewedDate = today;
+      const tr = computeNextReviewTransition({
+        currentStage: existing?.reviewStageIndex ?? 0,
+        currentNextReviewDate: existing?.nextReviewDate,
+        lastReviewedDate: existing?.lastReviewedDate,
+        outcome: 'close',
+        todayKey: today,
+      });
+      inReview = tr.inReview;
+      reviewStageIndex = tr.stageIndex;
+      nextReviewDate = tr.nextReviewDate;
+      lastReviewedDate = tr.lastReviewedDate;
     } else if (wasInReview) {
-      // Answered correctly while in the review loop -> advance one step (+1 -> +3 -> +7 -> +14 -> +30 -> done)
-      const alreadyAdvancedToday =
-        existing?.lastReviewedDate === today &&
-        Boolean(existing?.correct) &&
-        Boolean(existing?.nextReviewDate && existing.nextReviewDate > today);
-
-      if (alreadyAdvancedToday) {
-        inReview = Boolean(existing?.inReview);
-        reviewStageIndex = existing?.reviewStageIndex ?? 1;
-        nextReviewDate = existing?.nextReviewDate;
-      } else {
-        const nextStage = Math.min(SR_INTERVALS.length, (existing?.reviewStageIndex ?? 0) + 1);
-        reviewStageIndex = nextStage;
-        lastReviewedDate = today;
-        if (nextStage < SR_INTERVALS.length) {
-          inReview = true;
-          nextReviewDate = addDaysToDateKey(today, SR_INTERVALS[nextStage]);
-        } else {
-          // Completed full +0/+1/+3/+7/+14/+30 cycle -> graduated!
-          inReview = false;
-          nextReviewDate = undefined;
-        }
-      }
+      // Answered correctly while in the review loop -> advance one step (+1 -> +3 -> +7 -> +14 -> +30 -> graduated)
+      const tr = computeNextReviewTransition({
+        currentStage: existing?.reviewStageIndex ?? 0,
+        currentNextReviewDate: existing?.nextReviewDate,
+        lastReviewedDate: existing?.lastReviewedDate,
+        outcome: 'pass',
+        todayKey: today,
+      });
+      inReview = tr.inReview;
+      reviewStageIndex = tr.stageIndex;
+      nextReviewDate = tr.nextReviewDate;
+      lastReviewedDate = tr.lastReviewedDate;
     } else {
-      // Clean first-try correct answer in unit practice -> no need to flood tomorrow's review queue
+      // Clean first-try correct answer in unit/speaking practice -> no need to flood review queue
       inReview = false;
-      reviewStageIndex = SR_INTERVALS.length;
+      reviewStageIndex = SR_GRADUATED_STAGE;
       nextReviewDate = undefined;
     }
   }
@@ -473,26 +564,36 @@ export async function markNoteReviewed(id: string): Promise<NoteRecord | null> {
   const db = await getDb();
   const existing = await db.get('notes', id);
   if (!existing) return null;
-  const today = getLocalDateKey();
-  // Prevent accidental double-click advancing two stages on the exact same day
-  if (
-    existing.lastReviewedDate === today &&
-    existing.nextReviewDate &&
-    existing.nextReviewDate > today
-  ) {
-    return existing;
-  }
-  const currStage = existing.reviewStageIndex ?? 0;
-  const nextStage = Math.min(SR_INTERVALS.length, currStage + 1);
-  const nextDue =
-    nextStage < SR_INTERVALS.length
-      ? addDaysToDateKey(today, SR_INTERVALS[nextStage])
-      : today;
+  const tr = computeNextReviewTransition({
+    currentStage: existing.reviewStageIndex ?? 0,
+    currentNextReviewDate: existing.nextReviewDate,
+    lastReviewedDate: existing.lastReviewedDate,
+    outcome: 'pass',
+  });
   const updated: NoteRecord = {
     ...existing,
-    reviewStageIndex: nextStage,
-    nextReviewDate: nextDue,
-    lastReviewedDate: today,
+    reviewStageIndex: tr.stageIndex,
+    nextReviewDate: tr.nextReviewDate,
+    lastReviewedDate: tr.lastReviewedDate,
+    updatedAt: Date.now(),
+  };
+  await db.put('notes', updated);
+  return updated;
+}
+
+export async function resetNoteToToday(id: string): Promise<NoteRecord | null> {
+  const db = await getDb();
+  const existing = await db.get('notes', id);
+  if (!existing) return null;
+  const tr = computeNextReviewTransition({
+    currentStage: existing.reviewStageIndex ?? 0,
+    outcome: 'wrong',
+  });
+  const updated: NoteRecord = {
+    ...existing,
+    reviewStageIndex: tr.stageIndex,
+    nextReviewDate: tr.nextReviewDate,
+    lastReviewedDate: tr.lastReviewedDate,
     updatedAt: Date.now(),
   };
   await db.put('notes', updated);
@@ -503,12 +604,15 @@ export async function snoozeNoteToTomorrow(id: string): Promise<NoteRecord | nul
   const db = await getDb();
   const existing = await db.get('notes', id);
   if (!existing) return null;
-  const today = getLocalDateKey();
-  const currDue = existing.nextReviewDate ?? today;
-  const base = currDue > today ? currDue : today;
+  const tr = computeNextReviewTransition({
+    currentStage: existing.reviewStageIndex ?? 0,
+    currentNextReviewDate: existing.nextReviewDate,
+    lastReviewedDate: existing.lastReviewedDate,
+    outcome: 'snooze',
+  });
   const updated: NoteRecord = {
     ...existing,
-    nextReviewDate: addDaysToDateKey(base, 1),
+    nextReviewDate: tr.nextReviewDate,
     updatedAt: Date.now(),
   };
   await db.put('notes', updated);
@@ -542,6 +646,101 @@ export async function savePortfolioEntry(
 export async function deletePortfolioEntry(id: string): Promise<void> {
   const db = await getDb();
   await db.delete('portfolio', id);
+}
+
+/* =========================================================
+   ERROR LOG CRUD + SPACED REPETITION (+0/+1/+3/+7/+14/+30)
+   ========================================================= */
+
+export async function saveErrorLog(
+  entry: Omit<
+    ErrorLogEntry,
+    'createdAt' | 'updatedAt' | 'reviewStageIndex' | 'nextReviewDate' | 'lastReviewedDate'
+  > & {
+    createdAt?: number;
+    reviewStageIndex?: number;
+    nextReviewDate?: string;
+    lastReviewedDate?: string;
+  }
+): Promise<ErrorLogEntry> {
+  const db = await getDb();
+  const existing = await db.get('errorLogs', entry.id);
+  const now = Date.now();
+  const today = getLocalDateKey();
+  const full: ErrorLogEntry = {
+    ...entry,
+    createdAt: existing?.createdAt ?? entry.createdAt ?? now,
+    updatedAt: now,
+    reviewStageIndex: entry.reviewStageIndex ?? existing?.reviewStageIndex ?? 0,
+    nextReviewDate: entry.nextReviewDate ?? existing?.nextReviewDate ?? today,
+    lastReviewedDate: entry.lastReviewedDate ?? existing?.lastReviewedDate,
+  };
+  await db.put('errorLogs', full);
+  return full;
+}
+
+export async function markErrorLogReviewed(id: string): Promise<ErrorLogEntry | null> {
+  const db = await getDb();
+  const existing = await db.get('errorLogs', id);
+  if (!existing) return null;
+  const tr = computeNextReviewTransition({
+    currentStage: existing.reviewStageIndex ?? 0,
+    currentNextReviewDate: existing.nextReviewDate,
+    lastReviewedDate: existing.lastReviewedDate,
+    outcome: 'pass',
+  });
+  const updated: ErrorLogEntry = {
+    ...existing,
+    reviewStageIndex: tr.stageIndex,
+    nextReviewDate: tr.nextReviewDate,
+    lastReviewedDate: tr.lastReviewedDate,
+    updatedAt: Date.now(),
+  };
+  await db.put('errorLogs', updated);
+  return updated;
+}
+
+export async function resetErrorLogToToday(id: string): Promise<ErrorLogEntry | null> {
+  const db = await getDb();
+  const existing = await db.get('errorLogs', id);
+  if (!existing) return null;
+  const tr = computeNextReviewTransition({
+    currentStage: existing.reviewStageIndex ?? 0,
+    outcome: 'wrong',
+  });
+  const updated: ErrorLogEntry = {
+    ...existing,
+    reviewStageIndex: tr.stageIndex,
+    nextReviewDate: tr.nextReviewDate,
+    lastReviewedDate: tr.lastReviewedDate,
+    updatedAt: Date.now(),
+  };
+  await db.put('errorLogs', updated);
+  return updated;
+}
+
+export async function snoozeErrorLogToTomorrow(id: string): Promise<ErrorLogEntry | null> {
+  const db = await getDb();
+  const existing = await db.get('errorLogs', id);
+  if (!existing) return null;
+  const tr = computeNextReviewTransition({
+    currentStage: existing.reviewStageIndex ?? 0,
+    currentNextReviewDate: existing.nextReviewDate,
+    lastReviewedDate: existing.lastReviewedDate,
+    outcome: 'snooze',
+  });
+  const updated: ErrorLogEntry = {
+    ...existing,
+    nextReviewDate: tr.nextReviewDate,
+    updatedAt: Date.now(),
+  };
+  await db.put('errorLogs', updated);
+  return updated;
+}
+
+export async function deleteErrorLog(id: string): Promise<void> {
+  const db = await getDb();
+  await db.delete('errorLogs', id);
 }
 
 export async function addStudySeconds(deltaSec: number, dateKey = getLocalDateKey()): Promise<StudyDayLog> {
@@ -615,16 +814,21 @@ export async function markSpacedItemReviewed(id: string): Promise<SpacedItem | n
   const existing = await db.get('spacedItems', id);
   if (!existing) return null;
   const today = getLocalDateKey();
-  const nextStage = Math.min(SR_INTERVALS.length, existing.stageIndex + 1);
-  const nextDue =
-    nextStage < SR_INTERVALS.length
-      ? addDaysToDateKey(today, SR_INTERVALS[nextStage])
-      : today;
+  const tr = computeNextReviewTransition({
+    currentStage: existing.stageIndex,
+    currentNextReviewDate: existing.nextDueDate,
+    lastReviewedDate: existing.lastReviewedDate,
+    outcome: 'pass',
+    todayKey: today,
+  });
   const updated: SpacedItem = {
     ...existing,
-    stageIndex: nextStage,
-    nextDueDate: nextDue,
-    completedDates: [...existing.completedDates, today],
+    stageIndex: tr.stageIndex,
+    nextDueDate: tr.nextReviewDate ?? today,
+    lastReviewedDate: tr.lastReviewedDate,
+    completedDates: existing.completedDates.includes(today)
+      ? existing.completedDates
+      : [...existing.completedDates, today],
     updatedAt: Date.now(),
   };
   await db.put('spacedItems', updated);
@@ -634,8 +838,41 @@ export async function markSpacedItemReviewed(id: string): Promise<SpacedItem | n
   if (linkedNote) {
     await db.put('notes', {
       ...linkedNote,
-      reviewStageIndex: nextStage,
-      nextReviewDate: nextDue,
+      reviewStageIndex: updated.stageIndex,
+      nextReviewDate: tr.nextReviewDate,
+      lastReviewedDate: tr.lastReviewedDate,
+      updatedAt: Date.now(),
+    });
+  }
+  return updated;
+}
+
+export async function resetSpacedItemToToday(id: string): Promise<SpacedItem | null> {
+  const db = await getDb();
+  const existing = await db.get('spacedItems', id);
+  if (!existing) return null;
+  const today = getLocalDateKey();
+  const tr = computeNextReviewTransition({
+    currentStage: existing.stageIndex,
+    outcome: 'wrong',
+    todayKey: today,
+  });
+  const updated: SpacedItem = {
+    ...existing,
+    stageIndex: tr.stageIndex,
+    nextDueDate: tr.nextReviewDate ?? today,
+    lastReviewedDate: tr.lastReviewedDate,
+    updatedAt: Date.now(),
+  };
+  await db.put('spacedItems', updated);
+
+  const linkedNote = await db.get('notes', `learned:${id}`);
+  if (linkedNote) {
+    await db.put('notes', {
+      ...linkedNote,
+      reviewStageIndex: tr.stageIndex,
+      nextReviewDate: tr.nextReviewDate,
+      lastReviewedDate: tr.lastReviewedDate,
       updatedAt: Date.now(),
     });
   }
@@ -647,8 +884,14 @@ export async function snoozeSpacedItemToTomorrow(id: string): Promise<SpacedItem
   const existing = await db.get('spacedItems', id);
   if (!existing) return null;
   const today = getLocalDateKey();
-  const base = existing.nextDueDate > today ? existing.nextDueDate : today;
-  const nextDue = addDaysToDateKey(base, 1);
+  const tr = computeNextReviewTransition({
+    currentStage: existing.stageIndex,
+    currentNextReviewDate: existing.nextDueDate,
+    lastReviewedDate: existing.lastReviewedDate,
+    outcome: 'snooze',
+    todayKey: today,
+  });
+  const nextDue = tr.nextReviewDate ?? addDaysToDateKey(today, 1);
   const updated: SpacedItem = {
     ...existing,
     nextDueDate: nextDue,
@@ -680,6 +923,7 @@ export interface LearnerSnapshot {
   bookmarks: Record<string, BookmarkRecord>;
   notes: NoteRecord[];
   portfolio: PortfolioEntry[];
+  errorLogs: ErrorLogEntry[];
   studyLogs: Record<string, StudyDayLog>;
   weeklyPlan: WeeklyPlan;
   lastLocation: LastLocation | null;
@@ -694,8 +938,8 @@ export interface LearnerSnapshot {
 /**
  * Single source of truth for Daily Review due items across Sidebar, Today, and Review.
  */
-export function getDailyReviewSummary(snapshot: LearnerSnapshot) {
-  const todayKey = getLocalDateKey();
+export function getDailyReviewSummary(snapshot: LearnerSnapshot, todayOverride?: string) {
+  const todayKey = todayOverride ?? getLocalDateKey();
   const now = Date.now();
 
   const dueExercises = Object.values(snapshot.attempts).filter((a) => {
@@ -709,48 +953,48 @@ export function getDailyReviewSummary(snapshot: LearnerSnapshot) {
     }
     if (a.rating === 'revisit') return true;
     if (!a.correct) return true;
-    if (
-      a.inReview !== false &&
-      a.nextReviewDate &&
-      a.nextReviewDate <= todayKey &&
-      (a.reviewStageIndex ?? 0) < SR_INTERVALS.length
-    ) {
-      return true;
-    }
-    return false;
+    return isSrDueToday(a.reviewStageIndex, a.nextReviewDate, todayKey, a.inReview !== false);
   });
 
   const dueVocab = Object.values(snapshot.mastery).filter((m) => {
-    if (m.nextReviewDate) return m.nextReviewDate <= todayKey || m.wrongCount > m.correctCount;
-    return m.nextReviewAt <= now || m.wrongCount > m.correctCount;
+    if (m.reviewStageIndex !== undefined) {
+      return isSrDueToday(m.reviewStageIndex, m.nextReviewDate, todayKey, true);
+    }
+    if (m.nextReviewDate) return m.nextReviewDate <= todayKey;
+    return m.nextReviewAt <= now;
   });
 
-  const dueSpaced = snapshot.spacedItems.filter(
-    (it) => it.stageIndex < SR_INTERVALS.length && it.nextDueDate <= todayKey
+  const dueSpaced = snapshot.spacedItems.filter((it) =>
+    isSrDueToday(it.stageIndex, it.nextDueDate, todayKey, true)
   );
 
   const dueNotes = snapshot.notes.filter((n) => {
     if (n.linkedSpacedId) return false;
     if (!n.content.trim()) return false;
-    const stage = n.reviewStageIndex ?? 0;
-    if (stage >= SR_INTERVALS.length) return false;
-    const dueDate = n.nextReviewDate ?? todayKey;
-    return dueDate <= todayKey;
+    return isSrDueToday(n.reviewStageIndex ?? 0, n.nextReviewDate ?? todayKey, todayKey, true);
   });
 
-  const dueSpeakingReview = snapshot.speakingReviewQueue;
+  const dueErrorLogs = (snapshot.errorLogs || []).filter((e) =>
+    isSrDueToday(e.reviewStageIndex ?? 0, e.nextReviewDate ?? todayKey, todayKey, true)
+  );
+
+  const dueSpeakingReview = (snapshot.speakingReviewQueue || []).filter((q) =>
+    isSrDueToday(q.reviewStageIndex ?? 0, q.nextReviewDate ?? todayKey, todayKey, true)
+  );
 
   return {
     dueExercises,
     dueVocab,
     dueSpaced,
     dueNotes,
+    dueErrorLogs,
     dueSpeakingReview,
     totalDue:
       dueExercises.length +
       dueVocab.length +
       dueSpaced.length +
       dueNotes.length +
+      dueErrorLogs.length +
       dueSpeakingReview.length,
   };
 }
@@ -764,6 +1008,7 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     bookmarksList,
     notes,
     portfolio,
+    errorLogs,
     studyLogsList,
     spacedItems,
   ] = await Promise.all([
@@ -773,6 +1018,7 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     db.getAll('bookmarks'),
     db.getAll('notes'),
     db.getAll('portfolio'),
+    db.getAll('errorLogs'),
     db.getAll('studyLogs'),
     db.getAll('spacedItems'),
   ]);
@@ -802,6 +1048,7 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     bookmarks: Object.fromEntries(bookmarksList.map((b) => [b.key, b])),
     notes: notes.sort((a, b) => b.updatedAt - a.updatedAt),
     portfolio: portfolio.sort((a, b) => b.updatedAt - a.updatedAt),
+    errorLogs: errorLogs.sort((a, b) => b.createdAt - a.createdAt),
     studyLogs: Object.fromEntries(studyLogsList.map((l) => [l.date, l])),
     weeklyPlan,
     lastLocation,
@@ -847,6 +1094,7 @@ export async function importLearnerBackup(rawJson: string): Promise<void> {
   if (parsed.bookmarks) await putAll('bookmarks', Object.values(parsed.bookmarks));
   if (Array.isArray(parsed.notes)) await putAll('notes', parsed.notes);
   if (Array.isArray(parsed.portfolio)) await putAll('portfolio', parsed.portfolio);
+  if (Array.isArray(parsed.errorLogs)) await putAll('errorLogs', parsed.errorLogs);
   if (parsed.studyLogs) await putAll('studyLogs', Object.values(parsed.studyLogs));
   if (Array.isArray(parsed.spacedItems)) await putAll('spacedItems', parsed.spacedItems);
   if (parsed.weeklyPlan) await setSetting('weeklyPlan', parsed.weeklyPlan);
