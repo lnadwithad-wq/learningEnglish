@@ -10,7 +10,6 @@ import {
   Mic,
   NotebookPen,
   RotateCcw,
-  Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 import { SidebarFooter, formatDuration } from './SidebarFooter';
@@ -66,7 +65,7 @@ export function Sidebar({ active, onNavigate, reviewDueCount }: SidebarProps) {
         {renderBtn('speaking_p1', 'Speaking Part 1', Mic)}
         {renderBtn('speaking_p2', 'Speaking Part 2', Mic)}
         {renderBtn('everyday_spoken', 'Everyday Spoken', MessageCircle)}
-        {renderBtn('speaking_inventory', 'Inventory', Sparkles)}
+        {renderBtn('speaking_inventory', 'Inventory', Layers)}
 
         <div className="nav-section-label">Writing</div>
         {renderBtn('topics', 'Topics', Compass)}

@@ -11,8 +11,7 @@
 import type { SpeakingAiFeedback } from '../types/speaking';
 import { isTranscriptMissing } from './speakingLocalGrader';
 
-const MODEL_PRIMARY = 'gemini-2.5-flash';
-const MODEL_FALLBACK = 'gemini-2.5-flash-lite';
+const MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'] as const;
 
 export function getGeminiApiKey(): string {
   const envKey = (import.meta.env.VITE_GEMINI_API_KEY as string | undefined)?.trim();
@@ -276,55 +275,47 @@ const SPEAKING_PROMPT_SCHEMA = {
   required: ['results'],
 };
 
-function buildEndpoints(apiKey: string, model: string): string[] {
-  const k = encodeURIComponent(apiKey);
-  const vertexUrl = `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${k}`;
-  const aiStudioUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${k}`;
-  // Vertex AI Express keys start with "AQ."; AI Studio keys start with "AIza"
-  return apiKey.startsWith('AQ.') ? [vertexUrl, aiStudioUrl] : [aiStudioUrl, vertexUrl];
-}
-
 async function callGemini(
   apiKey: string,
   systemPrompt: string,
   payload: unknown,
   responseSchema: unknown
 ): Promise<SpeakingAiFeedback[]> {
-  const models = [MODEL_PRIMARY, MODEL_FALLBACK];
   let lastError = 'Could not reach Gemini API.';
 
-  for (const model of models) {
-    for (const url of buildEndpoints(apiKey, model)) {
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
-            generationConfig: {
-              temperature: 0.2,
-              responseMimeType: 'application/json',
-              responseSchema,
-            },
-          }),
-        });
-        if (!res.ok) {
-          const errText = await res.text().catch(() => '');
-          lastError = `Gemini API (${model}) returned ${res.status}: ${errText.slice(0, 200)}`;
-          continue;
-        }
-        const json = await res.json();
-        const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) {
-          lastError = 'Gemini returned an empty response.';
-          continue;
-        }
-        const parsed = JSON.parse(rawText);
-        return (parsed.results || []) as SpeakingAiFeedback[];
-      } catch (e) {
-        lastError = String(e instanceof Error ? e.message : e);
+  for (const model of MODELS) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+      apiKey
+    )}`;
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType: 'application/json',
+            responseSchema,
+          },
+        }),
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        lastError = `Gemini API (${model}) returned ${res.status}: ${errText.slice(0, 220)}`;
+        continue;
       }
+      const json = await res.json();
+      const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) {
+        lastError = 'Gemini returned an empty response.';
+        continue;
+      }
+      const parsed = JSON.parse(rawText);
+      return (parsed.results || []) as SpeakingAiFeedback[];
+    } catch (e) {
+      lastError = String(e instanceof Error ? e.message : e);
     }
   }
 

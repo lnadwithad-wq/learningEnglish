@@ -1451,7 +1451,6 @@ export function SpeakingWorkspace({
                         topicId={activeItem.id}
                         eyebrow={String(idx + 1)}
                         prompt={it.prompt}
-                        cues={it.cues}
                         targetSentence={it.full_sentence}
                         helperNote={it.note}
                         checkFn={(val) => gradeGapFill(val, it.answers, it.full_sentence)}

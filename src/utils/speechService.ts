@@ -1,20 +1,23 @@
 /**
  * speechService.ts
  *
- * Reliable, natural General American English pronunciation engine that replaces
- * flaky Windows/Chrome Web Speech synthesis:
- *
- *   1. Instant Audio Cache (every fetched/generated clip is cached in memory for zero-delay replay)
- *   2. Real Human US Audio (dictionaryapi.dev) for single English vocabulary words (free, zero accent bugs)
- *   3. Gemini Neural TTS (`gemini-2.5-flash-preview-tts`, voice `Kore` — crisp General American English)
- *      for multi-word phrases, collocations, and full example/model sentences, converting 24kHz PCM -> WAV
- *   4. Strict en-US Web Speech fallback ONLY if offline or API unavailable (never selects non-English!)
+ * Natural General American English audio service (NO offline browser Web Speech fallback):
+ *  1. Instant in-memory audio cache for zero-delay replay
+ *  2. Real human-recorded US English dictionary MP3 (dictionaryapi.dev) for single words
+ *  3. Gemini 3.8 Neural TTS (`gemini-3.8-flash-lite-tts` -> `gemini-3.8-flash-tts`,
+ *     voice `Kore` — natural General American English) for phrases & full sentences
  */
 import { getGeminiApiKey } from './geminiGrader';
 
 let currentToken = 0;
 let activeAudio: HTMLAudioElement | null = null;
-const audioUrlCache = new Map<string, string>(); // normalized text -> blob/mp3 URL
+const audioUrlCache = new Map<string, string>();
+
+const TTS_MODELS = [
+  'gemini-3.8-flash-lite-tts',
+  'gemini-3.8-flash-tts',
+  'gemini-3.1-flash-tts-preview',
+] as const;
 
 /** Clean markdown, blanks, brackets, and learner shorthand before reading aloud */
 export function sanitizeForSpeech(raw: string): string {
@@ -42,9 +45,6 @@ export function stopSpeaking(): void {
     }
     activeAudio = null;
   }
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
 }
 
 /** Convert base64 raw 16-bit PCM (24kHz mono) from Gemini TTS into a playable WAV Blob URL */
@@ -62,13 +62,13 @@ function pcmBase64ToWavUrl(base64Pcm: string, sampleRate = 24000): string {
   view.setUint32(4, 36 + pcmLen, true);
   writeStr(8, 'WAVE');
   writeStr(12, 'fmt ');
-  view.setUint32(16, 16, true); // PCM chunk size
-  view.setUint16(20, 1, true); // PCM format
-  view.setUint16(22, 1, true); // Mono
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
   view.setUint32(24, sampleRate, true);
-  view.setUint32(28, sampleRate * 2, true); // byte rate
-  view.setUint16(32, 2, true); // block align
-  view.setUint16(34, 16, true); // bits per sample
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
   writeStr(36, 'data');
   view.setUint32(40, pcmLen, true);
 
@@ -89,39 +89,28 @@ async function tryDictionaryUsAudio(word: string): Promise<string | null> {
     if (!res.ok) return null;
     const data = await res.json();
     if (!Array.isArray(data)) return null;
-    const audios: string[] = [];
     for (const entry of data) {
       for (const ph of entry.phonetics || []) {
-        if (typeof ph.audio === 'string' && ph.audio.startsWith('http')) {
-          audios.push(ph.audio);
+        if (typeof ph.audio === 'string' && /-us\.mp3$/i.test(ph.audio)) {
+          return ph.audio;
         }
       }
     }
-    const usClip = audios.find((u) => /-us\.mp3$/i.test(u));
-    return usClip ?? null;
+    return null;
   } catch {
     return null;
   }
 }
 
-/** Tier 2: Gemini Neural American English TTS (studio-grade natural voice, cached in memory) */
+/** Tier 2: Gemini 3.8 Neural General American English TTS */
 async function tryGeminiNeuralTts(text: string): Promise<string | null> {
   const apiKey = getGeminiApiKey();
   if (!apiKey) return null;
 
-  const model = 'gemini-2.5-flash-preview-tts';
-  const k = encodeURIComponent(apiKey);
-  const endpoints = apiKey.startsWith('AQ.')
-    ? [
-        `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${k}`,
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${k}`,
-      ]
-    : [
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${k}`,
-        `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${k}`,
-      ];
-
-  for (const url of endpoints) {
+  for (const model of TTS_MODELS) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+      apiKey
+    )}`;
     try {
       const res = await fetch(url, {
         method: 'POST',
@@ -132,7 +121,7 @@ async function tryGeminiNeuralTts(text: string): Promise<string | null> {
               role: 'user',
               parts: [
                 {
-                  text: `Read the following English naturally and clearly in a General American accent. Output audio only:\n\n${text}`,
+                  text: `Read the following English naturally and clearly in a General American accent:\n\n${text}`,
                 },
               ],
             },
@@ -163,37 +152,6 @@ async function tryGeminiNeuralTts(text: string): Promise<string | null> {
     }
   }
   return null;
-}
-
-/** Tier 3 (offline fallback only): Strictly verified en-US browser SpeechSynthesis */
-function speakBrowserFallback(
-  text: string,
-  token: number,
-  rate: number,
-  onEnd?: () => void
-): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    onEnd?.();
-    return;
-  }
-  const voices = window.speechSynthesis.getVoices();
-  const usVoice =
-    voices.find((v) => v.name === 'Google US English') ||
-    voices.find((v) => /natural|online/i.test(v.name) && /^en[-_]us/i.test(v.lang)) ||
-    voices.find((v) => /^en[-_]us$/i.test(v.lang)) ||
-    null;
-
-  const utt = new SpeechSynthesisUtterance(text);
-  utt.lang = 'en-US';
-  if (usVoice) utt.voice = usVoice;
-  utt.rate = rate;
-  utt.onend = () => {
-    if (token === currentToken) onEnd?.();
-  };
-  utt.onerror = () => {
-    if (token === currentToken) onEnd?.();
-  };
-  window.speechSynthesis.speak(utt);
 }
 
 function playAudioUrl(url: string, token: number, rate: number, onEnd?: () => void): Promise<boolean> {
@@ -244,14 +202,14 @@ export function speakText(
   options?.onStart?.();
 
   (async () => {
-    // 1. Cached audio clip (instant replay)
+    // 1. Instant cached audio replay
     const cached = audioUrlCache.get(cacheKey);
     if (cached) {
       const ok = await playAudioUrl(cached, token, rate, options?.onEnd);
       if (ok || token !== currentToken) return;
     }
 
-    // 2. Single word -> try real human US dictionary audio first (instant & free)
+    // 2. Single word -> real human US dictionary MP3
     const dictUrl = await tryDictionaryUsAudio(clean);
     if (token !== currentToken) return;
     if (dictUrl) {
@@ -260,7 +218,7 @@ export function speakText(
       if (ok || token !== currentToken) return;
     }
 
-    // 3. Phrase / full sentence -> Gemini Neural General American English TTS
+    // 3. Phrase / full sentence -> Gemini 3.8 Neural American TTS
     const geminiUrl = await tryGeminiNeuralTts(clean);
     if (token !== currentToken) return;
     if (geminiUrl) {
@@ -269,9 +227,10 @@ export function speakText(
       if (ok || token !== currentToken) return;
     }
 
-    // 4. Strictly-filtered en-US browser fallback if offline
+    // No broken offline Web Speech fallback — cleanly reset playing state
     if (token === currentToken) {
-      speakBrowserFallback(clean, token, rate, options?.onEnd);
+      options?.onError?.();
+      options?.onEnd?.();
     }
   })();
 
