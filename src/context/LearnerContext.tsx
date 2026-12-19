@@ -36,6 +36,7 @@ import {
   type AttemptRecord,
   type BookmarkRecord,
   type LastLocation,
+  type LastSpeakingLocation,
   type LearnerSnapshot,
   type MasteryStage,
   type NoteRecord,
@@ -43,6 +44,7 @@ import {
   type UnitStepId,
   type WeeklyPlan,
 } from '../data/learnerDb';
+import type { SpeakingAiFeedback, SpeakingReviewQueueItem } from '../types/speaking';
 import { setGlobalSoundEnabled } from '../utils/soundEngine';
 
 interface LearnerContextValue {
@@ -86,6 +88,11 @@ interface LearnerContextValue {
   ) => Promise<void>;
   removePortfolio: (id: string) => Promise<void>;
   updateLastLocation: (loc: LastLocation) => Promise<void>;
+  updateLastSpeakingLocation: (loc: LastSpeakingLocation) => Promise<void>;
+  saveSpeakingFeedbackBatch: (entries: Record<string, SpeakingAiFeedback>) => Promise<void>;
+  clearSpeakingFeedbackKeys: (keys: string[]) => Promise<void>;
+  pushSpeakingReview: (item: SpeakingReviewQueueItem) => Promise<void>;
+  removeSpeakingReview: (queueId: string) => Promise<void>;
   setTopicCover: (topicId: string, dataUrl: string | null) => Promise<void>;
   createSpacedItem: (text: string) => Promise<void>;
   reviewSpacedItem: (id: string) => Promise<void>;
@@ -111,6 +118,9 @@ const EMPTY_SNAPSHOT: LearnerSnapshot = {
   topicCovers: {},
   spacedItems: [],
   soundEnabled: true,
+  lastSpeakingLocation: null,
+  speakingReviewQueue: [],
+  speakingFeedback: {},
 };
 
 const LearnerContext = createContext<LearnerContextValue | null>(null);
@@ -437,6 +447,71 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
     [notifyOtherTabs]
   );
 
+  const updateLastSpeakingLocation = useCallback(
+    async (loc: LastSpeakingLocation) => {
+      await setSetting('lastSpeakingLocation', loc);
+      setSnapshot((prev) => ({ ...prev, lastSpeakingLocation: loc }));
+      notifyOtherTabs();
+    },
+    [notifyOtherTabs]
+  );
+
+  const saveSpeakingFeedbackBatch = useCallback(
+    async (entries: Record<string, SpeakingAiFeedback>) => {
+      setSnapshot((prev) => {
+        const next = { ...prev.speakingFeedback, ...entries };
+        setSetting('speakingFeedback', next).then(notifyOtherTabs);
+        return { ...prev, speakingFeedback: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const clearSpeakingFeedbackKeys = useCallback(
+    async (keys: string[]) => {
+      if (keys.length === 0) return;
+      setSnapshot((prev) => {
+        const next = { ...prev.speakingFeedback };
+        for (const k of keys) delete next[k];
+        setSetting('speakingFeedback', next).then(notifyOtherTabs);
+        return { ...prev, speakingFeedback: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const pushSpeakingReview = useCallback(
+    async (item: SpeakingReviewQueueItem) => {
+      setSnapshot((prev) => {
+        const next = [item, ...prev.speakingReviewQueue.filter((q) => q.queue_id !== item.queue_id)];
+        try {
+          localStorage.setItem('speaking_review_queue', JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        setSetting('speakingReviewQueue', next).then(notifyOtherTabs);
+        return { ...prev, speakingReviewQueue: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const removeSpeakingReview = useCallback(
+    async (queueId: string) => {
+      setSnapshot((prev) => {
+        const next = prev.speakingReviewQueue.filter((q) => q.queue_id !== queueId);
+        try {
+          localStorage.setItem('speaking_review_queue', JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        setSetting('speakingReviewQueue', next).then(notifyOtherTabs);
+        return { ...prev, speakingReviewQueue: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
   const setTopicCover = useCallback(
     async (topicId: string, dataUrl: string | null) => {
       setSnapshot((prev) => {
@@ -569,6 +644,11 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         upsertPortfolio,
         removePortfolio,
         updateLastLocation,
+        updateLastSpeakingLocation,
+        saveSpeakingFeedbackBatch,
+        clearSpeakingFeedbackKeys,
+        pushSpeakingReview,
+        removeSpeakingReview,
         setTopicCover,
         createSpacedItem,
         reviewSpacedItem,

@@ -1,0 +1,2048 @@
+{
+  "card_id": "sp2_card40_noisy_place",
+  "card_number": 40,
+  "part": "Speaking Part 2",
+  "category": "Places",
+  "prompt": "A noisy place you have been to",
+  "subject": "Local Holiday Fair in Huế",
+  "cue_points": [
+    "Where this noisy place is",
+    "When you went there and who you went with",
+    "What you did and heard there",
+    "And explain why you felt it was a noisy place"
+  ],
+  "source_question_bank_id": "C063",
+  "word_count": 271,
+  "stats": {
+    "parts_count": 5,
+    "matching_phrases": 20,
+    "core_sentences": 15,
+    "gap_fill_items_total": 45,
+    "pass1_total_blanks": 50,
+    "pass2_total_blanks": 83,
+    "pass3_total_blanks": 195,
+    "reconstruction_items": 15,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Personal Preference and the Exception",
+      "summary": "State your dislike of loud, chaotic spaces and introduce the memorable holiday fair you visited with friends in Hue.",
+      "sentence_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m1_1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "gravitate toward",
+              "meaning": "naturally move or be attracted to a type of place"
+            },
+            {
+              "id": "m1_2",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "steer clear of",
+              "meaning": "deliberately avoid something unpleasant or stressful"
+            },
+            {
+              "id": "m1_3",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "chaotic environments",
+              "meaning": "noisy, disorganized places full of competing activity"
+            },
+            {
+              "id": "m1_4",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "memorable exception",
+              "meaning": "a rare case you remember clearly because it broke your usual rule"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s1_p1",
+              "sentence_id": "s1",
+              "prompt": "Honestly, I'm not ___ big fan ___ loud, chaotic environments.",
+              "cues": [],
+              "answers": [
+                "a",
+                "of"
+              ],
+              "full_sentence": "Honestly, I'm not a big fan of loud, chaotic environments."
+            },
+            {
+              "id": "s2_p1",
+              "sentence_id": "s2",
+              "prompt": "I naturally gravitate ___ quieter spots, ___ I usually steer clear ___ places ___ ten things are happening ___ once.",
+              "cues": [],
+              "answers": [
+                "toward",
+                "so",
+                "of",
+                "where",
+                "at"
+              ],
+              "full_sentence": "I naturally gravitate toward quieter spots, so I usually steer clear of places where ten things are happening at once."
+            },
+            {
+              "id": "s3_p1",
+              "sentence_id": "s3",
+              "prompt": "One memorable exception, ___, was ___ big local holiday fair I went ___ ___ friends back ___ Huế.",
+              "cues": [],
+              "answers": [
+                "though",
+                "a",
+                "to",
+                "with",
+                "in"
+              ],
+              "full_sentence": "One memorable exception, though, was a big local holiday fair I went to with friends back in Huế."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s1_p2",
+              "sentence_id": "s1",
+              "prompt": "___, I'm not a big fan of ___, ___ ___.",
+              "cues": [
+                "adv: candidly",
+                "adj: high-volume",
+                "adj: wildly disorganized",
+                "noun: surroundings (plural)"
+              ],
+              "answers": [
+                "Honestly",
+                "loud",
+                "chaotic",
+                "environments"
+              ],
+              "full_sentence": "Honestly, I'm not a big fan of loud, chaotic environments."
+            },
+            {
+              "id": "s2_p2",
+              "sentence_id": "s2",
+              "prompt": "I naturally ___ toward ___ ___, so I usually ___ ___ of places where ten things are happening ___ ___.",
+              "cues": [
+                "verb: drift naturally",
+                "adj: calmer (comparative)",
+                "noun: informal for locations (plural)",
+                "verb: guide away",
+                "adj: free of obstacle",
+                "prep: fixed phrase for simultaneously",
+                "adv: one time / simultaneously"
+              ],
+              "answers": [
+                "gravitate",
+                "quieter",
+                "spots",
+                "steer",
+                "clear",
+                "at",
+                "once"
+              ],
+              "full_sentence": "I naturally gravitate toward quieter spots, so I usually steer clear of places where ten things are happening at once."
+            },
+            {
+              "id": "s3_p2",
+              "sentence_id": "s3",
+              "prompt": "One ___ ___, though, was a big ___ holiday ___ I ___ to with friends ___ in Huế.",
+              "cues": [
+                "adj: hard to forget",
+                "noun: rare departure from rule",
+                "adj: neighborhood/community",
+                "noun: outdoor festival market",
+                "past verb: attended",
+                "adv: returning in time/place"
+              ],
+              "answers": [
+                "memorable",
+                "exception",
+                "local",
+                "fair",
+                "went",
+                "back"
+              ],
+              "full_sentence": "One memorable exception, though, was a big local holiday fair I went to with friends back in Huế."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s1_p3",
+              "sentence_id": "s1",
+              "prompt": "___, I'm ___ a ___ ___ ___ ___, ___ ___.",
+              "cues": [],
+              "answers": [
+                "Honestly",
+                "not",
+                "big",
+                "fan",
+                "of",
+                "loud",
+                "chaotic",
+                "environments"
+              ],
+              "full_sentence": "Honestly, I'm not a big fan of loud, chaotic environments."
+            },
+            {
+              "id": "s2_p3",
+              "sentence_id": "s2",
+              "prompt": "I ___ ___ ___ ___ ___, ___ I ___ ___ ___ ___ ___ ___ ten things ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "naturally",
+                "gravitate",
+                "toward",
+                "quieter",
+                "spots",
+                "so",
+                "usually",
+                "steer",
+                "clear",
+                "of",
+                "places",
+                "where",
+                "are",
+                "happening",
+                "at",
+                "once"
+              ],
+              "full_sentence": "I naturally gravitate toward quieter spots, so I usually steer clear of places where ten things are happening at once."
+            },
+            {
+              "id": "s3_p3",
+              "sentence_id": "s3",
+              "prompt": "One ___ ___, ___, was a ___ ___ ___ ___ I ___ ___ ___ ___ ___ ___ Huế.",
+              "cues": [],
+              "answers": [
+                "memorable",
+                "exception",
+                "though",
+                "big",
+                "local",
+                "holiday",
+                "fair",
+                "went",
+                "to",
+                "with",
+                "friends",
+                "back",
+                "in"
+              ],
+              "full_sentence": "One memorable exception, though, was a big local holiday fair I went to with friends back in Huế."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s1_rc",
+              "sentence_id": "s1",
+              "cues": [
+                "Honestly, I'm not a big fan",
+                "of loud, chaotic environments"
+              ],
+              "answer": "Honestly, I'm not a big fan of loud, chaotic environments."
+            },
+            {
+              "id": "s2_rc",
+              "sentence_id": "s2",
+              "cues": [
+                "naturally gravitate toward quieter spots",
+                "usually steer clear of places",
+                "where ten things are happening at once"
+              ],
+              "answer": "I naturally gravitate toward quieter spots, so I usually steer clear of places where ten things are happening at once."
+            },
+            {
+              "id": "s3_rc",
+              "sentence_id": "s3",
+              "cues": [
+                "One memorable exception, though",
+                "a big local holiday fair",
+                "went to with friends back in Huế"
+              ],
+              "answer": "One memorable exception, though, was a big local holiday fair I went to with friends back in Huế."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "The Overwhelming Wall of Sound",
+      "summary": "Capture the shock of entering the fair and layer the overlapping noises from vendors, kids, loudspeakers, and drums.",
+      "sentence_ids": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m2_1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "sheer volume",
+              "meaning": "the extreme, almost physical loudness of a place"
+            },
+            {
+              "id": "m2_2",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "blast music",
+              "meaning": "play music extremely loudly through speakers"
+            },
+            {
+              "id": "m2_3",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "mash together",
+              "meaning": "blend roughly into one chaotic, overlapping mix"
+            },
+            {
+              "id": "m2_4",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "wall of noise",
+              "meaning": "a dense, solid mass of loud sounds all around you"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s4_p1",
+              "sentence_id": "s4",
+              "prompt": "Even ___ I knew it'd be busy, I was totally unprepared ___ the sheer volume ___ the place.",
+              "cues": [],
+              "answers": [
+                "though",
+                "for",
+                "of"
+              ],
+              "full_sentence": "Even though I knew it'd be busy, I was totally unprepared for the sheer volume of the place."
+            },
+            {
+              "id": "s5_p1",
+              "sentence_id": "s5",
+              "prompt": "The second we walked ___, sound hit us ___ every direction.",
+              "cues": [],
+              "answers": [
+                "in",
+                "from"
+              ],
+              "full_sentence": "The second we walked in, sound hit us from every direction."
+            },
+            {
+              "id": "s6_p1",
+              "sentence_id": "s6",
+              "prompt": "Street vendors were shouting ___ prices, kids were yelling, loudspeakers were blasting music and announcements, and traditional drum performances were echoing ___ the background.",
+              "cues": [],
+              "answers": [
+                "out",
+                "in"
+              ],
+              "full_sentence": "Street vendors were shouting out prices, kids were yelling, loudspeakers were blasting music and announcements, and traditional drum performances were echoing in the background."
+            },
+            {
+              "id": "s7_p1",
+              "sentence_id": "s7",
+              "prompt": "Everything mashed together ___ this wall ___ noise ___ I could barely hear the friend standing right next ___ me.",
+              "cues": [],
+              "answers": [
+                "into",
+                "of",
+                "where",
+                "to"
+              ],
+              "full_sentence": "Everything mashed together into this wall of noise where I could barely hear the friend standing right next to me."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s4_p2",
+              "sentence_id": "s4",
+              "prompt": "Even though I knew it'd be ___, I was totally ___ for the ___ ___ of the place.",
+              "cues": [
+                "adj: crowded and lively",
+                "adj: not ready",
+                "adj: pure/extreme",
+                "noun: sound level"
+              ],
+              "answers": [
+                "busy",
+                "unprepared",
+                "sheer",
+                "volume"
+              ],
+              "full_sentence": "Even though I knew it'd be busy, I was totally unprepared for the sheer volume of the place."
+            },
+            {
+              "id": "s5_p2",
+              "sentence_id": "s5",
+              "prompt": "The ___ we walked in, ___ ___ us from every ___.",
+              "cues": [
+                "noun: exact instant",
+                "noun: noise in the air",
+                "verb: struck suddenly",
+                "noun: side or angle"
+              ],
+              "answers": [
+                "second",
+                "sound",
+                "hit",
+                "direction"
+              ],
+              "full_sentence": "The second we walked in, sound hit us from every direction."
+            },
+            {
+              "id": "s6_p2",
+              "sentence_id": "s6",
+              "prompt": "Street ___ were ___ out prices, kids were ___, ___ were ___ music and announcements, and traditional drum performances were ___ in the background.",
+              "cues": [
+                "noun: stall sellers (plural)",
+                "v-ing: calling loudly",
+                "v-ing: screaming playfully",
+                "noun: big amplifiers (plural)",
+                "v-ing: playing at max",
+                "v-ing: bouncing back repeatedly"
+              ],
+              "answers": [
+                "vendors",
+                "shouting",
+                "yelling",
+                "loudspeakers",
+                "blasting",
+                "echoing"
+              ],
+              "full_sentence": "Street vendors were shouting out prices, kids were yelling, loudspeakers were blasting music and announcements, and traditional drum performances were echoing in the background."
+            },
+            {
+              "id": "s7_p2",
+              "sentence_id": "s7",
+              "prompt": "Everything ___ ___ into this ___ of ___ where I could ___ hear the friend standing right ___ to me.",
+              "cues": [
+                "past verb: blended roughly",
+                "adv: all combined",
+                "noun: solid barrier",
+                "noun: loud racket",
+                "adv: hardly/scarcely",
+                "adj: immediately beside"
+              ],
+              "answers": [
+                "mashed",
+                "together",
+                "wall",
+                "noise",
+                "barely",
+                "next"
+              ],
+              "full_sentence": "Everything mashed together into this wall of noise where I could barely hear the friend standing right next to me."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s4_p3",
+              "sentence_id": "s4",
+              "prompt": "___ ___ I ___ ___ be ___, I was ___ ___ ___ the ___ ___ ___ the ___.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "though",
+                "knew",
+                "it'd",
+                "busy",
+                "totally",
+                "unprepared",
+                "for",
+                "sheer",
+                "volume",
+                "of",
+                "place"
+              ],
+              "full_sentence": "Even though I knew it'd be busy, I was totally unprepared for the sheer volume of the place."
+            },
+            {
+              "id": "s5_p3",
+              "sentence_id": "s5",
+              "prompt": "The ___ we ___ ___, ___ ___ us ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "second",
+                "walked",
+                "in",
+                "sound",
+                "hit",
+                "from",
+                "every",
+                "direction"
+              ],
+              "full_sentence": "The second we walked in, sound hit us from every direction."
+            },
+            {
+              "id": "s6_p3",
+              "sentence_id": "s6",
+              "prompt": "Street ___ were ___ ___ ___, kids were ___, ___ were ___ ___ and ___, and ___ ___ ___ were ___ ___ the ___.",
+              "cues": [],
+              "answers": [
+                "vendors",
+                "shouting",
+                "out",
+                "prices",
+                "yelling",
+                "loudspeakers",
+                "blasting",
+                "music",
+                "announcements",
+                "traditional",
+                "drum",
+                "performances",
+                "echoing",
+                "in",
+                "background"
+              ],
+              "full_sentence": "Street vendors were shouting out prices, kids were yelling, loudspeakers were blasting music and announcements, and traditional drum performances were echoing in the background."
+            },
+            {
+              "id": "s7_p3",
+              "sentence_id": "s7",
+              "prompt": "___ ___ ___ ___ this ___ ___ ___ ___ I could ___ ___ the ___ ___ ___ ___ ___ me.",
+              "cues": [],
+              "answers": [
+                "Everything",
+                "mashed",
+                "together",
+                "into",
+                "wall",
+                "of",
+                "noise",
+                "where",
+                "barely",
+                "hear",
+                "friend",
+                "standing",
+                "right",
+                "next",
+                "to"
+              ],
+              "full_sentence": "Everything mashed together into this wall of noise where I could barely hear the friend standing right next to me."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s4_rc",
+              "sentence_id": "s4",
+              "cues": [
+                "Even though I knew it'd be busy",
+                "totally unprepared for",
+                "the sheer volume of the place"
+              ],
+              "answer": "Even though I knew it'd be busy, I was totally unprepared for the sheer volume of the place."
+            },
+            {
+              "id": "s5_rc",
+              "sentence_id": "s5",
+              "cues": [
+                "The second we walked in",
+                "sound hit us from every direction"
+              ],
+              "answer": "The second we walked in, sound hit us from every direction."
+            },
+            {
+              "id": "s6_rc",
+              "sentence_id": "s6",
+              "cues": [
+                "Street vendors were shouting out prices",
+                "kids were yelling",
+                "loudspeakers were blasting music and announcements",
+                "traditional drum performances were echoing"
+              ],
+              "answer": "Street vendors were shouting out prices, kids were yelling, loudspeakers were blasting music and announcements, and traditional drum performances were echoing in the background."
+            },
+            {
+              "id": "s7_rc",
+              "sentence_id": "s7",
+              "cues": [
+                "Everything mashed together",
+                "into this wall of noise",
+                "could barely hear the friend",
+                "standing right next to me"
+              ],
+              "answer": "Everything mashed together into this wall of noise where I could barely hear the friend standing right next to me."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Navigating Dense Crowds",
+      "summary": "Describe how tightly packed the fair was and the physical effort of moving without losing your friends.",
+      "sentence_ids": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m3_1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "shoulder to shoulder",
+              "meaning": "standing very close together with almost no space between people"
+            },
+            {
+              "id": "m3_2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "stop dead in your tracks",
+              "meaning": "halt suddenly and completely while walking"
+            },
+            {
+              "id": "m3_3",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "squeeze through",
+              "meaning": "push carefully through a very narrow opening or gap"
+            },
+            {
+              "id": "m3_4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "dense crowds",
+              "meaning": "thick, tightly packed groups of people"
+            },
+            {
+              "id": "m3_5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "a good chunk of time",
+              "meaning": "a noticeably large portion of the time spent somewhere"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s8_p1",
+              "sentence_id": "s8",
+              "prompt": "___ top ___ that, it was packed shoulder ___ shoulder.",
+              "cues": [],
+              "answers": [
+                "On",
+                "of",
+                "to"
+              ],
+              "full_sentence": "On top of that, it was packed shoulder to shoulder."
+            },
+            {
+              "id": "s9_p1",
+              "sentence_id": "s9",
+              "prompt": "People were weaving ___ every direction, stopping dead ___ their tracks ___ look ___ stalls or squeezing ___ tiny gaps.",
+              "cues": [],
+              "answers": [
+                "in",
+                "in",
+                "to",
+                "at",
+                "through"
+              ],
+              "full_sentence": "People were weaving in every direction, stopping dead in their tracks to look at stalls or squeezing through tiny gaps."
+            },
+            {
+              "id": "s10_p1",
+              "sentence_id": "s10",
+              "prompt": "I'm not great ___ navigating dense crowds, ___ I spent a good chunk ___ time just trying not ___ get separated ___ my friends or bump ___ strangers.",
+              "cues": [],
+              "answers": [
+                "at",
+                "so",
+                "of",
+                "to",
+                "from",
+                "into"
+              ],
+              "full_sentence": "I'm not great at navigating dense crowds, so I spent a good chunk of time just trying not to get separated from my friends or bump into strangers."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s8_p2",
+              "sentence_id": "s8",
+              "prompt": "On ___ of that, it was ___ ___ to ___.",
+              "cues": [
+                "noun: addition phrase",
+                "past part: jammed full",
+                "noun: upper arm joint",
+                "noun: matching body part"
+              ],
+              "answers": [
+                "top",
+                "packed",
+                "shoulder",
+                "shoulder"
+              ],
+              "full_sentence": "On top of that, it was packed shoulder to shoulder."
+            },
+            {
+              "id": "s9_p2",
+              "sentence_id": "s9",
+              "prompt": "People were ___ in every direction, stopping ___ in their ___ to look at ___ or ___ through tiny ___.",
+              "cues": [
+                "v-ing: winding smoothly",
+                "adv: abruptly/completely",
+                "noun: footsteps/path (plural)",
+                "noun: vendor booths (plural)",
+                "v-ing: forcing sideways",
+                "noun: narrow openings (plural)"
+              ],
+              "answers": [
+                "weaving",
+                "dead",
+                "tracks",
+                "stalls",
+                "squeezing",
+                "gaps"
+              ],
+              "full_sentence": "People were weaving in every direction, stopping dead in their tracks to look at stalls or squeezing through tiny gaps."
+            },
+            {
+              "id": "s10_p2",
+              "sentence_id": "s10",
+              "prompt": "I'm not great at ___ ___ ___, so I spent a good ___ of time just trying not to get ___ from my friends or ___ into ___.",
+              "cues": [
+                "v-ing: finding your way",
+                "adj: tightly packed",
+                "noun: big throngs (plural)",
+                "noun: sizable piece",
+                "past part: split apart",
+                "verb: collide lightly",
+                "noun: unknown people (plural)"
+              ],
+              "answers": [
+                "navigating",
+                "dense",
+                "crowds",
+                "chunk",
+                "separated",
+                "bump",
+                "strangers"
+              ],
+              "full_sentence": "I'm not great at navigating dense crowds, so I spent a good chunk of time just trying not to get separated from my friends or bump into strangers."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s8_p3",
+              "sentence_id": "s8",
+              "prompt": "___ ___ ___ ___, it was ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "On",
+                "top",
+                "of",
+                "that",
+                "packed",
+                "shoulder",
+                "to",
+                "shoulder"
+              ],
+              "full_sentence": "On top of that, it was packed shoulder to shoulder."
+            },
+            {
+              "id": "s9_p3",
+              "sentence_id": "s9",
+              "prompt": "People were ___ ___ ___ ___, ___ ___ ___ their ___ ___ ___ ___ ___ or ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "weaving",
+                "in",
+                "every",
+                "direction",
+                "stopping",
+                "dead",
+                "in",
+                "tracks",
+                "to",
+                "look",
+                "at",
+                "stalls",
+                "squeezing",
+                "through",
+                "tiny",
+                "gaps"
+              ],
+              "full_sentence": "People were weaving in every direction, stopping dead in their tracks to look at stalls or squeezing through tiny gaps."
+            },
+            {
+              "id": "s10_p3",
+              "sentence_id": "s10",
+              "prompt": "I'm not ___ ___ ___ ___ ___, ___ I ___ a ___ ___ ___ ___ just ___ ___ ___ ___ ___ ___ my friends or ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "great",
+                "at",
+                "navigating",
+                "dense",
+                "crowds",
+                "so",
+                "spent",
+                "good",
+                "chunk",
+                "of",
+                "time",
+                "trying",
+                "not",
+                "to",
+                "get",
+                "separated",
+                "from",
+                "bump",
+                "into",
+                "strangers"
+              ],
+              "full_sentence": "I'm not great at navigating dense crowds, so I spent a good chunk of time just trying not to get separated from my friends or bump into strangers."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s8_rc",
+              "sentence_id": "s8",
+              "cues": [
+                "On top of that",
+                "packed shoulder to shoulder"
+              ],
+              "answer": "On top of that, it was packed shoulder to shoulder."
+            },
+            {
+              "id": "s9_rc",
+              "sentence_id": "s9",
+              "cues": [
+                "weaving in every direction",
+                "stopping dead in their tracks",
+                "look at stalls",
+                "squeezing through tiny gaps"
+              ],
+              "answer": "People were weaving in every direction, stopping dead in their tracks to look at stalls or squeezing through tiny gaps."
+            },
+            {
+              "id": "s10_rc",
+              "sentence_id": "s10",
+              "cues": [
+                "not great at navigating dense crowds",
+                "spent a good chunk of time",
+                "not to get separated from my friends",
+                "or bump into strangers"
+              ],
+              "answer": "I'm not great at navigating dense crowds, so I spent a good chunk of time just trying not to get separated from my friends or bump into strangers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Shifting from Overstimulated to Engaged",
+      "summary": "Show how the upbeat energy won you over once you stopped fixating on the noise.",
+      "sentence_ids": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m4_1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "have a blast",
+              "meaning": "have an extremely fun and exciting time"
+            },
+            {
+              "id": "m4_2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "overstimulated",
+              "meaning": "mentally overwhelmed by too much noise, light, or activity"
+            },
+            {
+              "id": "m4_3",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "contagious",
+              "meaning": "spreading easily from one person's mood to another"
+            },
+            {
+              "id": "m4_4",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "browse the stalls",
+              "meaning": "look casually at goods on display at market booths"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s11_p1",
+              "sentence_id": "s11",
+              "prompt": "Even ___, the vibe was undeniably lively, and everyone seemed ___ be having ___ blast.",
+              "cues": [],
+              "answers": [
+                "so",
+                "to",
+                "a"
+              ],
+              "full_sentence": "Even so, the vibe was undeniably lively, and everyone seemed to be having a blast."
+            },
+            {
+              "id": "s12_p1",
+              "sentence_id": "s12",
+              "prompt": "I was definitely more overstimulated ___ the average person there, ___ the energy was weirdly contagious.",
+              "cues": [],
+              "answers": [
+                "than",
+                "yet"
+              ],
+              "full_sentence": "I was definitely more overstimulated than the average person there, yet the energy was weirdly contagious."
+            },
+            {
+              "id": "s13_p1",
+              "sentence_id": "s13",
+              "prompt": "___ I stopped focusing ___ how loud it was, I actually relaxed and started enjoying the performances and browsing ___ stalls.",
+              "cues": [],
+              "answers": [
+                "Once",
+                "on",
+                "the"
+              ],
+              "full_sentence": "Once I stopped focusing on how loud it was, I actually relaxed and started enjoying the performances and browsing the stalls."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s11_p2",
+              "sentence_id": "s11",
+              "prompt": "Even so, the ___ was ___ ___, and everyone ___ to be ___ a ___.",
+              "cues": [
+                "noun: mood/atmosphere",
+                "adv: without dispute",
+                "adj: full of energy",
+                "past verb: appeared",
+                "v-ing: experiencing",
+                "noun: huge fun (idiom)"
+              ],
+              "answers": [
+                "vibe",
+                "undeniably",
+                "lively",
+                "seemed",
+                "having",
+                "blast"
+              ],
+              "full_sentence": "Even so, the vibe was undeniably lively, and everyone seemed to be having a blast."
+            },
+            {
+              "id": "s12_p2",
+              "sentence_id": "s12",
+              "prompt": "I was ___ more ___ than the ___ person there, yet the ___ was ___ ___.",
+              "cues": [
+                "adv: surely",
+                "adj: flooded with sensory input",
+                "adj: typical",
+                "noun: lively vibe",
+                "adv: oddly",
+                "adj: spreading to others"
+              ],
+              "answers": [
+                "definitely",
+                "overstimulated",
+                "average",
+                "energy",
+                "weirdly",
+                "contagious"
+              ],
+              "full_sentence": "I was definitely more overstimulated than the average person there, yet the energy was weirdly contagious."
+            },
+            {
+              "id": "s13_p2",
+              "sentence_id": "s13",
+              "prompt": "Once I stopped ___ on how ___ it was, I actually ___ and started ___ the performances and ___ the stalls.",
+              "cues": [
+                "v-ing: paying attention",
+                "adj: noisy",
+                "past verb: unwound",
+                "v-ing: taking pleasure in",
+                "v-ing: looking casually"
+              ],
+              "answers": [
+                "focusing",
+                "loud",
+                "relaxed",
+                "enjoying",
+                "browsing"
+              ],
+              "full_sentence": "Once I stopped focusing on how loud it was, I actually relaxed and started enjoying the performances and browsing the stalls."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s11_p3",
+              "sentence_id": "s11",
+              "prompt": "___ ___, the ___ was ___ ___, and ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "so",
+                "vibe",
+                "undeniably",
+                "lively",
+                "everyone",
+                "seemed",
+                "to",
+                "be",
+                "having",
+                "a",
+                "blast"
+              ],
+              "full_sentence": "Even so, the vibe was undeniably lively, and everyone seemed to be having a blast."
+            },
+            {
+              "id": "s12_p3",
+              "sentence_id": "s12",
+              "prompt": "I was ___ ___ ___ ___ the ___ ___ ___, ___ the ___ was ___ ___.",
+              "cues": [],
+              "answers": [
+                "definitely",
+                "more",
+                "overstimulated",
+                "than",
+                "average",
+                "person",
+                "there",
+                "yet",
+                "energy",
+                "weirdly",
+                "contagious"
+              ],
+              "full_sentence": "I was definitely more overstimulated than the average person there, yet the energy was weirdly contagious."
+            },
+            {
+              "id": "s13_p3",
+              "sentence_id": "s13",
+              "prompt": "___ I ___ ___ ___ how ___ it was, I ___ ___ and ___ ___ the ___ and ___ the ___.",
+              "cues": [],
+              "answers": [
+                "Once",
+                "stopped",
+                "focusing",
+                "on",
+                "loud",
+                "actually",
+                "relaxed",
+                "started",
+                "enjoying",
+                "performances",
+                "browsing",
+                "stalls"
+              ],
+              "full_sentence": "Once I stopped focusing on how loud it was, I actually relaxed and started enjoying the performances and browsing the stalls."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s11_rc",
+              "sentence_id": "s11",
+              "cues": [
+                "Even so, the vibe was undeniably lively",
+                "everyone seemed to be having a blast"
+              ],
+              "answer": "Even so, the vibe was undeniably lively, and everyone seemed to be having a blast."
+            },
+            {
+              "id": "s12_rc",
+              "sentence_id": "s12",
+              "cues": [
+                "more overstimulated than the average person",
+                "yet the energy was weirdly contagious"
+              ],
+              "answer": "I was definitely more overstimulated than the average person there, yet the energy was weirdly contagious."
+            },
+            {
+              "id": "s13_rc",
+              "sentence_id": "s13",
+              "cues": [
+                "Once I stopped focusing on how loud it was",
+                "actually relaxed",
+                "started enjoying the performances",
+                "and browsing the stalls"
+              ],
+              "answer": "Once I stopped focusing on how loud it was, I actually relaxed and started enjoying the performances and browsing the stalls."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "part_id": "part_5",
+      "title": "Takeaway and Closing Reflection",
+      "summary": "Keep a balanced perspective on noise and close by explaining why a little chaos makes community celebrations feel alive.",
+      "sentence_ids": [
+        "s14",
+        "s15"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 5 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m5_1",
+              "round": 1,
+              "type": "discourse marker",
+              "phrase": "don't get me wrong",
+              "meaning": "please do not misunderstand what I am trying to say"
+            },
+            {
+              "id": "m5_2",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "community celebration",
+              "meaning": "a public festive event bringing local residents together"
+            },
+            {
+              "id": "m5_3",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "genuinely alive",
+              "meaning": "authentically full of energy, warmth, and spirit"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 5 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s14_p1",
+              "sentence_id": "s14",
+              "prompt": "I wouldn't want ___ spend every weekend somewhere that loud, don't get me wrong, ___ I'm really glad I went.",
+              "cues": [],
+              "answers": [
+                "to",
+                "but"
+              ],
+              "full_sentence": "I wouldn't want to spend every weekend somewhere that loud, don't get me wrong, but I'm really glad I went."
+            },
+            {
+              "id": "s15_p1",
+              "sentence_id": "s15",
+              "prompt": "It reminded me ___ a little noise and chaos is part ___ what makes ___ community celebration feel genuinely alive.",
+              "cues": [],
+              "answers": [
+                "that",
+                "of",
+                "a"
+              ],
+              "full_sentence": "It reminded me that a little noise and chaos is part of what makes a community celebration feel genuinely alive."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 5 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s14_p2",
+              "sentence_id": "s14",
+              "prompt": "I wouldn't want to ___ every ___ somewhere that loud, don't ___ me ___, but I'm really ___ I went.",
+              "cues": [
+                "verb: pass time",
+                "noun: Sat-Sun break",
+                "verb: take/understand",
+                "adj: mistaken",
+                "adj: happy/pleased"
+              ],
+              "answers": [
+                "spend",
+                "weekend",
+                "get",
+                "wrong",
+                "glad"
+              ],
+              "full_sentence": "I wouldn't want to spend every weekend somewhere that loud, don't get me wrong, but I'm really glad I went."
+            },
+            {
+              "id": "s15_p2",
+              "sentence_id": "s15",
+              "prompt": "It ___ me that a little noise and ___ is part of what ___ a ___ ___ feel ___ ___.",
+              "cues": [
+                "past verb: brought back to mind",
+                "noun: lively disorder",
+                "verb: causes",
+                "noun: local group",
+                "noun: festive event",
+                "adv: authentically",
+                "adj: vibrant and full of life"
+              ],
+              "answers": [
+                "reminded",
+                "chaos",
+                "makes",
+                "community",
+                "celebration",
+                "genuinely",
+                "alive"
+              ],
+              "full_sentence": "It reminded me that a little noise and chaos is part of what makes a community celebration feel genuinely alive."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 5 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s14_p3",
+              "sentence_id": "s14",
+              "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ loud, don't ___ ___ ___, ___ I'm ___ ___ I ___.",
+              "cues": [],
+              "answers": [
+                "wouldn't",
+                "want",
+                "to",
+                "spend",
+                "every",
+                "weekend",
+                "somewhere",
+                "that",
+                "get",
+                "me",
+                "wrong",
+                "but",
+                "really",
+                "glad",
+                "went"
+              ],
+              "full_sentence": "I wouldn't want to spend every weekend somewhere that loud, don't get me wrong, but I'm really glad I went."
+            },
+            {
+              "id": "s15_p3",
+              "sentence_id": "s15",
+              "prompt": "It ___ me ___ a ___ ___ and ___ is ___ ___ ___ ___ a ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "reminded",
+                "that",
+                "little",
+                "noise",
+                "chaos",
+                "part",
+                "of",
+                "what",
+                "makes",
+                "community",
+                "celebration",
+                "feel",
+                "genuinely",
+                "alive"
+              ],
+              "full_sentence": "It reminded me that a little noise and chaos is part of what makes a community celebration feel genuinely alive."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 5 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s14_rc",
+              "sentence_id": "s14",
+              "cues": [
+                "wouldn't want to spend every weekend somewhere that loud",
+                "don't get me wrong",
+                "but I'm really glad I went"
+              ],
+              "answer": "I wouldn't want to spend every weekend somewhere that loud, don't get me wrong, but I'm really glad I went."
+            },
+            {
+              "id": "s15_rc",
+              "sentence_id": "s15",
+              "cues": [
+                "It reminded me that",
+                "a little noise and chaos",
+                "makes a community celebration",
+                "feel genuinely alive"
+              ],
+              "answer": "It reminded me that a little noise and chaos is part of what makes a community celebration feel genuinely alive."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "I naturally gravitate into quieter spots on the weekends.",
+          "corrected": "I naturally gravitate toward quieter spots on the weekends.",
+          "focus": "dependent preposition ('gravitate toward')"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "I usually steer clear from places where ten things are happening at once.",
+          "corrected": "I usually steer clear of places where ten things are happening at once.",
+          "focus": "fixed idiom ('steer clear of')"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 1",
+          "flawed": "One memorable exception was a big holiday fair I went with friends back in Huế.",
+          "corrected": "One memorable exception was a big holiday fair I went to with friends back in Huế.",
+          "focus": "missing preposition in relative clause ('went to')"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 2",
+          "flawed": "I was totally unprepared about the sheer volume of the place.",
+          "corrected": "I was totally unprepared for the sheer volume of the place.",
+          "focus": "dependent preposition ('unprepared for')"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "The second we walked in, sound hit us in every direction.",
+          "corrected": "The second we walked in, sound hit us from every direction.",
+          "focus": "source preposition ('from every direction')"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 2",
+          "flawed": "I could barely hear the friend stood right next to me.",
+          "corrected": "I could barely hear the friend standing right next to me.",
+          "focus": "active present participle in reduced clause ('standing')"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 3",
+          "flawed": "People were stopping dead on their tracks to look at stalls.",
+          "corrected": "People were stopping dead in their tracks to look at stalls.",
+          "focus": "fixed idiom ('in their tracks')"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "I'm not great at navigate dense crowds.",
+          "corrected": "I'm not great at navigating dense crowds.",
+          "focus": "gerund after preposition ('at navigating')"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 3",
+          "flawed": "I spent a good chunk of time just trying not to get separated with my friends.",
+          "corrected": "I spent a good chunk of time just trying not to get separated from my friends.",
+          "focus": "dependent preposition ('separated from')"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 4",
+          "flawed": "I was definitely more overstimulated as the average person there.",
+          "corrected": "I was definitely more overstimulated than the average person there.",
+          "focus": "comparative conjunction ('more ... than')"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 4",
+          "flawed": "Once I stopped focusing in how loud it was, I actually relaxed.",
+          "corrected": "Once I stopped focusing on how loud it was, I actually relaxed.",
+          "focus": "dependent preposition ('focusing on')"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 5",
+          "flawed": "A little noise and chaos makes a community celebration feels genuinely alive.",
+          "corrected": "A little noise and chaos makes a community celebration feel genuinely alive.",
+          "focus": "bare infinitive after causative 'make' ('makes ... feel')"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each reusable sentence frame to answer related IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "Honestly, I'm not a big fan of [type of place]; I naturally gravitate toward quieter spots.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0089",
+              "ielts_question": "Do you like quiet or noisy places?",
+              "context": "Quiet vs noisy places preference",
+              "prompt": "Answer directly with your personal baseline.",
+              "sample_response": "Honestly, I'm not a big fan of loud, chaotic places; I naturally gravitate toward quieter spots where I can actually hear myself think."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C064",
+              "ielts_question": "Describe a quiet place you like to go to",
+              "context": "Quiet place you like to go to",
+              "prompt": "Set up why you appreciate your favorite calm hangout.",
+              "sample_response": "I'm not a big fan of packed cafes, so I naturally gravitate toward quieter spots like the riverside park early in the morning."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0872",
+              "ielts_question": "Do young people prefer quiet places or lively places?",
+              "context": "Do young people prefer quiet or lively places?",
+              "prompt": "Give a nuanced view avoiding stereotypes.",
+              "sample_response": "It varies a lot; some love buzz, while others aren't big fans of loud hangouts and naturally gravitate toward quieter spots."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 1",
+          "target_frame": "I usually steer clear of [type of place], though one memorable exception was [event].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0018",
+              "ielts_question": "Do you like crowded places?",
+              "context": "Do you like crowded places?",
+              "prompt": "Answer with a balanced exception.",
+              "sample_response": "I usually steer clear of crowded spots, though one memorable exception was a local holiday fair I went to with friends."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C062",
+              "ielts_question": "Describe a crowded place you went to",
+              "context": "Crowded place you went to",
+              "prompt": "Introduce a crowded outing in a poised, dry tone.",
+              "sample_response": "I usually steer clear of places where ten things happen at once, though one memorable exception was a packed holiday fair in Huế."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0838",
+              "ielts_question": "Do you think people enjoy going to crowded places? Why?",
+              "context": "Do people enjoy going to crowded places?",
+              "prompt": "Distinguish daily errands from special occasions.",
+              "sample_response": "Most people steer clear of crowds during commutes, though big holiday fairs are a memorable exception people actually seek out."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 2",
+          "target_frame": "Even though I knew it'd be busy, I was totally unprepared for the sheer volume of [place].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0021",
+              "ielts_question": "When was the last time you were in a crowded place?",
+              "context": "Last time in a crowded place",
+              "prompt": "Recall the shock of walking into a noisy spot.",
+              "sample_response": "It was a weekend night market; even though I knew it'd be busy, I was totally unprepared for the sheer volume of the place."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C063",
+              "ielts_question": "Describe a noisy place you have been to",
+              "context": "Noisy place you have been to",
+              "prompt": "Build immediate sensory contrast.",
+              "sample_response": "Even though I knew the fair would be busy, I was totally unprepared for the sheer volume the second we walked in."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0851",
+              "ielts_question": "Why does living in tourist cities experience more noise?",
+              "context": "Why tourist cities experience more noise",
+              "prompt": "Connect visitor volume to noise levels.",
+              "sample_response": "When peak season hits, even locals who expect busy streets can feel unprepared for the sheer volume around major attractions."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "Everything mashed together into this wall of noise where I could barely hear [person].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0083",
+              "ielts_question": "What noise do we have in cities?",
+              "context": "What noise do we have in cities?",
+              "prompt": "Paint a vivid example of urban sound.",
+              "sample_response": "At rush hour, horns, construction, and speakers mash together into a wall of noise where you can barely hear a phone call."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C167",
+              "ielts_question": "Describe an event you took part in but it had some music that you didn't like",
+              "context": "Event with music you didn't like",
+              "prompt": "Describe overwhelming audio at an event.",
+              "sample_response": "The bass and crowd chatter mashed together into this wall of noise where I could barely hear the person sitting next to me."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0895",
+              "ielts_question": "What are the negative effects of noise pollution?",
+              "context": "Negative effects of noise pollution",
+              "prompt": "Illustrate sensory fatigue concretely.",
+              "sample_response": "When traffic and ads mash together into a constant wall of noise, even simple conversations feel exhausting."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 3",
+          "target_frame": "On top of that, it was packed shoulder to shoulder, with people [action].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0017",
+              "ielts_question": "Is there a crowded place near where you live?",
+              "context": "Crowded place near where you live",
+              "prompt": "Describe peak-hour congestion.",
+              "sample_response": "The night market near me is packed shoulder to shoulder on weekends, with people squeezing through narrow rows of food stalls."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C062",
+              "ielts_question": "Describe a crowded place you went to",
+              "context": "Crowded place you went to",
+              "prompt": "Add concrete crowd movement details.",
+              "sample_response": "On top of that, it was packed shoulder to shoulder, with people stopping dead in their tracks to take photos."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0901",
+              "ielts_question": "Where is the most crowded place in your city?",
+              "context": "Most crowded place in your city",
+              "prompt": "Give a crisp street-level snapshot.",
+              "sample_response": "During holiday evenings, the walking street is packed shoulder to shoulder, with families weaving in every direction."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "I'm not great at navigating dense crowds, so I spent a good chunk of time trying not to [avoidance].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0090",
+              "ielts_question": "Would you like to go to quiet or noisy places on weekends when you are free?",
+              "context": "Quiet or noisy places on weekends",
+              "prompt": "Explain why big crowds tire you out.",
+              "sample_response": "I prefer quieter weekends because I'm not great at navigating dense crowds and spend half the time trying not to bump into strangers."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C063",
+              "ielts_question": "Describe a noisy place you have been to",
+              "context": "Noisy place you have been to",
+              "prompt": "Show your dry, relatable inner monologue.",
+              "sample_response": "I'm not great at navigating dense crowds, so I spent a good chunk of time just trying not to get separated from my friends."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0845",
+              "ielts_question": "People behave differently in crowded places, why do you think this happens?",
+              "context": "Why people behave differently in crowded places",
+              "prompt": "Tie behavior to limited personal space.",
+              "sample_response": "Most people aren't great at navigating dense crowds, so they stay tense and focus on not bumping into strangers."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 4",
+          "target_frame": "I was definitely more overstimulated than the average person there, yet the energy was weirdly contagious.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0085",
+              "ielts_question": "Does this noise affect you in any way?",
+              "context": "Does city noise affect you?",
+              "prompt": "Show honest self-awareness without sounding grumpy.",
+              "sample_response": "Yes, I get overstimulated faster than the average person, though at a good festival the energy can still be weirdly contagious."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C177",
+              "ielts_question": "Describe a party you enjoyed",
+              "context": "A party you enjoyed",
+              "prompt": "Balance introverted honesty with genuine warmth.",
+              "sample_response": "I was probably more overstimulated than the average guest there, yet everyone's mood was weirdly contagious."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0854",
+              "ielts_question": "Why do people like to go to places where have many noise?",
+              "context": "Why people like going to noisy places",
+              "prompt": "Explain the social pull of loud energy.",
+              "sample_response": "Even if some people feel overstimulated, group excitement can be weirdly contagious and lift everyone's mood."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 4",
+          "target_frame": "Once I stopped focusing on how loud it was, I actually relaxed and started enjoying [activity].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1103",
+              "ielts_question": "Is it easy to stay focused in a noisy environment?",
+              "context": "Staying focused in a noisy environment",
+              "prompt": "Note how shifting attention helps.",
+              "sample_response": "It's tough at first, though once you stop focusing on how loud it is, it gets much easier to relax and stay on task."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C063",
+              "ielts_question": "Describe a noisy place you have been to",
+              "context": "Noisy place you have been to",
+              "prompt": "Show your emotional pivot naturally.",
+              "sample_response": "Once I stopped focusing on how loud it was, I actually relaxed and started enjoying the drum performances and stalls."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0842",
+              "ielts_question": "How would people usually respond to noises in your country?",
+              "context": "How people respond to noises",
+              "prompt": "Describe mental adaptation to background sound.",
+              "sample_response": "People tend to tune it out; once they stop focusing on how loud it is, they can relax and go about their evening."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 5",
+          "target_frame": "I wouldn't want to spend every weekend somewhere that loud, don't get me wrong, but I'm really glad I went.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0091",
+              "ielts_question": "Do you prefer a quiet or a noisy evening?",
+              "context": "Prefer a quiet or a noisy evening?",
+              "prompt": "Keep a balanced, conversational tone.",
+              "sample_response": "I wouldn't want every evening to be loud, don't get me wrong, but an occasional lively night out is fun."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C062",
+              "ielts_question": "Describe a crowded place you went to",
+              "context": "Crowded place you went to",
+              "prompt": "Close smoothly with poised understatement.",
+              "sample_response": "I wouldn't want to spend every weekend in a crowd like that, don't get me wrong, but I'm really glad I went."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0871",
+              "ielts_question": "Do you agree or disagree that people today feel uncomfortable if there is no noise?",
+              "context": "Do people feel uncomfortable without noise?",
+              "prompt": "Contrast occasional buzz with daily preference.",
+              "sample_response": "Not everyone hates quiet; most people wouldn't want constant noise every day, even if they enjoy a lively outing once in a while."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 5",
+          "target_frame": "A little noise and chaos is part of what makes [event] feel genuinely alive.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0095",
+              "ielts_question": "Do you think there is too much noise in today's world?",
+              "context": "Is there too much noise in today's world?",
+              "prompt": "Add a thoughtful nuance to your opinion.",
+              "sample_response": "On busy streets, yes, though at a festival a little noise and chaos is part of what makes the event feel genuinely alive."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C171",
+              "ielts_question": "Describe a traditional festival, celebration, or custom in your country",
+              "context": "Traditional festival or celebration",
+              "prompt": "End your festival answer with a vivid takeaway.",
+              "sample_response": "In the end, a little noise and chaos is part of what makes a community celebration feel genuinely alive."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1064",
+              "ielts_question": "Is music important to traditional festivals?",
+              "context": "Is music important to traditional festivals?",
+              "prompt": "Connect sound to shared cultural spirit.",
+              "sample_response": "Definitely; loud drums and music create a bit of noise and chaos that makes a traditional festival feel genuinely alive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a full 2-minute answer using the outline and target phrases, then compare with the model script.",
+      "items": [
+        {
+          "id": "sp_40",
+          "question": "A noisy place you have been to",
+          "cue_points": [
+            "Where this noisy place is",
+            "When you went there and who you went with",
+            "What you did and heard there",
+            "And explain why you felt it was a noisy place"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Personal Preference and the Exception",
+              "goal": "Establish that you prefer quieter spots and introduce the local holiday fair in Hue as a memorable exception.",
+              "keywords": [
+                "loud, chaotic environments",
+                "gravitate toward",
+                "steer clear of",
+                "memorable exception",
+                "holiday fair in Huế"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "The Overwhelming Wall of Sound",
+              "goal": "Describe the sheer volume and stack the overlapping sounds from vendors, kids, loudspeakers, and drums.",
+              "keywords": [
+                "sheer volume",
+                "hit us from every direction",
+                "loudspeakers were blasting",
+                "drum performances",
+                "wall of noise"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Navigating Dense Crowds",
+              "goal": "Show how shoulder-to-shoulder crowds forced you to weave carefully and stay close to your friends.",
+              "keywords": [
+                "shoulder to shoulder",
+                "stopping dead in their tracks",
+                "squeezing through tiny gaps",
+                "dense crowds",
+                "good chunk of time"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Shifting from Overstimulated to Engaged",
+              "goal": "Explain how the lively vibe turned out to be contagious once you stopped fixating on the volume.",
+              "keywords": [
+                "having a blast",
+                "overstimulated",
+                "weirdly contagious",
+                "stopped focusing on how loud",
+                "browsing the stalls"
+              ]
+            },
+            {
+              "part_number": 5,
+              "title": "Takeaway and Closing Reflection",
+              "goal": "Balance your personal preference with appreciation for why a bit of noise brings community celebrations to life.",
+              "keywords": [
+                "don't get me wrong",
+                "really glad I went",
+                "noise and chaos",
+                "community celebration",
+                "genuinely alive"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0018",
+              "text": "Do you like crowded places?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0083",
+              "text": "What noise do we have in cities?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0085",
+              "text": "Does this noise affect you in any way?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0089",
+              "text": "Do you like quiet or noisy places?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0095",
+              "text": "Do you think there is too much noise in today's world?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C062",
+              "text": "Describe a crowded place you went to"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C063",
+              "text": "Describe a noisy place you have been to"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C171",
+              "text": "Describe a traditional festival, celebration, or custom in your country"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0838",
+              "text": "Do you think people enjoy going to crowded places? Why?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0845",
+              "text": "People behave differently in crowded places, why do you think this happens?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0854",
+              "text": "Why do people like to go to places where have many noise?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0895",
+              "text": "What are the negative effects of noise pollution?"
+            }
+          ],
+          "target_phrases": [
+            "gravitate toward quieter spots",
+            "steer clear of",
+            "sheer volume",
+            "mashed together into this wall of noise",
+            "packed shoulder to shoulder",
+            "stopping dead in their tracks",
+            "navigating dense crowds",
+            "a good chunk of time",
+            "having a blast",
+            "weirdly contagious",
+            "don't get me wrong",
+            "feel genuinely alive"
+          ],
+          "model_answer": "Honestly, I'm not a big fan of loud, chaotic environments. I naturally gravitate toward quieter spots, so I usually steer clear of places where ten things are happening at once. One memorable exception, though, was a big local holiday fair I went to with friends back in Huế.\n\nEven though I knew it'd be busy, I was totally unprepared for the sheer volume of the place. The second we walked in, sound hit us from every direction. Street vendors were shouting out prices, kids were yelling, loudspeakers were blasting music and announcements, and traditional drum performances were echoing in the background. Everything mashed together into this wall of noise where I could barely hear the friend standing right next to me.\n\nOn top of that, it was packed shoulder to shoulder. People were weaving in every direction, stopping dead in their tracks to look at stalls or squeezing through tiny gaps. I'm not great at navigating dense crowds, so I spent a good chunk of time just trying not to get separated from my friends or bump into strangers.\n\nEven so, the vibe was undeniably lively, and everyone seemed to be having a blast. I was definitely more overstimulated than the average person there, yet the energy was weirdly contagious. Once I stopped focusing on how loud it was, I actually relaxed and started enjoying the performances and browsing the stalls.\n\nI wouldn't want to spend every weekend somewhere that loud, don't get me wrong, but I'm really glad I went. It reminded me that a little noise and chaos is part of what makes a community celebration feel genuinely alive."
+        }
+      ]
+    }
+  ]
+}

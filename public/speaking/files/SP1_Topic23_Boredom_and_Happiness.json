@@ -1,0 +1,2056 @@
+{
+  "topic_id": 23,
+  "topic": "Boredom & Happiness",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 48,
+    "matching_rounds": 4,
+    "core_sentences": 16,
+    "gap_fill_items_total": 48,
+    "pass1_total_blanks": 67,
+    "pass2_total_blanks": 134,
+    "pass3_total_blanks": 187,
+    "context_transfer_prompts": 36,
+    "error_correction_items": 14,
+    "reconstruction_items": 16,
+    "speaking_questions": 5
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "see the point of [something]",
+          "meaning": "understand the purpose or practical value of something"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "figure out how to [verb]",
+          "meaning": "work out or discover the way to do something"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "early on",
+          "meaning": "at an early stage in a process or period of life"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "deliver [material] in a monotonous way",
+          "meaning": "present lessons or content in a flat, repetitive manner"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "pick up [new skills]",
+          "meaning": "learn abilities naturally or informally over time"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "end up [V-ing]",
+          "meaning": "eventually do something without originally planning to"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "get into trouble for [V-ing]",
+          "meaning": "be reprimanded or punished for doing something"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "skip class",
+          "meaning": "deliberately miss a scheduled lesson"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "pull high grades",
+          "meaning": "consistently earn strong scores in school"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "fast forward to [a later time]",
+          "meaning": "jump ahead in a story to a later point in time"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "come back to bite [someone]",
+          "meaning": "cause problems later as a consequence of an earlier choice"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "from scratch",
+          "meaning": "from the very beginning, with no prior preparation"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "have a huge head start",
+          "meaning": "begin with a major built-in advantage over others"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "funny enough",
+          "meaning": "surprisingly or ironically, used as a conversational opener"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "be in overdrive",
+          "meaning": "be working or racing at an unusually intense, nonstop pace"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "have a million things going on at once",
+          "meaning": "be juggling an overwhelming number of tasks simultaneously"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "mental overload",
+          "meaning": "the drained state of having too much information to process"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "trap [someone] in [a state]",
+          "meaning": "keep someone stuck inside a difficult or exhausting pattern"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "lean into [something]",
+          "meaning": "embrace or accept a feeling or situation instead of resisting it"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "quiet down",
+          "meaning": "become calmer, slower, and less noisy or chaotic"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "structure",
+          "phrase": "correct me if I'm wrong, but...",
+          "meaning": "a polite hedge signaling you are recalling a fact from memory"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "come across [a study]",
+          "meaning": "find or encounter information unexpectedly while reading or browsing"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "sort memories and process information",
+          "meaning": "organize past experiences and make sense of new input"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "come to appreciate [something]",
+          "meaning": "gradually develop a genuine respect or enjoyment for something"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "structure",
+          "phrase": "this is going to sound a little dark, but...",
+          "meaning": "a wry conversational warning before bringing up a heavy topic"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "pass away",
+          "meaning": "die, expressed politely and gently"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "structure",
+          "phrase": "find myself [thinking about something]",
+          "meaning": "notice yourself unexpectedly doing or feeling something"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "structure",
+          "phrase": "knowing how [unpredictable] [life] can be",
+          "meaning": "a participle clause framing a decision around an accepted reality"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "list out [everything]",
+          "meaning": "write down items thoroughly in a complete list"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "genuinely regret not [V-ing]",
+          "meaning": "feel deep, real sorrow about having missed doing something"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "have a platform to [share ideas]",
+          "meaning": "have a public channel or audience for expressing your thoughts"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "be into [something]",
+          "meaning": "be genuinely interested in or enthusiastic about a topic"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "financial stability",
+          "meaning": "having steady, reliable money without constant money stress"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "build a steady routine",
+          "meaning": "establish a consistent, dependable daily rhythm"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "feel productive and content day to day",
+          "meaning": "experience regular daily fulfillment and quiet satisfaction"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "I don't really know how else to put it",
+          "meaning": "a candid phrase admitting there is no clearer way to state a thought"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "a whole lot",
+          "meaning": "a large amount, used conversationally"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "from back then",
+          "meaning": "from that earlier period in the past"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "keep [someone] happy for hours",
+          "meaning": "hold someone's enjoyment and attention for a long stretch of time"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "make up [random songs]",
+          "meaning": "invent or improvise something playfully on the spot"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "tinker with [little projects]",
+          "meaning": "experiment with or adjust small projects out of curiosity"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "make my day",
+          "meaning": "bring a burst of joy that brightens an entire day"
+        },
+        {
+          "id": "m43",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "be a big fan of [something]",
+          "meaning": "really enjoy or strongly appreciate something"
+        },
+        {
+          "id": "m44",
+          "round": 4,
+          "type": "structure",
+          "phrase": "the catch is that...",
+          "meaning": "a framing phrase introducing a hidden condition or downside"
+        },
+        {
+          "id": "m45",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "put a lot of thought into [something]",
+          "meaning": "consider a decision carefully and deliberately beforehand"
+        },
+        {
+          "id": "m46",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "cave and break [my] spending principles",
+          "meaning": "give in to temptation and violate your own money rules"
+        },
+        {
+          "id": "m47",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "beat myself up over [something]",
+          "meaning": "criticize or blame yourself harshly for a mistake"
+        },
+        {
+          "id": "m48",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "sit on [my] wish list",
+          "meaning": "remain on a list of desired items while you wait to buy it"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I didn't really see the point ___ school because I figured ___ how ___ read, write, and learn ___ my own pretty early ___.",
+          "cues": [],
+          "answers": [
+            "of",
+            "out",
+            "to",
+            "on",
+            "on"
+          ],
+          "full_sentence": "I didn't really see the point of school because I figured out how to read, write, and learn on my own pretty early on.",
+          "note": "see the point of | figure out how to | on my own | early on"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "Most ___ the material ___ delivered ___ a very traditional, monotonous way ___ just wasn't effective, so I didn't enjoy school ___ all.",
+          "cues": [],
+          "answers": [
+            "of",
+            "was",
+            "in",
+            "that",
+            "at"
+          ],
+          "full_sentence": "Most of the material was delivered in a very traditional, monotonous way that just wasn't effective, so I didn't enjoy school at all.",
+          "note": "most of the + uncountable noun -> was | in a ... way | at all"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "I got ___ plenty ___ trouble ___ ___ class, though I still pulled high grades anyway.",
+          "cues": [],
+          "answers": [
+            "into",
+            "of",
+            "for",
+            "skipping"
+          ],
+          "full_sentence": "I got into plenty of trouble for skipping class, though I still pulled high grades anyway.",
+          "note": "get into plenty of trouble | for + V-ing (skipping)"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "Fast forward ___ when I became a teacher ___, though, and that totally came back ___ bite me, because I had no idea how to deliver a fun, engaging lesson and had to study how to do it ___ scratch.",
+          "cues": [],
+          "answers": [
+            "to",
+            "myself",
+            "to",
+            "from"
+          ],
+          "full_sentence": "Fast forward to when I became a teacher myself, though, and that totally came back to bite me, because I had no idea how to deliver a fun, engaging lesson and had to study how to do it from scratch.",
+          "note": "fast forward to | emphatic 'myself' | come back to bite | from scratch"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Funny enough, about a year ago, I never felt bored ___ all because my brain was constantly ___ overdrive ___ a million things going ___ ___ once.",
+          "cues": [],
+          "answers": [
+            "at",
+            "in",
+            "with",
+            "on",
+            "at"
+          ],
+          "full_sentence": "Funny enough, about a year ago, I never felt bored at all because my brain was constantly in overdrive with a million things going on at once.",
+          "note": "at all | in overdrive | with X going on | at once"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "I think that's ___ kind ___ mental overload social media and modern tech trap you ___, and it's honestly exhausting.",
+          "cues": [],
+          "answers": [
+            "the",
+            "of",
+            "in"
+          ],
+          "full_sentence": "I think that's the kind of mental overload social media and modern tech trap you in, and it's honestly exhausting.",
+          "note": "the kind of + noun | trap someone in (keep trailing 'in')"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "So nowadays, ___ I get a chance ___ let ___ feel bored, I lean ___ it so my mind can finally quiet ___ and I can get some peace.",
+          "cues": [],
+          "answers": [
+            "whenever",
+            "to",
+            "myself",
+            "into",
+            "down"
+          ],
+          "full_sentence": "So nowadays, whenever I get a chance to let myself feel bored, I lean into it so my mind can finally quiet down and I can get some peace.",
+          "note": "whenever | a chance to + V | let myself + V | lean into | quiet down"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "Correct me ___ I'm wrong, but I think I came ___ a study saying boredom is actually important ___ ___ memories and processing information.",
+          "cues": [],
+          "answers": [
+            "if",
+            "across",
+            "for",
+            "sorting"
+          ],
+          "full_sentence": "Correct me if I'm wrong, but I think I came across a study saying boredom is actually important for sorting memories and processing information.",
+          "note": "correct me if I'm wrong | come across | important for + V-ing"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Well, this is going ___ sound a little dark, but last year quite ___ few people in my life passed ___, so I found ___ thinking ___ mortality a lot.",
+          "cues": [],
+          "answers": [
+            "to",
+            "a",
+            "away",
+            "myself",
+            "about"
+          ],
+          "full_sentence": "Well, this is going to sound a little dark, but last year quite a few people in my life passed away, so I found myself thinking about mortality a lot.",
+          "note": "going to sound | quite a few | pass away | find myself + V-ing | think about"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "___ how unpredictable life can be, I sat ___ and listed ___ everything I'd genuinely regret not ___ if I died tomorrow, and I think those are the exact things that will make me happy.",
+          "cues": [],
+          "answers": [
+            "Knowing",
+            "down",
+            "out",
+            "doing"
+          ],
+          "full_sentence": "Knowing how unpredictable life can be, I sat down and listed out everything I'd genuinely regret not doing if I died tomorrow, and I think those are the exact things that will make me happy.",
+          "note": "participle clause 'Knowing how...' | sit down | list out | regret not + V-ing"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "Honestly, it's a lot ___ simple things, though it takes financial stability and ___ a steady routine ___ you feel productive and content day ___ day.",
+          "cues": [],
+          "answers": [
+            "of",
+            "building",
+            "where",
+            "to"
+          ],
+          "full_sentence": "Honestly, it's a lot of simple things, though it takes financial stability and building a steady routine where you feel productive and content day to day.",
+          "note": "a lot of | takes + V-ing | routine where | day to day"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I know I loved ___, so ___ little outfits ___ my Barbie dolls kept me happy ___ hours.",
+          "cues": [],
+          "answers": [
+            "sewing",
+            "making",
+            "for",
+            "for"
+          ],
+          "full_sentence": "I know I loved sewing, so making little outfits for my Barbie dolls kept me happy for hours.",
+          "note": "loved + V-ing | gerund subject 'making' | for my dolls | for hours"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "I also loved making ___ random songs and tinkering ___ all sorts ___ little projects.",
+          "cues": [],
+          "answers": [
+            "up",
+            "with",
+            "of"
+          ],
+          "full_sentence": "I also loved making up random songs and tinkering with all sorts of little projects.",
+          "note": "make up | tinker with | all sorts of"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "I was just a really curious kid, so ___ anything new ___ enough ___ make my day.",
+          "cues": [],
+          "answers": [
+            "discovering",
+            "was",
+            "to"
+          ],
+          "full_sentence": "I was just a really curious kid, so discovering anything new was enough to make my day.",
+          "note": "gerund subject 'discovering ... was' | enough to + V"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "The catch is ___ I put a lot of thought ___ everything before I buy it, because if I cave and break my own spending principles even once, I'll beat ___ ___ ___ it and feel awful.",
+          "cues": [],
+          "answers": [
+            "that",
+            "into",
+            "myself",
+            "up",
+            "over"
+          ],
+          "full_sentence": "The catch is that I put a lot of thought into everything before I buy it, because if I cave and break my own spending principles even once, I'll beat myself up over it and feel awful.",
+          "note": "the catch is that | put thought into | beat myself up over"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "So ___ genuinely makes me happy is finally picking ___ something that's ___ sitting ___ my wish list and actually makes sense.",
+          "cues": [],
+          "answers": [
+            "what",
+            "up",
+            "been",
+            "on"
+          ],
+          "full_sentence": "So what genuinely makes me happy is finally picking up something that's been sitting on my wish list and actually makes sense.",
+          "note": "cleft 'what makes me happy is' | pick up | has been sitting on"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I didn't really see the ___ ___ school because I ___ ___ how ___ read, write, and learn ___ my own pretty ___ ___.",
+          "cues": [
+            "purpose",
+            "prep.",
+            "worked/solved",
+            "particle",
+            "infinitive",
+            "prep.",
+            "near the start",
+            "particle"
+          ],
+          "answers": [
+            "point",
+            "of",
+            "figured",
+            "out",
+            "to",
+            "on",
+            "early",
+            "on"
+          ],
+          "full_sentence": "I didn't really see the point of school because I figured out how to read, write, and learn on my own pretty early on."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "Most ___ the ___ ___ ___ ___ a very traditional, ___ way that just wasn't ___, so I didn't enjoy school ___ all.",
+          "cues": [
+            "prep.",
+            "lesson content",
+            "aux.",
+            "presented",
+            "prep.",
+            "flat/repetitive",
+            "working well",
+            "prep."
+          ],
+          "answers": [
+            "of",
+            "material",
+            "was",
+            "delivered",
+            "in",
+            "monotonous",
+            "effective",
+            "at"
+          ],
+          "full_sentence": "Most of the material was delivered in a very traditional, monotonous way that just wasn't effective, so I didn't enjoy school at all."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "I got ___ ___ ___ ___ ___ ___ class, though I still ___ high ___ anyway.",
+          "cues": [
+            "prep.",
+            "lots",
+            "prep.",
+            "hot water",
+            "prep.",
+            "ditching (V-ing)",
+            "earned",
+            "marks/scores"
+          ],
+          "answers": [
+            "into",
+            "plenty",
+            "of",
+            "trouble",
+            "for",
+            "skipping",
+            "pulled",
+            "grades"
+          ],
+          "full_sentence": "I got into plenty of trouble for skipping class, though I still pulled high grades anyway."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "Fast ___ ___ when I became a teacher ___, though, and that totally came back ___ ___ me, because I had no idea how to ___ a fun, ___ lesson and had to study how to do it ___ ___.",
+          "cues": [
+            "ahead",
+            "prep.",
+            "reflexive",
+            "infinitive",
+            "snap/hurt",
+            "present/teach",
+            "lively/captivating",
+            "prep.",
+            "zero/square one"
+          ],
+          "answers": [
+            "forward",
+            "to",
+            "myself",
+            "to",
+            "bite",
+            "deliver",
+            "engaging",
+            "from",
+            "scratch"
+          ],
+          "full_sentence": "Fast forward to when I became a teacher myself, though, and that totally came back to bite me, because I had no idea how to deliver a fun, engaging lesson and had to study how to do it from scratch."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "___ enough, about a year ago, I never felt bored ___ all because my brain was ___ ___ ___ ___ a million things going ___ ___ ___.",
+          "cues": [
+            "ironically/oddly",
+            "prep.",
+            "nonstop/always",
+            "prep.",
+            "max gear",
+            "prep.",
+            "particle",
+            "prep.",
+            "simultaneously"
+          ],
+          "answers": [
+            "Funny",
+            "at",
+            "constantly",
+            "in",
+            "overdrive",
+            "with",
+            "on",
+            "at",
+            "once"
+          ],
+          "full_sentence": "Funny enough, about a year ago, I never felt bored at all because my brain was constantly in overdrive with a million things going on at once."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "I think that's the kind ___ ___ ___ social media and modern tech ___ you ___, and it's honestly ___.",
+          "cues": [
+            "prep.",
+            "cognitive/brain",
+            "excess/strain",
+            "snare/lock",
+            "prep.",
+            "draining"
+          ],
+          "answers": [
+            "of",
+            "mental",
+            "overload",
+            "trap",
+            "in",
+            "exhausting"
+          ],
+          "full_sentence": "I think that's the kind of mental overload social media and modern tech trap you in, and it's honestly exhausting."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "So nowadays, ___ I get a ___ ___ let ___ feel bored, I ___ ___ it so my mind can finally ___ ___ and I can get some ___.",
+          "cues": [
+            "any time",
+            "opportunity",
+            "infinitive",
+            "reflexive",
+            "embrace/tilt",
+            "prep.",
+            "calm/hush",
+            "particle",
+            "stillness/calm"
+          ],
+          "answers": [
+            "whenever",
+            "chance",
+            "to",
+            "myself",
+            "lean",
+            "into",
+            "quiet",
+            "down",
+            "peace"
+          ],
+          "full_sentence": "So nowadays, whenever I get a chance to let myself feel bored, I lean into it so my mind can finally quiet down and I can get some peace."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "___ me ___ I'm wrong, but I think I came ___ a ___ saying boredom is actually important ___ ___ ___ and ___ information.",
+          "cues": [
+            "fix/set right",
+            "conj.",
+            "prep.",
+            "research paper",
+            "prep.",
+            "organizing (V-ing)",
+            "recollections",
+            "digesting (V-ing)"
+          ],
+          "answers": [
+            "Correct",
+            "if",
+            "across",
+            "study",
+            "for",
+            "sorting",
+            "memories",
+            "processing"
+          ],
+          "full_sentence": "Correct me if I'm wrong, but I think I came across a study saying boredom is actually important for sorting memories and processing information."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Well, this is going ___ sound a little ___, but last year quite ___ few people in my life ___ ___, so I ___ ___ thinking ___ ___ a lot.",
+          "cues": [
+            "infinitive",
+            "grim/bleak",
+            "article",
+            "died (verb)",
+            "particle",
+            "noticed",
+            "reflexive",
+            "prep.",
+            "human finiteness"
+          ],
+          "answers": [
+            "to",
+            "dark",
+            "a",
+            "passed",
+            "away",
+            "found",
+            "myself",
+            "about",
+            "mortality"
+          ],
+          "full_sentence": "Well, this is going to sound a little dark, but last year quite a few people in my life passed away, so I found myself thinking about mortality a lot."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ how ___ life can be, I sat ___ and ___ ___ everything I'd ___ ___ not ___ if I died tomorrow, and I think those are the exact things that will make me happy.",
+          "cues": [
+            "realizing (V-ing)",
+            "uncertain/erratic",
+            "particle",
+            "wrote/itemized",
+            "particle",
+            "truly/sincerely",
+            "rue/lament",
+            "acting (V-ing)"
+          ],
+          "answers": [
+            "Knowing",
+            "unpredictable",
+            "down",
+            "listed",
+            "out",
+            "genuinely",
+            "regret",
+            "doing"
+          ],
+          "full_sentence": "Knowing how unpredictable life can be, I sat down and listed out everything I'd genuinely regret not doing if I died tomorrow, and I think those are the exact things that will make me happy."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "Honestly, it's a lot ___ simple things, though it takes ___ ___ and ___ a ___ ___ ___ you feel ___ and ___ day ___ day.",
+          "cues": [
+            "prep.",
+            "money-related",
+            "security/balance",
+            "creating (V-ing)",
+            "consistent",
+            "daily schedule",
+            "rel. adverb",
+            "effective/useful",
+            "satisfied/at ease",
+            "prep."
+          ],
+          "answers": [
+            "of",
+            "financial",
+            "stability",
+            "building",
+            "steady",
+            "routine",
+            "where",
+            "productive",
+            "content",
+            "to"
+          ],
+          "full_sentence": "Honestly, it's a lot of simple things, though it takes financial stability and building a steady routine where you feel productive and content day to day."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I know I loved ___, so ___ little ___ ___ my Barbie dolls ___ me happy ___ ___.",
+          "cues": [
+            "stitching (V-ing)",
+            "crafting (V-ing)",
+            "clothes/looks",
+            "prep.",
+            "held/maintained",
+            "prep.",
+            "long stretches"
+          ],
+          "answers": [
+            "sewing",
+            "making",
+            "outfits",
+            "for",
+            "kept",
+            "for",
+            "hours"
+          ],
+          "full_sentence": "I know I loved sewing, so making little outfits for my Barbie dolls kept me happy for hours."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "I also loved ___ ___ ___ songs and ___ ___ all ___ ___ little projects.",
+          "cues": [
+            "inventing (V-ing)",
+            "particle",
+            "spontaneous/odd",
+            "fiddling (V-ing)",
+            "prep.",
+            "kinds/types",
+            "prep."
+          ],
+          "answers": [
+            "making",
+            "up",
+            "random",
+            "tinkering",
+            "with",
+            "sorts",
+            "of"
+          ],
+          "full_sentence": "I also loved making up random songs and tinkering with all sorts of little projects."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "I was just a really ___ kid, so ___ anything new ___ ___ ___ ___ my ___.",
+          "cues": [
+            "inquisitive",
+            "finding (V-ing)",
+            "verb",
+            "sufficient",
+            "infinitive",
+            "brighten/create",
+            "whole 24h"
+          ],
+          "answers": [
+            "curious",
+            "discovering",
+            "was",
+            "enough",
+            "to",
+            "make",
+            "day"
+          ],
+          "full_sentence": "I was just a really curious kid, so discovering anything new was enough to make my day."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "The ___ is ___ I put a lot of ___ ___ everything before I buy it, because if I ___ and break my own ___ ___ even once, I'll ___ ___ ___ ___ it and feel awful.",
+          "cues": [
+            "snag/condition",
+            "conj.",
+            "careful reflection",
+            "prep.",
+            "give in",
+            "budget/buying",
+            "personal rules",
+            "scold/hit",
+            "reflexive",
+            "particle",
+            "prep."
+          ],
+          "answers": [
+            "catch",
+            "that",
+            "thought",
+            "into",
+            "cave",
+            "spending",
+            "principles",
+            "beat",
+            "myself",
+            "up",
+            "over"
+          ],
+          "full_sentence": "The catch is that I put a lot of thought into everything before I buy it, because if I cave and break my own spending principles even once, I'll beat myself up over it and feel awful."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "So ___ ___ makes me happy is finally ___ ___ something that's ___ ___ ___ my ___ ___ and actually makes ___.",
+          "cues": [
+            "rel. pronoun",
+            "truly/really",
+            "buying/grabbing (V-ing)",
+            "particle",
+            "aux.",
+            "waiting/resting (V-ing)",
+            "prep.",
+            "desire/want",
+            "inventory/roster",
+            "logic/reason"
+          ],
+          "answers": [
+            "what",
+            "genuinely",
+            "picking",
+            "up",
+            "been",
+            "sitting",
+            "on",
+            "wish",
+            "list",
+            "sense"
+          ],
+          "full_sentence": "So what genuinely makes me happy is finally picking up something that's been sitting on my wish list and actually makes sense."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I didn't really ___ ___ ___ ___ school because I ___ ___ ___ ___ read, write, and learn ___ ___ ___ pretty ___ ___.",
+          "cues": [],
+          "answers": [
+            "see",
+            "the",
+            "point",
+            "of",
+            "figured",
+            "out",
+            "how",
+            "to",
+            "on",
+            "my",
+            "own",
+            "early",
+            "on"
+          ],
+          "full_sentence": "I didn't really see the point of school because I figured out how to read, write, and learn on my own pretty early on."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "Most ___ the ___ ___ ___ ___ a very ___, ___ ___ ___ just wasn't ___, so I didn't enjoy school ___ ___.",
+          "cues": [],
+          "answers": [
+            "of",
+            "material",
+            "was",
+            "delivered",
+            "in",
+            "traditional",
+            "monotonous",
+            "way",
+            "that",
+            "effective",
+            "at",
+            "all"
+          ],
+          "full_sentence": "Most of the material was delivered in a very traditional, monotonous way that just wasn't effective, so I didn't enjoy school at all."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___, though I still ___ ___ ___ anyway.",
+          "cues": [],
+          "answers": [
+            "got",
+            "into",
+            "plenty",
+            "of",
+            "trouble",
+            "for",
+            "skipping",
+            "class",
+            "pulled",
+            "high",
+            "grades"
+          ],
+          "full_sentence": "I got into plenty of trouble for skipping class, though I still pulled high grades anyway."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "___ ___ ___ when I became a teacher ___, though, and that totally ___ ___ ___ ___ me, because I had ___ ___ how to ___ a fun, ___ lesson and had to study how to do it ___ ___.",
+          "cues": [],
+          "answers": [
+            "Fast",
+            "forward",
+            "to",
+            "myself",
+            "came",
+            "back",
+            "to",
+            "bite",
+            "no",
+            "idea",
+            "deliver",
+            "engaging",
+            "from",
+            "scratch"
+          ],
+          "full_sentence": "Fast forward to when I became a teacher myself, though, and that totally came back to bite me, because I had no idea how to deliver a fun, engaging lesson and had to study how to do it from scratch."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ ___, about a year ago, I never felt bored ___ ___ because my brain was ___ ___ ___ ___ a ___ things ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Funny",
+            "enough",
+            "at",
+            "all",
+            "constantly",
+            "in",
+            "overdrive",
+            "with",
+            "million",
+            "going",
+            "on",
+            "at",
+            "once"
+          ],
+          "full_sentence": "Funny enough, about a year ago, I never felt bored at all because my brain was constantly in overdrive with a million things going on at once."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "I think that's ___ ___ ___ ___ ___ social media and modern tech ___ you ___, and it's ___ ___.",
+          "cues": [],
+          "answers": [
+            "the",
+            "kind",
+            "of",
+            "mental",
+            "overload",
+            "trap",
+            "in",
+            "honestly",
+            "exhausting"
+          ],
+          "full_sentence": "I think that's the kind of mental overload social media and modern tech trap you in, and it's honestly exhausting."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "So nowadays, ___ I ___ a ___ ___ ___ ___ feel bored, I ___ ___ it so my mind can finally ___ ___ and I can get some ___.",
+          "cues": [],
+          "answers": [
+            "whenever",
+            "get",
+            "chance",
+            "to",
+            "let",
+            "myself",
+            "lean",
+            "into",
+            "quiet",
+            "down",
+            "peace"
+          ],
+          "full_sentence": "So nowadays, whenever I get a chance to let myself feel bored, I lean into it so my mind can finally quiet down and I can get some peace."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "___ me ___ I'm ___, but I think I ___ ___ a ___ saying boredom is actually ___ ___ ___ ___ and ___ ___.",
+          "cues": [],
+          "answers": [
+            "Correct",
+            "if",
+            "wrong",
+            "came",
+            "across",
+            "study",
+            "important",
+            "for",
+            "sorting",
+            "memories",
+            "processing",
+            "information"
+          ],
+          "full_sentence": "Correct me if I'm wrong, but I think I came across a study saying boredom is actually important for sorting memories and processing information."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "Well, this is going ___ ___ a little ___, but last year ___ ___ ___ people in my life ___ ___, so I ___ ___ ___ ___ ___ a lot.",
+          "cues": [],
+          "answers": [
+            "to",
+            "sound",
+            "dark",
+            "quite",
+            "a",
+            "few",
+            "passed",
+            "away",
+            "found",
+            "myself",
+            "thinking",
+            "about",
+            "mortality"
+          ],
+          "full_sentence": "Well, this is going to sound a little dark, but last year quite a few people in my life passed away, so I found myself thinking about mortality a lot."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___ ___ life can be, I ___ ___ and ___ ___ everything I'd ___ ___ ___ ___ if I died tomorrow, and I think those are the exact things that will make me happy.",
+          "cues": [],
+          "answers": [
+            "Knowing",
+            "how",
+            "unpredictable",
+            "sat",
+            "down",
+            "listed",
+            "out",
+            "genuinely",
+            "regret",
+            "not",
+            "doing"
+          ],
+          "full_sentence": "Knowing how unpredictable life can be, I sat down and listed out everything I'd genuinely regret not doing if I died tomorrow, and I think those are the exact things that will make me happy."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "Honestly, it's a lot ___ simple things, though it ___ ___ ___ and ___ a ___ ___ ___ you feel ___ and ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "of",
+            "takes",
+            "financial",
+            "stability",
+            "building",
+            "steady",
+            "routine",
+            "where",
+            "productive",
+            "content",
+            "day",
+            "to",
+            "day"
+          ],
+          "full_sentence": "Honestly, it's a lot of simple things, though it takes financial stability and building a steady routine where you feel productive and content day to day."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "I know I loved ___, so ___ little ___ ___ my Barbie dolls ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "sewing",
+            "making",
+            "outfits",
+            "for",
+            "kept",
+            "me",
+            "happy",
+            "for",
+            "hours"
+          ],
+          "full_sentence": "I know I loved sewing, so making little outfits for my Barbie dolls kept me happy for hours."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "I also loved ___ ___ ___ ___ and ___ ___ ___ ___ ___ little ___.",
+          "cues": [],
+          "answers": [
+            "making",
+            "up",
+            "random",
+            "songs",
+            "tinkering",
+            "with",
+            "all",
+            "sorts",
+            "of",
+            "projects"
+          ],
+          "full_sentence": "I also loved making up random songs and tinkering with all sorts of little projects."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "I was just a really ___ kid, so ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "curious",
+            "discovering",
+            "anything",
+            "new",
+            "was",
+            "enough",
+            "to",
+            "make",
+            "my",
+            "day"
+          ],
+          "full_sentence": "I was just a really curious kid, so discovering anything new was enough to make my day."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "The ___ ___ ___ I ___ a lot of ___ ___ everything before I buy it, because if I ___ and ___ my own ___ ___ even once, I'll ___ ___ ___ ___ it and feel awful.",
+          "cues": [],
+          "answers": [
+            "catch",
+            "is",
+            "that",
+            "put",
+            "thought",
+            "into",
+            "cave",
+            "break",
+            "spending",
+            "principles",
+            "beat",
+            "myself",
+            "up",
+            "over"
+          ],
+          "full_sentence": "The catch is that I put a lot of thought into everything before I buy it, because if I cave and break my own spending principles even once, I'll beat myself up over it and feel awful."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "So ___ ___ ___ me happy is finally ___ ___ something that's ___ ___ ___ my ___ ___ and actually ___ ___.",
+          "cues": [],
+          "answers": [
+            "what",
+            "genuinely",
+            "makes",
+            "picking",
+            "up",
+            "been",
+            "sitting",
+            "on",
+            "wish",
+            "list",
+            "makes",
+            "sense"
+          ],
+          "full_sentence": "So what genuinely makes me happy is finally picking up something that's been sitting on my wish list and actually makes sense."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "didn't really see the point of [noun] because I figured out how to [verb] on my own early on",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Hiring a personal trainer",
+              "prompt": "Say you skipped hiring a trainer because you learned proper form yourself early on.",
+              "answer": "I didn't really see the point of hiring a trainer because I figured out how to build a solid workout routine on my own pretty early on."
+            },
+            {
+              "label": "B",
+              "context": "Taking a formal cooking class",
+              "prompt": "Say you didn't see the need for cooking classes after teaching yourself basic recipes.",
+              "answer": "I didn't really see the point of taking a formal cooking class because I figured out how to cook decent meals on my own early on."
+            },
+            {
+              "label": "C",
+              "context": "Paying for a guided city tour",
+              "prompt": "Say you skip guided tours because you know how to research a city yourself.",
+              "answer": "I don't really see the point of booking guided tours because I figured out how to map out a city on my own pretty early on."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "fast forward to [later time], and that totally came back to bite me, because I had to [verb] from scratch",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Skipping math basics",
+              "prompt": "Say ignoring statistics in college hurt you later when you needed it for work.",
+              "answer": "Fast forward to my first data-heavy job, and skipping statistics totally came back to bite me, because I had to relearn the fundamentals from scratch."
+            },
+            {
+              "label": "B",
+              "context": "Neglecting posture",
+              "prompt": "Say ignoring your posture in your twenties caught up with you later.",
+              "answer": "Fast forward a few years of desk work, and ignoring my posture totally came back to bite me, because I had to rebuild my core strength from scratch."
+            },
+            {
+              "label": "C",
+              "context": "Not backing up files",
+              "prompt": "Say never organizing your files hurt you when your laptop crashed.",
+              "answer": "Fast forward to the week my laptop died, and never backing things up totally came back to bite me, because I had to recreate half my notes from scratch."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "constantly in overdrive with a million things going on at once",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Exam season",
+              "prompt": "Describe how your brain feels during a packed deadline week.",
+              "answer": "During deadline weeks, my brain is constantly in overdrive with a million things going on at once."
+            },
+            {
+              "label": "B",
+              "context": "Moving apartments",
+              "prompt": "Describe how chaotic moving week felt.",
+              "answer": "The whole week I moved apartments, I was constantly in overdrive with a million things going on at once."
+            },
+            {
+              "label": "C",
+              "context": "Launching a side project",
+              "prompt": "Describe juggling full-time work and a personal project.",
+              "answer": "Whenever I'm launching a new project on top of regular work, my mind is constantly in overdrive with a million things going on at once."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "the kind of [noun] that [subject] trap(s) you in, and it's honestly exhausting",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Comparison on social media",
+              "prompt": "Say endless scrolling traps you in a draining cycle of comparison.",
+              "answer": "That's the kind of comparison spiral social media traps you in, and it's honestly exhausting."
+            },
+            {
+              "label": "B",
+              "context": "Constant work notifications",
+              "prompt": "Say always-on chat apps trap you in fake urgency.",
+              "answer": "That's the kind of low-grade urgency work chat apps trap you in, and it's honestly exhausting."
+            },
+            {
+              "label": "C",
+              "context": "Perfectionism",
+              "prompt": "Say over-polishing small details traps you in a tiring loop.",
+              "answer": "That's the kind of perfectionist loop overthinking traps you in, and it's honestly exhausting."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "lean into [something] so [clause] can finally quiet down",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Slow rainy Sundays",
+              "prompt": "Say you embrace slow rainy days so your schedule can calm down.",
+              "answer": "On rainy Sundays, I just lean into the slowness so my whole week can finally quiet down."
+            },
+            {
+              "label": "B",
+              "context": "Solo walks without headphones",
+              "prompt": "Say you embrace walking without podcasts so your thoughts can settle.",
+              "answer": "Sometimes I leave my headphones at home and lean into the silence so my head can finally quiet down."
+            },
+            {
+              "label": "C",
+              "context": "Taking a real vacation",
+              "prompt": "Say you lean into doing nothing on a trip so work stress fades.",
+              "answer": "When I take a few days off, I try to lean into having no itinerary so that background work noise can finally quiet down."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "correct me if I'm wrong, but I think I came across a study saying [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Sleep and memory",
+              "prompt": "Hedge a fact you read about sleep helping lock in new vocabulary.",
+              "answer": "Correct me if I'm wrong, but I think I came across a study saying deep sleep is crucial for locking in new vocabulary."
+            },
+            {
+              "label": "B",
+              "context": "Walking and creativity",
+              "prompt": "Hedge a fact you read about short walks boosting creative thinking.",
+              "answer": "Correct me if I'm wrong, but I think I came across a study saying even a twenty-minute walk noticeably boosts creative problem-solving."
+            },
+            {
+              "label": "C",
+              "context": "Handwriting vs. typing notes",
+              "prompt": "Hedge a fact you read about writing by hand improving retention.",
+              "answer": "Correct me if I'm wrong, but I think I came across a study saying taking notes by hand helps you retain concepts better than typing."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "find myself [V-ing] a lot",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Reflecting on career direction",
+              "prompt": "Say you've been thinking a lot lately about what work feels meaningful.",
+              "answer": "Lately, I've found myself thinking about what kind of work actually feels meaningful a lot."
+            },
+            {
+              "label": "B",
+              "context": "Reaching for old books",
+              "prompt": "Say you keep going back to familiar novels when you're tired.",
+              "answer": "Whenever I'm drained, I find myself reaching for old favorite books a lot instead of starting something new."
+            },
+            {
+              "label": "C",
+              "context": "Noticing city architecture",
+              "prompt": "Say you've started paying close attention to old buildings on your walks.",
+              "answer": "Ever since I got into photography, I've found myself staring at old apartment balconies a lot."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "knowing how [adj.] [noun] can be, I [action]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Booking flights",
+              "prompt": "Say because flight prices jump around, you set alerts months ahead.",
+              "answer": "Knowing how unpredictable airfare can be, I always set price alerts a few months in advance."
+            },
+            {
+              "label": "B",
+              "context": "Packing for Hanoi weather",
+              "prompt": "Say because spring weather shifts fast, you always bring a light jacket.",
+              "answer": "Knowing how temperamental the weather can be in spring, I almost always throw a light jacket in my bag."
+            },
+            {
+              "label": "C",
+              "context": "Backing up work",
+              "prompt": "Say because tech can glitch at the worst moment, you save copies in two places.",
+              "answer": "Knowing how unreliable hardware can be right before a deadline, I keep everything synced to the cloud automatically."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "it takes [noun] and building a steady routine where you feel [adj.] day to day",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning a language",
+              "prompt": "Say real fluency takes patience and a steady daily habit.",
+              "answer": "Getting truly fluent isn't glamorous; it takes patience and building a steady routine where you feel a little sharper day to day."
+            },
+            {
+              "label": "B",
+              "context": "Staying fit",
+              "prompt": "Say good health takes consistency and a manageable daily rhythm.",
+              "answer": "Staying healthy long term takes discipline and building a steady routine where you feel energized day to day."
+            },
+            {
+              "label": "C",
+              "context": "Freelancing",
+              "prompt": "Say independent work takes self-control and a reliable schedule.",
+              "answer": "Working for yourself takes real structure and building a steady routine where you feel grounded and productive day to day."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "tinkering with [noun] + enough to make my day",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Editing a website",
+              "prompt": "Say fixing a tiny layout bug on your site brightens your whole day.",
+              "answer": "I love tinkering with small CSS details, so getting a clean layout to finally click is enough to make my day."
+            },
+            {
+              "label": "B",
+              "context": "Brewing coffee",
+              "prompt": "Say dialing in a new pour-over recipe makes your morning.",
+              "answer": "I enjoy tinkering with my morning coffee recipe, so pulling one genuinely great cup is enough to make my day."
+            },
+            {
+              "label": "C",
+              "context": "Organizing a playlist",
+              "prompt": "Say finding one great song while curating a playlist brightens your day.",
+              "answer": "I still spend evenings tinkering with playlists, and stumbling across one really good track is enough to make my day."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "the catch is that I put a lot of thought into [noun] before I [verb], because otherwise I'll beat myself up over it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing a restaurant for friends",
+              "prompt": "Say you research spots carefully before suggesting one so you don't regret a bad pick.",
+              "answer": "I love organizing dinners, but the catch is that I put a lot of thought into the restaurant before I book it, because if the food is awful, I'll beat myself up over it."
+            },
+            {
+              "label": "B",
+              "context": "Accepting a freelance project",
+              "prompt": "Say you vet new projects carefully before saying yes so you don't regret overcommitting.",
+              "answer": "The catch is that I put a lot of thought into a project before I say yes, because if I overcommit and burn out, I'll beat myself up over it."
+            },
+            {
+              "label": "C",
+              "context": "Buying gifts",
+              "prompt": "Say you think hard before buying a birthday gift so it doesn't feel generic.",
+              "answer": "I like giving gifts, though the catch is that I put a lot of thought into every option before I pick one, because if it feels lazy, I'll beat myself up over it."
+            }
+          ]
+        },
+        {
+          "id": "t12",
+          "target_frame": "what genuinely makes me happy is finally picking up something that's been sitting on my [list/radar] and actually makes sense",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Buying a good desk chair",
+              "prompt": "Say buying an ergonomic chair you researched for months feels deeply satisfying.",
+              "answer": "What genuinely makes me happy is finally picking up an ergonomic chair that's been sitting on my wish list for months and actually makes sense for my back."
+            },
+            {
+              "label": "B",
+              "context": "Starting a book you saved",
+              "prompt": "Say finally reading a book that's been on your reading list feels great.",
+              "answer": "What genuinely makes me happy is finally picking up a book that's been sitting on my reading list for a year and realizing it lives up to the hype."
+            },
+            {
+              "label": "C",
+              "context": "Upgrading a kitchen tool",
+              "prompt": "Say buying a chef's knife you waited months for feels rewarding.",
+              "answer": "What genuinely makes me happy is finally picking up a quality knife that's been sitting on my wish list and actually makes sense for how often I cook."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I didn't really see the point for school because I figured out to read on my own early on.",
+          "corrected": "I didn't really see the point of school because I figured out how to read on my own early on.",
+          "focus": "see the point of + noun; figure out how to + V (needs 'how')"
+        },
+        {
+          "id": "e2",
+          "flawed": "Most of the materials was delivered by a very traditional, monotonous way.",
+          "corrected": "Most of the material was delivered in a very traditional, monotonous way.",
+          "focus": "subject-verb agreement (uncountable 'material' + 'was'); in a ... way (not 'by')"
+        },
+        {
+          "id": "e3",
+          "flawed": "I got into plenty of troubles for skip class, though I still pulled high grades.",
+          "corrected": "I got into plenty of trouble for skipping class, though I still pulled high grades.",
+          "focus": "uncountable 'trouble' (no -s); for + V-ing ('skipping')"
+        },
+        {
+          "id": "e4",
+          "flawed": "That totally came back to biting me, because I had to study how to do it since scratch.",
+          "corrected": "That totally came back to bite me, because I had to study how to do it from scratch.",
+          "focus": "come back to + base verb ('bite'); from scratch (not 'since')"
+        },
+        {
+          "id": "e5",
+          "flawed": "A year ago, my brain was constantly on overdrive with a million things go on at once.",
+          "corrected": "A year ago, my brain was constantly in overdrive with a million things going on at once.",
+          "focus": "in overdrive (not 'on'); with + noun + V-ing ('going on')"
+        },
+        {
+          "id": "e6",
+          "flawed": "That's the kind of mental overload social media and modern tech trap you, and it's honestly exhausted.",
+          "corrected": "That's the kind of mental overload social media and modern tech trap you in, and it's honestly exhausting.",
+          "focus": "trap someone in (do not drop 'in'); -ing ('exhausting') for the cause"
+        },
+        {
+          "id": "e7",
+          "flawed": "Whenever I get a chance to let myself to feel bored, I lean on it so my mind can quiet down.",
+          "corrected": "Whenever I get a chance to let myself feel bored, I lean into it so my mind can quiet down.",
+          "focus": "let + object + bare infinitive ('feel', no 'to'); lean into (embrace) vs. lean on (depend on)"
+        },
+        {
+          "id": "e8",
+          "flawed": "I came across a study saying boredom is important for sort memories and process information.",
+          "corrected": "I came across a study saying boredom is important for sorting memories and processing information.",
+          "focus": "important for + V-ing (parallel gerunds 'sorting ... and processing')"
+        },
+        {
+          "id": "e9",
+          "flawed": "Last year quite a few people in my life passed out, so I found myself to think about mortality a lot.",
+          "corrected": "Last year quite a few people in my life passed away, so I found myself thinking about mortality a lot.",
+          "focus": "pass away (die) vs. pass out (faint); find myself + V-ing (not 'to + V')"
+        },
+        {
+          "id": "e10",
+          "flawed": "I listed out everything I'd genuinely regret not to do if I died tomorrow.",
+          "corrected": "I listed out everything I'd genuinely regret not doing if I died tomorrow.",
+          "focus": "regret (not) + V-ing for missed actions (not 'to + V')"
+        },
+        {
+          "id": "e11",
+          "flawed": "It takes financial stability and build a steady routine where you feel productive in day to day.",
+          "corrected": "It takes financial stability and building a steady routine where you feel productive day to day.",
+          "focus": "parallel noun/gerund ('stability and building'); adverbial 'day to day' (no 'in')"
+        },
+        {
+          "id": "e12",
+          "flawed": "Making little outfits for my Barbie dolls kept me happily during hours.",
+          "corrected": "Making little outfits for my Barbie dolls kept me happy for hours.",
+          "focus": "keep + object + adjective ('happy', not 'happily'); for hours (not 'during')"
+        },
+        {
+          "id": "e13",
+          "flawed": "I loved making up random songs and tinkering about all sorts of little projects.",
+          "corrected": "I loved making up random songs and tinkering with all sorts of little projects.",
+          "focus": "tinker with (not 'about')"
+        },
+        {
+          "id": "e14",
+          "flawed": "I put a lot of thought on everything before I buy it, because otherwise I'll beat myself up on it.",
+          "corrected": "I put a lot of thought into everything before I buy it, because otherwise I'll beat myself up over it.",
+          "focus": "put thought into (not 'on'); beat myself up over (not 'on')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "see the point of school",
+            "figured out how to",
+            "read, write, and learn",
+            "on my own",
+            "pretty early on"
+          ],
+          "answer": "I didn't really see the point of school because I figured out how to read, write, and learn on my own pretty early on."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "most of the material",
+            "delivered in",
+            "traditional, monotonous way",
+            "wasn't effective",
+            "enjoy school at all"
+          ],
+          "answer": "Most of the material was delivered in a very traditional, monotonous way that just wasn't effective, so I didn't enjoy school at all."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "got into plenty of trouble",
+            "for skipping class",
+            "though",
+            "pulled high grades anyway"
+          ],
+          "answer": "I got into plenty of trouble for skipping class, though I still pulled high grades anyway."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "fast forward to",
+            "became a teacher myself",
+            "came back to bite me",
+            "deliver a fun, engaging lesson",
+            "from scratch"
+          ],
+          "answer": "Fast forward to when I became a teacher myself, though, and that totally came back to bite me, because I had no idea how to deliver a fun, engaging lesson and had to study how to do it from scratch."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "funny enough",
+            "never felt bored at all",
+            "constantly in overdrive",
+            "a million things going on at once"
+          ],
+          "answer": "Funny enough, about a year ago, I never felt bored at all because my brain was constantly in overdrive with a million things going on at once."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "kind of mental overload",
+            "social media and modern tech",
+            "trap you in",
+            "honestly exhausting"
+          ],
+          "answer": "I think that's the kind of mental overload social media and modern tech trap you in, and it's honestly exhausting."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "nowadays",
+            "chance to let myself feel bored",
+            "lean into it",
+            "mind can finally quiet down",
+            "get some peace"
+          ],
+          "answer": "So nowadays, whenever I get a chance to let myself feel bored, I lean into it so my mind can finally quiet down and I can get some peace."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "correct me if I'm wrong",
+            "came across a study",
+            "important for sorting memories",
+            "processing information"
+          ],
+          "answer": "Correct me if I'm wrong, but I think I came across a study saying boredom is actually important for sorting memories and processing information."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "sound a little dark",
+            "quite a few people",
+            "passed away",
+            "found myself thinking about mortality"
+          ],
+          "answer": "Well, this is going to sound a little dark, but last year quite a few people in my life passed away, so I found myself thinking about mortality a lot."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "knowing how unpredictable",
+            "sat down and listed out",
+            "genuinely regret not doing",
+            "died tomorrow",
+            "exact things"
+          ],
+          "answer": "Knowing how unpredictable life can be, I sat down and listed out everything I'd genuinely regret not doing if I died tomorrow, and I think those are the exact things that will make me happy."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "lot of simple things",
+            "takes financial stability",
+            "building a steady routine",
+            "productive and content",
+            "day to day"
+          ],
+          "answer": "Honestly, it's a lot of simple things, though it takes financial stability and building a steady routine where you feel productive and content day to day."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "loved sewing",
+            "making little outfits",
+            "Barbie dolls",
+            "kept me happy for hours"
+          ],
+          "answer": "I know I loved sewing, so making little outfits for my Barbie dolls kept me happy for hours."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "loved making up",
+            "random songs",
+            "tinkering with",
+            "all sorts of little projects"
+          ],
+          "answer": "I also loved making up random songs and tinkering with all sorts of little projects."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "really curious kid",
+            "discovering anything new",
+            "enough to make my day"
+          ],
+          "answer": "I was just a really curious kid, so discovering anything new was enough to make my day."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "the catch is that",
+            "put a lot of thought into",
+            "cave and break my own spending principles",
+            "beat myself up over it",
+            "feel awful"
+          ],
+          "answer": "The catch is that I put a lot of thought into everything before I buy it, because if I cave and break my own spending principles even once, I'll beat myself up over it and feel awful."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "what genuinely makes me happy",
+            "finally picking up",
+            "sitting on my wish list",
+            "actually makes sense"
+          ],
+          "answer": "So what genuinely makes me happy is finally picking up something that's been sitting on my wish list and actually makes sense."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Did you ever find school boring as a child?",
+          "target_phrases": [
+            "see the point of school",
+            "figured out how to",
+            "pretty early on",
+            "delivered in a traditional, monotonous way",
+            "got into plenty of trouble for skipping class",
+            "pulled high grades",
+            "fast forward to",
+            "came back to bite me",
+            "from scratch",
+            "a huge head start"
+          ],
+          "model_answer": "Definitely. I didn't really see the point of school because I figured out how to read, write, and learn on my own pretty early on. Most of the material was delivered in a very traditional, monotonous way that just wasn't effective, so I didn't enjoy school at all. I actually loved learning new things and picking up new skills, it was just the way classes were taught that felt dull. I ended up teaching myself almost everything, which made me a pretty weird kid. I got into plenty of trouble for skipping class, though I still pulled high grades anyway. Fast forward to when I became a teacher myself, though, and that totally came back to bite me, because I had no idea how to deliver a fun, engaging lesson and had to study how to do it from scratch. I figure people who grew up with great teachers had a huge head start, though I've figured it out by now.",
+          "short_version_20_25s": "Definitely. I learned to read and study on my own early on, so traditional classes felt super monotonous. I skipped class a lot and still pulled high grades. Funny enough, it came back to bite me when I became a teacher and had to learn from scratch how to make lessons engaging.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you often feel bored?",
+          "target_phrases": [
+            "funny enough",
+            "constantly in overdrive",
+            "a million things going on at once",
+            "mental overload",
+            "trap you in",
+            "lean into it",
+            "quiet down",
+            "correct me if I'm wrong",
+            "came across a study",
+            "sorting memories and processing information",
+            "come to appreciate"
+          ],
+          "model_answer": "Yes, these days I do. Funny enough, about a year ago, I never felt bored at all because my brain was constantly in overdrive with a million things going on at once. I think that's the kind of mental overload social media and modern tech trap you in, and it's honestly exhausting. So nowadays, whenever I get a chance to let myself feel bored, I lean into it so my mind can finally quiet down and I can get some peace. Correct me if I'm wrong, but I think I came across a study saying boredom is actually important for sorting memories and processing information. So yeah, I've weirdly come to appreciate being bored.",
+          "short_version_20_25s": "Yeah, these days I do, though a year ago I never did because my mind was constantly in overdrive from social media and tech overload. Nowadays, I actually lean into boredom so my brain can quiet down. I think I read it's good for sorting memories too, so I've come to appreciate it.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "What do you think will make you feel happy in the future?",
+          "target_phrases": [
+            "sound a little dark",
+            "passed away",
+            "found myself thinking about mortality",
+            "knowing how unpredictable life can be",
+            "listed out",
+            "genuinely regret not doing",
+            "having a platform",
+            "financial stability",
+            "building a steady routine",
+            "productive and content day to day",
+            "know how else to put it"
+          ],
+          "model_answer": "Well, this is going to sound a little dark, but last year quite a few people in my life passed away, so I found myself thinking about mortality a lot. Knowing how unpredictable life can be, I sat down and listed out everything I'd genuinely regret not doing if I died tomorrow, and I think those are the exact things that will make me happy. Learning something new every day, having a platform where I can share my ideas since most people around me aren't into the same topics I like, posting videos online, and taking care of my parents, like seeing my mom get all the pretty dresses she wants. Honestly, it's a lot of simple things, though it takes financial stability and building a steady routine where you feel productive and content day to day. I don't really know how else to put it, but yeah, that's the goal.",
+          "short_version_20_25s": "This sounds a little dark, but after losing several people last year, I listed everything I'd regret not doing if I died tomorrow. For me, happiness is learning daily, having a platform to share my ideas, and having the stability to spoil my parents, like buying my mom all the pretty dresses she wants.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "What made you happy when you were little?",
+          "target_phrases": [
+            "a whole lot from back then",
+            "kept me happy for hours",
+            "making up random songs",
+            "tinkering with all sorts of little projects",
+            "enough to make my day"
+          ],
+          "model_answer": "I don't remember a whole lot from back then, to be honest. I know I loved sewing, so making little outfits for my Barbie dolls kept me happy for hours. I also loved making up random songs and tinkering with all sorts of little projects. I was just a really curious kid, so discovering anything new was enough to make my day.",
+          "short_version_20_25s": "I don't remember a ton, honestly, but I loved sewing little outfits for my Barbie dolls, making up songs, and tinkering with random projects. I was a really curious kid, so discovering anything new was pretty much enough to make my day.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Do you feel happy when buying new things?",
+          "target_phrases": [
+            "a big fan of shopping",
+            "the catch is that",
+            "put a lot of thought into",
+            "cave and break my own spending principles",
+            "beat myself up over it",
+            "picking up something",
+            "sitting on my wish list",
+            "actually makes sense"
+          ],
+          "model_answer": "Definitely, I'm a big fan of shopping. The catch is that I put a lot of thought into everything before I buy it, because if I cave and break my own spending principles even once, I'll beat myself up over it and feel awful. So what genuinely makes me happy is finally picking up something that's been sitting on my wish list and actually makes sense. Stuff like a new laptop, a camera, clothes I really love, or makeup I'll actually use.",
+          "short_version_20_25s": "Definitely, I love shopping. The catch is that I put a lot of thought into every purchase, because if I break my own spending rules even once, I beat myself up over it. What genuinely makes me happy is finally grabbing something off my wish list that makes sense, like a camera or clothes I love.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

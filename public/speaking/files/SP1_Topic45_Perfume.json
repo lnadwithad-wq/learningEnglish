@@ -1,0 +1,1286 @@
+{
+  "topic_id": 45,
+  "topic": "Perfume",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 20,
+    "matching_rounds": 2,
+    "core_sentences": 11,
+    "gap_fill_items_total": 33,
+    "pass1_total_blanks": 30,
+    "pass2_total_blanks": 80,
+    "pass3_total_blanks": 125,
+    "context_transfer_prompts": 24,
+    "error_correction_items": 11,
+    "reconstruction_items": 11,
+    "speaking_questions": 3
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "structure",
+          "phrase": "not unless [I knew the person well]",
+          "meaning": "only in the specific situation where a strict condition is met"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "incredibly personal",
+          "meaning": "deeply tied to individual taste and hard for others to predict"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "completely different scents",
+          "meaning": "fragrances that have nothing in common in smell or style"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "levels of intensity",
+          "meaning": "how strong or subtle a smell or sensation feels"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a surprise gift",
+          "meaning": "a present given unexpectedly without asking the recipient first"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "structure",
+          "phrase": "not necessarily",
+          "meaning": "used to show that something is not always true in every case"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "designer fragrances",
+          "meaning": "high-end perfumes sold under luxury fashion brand names"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "prohibitively expensive",
+          "meaning": "so costly that most ordinary buyers cannot afford it"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "plenty of cheaper alternatives",
+          "meaning": "many more affordable options that serve a similar purpose"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "without spending a fortune",
+          "meaning": "without paying a very large or unreasonable amount of money"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "last a year or longer",
+          "meaning": "remain usable for twelve months or more before running out"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "structure",
+          "phrase": "depending on how often [you use it]",
+          "meaning": "varying according to the frequency of a habit or action"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "rather than [a proper perfume]",
+          "meaning": "instead of choosing the more standard or formal option"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "off the top of my head",
+          "meaning": "immediately from memory without checking or pausing to research"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "soft and feminine",
+          "meaning": "gentle, delicate, and traditionally associated with women's styles"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "not really overpowering",
+          "meaning": "noticeable without feeling too strong, heavy, or overwhelming"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "spray [it] on [my clothes]",
+          "meaning": "apply liquid in a fine mist onto a surface or fabric"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "linger all day",
+          "meaning": "stay faintly in the air or on skin for many hours"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a signature scent",
+          "meaning": "a recognizable fragrance that someone wears consistently"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "associate [it] with [me]",
+          "meaning": "mentally link a particular smell, song, or object to a person"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "Not ___ I ___ the person extremely well.",
+          "cues": [],
+          "answers": [
+            "unless",
+            "knew"
+          ],
+          "full_sentence": "Not unless I knew the person extremely well.",
+          "note": "unless + past simple (second conditional for hypothetical gift-buying)"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "Some people like sweet, soft, feminine ___, others like something fresher and lighter, and then ___ are all the notes and levels ___ intensity.",
+          "cues": [],
+          "answers": [
+            "ones",
+            "there",
+            "of"
+          ],
+          "full_sentence": "Some people like sweet, soft, feminine ones, others like something fresher and lighter, and then there are all the notes and levels of intensity.",
+          "note": "pronoun 'ones' replacing plural noun | existential 'there are' | levels of"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "It's hard ___ guess ___ they've told you ___ they like.",
+          "cues": [],
+          "answers": [
+            "to",
+            "unless",
+            "what"
+          ],
+          "full_sentence": "It's hard to guess unless they've told you what they like.",
+          "note": "hard to + base verb | unless + present perfect | nominal clause 'what they like'"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "Designer fragrances can ___ prohibitively expensive, ___ there are plenty ___ cheaper alternatives.",
+          "cues": [],
+          "answers": [
+            "be",
+            "but",
+            "of"
+          ],
+          "full_sentence": "Designer fragrances can be prohibitively expensive, but there are plenty of cheaper alternatives.",
+          "note": "modal 'can' + be | contrast 'but' | plenty of"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Some Middle Eastern and Chinese brands have really reasonable perfumes and body mists, ___ you can find something nice ___ spending ___ fortune.",
+          "cues": [],
+          "answers": [
+            "so",
+            "without",
+            "a"
+          ],
+          "full_sentence": "Some Middle Eastern and Chinese brands have really reasonable perfumes and body mists, so you can find something nice without spending a fortune.",
+          "note": "result 'so' | without + V-ing | fixed idiom 'a fortune'"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Also, a bottle can last ___ year or longer depending ___ ___ often you use it.",
+          "cues": [],
+          "answers": [
+            "a",
+            "on",
+            "how"
+          ],
+          "full_sentence": "Also, a bottle can last a year or longer depending on how often you use it.",
+          "note": "a year | depending on | how often + clause"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "So I think 15 to 50 dollars ___ a good fragrance ___ pretty reasonable, especially ___ you actually use it.",
+          "cues": [],
+          "answers": [
+            "for",
+            "is",
+            "if"
+          ],
+          "full_sentence": "So I think 15 to 50 dollars for a good fragrance is pretty reasonable, especially if you actually use it.",
+          "note": "price + for + noun | singular verb 'is' for price range | especially if"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I use a body mist ___ than a proper perfume, because I don't want ___ spend that much ___ fragrance.",
+          "cues": [],
+          "answers": [
+            "rather",
+            "to",
+            "on"
+          ],
+          "full_sentence": "I use a body mist rather than a proper perfume, because I don't want to spend that much on fragrance.",
+          "note": "rather than | want to + base verb | spend money on"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "I can't remember the brand ___ the top ___ my head, but it's soft and feminine, not really overpowering.",
+          "cues": [],
+          "answers": [
+            "off",
+            "of"
+          ],
+          "full_sentence": "I can't remember the brand off the top of my head, but it's soft and feminine, not really overpowering.",
+          "note": "idiom: off the top of my head"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "I spray it ___ my clothes ___ it lingers all day.",
+          "cues": [],
+          "answers": [
+            "on",
+            "so"
+          ],
+          "full_sentence": "I spray it on my clothes so it lingers all day.",
+          "note": "spray + object + on | purpose/result 'so'"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "It's become something ___ a signature scent ___ me, and people around me actually associate it ___ me.",
+          "cues": [],
+          "answers": [
+            "of",
+            "for",
+            "with"
+          ],
+          "full_sentence": "It's become something of a signature scent for me, and people around me actually associate it with me.",
+          "note": "something of a + noun | signature scent for | associate X with Y"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "Not ___ I ___ the person ___ ___.",
+          "cues": [
+            "conj.",
+            "was familiar with",
+            "very much",
+            "thoroughly"
+          ],
+          "answers": [
+            "unless",
+            "knew",
+            "extremely",
+            "well"
+          ],
+          "full_sentence": "Not unless I knew the person extremely well."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "Some people like sweet, ___, ___ ___, others like something fresher and ___, and then ___ are all the ___ and ___ ___ ___.",
+          "cues": [
+            "gentle",
+            "girly",
+            "pronoun",
+            "less heavy",
+            "existential adv.",
+            "scent layers",
+            "degrees",
+            "prep.",
+            "strength"
+          ],
+          "answers": [
+            "soft",
+            "feminine",
+            "ones",
+            "lighter",
+            "there",
+            "notes",
+            "levels",
+            "of",
+            "intensity"
+          ],
+          "full_sentence": "Some people like sweet, soft, feminine ones, others like something fresher and lighter, and then there are all the notes and levels of intensity."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "It's hard ___ ___ ___ they've ___ you ___ they like.",
+          "cues": [
+            "infinitive",
+            "estimate/predict",
+            "conj.",
+            "informed",
+            "rel. pronoun"
+          ],
+          "answers": [
+            "to",
+            "guess",
+            "unless",
+            "told",
+            "what"
+          ],
+          "full_sentence": "It's hard to guess unless they've told you what they like."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "___ ___ can ___ ___ ___, ___ there are ___ ___ cheaper ___.",
+          "cues": [
+            "luxury brand",
+            "perfumes",
+            "aux.",
+            "forbiddingly",
+            "costly",
+            "contrast conj.",
+            "lots",
+            "prep.",
+            "substitutes"
+          ],
+          "answers": [
+            "Designer",
+            "fragrances",
+            "be",
+            "prohibitively",
+            "expensive",
+            "but",
+            "plenty",
+            "of",
+            "alternatives"
+          ],
+          "full_sentence": "Designer fragrances can be prohibitively expensive, but there are plenty of cheaper alternatives."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "Some Middle Eastern and Chinese brands have really ___ perfumes and ___ ___, ___ you can find something nice ___ ___ ___ ___.",
+          "cues": [
+            "fairly priced",
+            "torso/skin",
+            "light sprays",
+            "conj.",
+            "prep.",
+            "paying (V-ing)",
+            "article",
+            "huge sum"
+          ],
+          "answers": [
+            "reasonable",
+            "body",
+            "mists",
+            "so",
+            "without",
+            "spending",
+            "a",
+            "fortune"
+          ],
+          "full_sentence": "Some Middle Eastern and Chinese brands have really reasonable perfumes and body mists, so you can find something nice without spending a fortune."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Also, a bottle can ___ ___ year or ___ ___ ___ ___ ___ you use it.",
+          "cues": [
+            "endure",
+            "article",
+            "more time",
+            "relying (V-ing)",
+            "prep.",
+            "interrog. adv.",
+            "frequently"
+          ],
+          "answers": [
+            "last",
+            "a",
+            "longer",
+            "depending",
+            "on",
+            "how",
+            "often"
+          ],
+          "full_sentence": "Also, a bottle can last a year or longer depending on how often you use it."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "So I think 15 to 50 dollars ___ a good ___ ___ ___ ___, ___ ___ you ___ use it.",
+          "cues": [
+            "prep.",
+            "scent",
+            "copula",
+            "fairly",
+            "fairly priced",
+            "in particular",
+            "conj.",
+            "genuinely"
+          ],
+          "answers": [
+            "for",
+            "fragrance",
+            "is",
+            "pretty",
+            "reasonable",
+            "especially",
+            "if",
+            "actually"
+          ],
+          "full_sentence": "So I think 15 to 50 dollars for a good fragrance is pretty reasonable, especially if you actually use it."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I use a ___ ___ ___ ___ a ___ perfume, because I don't want ___ ___ that much ___ ___.",
+          "cues": [
+            "torso/skin",
+            "light spray",
+            "instead",
+            "conj.",
+            "real/full",
+            "infinitive",
+            "pay",
+            "prep.",
+            "scent"
+          ],
+          "answers": [
+            "body",
+            "mist",
+            "rather",
+            "than",
+            "proper",
+            "to",
+            "spend",
+            "on",
+            "fragrance"
+          ],
+          "full_sentence": "I use a body mist rather than a proper perfume, because I don't want to spend that much on fragrance."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "I can't ___ the brand ___ the ___ ___ my ___, but it's ___ and feminine, not really ___.",
+          "cues": [
+            "recall",
+            "prep.",
+            "upper part",
+            "prep.",
+            "brain/skull",
+            "gentle",
+            "too strong"
+          ],
+          "answers": [
+            "remember",
+            "off",
+            "top",
+            "of",
+            "head",
+            "soft",
+            "overpowering"
+          ],
+          "full_sentence": "I can't remember the brand off the top of my head, but it's soft and feminine, not really overpowering."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "I ___ it ___ my ___ ___ it ___ ___ day.",
+          "cues": [
+            "mist verb",
+            "prep.",
+            "garments",
+            "purpose conj.",
+            "hangs around",
+            "entire"
+          ],
+          "answers": [
+            "spray",
+            "on",
+            "clothes",
+            "so",
+            "lingers",
+            "all"
+          ],
+          "full_sentence": "I spray it on my clothes so it lingers all day."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "It's become ___ ___ a ___ ___ ___ me, and people ___ me actually ___ it ___ me.",
+          "cues": [
+            "sort/kind",
+            "prep.",
+            "trademark",
+            "aroma",
+            "prep.",
+            "near",
+            "mentally link",
+            "prep."
+          ],
+          "answers": [
+            "something",
+            "of",
+            "signature",
+            "scent",
+            "for",
+            "around",
+            "associate",
+            "with"
+          ],
+          "full_sentence": "It's become something of a signature scent for me, and people around me actually associate it with me."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___ ___ ___ ___ the ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Not",
+            "unless",
+            "I",
+            "knew",
+            "person",
+            "extremely",
+            "well"
+          ],
+          "full_sentence": "Not unless I knew the person extremely well."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "Some people like ___, ___, ___ ___, others like something ___ and ___, and then ___ ___ all the ___ and ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "sweet",
+            "soft",
+            "feminine",
+            "ones",
+            "fresher",
+            "lighter",
+            "there",
+            "are",
+            "notes",
+            "levels",
+            "of",
+            "intensity"
+          ],
+          "full_sentence": "Some people like sweet, soft, feminine ones, others like something fresher and lighter, and then there are all the notes and levels of intensity."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "It's ___ ___ ___ ___ ___ ___ ___ ___ they ___.",
+          "cues": [],
+          "answers": [
+            "hard",
+            "to",
+            "guess",
+            "unless",
+            "they've",
+            "told",
+            "you",
+            "what",
+            "like"
+          ],
+          "full_sentence": "It's hard to guess unless they've told you what they like."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "___ ___ ___ ___ ___ ___, ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Designer",
+            "fragrances",
+            "can",
+            "be",
+            "prohibitively",
+            "expensive",
+            "but",
+            "there",
+            "are",
+            "plenty",
+            "of",
+            "cheaper",
+            "alternatives"
+          ],
+          "full_sentence": "Designer fragrances can be prohibitively expensive, but there are plenty of cheaper alternatives."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "Some Middle Eastern and Chinese ___ have really ___ ___ and ___ ___, ___ you can ___ something ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "brands",
+            "reasonable",
+            "perfumes",
+            "body",
+            "mists",
+            "so",
+            "find",
+            "nice",
+            "without",
+            "spending",
+            "a",
+            "fortune"
+          ],
+          "full_sentence": "Some Middle Eastern and Chinese brands have really reasonable perfumes and body mists, so you can find something nice without spending a fortune."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "Also, ___ ___ can ___ ___ ___ or ___ ___ ___ ___ ___ you ___ ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "bottle",
+            "last",
+            "a",
+            "year",
+            "longer",
+            "depending",
+            "on",
+            "how",
+            "often",
+            "use",
+            "it"
+          ],
+          "full_sentence": "Also, a bottle can last a year or longer depending on how often you use it."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "So I think 15 to 50 dollars ___ ___ good ___ ___ ___ ___, ___ ___ you ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "for",
+            "a",
+            "fragrance",
+            "is",
+            "pretty",
+            "reasonable",
+            "especially",
+            "if",
+            "actually",
+            "use",
+            "it"
+          ],
+          "full_sentence": "So I think 15 to 50 dollars for a good fragrance is pretty reasonable, especially if you actually use it."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I use ___ ___ ___ ___ ___ ___ ___ ___, because I don't ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "body",
+            "mist",
+            "rather",
+            "than",
+            "a",
+            "proper",
+            "perfume",
+            "want",
+            "to",
+            "spend",
+            "that",
+            "much",
+            "on",
+            "fragrance"
+          ],
+          "full_sentence": "I use a body mist rather than a proper perfume, because I don't want to spend that much on fragrance."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "I can't ___ the ___ ___ ___ ___ ___ ___ ___, but it's ___ and ___, ___ really ___.",
+          "cues": [],
+          "answers": [
+            "remember",
+            "brand",
+            "off",
+            "the",
+            "top",
+            "of",
+            "my",
+            "head",
+            "soft",
+            "feminine",
+            "not",
+            "overpowering"
+          ],
+          "full_sentence": "I can't remember the brand off the top of my head, but it's soft and feminine, not really overpowering."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "I ___ ___ ___ my ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "spray",
+            "it",
+            "on",
+            "clothes",
+            "so",
+            "it",
+            "lingers",
+            "all",
+            "day"
+          ],
+          "full_sentence": "I spray it on my clothes so it lingers all day."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "It's ___ ___ ___ ___ ___ ___ ___ me, and people ___ ___ actually ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "become",
+            "something",
+            "of",
+            "a",
+            "signature",
+            "scent",
+            "for",
+            "around",
+            "me",
+            "associate",
+            "it",
+            "with",
+            "me"
+          ],
+          "full_sentence": "It's become something of a signature scent for me, and people around me actually associate it with me."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "Not unless [I knew / they've told me] ...",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Buying shoes for a friend",
+              "prompt": "Say you would not buy shoes for someone unless you knew their exact size.",
+              "answer": "I wouldn't buy shoes as a gift, not unless I knew the person's exact size and style."
+            },
+            {
+              "label": "B",
+              "context": "Lending your laptop",
+              "prompt": "Say you would not lend your laptop unless you trusted the person completely.",
+              "answer": "I never lend out my laptop, not unless I know the person is really careful with electronics."
+            },
+            {
+              "label": "C",
+              "context": "Recommending a book",
+              "prompt": "Say you avoid picking books for strangers unless they tell you what genres they enjoy.",
+              "answer": "It's hard to recommend a novel, not unless they've told me what genres they usually enjoy."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "prohibitively expensive, but there are plenty of cheaper alternatives",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Gym memberships",
+              "prompt": "Say boutique gyms cost too much, but affordable options exist.",
+              "answer": "Boutique fitness studios can be prohibitively expensive, but there are plenty of cheaper alternatives like local gyms or home workouts."
+            },
+            {
+              "label": "B",
+              "context": "Skincare brands",
+              "prompt": "Say luxury skincare is pricey, but budget brands work well too.",
+              "answer": "Luxury skincare serums can be prohibitively expensive, but there are plenty of cheaper alternatives that use the exact same ingredients."
+            },
+            {
+              "label": "C",
+              "context": "Organic groceries",
+              "prompt": "Say imported organic fruit costs too much, so you buy local produce.",
+              "answer": "Imported organic berries are prohibitively expensive, but there are plenty of cheaper alternatives at the local wet market."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "without spending a fortune",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Decorating a dorm room",
+              "prompt": "Say you want your room to look cozy on a tight budget.",
+              "answer": "A few warm lamps and posters can make a dorm feel cozy without spending a fortune."
+            },
+            {
+              "label": "B",
+              "context": "Eating out with friends",
+              "prompt": "Say street food lets you hang out affordably.",
+              "answer": "Going out for street food is a great way to catch up with friends without spending a fortune."
+            },
+            {
+              "label": "C",
+              "context": "Weekend trips",
+              "prompt": "Say taking an overnight bus helps you travel cheaply.",
+              "answer": "Taking an overnight bus lets you explore a new city without spending a fortune."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "can last [duration] depending on how often you use it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A bag of coffee beans",
+              "prompt": "Say how long coffee beans last depends on how much you drink.",
+              "answer": "A single bag of coffee beans can last a month or longer depending on how often you brew them."
+            },
+            {
+              "label": "B",
+              "context": "A tube of sunscreen",
+              "prompt": "Say sunscreen duration depends on daily outdoor exposure.",
+              "answer": "A good bottle of sunscreen can last two to three months depending on how often you go outside."
+            },
+            {
+              "label": "C",
+              "context": "A rechargeable battery",
+              "prompt": "Say wireless earbuds last several days depending on listening habits.",
+              "answer": "A single charge on my earbuds can last almost a week depending on how often I use them."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "rather than [noun], because I don't want to spend that much on [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Instant coffee vs. cafe lattes",
+              "prompt": "Say you make coffee at home instead of buying expensive cafe drinks.",
+              "answer": "I brew my own coffee rather than buying cafe lattes every day, because I don't want to spend that much on caffeine."
+            },
+            {
+              "label": "B",
+              "context": "Secondhand books vs. new hardcovers",
+              "prompt": "Say you buy used paperbacks instead of pricey hardcovers.",
+              "answer": "I grab used paperbacks rather than new hardcovers, because I don't want to spend that much on books I might only read once."
+            },
+            {
+              "label": "C",
+              "context": "Taking the bus vs. ride-hailing",
+              "prompt": "Say you commute by bus instead of cars.",
+              "answer": "I take the bus rather than calling a car, because I don't want to spend that much on commuting."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "off the top of my head",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Recalling a restaurant name",
+              "prompt": "Say you cannot remember the exact name of a cafe right now.",
+              "answer": "I can't recall the exact name of that cafe off the top of my head, but it's right by the lake."
+            },
+            {
+              "label": "B",
+              "context": "Estimating a movie title",
+              "prompt": "Say you forget the director's name without checking your phone.",
+              "answer": "I can't remember the director's name off the top of my head, even though I loved the movie."
+            },
+            {
+              "label": "C",
+              "context": "Quoting a statistic",
+              "prompt": "Say you cannot cite the exact percentage from memory.",
+              "answer": "I don't know the exact percentage off the top of my head, but most students here commute by motorbike."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "not really overpowering",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Spices in food",
+              "prompt": "Say a dish has a pleasant amount of garlic without being too strong.",
+              "answer": "The broth has a nice hint of ginger, and it's not really overpowering."
+            },
+            {
+              "label": "B",
+              "context": "Background music",
+              "prompt": "Say a cafe plays music at a comfortable volume.",
+              "answer": "I love studying there because the playlist adds warmth, and it's not really overpowering."
+            },
+            {
+              "label": "C",
+              "context": "Scented candles",
+              "prompt": "Say a candle smells subtle and relaxing in a small bedroom.",
+              "answer": "Vanilla candles work best in small rooms because they smell cozy and aren't really overpowering."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "a signature [noun] for me, and people actually associate it with me",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A clothing color",
+              "prompt": "Say olive green has become your trademark color.",
+              "answer": "Olive green has become something of a signature color for me, and my friends actually associate it with me."
+            },
+            {
+              "label": "B",
+              "context": "A daily drink",
+              "prompt": "Say iced matcha has become your go-to order.",
+              "answer": "Iced matcha has become a signature order for me, and people in my office actually associate it with me."
+            },
+            {
+              "label": "C",
+              "context": "A hairstyle",
+              "prompt": "Say a short bob is the look everyone remembers you for.",
+              "answer": "A shoulder-length bob has become a signature look for me, and old classmates still associate it with me."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I wouldn't buy perfume as a gift unless I didn't know the person well.",
+          "corrected": "I wouldn't buy perfume as a gift unless I knew the person well.",
+          "focus": "double negative with 'unless': 'unless' already means 'if not', so use affirmative 'knew'"
+        },
+        {
+          "id": "e2",
+          "flawed": "It's hard to guess unless they have told you that they like.",
+          "corrected": "It's hard to guess unless they have told you what they like.",
+          "focus": "nominal relative clause: 'what they like' (not 'that they like')"
+        },
+        {
+          "id": "e3",
+          "flawed": "Designer fragrances can be prohibitively expensive, but there are plenty cheaper alternatives.",
+          "corrected": "Designer fragrances can be prohibitively expensive, but there are plenty of cheaper alternatives.",
+          "focus": "missing preposition: 'plenty of + noun' (not bare 'plenty')"
+        },
+        {
+          "id": "e4",
+          "flawed": "You can find something nice without spend a fortune.",
+          "corrected": "You can find something nice without spending a fortune.",
+          "focus": "preposition + gerund: 'without spending' (not bare infinitive)"
+        },
+        {
+          "id": "e5",
+          "flawed": "A bottle can last a year or longer depending of how often you use it.",
+          "corrected": "A bottle can last a year or longer depending on how often you use it.",
+          "focus": "fixed preposition: 'depending on' (not 'depending of')"
+        },
+        {
+          "id": "e6",
+          "flawed": "I think 15 to 50 dollars for a good fragrance are pretty reasonable.",
+          "corrected": "I think 15 to 50 dollars for a good fragrance is pretty reasonable.",
+          "focus": "singular verb agreement: price amounts take singular 'is'"
+        },
+        {
+          "id": "e7",
+          "flawed": "I use a body mist rather than a proper perfume because I don't want to spend that much in fragrance.",
+          "corrected": "I use a body mist rather than a proper perfume because I don't want to spend that much on fragrance.",
+          "focus": "verb preposition: 'spend money on' (not 'spend in')"
+        },
+        {
+          "id": "e8",
+          "flawed": "I can't remember the brand on the top of my head.",
+          "corrected": "I can't remember the brand off the top of my head.",
+          "focus": "fixed idiom preposition: 'off the top of my head' (not 'on')"
+        },
+        {
+          "id": "e9",
+          "flawed": "I spray it in my clothes so it lingers all day.",
+          "corrected": "I spray it on my clothes so it lingers all day.",
+          "focus": "surface preposition: 'spray X on clothes' (not 'in')"
+        },
+        {
+          "id": "e10",
+          "flawed": "It's become something of a signature scent for me, and people associate it to me.",
+          "corrected": "It's become something of a signature scent for me, and people associate it with me.",
+          "focus": "verb preposition: 'associate X with Y' (not 'associate X to Y')"
+        },
+        {
+          "id": "e11",
+          "flawed": "Even my roommates and me like completely different scents.",
+          "corrected": "Even my roommates and I like completely different scents.",
+          "focus": "subject pronoun: 'my roommates and I' (not object pronoun 'me')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "Not unless",
+            "knew the person",
+            "extremely well"
+          ],
+          "answer": "Not unless I knew the person extremely well."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "sweet, soft, feminine ones",
+            "fresher and lighter",
+            "all the notes",
+            "levels of intensity"
+          ],
+          "answer": "Some people like sweet, soft, feminine ones, others like something fresher and lighter, and then there are all the notes and levels of intensity."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "hard to guess",
+            "unless",
+            "they've told you",
+            "what they like"
+          ],
+          "answer": "It's hard to guess unless they've told you what they like."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "Designer fragrances",
+            "prohibitively expensive",
+            "plenty of",
+            "cheaper alternatives"
+          ],
+          "answer": "Designer fragrances can be prohibitively expensive, but there are plenty of cheaper alternatives."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "Middle Eastern and Chinese brands",
+            "reasonable perfumes and body mists",
+            "find something nice",
+            "without spending a fortune"
+          ],
+          "answer": "Some Middle Eastern and Chinese brands have really reasonable perfumes and body mists, so you can find something nice without spending a fortune."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "a bottle can last",
+            "a year or longer",
+            "depending on",
+            "how often you use it"
+          ],
+          "answer": "Also, a bottle can last a year or longer depending on how often you use it."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "15 to 50 dollars",
+            "good fragrance",
+            "pretty reasonable",
+            "especially if you actually use it"
+          ],
+          "answer": "So I think 15 to 50 dollars for a good fragrance is pretty reasonable, especially if you actually use it."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "body mist",
+            "rather than a proper perfume",
+            "don't want to spend that much on fragrance"
+          ],
+          "answer": "I use a body mist rather than a proper perfume, because I don't want to spend that much on fragrance."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "can't remember the brand",
+            "off the top of my head",
+            "soft and feminine",
+            "not really overpowering"
+          ],
+          "answer": "I can't remember the brand off the top of my head, but it's soft and feminine, not really overpowering."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "spray it on",
+            "my clothes",
+            "lingers all day"
+          ],
+          "answer": "I spray it on my clothes so it lingers all day."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "something of a signature scent",
+            "people around me",
+            "associate it with me"
+          ],
+          "answer": "It's become something of a signature scent for me, and people around me actually associate it with me."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Would you buy perfume as a gift?",
+          "target_phrases": [
+            "not unless",
+            "incredibly personal",
+            "completely different scents",
+            "levels of intensity",
+            "a surprise gift"
+          ],
+          "model_answer": "Not unless I knew the person extremely well. Fragrance is incredibly personal. Even my roommates and I like completely different scents. Some people like sweet, soft, feminine ones, others like something fresher and lighter, and then there are all the notes and levels of intensity. It's hard to guess unless they've told you what they like. So perfume as a surprise gift? Pretty risky.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you think perfume is expensive?",
+          "target_phrases": [
+            "not necessarily",
+            "designer fragrances",
+            "prohibitively expensive",
+            "plenty of cheaper alternatives",
+            "without spending a fortune",
+            "last a year or longer",
+            "depending on how often"
+          ],
+          "model_answer": "Not necessarily. Designer fragrances can be prohibitively expensive, but there are plenty of cheaper alternatives. Some Middle Eastern and Chinese brands have really reasonable perfumes and body mists, so you can find something nice without spending a fortune. Also, a bottle can last a year or longer depending on how often you use it. So I think 15 to 50 dollars for a good fragrance is pretty reasonable, especially if you actually use it.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "What kind of perfume do you like?",
+          "target_phrases": [
+            "rather than a proper perfume",
+            "off the top of my head",
+            "soft and feminine",
+            "not really overpowering",
+            "spray it on my clothes",
+            "linger all day",
+            "a signature scent",
+            "associate it with me"
+          ],
+          "model_answer": "I use a body mist rather than a proper perfume, because I don't want to spend that much on fragrance. Mine costs about 20 dollars, and I'm happy with it. I can't remember the brand off the top of my head, but it's soft and feminine, not really overpowering. I spray it on my clothes so it lingers all day. It's become something of a signature scent for me, and people around me actually associate it with me.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

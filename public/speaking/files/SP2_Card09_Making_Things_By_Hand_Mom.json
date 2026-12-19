@@ -1,0 +1,1659 @@
+{
+  "card_id": "sp2_card09_making_things_by_hand_mom",
+  "card_number": 9,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "Describe a person who is good at making things by hand",
+  "subject": "Mom",
+  "cue_points": [
+    "Who this person is",
+    "What he/she makes",
+    "What materials or technologies he/she uses",
+    "And why you think this person is good at making things by hand"
+  ],
+  "source_question_bank_id": "C108",
+  "word_count": 260,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 20,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 17,
+    "pass2_total_blanks": 32,
+    "pass3_total_blanks": 51,
+    "reconstruction_items": 12,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Traditional Weaving Process",
+      "summary": "Introduces the mother's handcraft background, the raw plant grown on the family land, the preparation steps, and the woven items she produces.",
+      "sentence_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p1_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "making things by hand",
+              "meaning": "crafting objects manually instead of using factory machines"
+            },
+            {
+              "id": "p1_m2",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "passed down through generations",
+              "meaning": "handed on from older family or community members to younger ones over time"
+            },
+            {
+              "id": "p1_m3",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "a type of tall sedge",
+              "meaning": "a grassy wetland plant similar to reed, grown for weaving"
+            },
+            {
+              "id": "p1_m4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "dye the grass strands",
+              "meaning": "color the thin dried plant strips before interlacing them"
+            },
+            {
+              "id": "p1_m5",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "all kinds of everyday items",
+              "meaning": "a wide variety of practical objects used in daily life"
+            },
+            {
+              "id": "p1_m6",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "sturdy handbags and storage baskets",
+              "meaning": "strong, durable bags and containers built to hold things"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammatical form or function word. No cues are given.",
+          "items": [
+            {
+              "id": "p1_g1_1",
+              "sentence_id": "s1",
+              "prompt": "She's incredibly good ___ making things by hand, and I think that's partly because of the traditional weaving that's been passed down ___ generations in my hometown.",
+              "cues": [],
+              "answers": [
+                "at",
+                "through"
+              ],
+              "full_sentence": "She's incredibly good at making things by hand, and I think that's partly because of the traditional weaving that's been passed down through generations in my hometown."
+            },
+            {
+              "id": "p1_g1_2",
+              "sentence_id": "s2",
+              "prompt": "Alongside our rice fields, my family grows a type ___ tall sedge called Lepironia.",
+              "cues": [],
+              "answers": [
+                "of"
+              ],
+              "full_sentence": "Alongside our rice fields, my family grows a type of tall sedge called Lepironia."
+            },
+            {
+              "id": "p1_g1_3",
+              "sentence_id": "s3",
+              "prompt": "We harvest it when it reaches the right height and maturity, then dry it in the sun, split it, flatten it, and dye the grass strands before ___ them into all kinds of everyday items.",
+              "cues": [],
+              "answers": [
+                "weaving"
+              ],
+              "full_sentence": "We harvest it when it reaches the right height and maturity, then dry it in the sun, split it, flatten it, and dye the grass strands before weaving them into all kinds of everyday items."
+            },
+            {
+              "id": "p1_g1_3b",
+              "sentence_id": "s3b",
+              "prompt": "My mom is a master ___ this.",
+              "cues": [],
+              "answers": [
+                "at"
+              ],
+              "full_sentence": "My mom is a master at this."
+            },
+            {
+              "id": "p1_g1_4",
+              "sentence_id": "s4",
+              "prompt": "She can weave everything ___ sleeping mats and conical hats ___ sturdy handbags and storage baskets.",
+              "cues": [],
+              "answers": [
+                "from",
+                "to"
+              ],
+              "full_sentence": "She can weave everything from sleeping mats and conical hats to sturdy handbags and storage baskets."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning-based cues provided in order.",
+          "items": [
+            {
+              "id": "p1_g2_1",
+              "sentence_id": "s1",
+              "prompt": "She's incredibly good at making things by hand, and I think that's ___ because of the ___ weaving that's been ___ down through generations in my hometown.",
+              "cues": [
+                "to some degree, not entirely",
+                "long-established cultural style",
+                "verb meaning handed onward"
+              ],
+              "answers": [
+                "partly",
+                "traditional",
+                "passed"
+              ],
+              "full_sentence": "She's incredibly good at making things by hand, and I think that's partly because of the traditional weaving that's been passed down through generations in my hometown."
+            },
+            {
+              "id": "p1_g2_2",
+              "sentence_id": "s2",
+              "prompt": "___ our rice fields, my family grows a type of tall ___ called Lepironia.",
+              "cues": [
+                "right next to, adjacent to",
+                "wetland grass-like plant"
+              ],
+              "answers": [
+                "Alongside",
+                "sedge"
+              ],
+              "full_sentence": "Alongside our rice fields, my family grows a type of tall sedge called Lepironia."
+            },
+            {
+              "id": "p1_g2_3",
+              "sentence_id": "s3",
+              "prompt": "We ___ it when it reaches the right height and ___, then dry it in the sun, split it, flatten it, and ___ the grass strands before weaving them into all kinds of everyday items.",
+              "cues": [
+                "verb for gathering ripe crops",
+                "stage of being fully grown",
+                "verb for adding color"
+              ],
+              "answers": [
+                "harvest",
+                "maturity",
+                "dye"
+              ],
+              "full_sentence": "We harvest it when it reaches the right height and maturity, then dry it in the sun, split it, flatten it, and dye the grass strands before weaving them into all kinds of everyday items."
+            },
+            {
+              "id": "p1_g2_3b",
+              "sentence_id": "s3b",
+              "prompt": "My mom is a ___ ___ this.",
+              "cues": [
+                "noun: highly skilled expert",
+                "prep: showing ability in"
+              ],
+              "answers": [
+                "master",
+                "at"
+              ],
+              "full_sentence": "My mom is a master at this."
+            },
+            {
+              "id": "p1_g2_4",
+              "sentence_id": "s4",
+              "prompt": "She can weave everything from sleeping mats and ___ hats to ___ handbags and ___ baskets.",
+              "cues": [
+                "shaped like a pointed geometric form",
+                "strong and solidly built",
+                "used for keeping things organized"
+              ],
+              "answers": [
+                "conical",
+                "sturdy",
+                "storage"
+              ],
+              "full_sentence": "She can weave everything from sleeping mats and conical hats to sturdy handbags and storage baskets."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by supplying all missing grammar and vocabulary items.",
+          "items": [
+            {
+              "id": "p1_g3_1",
+              "sentence_id": "s1",
+              "prompt": "She's ___ good ___ making things by hand, and I think that's partly because of the traditional weaving that's been ___ down ___ generations in my hometown.",
+              "cues": [],
+              "answers": [
+                "incredibly",
+                "at",
+                "passed",
+                "through"
+              ],
+              "full_sentence": "She's incredibly good at making things by hand, and I think that's partly because of the traditional weaving that's been passed down through generations in my hometown."
+            },
+            {
+              "id": "p1_g3_2",
+              "sentence_id": "s2",
+              "prompt": "___ our rice fields, my family grows a ___ of tall ___ called Lepironia.",
+              "cues": [],
+              "answers": [
+                "Alongside",
+                "type",
+                "sedge"
+              ],
+              "full_sentence": "Alongside our rice fields, my family grows a type of tall sedge called Lepironia."
+            },
+            {
+              "id": "p1_g3_3",
+              "sentence_id": "s3",
+              "prompt": "We ___ it when it reaches the right height and ___, then dry it in the sun, ___ it, flatten it, and ___ the grass strands before weaving them into all kinds of everyday items.",
+              "cues": [],
+              "answers": [
+                "harvest",
+                "maturity",
+                "split",
+                "dye"
+              ],
+              "full_sentence": "We harvest it when it reaches the right height and maturity, then dry it in the sun, split it, flatten it, and dye the grass strands before weaving them into all kinds of everyday items."
+            },
+            {
+              "id": "p1_g3_3b",
+              "sentence_id": "s3b",
+              "prompt": "My mom ___ ___ ___ ___ this.",
+              "cues": [],
+              "answers": [
+                "is",
+                "a",
+                "master",
+                "at"
+              ],
+              "full_sentence": "My mom is a master at this."
+            },
+            {
+              "id": "p1_g3_4",
+              "sentence_id": "s4",
+              "prompt": "She can ___ everything ___ sleeping mats and ___ hats to ___ handbags and storage baskets.",
+              "cues": [],
+              "answers": [
+                "weave",
+                "from",
+                "conical",
+                "sturdy"
+              ],
+              "full_sentence": "She can weave everything from sleeping mats and conical hats to sturdy handbags and storage baskets."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword prompts to speak or write the complete original sentence naturally.",
+          "items": [
+            {
+              "id": "p1_r1",
+              "sentence_id": "s1",
+              "cues": [
+                "incredibly good",
+                "making things by hand",
+                "partly because",
+                "traditional weaving",
+                "passed down",
+                "generations"
+              ],
+              "answer": "She's incredibly good at making things by hand, and I think that's partly because of the traditional weaving that's been passed down through generations in my hometown."
+            },
+            {
+              "id": "p1_r2",
+              "sentence_id": "s2",
+              "cues": [
+                "alongside",
+                "rice fields",
+                "family grows",
+                "tall sedge",
+                "Lepironia"
+              ],
+              "answer": "Alongside our rice fields, my family grows a type of tall sedge called Lepironia."
+            },
+            {
+              "id": "p1_r3",
+              "sentence_id": "s3",
+              "cues": [
+                "harvest",
+                "height and maturity",
+                "dry",
+                "split",
+                "flatten",
+                "dye grass strands",
+                "everyday items"
+              ],
+              "answer": "We harvest it when it reaches the right height and maturity, then dry it in the sun, split it, flatten it, and dye the grass strands before weaving them into all kinds of everyday items."
+            },
+            {
+              "id": "p1_r_3b",
+              "sentence_id": "s3b",
+              "cues": [
+                "mom's expertise",
+                "highly skilled at craft"
+              ],
+              "answer": "My mom is a master at this."
+            },
+            {
+              "id": "p1_r4",
+              "sentence_id": "s4",
+              "cues": [
+                "weave everything from",
+                "sleeping mats",
+                "conical hats",
+                "sturdy handbags",
+                "storage baskets"
+              ],
+              "answer": "She can weave everything from sleeping mats and conical hats to sturdy handbags and storage baskets."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Hard Work & Manual Skill",
+      "summary": "Highlights the mother's effort across every stage of production and the patience and dexterity required.",
+      "sentence_ids": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p2_m1",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "stands out about",
+              "meaning": "is immediately noticeable and impressive in a person"
+            },
+            {
+              "id": "p2_m2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "labor-intensive",
+              "meaning": "requiring a great deal of physical work and human effort"
+            },
+            {
+              "id": "p2_m3",
+              "round": 1,
+              "type": "verb_phrase",
+              "phrase": "handles every stage",
+              "meaning": "takes direct responsibility for each step from start to finish"
+            },
+            {
+              "id": "p2_m4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "beautiful, finished products",
+              "meaning": "attractive completed goods ready to be used or sold"
+            },
+            {
+              "id": "p2_m5",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "manual dexterity",
+              "meaning": "skillful, precise control when working with your hands"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammatical form or function word. No cues are given.",
+          "items": [
+            {
+              "id": "p2_g1_1",
+              "sentence_id": "s5",
+              "prompt": "What stands out about her ___ how hardworking and skilled she is ___ the entire process.",
+              "cues": [],
+              "answers": [
+                "is",
+                "throughout"
+              ],
+              "full_sentence": "What stands out about her is how hardworking and skilled she is throughout the entire process."
+            },
+            {
+              "id": "p2_g1_2",
+              "sentence_id": "s6",
+              "prompt": "As you can imagine, it's incredibly labor-intensive, and my mom is the one ___ handles every stage, from growing the grass to ___ it into beautiful, finished products.",
+              "cues": [],
+              "answers": [
+                "who",
+                "turning"
+              ],
+              "full_sentence": "As you can imagine, it's incredibly labor-intensive, and my mom is the one who handles every stage, from growing the grass to turning it into beautiful, finished products."
+            },
+            {
+              "id": "p2_g1_3",
+              "sentence_id": "s7",
+              "prompt": "Weaving the strands evenly ___ an unbelievable amount of patience and manual dexterity.",
+              "cues": [],
+              "answers": [
+                "takes"
+              ],
+              "full_sentence": "Weaving the strands evenly takes an unbelievable amount of patience and manual dexterity."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning-based cues provided in order.",
+          "items": [
+            {
+              "id": "p2_g2_1",
+              "sentence_id": "s5",
+              "prompt": "What ___ ___ about her is how ___ and skilled she is throughout the entire process.",
+              "cues": [
+                "verb meaning rises noticeably",
+                "adverb completing the phrasal verb",
+                "diligent and willing to exert effort"
+              ],
+              "answers": [
+                "stands",
+                "out",
+                "hardworking"
+              ],
+              "full_sentence": "What stands out about her is how hardworking and skilled she is throughout the entire process."
+            },
+            {
+              "id": "p2_g2_2",
+              "sentence_id": "s6",
+              "prompt": "As you can imagine, it's incredibly ___, and my mom is the one who ___ every ___, from growing the grass to turning it into beautiful, finished products.",
+              "cues": [
+                "hyphenated term for heavy manual effort",
+                "manages or deals with",
+                "distinct phase or step"
+              ],
+              "answers": [
+                "labor-intensive",
+                "handles",
+                "stage"
+              ],
+              "full_sentence": "As you can imagine, it's incredibly labor-intensive, and my mom is the one who handles every stage, from growing the grass to turning it into beautiful, finished products."
+            },
+            {
+              "id": "p2_g2_3",
+              "sentence_id": "s7",
+              "prompt": "Weaving the strands ___ takes an unbelievable amount of ___ and manual ___.",
+              "cues": [
+                "in a smooth, uniform way",
+                "calm endurance when tasks are slow",
+                "fine skill with fingers"
+              ],
+              "answers": [
+                "evenly",
+                "patience",
+                "dexterity"
+              ],
+              "full_sentence": "Weaving the strands evenly takes an unbelievable amount of patience and manual dexterity."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by supplying all missing grammar and vocabulary items.",
+          "items": [
+            {
+              "id": "p2_g3_1",
+              "sentence_id": "s5",
+              "prompt": "What ___ ___ about her ___ how hardworking and skilled she is ___ the entire process.",
+              "cues": [],
+              "answers": [
+                "stands",
+                "out",
+                "is",
+                "throughout"
+              ],
+              "full_sentence": "What stands out about her is how hardworking and skilled she is throughout the entire process."
+            },
+            {
+              "id": "p2_g3_2",
+              "sentence_id": "s6",
+              "prompt": "As you can imagine, it's incredibly ___, and my mom is the one ___ ___ every ___, from growing the grass to ___ it into beautiful, finished products.",
+              "cues": [],
+              "answers": [
+                "labor-intensive",
+                "who",
+                "handles",
+                "stage",
+                "turning"
+              ],
+              "full_sentence": "As you can imagine, it's incredibly labor-intensive, and my mom is the one who handles every stage, from growing the grass to turning it into beautiful, finished products."
+            },
+            {
+              "id": "p2_g3_3",
+              "sentence_id": "s7",
+              "prompt": "___ the strands ___ ___ an unbelievable amount of ___ and manual ___.",
+              "cues": [],
+              "answers": [
+                "Weaving",
+                "evenly",
+                "takes",
+                "patience",
+                "dexterity"
+              ],
+              "full_sentence": "Weaving the strands evenly takes an unbelievable amount of patience and manual dexterity."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword prompts to speak or write the complete original sentence naturally.",
+          "items": [
+            {
+              "id": "p2_r1",
+              "sentence_id": "s5",
+              "cues": [
+                "what stands out",
+                "hardworking and skilled",
+                "throughout",
+                "entire process"
+              ],
+              "answer": "What stands out about her is how hardworking and skilled she is throughout the entire process."
+            },
+            {
+              "id": "p2_r2",
+              "sentence_id": "s6",
+              "cues": [
+                "as you can imagine",
+                "labor-intensive",
+                "handles every stage",
+                "growing grass",
+                "finished products"
+              ],
+              "answer": "As you can imagine, it's incredibly labor-intensive, and my mom is the one who handles every stage, from growing the grass to turning it into beautiful, finished products."
+            },
+            {
+              "id": "p2_r3",
+              "sentence_id": "s7",
+              "cues": [
+                "weaving strands evenly",
+                "unbelievable amount",
+                "patience",
+                "manual dexterity"
+              ],
+              "answer": "Weaving the strands evenly takes an unbelievable amount of patience and manual dexterity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Resourcefulness at Home",
+      "summary": "Shows how the mother reuses spare materials creatively so the family home stays organized and welcoming.",
+      "sentence_ids": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p3_m1",
+              "round": 1,
+              "type": "adjective_pair",
+              "phrase": "resourceful and creative",
+              "meaning": "clever at finding practical, imaginative ways to solve problems"
+            },
+            {
+              "id": "p3_m2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "go to waste",
+              "meaning": "be discarded or left unused when still potentially useful"
+            },
+            {
+              "id": "p3_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "leftover cardboard",
+              "meaning": "remaining packaging board kept after its main use is over"
+            },
+            {
+              "id": "p3_m4",
+              "round": 2,
+              "type": "verb_phrase",
+              "phrase": "repurposes them into",
+              "meaning": "adapts old items so they serve a completely new function"
+            },
+            {
+              "id": "p3_m5",
+              "round": 2,
+              "type": "adjective_pair",
+              "phrase": "methodical and handy",
+              "meaning": "systematic, careful, and skilled at fixing or making practical things"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammatical form or function word. No cues are given.",
+          "items": [
+            {
+              "id": "p3_g1_1",
+              "sentence_id": "s8",
+              "prompt": "___ traditional weaving, she's also really resourceful and creative around the house.",
+              "cues": [],
+              "answers": [
+                "Beyond"
+              ],
+              "full_sentence": "Beyond traditional weaving, she's also really resourceful and creative around the house."
+            },
+            {
+              "id": "p3_g1_2",
+              "sentence_id": "s9",
+              "prompt": "She hates ___ things go to waste, so instead of throwing ___ leftover cardboard or spare household materials, she repurposes them into neat little organizers or decorative holders.",
+              "cues": [],
+              "answers": [
+                "letting",
+                "away"
+              ],
+              "full_sentence": "She hates letting things go to waste, so instead of throwing away leftover cardboard or spare household materials, she repurposes them into neat little organizers or decorative holders."
+            },
+            {
+              "id": "p3_g1_3",
+              "sentence_id": "s10",
+              "prompt": "___ she's so methodical and handy, our home always feels tidy and welcoming.",
+              "cues": [],
+              "answers": [
+                "Because"
+              ],
+              "full_sentence": "Because she's so methodical and handy, our home always feels tidy and welcoming."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning-based cues provided in order.",
+          "items": [
+            {
+              "id": "p3_g2_1",
+              "sentence_id": "s8",
+              "prompt": "Beyond traditional weaving, she's also really ___ and ___ around the house.",
+              "cues": [
+                "good at solving practical problems cleverly",
+                "full of original ideas"
+              ],
+              "answers": [
+                "resourceful",
+                "creative"
+              ],
+              "full_sentence": "Beyond traditional weaving, she's also really resourceful and creative around the house."
+            },
+            {
+              "id": "p3_g2_2",
+              "sentence_id": "s9",
+              "prompt": "She hates letting things go to ___, so instead of throwing away ___ cardboard or spare household materials, she ___ them into neat little organizers or decorative holders.",
+              "cues": [
+                "unused loss or trash",
+                "remaining after earlier use",
+                "gives a new function to"
+              ],
+              "answers": [
+                "waste",
+                "leftover",
+                "repurposes"
+              ],
+              "full_sentence": "She hates letting things go to waste, so instead of throwing away leftover cardboard or spare household materials, she repurposes them into neat little organizers or decorative holders."
+            },
+            {
+              "id": "p3_g2_3",
+              "sentence_id": "s10",
+              "prompt": "Because she's so ___ and ___, our home always feels tidy and ___.",
+              "cues": [
+                "orderly and systematic",
+                "capable with practical tasks",
+                "warm and inviting to guests"
+              ],
+              "answers": [
+                "methodical",
+                "handy",
+                "welcoming"
+              ],
+              "full_sentence": "Because she's so methodical and handy, our home always feels tidy and welcoming."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by supplying all missing grammar and vocabulary items.",
+          "items": [
+            {
+              "id": "p3_g3_1",
+              "sentence_id": "s8",
+              "prompt": "___ traditional weaving, she's also really ___ and ___ around the ___.",
+              "cues": [],
+              "answers": [
+                "Beyond",
+                "resourceful",
+                "creative",
+                "house"
+              ],
+              "full_sentence": "Beyond traditional weaving, she's also really resourceful and creative around the house."
+            },
+            {
+              "id": "p3_g3_2",
+              "sentence_id": "s9",
+              "prompt": "She hates ___ things go to ___, so instead of throwing ___ ___ cardboard or spare household materials, she ___ them into neat little organizers or decorative holders.",
+              "cues": [],
+              "answers": [
+                "letting",
+                "waste",
+                "away",
+                "leftover",
+                "repurposes"
+              ],
+              "full_sentence": "She hates letting things go to waste, so instead of throwing away leftover cardboard or spare household materials, she repurposes them into neat little organizers or decorative holders."
+            },
+            {
+              "id": "p3_g3_3",
+              "sentence_id": "s10",
+              "prompt": "___ she's so ___ and ___, our home always feels ___ and ___.",
+              "cues": [],
+              "answers": [
+                "Because",
+                "methodical",
+                "handy",
+                "tidy",
+                "welcoming"
+              ],
+              "full_sentence": "Because she's so methodical and handy, our home always feels tidy and welcoming."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword prompts to speak or write the complete original sentence naturally.",
+          "items": [
+            {
+              "id": "p3_r1",
+              "sentence_id": "s8",
+              "cues": [
+                "beyond",
+                "traditional weaving",
+                "resourceful and creative",
+                "around the house"
+              ],
+              "answer": "Beyond traditional weaving, she's also really resourceful and creative around the house."
+            },
+            {
+              "id": "p3_r2",
+              "sentence_id": "s9",
+              "cues": [
+                "hates letting",
+                "go to waste",
+                "leftover cardboard",
+                "spare household materials",
+                "repurposes",
+                "organizers",
+                "decorative holders"
+              ],
+              "answer": "She hates letting things go to waste, so instead of throwing away leftover cardboard or spare household materials, she repurposes them into neat little organizers or decorative holders."
+            },
+            {
+              "id": "p3_r3",
+              "sentence_id": "s10",
+              "cues": [
+                "methodical and handy",
+                "home always feels",
+                "tidy and welcoming"
+              ],
+              "answer": "Because she's so methodical and handy, our home always feels tidy and welcoming."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Why Handmade Matters",
+      "summary": "Expresses personal appreciation for handcrafted goods over factory items and shares a future design plan.",
+      "sentence_ids": [
+        "s11",
+        "s12"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p4_m1",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "handmade things",
+              "meaning": "items created personally by hand rather than by machines"
+            },
+            {
+              "id": "p4_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "mass-produced products",
+              "meaning": "goods manufactured in huge identical quantities in factories"
+            },
+            {
+              "id": "p4_m3",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "sketch out",
+              "meaning": "draw a quick, rough outline of an idea or design"
+            },
+            {
+              "id": "p4_m4",
+              "round": 2,
+              "type": "verb_phrase",
+              "phrase": "ask her to weave it for me",
+              "meaning": "request that she craft the planned piece manually"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammatical form or function word. No cues are given.",
+          "items": [
+            {
+              "id": "p4_g1_1",
+              "sentence_id": "s11",
+              "prompt": "Honestly, I love handmade things much more ___ mass-produced products, especially when my mom makes them.",
+              "cues": [],
+              "answers": [
+                "than"
+              ],
+              "full_sentence": "Honestly, I love handmade things much more than mass-produced products, especially when my mom makes them."
+            },
+            {
+              "id": "p4_g1_2",
+              "sentence_id": "s12",
+              "prompt": "In fact, I'm hoping to sketch out my own handbag design soon and ask her ___ weave it for me.",
+              "cues": [],
+              "answers": [
+                "to"
+              ],
+              "full_sentence": "In fact, I'm hoping to sketch out my own handbag design soon and ask her to weave it for me."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning-based cues provided in order.",
+          "items": [
+            {
+              "id": "p4_g2_1",
+              "sentence_id": "s11",
+              "prompt": "Honestly, I love ___ things much more than ___ products, especially when my mom makes them.",
+              "cues": [
+                "crafted personally without machines",
+                "made in huge factory batches"
+              ],
+              "answers": [
+                "handmade",
+                "mass-produced"
+              ],
+              "full_sentence": "Honestly, I love handmade things much more than mass-produced products, especially when my mom makes them."
+            },
+            {
+              "id": "p4_g2_2",
+              "sentence_id": "s12",
+              "prompt": "In fact, I'm hoping to ___ out my own handbag ___ soon and ask her to weave it for me.",
+              "cues": [
+                "draw a rough initial outline",
+                "visual plan or pattern"
+              ],
+              "answers": [
+                "sketch",
+                "design"
+              ],
+              "full_sentence": "In fact, I'm hoping to sketch out my own handbag design soon and ask her to weave it for me."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by supplying all missing grammar and vocabulary items.",
+          "items": [
+            {
+              "id": "p4_g3_1",
+              "sentence_id": "s11",
+              "prompt": "Honestly, I love ___ things much ___ ___ ___ products, especially when my mom makes them.",
+              "cues": [],
+              "answers": [
+                "handmade",
+                "more",
+                "than",
+                "mass-produced"
+              ],
+              "full_sentence": "Honestly, I love handmade things much more than mass-produced products, especially when my mom makes them."
+            },
+            {
+              "id": "p4_g3_2",
+              "sentence_id": "s12",
+              "prompt": "In fact, I'm hoping to ___ ___ my own handbag ___ soon and ask her ___ weave it for me.",
+              "cues": [],
+              "answers": [
+                "sketch",
+                "out",
+                "design",
+                "to"
+              ],
+              "full_sentence": "In fact, I'm hoping to sketch out my own handbag design soon and ask her to weave it for me."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword prompts to speak or write the complete original sentence naturally.",
+          "items": [
+            {
+              "id": "p4_r1",
+              "sentence_id": "s11",
+              "cues": [
+                "honestly",
+                "handmade things",
+                "much more than",
+                "mass-produced products",
+                "especially"
+              ],
+              "answer": "Honestly, I love handmade things much more than mass-produced products, especially when my mom makes them."
+            },
+            {
+              "id": "p4_r2",
+              "sentence_id": "s12",
+              "cues": [
+                "in fact",
+                "hoping to sketch out",
+                "handbag design",
+                "ask her to weave"
+              ],
+              "answer": "In fact, I'm hoping to sketch out my own handbag design soon and ask her to weave it for me."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify the grammatical mistake in each sentence and rewrite it accurately.",
+      "items": [
+        {
+          "id": "ec1",
+          "part_ref": "part_1",
+          "flawed": "She's incredibly good in making things by hand.",
+          "corrected": "She's incredibly good at making things by hand.",
+          "focus": "Preposition after 'good'"
+        },
+        {
+          "id": "ec2",
+          "part_ref": "part_1",
+          "flawed": "The traditional weaving has passed down through generations in my hometown.",
+          "corrected": "The traditional weaving has been passed down through generations in my hometown.",
+          "focus": "Passive voice with 'be passed down'"
+        },
+        {
+          "id": "ec3",
+          "part_ref": "part_1",
+          "flawed": "We harvest it when it reach the right height and maturity.",
+          "corrected": "We harvest it when it reaches the right height and maturity.",
+          "focus": "Third-person singular verb agreement"
+        },
+        {
+          "id": "ec4",
+          "part_ref": "part_1",
+          "flawed": "She dyes the grass strands before weave them into everyday items.",
+          "corrected": "She dyes the grass strands before weaving them into everyday items.",
+          "focus": "Gerund after preposition 'before'"
+        },
+        {
+          "id": "ec5",
+          "part_ref": "part_1",
+          "flawed": "She can weaves everything from sleeping mats to storage baskets.",
+          "corrected": "She can weave everything from sleeping mats to storage baskets.",
+          "focus": "Bare infinitive after modal 'can'"
+        },
+        {
+          "id": "ec6",
+          "part_ref": "part_2",
+          "flawed": "What stand out about her is how hardworking she is.",
+          "corrected": "What stands out about her is how hardworking she is.",
+          "focus": "Singular verb after 'what' clause"
+        },
+        {
+          "id": "ec7",
+          "part_ref": "part_2",
+          "flawed": "My mom is the one which handles every stage of the process.",
+          "corrected": "My mom is the one who handles every stage of the process.",
+          "focus": "Relative pronoun for a person"
+        },
+        {
+          "id": "ec8",
+          "part_ref": "part_2",
+          "flawed": "From growing the grass to turn it into finished products takes patience.",
+          "corrected": "From growing the grass to turning it into finished products takes patience.",
+          "focus": "Parallel gerund structure in 'from... to...'"
+        },
+        {
+          "id": "ec9",
+          "part_ref": "part_2",
+          "flawed": "Weaving the strands evenly take an unbelievable amount of patience.",
+          "corrected": "Weaving the strands evenly takes an unbelievable amount of patience.",
+          "focus": "Singular verb after gerund subject"
+        },
+        {
+          "id": "ec10",
+          "part_ref": "part_3",
+          "flawed": "She hates to letting things go to waste around the house.",
+          "corrected": "She hates letting things go to waste around the house.",
+          "focus": "Avoid mixing 'to' with gerund '-ing'"
+        },
+        {
+          "id": "ec11",
+          "part_ref": "part_3",
+          "flawed": "Instead of throw away leftover cardboard, she repurposes it.",
+          "corrected": "Instead of throwing away leftover cardboard, she repurposes it.",
+          "focus": "Gerund after 'instead of'"
+        },
+        {
+          "id": "ec12",
+          "part_ref": "part_4",
+          "flawed": "I love handmade things much more then mass-produced products.",
+          "corrected": "I love handmade things much more than mass-produced products.",
+          "focus": "Comparative conjunction 'than' vs. 'then'"
+        },
+        {
+          "id": "ec13",
+          "part_ref": "part_4",
+          "flawed": "I'm hoping sketch out my own handbag design soon.",
+          "corrected": "I'm hoping to sketch out my own handbag design soon.",
+          "focus": "Infinitive 'to' after 'hope'"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each target frame from Card 09 to answer three different verified IELTS Speaking questions across Parts 1, 2, and 3.",
+      "items": [
+        {
+          "id": "ct1",
+          "part_ref": "part_1",
+          "target_frame": "passed down through generations",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C112",
+              "ielts_question": "Describe a traditional product made in your country that you like",
+              "context": "Traditional Vietnamese product",
+              "prompt": "Use the frame to explain why a traditional craft carries cultural value.",
+              "sample_response": "Conical hats are especially meaningful because the weaving skills have been passed down through generations in rural villages."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "ielts_question": "Describe a useful skill you learned from an older person or as a child",
+              "context": "Skill learned from an older person",
+              "prompt": "Use the frame to describe a family skill you inherited.",
+              "sample_response": "Cooking our regional broth feels special because the recipe was passed down through generations in my family."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0006",
+              "ielts_question": "Do you think artistically talented people have a duty to contribute to society?",
+              "context": "Role of artists in society",
+              "prompt": "Use the frame to argue how artists preserve heritage.",
+              "sample_response": "Artistically talented people help keep traditions alive by protecting techniques passed down through generations."
+            }
+          ]
+        },
+        {
+          "id": "ct2",
+          "part_ref": "part_1",
+          "target_frame": "weave everything from X to Y",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C112",
+              "ielts_question": "Describe a traditional product made in your country that you like",
+              "context": "Range of woven goods",
+              "prompt": "Use the frame to show versatility in a traditional craft.",
+              "sample_response": "Local artisans can weave everything from lightweight summer mats to heavy-duty storage baskets."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0045",
+              "ielts_question": "What things make your home pleasant to live in? (Why?)",
+              "context": "Making a home pleasant",
+              "prompt": "Use the frame to mention handcrafted items that decorate a room.",
+              "sample_response": "My mom can weave everything from small tabletop coasters to tall laundry baskets that warm up our living room."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C108",
+              "ielts_question": "Describe a person who is good at making things by hand",
+              "context": "Person good at making things",
+              "prompt": "Use the frame to highlight the breadth of a maker's skill.",
+              "sample_response": "Using dried sedge grass, she can weave everything from simple conical hats to sturdy everyday handbags."
+            }
+          ]
+        },
+        {
+          "id": "ct3",
+          "part_ref": "part_2",
+          "target_frame": "What stands out about [person] is how [adj] and [adj]...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C108",
+              "ielts_question": "Describe a person who is good at making things by hand",
+              "context": "Admiring a craftsperson",
+              "prompt": "Use the frame to spotlight two qualities of a skilled maker.",
+              "sample_response": "What stands out about my mom is how hardworking and patient she is throughout the entire weaving process."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "ielts_question": "Describe a useful skill you learned from an older person or as a child",
+              "context": "Older mentor figure",
+              "prompt": "Use the frame to praise the person who taught you a skill.",
+              "sample_response": "What stands out about my grandmother is how calm and encouraging she is whenever I make a mistake."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0006",
+              "ielts_question": "Do you think artistically talented people have a duty to contribute to society?",
+              "context": "Evaluating talented artists",
+              "prompt": "Use the frame to highlight what makes great artists memorable.",
+              "sample_response": "What stands out about truly committed artists is how observant and persistent they are in refining their craft."
+            }
+          ]
+        },
+        {
+          "id": "ct4",
+          "part_ref": "part_2",
+          "target_frame": "handles every stage, from X to Y",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C112",
+              "ielts_question": "Describe a traditional product made in your country that you like",
+              "context": "Full production process",
+              "prompt": "Use the frame to show end-to-end craftsmanship.",
+              "sample_response": "In our village, each family handles every stage, from harvesting the grass to polishing the finished baskets."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C129",
+              "ielts_question": "Describe a photo you took that makes you happy or proud",
+              "context": "Meaningful photo memory",
+              "prompt": "Use the frame to describe photographing a maker at work.",
+              "sample_response": "I took a photo of my mom because she handles every stage, from drying the strands to finishing the last stitch."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0011",
+              "ielts_question": "How do artists acquire inspiration?",
+              "context": "How artists find inspiration",
+              "prompt": "Use the frame to link hands-on work with creativity.",
+              "sample_response": "When creators handle every stage, from sketching rough ideas to shaping raw materials, fresh inspiration comes naturally."
+            }
+          ]
+        },
+        {
+          "id": "ct5",
+          "part_ref": "part_2",
+          "target_frame": "takes an unbelievable amount of patience and [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "ielts_question": "Describe a useful skill you learned from an older person or as a child",
+              "context": "Learning a difficult skill",
+              "prompt": "Use the frame to describe why a skill was hard to master.",
+              "sample_response": "Mastering traditional stitching takes an unbelievable amount of patience and steady concentration."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0025",
+              "ielts_question": "Do you think reading stories needs more imagination or watching cartoons?",
+              "context": "Reading vs. cartoons",
+              "prompt": "Use the frame to compare effort in creative storytelling.",
+              "sample_response": "Illustrating a story by hand takes an unbelievable amount of patience and imagination."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C108",
+              "ielts_question": "Describe a person who is good at making things by hand",
+              "context": "Manual craftsmanship",
+              "prompt": "Use the frame to emphasize the difficulty of weaving.",
+              "sample_response": "Keeping every grass strand tight and even takes an unbelievable amount of patience and manual dexterity."
+            }
+          ]
+        },
+        {
+          "id": "ct6",
+          "part_ref": "part_3",
+          "target_frame": "hates letting things go to waste",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0045",
+              "ielts_question": "What things make your home pleasant to live in? (Why?)",
+              "context": "Pleasant home habits",
+              "prompt": "Use the frame to explain how your home stays resourceful.",
+              "sample_response": "My mom hates letting things go to waste, so even old glass jars become neat kitchen containers."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C049",
+              "ielts_question": "Describe an ideal house or apartment you would like to live in",
+              "context": "Ideal home values",
+              "prompt": "Use the frame to connect sustainability with your ideal home.",
+              "sample_response": "I want an eco-friendly apartment because my family hates letting things go to waste."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "ielts_question": "Describe a useful skill you learned from an older person or as a child",
+              "context": "Practical lesson from elders",
+              "prompt": "Use the frame to describe a mindset you learned.",
+              "sample_response": "My mom hates letting things go to waste, and that habit taught me to repair things instead of replacing them."
+            }
+          ]
+        },
+        {
+          "id": "ct7",
+          "part_ref": "part_3",
+          "target_frame": "instead of throwing away X, [subject] repurposes them into Y",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0046",
+              "ielts_question": "What makes your home more comfortable?",
+              "context": "Making a home comfortable",
+              "prompt": "Use the frame to give a DIY home example.",
+              "sample_response": "Instead of throwing away spare fabric scraps, my mom repurposes them into soft cushion covers."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C049",
+              "ielts_question": "Describe an ideal house or apartment you would like to live in",
+              "context": "Decorating a dream apartment",
+              "prompt": "Use the frame to describe creative interior design.",
+              "sample_response": "Instead of throwing away wooden crates, I would repurpose them into rustic bookshelves."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0026",
+              "ielts_question": "Are advertisements more creative nowadays?",
+              "context": "Creative advertising ideas",
+              "prompt": "Use the frame to talk about inventive use of materials.",
+              "sample_response": "Instead of throwing away old billboards, some brands repurpose them into eye-catching tote bags as a campaign."
+            }
+          ]
+        },
+        {
+          "id": "ct8",
+          "part_ref": "part_3",
+          "target_frame": "our home always feels tidy and welcoming",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0032",
+              "ielts_question": "What part of your home do you like the most?",
+              "context": "Favorite part of your home",
+              "prompt": "Use the frame to describe the atmosphere of your favorite room.",
+              "sample_response": "I love our living room best because it always feels tidy and welcoming thanks to my mom's handmade organizers."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0045",
+              "ielts_question": "What things make your home pleasant to live in? (Why?)",
+              "context": "What makes a home pleasant",
+              "prompt": "Use the frame to summarize why your house is enjoyable.",
+              "sample_response": "Natural light and smart storage mean our home always feels tidy and welcoming."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0046",
+              "ielts_question": "What makes your home more comfortable?",
+              "context": "Comfort at home",
+              "prompt": "Use the frame to explain what creates everyday comfort.",
+              "sample_response": "When everything has a proper place, a home always feels tidy and welcoming after a long day."
+            }
+          ]
+        },
+        {
+          "id": "ct9",
+          "part_ref": "part_4",
+          "target_frame": "love handmade things much more than mass-produced products",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C112",
+              "ielts_question": "Describe a traditional product made in your country that you like",
+              "context": "Why you like a traditional item",
+              "prompt": "Use the frame to contrast local craft with factory goods.",
+              "sample_response": "I love handmade things much more than mass-produced products because every woven basket carries a personal story."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C129",
+              "ielts_question": "Describe a photo you took that makes you happy or proud",
+              "context": "Happy photo of a craft",
+              "prompt": "Use the frame to explain why you photographed a homemade item.",
+              "sample_response": "I took that picture because I love handmade things much more than mass-produced products."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0026",
+              "ielts_question": "Are advertisements more creative nowadays?",
+              "context": "Originality in modern ads",
+              "prompt": "Use the frame to compare authentic craft with generic output.",
+              "sample_response": "Viewers often appreciate handmade things much more than mass-produced products because authentic work feels memorable."
+            }
+          ]
+        },
+        {
+          "id": "ct10",
+          "part_ref": "part_4",
+          "target_frame": "hoping to sketch out my own [noun] design soon",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C049",
+              "ielts_question": "Describe an ideal house or apartment you would like to live in",
+              "context": "Planning a dream living space",
+              "prompt": "Use the frame to describe a creative personal project.",
+              "sample_response": "I'm hoping to sketch out my own living room layout soon so every corner feels cozy and practical."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0011",
+              "ielts_question": "How do artists acquire inspiration?",
+              "context": "Where inspiration leads",
+              "prompt": "Use the frame to talk about turning inspiration into action.",
+              "sample_response": "After visiting a local workshop, I'm hoping to sketch out my own handbag design soon."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0025",
+              "ielts_question": "Do you think reading stories needs more imagination or watching cartoons?",
+              "context": "Imagination in creative tasks",
+              "prompt": "Use the frame to describe an active creative habit.",
+              "sample_response": "I'm hoping to sketch out my own storybook cover design soon to put my imagination to work."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a fluent 2-minute talk using the cue card and outline, then compare with the full model answer.",
+      "items": [
+        {
+          "id": "sp1",
+          "question": "Describe a person who is good at making things by hand",
+          "cue_points": [
+            "Who this person is",
+            "What he/she makes",
+            "What materials or technologies he/she uses",
+            "And why you think this person is good at making things by hand"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Traditional Weaving Process",
+              "goal": "Introduce your mom's weaving heritage, Lepironia sedge, preparation steps, and finished goods.",
+              "keywords": [
+                "making things by hand",
+                "passed down",
+                "Lepironia",
+                "harvest",
+                "dye strands",
+                "sturdy handbags"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Hard Work & Manual Skill",
+              "goal": "Highlight her effort across every stage and the patience and dexterity needed.",
+              "keywords": [
+                "stands out",
+                "labor-intensive",
+                "handles every stage",
+                "finished products",
+                "manual dexterity"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Resourcefulness at Home",
+              "goal": "Show how she repurposes leftover materials so the home feels tidy and welcoming.",
+              "keywords": [
+                "resourceful",
+                "go to waste",
+                "leftover cardboard",
+                "repurposes",
+                "methodical and handy"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Why Handmade Matters",
+              "goal": "Contrast handmade with mass-produced items and mention your future design plan.",
+              "keywords": [
+                "handmade things",
+                "mass-produced",
+                "sketch out",
+                "handbag design"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0032",
+              "text": "What part of your home do you like the most?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0045",
+              "text": "What things make your home pleasant to live in? (Why?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0046",
+              "text": "What makes your home more comfortable?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C108",
+              "text": "Describe a person who is good at making things by hand"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C112",
+              "text": "Describe a traditional product made in your country that you like"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "text": "Describe a useful skill you learned from an older person or as a child"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C049",
+              "text": "Describe an ideal house or apartment you would like to live in"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C129",
+              "text": "Describe a photo you took that makes you happy or proud"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0006",
+              "text": "Do you think artistically talented people have a duty to contribute to society?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0011",
+              "text": "How do artists acquire inspiration?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0025",
+              "text": "Do you think reading stories needs more imagination or watching cartoons?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0026",
+              "text": "Are advertisements more creative nowadays?"
+            }
+          ],
+          "target_phrases": [
+            "making things by hand",
+            "passed down through generations",
+            "dye the grass strands",
+            "labor-intensive",
+            "handles every stage",
+            "manual dexterity",
+            "resourceful and creative",
+            "go to waste",
+            "repurposes them into",
+            "methodical and handy",
+            "mass-produced products",
+            "sketch out my own handbag design"
+          ],
+          "model_answer": "When I read this prompt, the first person who came to mind was my mother. She's incredibly good at making things by hand, and I think that's partly because of the traditional weaving that's been passed down through generations in my hometown.\n\nAlongside our rice fields, my family grows a type of tall sedge called Lepironia. We harvest it when it reaches the right height and maturity, then dry it in the sun, split it, flatten it, and dye the grass strands before weaving them into all kinds of everyday items. My mom is a master at this. She can weave everything from sleeping mats and conical hats to sturdy handbags and storage baskets.\n\nWhat stands out about her is how hardworking and skilled she is throughout the entire process. As you can imagine, it's incredibly labor-intensive, and my mom is the one who handles every stage, from growing the grass to turning it into beautiful, finished products. Weaving the strands evenly takes an unbelievable amount of patience and manual dexterity.\n\nBeyond traditional weaving, she's also really resourceful and creative around the house. She hates letting things go to waste, so instead of throwing away leftover cardboard or spare household materials, she repurposes them into neat little organizers or decorative holders. Because she's so methodical and handy, our home always feels tidy and welcoming.\n\nHonestly, I love handmade things much more than mass-produced products, especially when my mom makes them. In fact, I'm hoping to sketch out my own handbag design soon and ask her to weave it for me."
+        }
+      ]
+    }
+  ]
+}

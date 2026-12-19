@@ -13,7 +13,7 @@ import { useLearner } from '../../context/LearnerContext';
 import type { AttemptKind } from '../../data/learnerDb';
 import { playCorrect } from '../../utils/soundEngine';
 import { SpeakButton } from '../SpeakButton';
-import { DictateButton } from '../DictateButton';
+import { DictateButton, stopAllDictation } from '../DictateButton';
 
 interface SentenceEditorProps {
   itemId: string;
@@ -32,6 +32,10 @@ interface SentenceEditorProps {
   answerKind?: string;
   criteria?: string[];
   referenceIllustration?: string;
+  /** When true (in Review), always start blank & unrevealed so Mandy tests herself fresh */
+  freshReviewMode?: boolean;
+  /** Optional quiet badge showing previous self-rating (e.g., "Last time: Close") without showing past text */
+  lastStatusHint?: string;
   onRated?: (correct: boolean) => void;
 }
 
@@ -52,6 +56,8 @@ export function SentenceEditor({
   answerKind,
   criteria,
   referenceIllustration,
+  freshReviewMode = false,
+  lastStatusHint,
   onRated,
 }: SentenceEditorProps) {
   const {
@@ -66,12 +72,14 @@ export function SentenceEditor({
   } = useLearner();
   const savedAttempt = snapshot.attempts[itemId];
 
-  const [draft, setDraft] = useState(() => savedAttempt?.answer ?? '');
+  const [draft, setDraft] = useState(() => (freshReviewMode ? '' : savedAttempt?.answer ?? ''));
   const [interim, setInterim] = useState('');
-  const [cueRevealed, setCueRevealed] = useState(() => !hideCueByDefault || Boolean(savedAttempt));
-  const [revealed, setRevealed] = useState(() => Boolean(savedAttempt));
+  const [cueRevealed, setCueRevealed] = useState(
+    () => !hideCueByDefault || (!freshReviewMode && Boolean(savedAttempt))
+  );
+  const [revealed, setRevealed] = useState(() => (!freshReviewMode && Boolean(savedAttempt)));
   const [rated, setRated] = useState<'correct' | 'close' | 'revisit' | null>(() => {
-    if (!savedAttempt) return null;
+    if (freshReviewMode || !savedAttempt) return null;
     if (savedAttempt.rating) return savedAttempt.rating;
     return null;
   });
@@ -80,9 +88,10 @@ export function SentenceEditor({
   const isCriteriaMode = answerKind === 'criteria_with_prior_form_illustration';
 
   const handleReveal = async () => {
+    stopAllDictation();
     setRevealed(true);
     // Persist typed draft immediately without setting `rating` until explicitly self-rated
-    if (!savedAttempt && draft.trim()) {
+    if (!freshReviewMode && !savedAttempt && draft.trim()) {
       await logAttempt({
         itemId,
         kind,
@@ -96,7 +105,8 @@ export function SentenceEditor({
   };
 
   const handleReset = async () => {
-    await clearAttempts([itemId]);
+    stopAllDictation();
+    if (!freshReviewMode) await clearAttempts([itemId]);
     setDraft('');
     setInterim('');
     setCueRevealed(!hideCueByDefault);
@@ -105,6 +115,7 @@ export function SentenceEditor({
   };
 
   const handleRate = async (rating: 'correct' | 'close' | 'revisit') => {
+    stopAllDictation();
     setRated(rating);
     const isRight = rating !== 'revisit';
     const isAssisted = rating === 'close' || (hideCueByDefault && cueRevealed);
@@ -136,6 +147,7 @@ export function SentenceEditor({
   };
 
   const handleSaveToPortfolio = async () => {
+    stopAllDictation();
     if (!draft.trim()) return;
     await upsertPortfolio({
       id: `rewrite:${itemId}`,
@@ -172,6 +184,7 @@ export function SentenceEditor({
         <div className="row" style={{ flexWrap: 'wrap' }}>
           {eyebrow && <span className="eyebrow">{eyebrow}</span>}
           {badgeText && <span className="pill pill-blue">{badgeText}</span>}
+          {lastStatusHint && <span className="pill pill-peach">{lastStatusHint}</span>}
           {hideCueByDefault && !cueRevealed && (
             <span className="pill pill-peach">Uncued</span>
           )}

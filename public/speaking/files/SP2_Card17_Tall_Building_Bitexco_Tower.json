@@ -1,0 +1,2111 @@
+{
+  "card_id": "sp2_card17_tall_building_bitexco",
+  "card_number": 17,
+  "part": "Speaking Part 2",
+  "category": "Places",
+  "prompt": "Describe a tall building that you like",
+  "subject": "Bitexco Financial Tower",
+  "cue_points": [
+    "Where this building is and when you first saw it",
+    "What it looks like on the outside",
+    "What the building is used for",
+    "And explain why you like it so much"
+  ],
+  "source_question_bank_id": "C055",
+  "word_count": 292,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 24,
+    "core_sentences": 14,
+    "gap_fill_items_total": 42,
+    "pass1_total_blanks": 59,
+    "pass2_total_blanks": 131,
+    "pass3_total_blanks": 205,
+    "reconstruction_items": 14,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 13
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "First Sighting and Immediate Impression",
+      "summary": "Introduce when and where you first saw Bitexco and describe your immediate awe and strange sense of familiarity.",
+      "sentence_ids": [
+        "S1",
+        "S2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural English phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p1_m1",
+              "round": 1,
+              "type": "phrase",
+              "phrase": "in person",
+              "meaning": "directly and physically, not through photos or screens"
+            },
+            {
+              "id": "p1_m2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "blow someone away",
+              "meaning": "to impress or amaze someone extremely strongly"
+            },
+            {
+              "id": "p1_m3",
+              "round": 1,
+              "type": "time_marker",
+              "phrase": "right before",
+              "meaning": "immediately prior to an event or milestone"
+            },
+            {
+              "id": "p1_m4",
+              "round": 2,
+              "type": "discourse_marker",
+              "phrase": "funny enough",
+              "meaning": "surprisingly or oddly, introducing an amusing observation"
+            },
+            {
+              "id": "p1_m5",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "lay eyes on",
+              "meaning": "to see someone or something for the first time"
+            },
+            {
+              "id": "p1_m6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "a sense of familiarity",
+              "meaning": "a feeling that something seems known or recognizable"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words (prepositions, articles, pronouns, auxiliaries, and verb forms) to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p1_g1_1",
+              "sentence_id": "S1",
+              "prompt": "I first ___ it ___ person back ___ 2023, right ___ I started college, and it completely ___ me away.",
+              "cues": [],
+              "answers": [
+                "saw",
+                "in",
+                "in",
+                "before",
+                "blew"
+              ],
+              "full_sentence": "I first saw it in person back in 2023, right before I started college, and it completely blew me away."
+            },
+            {
+              "id": "p1_g1_2",
+              "sentence_id": "S2",
+              "prompt": "Funny enough, ___ I first ___ eyes ___ it, I ___ this weird sense ___ familiarity.",
+              "cues": [],
+              "answers": [
+                "when",
+                "laid",
+                "on",
+                "got",
+                "of"
+              ],
+              "full_sentence": "Funny enough, when I first laid eyes on it, I got this weird sense of familiarity."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammatical clues to rebuild the key collocations, phrases, and grammar forms.",
+          "items": [
+            {
+              "id": "p1_g2_1",
+              "sentence_id": "S1",
+              "prompt": "I ___ saw it ___ ___ ___ in 2023, ___ ___ I ___ college, and it completely ___ me ___.",
+              "cues": [
+                "adv: initially",
+                "prep: physical presence",
+                "physically present",
+                "adv: earlier in time",
+                "adv: immediately",
+                "conj: earlier than",
+                "past tense: began",
+                "past: amazed strongly",
+                "adv: off / out of mind"
+              ],
+              "answers": [
+                "first",
+                "in",
+                "person",
+                "back",
+                "right",
+                "before",
+                "started",
+                "blew",
+                "away"
+              ],
+              "full_sentence": "I first saw it in person back in 2023, right before I started college, and it completely blew me away."
+            },
+            {
+              "id": "p1_g2_2",
+              "sentence_id": "S2",
+              "prompt": "___ ___, when I ___ ___ ___ ___ it, I got this ___ ___ ___ ___.",
+              "cues": [
+                "adj: amusingly / oddly",
+                "adv: quite / sufficiently",
+                "adv: initially",
+                "past: placed (idiom verb)",
+                "plural noun: organs of sight",
+                "prep: directed at",
+                "adj: strange / unusual",
+                "noun: feeling",
+                "prep: linking noun phrase",
+                "noun: being recognizable"
+              ],
+              "answers": [
+                "Funny",
+                "enough",
+                "first",
+                "laid",
+                "eyes",
+                "on",
+                "weird",
+                "sense",
+                "of",
+                "familiarity"
+              ],
+              "full_sentence": "Funny enough, when I first laid eyes on it, I got this weird sense of familiarity."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory without cues, focusing on exact phrasing, word forms, and natural spoken flow.",
+          "items": [
+            {
+              "id": "p1_g3_1",
+              "sentence_id": "S1",
+              "prompt": "I ___ ___ it ___ ___ ___ ___ 2023, ___ ___ I ___ ___, and it ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "first",
+                "saw",
+                "in",
+                "person",
+                "back",
+                "in",
+                "right",
+                "before",
+                "started",
+                "college",
+                "completely",
+                "blew",
+                "me",
+                "away"
+              ],
+              "full_sentence": "I first saw it in person back in 2023, right before I started college, and it completely blew me away."
+            },
+            {
+              "id": "p1_g3_2",
+              "sentence_id": "S2",
+              "prompt": "___ ___, ___ I ___ ___ ___ ___ it, I ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Funny",
+                "enough",
+                "when",
+                "first",
+                "laid",
+                "eyes",
+                "on",
+                "got",
+                "this",
+                "weird",
+                "sense",
+                "of",
+                "familiarity"
+              ],
+              "full_sentence": "Funny enough, when I first laid eyes on it, I got this weird sense of familiarity."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the full spoken sentence using only the ordered content cues.",
+          "items": [
+            {
+              "id": "p1_rc_1",
+              "sentence_id": "S1",
+              "cues": [
+                "first saw",
+                "in person / 2023",
+                "right before / college",
+                "completely blew away"
+              ],
+              "answer": "I first saw it in person back in 2023, right before I started college, and it completely blew me away."
+            },
+            {
+              "id": "p1_rc_2",
+              "sentence_id": "S2",
+              "cues": [
+                "funny enough",
+                "first laid eyes",
+                "weird sense",
+                "familiarity"
+              ],
+              "answer": "Funny enough, when I first laid eyes on it, I got this weird sense of familiarity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "The Superhero Resemblance",
+      "summary": "Explain why the building felt familiar, moving from humorous plant comparisons to the sudden Stark Tower realization.",
+      "sentence_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural English phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p2_m1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "put my finger on",
+              "meaning": "to identify or explain an exact reason clearly"
+            },
+            {
+              "id": "p2_m2",
+              "round": 1,
+              "type": "vocabulary",
+              "phrase": "recognizable",
+              "meaning": "easy to identify because of distinct or known features"
+            },
+            {
+              "id": "p2_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "curved shape",
+              "meaning": "a smoothly bent outline rather than straight flat edges"
+            },
+            {
+              "id": "p2_m4",
+              "round": 2,
+              "type": "verb",
+              "phrase": "it finally clicked",
+              "meaning": "the realization or connection suddenly became clear"
+            },
+            {
+              "id": "p2_m5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "almost identical to",
+              "meaning": "nearly the exact same as something else"
+            },
+            {
+              "id": "p2_m6",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "stick with someone",
+              "meaning": "to stay clearly in a person's memory for a long time"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words (prepositions, articles, pronouns, auxiliaries, and verb forms) to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p2_g1_1",
+              "sentence_id": "S3",
+              "prompt": "___ first I couldn't quite put ___ finger ___ why it ___ so recognizable, and I even joked ___ the curved shape looked a little like a giant stalk ___ cilantro or a bamboo shoot.",
+              "cues": [],
+              "answers": [
+                "At",
+                "my",
+                "on",
+                "looked",
+                "that",
+                "of"
+              ],
+              "full_sentence": "At first I couldn't quite put my finger on why it looked so recognizable, and I even joked that the curved shape looked a little like a giant stalk of cilantro or a bamboo shoot."
+            },
+            {
+              "id": "p2_g1_2",
+              "sentence_id": "S4",
+              "prompt": "Then it finally ___: it ___ almost identical ___ Tony Stark's tower ___ Marvel's Iron Man movies.",
+              "cues": [],
+              "answers": [
+                "clicked",
+                "looks",
+                "to",
+                "from"
+              ],
+              "full_sentence": "Then it finally clicked: it looks almost identical to Tony Stark's tower from Marvel's Iron Man movies."
+            },
+            {
+              "id": "p2_g1_3",
+              "sentence_id": "S5",
+              "prompt": "That superhero resemblance ___ honestly ___ main reason this building ___ ___ me so vividly.",
+              "cues": [],
+              "answers": [
+                "is",
+                "the",
+                "stuck",
+                "with"
+              ],
+              "full_sentence": "That superhero resemblance is honestly the main reason this building stuck with me so vividly."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammatical clues to rebuild the key collocations, phrases, and grammar forms.",
+          "items": [
+            {
+              "id": "p2_g2_1",
+              "sentence_id": "S3",
+              "prompt": "At first I ___ quite ___ my ___ ___ why it looked so ___, and I even ___ that the ___ ___ looked a little ___ a giant ___ of cilantro or a bamboo ___.",
+              "cues": [
+                "modal neg: was unable to",
+                "idiom verb: place",
+                "noun: digit on hand",
+                "prep: touching",
+                "adj: easy to identify",
+                "past: made a funny remark",
+                "adj: smoothly bent",
+                "noun: outline / form",
+                "prep: similar to",
+                "noun: main plant stem",
+                "noun: young sprouting stem"
+              ],
+              "answers": [
+                "couldn't",
+                "put",
+                "finger",
+                "on",
+                "recognizable",
+                "joked",
+                "curved",
+                "shape",
+                "like",
+                "stalk",
+                "shoot"
+              ],
+              "full_sentence": "At first I couldn't quite put my finger on why it looked so recognizable, and I even joked that the curved shape looked a little like a giant stalk of cilantro or a bamboo shoot."
+            },
+            {
+              "id": "p2_g2_2",
+              "sentence_id": "S4",
+              "prompt": "Then it ___ ___: it looks ___ ___ ___ Tony Stark's ___ ___ Marvel's Iron Man ___.",
+              "cues": [
+                "adv: at last",
+                "past: suddenly made sense",
+                "adv: nearly",
+                "adj: exactly the same",
+                "prep: compared with",
+                "noun: tall building",
+                "prep: originating in",
+                "plural noun: films"
+              ],
+              "answers": [
+                "finally",
+                "clicked",
+                "almost",
+                "identical",
+                "to",
+                "tower",
+                "from",
+                "movies"
+              ],
+              "full_sentence": "Then it finally clicked: it looks almost identical to Tony Stark's tower from Marvel's Iron Man movies."
+            },
+            {
+              "id": "p2_g2_3",
+              "sentence_id": "S5",
+              "prompt": "That ___ ___ is ___ the ___ ___ this building ___ ___ me so ___.",
+              "cues": [
+                "noun: comic-book champion",
+                "noun: strong likeness",
+                "adv: truthfully / genuinely",
+                "adj: primary / chief",
+                "noun: cause / explanation",
+                "past: stayed in memory",
+                "prep: alongside / inside",
+                "adv: brightly / clearly"
+              ],
+              "answers": [
+                "superhero",
+                "resemblance",
+                "honestly",
+                "main",
+                "reason",
+                "stuck",
+                "with",
+                "vividly"
+              ],
+              "full_sentence": "That superhero resemblance is honestly the main reason this building stuck with me so vividly."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory without cues, focusing on exact phrasing, word forms, and natural spoken flow.",
+          "items": [
+            {
+              "id": "p2_g3_1",
+              "sentence_id": "S3",
+              "prompt": "___ ___ I ___ ___ ___ ___ ___ ___ ___ it ___ ___ ___, and I ___ ___ that the ___ ___ ___ a ___ ___ a ___ ___ of cilantro or a ___ ___.",
+              "cues": [],
+              "answers": [
+                "At",
+                "first",
+                "couldn't",
+                "quite",
+                "put",
+                "my",
+                "finger",
+                "on",
+                "why",
+                "looked",
+                "so",
+                "recognizable",
+                "even",
+                "joked",
+                "curved",
+                "shape",
+                "looked",
+                "little",
+                "like",
+                "giant",
+                "stalk",
+                "bamboo",
+                "shoot"
+              ],
+              "full_sentence": "At first I couldn't quite put my finger on why it looked so recognizable, and I even joked that the curved shape looked a little like a giant stalk of cilantro or a bamboo shoot."
+            },
+            {
+              "id": "p2_g3_2",
+              "sentence_id": "S4",
+              "prompt": "___ it ___ ___: it ___ ___ ___ ___ Tony Stark's ___ ___ Marvel's Iron Man ___.",
+              "cues": [],
+              "answers": [
+                "Then",
+                "finally",
+                "clicked",
+                "looks",
+                "almost",
+                "identical",
+                "to",
+                "tower",
+                "from",
+                "movies"
+              ],
+              "full_sentence": "Then it finally clicked: it looks almost identical to Tony Stark's tower from Marvel's Iron Man movies."
+            },
+            {
+              "id": "p2_g3_3",
+              "sentence_id": "S5",
+              "prompt": "That ___ ___ ___ ___ ___ ___ ___ this ___ ___ ___ me ___ ___.",
+              "cues": [],
+              "answers": [
+                "superhero",
+                "resemblance",
+                "is",
+                "honestly",
+                "the",
+                "main",
+                "reason",
+                "building",
+                "stuck",
+                "with",
+                "so",
+                "vividly"
+              ],
+              "full_sentence": "That superhero resemblance is honestly the main reason this building stuck with me so vividly."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the full spoken sentence using only the ordered content cues.",
+          "items": [
+            {
+              "id": "p2_rc_1",
+              "sentence_id": "S3",
+              "cues": [
+                "at first / couldn't put finger",
+                "looked recognizable",
+                "joked / curved shape",
+                "stalk of cilantro / bamboo shoot"
+              ],
+              "answer": "At first I couldn't quite put my finger on why it looked so recognizable, and I even joked that the curved shape looked a little like a giant stalk of cilantro or a bamboo shoot."
+            },
+            {
+              "id": "p2_rc_2",
+              "sentence_id": "S4",
+              "cues": [
+                "finally clicked",
+                "almost identical",
+                "Tony Stark's tower",
+                "Marvel / Iron Man"
+              ],
+              "answer": "Then it finally clicked: it looks almost identical to Tony Stark's tower from Marvel's Iron Man movies."
+            },
+            {
+              "id": "p2_rc_3",
+              "sentence_id": "S5",
+              "cues": [
+                "superhero resemblance",
+                "honestly / main reason",
+                "stuck with me",
+                "so vividly"
+              ],
+              "answer": "That superhero resemblance is honestly the main reason this building stuck with me so vividly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Exterior Architecture and Interior Uses",
+      "summary": "Describe the curved silhouette, jutting helipad, futuristic sci-fi vibe, and multi-use spaces inside.",
+      "sentence_ids": [
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural English phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p3_m1",
+              "round": 1,
+              "type": "vocabulary",
+              "phrase": "taper toward the top",
+              "meaning": "to become gradually narrower as it rises upward"
+            },
+            {
+              "id": "p3_m2",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "jut out from",
+              "meaning": "to stick outward prominently beyond a main surface"
+            },
+            {
+              "id": "p3_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "sci-fi vibe",
+              "meaning": "a futuristic atmosphere like science-fiction films"
+            },
+            {
+              "id": "p3_m4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "multi-use building",
+              "meaning": "a structure serving several purposes such as offices and retail"
+            },
+            {
+              "id": "p3_m5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "packed with",
+              "meaning": "completely filled with a large variety of things"
+            },
+            {
+              "id": "p3_m6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "panoramic view",
+              "meaning": "a wide, unobstructed view stretching across an entire area"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words (prepositions, articles, pronouns, auxiliaries, and verb forms) to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p3_g1_1",
+              "sentence_id": "S6",
+              "prompt": "Appearance-wise, ___ a super ___ skyscraper.",
+              "cues": [],
+              "answers": [
+                "it's",
+                "unique"
+              ],
+              "full_sentence": "Appearance-wise, it's a super unique skyscraper."
+            },
+            {
+              "id": "p3_g1_2",
+              "sentence_id": "S7",
+              "prompt": "Instead ___ ___ another boring rectangular glass box, it curves ___ tapers ___ the top.",
+              "cues": [],
+              "answers": [
+                "of",
+                "being",
+                "and",
+                "toward"
+              ],
+              "full_sentence": "Instead of being another boring rectangular glass box, it curves and tapers toward the top."
+            },
+            {
+              "id": "p3_g1_3",
+              "sentence_id": "S8",
+              "prompt": "The coolest part is this massive round platform jutting ___ ___ the side ___ two-thirds of the way up, ___ is actually ___ helipad.",
+              "cues": [],
+              "answers": [
+                "out",
+                "from",
+                "about",
+                "which",
+                "a"
+              ],
+              "full_sentence": "The coolest part is this massive round platform jutting out from the side about two-thirds of the way up, which is actually a helipad."
+            },
+            {
+              "id": "p3_g1_4",
+              "sentence_id": "S9",
+              "prompt": "That one feature ___ ___ whole building a total sci-fi vibe, ___ something pulled straight ___ ___ a movie set.",
+              "cues": [],
+              "answers": [
+                "gives",
+                "the",
+                "like",
+                "out",
+                "of"
+              ],
+              "full_sentence": "That one feature gives the whole building a total sci-fi vibe, like something pulled straight out of a movie set."
+            },
+            {
+              "id": "p3_g1_5",
+              "sentence_id": "S10",
+              "prompt": "Inside, it's a multi-use building packed ___ office spaces, shops, and restaurants, plus a sky deck ___ you can get ___ incredible panoramic view ___ the entire city.",
+              "cues": [],
+              "answers": [
+                "with",
+                "where",
+                "an",
+                "of"
+              ],
+              "full_sentence": "Inside, it's a multi-use building packed with office spaces, shops, and restaurants, plus a sky deck where you can get an incredible panoramic view of the entire city."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammatical clues to rebuild the key collocations, phrases, and grammar forms.",
+          "items": [
+            {
+              "id": "p3_g2_1",
+              "sentence_id": "S6",
+              "prompt": "___, it's a ___ ___ ___.",
+              "cues": [
+                "adv: regarding looks",
+                "adv: very / extremely (casual)",
+                "adj: one of a kind",
+                "noun: very tall tower"
+              ],
+              "answers": [
+                "Appearance-wise",
+                "super",
+                "unique",
+                "skyscraper"
+              ],
+              "full_sentence": "Appearance-wise, it's a super unique skyscraper."
+            },
+            {
+              "id": "p3_g2_2",
+              "sentence_id": "S7",
+              "prompt": "___ ___ ___ another ___ ___ glass ___, it ___ and ___ ___ the ___.",
+              "cues": [
+                "adv: rather than",
+                "prep: paired with alternative",
+                "gerund: existing as",
+                "adj: dull / unexciting",
+                "adj: four-sided oblong",
+                "noun: square container",
+                "verb: bends smoothly",
+                "verb: narrows gradually",
+                "prep: in direction of",
+                "noun: highest point"
+              ],
+              "answers": [
+                "Instead",
+                "of",
+                "being",
+                "boring",
+                "rectangular",
+                "box",
+                "curves",
+                "tapers",
+                "toward",
+                "top"
+              ],
+              "full_sentence": "Instead of being another boring rectangular glass box, it curves and tapers toward the top."
+            },
+            {
+              "id": "p3_g2_3",
+              "sentence_id": "S8",
+              "prompt": "The ___ ___ is this ___ ___ ___ ___ ___ from the side about ___ of the way ___, which is ___ a ___.",
+              "cues": [
+                "superlative: most awesome",
+                "noun: section / feature",
+                "adj: huge / enormous",
+                "adj: circular",
+                "noun: flat raised surface",
+                "participle: sticking",
+                "adv: projecting forward",
+                "fraction: 2/3",
+                "adv: higher / skyward",
+                "adv: in reality",
+                "noun: landing zone for choppers"
+              ],
+              "answers": [
+                "coolest",
+                "part",
+                "massive",
+                "round",
+                "platform",
+                "jutting",
+                "out",
+                "two-thirds",
+                "up",
+                "actually",
+                "helipad"
+              ],
+              "full_sentence": "The coolest part is this massive round platform jutting out from the side about two-thirds of the way up, which is actually a helipad."
+            },
+            {
+              "id": "p3_g2_4",
+              "sentence_id": "S9",
+              "prompt": "That one ___ ___ the ___ building a ___ ___ ___, like something ___ ___ ___ ___ a ___ ___.",
+              "cues": [
+                "noun: notable trait",
+                "verb: imparts / lends",
+                "adj: entire",
+                "adj: complete",
+                "adj: futuristic genre",
+                "noun: atmosphere / feel",
+                "participle: taken / drawn",
+                "adv: directly",
+                "adv: away from inside",
+                "prep: from within",
+                "noun: film",
+                "noun: filming stage"
+              ],
+              "answers": [
+                "feature",
+                "gives",
+                "whole",
+                "total",
+                "sci-fi",
+                "vibe",
+                "pulled",
+                "straight",
+                "out",
+                "of",
+                "movie",
+                "set"
+              ],
+              "full_sentence": "That one feature gives the whole building a total sci-fi vibe, like something pulled straight out of a movie set."
+            },
+            {
+              "id": "p3_g2_5",
+              "sentence_id": "S10",
+              "prompt": "Inside, it's a ___ ___ ___ ___ office ___, shops, and restaurants, plus a ___ ___ where you can get an ___ ___ ___ of the ___ city.",
+              "cues": [
+                "adj: serving many functions",
+                "noun: structure",
+                "participle: crowded / full",
+                "prep: containing",
+                "plural noun: areas / rooms",
+                "noun: open air above",
+                "noun: terrace / floor",
+                "adj: amazing / hard to believe",
+                "adj: wide 360-degree",
+                "noun: sight / vista",
+                "adj: whole"
+              ],
+              "answers": [
+                "multi-use",
+                "building",
+                "packed",
+                "with",
+                "spaces",
+                "sky",
+                "deck",
+                "incredible",
+                "panoramic",
+                "view",
+                "entire"
+              ],
+              "full_sentence": "Inside, it's a multi-use building packed with office spaces, shops, and restaurants, plus a sky deck where you can get an incredible panoramic view of the entire city."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory without cues, focusing on exact phrasing, word forms, and natural spoken flow.",
+          "items": [
+            {
+              "id": "p3_g3_1",
+              "sentence_id": "S6",
+              "prompt": "___, ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Appearance-wise",
+                "it's",
+                "a",
+                "super",
+                "unique",
+                "skyscraper"
+              ],
+              "full_sentence": "Appearance-wise, it's a super unique skyscraper."
+            },
+            {
+              "id": "p3_g3_2",
+              "sentence_id": "S7",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___, it ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Instead",
+                "of",
+                "being",
+                "another",
+                "boring",
+                "rectangular",
+                "glass",
+                "box",
+                "curves",
+                "and",
+                "tapers",
+                "toward",
+                "the",
+                "top"
+              ],
+              "full_sentence": "Instead of being another boring rectangular glass box, it curves and tapers toward the top."
+            },
+            {
+              "id": "p3_g3_3",
+              "sentence_id": "S8",
+              "prompt": "The ___ ___ is ___ ___ ___ ___ ___ ___ ___ the ___ ___ ___ ___ the ___ ___, ___ is ___ a ___.",
+              "cues": [],
+              "answers": [
+                "coolest",
+                "part",
+                "this",
+                "massive",
+                "round",
+                "platform",
+                "jutting",
+                "out",
+                "from",
+                "side",
+                "about",
+                "two-thirds",
+                "of",
+                "way",
+                "up",
+                "which",
+                "actually",
+                "helipad"
+              ],
+              "full_sentence": "The coolest part is this massive round platform jutting out from the side about two-thirds of the way up, which is actually a helipad."
+            },
+            {
+              "id": "p3_g3_4",
+              "sentence_id": "S9",
+              "prompt": "That ___ ___ ___ ___ ___ ___ a ___ ___ ___, ___ ___ ___ ___ ___ ___ a ___ ___.",
+              "cues": [],
+              "answers": [
+                "one",
+                "feature",
+                "gives",
+                "the",
+                "whole",
+                "building",
+                "total",
+                "sci-fi",
+                "vibe",
+                "like",
+                "something",
+                "pulled",
+                "straight",
+                "out",
+                "of",
+                "movie",
+                "set"
+              ],
+              "full_sentence": "That one feature gives the whole building a total sci-fi vibe, like something pulled straight out of a movie set."
+            },
+            {
+              "id": "p3_g3_5",
+              "sentence_id": "S10",
+              "prompt": "___, it's a ___ ___ ___ ___ ___ ___, ___, and ___, ___ a ___ ___ ___ you can ___ an ___ ___ ___ of the ___ ___.",
+              "cues": [],
+              "answers": [
+                "Inside",
+                "multi-use",
+                "building",
+                "packed",
+                "with",
+                "office",
+                "spaces",
+                "shops",
+                "restaurants",
+                "plus",
+                "sky",
+                "deck",
+                "where",
+                "get",
+                "incredible",
+                "panoramic",
+                "view",
+                "entire",
+                "city"
+              ],
+              "full_sentence": "Inside, it's a multi-use building packed with office spaces, shops, and restaurants, plus a sky deck where you can get an incredible panoramic view of the entire city."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the full spoken sentence using only the ordered content cues.",
+          "items": [
+            {
+              "id": "p3_rc_1",
+              "sentence_id": "S6",
+              "cues": [
+                "appearance-wise",
+                "super unique",
+                "skyscraper"
+              ],
+              "answer": "Appearance-wise, it's a super unique skyscraper."
+            },
+            {
+              "id": "p3_rc_2",
+              "sentence_id": "S7",
+              "cues": [
+                "instead of / boring",
+                "rectangular glass box",
+                "curves and tapers",
+                "toward the top"
+              ],
+              "answer": "Instead of being another boring rectangular glass box, it curves and tapers toward the top."
+            },
+            {
+              "id": "p3_rc_3",
+              "sentence_id": "S8",
+              "cues": [
+                "coolest part",
+                "massive round platform",
+                "jutting out / two-thirds up",
+                "actually a helipad"
+              ],
+              "answer": "The coolest part is this massive round platform jutting out from the side about two-thirds of the way up, which is actually a helipad."
+            },
+            {
+              "id": "p3_rc_4",
+              "sentence_id": "S9",
+              "cues": [
+                "one feature / whole building",
+                "total sci-fi vibe",
+                "pulled straight out",
+                "movie set"
+              ],
+              "answer": "That one feature gives the whole building a total sci-fi vibe, like something pulled straight out of a movie set."
+            },
+            {
+              "id": "p3_rc_5",
+              "sentence_id": "S10",
+              "cues": [
+                "inside / multi-use building",
+                "packed with offices / shops / restaurants",
+                "sky deck",
+                "incredible panoramic view / entire city"
+              ],
+              "answer": "Inside, it's a multi-use building packed with office spaces, shops, and restaurants, plus a sky deck where you can get an incredible panoramic view of the entire city."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Personality, Online Buzz, and Lasting Appeal",
+      "summary": "Contrast Bitexco with generic high-rises, share the funny online nickname, and close with your wish to revisit.",
+      "sentence_ids": [
+        "S11",
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural English phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p4_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "personality of its own",
+              "meaning": "a distinctive character that sets something apart from others"
+            },
+            {
+              "id": "p4_m2",
+              "round": 1,
+              "type": "vocabulary",
+              "phrase": "modern high-rises",
+              "meaning": "tall contemporary multi-story buildings"
+            },
+            {
+              "id": "p4_m3",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "blend together",
+              "meaning": "to look too similar to tell apart individually"
+            },
+            {
+              "id": "p4_m4",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "crack someone up",
+              "meaning": "to make someone laugh suddenly and hard"
+            },
+            {
+              "id": "p4_m5",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "seeing things",
+              "meaning": "imagining visual details that are not really there"
+            },
+            {
+              "id": "p4_m6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "by coincidence",
+              "meaning": "happening purely by chance without deliberate planning"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words (prepositions, articles, pronouns, auxiliaries, and verb forms) to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p4_g1_1",
+              "sentence_id": "S11",
+              "prompt": "___ I love most ___ Bitexco is ___ it actually has a personality ___ its own.",
+              "cues": [],
+              "answers": [
+                "What",
+                "about",
+                "that",
+                "of"
+              ],
+              "full_sentence": "What I love most about Bitexco is that it actually has a personality of its own."
+            },
+            {
+              "id": "p4_g1_2",
+              "sentence_id": "S12",
+              "prompt": "Vietnam has plenty ___ modern high-rises now, ___ most ___ them blend together.",
+              "cues": [],
+              "answers": [
+                "of",
+                "but",
+                "of"
+              ],
+              "full_sentence": "Vietnam has plenty of modern high-rises now, but most of them blend together."
+            },
+            {
+              "id": "p4_g1_3",
+              "sentence_id": "S13",
+              "prompt": "Later ___, I even saw people online calling it Vietnam's Stark Tower, ___ really cracked ___ up ___ I knew it wasn't just me seeing things.",
+              "cues": [],
+              "answers": [
+                "on",
+                "which",
+                "me",
+                "because"
+              ],
+              "full_sentence": "Later on, I even saw people online calling it Vietnam's Stark Tower, which really cracked me up because I knew it wasn't just me seeing things."
+            },
+            {
+              "id": "p4_g1_4",
+              "sentence_id": "S14",
+              "prompt": "___ the architect did that ___ coincidence ___ not, it's easily the coolest skyscraper ___ ever seen, and I'd love to go back.",
+              "cues": [],
+              "answers": [
+                "Whether",
+                "by",
+                "or",
+                "I've"
+              ],
+              "full_sentence": "Whether the architect did that by coincidence or not, it's easily the coolest skyscraper I've ever seen, and I'd love to go back."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammatical clues to rebuild the key collocations, phrases, and grammar forms.",
+          "items": [
+            {
+              "id": "p4_g2_1",
+              "sentence_id": "S11",
+              "prompt": "What I ___ ___ about Bitexco is that it ___ ___ a ___ ___ ___ ___.",
+              "cues": [
+                "verb: adore / like deeply",
+                "adv: above all",
+                "adv: really / truly",
+                "verb: possesses",
+                "noun: unique character",
+                "prep: belonging to",
+                "det: belonging to it",
+                "adj: belonging uniquely"
+              ],
+              "answers": [
+                "love",
+                "most",
+                "actually",
+                "has",
+                "personality",
+                "of",
+                "its",
+                "own"
+              ],
+              "full_sentence": "What I love most about Bitexco is that it actually has a personality of its own."
+            },
+            {
+              "id": "p4_g2_2",
+              "sentence_id": "S12",
+              "prompt": "Vietnam has ___ ___ ___ ___ now, but ___ of them ___ ___.",
+              "cues": [
+                "quantifier: a great number",
+                "prep: linking quantifier",
+                "adj: contemporary / new",
+                "plural noun: tall towers",
+                "det: the majority",
+                "verb: merge visually",
+                "adv: into one mass"
+              ],
+              "answers": [
+                "plenty",
+                "of",
+                "modern",
+                "high-rises",
+                "most",
+                "blend",
+                "together"
+              ],
+              "full_sentence": "Vietnam has plenty of modern high-rises now, but most of them blend together."
+            },
+            {
+              "id": "p4_g2_3",
+              "sentence_id": "S13",
+              "prompt": "___ ___, I even saw people ___ ___ it Vietnam's Stark Tower, which really ___ ___ ___ because I ___ it wasn't just me ___ ___.",
+              "cues": [
+                "adv: afterward",
+                "adv: continuing in time",
+                "adv: on the internet",
+                "participle: nicknaming",
+                "past: made laugh hard",
+                "obj: myself",
+                "adv: burst out",
+                "past: realized / was certain",
+                "participle: perceiving visually",
+                "plural noun: objects / illusions"
+              ],
+              "answers": [
+                "Later",
+                "on",
+                "online",
+                "calling",
+                "cracked",
+                "me",
+                "up",
+                "knew",
+                "seeing",
+                "things"
+              ],
+              "full_sentence": "Later on, I even saw people online calling it Vietnam's Stark Tower, which really cracked me up because I knew it wasn't just me seeing things."
+            },
+            {
+              "id": "p4_g2_4",
+              "sentence_id": "S14",
+              "prompt": "___ the ___ did that ___ ___ or ___, it's ___ the ___ skyscraper I've ___ ___, and I'd ___ to ___ ___.",
+              "cues": [
+                "conj: regardless if",
+                "noun: building designer",
+                "prep: indicating manner",
+                "noun: pure chance",
+                "adv: otherwise",
+                "adv: without doubt",
+                "superlative: most awesome",
+                "adv: at any time",
+                "past participle: viewed",
+                "verb: deeply enjoy",
+                "verb: return (phrasal)",
+                "adv: again to a place"
+              ],
+              "answers": [
+                "Whether",
+                "architect",
+                "by",
+                "coincidence",
+                "not",
+                "easily",
+                "coolest",
+                "ever",
+                "seen",
+                "love",
+                "go",
+                "back"
+              ],
+              "full_sentence": "Whether the architect did that by coincidence or not, it's easily the coolest skyscraper I've ever seen, and I'd love to go back."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory without cues, focusing on exact phrasing, word forms, and natural spoken flow.",
+          "items": [
+            {
+              "id": "p4_g3_1",
+              "sentence_id": "S11",
+              "prompt": "___ I ___ ___ ___ Bitexco ___ ___ it ___ ___ a ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "What",
+                "love",
+                "most",
+                "about",
+                "is",
+                "that",
+                "actually",
+                "has",
+                "personality",
+                "of",
+                "its",
+                "own"
+              ],
+              "full_sentence": "What I love most about Bitexco is that it actually has a personality of its own."
+            },
+            {
+              "id": "p4_g3_2",
+              "sentence_id": "S12",
+              "prompt": "Vietnam ___ ___ ___ ___ ___ ___, ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "has",
+                "plenty",
+                "of",
+                "modern",
+                "high-rises",
+                "now",
+                "but",
+                "most",
+                "of",
+                "them",
+                "blend",
+                "together"
+              ],
+              "full_sentence": "Vietnam has plenty of modern high-rises now, but most of them blend together."
+            },
+            {
+              "id": "p4_g3_3",
+              "sentence_id": "S13",
+              "prompt": "___ ___, I ___ ___ ___ ___ ___ it Vietnam's Stark Tower, ___ ___ ___ ___ ___ ___ I ___ it ___ ___ me ___ ___.",
+              "cues": [],
+              "answers": [
+                "Later",
+                "on",
+                "even",
+                "saw",
+                "people",
+                "online",
+                "calling",
+                "which",
+                "really",
+                "cracked",
+                "me",
+                "up",
+                "because",
+                "knew",
+                "wasn't",
+                "just",
+                "seeing",
+                "things"
+              ],
+              "full_sentence": "Later on, I even saw people online calling it Vietnam's Stark Tower, which really cracked me up because I knew it wasn't just me seeing things."
+            },
+            {
+              "id": "p4_g3_4",
+              "sentence_id": "S14",
+              "prompt": "___ the ___ ___ that ___ ___ or ___, it's ___ ___ ___ ___ ___ ___ ___, and I'd ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Whether",
+                "architect",
+                "did",
+                "by",
+                "coincidence",
+                "not",
+                "easily",
+                "the",
+                "coolest",
+                "skyscraper",
+                "I've",
+                "ever",
+                "seen",
+                "love",
+                "to",
+                "go",
+                "back"
+              ],
+              "full_sentence": "Whether the architect did that by coincidence or not, it's easily the coolest skyscraper I've ever seen, and I'd love to go back."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the full spoken sentence using only the ordered content cues.",
+          "items": [
+            {
+              "id": "p4_rc_1",
+              "sentence_id": "S11",
+              "cues": [
+                "what I love most",
+                "Bitexco",
+                "actually has",
+                "personality of its own"
+              ],
+              "answer": "What I love most about Bitexco is that it actually has a personality of its own."
+            },
+            {
+              "id": "p4_rc_2",
+              "sentence_id": "S12",
+              "cues": [
+                "Vietnam / plenty of",
+                "modern high-rises",
+                "most of them",
+                "blend together"
+              ],
+              "answer": "Vietnam has plenty of modern high-rises now, but most of them blend together."
+            },
+            {
+              "id": "p4_rc_3",
+              "sentence_id": "S13",
+              "cues": [
+                "later on / people online",
+                "Vietnam's Stark Tower",
+                "really cracked me up",
+                "wasn't just me seeing things"
+              ],
+              "answer": "Later on, I even saw people online calling it Vietnam's Stark Tower, which really cracked me up because I knew it wasn't just me seeing things."
+            },
+            {
+              "id": "p4_rc_4",
+              "sentence_id": "S14",
+              "cues": [
+                "whether / architect",
+                "by coincidence or not",
+                "easily coolest skyscraper",
+                "love to go back"
+              ],
+              "answer": "Whether the architect did that by coincidence or not, it's easily the coolest skyscraper I've ever seen, and I'd love to go back."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify and fix the clear grammatical error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "I first seen it in person back in 2023, right before I start college.",
+          "corrected": "I first saw it in person back in 2023, right before I started college.",
+          "focus": "Past simple verb forms (saw, started) for finished past events"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "When I first lay eyes on it, I get this weird sense of familiar.",
+          "corrected": "When I first laid eyes on it, I got this weird sense of familiarity.",
+          "focus": "Past tense idiom (laid eyes on, got) and noun form (familiarity)"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 1",
+          "flawed": "The view completely blew away me when I walked outside.",
+          "corrected": "The view completely blew me away when I walked outside.",
+          "focus": "Separable phrasal verb with object pronoun placed between verb and particle"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 2",
+          "flawed": "At first I couldn't quite put my finger to why it looked so recognize.",
+          "corrected": "At first I couldn't quite put my finger on why it looked so recognizable.",
+          "focus": "Fixed idiom preposition (on) and adjective form (recognizable)"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "It looks almost identical with Tony Stark's tower from Iron Man.",
+          "corrected": "It looks almost identical to Tony Stark's tower from Iron Man.",
+          "focus": "Fixed adjective preposition collocation (identical to)"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 2",
+          "flawed": "That resemblance is the main reason this building stick with me so vivid.",
+          "corrected": "That resemblance is the main reason this building stuck with me so vividly.",
+          "focus": "Past simple irregular verb (stuck) and adverb form (vividly)"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 3",
+          "flawed": "Instead of be another boring rectangular glass box, it curve and taper toward the top.",
+          "corrected": "Instead of being another boring rectangular glass box, it curves and tapers toward the top.",
+          "focus": "Gerund after preposition (instead of being) and third-person singular -s"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "The coolest part is this massive round platform jutted out from the side.",
+          "corrected": "The coolest part is this massive round platform jutting out from the side.",
+          "focus": "Active present participle (jutting out) for an ongoing physical feature"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 3",
+          "flawed": "That one feature give the whole building a total sci-fi vibe, like pull straight out of a movie set.",
+          "corrected": "That one feature gives the whole building a total sci-fi vibe, like something pulled straight out of a movie set.",
+          "focus": "Third-person singular agreement (gives) and passive participle modifier (something pulled)"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 3",
+          "flawed": "It's a multi-use building packing of offices and a sky deck which you can get panoramic view.",
+          "corrected": "It's a multi-use building packed with office spaces and a sky deck where you can get a panoramic view.",
+          "focus": "Collocation (packed with), relative adverb (where), and indefinite article (a panoramic view)"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 4",
+          "flawed": "Vietnam has plenty of modern high-rises now, but most of them blends together.",
+          "corrected": "Vietnam has plenty of modern high-rises now, but most of them blend together.",
+          "focus": "Plural subject-verb agreement (most of them blend)"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 4",
+          "flawed": "People online called it Stark Tower, what really cracked me up.",
+          "corrected": "People online called it Stark Tower, which really cracked me up.",
+          "focus": "Non-defining relative pronoun (which) referring to the entire preceding clause"
+        },
+        {
+          "id": "ec_13",
+          "part_ref": "Part 4",
+          "flawed": "Whether the architect did that on coincidence or not, it's easily coolest skyscraper I ever seen.",
+          "corrected": "Whether the architect did that by coincidence or not, it's easily the coolest skyscraper I've ever seen.",
+          "focus": "Fixed phrase (by coincidence), superlative article (the coolest), and present perfect (I've ever seen)"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Reuse each target frame across three real IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "in person ... completely blew me away",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0004",
+              "ielts_question": "What is the tallest building in your city?",
+              "context": "Seeing a landmark skyline tower",
+              "prompt": "Describe the first time you saw the tallest building in your city.",
+              "sample_response": "The tallest building here is Landmark 81. Seeing it in person at night completely blew me away because it lights up the whole skyline."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C057",
+              "ielts_question": "Describe an interesting building you saw during a trip",
+              "context": "A travel memory of architecture",
+              "prompt": "Recall an impressive structure you visited while traveling.",
+              "sample_response": "I'd seen photos of the temple online, yet standing right in front of it in person completely blew me away."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0003",
+              "ielts_question": "Is there an old building you'd like to visit in the future? (Why/Why not?)",
+              "context": "A historic building you want to visit",
+              "prompt": "Say why seeing a famous old building physically beats looking at pictures.",
+              "sample_response": "I'd love to visit the Hue Citadel because I know seeing its gates and courtyards in person would completely blow me away."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 1",
+          "target_frame": "when I first laid eyes on it, I got this sense of ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C050",
+              "ielts_question": "Describe an unusual or interesting building you would like to visit",
+              "context": "An unusual museum or gallery",
+              "prompt": "Capture your immediate reaction to an unusual building.",
+              "sample_response": "When I first laid eyes on the Crazy House in Da Lat, I got this weird sense of stepping straight into a fairytale."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "ielts_question": "Describe an interesting or beautiful city you visited and enjoyed",
+              "context": "Arriving in a memorable city",
+              "prompt": "Describe your first impression of a beautiful city.",
+              "sample_response": "When I first laid eyes on Hoi An's lantern-lit streets, I got this overwhelming sense of calm and nostalgia."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C059",
+              "ielts_question": "Describe an unusual building that you think it is interesting",
+              "context": "An unexpected architectural design",
+              "prompt": "React to a striking modern structure.",
+              "sample_response": "When I first laid eyes on the twisted facade, I got this sudden sense of curiosity about how engineers built it."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 2",
+          "target_frame": "I couldn't quite put my finger on why ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0005",
+              "ielts_question": "Do you prefer living in an old building or a modern house?",
+              "context": "Comparing old vs modern homes",
+              "prompt": "Explain a subtle feeling you get inside older buildings.",
+              "sample_response": "I prefer older buildings. At first I couldn't quite put my finger on why they felt cozier, until I noticed the thick walls and natural wood."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C055",
+              "ielts_question": "Describe a tall building in your city you like or dislike",
+              "context": "A skyscraper that felt oddly familiar",
+              "prompt": "Talk about a design detail that puzzled you initially.",
+              "sample_response": "I couldn't quite put my finger on why the tower's silhouette felt so familiar until my friend mentioned science-fiction films."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0662",
+              "ielts_question": "Do you think people depend too much on technology nowadays?",
+              "context": "Reflecting on daily tech habits",
+              "prompt": "Discuss why people feel uneasy when they disconnect from devices.",
+              "sample_response": "Without their phones, many people feel anxious and can't quite put their finger on why they feel so restless."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "looks almost identical to ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0001",
+              "ielts_question": "Are there many tall buildings where you live?",
+              "context": "Uniform apartment blocks",
+              "prompt": "Comment on how repetitive modern high-rises look.",
+              "sample_response": "Yes, there are lots of tall buildings here, and honestly almost every new apartment block looks almost identical to the one next door."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C059",
+              "ielts_question": "Describe an unusual building that you think it is interesting",
+              "context": "Architectural resemblances",
+              "prompt": "Compare an unusual building to a recognizable object.",
+              "sample_response": "From a distance, the curved steel roof looks almost identical to a giant lotus bud opening over the water."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C057",
+              "ielts_question": "Describe an interesting building you saw during a trip",
+              "context": "A building reminiscent of a movie location",
+              "prompt": "Describe a travel building that reminded you of pop culture.",
+              "sample_response": "The stone bridge and arches look almost identical to a fantasy castle from a classic adventure film."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 2",
+          "target_frame": "stuck with me so vividly",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "ielts_question": "Describe an interesting or beautiful city you visited and enjoyed",
+              "context": "Lasting travel memories",
+              "prompt": "Explain why a city stayed clear in your mind.",
+              "sample_response": "The contrast between misty mountains and bright old roofs is the main reason Da Lat has stuck with me so vividly."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C057",
+              "ielts_question": "Describe an interesting building you saw during a trip",
+              "context": "Memorable trip architecture",
+              "prompt": "Highlight a visual feature you still recall clearly.",
+              "sample_response": "That golden sunset reflecting off the glass dome is honestly why that building stuck with me so vividly."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0587",
+              "ielts_question": "Who should pay for the preservation of historic buildings?",
+              "context": "Why historic landmarks matter",
+              "prompt": "Argue for preserving iconic buildings using personal memory.",
+              "sample_response": "Historic landmarks hold stories that have stuck with whole generations so vividly, which is why public funding matters."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "Instead of being another boring ..., it ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0002",
+              "ielts_question": "Are there tall buildings near your home?",
+              "context": "Describing a neighborhood building",
+              "prompt": "Contrast a creative building near you with plain blocks.",
+              "sample_response": "Yes, there's a library nearby. Instead of being another boring concrete cube, it features open wooden balconies full of plants."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C050",
+              "ielts_question": "Describe an unusual or interesting building you would like to visit",
+              "context": "Praising inventive design",
+              "prompt": "Explain why an unusual building attracts visitors.",
+              "sample_response": "Instead of being another boring rectangular glass box, the museum twists upward like a ribbon of steel."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0587",
+              "ielts_question": "Who should pay for the preservation of historic buildings?",
+              "context": "Valuing unique architecture",
+              "prompt": "Explain why preserving older designs enriches a city.",
+              "sample_response": "Instead of letting every district become another boring strip of glass towers, restoration keeps local character alive."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 3",
+          "target_frame": "gives the whole ... a total ... vibe",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "ielts_question": "Describe an interesting or beautiful city you visited and enjoyed",
+              "context": "City atmosphere",
+              "prompt": "Describe the mood created by one distinct city feature.",
+              "sample_response": "The narrow tree-lined canals give the whole neighborhood a total vintage European vibe."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0005",
+              "ielts_question": "Do you prefer living in an old building or a modern house?",
+              "context": "Interior atmosphere of old homes",
+              "prompt": "Explain what gives an older house its charm.",
+              "sample_response": "The patterned floor tiles and tall wooden shutters give the whole house a total nostalgic vibe."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0660",
+              "ielts_question": "Do you agree or disagree that technology has a positive effect on young people's lives?",
+              "context": "Modern smart spaces for youth",
+              "prompt": "Comment on how digital lighting and screens shape modern spaces.",
+              "sample_response": "Interactive displays and smart lighting give modern study spaces a total futuristic vibe that keeps students engaged."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 3",
+          "target_frame": "packed with ... plus a ... where you can ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0004",
+              "ielts_question": "What is the tallest building in your city?",
+              "context": "Functions of a tall tower",
+              "prompt": "List what visitors can do inside your city's tallest building.",
+              "sample_response": "It's packed with apartments, cafes, and luxury shops, plus an observation deck where you can see the whole river."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C055",
+              "ielts_question": "Describe a tall building in your city you like or dislike",
+              "context": "Multi-use landmark functions",
+              "prompt": "Summarize the mixed uses of a skyscraper.",
+              "sample_response": "Inside, the building is packed with offices and restaurants, plus a public plaza where you can relax after work."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "ielts_question": "Describe an interesting or beautiful city you visited and enjoyed",
+              "context": "A lively city destination",
+              "prompt": "Highlight what makes a city worth visiting.",
+              "sample_response": "The old quarter is packed with street-food stalls and craft shops, plus a lakeside path where you can watch the sunset."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 4",
+          "target_frame": "actually has a personality of its own",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0003",
+              "ielts_question": "Is there an old building you'd like to visit in the future? (Why/Why not?)",
+              "context": "Historic charm",
+              "prompt": "Say why old landmarks feel special compared with new blocks.",
+              "sample_response": "I'd love to visit an old cathedral because every carved detail shows it actually has a personality of its own."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C050",
+              "ielts_question": "Describe an unusual or interesting building you would like to visit",
+              "context": "Distinctive architecture",
+              "prompt": "Sum up why you admire an unusual building.",
+              "sample_response": "Even if some people find it strange, at least it actually has a personality of its own."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0587",
+              "ielts_question": "Who should pay for the preservation of historic buildings?",
+              "context": "Preserving cultural identity",
+              "prompt": "Connect architectural identity to city heritage.",
+              "sample_response": "Governments should preserve historic buildings because they give each city a personality of its own."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 4",
+          "target_frame": "most of them blend together",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0001",
+              "ielts_question": "Are there many tall buildings where you live?",
+              "context": "Urban sprawl and skyline uniformity",
+              "prompt": "Describe the overall look of tall buildings in your area.",
+              "sample_response": "There are plenty of high-rises now, though most of them blend together because they use the same gray glass."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0660",
+              "ielts_question": "Do you agree or disagree that technology has a positive effect on young people's lives?",
+              "context": "Homogenized social media trends",
+              "prompt": "Point out a downside of trends spreading everywhere online.",
+              "sample_response": "Tech connects young people well, though online trends make so many cafes and outfits blend together."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0662",
+              "ielts_question": "Do you think people depend too much on technology nowadays?",
+              "context": "Over-reliance on template tools",
+              "prompt": "Explain one risk of relying too heavily on technology for design or writing.",
+              "sample_response": "When everyone depends on the exact same automated templates, their work starts to lose originality and most of it blends together."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Prepare for 1 minute using the 4-part outline, then speak for 2 minutes before comparing with the full model answer.",
+      "items": [
+        {
+          "id": "sp_card17",
+          "question": "Describe a tall building that you like",
+          "cue_points": [
+            "Where this building is and when you first saw it",
+            "What it looks like on the outside",
+            "What the building is used for",
+            "And explain why you like it so much"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "First Sighting and Immediate Impression",
+              "goal": "Place the building in Ho Chi Minh City, date your first sighting, and convey instant awe.",
+              "keywords": [
+                "in person",
+                "2023",
+                "blew me away",
+                "laid eyes on",
+                "sense of familiarity"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "The Superhero Resemblance",
+              "goal": "Share your funny initial guesses and the moment you connected it to Stark Tower.",
+              "keywords": [
+                "put my finger on",
+                "curved shape",
+                "finally clicked",
+                "almost identical to",
+                "stuck with me vividly"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Exterior Architecture and Interior Uses",
+              "goal": "Walk the listener through the tapered shape, helipad, sci-fi vibe, and multi-use sky deck.",
+              "keywords": [
+                "tapers toward the top",
+                "jutting out",
+                "helipad",
+                "sci-fi vibe",
+                "panoramic view"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Personality, Online Buzz, and Lasting Appeal",
+              "goal": "Contrast Bitexco with generic towers, add the online nickname anecdote, and close enthusiastically.",
+              "keywords": [
+                "personality of its own",
+                "blend together",
+                "cracked me up",
+                "by coincidence",
+                "go back"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0001",
+              "text": "Are there many tall buildings where you live?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0002",
+              "text": "Are there tall buildings near your home?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0003",
+              "text": "Is there an old building you'd like to visit in the future? (Why/Why not?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0004",
+              "text": "What is the tallest building in your city?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0005",
+              "text": "Do you prefer living in an old building or a modern house?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C055",
+              "text": "Describe a tall building in your city you like or dislike"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C050",
+              "text": "Describe an unusual or interesting building you would like to visit"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C057",
+              "text": "Describe an interesting building you saw during a trip"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C059",
+              "text": "Describe an unusual building that you think it is interesting"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "text": "Describe an interesting or beautiful city you visited and enjoyed"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0587",
+              "text": "Who should pay for the preservation of historic buildings?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0660",
+              "text": "Do you agree or disagree that technology has a positive effect on young people's lives?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0662",
+              "text": "Do you think people depend too much on technology nowadays?"
+            }
+          ],
+          "target_phrases": [
+            "completely blew me away",
+            "laid eyes on",
+            "put my finger on",
+            "it finally clicked",
+            "almost identical to",
+            "stuck with me so vividly",
+            "tapers toward the top",
+            "jutting out from",
+            "sci-fi vibe",
+            "multi-use building",
+            "panoramic view",
+            "personality of its own",
+            "blend together",
+            "cracked me up",
+            "by coincidence"
+          ],
+          "model_answer": "One tall building that immediately comes to mind is the Bitexco Financial Tower in Ho Chi Minh City. I first saw it in person back in 2023, right before I started college, and it completely blew me away.\n\nFunny enough, when I first laid eyes on it, I got this weird sense of familiarity. At first I couldn't quite put my finger on why it looked so recognizable, and I even joked that the curved shape looked a little like a giant stalk of cilantro or a bamboo shoot. Then it finally clicked: it looks almost identical to Tony Stark's tower from Marvel's Iron Man movies. That superhero resemblance is honestly the main reason this building stuck with me so vividly.\n\nAppearance-wise, it's a super unique skyscraper. Instead of being another boring rectangular glass box, it curves and tapers toward the top. The coolest part is this massive round platform jutting out from the side about two-thirds of the way up, which is actually a helipad. That one feature gives the whole building a total sci-fi vibe, like something pulled straight out of a movie set. Inside, it's a multi-use building packed with office spaces, shops, and restaurants, plus a sky deck where you can get an incredible panoramic view of the entire city.\n\nWhat I love most about Bitexco is that it actually has a personality of its own. Vietnam has plenty of modern high-rises now, but most of them blend together. Later on, I even saw people online calling it Vietnam's Stark Tower, which really cracked me up because I knew it wasn't just me seeing things. Whether the architect did that by coincidence or not, it's easily the coolest skyscraper I've ever seen, and I'd love to go back."
+        }
+      ]
+    }
+  ]
+}

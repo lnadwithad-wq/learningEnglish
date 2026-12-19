@@ -1,0 +1,2100 @@
+{
+  "card_id": "sp2_card51_foreign_food_kimbap",
+  "card_number": 51,
+  "part": "Speaking Part 2",
+  "category": "Events & Experiences",
+  "prompt": "A foreign food you like and have tried (kimbap)",
+  "subject": "Kimbap",
+  "cue_points": [
+    "What the food is and where it comes from",
+    "How often you eat it and how it is prepared",
+    "What ingredients or flavors you usually include",
+    "And explain why you like it and would love to try it in its home country"
+  ],
+  "source_question_bank_id": "C095",
+  "word_count": 288,
+  "stats": {
+    "parts_count": 5,
+    "matching_phrases": 30,
+    "core_sentences": 13,
+    "gap_fill_items_total": 39,
+    "pass1_total_blanks": 49,
+    "pass2_total_blanks": 102,
+    "pass3_total_blanks": 197,
+    "reconstruction_items": 13,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Introducing the Dish and Personal Context",
+      "summary": "Frame your preference for Vietnamese cuisine first, then introduce kimbap clearly as a favorite foreign dish.",
+      "sentence_ids": [
+        "s1",
+        "s2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m1_1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "hands down",
+              "meaning": "without any doubt or close competition"
+            },
+            {
+              "id": "m1_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "satisfy a craving",
+              "meaning": "fulfill a strong desire for a particular food"
+            },
+            {
+              "id": "m1_3",
+              "round": 1,
+              "type": "phrase",
+              "phrase": "looking elsewhere",
+              "meaning": "searching somewhere else for other options"
+            },
+            {
+              "id": "m1_4",
+              "round": 2,
+              "type": "discourse marker",
+              "phrase": "that said",
+              "meaning": "even so; used to introduce a contrast or nuance"
+            },
+            {
+              "id": "m1_5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "genuinely love",
+              "meaning": "truly and sincerely enjoy something"
+            },
+            {
+              "id": "m1_6",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "wrapped in seaweed",
+              "meaning": "rolled tightly inside dried edible ocean sheets"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s1_p1",
+              "sentence_id": "s1",
+              "prompt": "Well, Vietnamese food is still hands ___ my favorite, mostly ___ there's so ___ variety ___ I can satisfy pretty much any craving ___ looking elsewhere.",
+              "cues": [],
+              "answers": [
+                "down",
+                "because",
+                "much",
+                "that",
+                "without"
+              ],
+              "full_sentence": "Well, Vietnamese food is still hands down my favorite, mostly because there's so much variety that I can satisfy pretty much any craving without looking elsewhere."
+            },
+            {
+              "id": "s2_p1",
+              "sentence_id": "s2",
+              "prompt": "That said, one foreign dish I genuinely love is kimbap, ___ is basically Korean rice rolls wrapped ___ seaweed.",
+              "cues": [],
+              "answers": [
+                "which",
+                "in"
+              ],
+              "full_sentence": "That said, one foreign dish I genuinely love is kimbap, which is basically Korean rice rolls wrapped in seaweed."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s1_p2",
+              "sentence_id": "s1",
+              "prompt": "Well, Vietnamese food is ___ ___ ___ my favorite, mostly because there's so much ___ that I can ___ pretty much any ___ ___ looking ___.",
+              "cues": [
+                "adv: continuing up to now",
+                "noun: idiom palms",
+                "adv: idiom lowered",
+                "noun: wide range of choices",
+                "verb: fulfill a need",
+                "noun: strong food urge",
+                "prep: not doing something",
+                "adv: in another place"
+              ],
+              "answers": [
+                "still",
+                "hands",
+                "down",
+                "variety",
+                "satisfy",
+                "craving",
+                "without",
+                "elsewhere"
+              ],
+              "full_sentence": "Well, Vietnamese food is still hands down my favorite, mostly because there's so much variety that I can satisfy pretty much any craving without looking elsewhere."
+            },
+            {
+              "id": "s2_p2",
+              "sentence_id": "s2",
+              "prompt": "That ___, one ___ ___ I ___ love is kimbap, which is ___ Korean rice rolls ___ ___ seaweed.",
+              "cues": [
+                "verb: past form of speak",
+                "adj: from another country",
+                "noun: prepared food item",
+                "adv: truly and sincerely",
+                "adv: in essence",
+                "adj: enclosed tightly",
+                "prep: enclosed inside material"
+              ],
+              "answers": [
+                "said",
+                "foreign",
+                "dish",
+                "genuinely",
+                "basically",
+                "wrapped",
+                "in"
+              ],
+              "full_sentence": "That said, one foreign dish I genuinely love is kimbap, which is basically Korean rice rolls wrapped in seaweed."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s1_p3",
+              "sentence_id": "s1",
+              "prompt": "Well, Vietnamese food is ___ ___ ___ my ___, ___ ___ ___ so ___ ___ ___ I can ___ ___ ___ any ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "still",
+                "hands",
+                "down",
+                "favorite",
+                "mostly",
+                "because",
+                "there's",
+                "much",
+                "variety",
+                "that",
+                "satisfy",
+                "pretty",
+                "much",
+                "craving",
+                "without",
+                "looking",
+                "elsewhere"
+              ],
+              "full_sentence": "Well, Vietnamese food is still hands down my favorite, mostly because there's so much variety that I can satisfy pretty much any craving without looking elsewhere."
+            },
+            {
+              "id": "s2_p3",
+              "sentence_id": "s2",
+              "prompt": "___ ___, one ___ ___ I ___ ___ is kimbap, ___ is ___ Korean ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "That",
+                "said",
+                "foreign",
+                "dish",
+                "genuinely",
+                "love",
+                "which",
+                "basically",
+                "rice",
+                "rolls",
+                "wrapped",
+                "in",
+                "seaweed"
+              ],
+              "full_sentence": "That said, one foreign dish I genuinely love is kimbap, which is basically Korean rice rolls wrapped in seaweed."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s1_rc",
+              "sentence_id": "s1",
+              "cues": [
+                "Vietnamese food is still hands down",
+                "so much variety",
+                "satisfy pretty much any craving",
+                "without looking elsewhere"
+              ],
+              "answer": "Well, Vietnamese food is still hands down my favorite, mostly because there's so much variety that I can satisfy pretty much any craving without looking elsewhere."
+            },
+            {
+              "id": "s2_rc",
+              "sentence_id": "s2",
+              "cues": [
+                "That said, one foreign dish",
+                "genuinely love is kimbap",
+                "basically Korean rice rolls",
+                "wrapped in seaweed"
+              ],
+              "answer": "That said, one foreign dish I genuinely love is kimbap, which is basically Korean rice rolls wrapped in seaweed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Frequency and Practical Preparation",
+      "summary": "Explain how often you eat kimbap and show how low-effort and flexible the basic assembly process is.",
+      "sentence_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m2_1",
+              "round": 1,
+              "type": "time phrase",
+              "phrase": "on a weekly basis",
+              "meaning": "regularly once every week"
+            },
+            {
+              "id": "m2_2",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "clear out",
+              "meaning": "use up or remove everything remaining inside a place"
+            },
+            {
+              "id": "m2_3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "follow to a T",
+              "meaning": "obey instructions with exact, strict precision"
+            },
+            {
+              "id": "m2_4",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "lay down",
+              "meaning": "place something flat on a surface"
+            },
+            {
+              "id": "m2_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "spread out",
+              "meaning": "distribute a thin, even layer over an area"
+            },
+            {
+              "id": "m2_6",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "line up",
+              "meaning": "arrange items neatly in a straight row"
+            },
+            {
+              "id": "m2_7",
+              "round": 2,
+              "type": "prepositional phrase",
+              "phrase": "on hand",
+              "meaning": "already available nearby to use right away"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s3_p1",
+              "sentence_id": "s3",
+              "prompt": "I actually eat it pretty much ___ ___ weekly basis.",
+              "cues": [],
+              "answers": [
+                "on",
+                "a"
+              ],
+              "full_sentence": "I actually eat it pretty much on a weekly basis."
+            },
+            {
+              "id": "s4_p1",
+              "sentence_id": "s4",
+              "prompt": "Part ___ it is simply ___ it tastes great, ___ honestly, it's also a super practical way ___ clear out whatever ingredients are sitting ___ my fridge.",
+              "cues": [],
+              "answers": [
+                "of",
+                "that",
+                "though",
+                "to",
+                "in"
+              ],
+              "full_sentence": "Part of it is simply that it tastes great, though honestly, it's also a super practical way to clear out whatever ingredients are sitting in my fridge."
+            },
+            {
+              "id": "s5_p1",
+              "sentence_id": "s5",
+              "prompt": "You don't need some complicated recipe ___ you have ___ follow ___ a T.",
+              "cues": [],
+              "answers": [
+                "that",
+                "to",
+                "to"
+              ],
+              "full_sentence": "You don't need some complicated recipe that you have to follow to a T."
+            },
+            {
+              "id": "s6_p1",
+              "sentence_id": "s6",
+              "prompt": "You just lay ___ a sheet ___ seaweed, spread ___ a thin layer of rice, and line ___ whatever fillings you have ___ hand.",
+              "cues": [],
+              "answers": [
+                "down",
+                "of",
+                "out",
+                "up",
+                "on"
+              ],
+              "full_sentence": "You just lay down a sheet of seaweed, spread out a thin layer of rice, and line up whatever fillings you have on hand."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s3_p2",
+              "sentence_id": "s3",
+              "prompt": "I ___ eat it pretty much ___ a ___ ___.",
+              "cues": [
+                "adv: in fact",
+                "prep: paired with frequency",
+                "adj: occurring every 7 days",
+                "noun: regular schedule"
+              ],
+              "answers": [
+                "actually",
+                "on",
+                "weekly",
+                "basis"
+              ],
+              "full_sentence": "I actually eat it pretty much on a weekly basis."
+            },
+            {
+              "id": "s4_p2",
+              "sentence_id": "s4",
+              "prompt": "Part of it is ___ that it tastes great, ___ honestly, it's also a super ___ way to ___ ___ ___ ingredients are ___ in my fridge.",
+              "cues": [
+                "adv: just or plainly",
+                "conj: soft contrast",
+                "adj: useful and realistic",
+                "verb: empty completely",
+                "adv: paired after empty",
+                "det: any items at all",
+                "v-ing: resting unused"
+              ],
+              "answers": [
+                "simply",
+                "though",
+                "practical",
+                "clear",
+                "out",
+                "whatever",
+                "sitting"
+              ],
+              "full_sentence": "Part of it is simply that it tastes great, though honestly, it's also a super practical way to clear out whatever ingredients are sitting in my fridge."
+            },
+            {
+              "id": "s5_p2",
+              "sentence_id": "s5",
+              "prompt": "You don't need some ___ ___ that you have to ___ ___ a ___.",
+              "cues": [
+                "adj: intricate, not simple",
+                "noun: cooking instructions",
+                "verb: obey step by step",
+                "prep: paired before letter",
+                "noun: single capital letter"
+              ],
+              "answers": [
+                "complicated",
+                "recipe",
+                "follow",
+                "to",
+                "T"
+              ],
+              "full_sentence": "You don't need some complicated recipe that you have to follow to a T."
+            },
+            {
+              "id": "s6_p2",
+              "sentence_id": "s6",
+              "prompt": "You just ___ ___ a ___ of seaweed, ___ ___ a ___ ___ of rice, and ___ ___ whatever ___ you have ___ ___.",
+              "cues": [
+                "verb: place flat",
+                "adv: onto a surface",
+                "noun: flat square piece",
+                "verb: distribute evenly",
+                "adv: across the area",
+                "adj: not thick",
+                "noun: flat covering",
+                "verb: arrange straight",
+                "adv: into a row",
+                "noun: inside ingredients",
+                "prep: readily available",
+                "noun: idiom meaning nearby"
+              ],
+              "answers": [
+                "lay",
+                "down",
+                "sheet",
+                "spread",
+                "out",
+                "thin",
+                "layer",
+                "line",
+                "up",
+                "fillings",
+                "on",
+                "hand"
+              ],
+              "full_sentence": "You just lay down a sheet of seaweed, spread out a thin layer of rice, and line up whatever fillings you have on hand."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s3_p3",
+              "sentence_id": "s3",
+              "prompt": "I ___ ___ it ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "actually",
+                "eat",
+                "pretty",
+                "much",
+                "on",
+                "a",
+                "weekly",
+                "basis"
+              ],
+              "full_sentence": "I actually eat it pretty much on a weekly basis."
+            },
+            {
+              "id": "s4_p3",
+              "sentence_id": "s4",
+              "prompt": "___ ___ ___ is ___ ___ it ___ ___, ___ ___, it's ___ a ___ ___ ___ to ___ ___ ___ ___ are ___ ___ my fridge.",
+              "cues": [],
+              "answers": [
+                "Part",
+                "of",
+                "it",
+                "simply",
+                "that",
+                "tastes",
+                "great",
+                "though",
+                "honestly",
+                "also",
+                "super",
+                "practical",
+                "way",
+                "clear",
+                "out",
+                "whatever",
+                "ingredients",
+                "sitting",
+                "in"
+              ],
+              "full_sentence": "Part of it is simply that it tastes great, though honestly, it's also a super practical way to clear out whatever ingredients are sitting in my fridge."
+            },
+            {
+              "id": "s5_p3",
+              "sentence_id": "s5",
+              "prompt": "You ___ ___ ___ ___ ___ ___ you ___ ___ ___ ___ a ___.",
+              "cues": [],
+              "answers": [
+                "don't",
+                "need",
+                "some",
+                "complicated",
+                "recipe",
+                "that",
+                "have",
+                "to",
+                "follow",
+                "to",
+                "T"
+              ],
+              "full_sentence": "You don't need some complicated recipe that you have to follow to a T."
+            },
+            {
+              "id": "s6_p3",
+              "sentence_id": "s6",
+              "prompt": "You ___ ___ ___ a ___ ___ seaweed, ___ ___ a ___ ___ ___ rice, and ___ ___ ___ ___ you ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "just",
+                "lay",
+                "down",
+                "sheet",
+                "of",
+                "spread",
+                "out",
+                "thin",
+                "layer",
+                "of",
+                "line",
+                "up",
+                "whatever",
+                "fillings",
+                "have",
+                "on",
+                "hand"
+              ],
+              "full_sentence": "You just lay down a sheet of seaweed, spread out a thin layer of rice, and line up whatever fillings you have on hand."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s3_rc",
+              "sentence_id": "s3",
+              "cues": [
+                "actually eat it",
+                "pretty much",
+                "on a weekly basis"
+              ],
+              "answer": "I actually eat it pretty much on a weekly basis."
+            },
+            {
+              "id": "s4_rc",
+              "sentence_id": "s4",
+              "cues": [
+                "simply that it tastes great",
+                "though honestly, also a super practical way",
+                "clear out whatever ingredients",
+                "sitting in my fridge"
+              ],
+              "answer": "Part of it is simply that it tastes great, though honestly, it's also a super practical way to clear out whatever ingredients are sitting in my fridge."
+            },
+            {
+              "id": "s5_rc",
+              "sentence_id": "s5",
+              "cues": [
+                "don't need some complicated recipe",
+                "have to follow to a T"
+              ],
+              "answer": "You don't need some complicated recipe that you have to follow to a T."
+            },
+            {
+              "id": "s6_rc",
+              "sentence_id": "s6",
+              "cues": [
+                "lay down a sheet of seaweed",
+                "spread out a thin layer of rice",
+                "line up whatever fillings",
+                "you have on hand"
+              ],
+              "answer": "You just lay down a sheet of seaweed, spread out a thin layer of rice, and line up whatever fillings you have on hand."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Typical Fillings, Rolling, and Dipping Sauce",
+      "summary": "Describe your go-to ingredients, walk through rolling and slicing, and highlight the simple dipping sauce.",
+      "sentence_ids": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m3_1",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "feel like cooking",
+              "meaning": "be in the mood or have the energy to cook"
+            },
+            {
+              "id": "m3_2",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "brings out the flavor",
+              "meaning": "enhances the taste so it becomes more noticeable"
+            },
+            {
+              "id": "m3_3",
+              "round": 1,
+              "type": "adjective phrase",
+              "phrase": "bite-sized pieces",
+              "meaning": "small portions easy to eat in a single mouthful"
+            },
+            {
+              "id": "m3_4",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "no-frills",
+              "meaning": "plain and basic without unnecessary extras"
+            },
+            {
+              "id": "m3_5",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "dipping sauce",
+              "meaning": "a liquid condiment served alongside food for dunking"
+            },
+            {
+              "id": "m3_6",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "ties the whole thing together",
+              "meaning": "connects separate elements so they feel unified and complete"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s7_p1",
+              "sentence_id": "s7",
+              "prompt": "My usual version is pretty basic ___ sausage, cucumber, carrot, and maybe a strip ___ egg ___ I feel ___ cooking one.",
+              "cues": [],
+              "answers": [
+                "with",
+                "of",
+                "if",
+                "like"
+              ],
+              "full_sentence": "My usual version is pretty basic with sausage, cucumber, carrot, and maybe a strip of egg if I feel like cooking one."
+            },
+            {
+              "id": "s8_p1",
+              "sentence_id": "s8",
+              "prompt": "Then I roll it ___ tight, sprinkle some sesame seeds ___ top, ___ really brings ___ the flavor, slice it ___ bite-sized pieces, and dip it ___ a mix of hot sauce and mayonnaise.",
+              "cues": [],
+              "answers": [
+                "up",
+                "on",
+                "which",
+                "out",
+                "into",
+                "in"
+              ],
+              "full_sentence": "Then I roll it up tight, sprinkle some sesame seeds on top, which really brings out the flavor, slice it into bite-sized pieces, and dip it in a mix of hot sauce and mayonnaise."
+            },
+            {
+              "id": "s9_p1",
+              "sentence_id": "s9",
+              "prompt": "Honestly, that no-frills dipping sauce is my favorite part ___ even ___ the fillings are super simple, the sauce ties the whole thing ___.",
+              "cues": [],
+              "answers": [
+                "because",
+                "when",
+                "together"
+              ],
+              "full_sentence": "Honestly, that no-frills dipping sauce is my favorite part because even when the fillings are super simple, the sauce ties the whole thing together."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s7_p2",
+              "sentence_id": "s7",
+              "prompt": "My ___ ___ is pretty ___ with sausage, cucumber, carrot, and maybe a ___ of egg if I ___ ___ ___ one.",
+              "cues": [
+                "adj: habitual or typical",
+                "noun: particular style",
+                "adj: simple, not fancy",
+                "noun: long narrow piece",
+                "verb: idiom be in the mood",
+                "prep: paired with mood idiom",
+                "v-ing: preparing with heat"
+              ],
+              "answers": [
+                "usual",
+                "version",
+                "basic",
+                "strip",
+                "feel",
+                "like",
+                "cooking"
+              ],
+              "full_sentence": "My usual version is pretty basic with sausage, cucumber, carrot, and maybe a strip of egg if I feel like cooking one."
+            },
+            {
+              "id": "s8_p2",
+              "sentence_id": "s8",
+              "prompt": "Then I ___ it ___ ___, ___ some sesame seeds on top, which really ___ ___ the ___, ___ it into ___ pieces, and ___ it in a ___ of hot sauce and mayonnaise.",
+              "cues": [
+                "verb: wrap into a cylinder",
+                "adv: paired into cylinder",
+                "adv: firmly, not loose",
+                "verb: scatter lightly",
+                "verb: draws forth (3rd sing)",
+                "adv: makes noticeable",
+                "noun: distinct taste",
+                "verb: cut thinly",
+                "adj: small single-mouthful",
+                "verb: dunk briefly",
+                "noun: blended combination"
+              ],
+              "answers": [
+                "roll",
+                "up",
+                "tight",
+                "sprinkle",
+                "brings",
+                "out",
+                "flavor",
+                "slice",
+                "bite-sized",
+                "dip",
+                "mix"
+              ],
+              "full_sentence": "Then I roll it up tight, sprinkle some sesame seeds on top, which really brings out the flavor, slice it into bite-sized pieces, and dip it in a mix of hot sauce and mayonnaise."
+            },
+            {
+              "id": "s9_p2",
+              "sentence_id": "s9",
+              "prompt": "___, that ___ ___ ___ is my favorite part because ___ when the fillings are super ___, the sauce ___ the ___ thing ___.",
+              "cues": [
+                "adv: candidly",
+                "adj: plain, no extras",
+                "adj: meant for dunking",
+                "noun: liquid condiment",
+                "adv: emphasizes contrast",
+                "adj: plain and easy",
+                "verb: unites (3rd sing)",
+                "adj: entire or complete",
+                "adv: into one unified dish"
+              ],
+              "answers": [
+                "Honestly",
+                "no-frills",
+                "dipping",
+                "sauce",
+                "even",
+                "simple",
+                "ties",
+                "whole",
+                "together"
+              ],
+              "full_sentence": "Honestly, that no-frills dipping sauce is my favorite part because even when the fillings are super simple, the sauce ties the whole thing together."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s7_p3",
+              "sentence_id": "s7",
+              "prompt": "My ___ ___ is ___ ___ ___ sausage, cucumber, carrot, and ___ a ___ ___ egg ___ I ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "usual",
+                "version",
+                "pretty",
+                "basic",
+                "with",
+                "maybe",
+                "strip",
+                "of",
+                "if",
+                "feel",
+                "like",
+                "cooking",
+                "one"
+              ],
+              "full_sentence": "My usual version is pretty basic with sausage, cucumber, carrot, and maybe a strip of egg if I feel like cooking one."
+            },
+            {
+              "id": "s8_p3",
+              "sentence_id": "s8",
+              "prompt": "Then I ___ it ___ ___, ___ some ___ ___ ___ ___, ___ really ___ ___ the ___, ___ it ___ ___ ___, and ___ it ___ a ___ ___ hot sauce and mayonnaise.",
+              "cues": [],
+              "answers": [
+                "roll",
+                "up",
+                "tight",
+                "sprinkle",
+                "sesame",
+                "seeds",
+                "on",
+                "top",
+                "which",
+                "brings",
+                "out",
+                "flavor",
+                "slice",
+                "into",
+                "bite-sized",
+                "pieces",
+                "dip",
+                "in",
+                "mix",
+                "of"
+              ],
+              "full_sentence": "Then I roll it up tight, sprinkle some sesame seeds on top, which really brings out the flavor, slice it into bite-sized pieces, and dip it in a mix of hot sauce and mayonnaise."
+            },
+            {
+              "id": "s9_p3",
+              "sentence_id": "s9",
+              "prompt": "___, that ___ ___ ___ is my ___ ___ ___ ___ ___ the ___ are ___ ___, the ___ ___ the ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Honestly",
+                "no-frills",
+                "dipping",
+                "sauce",
+                "favorite",
+                "part",
+                "because",
+                "even",
+                "when",
+                "fillings",
+                "super",
+                "simple",
+                "sauce",
+                "ties",
+                "whole",
+                "thing",
+                "together"
+              ],
+              "full_sentence": "Honestly, that no-frills dipping sauce is my favorite part because even when the fillings are super simple, the sauce ties the whole thing together."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s7_rc",
+              "sentence_id": "s7",
+              "cues": [
+                "My usual version is pretty basic",
+                "sausage, cucumber, carrot",
+                "maybe a strip of egg",
+                "if I feel like cooking one"
+              ],
+              "answer": "My usual version is pretty basic with sausage, cucumber, carrot, and maybe a strip of egg if I feel like cooking one."
+            },
+            {
+              "id": "s8_rc",
+              "sentence_id": "s8",
+              "cues": [
+                "roll it up tight",
+                "sprinkle some sesame seeds on top",
+                "really brings out the flavor",
+                "slice it into bite-sized pieces",
+                "dip it in a mix of hot sauce and mayonnaise"
+              ],
+              "answer": "Then I roll it up tight, sprinkle some sesame seeds on top, which really brings out the flavor, slice it into bite-sized pieces, and dip it in a mix of hot sauce and mayonnaise."
+            },
+            {
+              "id": "s9_rc",
+              "sentence_id": "s9",
+              "cues": [
+                "no-frills dipping sauce",
+                "is my favorite part",
+                "even when the fillings are super simple",
+                "ties the whole thing together"
+              ],
+              "answer": "Honestly, that no-frills dipping sauce is my favorite part because even when the fillings are super simple, the sauce ties the whole thing together."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Why It Is Easy and Practical",
+      "summary": "Contrast kimbap with time-consuming dishes and highlight its affordability, convenience, and forgiving nature.",
+      "sentence_ids": [
+        "s10",
+        "s11"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m4_1",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "take forever",
+              "meaning": "require an extremely long amount of time"
+            },
+            {
+              "id": "m4_2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "forgiving",
+              "meaning": "tolerant of small mistakes without being ruined"
+            },
+            {
+              "id": "m4_3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "easy to adapt",
+              "meaning": "simple to adjust or customize to your needs"
+            },
+            {
+              "id": "m4_4",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "filling",
+              "meaning": "substantial enough to make you feel full quickly"
+            },
+            {
+              "id": "m4_5",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "budget-friendly",
+              "meaning": "affordable and easy on your wallet"
+            },
+            {
+              "id": "m4_6",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "get the hang of",
+              "meaning": "learn the basic skill and start doing it comfortably"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s10_p1",
+              "sentence_id": "s10",
+              "prompt": "Unlike dishes ___ take forever and require fancy cooking techniques, kimbap is totally forgiving and easy ___ adapt.",
+              "cues": [],
+              "answers": [
+                "that",
+                "to"
+              ],
+              "full_sentence": "Unlike dishes that take forever and require fancy cooking techniques, kimbap is totally forgiving and easy to adapt."
+            },
+            {
+              "id": "s11_p1",
+              "sentence_id": "s11",
+              "prompt": "It's filling, budget-friendly, and pretty quick ___ you get ___ hang ___ rolling it cleanly.",
+              "cues": [],
+              "answers": [
+                "once",
+                "the",
+                "of"
+              ],
+              "full_sentence": "It's filling, budget-friendly, and pretty quick once you get the hang of rolling it cleanly."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s10_p2",
+              "sentence_id": "s10",
+              "prompt": "___ dishes that ___ ___ and ___ fancy cooking ___, kimbap is ___ ___ and easy to ___.",
+              "cues": [
+                "prep: in contrast to",
+                "verb: consume time",
+                "adv: an eternity",
+                "verb: demand or need",
+                "noun: skilled methods",
+                "adv: completely",
+                "adj: tolerant of errors",
+                "verb: customize flexibly"
+              ],
+              "answers": [
+                "Unlike",
+                "take",
+                "forever",
+                "require",
+                "techniques",
+                "totally",
+                "forgiving",
+                "adapt"
+              ],
+              "full_sentence": "Unlike dishes that take forever and require fancy cooking techniques, kimbap is totally forgiving and easy to adapt."
+            },
+            {
+              "id": "s11_p2",
+              "sentence_id": "s11",
+              "prompt": "It's ___, ___, and pretty ___ ___ you get the ___ ___ ___ it ___.",
+              "cues": [
+                "adj: keeps you full",
+                "adj: inexpensive, affordable",
+                "adj: fast to make",
+                "conj: as soon as",
+                "noun: knack or rhythm",
+                "prep: paired after knack",
+                "v-ing: shaping into cylinder",
+                "adv: neatly without mess"
+              ],
+              "answers": [
+                "filling",
+                "budget-friendly",
+                "quick",
+                "once",
+                "hang",
+                "of",
+                "rolling",
+                "cleanly"
+              ],
+              "full_sentence": "It's filling, budget-friendly, and pretty quick once you get the hang of rolling it cleanly."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s10_p3",
+              "sentence_id": "s10",
+              "prompt": "___ ___ ___ ___ ___ and ___ ___ ___ ___, kimbap is ___ ___ and ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Unlike",
+                "dishes",
+                "that",
+                "take",
+                "forever",
+                "require",
+                "fancy",
+                "cooking",
+                "techniques",
+                "totally",
+                "forgiving",
+                "easy",
+                "to",
+                "adapt"
+              ],
+              "full_sentence": "Unlike dishes that take forever and require fancy cooking techniques, kimbap is totally forgiving and easy to adapt."
+            },
+            {
+              "id": "s11_p3",
+              "sentence_id": "s11",
+              "prompt": "It's ___, ___, and ___ ___ ___ you ___ ___ ___ ___ ___ it ___.",
+              "cues": [],
+              "answers": [
+                "filling",
+                "budget-friendly",
+                "pretty",
+                "quick",
+                "once",
+                "get",
+                "the",
+                "hang",
+                "of",
+                "rolling",
+                "cleanly"
+              ],
+              "full_sentence": "It's filling, budget-friendly, and pretty quick once you get the hang of rolling it cleanly."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s10_rc",
+              "sentence_id": "s10",
+              "cues": [
+                "Unlike dishes that take forever",
+                "require fancy cooking techniques",
+                "kimbap is totally forgiving",
+                "and easy to adapt"
+              ],
+              "answer": "Unlike dishes that take forever and require fancy cooking techniques, kimbap is totally forgiving and easy to adapt."
+            },
+            {
+              "id": "s11_rc",
+              "sentence_id": "s11",
+              "cues": [
+                "filling, budget-friendly, and pretty quick",
+                "once you get the hang of",
+                "rolling it cleanly"
+              ],
+              "answer": "It's filling, budget-friendly, and pretty quick once you get the hang of rolling it cleanly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "part_id": "part_5",
+      "title": "Future Plans and Cultural Appeal",
+      "summary": "Share your wish to try authentic kimbap in Korea and close with a warm reflection on how good food crosses borders.",
+      "sentence_ids": [
+        "s12",
+        "s13"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 5 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m5_1",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "street stall",
+              "meaning": "a small open-air stand selling food outdoors"
+            },
+            {
+              "id": "m5_2",
+              "round": 1,
+              "type": "adjective phrase",
+              "phrase": "family-run shop",
+              "meaning": "a small business owned and operated by relatives"
+            },
+            {
+              "id": "m5_3",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "regular staple",
+              "meaning": "a food or item eaten or used consistently"
+            },
+            {
+              "id": "m5_4",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "travels across cultures",
+              "meaning": "spreads naturally from one society to another"
+            },
+            {
+              "id": "m5_5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "adapts to everyday life",
+              "meaning": "fits comfortably into normal daily routines"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 5 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s12_p1",
+              "sentence_id": "s12",
+              "prompt": "I'm sure the seasoning and ingredients taste even better ___ Korea, ___ I'd love ___ try it ___ a street stall or a tiny family-run shop there someday.",
+              "cues": [],
+              "answers": [
+                "in",
+                "so",
+                "to",
+                "from"
+              ],
+              "full_sentence": "I'm sure the seasoning and ingredients taste even better in Korea, so I'd love to try it from a street stall or a tiny family-run shop there someday."
+            },
+            {
+              "id": "s13_p1",
+              "sentence_id": "s13",
+              "prompt": "___ now, it's become a regular staple ___ my Hanoi routine, and I genuinely love ___ easily good food travels ___ cultures and adapts ___ everyday life.",
+              "cues": [],
+              "answers": [
+                "For",
+                "in",
+                "how",
+                "across",
+                "to"
+              ],
+              "full_sentence": "For now, it's become a regular staple in my Hanoi routine, and I genuinely love how easily good food travels across cultures and adapts to everyday life."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 5 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s12_p2",
+              "sentence_id": "s12",
+              "prompt": "I'm sure the ___ and ingredients taste ___ ___ in Korea, so I'd love to try it from a ___ ___ or a tiny ___ shop there ___.",
+              "cues": [
+                "noun: salt, herbs, spices",
+                "adv: adds comparative degree",
+                "adj: higher quality taste",
+                "noun: outdoor roadway",
+                "noun: small food stand",
+                "adj: operated by relatives",
+                "adv: at a future time"
+              ],
+              "answers": [
+                "seasoning",
+                "even",
+                "better",
+                "street",
+                "stall",
+                "family-run",
+                "someday"
+              ],
+              "full_sentence": "I'm sure the seasoning and ingredients taste even better in Korea, so I'd love to try it from a street stall or a tiny family-run shop there someday."
+            },
+            {
+              "id": "s13_p2",
+              "sentence_id": "s13",
+              "prompt": "For now, it's become a ___ ___ in my Hanoi ___, and I genuinely love how ___ good food ___ ___ ___ and ___ to ___ life.",
+              "cues": [
+                "adj: recurring frequently",
+                "noun: main reliable item",
+                "noun: daily habit pattern",
+                "adv: without difficulty",
+                "verb: moves between places",
+                "prep: from side to side",
+                "noun: societies and traditions",
+                "verb: adjusts smoothly",
+                "adj: ordinary and daily"
+              ],
+              "answers": [
+                "regular",
+                "staple",
+                "routine",
+                "easily",
+                "travels",
+                "across",
+                "cultures",
+                "adapts",
+                "everyday"
+              ],
+              "full_sentence": "For now, it's become a regular staple in my Hanoi routine, and I genuinely love how easily good food travels across cultures and adapts to everyday life."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 5 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s12_p3",
+              "sentence_id": "s12",
+              "prompt": "I'm ___ the ___ and ___ ___ ___ ___ ___ Korea, ___ I'd ___ ___ ___ it ___ a ___ ___ or a ___ ___ ___ there ___.",
+              "cues": [],
+              "answers": [
+                "sure",
+                "seasoning",
+                "ingredients",
+                "taste",
+                "even",
+                "better",
+                "in",
+                "so",
+                "love",
+                "to",
+                "try",
+                "from",
+                "street",
+                "stall",
+                "tiny",
+                "family-run",
+                "shop",
+                "someday"
+              ],
+              "full_sentence": "I'm sure the seasoning and ingredients taste even better in Korea, so I'd love to try it from a street stall or a tiny family-run shop there someday."
+            },
+            {
+              "id": "s13_p3",
+              "sentence_id": "s13",
+              "prompt": "___ ___, it's ___ a ___ ___ ___ my Hanoi ___, and I ___ ___ ___ ___ ___ food ___ ___ ___ and ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "For",
+                "now",
+                "become",
+                "regular",
+                "staple",
+                "in",
+                "routine",
+                "genuinely",
+                "love",
+                "how",
+                "easily",
+                "good",
+                "travels",
+                "across",
+                "cultures",
+                "adapts",
+                "to",
+                "everyday",
+                "life"
+              ],
+              "full_sentence": "For now, it's become a regular staple in my Hanoi routine, and I genuinely love how easily good food travels across cultures and adapts to everyday life."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 5 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s12_rc",
+              "sentence_id": "s12",
+              "cues": [
+                "seasoning and ingredients taste even better in Korea",
+                "love to try it",
+                "street stall or a tiny family-run shop",
+                "there someday"
+              ],
+              "answer": "I'm sure the seasoning and ingredients taste even better in Korea, so I'd love to try it from a street stall or a tiny family-run shop there someday."
+            },
+            {
+              "id": "s13_rc",
+              "sentence_id": "s13",
+              "cues": [
+                "become a regular staple in my Hanoi routine",
+                "genuinely love how easily",
+                "good food travels across cultures",
+                "and adapts to everyday life"
+              ],
+              "answer": "For now, it's become a regular staple in my Hanoi routine, and I genuinely love how easily good food travels across cultures and adapts to everyday life."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "I can satisfy pretty much any craving without look elsewhere.",
+          "corrected": "I can satisfy pretty much any craving without looking elsewhere.",
+          "focus": "gerund after preposition ('without looking')"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "One foreign dish I genuinely love is kimbap, which is basically Korean rice rolls wrapped by seaweed.",
+          "corrected": "One foreign dish I genuinely love is kimbap, which is basically Korean rice rolls wrapped in seaweed.",
+          "focus": "dependent preposition ('wrapped in')"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 2",
+          "flawed": "I actually eat it pretty much in a weekly basis.",
+          "corrected": "I actually eat it pretty much on a weekly basis.",
+          "focus": "fixed prepositional phrase ('on a weekly basis')"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 2",
+          "flawed": "It's also a super practical way to clear up whatever ingredients are sitting in my fridge.",
+          "corrected": "It's also a super practical way to clear out whatever ingredients are sitting in my fridge.",
+          "focus": "phrasal verb for emptying/using up ('clear out')"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "You don't need some complicated recipe that you have to follow to T.",
+          "corrected": "You don't need some complicated recipe that you have to follow to a T.",
+          "focus": "fixed idiom requires indefinite article ('to a T')"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 2",
+          "flawed": "Line up whatever fillings you have on hands.",
+          "corrected": "Line up whatever fillings you have on hand.",
+          "focus": "singular noun in fixed phrase ('on hand')"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 3",
+          "flawed": "Maybe I'll add a strip of egg if I feel like cook one.",
+          "corrected": "Maybe I'll add a strip of egg if I feel like cooking one.",
+          "focus": "gerund after 'feel like' ('feel like cooking')"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "Then I sprinkle some sesame seeds on top, which really bring out the flavor.",
+          "corrected": "Then I sprinkle some sesame seeds on top, which really brings out the flavor.",
+          "focus": "singular verb referring to the whole action ('which really brings out')"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 3",
+          "flawed": "Slice it into bite-sized pieces and dip it on a mix of hot sauce and mayonnaise.",
+          "corrected": "Slice it into bite-sized pieces and dip it in a mix of hot sauce and mayonnaise.",
+          "focus": "dependent preposition ('dip it in')"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 4",
+          "flawed": "Unlike dishes that take forever and require fancy cooking techniques, kimbap is easy for adapt.",
+          "corrected": "Unlike dishes that take forever and require fancy cooking techniques, kimbap is easy to adapt.",
+          "focus": "infinitive after adjective ('easy to adapt')"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 4",
+          "flawed": "It's pretty quick once you get the hang to roll it cleanly.",
+          "corrected": "It's pretty quick once you get the hang of rolling it cleanly.",
+          "focus": "fixed phrase + gerund ('get the hang of rolling')"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 5",
+          "flawed": "I'm sure the seasoning and ingredients tastes even better in Korea.",
+          "corrected": "I'm sure the seasoning and ingredients taste even better in Korea.",
+          "focus": "plural compound subject requires plural verb ('taste')"
+        },
+        {
+          "id": "ec_13",
+          "part_ref": "Part 5",
+          "flawed": "I genuinely love how easily does good food travel across cultures and adapt to everyday life.",
+          "corrected": "I genuinely love how easily good food travels across cultures and adapts to everyday life.",
+          "focus": "embedded clause word order (no auxiliary inversion)"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each reusable sentence frame to answer related IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "[X] is still hands down my favorite, mostly because there's so much variety that I can satisfy pretty much any craving.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0711",
+              "ielts_question": "What is your favourite food?",
+              "context": "Naming your favorite food",
+              "prompt": "Explain why Vietnamese food tops your list.",
+              "sample_response": "Vietnamese food is still hands down my favorite, mostly because there's so much variety that I can satisfy pretty much any craving without getting bored."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C094",
+              "ielts_question": "Describe a special food people eat on special occasions",
+              "context": "Comparing festival dishes",
+              "prompt": "Acknowledge your everyday favorite before introducing a holiday dish.",
+              "sample_response": "Everyday street food is still hands down my favorite, mostly because there's so much variety that I can satisfy pretty much any craving on a random Tuesday."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1340",
+              "ielts_question": "Which food is generally popular in your country?",
+              "context": "Explaining national food appeal",
+              "prompt": "Describe why local cuisine remains dominant in your country.",
+              "sample_response": "Traditional noodle soups are still hands down the most popular choice here, mostly because there's so much regional variety that people can satisfy pretty much any craving."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 1",
+          "target_frame": "That said, one [category] I genuinely love is [item], which is basically [short definition].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0727",
+              "ielts_question": "What snacks do you like to eat?",
+              "context": "Introducing a favorite snack",
+              "prompt": "Pivot to a specific snack you enjoy.",
+              "sample_response": "I'm not a huge snacker overall. That said, one snack I genuinely love is roasted seaweed, which is basically thin, salty sheets of crisped nori."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C095",
+              "ielts_question": "Describe a foreign food you tried and liked",
+              "context": "Defining a foreign food clearly",
+              "prompt": "Introduce a foreign dish with a crisp one-line definition.",
+              "sample_response": "That said, one foreign dish I genuinely love is takoyaki, which is basically savory batter balls filled with tender diced octopus."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1362",
+              "ielts_question": "What kinds of foreign food are popular in your country?",
+              "context": "Highlighting popular foreign cuisines",
+              "prompt": "Give a clear example of a foreign food locals enjoy.",
+              "sample_response": "Japanese and Korean dishes lead the pack; one specific option people genuinely love is bibimbap, which is basically a warm rice bowl topped with vegetables and chili paste."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 2",
+          "target_frame": "I actually eat it pretty much on a [frequency] basis.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0272",
+              "ielts_question": "How often do you cook?",
+              "context": "Describing cooking habits",
+              "prompt": "State how often you make meals at home.",
+              "sample_response": "I actually cook pretty much on a daily basis, mostly simple stir-fries or rice rolls after work."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C097",
+              "ielts_question": "Describe a great dinner you enjoyed with friends or family",
+              "context": "Mentioning regular family dinners",
+              "prompt": "Explain how regularly you gather for a meal like that.",
+              "sample_response": "We don't do huge banquets constantly, though I actually have a relaxed dinner with close friends pretty much on a monthly basis."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1356",
+              "ielts_question": "How have people's eating habits changed compared to the past?",
+              "context": "Shifts in modern eating frequency",
+              "prompt": "Comment on how often younger workers eat out or order in.",
+              "sample_response": "Compared with my parents' generation, a lot of young professionals now rely on food delivery pretty much on a daily basis."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "Part of it is simply that [reason 1], though honestly, it's also a super practical way to [benefit 2].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0268",
+              "ielts_question": "Do you like cooking?",
+              "context": "Explaining why you enjoy cooking",
+              "prompt": "Give both an enjoyment reason and a practical reason.",
+              "sample_response": "I do enjoy it. Part of it is simply that it helps me unwind, though honestly, it's also a super practical way to control what goes into my food."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C090",
+              "ielts_question": "Describe a person who likes to cook for others",
+              "context": "Why someone cooks for others",
+              "prompt": "Explain your friend's or relative's motivation for cooking.",
+              "sample_response": "Part of it is simply that my mom loves hosting, though honestly, cooking big batches is also a super practical way to bring everyone to the same table."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1360",
+              "ielts_question": "What do you think are the benefits of having dinner together?",
+              "context": "Benefits of shared dinners",
+              "prompt": "Explain why families benefit from eating dinner together.",
+              "sample_response": "Part of it is simply that food tastes better in good company, though honestly, it's also a super practical way to check in after a busy day."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 2",
+          "target_frame": "You don't need some complicated recipe that you have to follow to a T.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0274",
+              "ielts_question": "Do you want to learn how to cook well?",
+              "context": "Learning to cook well",
+              "prompt": "Explain your relaxed approach to improving in the kitchen.",
+              "sample_response": "I'd like to get better at the basics. I don't think you need some complicated recipe that you have to follow to a T just to eat well."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C096",
+              "ielts_question": "Describe an unusual meal you had",
+              "context": "Describing an improvised meal",
+              "prompt": "Note how casual the cooking method was.",
+              "sample_response": "It wasn't some complicated recipe that anyone had to follow to a T, just whatever fresh herbs and grilled fish were caught that afternoon."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1346",
+              "ielts_question": "What do we need to prepare when we need to cook?",
+              "context": "Preparing to cook at home",
+              "prompt": "Argue that simple prep beats rigid instructions.",
+              "sample_response": "Honestly, you mostly need fresh basics and a decent knife; you don't need some complicated recipe that you have to follow to a T."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "My usual version is pretty basic with [A], [B], and [C], and maybe [optional] if I feel like [action].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0282",
+              "ielts_question": "Do you usually eat breakfast at home?",
+              "context": "Typical weekday breakfast",
+              "prompt": "Describe what your regular breakfast looks like.",
+              "sample_response": "Usually, yes. My usual version is pretty basic with toast, eggs, and fruit, and maybe iced coffee if I feel like waking up properly."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C095",
+              "ielts_question": "Describe a foreign food you tried and liked",
+              "context": "Customizing a foreign dish",
+              "prompt": "Describe your preferred toppings or fillings.",
+              "sample_response": "When I make homemade ramen, my usual version is pretty basic with scallions, bok choy, and tofu, and maybe a soft-boiled egg if I feel like timing it."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1355",
+              "ielts_question": "Do you think people are less willing to cook meals by themselves these days, compared to the past?",
+              "context": "Quick home cooking vs eating out",
+              "prompt": "Show that home-cooked meals don't have to be elaborate.",
+              "sample_response": "Most busy people keep their usual dinners pretty basic with rice, greens, and a protein, and maybe a quick soup if they feel like simmering something."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 3",
+          "target_frame": "Honestly, that no-frills [detail] is my favorite part because even when [X] is simple, it ties the whole thing together.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0709",
+              "ielts_question": "Do you like to eat with others?",
+              "context": "Simple joy of shared meals",
+              "prompt": "Point out one modest detail that makes group meals better.",
+              "sample_response": "Yes, definitely. Honestly, that no-frills table conversation is my favorite part because even when the food is simple, it ties the whole meal together."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C097",
+              "ielts_question": "Describe a great dinner you enjoyed with friends or family",
+              "context": "What made a dinner memorable",
+              "prompt": "Highlight a simple finishing touch from the meal.",
+              "sample_response": "Honestly, that no-frills herb broth was my favorite part because even when the side dishes were simple, it tied the whole dinner together."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1361",
+              "ielts_question": "What are the qualities of being a good restaurant?",
+              "context": "Qualities of a great restaurant",
+              "prompt": "Argue that consistency matters more than flashy decor.",
+              "sample_response": "At a neighborhood spot, a no-frills house sauce is often the best part because even when the menu is small, it ties the whole experience together."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 4",
+          "target_frame": "Unlike [contrast] that take forever and require fancy [skill], [item] is totally forgiving and easy to adapt.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0267",
+              "ielts_question": "Do you enjoy cooking with others?",
+              "context": "Choosing dishes for group cooking",
+              "prompt": "Explain what kind of food works best when cooking with friends.",
+              "sample_response": "Yes, if we pick something relaxed. Unlike fancy pastries that take forever and require precise techniques, spring rolls are totally forgiving and easy to adapt."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C090",
+              "ielts_question": "Describe a person who likes to cook for others",
+              "context": "A cook's signature everyday dish",
+              "prompt": "Contrast an approachable dish with high-effort cooking.",
+              "sample_response": "Unlike slow-braised banquets that take forever and require fancy techniques, her fried rice is totally forgiving and easy to adapt for guests."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1354",
+              "ielts_question": "Why are some foreign foods more popular in one place than others?",
+              "context": "Why certain foreign foods go mainstream",
+              "prompt": "Explain why adaptable foreign dishes spread faster than rigid ones.",
+              "sample_response": "Unlike regional dishes that take forever and require hard-to-find ingredients, tacos or rice rolls are totally forgiving and easy to adapt to local tastes."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 4",
+          "target_frame": "It's [adj 1], budget-friendly, and pretty quick once you get the hang of [V-ing].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0263",
+              "ielts_question": "Do you bring food or snacks with you when going out?",
+              "context": "Packing food for long days out",
+              "prompt": "Explain why a portable homemade item makes a great snack.",
+              "sample_response": "Sometimes, especially rice rolls. They're filling, budget-friendly, and pretty quick to pack once you get the hang of wrapping them tightly."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C094",
+              "ielts_question": "Describe a special food people eat on special occasions",
+              "context": "Comparing festive prep to daily prep",
+              "prompt": "Describe a traditional dish that feels manageable with practice.",
+              "sample_response": "Wrapping banh tet looks intimidating at first, yet it's budget-friendly and pretty manageable once you get the hang of tying the bamboo strings evenly."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1075",
+              "ielts_question": "Do you think young people prefer traditional food or fast food? Why?",
+              "context": "Why fast food appeals to young people",
+              "prompt": "Compare convenience factors between fast food and home cooking.",
+              "sample_response": "Fast food wins on speed, though simple stir-fries are just as filling, budget-friendly, and pretty quick once you get the hang of prepping ingredients ahead."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 5",
+          "target_frame": "I genuinely love how easily good food travels across cultures and adapts to everyday life.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0716",
+              "ielts_question": "Has the kind of food you like changed as you've got older?",
+              "context": "How your palate broadened over time",
+              "prompt": "Reflect on trying flavors from other countries as an adult.",
+              "sample_response": "Yes, a lot. Growing up I stuck to local food, whereas now I genuinely love how easily good food travels across cultures and adapts to everyday life."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C095",
+              "ielts_question": "Describe a foreign food you tried and liked",
+              "context": "Warm concluding sentence",
+              "prompt": "Close your foreign-food talk with a broader reflection.",
+              "sample_response": "It's become part of my normal week, and I genuinely love how easily good food travels across cultures and adapts to everyday life."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1068",
+              "ielts_question": "What does tourism have to do with cultural exchange?",
+              "context": "Tourism and cultural exchange",
+              "prompt": "Connect travel with the spread of everyday cuisine.",
+              "sample_response": "Tourism accelerates that exchange; you see how easily good food travels across cultures and adapts to everyday life once travelers bring ideas back home."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a full 2-minute answer using the outline and target phrases, then compare with the model script.",
+      "items": [
+        {
+          "id": "sp_51",
+          "question": "A foreign food you like and have tried (kimbap)",
+          "cue_points": [
+            "What the food is and where it comes from",
+            "How often you eat it and how it is prepared",
+            "What ingredients or flavors you usually include",
+            "And explain why you like it and would love to try it in its home country"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Introducing the Dish and Personal Context",
+              "goal": "Frame your preference for Vietnamese cuisine first, then introduce kimbap clearly as a favorite foreign dish.",
+              "keywords": [
+                "hands down",
+                "satisfy pretty much any craving",
+                "that said",
+                "genuinely love",
+                "kimbap",
+                "wrapped in seaweed"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Frequency and Practical Preparation",
+              "goal": "Explain how often you eat it and walk through the effortless, no-recipe-required assembly steps.",
+              "keywords": [
+                "on a weekly basis",
+                "clear out",
+                "follow to a T",
+                "lay down a sheet",
+                "spread out",
+                "on hand"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Typical Fillings, Rolling, and Dipping Sauce",
+              "goal": "Name your go-to fillings, describe rolling and slicing, and spotlight the simple hot-sauce-and-mayo dip.",
+              "keywords": [
+                "feel like cooking",
+                "roll it up tight",
+                "brings out the flavor",
+                "bite-sized pieces",
+                "no-frills dipping sauce",
+                "ties the whole thing together"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Why It Is Easy and Practical",
+              "goal": "Contrast kimbap with fussy dishes and emphasize how filling, budget-friendly, and forgiving it is.",
+              "keywords": [
+                "take forever",
+                "fancy cooking techniques",
+                "totally forgiving",
+                "easy to adapt",
+                "budget-friendly",
+                "get the hang of"
+              ]
+            },
+            {
+              "part_number": 5,
+              "title": "Future Plans and Cultural Appeal",
+              "goal": "Share your wish to try authentic kimbap in Korea and close with how food travels across cultures.",
+              "keywords": [
+                "seasoning and ingredients",
+                "street stall",
+                "family-run shop",
+                "regular staple",
+                "travels across cultures",
+                "adapts to everyday life"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0711",
+              "text": "What is your favourite food?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0268",
+              "text": "Do you like cooking?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0272",
+              "text": "How often do you cook?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0716",
+              "text": "Has the kind of food you like changed as you've got older?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0727",
+              "text": "What snacks do you like to eat?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C095",
+              "text": "Describe a foreign food you tried and liked"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C094",
+              "text": "Describe a special food people eat on special occasions"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C090",
+              "text": "Describe a person who likes to cook for others"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1345",
+              "text": "Is foreign food popular in where you live? Why?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1354",
+              "text": "Why are some foreign foods more popular in one place than others?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1362",
+              "text": "What kinds of foreign food are popular in your country?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1068",
+              "text": "What does tourism have to do with cultural exchange?"
+            }
+          ],
+          "target_phrases": [
+            "hands down my favorite",
+            "satisfy pretty much any craving",
+            "on a weekly basis",
+            "clear out whatever ingredients",
+            "follow to a T",
+            "have on hand",
+            "brings out the flavor",
+            "no-frills dipping sauce",
+            "ties the whole thing together",
+            "totally forgiving and easy to adapt",
+            "get the hang of rolling it cleanly",
+            "travels across cultures and adapts to everyday life"
+          ],
+          "model_answer": "Well, Vietnamese food is still hands down my favorite, mostly because there's so much variety that I can satisfy pretty much any craving without looking elsewhere. That said, one foreign dish I genuinely love is kimbap, which is basically Korean rice rolls wrapped in seaweed.\n\nI actually eat it pretty much on a weekly basis. Part of it is simply that it tastes great, though honestly, it's also a super practical way to clear out whatever ingredients are sitting in my fridge. You don't need some complicated recipe that you have to follow to a T. You just lay down a sheet of seaweed, spread out a thin layer of rice, and line up whatever fillings you have on hand.\n\nMy usual version is pretty basic with sausage, cucumber, carrot, and maybe a strip of egg if I feel like cooking one. Then I roll it up tight, sprinkle some sesame seeds on top, which really brings out the flavor, slice it into bite-sized pieces, and dip it in a mix of hot sauce and mayonnaise. Honestly, that no-frills dipping sauce is my favorite part because even when the fillings are super simple, the sauce ties the whole thing together.\n\nUnlike dishes that take forever and require fancy cooking techniques, kimbap is totally forgiving and easy to adapt. It's filling, budget-friendly, and pretty quick once you get the hang of rolling it cleanly.\n\nI'm sure the seasoning and ingredients taste even better in Korea, so I'd love to try it from a street stall or a tiny family-run shop there someday. For now, it's become a regular staple in my Hanoi routine, and I genuinely love how easily good food travels across cultures and adapts to everyday life."
+        }
+      ]
+    }
+  ]
+}

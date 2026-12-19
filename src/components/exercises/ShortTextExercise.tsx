@@ -59,6 +59,9 @@ interface ShortTextExerciseProps {
   explanation?: string;
   bookmarkType?: BookmarkType;
   bookmarkTitle?: string;
+  /** When true (in Review), always start blank & unrevealed so Mandy tests herself fresh */
+  freshReviewMode?: boolean;
+  lastStatusHint?: string;
   onResult?: (correct: boolean, assisted: boolean) => void;
 }
 
@@ -78,16 +81,20 @@ export function ShortTextExercise({
   explanation,
   bookmarkType,
   bookmarkTitle,
+  freshReviewMode = false,
+  lastStatusHint,
   onResult,
 }: ShortTextExerciseProps) {
   const { snapshot, logAttempt, clearAttempts, markMastery, isSaved, toggleSaved } = useLearner();
   const savedAttempt = snapshot.attempts[itemId];
 
-  const [value, setValue] = useState(() => savedAttempt?.answer ?? '');
+  const [value, setValue] = useState(() => (freshReviewMode ? '' : savedAttempt?.answer ?? ''));
   const [hintLevel, setHintLevel] = useState(0);
-  const [revealed, setRevealed] = useState(() => Boolean(savedAttempt && !savedAttempt.answer));
+  const [revealed, setRevealed] = useState(() =>
+    freshReviewMode ? false : Boolean(savedAttempt && !savedAttempt.answer)
+  );
   const [status, setStatus] = useState<'idle' | 'correct' | 'wrong' | 'assisted'>(() => {
-    if (!savedAttempt) return 'idle';
+    if (freshReviewMode || !savedAttempt) return 'idle';
     if (savedAttempt.correct) return savedAttempt.assisted ? 'assisted' : 'correct';
     return savedAttempt.assisted && !savedAttempt.answer ? 'assisted' : 'wrong';
   });
@@ -212,7 +219,10 @@ export function ShortTextExercise({
       }`}
     >
       <div className="row-between">
-        <span className="eyebrow">{eyebrow}</span>
+        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+          <span className="eyebrow">{eyebrow}</span>
+          {lastStatusHint && <span className="pill pill-peach">{lastStatusHint}</span>}
+        </div>
         {bookmarkType && contextId && (
           <button
             type="button"

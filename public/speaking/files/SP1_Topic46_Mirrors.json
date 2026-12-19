@@ -1,0 +1,1470 @@
+{
+  "topic_id": 46,
+  "topic": "Mirrors",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 24,
+    "matching_rounds": 2,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 38,
+    "pass2_total_blanks": 100,
+    "pass3_total_blanks": 149,
+    "context_transfer_prompts": 27,
+    "error_correction_items": 12,
+    "reconstruction_items": 12,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "more than I'd like to admit",
+          "meaning": "to a greater degree than feels comfortable to confess"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "structure",
+          "phrase": "catch myself [glancing at my reflection]",
+          "meaning": "suddenly notice that you are doing something automatically"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "glance at my reflection",
+          "meaning": "take a very quick look at your image in a mirror or glass"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "completely absent-mindedly",
+          "meaning": "without paying conscious attention or thinking about it"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a practical reason",
+          "meaning": "a useful, everyday motive rather than pure vanity or habit"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "position my lips",
+          "meaning": "shape or place the mouth carefully to pronounce a sound"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "get ready",
+          "meaning": "prepare yourself to leave the house, including clothes and grooming"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "do my makeup",
+          "meaning": "apply cosmetics like foundation, lipstick, or mascara"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "structure",
+          "phrase": "all in all",
+          "meaning": "taking everything into account as a final summary"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "dozens of times a day",
+          "meaning": "very frequently throughout a single day"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "check my appearance",
+          "meaning": "look quickly to make sure hair, clothes, or face look neat"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "have [mirrors] built in",
+          "meaning": "include a feature as a permanent part inside a product"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "touch up",
+          "meaning": "make quick, small fixes to makeup or hair later in the day"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a great decorative element",
+          "meaning": "an item that adds visual style and interest to a room"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a full-length standing mirror",
+          "meaning": "a tall mirror on a base that shows your entire body"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "decorative lighting",
+          "meaning": "soft or styled lights added mainly for visual atmosphere"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "reflect light",
+          "meaning": "bounce brightness back across a space so it feels lighter"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "create the illusion of more space",
+          "meaning": "make a small room visually appear larger than it really is"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "look gorgeous on the hanger",
+          "meaning": "appear very attractive while hanging in a store before trying it on"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "try [them] on",
+          "meaning": "put on clothes briefly in a store to check fit and style"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "suit my proportions",
+          "meaning": "match and flatter the natural shape and balance of one's body"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "from different angles",
+          "meaning": "by turning to view something from the front, side, and back"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "under different lighting",
+          "meaning": "seen in varied light sources like daylight versus indoor bulbs"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "structure",
+          "phrase": "I'd rather [spend extra minutes] than [regret it]",
+          "meaning": "express a clear preference for one action over an undesirable alternative"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I have a little mirror ___ my desk ___ my dorm, so I catch ___ glancing ___ my reflection all day, sometimes completely absent-mindedly.",
+          "cues": [],
+          "answers": [
+            "above",
+            "in",
+            "myself",
+            "at"
+          ],
+          "full_sentence": "I have a little mirror above my desk in my dorm, so I catch myself glancing at my reflection all day, sometimes completely absent-mindedly.",
+          "note": "above my desk | catch myself + V-ing | glance at"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "I'm learning English and Mandarin, and watching my mouth helps me ___ ___ I position my lips ___ different sounds.",
+          "cues": [],
+          "answers": [
+            "see",
+            "how",
+            "for"
+          ],
+          "full_sentence": "I'm learning English and Mandarin, and watching my mouth helps me see how I position my lips for different sounds.",
+          "note": "help + object + bare infinitive 'see' | how clause | position lips for"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "And obviously I use mirrors ___ getting ready and ___ my makeup, ___ my phone's front camera.",
+          "cues": [],
+          "answers": [
+            "for",
+            "doing",
+            "or"
+          ],
+          "full_sentence": "And obviously I use mirrors for getting ready and doing my makeup, or my phone's front camera.",
+          "note": "use X for + V-ing | parallel gerund 'doing' my makeup"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "If I need ___ check my appearance, I just use my phone, and some ___ my makeup products have mirrors built ___, so technically I'm carrying ___ few anyway.",
+          "cues": [],
+          "answers": [
+            "to",
+            "of",
+            "in",
+            "a"
+          ],
+          "full_sentence": "If I need to check my appearance, I just use my phone, and some of my makeup products have mirrors built in, so technically I'm carrying a few anyway.",
+          "note": "need to + V | some of my | built in | a few"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Plus, ___ always the school bathroom ___ touching ___.",
+          "cues": [],
+          "answers": [
+            "there's",
+            "for",
+            "up"
+          ],
+          "full_sentence": "Plus, there's always the school bathroom for touching up.",
+          "note": "there's always | for + V-ing | phrasal verb 'touch up'"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "I'd love ___ full-length standing mirror ___ a beautiful frame, maybe with some decorative lighting ___ it.",
+          "cues": [],
+          "answers": [
+            "a",
+            "with",
+            "around"
+          ],
+          "full_sentence": "I'd love a full-length standing mirror with a beautiful frame, maybe with some decorative lighting around it.",
+          "note": "I'd love a | mirror with a frame | lighting around it"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Mirrors also reflect light and create ___ illusion ___ more space ___ a small room.",
+          "cues": [],
+          "answers": [
+            "the",
+            "of",
+            "in"
+          ],
+          "full_sentence": "Mirrors also reflect light and create the illusion of more space in a small room.",
+          "note": "the illusion of | in a small room"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I'd just ___ careful ___ I put it, because ___ feng shui.",
+          "cues": [],
+          "answers": [
+            "be",
+            "where",
+            "of"
+          ],
+          "full_sentence": "I'd just be careful where I put it, because of feng shui.",
+          "note": "would be careful where + clause | because of + noun"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "I've bought things ___ looked gorgeous ___ the hanger and then disappointed me once I tried them ___.",
+          "cues": [],
+          "answers": [
+            "that",
+            "on",
+            "on"
+          ],
+          "full_sentence": "I've bought things that looked gorgeous on the hanger and then disappointed me once I tried them on.",
+          "note": "relative 'that' | on the hanger | separable phrasal verb 'tried them on'"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "Sometimes the cut doesn't suit my proportions, the color looks completely different ___ my skin, ___ the silhouette just doesn't work.",
+          "cues": [],
+          "answers": [
+            "against",
+            "or"
+          ],
+          "full_sentence": "Sometimes the cut doesn't suit my proportions, the color looks completely different against my skin, or the silhouette just doesn't work.",
+          "note": "look different against my skin | list conjunction 'or'"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "So when I shop, I spend a while checking ___ ___ the mirror ___ different angles and ___ different lighting.",
+          "cues": [],
+          "answers": [
+            "myself",
+            "in",
+            "from",
+            "under"
+          ],
+          "full_sentence": "So when I shop, I spend a while checking myself in the mirror from different angles and under different lighting.",
+          "note": "spend time + V-ing | in the mirror | from angles | under lighting"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I'd rather spend ___ few extra minutes ___ take something home ___ regret it.",
+          "cues": [],
+          "answers": [
+            "a",
+            "than",
+            "and"
+          ],
+          "full_sentence": "I'd rather spend a few extra minutes than take something home and regret it.",
+          "note": "would rather + V + than + V | a few + plural"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I have a little mirror ___ my desk ___ my dorm, so I ___ ___ ___ ___ my ___ ___ day, sometimes ___ ___.",
+          "cues": [
+            "over",
+            "prep.",
+            "notice verb",
+            "reflexive",
+            "peeking (V-ing)",
+            "prep.",
+            "mirrored image",
+            "entire",
+            "totally",
+            "without thinking"
+          ],
+          "answers": [
+            "above",
+            "in",
+            "catch",
+            "myself",
+            "glancing",
+            "at",
+            "reflection",
+            "all",
+            "completely",
+            "absent-mindedly"
+          ],
+          "full_sentence": "I have a little mirror above my desk in my dorm, so I catch myself glancing at my reflection all day, sometimes completely absent-mindedly."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "I'm learning English and Mandarin, and ___ my mouth ___ me ___ ___ I ___ my ___ ___ different ___.",
+          "cues": [
+            "observing (V-ing)",
+            "assists",
+            "observe",
+            "manner adv.",
+            "place verb",
+            "mouth edges",
+            "prep.",
+            "phonemes"
+          ],
+          "answers": [
+            "watching",
+            "helps",
+            "see",
+            "how",
+            "position",
+            "lips",
+            "for",
+            "sounds"
+          ],
+          "full_sentence": "I'm learning English and Mandarin, and watching my mouth helps me see how I position my lips for different sounds."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "And ___ I use mirrors ___ ___ ___ and ___ my ___, ___ my phone's ___ ___.",
+          "cues": [
+            "clearly",
+            "prep.",
+            "preparing (V-ing)",
+            "particle",
+            "applying (V-ing)",
+            "cosmetics",
+            "conj.",
+            "forward-facing",
+            "lens"
+          ],
+          "answers": [
+            "obviously",
+            "for",
+            "getting",
+            "ready",
+            "doing",
+            "makeup",
+            "or",
+            "front",
+            "camera"
+          ],
+          "full_sentence": "And obviously I use mirrors for getting ready and doing my makeup, or my phone's front camera."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "If I need ___ ___ my ___, I just use my phone, and some ___ my makeup products have mirrors ___ ___, so ___ I'm ___ ___ few ___.",
+          "cues": [
+            "infinitive",
+            "inspect",
+            "looks",
+            "prep.",
+            "integrated",
+            "particle",
+            "strictly speaking",
+            "bringing (V-ing)",
+            "article",
+            "regardless"
+          ],
+          "answers": [
+            "to",
+            "check",
+            "appearance",
+            "of",
+            "built",
+            "in",
+            "technically",
+            "carrying",
+            "a",
+            "anyway"
+          ],
+          "full_sentence": "If I need to check my appearance, I just use my phone, and some of my makeup products have mirrors built in, so technically I'm carrying a few anyway."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "Plus, ___ ___ the school ___ ___ ___ ___.",
+          "cues": [
+            "existential contraction",
+            "at all times",
+            "WC / lavatory",
+            "prep.",
+            "freshening (V-ing)",
+            "particle"
+          ],
+          "answers": [
+            "there's",
+            "always",
+            "bathroom",
+            "for",
+            "touching",
+            "up"
+          ],
+          "full_sentence": "Plus, there's always the school bathroom for touching up."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "I'd love ___ ___ ___ mirror ___ a beautiful ___, maybe with some ___ ___ ___ it.",
+          "cues": [
+            "article",
+            "head-to-toe",
+            "upright",
+            "prep.",
+            "border/rim",
+            "ornamental",
+            "illumination",
+            "on all sides of"
+          ],
+          "answers": [
+            "a",
+            "full-length",
+            "standing",
+            "with",
+            "frame",
+            "decorative",
+            "lighting",
+            "around"
+          ],
+          "full_sentence": "I'd love a full-length standing mirror with a beautiful frame, maybe with some decorative lighting around it."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "Mirrors also ___ ___ and ___ ___ ___ ___ more ___ ___ a small room.",
+          "cues": [
+            "bounce back",
+            "glow / rays",
+            "produce",
+            "article",
+            "visual trick",
+            "prep.",
+            "open area",
+            "prep."
+          ],
+          "answers": [
+            "reflect",
+            "light",
+            "create",
+            "the",
+            "illusion",
+            "of",
+            "space",
+            "in"
+          ],
+          "full_sentence": "Mirrors also reflect light and create the illusion of more space in a small room."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I'd just ___ ___ ___ I ___ it, ___ ___ feng shui.",
+          "cues": [
+            "copula",
+            "cautious",
+            "rel. adverb",
+            "place verb",
+            "due",
+            "prep."
+          ],
+          "answers": [
+            "be",
+            "careful",
+            "where",
+            "put",
+            "because",
+            "of"
+          ],
+          "full_sentence": "I'd just be careful where I put it, because of feng shui."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "I've bought things ___ looked ___ ___ the ___ and then ___ me ___ I ___ them ___.",
+          "cues": [
+            "rel. pronoun",
+            "stunning",
+            "prep.",
+            "hook/rack",
+            "let down",
+            "as soon as",
+            "tested",
+            "particle"
+          ],
+          "answers": [
+            "that",
+            "gorgeous",
+            "on",
+            "hanger",
+            "disappointed",
+            "once",
+            "tried",
+            "on"
+          ],
+          "full_sentence": "I've bought things that looked gorgeous on the hanger and then disappointed me once I tried them on."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "Sometimes the ___ doesn't ___ my ___, the color looks ___ ___ ___ my ___, ___ the ___ just doesn't work.",
+          "cues": [
+            "garment shape",
+            "flatter/fit",
+            "body balance",
+            "totally",
+            "unlike",
+            "next to",
+            "complexion",
+            "conj.",
+            "outline"
+          ],
+          "answers": [
+            "cut",
+            "suit",
+            "proportions",
+            "completely",
+            "different",
+            "against",
+            "skin",
+            "or",
+            "silhouette"
+          ],
+          "full_sentence": "Sometimes the cut doesn't suit my proportions, the color looks completely different against my skin, or the silhouette just doesn't work."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "So when I shop, I ___ a ___ ___ ___ ___ the mirror ___ different ___ and ___ different ___.",
+          "cues": [
+            "use time",
+            "short period",
+            "inspecting (V-ing)",
+            "reflexive",
+            "prep.",
+            "prep.",
+            "viewpoints",
+            "prep.",
+            "illumination"
+          ],
+          "answers": [
+            "spend",
+            "while",
+            "checking",
+            "myself",
+            "in",
+            "from",
+            "angles",
+            "under",
+            "lighting"
+          ],
+          "full_sentence": "So when I shop, I spend a while checking myself in the mirror from different angles and under different lighting."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I'd ___ ___ ___ few ___ minutes ___ ___ something ___ ___ ___ it.",
+          "cues": [
+            "prefer adv.",
+            "devote",
+            "article",
+            "additional",
+            "conj.",
+            "bring",
+            "house",
+            "conj.",
+            "feel sorry about"
+          ],
+          "answers": [
+            "rather",
+            "spend",
+            "a",
+            "extra",
+            "than",
+            "take",
+            "home",
+            "and",
+            "regret"
+          ],
+          "full_sentence": "I'd rather spend a few extra minutes than take something home and regret it."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I have ___ little ___ ___ my ___ ___ my ___, so I ___ ___ ___ ___ my ___ ___ ___, sometimes ___ ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "mirror",
+            "above",
+            "desk",
+            "in",
+            "dorm",
+            "catch",
+            "myself",
+            "glancing",
+            "at",
+            "reflection",
+            "all",
+            "day",
+            "completely",
+            "absent-mindedly"
+          ],
+          "full_sentence": "I have a little mirror above my desk in my dorm, so I catch myself glancing at my reflection all day, sometimes completely absent-mindedly."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "I'm learning English and Mandarin, and ___ my ___ ___ ___ ___ ___ I ___ my ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "watching",
+            "mouth",
+            "helps",
+            "me",
+            "see",
+            "how",
+            "position",
+            "lips",
+            "for",
+            "different",
+            "sounds"
+          ],
+          "full_sentence": "I'm learning English and Mandarin, and watching my mouth helps me see how I position my lips for different sounds."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "And ___ I use ___ ___ ___ ___ and ___ my ___, ___ my ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "obviously",
+            "mirrors",
+            "for",
+            "getting",
+            "ready",
+            "doing",
+            "makeup",
+            "or",
+            "phone's",
+            "front",
+            "camera"
+          ],
+          "full_sentence": "And obviously I use mirrors for getting ready and doing my makeup, or my phone's front camera."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "If I need ___ ___ my ___, I just ___ my ___, and some ___ my ___ products have ___ ___ ___, so ___ I'm ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "to",
+            "check",
+            "appearance",
+            "use",
+            "phone",
+            "of",
+            "makeup",
+            "mirrors",
+            "built",
+            "in",
+            "technically",
+            "carrying",
+            "a",
+            "few",
+            "anyway"
+          ],
+          "full_sentence": "If I need to check my appearance, I just use my phone, and some of my makeup products have mirrors built in, so technically I'm carrying a few anyway."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___, ___ ___ ___ school ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Plus",
+            "there's",
+            "always",
+            "the",
+            "bathroom",
+            "for",
+            "touching",
+            "up"
+          ],
+          "full_sentence": "Plus, there's always the school bathroom for touching up."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "I'd ___ ___ ___ ___ ___ ___ ___ ___ ___, maybe ___ some ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "love",
+            "a",
+            "full-length",
+            "standing",
+            "mirror",
+            "with",
+            "a",
+            "beautiful",
+            "frame",
+            "with",
+            "decorative",
+            "lighting",
+            "around",
+            "it"
+          ],
+          "full_sentence": "I'd love a full-length standing mirror with a beautiful frame, maybe with some decorative lighting around it."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "Mirrors also ___ ___ and ___ ___ ___ ___ ___ ___ ___ ___ ___ room.",
+          "cues": [],
+          "answers": [
+            "reflect",
+            "light",
+            "create",
+            "the",
+            "illusion",
+            "of",
+            "more",
+            "space",
+            "in",
+            "a",
+            "small"
+          ],
+          "full_sentence": "Mirrors also reflect light and create the illusion of more space in a small room."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I'd ___ ___ ___ ___ ___ ___ ___, ___ ___ feng shui.",
+          "cues": [],
+          "answers": [
+            "just",
+            "be",
+            "careful",
+            "where",
+            "I",
+            "put",
+            "it",
+            "because",
+            "of"
+          ],
+          "full_sentence": "I'd just be careful where I put it, because of feng shui."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "I've ___ things ___ ___ ___ ___ ___ ___ and then ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "bought",
+            "that",
+            "looked",
+            "gorgeous",
+            "on",
+            "the",
+            "hanger",
+            "disappointed",
+            "me",
+            "once",
+            "I",
+            "tried",
+            "them",
+            "on"
+          ],
+          "full_sentence": "I've bought things that looked gorgeous on the hanger and then disappointed me once I tried them on."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "Sometimes the ___ doesn't ___ my ___, the ___ ___ ___ ___ ___ my ___, ___ the ___ just ___ ___.",
+          "cues": [],
+          "answers": [
+            "cut",
+            "suit",
+            "proportions",
+            "color",
+            "looks",
+            "completely",
+            "different",
+            "against",
+            "skin",
+            "or",
+            "silhouette",
+            "doesn't",
+            "work"
+          ],
+          "full_sentence": "Sometimes the cut doesn't suit my proportions, the color looks completely different against my skin, or the silhouette just doesn't work."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "So when I ___, I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ and ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "shop",
+            "spend",
+            "a",
+            "while",
+            "checking",
+            "myself",
+            "in",
+            "the",
+            "mirror",
+            "from",
+            "different",
+            "angles",
+            "under",
+            "different",
+            "lighting"
+          ],
+          "full_sentence": "So when I shop, I spend a while checking myself in the mirror from different angles and under different lighting."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "I'd ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "rather",
+            "spend",
+            "a",
+            "few",
+            "extra",
+            "minutes",
+            "than",
+            "take",
+            "something",
+            "home",
+            "and",
+            "regret",
+            "it"
+          ],
+          "full_sentence": "I'd rather spend a few extra minutes than take something home and regret it."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "more than I'd like to admit",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Checking your phone",
+              "prompt": "Say you unlock your phone way too often each hour.",
+              "answer": "I check my notifications while studying, probably more than I'd like to admit."
+            },
+            {
+              "label": "B",
+              "context": "Spending on takeout",
+              "prompt": "Say you order delivery more often than you should.",
+              "answer": "I order bubble tea on weekends, definitely more than I'd like to admit."
+            },
+            {
+              "label": "C",
+              "context": "Rewatching old shows",
+              "prompt": "Say you keep replaying the same comfort sitcom.",
+              "answer": "I've rewatched that sitcom from start to finish more times than I'd like to admit."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "catch myself [V-ing] ..., sometimes completely absent-mindedly",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Tapping a pen in class",
+              "prompt": "Say you notice yourself tapping your pen without realizing.",
+              "answer": "During long lectures, I catch myself tapping my pen on the desk, sometimes completely absent-mindedly."
+            },
+            {
+              "label": "B",
+              "context": "Scrolling social media",
+              "prompt": "Say you open Instagram out of habit when bored.",
+              "answer": "Whenever I take a five-minute break, I catch myself scrolling through short videos, sometimes completely absent-mindedly."
+            },
+            {
+              "label": "C",
+              "context": "Humming a song",
+              "prompt": "Say you hum tunes while cooking without thinking.",
+              "answer": "While chopping vegetables, I catch myself humming the same chorus over and over, sometimes completely absent-mindedly."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "have [feature] built in",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Study desks",
+              "prompt": "Say a modern desk already includes USB charging ports.",
+              "answer": "I want a study desk that has power outlets and USB ports built in."
+            },
+            {
+              "label": "B",
+              "context": "Travel backpacks",
+              "prompt": "Say a backpack includes a padded laptop sleeve inside.",
+              "answer": "My favorite backpack has a padded laptop sleeve built in, so I don't need a separate case."
+            },
+            {
+              "label": "C",
+              "context": "Language learning apps",
+              "prompt": "Say an app includes a dictionary feature directly inside.",
+              "answer": "That reading app is great because it has a pop-up dictionary built in."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "a great decorative element",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Houseplants",
+              "prompt": "Say a leafy plant adds style to a plain corner.",
+              "answer": "A tall snake plant in the corner is a great decorative element for a minimalist apartment."
+            },
+            {
+              "label": "B",
+              "context": "Framed prints",
+              "prompt": "Say colorful posters brighten up white dorm walls.",
+              "answer": "Framed travel posters are a great decorative element that makes a dorm room feel personal."
+            },
+            {
+              "label": "C",
+              "context": "Table lamps",
+              "prompt": "Say a vintage lamp looks attractive even when switched off.",
+              "answer": "A ceramic bedside lamp is both useful and a great decorative element."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "create the illusion of more space in a small room",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Light wall paint",
+              "prompt": "Say painting walls white makes a tiny studio feel bigger.",
+              "answer": "Pale off-white walls create the illusion of more space in a small room."
+            },
+            {
+              "label": "B",
+              "context": "Minimalist furniture",
+              "prompt": "Say keeping floor areas clear makes a bedroom feel open.",
+              "answer": "Low-profile furniture helps create the illusion of more space in a small room."
+            },
+            {
+              "label": "C",
+              "context": "Sheer curtains",
+              "prompt": "Say letting daylight through makes a narrow living area feel wider.",
+              "answer": "Floor-to-ceiling sheer curtains let light pour in and create the illusion of more space in a small room."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "looked gorgeous on [the hanger / display], and then disappointed me once I tried [it] on",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A linen shirt",
+              "prompt": "Say a shirt looked amazing in the store but fit awkwardly.",
+              "answer": "That linen shirt looked gorgeous on the hanger, and then disappointed me once I tried it on because the sleeves were way too short."
+            },
+            {
+              "label": "B",
+              "context": "Pair of jeans",
+              "prompt": "Say jeans looked trendy on the rack but felt uncomfortable.",
+              "answer": "Those wide-leg jeans looked gorgeous on the hanger, and then disappointed me once I tried them on."
+            },
+            {
+              "label": "C",
+              "context": "Winter coat",
+              "prompt": "Say a coat looked stylish on the mannequin but overwhelmed your frame.",
+              "answer": "The wool coat looked gorgeous on the display rack, and then disappointed me once I tried it on because it swallowed my shoulders."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "suit my proportions",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Selecting glasses frames",
+              "prompt": "Say oversized frames do not match your face shape.",
+              "answer": "Huge round glasses don't really suit my proportions, so I stick to slightly narrower frames."
+            },
+            {
+              "label": "B",
+              "context": "Choosing jackets",
+              "prompt": "Say cropped jackets balance your height better than long ones.",
+              "answer": "Cropped jackets suit my proportions much better than long, boxy coats."
+            },
+            {
+              "label": "C",
+              "context": "Picking handbags",
+              "prompt": "Say giant tote bags look awkward on a petite frame.",
+              "answer": "Medium crossbody bags suit my proportions better than oversized totes."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "from different angles and under different lighting",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Taking product photos",
+              "prompt": "Say you photograph an item before selling it online.",
+              "answer": "Whenever I sell old clothes online, I snap pictures from different angles and under different lighting so buyers see the true color."
+            },
+            {
+              "label": "B",
+              "context": "Choosing paint colors",
+              "prompt": "Say you test paint swatches at morning and night.",
+              "answer": "Before painting a bedroom, you should check the swatches from different angles and under different lighting."
+            },
+            {
+              "label": "C",
+              "context": "Reviewing makeup",
+              "prompt": "Say you check foundation near a window as well as inside.",
+              "answer": "I always inspect my foundation from different angles and under different lighting so it doesn't look patchy outdoors."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "I'd rather [base verb] than [base verb] and regret it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Buying electronics",
+              "prompt": "Say you prefer reading reviews first over rushing a purchase.",
+              "answer": "I'd rather spend an evening reading reviews than buy a defective gadget and regret it."
+            },
+            {
+              "label": "B",
+              "context": "Double-checking essays",
+              "prompt": "Say you prefer proofreading carefully over submitting sloppy work.",
+              "answer": "I'd rather spend ten extra minutes proofreading than hit submit early and regret it."
+            },
+            {
+              "label": "C",
+              "context": "Packing for a trip",
+              "prompt": "Say you prefer checking the weather forecast over packing wrong clothes.",
+              "answer": "I'd rather check the forecast twice than pack the wrong shoes and regret it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I catch myself to glance at my reflection all day.",
+          "corrected": "I catch myself glancing at my reflection all day.",
+          "focus": "verb pattern: 'catch myself + V-ing' (not 'to' infinitive)"
+        },
+        {
+          "id": "e2",
+          "flawed": "Watching my mouth helps me seeing how I position my lips.",
+          "corrected": "Watching my mouth helps me see how I position my lips.",
+          "focus": "'help + object + bare infinitive' (or 'to see', not V-ing)"
+        },
+        {
+          "id": "e3",
+          "flawed": "I use mirrors for get ready and doing my makeup.",
+          "corrected": "I use mirrors for getting ready and doing my makeup.",
+          "focus": "preposition + gerund: 'for getting ready' (parallel with 'doing')"
+        },
+        {
+          "id": "e4",
+          "flawed": "Some of my makeup products have mirrors built-in them.",
+          "corrected": "Some of my makeup products have mirrors built in.",
+          "focus": "predicative phrasing: 'have X built in' (no 'them' after 'in')"
+        },
+        {
+          "id": "e5",
+          "flawed": "Plus, there's always the school bathroom for touch up.",
+          "corrected": "Plus, there's always the school bathroom for touching up.",
+          "focus": "preposition + gerund: 'for touching up' (not bare infinitive)"
+        },
+        {
+          "id": "e6",
+          "flawed": "Mirrors create the illusion to have more space in a small room.",
+          "corrected": "Mirrors create the illusion of more space in a small room.",
+          "focus": "noun collocation: 'the illusion of + noun' (not 'to have')"
+        },
+        {
+          "id": "e7",
+          "flawed": "I'd just be careful where I put it, because feng shui.",
+          "corrected": "I'd just be careful where I put it, because of feng shui.",
+          "focus": "prepositional phrase: 'because of + noun' (not bare 'because')"
+        },
+        {
+          "id": "e8",
+          "flawed": "I've bought things that looked gorgeous on the hanger and disappointed me once I tried on them.",
+          "corrected": "I've bought things that looked gorgeous on the hanger and disappointed me once I tried them on.",
+          "focus": "separable phrasal verb pronoun placement: 'tried them on' (never 'tried on them')"
+        },
+        {
+          "id": "e9",
+          "flawed": "The color looks completely different at my skin.",
+          "corrected": "The color looks completely different against my skin.",
+          "focus": "visual contrast preposition: 'against my skin' (not 'at')"
+        },
+        {
+          "id": "e10",
+          "flawed": "I spend a while to check myself in the mirror from different angles.",
+          "corrected": "I spend a while checking myself in the mirror from different angles.",
+          "focus": "verb pattern: 'spend time + V-ing' (not 'to' infinitive)"
+        },
+        {
+          "id": "e11",
+          "flawed": "I check myself in the mirror from different angles and below different lighting.",
+          "corrected": "I check myself in the mirror from different angles and under different lighting.",
+          "focus": "fixed preposition: 'under different lighting' (not 'below')"
+        },
+        {
+          "id": "e12",
+          "flawed": "I'd rather spend a few extra minutes than taking something home and regret it.",
+          "corrected": "I'd rather spend a few extra minutes than take something home and regret it.",
+          "focus": "parallel structure: 'would rather + bare verb + than + bare verb'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "little mirror above my desk",
+            "in my dorm",
+            "catch myself glancing at my reflection",
+            "absent-mindedly"
+          ],
+          "answer": "I have a little mirror above my desk in my dorm, so I catch myself glancing at my reflection all day, sometimes completely absent-mindedly."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "learning English and Mandarin",
+            "watching my mouth",
+            "helps me see",
+            "position my lips",
+            "different sounds"
+          ],
+          "answer": "I'm learning English and Mandarin, and watching my mouth helps me see how I position my lips for different sounds."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "obviously",
+            "use mirrors for",
+            "getting ready",
+            "doing my makeup",
+            "phone's front camera"
+          ],
+          "answer": "And obviously I use mirrors for getting ready and doing my makeup, or my phone's front camera."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "check my appearance",
+            "use my phone",
+            "makeup products",
+            "mirrors built in",
+            "carrying a few anyway"
+          ],
+          "answer": "If I need to check my appearance, I just use my phone, and some of my makeup products have mirrors built in, so technically I'm carrying a few anyway."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "always",
+            "school bathroom",
+            "for touching up"
+          ],
+          "answer": "Plus, there's always the school bathroom for touching up."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "full-length standing mirror",
+            "beautiful frame",
+            "decorative lighting around it"
+          ],
+          "answer": "I'd love a full-length standing mirror with a beautiful frame, maybe with some decorative lighting around it."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "reflect light",
+            "create the illusion of",
+            "more space",
+            "small room"
+          ],
+          "answer": "Mirrors also reflect light and create the illusion of more space in a small room."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "be careful",
+            "where I put it",
+            "because of feng shui"
+          ],
+          "answer": "I'd just be careful where I put it, because of feng shui."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "looked gorgeous on the hanger",
+            "disappointed me",
+            "once I tried them on"
+          ],
+          "answer": "I've bought things that looked gorgeous on the hanger and then disappointed me once I tried them on."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "cut doesn't suit my proportions",
+            "color looks completely different against my skin",
+            "silhouette just doesn't work"
+          ],
+          "answer": "Sometimes the cut doesn't suit my proportions, the color looks completely different against my skin, or the silhouette just doesn't work."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "spend a while",
+            "checking myself in the mirror",
+            "from different angles",
+            "under different lighting"
+          ],
+          "answer": "So when I shop, I spend a while checking myself in the mirror from different angles and under different lighting."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "I'd rather spend",
+            "a few extra minutes",
+            "than take something home",
+            "regret it"
+          ],
+          "answer": "I'd rather spend a few extra minutes than take something home and regret it."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you like looking at yourself in the mirror?",
+          "target_phrases": [
+            "more than I'd like to admit",
+            "catch myself glancing at my reflection",
+            "completely absent-mindedly",
+            "a practical reason",
+            "position my lips",
+            "get ready",
+            "do my makeup",
+            "all in all",
+            "dozens of times a day"
+          ],
+          "model_answer": "Probably more than I'd like to admit! I have a little mirror above my desk in my dorm, so I catch myself glancing at my reflection all day, sometimes completely absent-mindedly. There's a practical reason too. I'm learning English and Mandarin, and watching my mouth helps me see how I position my lips for different sounds. And obviously I use mirrors for getting ready and doing my makeup, or my phone's front camera. So all in all, dozens of times a day.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you usually take a mirror with you?",
+          "target_phrases": [
+            "check my appearance",
+            "have mirrors built in",
+            "touch up"
+          ],
+          "model_answer": "Not really. If I need to check my appearance, I just use my phone, and some of my makeup products have mirrors built in, so technically I'm carrying a few anyway. Plus, there's always the school bathroom for touching up.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Would you use mirrors to decorate your room?",
+          "target_phrases": [
+            "a great decorative element",
+            "a full-length standing mirror",
+            "decorative lighting",
+            "reflect light",
+            "create the illusion of more space"
+          ],
+          "model_answer": "Definitely. A mirror with an interesting frame or shape is a great decorative element. I'd love a full-length standing mirror with a beautiful frame, maybe with some decorative lighting around it. It'd be practical and look good. Mirrors also reflect light and create the illusion of more space in a small room. I'd just be careful where I put it, because of feng shui.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Would you buy clothes without checking yourself in the mirror first?",
+          "target_phrases": [
+            "look gorgeous on the hanger",
+            "try them on",
+            "suit my proportions",
+            "from different angles",
+            "under different lighting",
+            "I'd rather ... than"
+          ],
+          "model_answer": "Absolutely not. I've bought things that looked gorgeous on the hanger and then disappointed me once I tried them on. Sometimes the cut doesn't suit my proportions, the color looks completely different against my skin, or the silhouette just doesn't work. So when I shop, I spend a while checking myself in the mirror from different angles and under different lighting. I'd rather spend a few extra minutes than take something home and regret it. It's really about not wasting my money.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

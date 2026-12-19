@@ -1,0 +1,1579 @@
+{
+  "topic_id": 12,
+  "topic": "Geography",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 36,
+    "matching_rounds": 3,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 52,
+    "pass2_total_blanks": 94,
+    "pass3_total_blanks": 127,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 13,
+    "reconstruction_items": 12,
+    "speaking_questions": 5
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "devote time to [something]",
+          "meaning": "dedicate hours or effort to an activity or subject"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "structure",
+          "phrase": "nearly as much [time] as",
+          "meaning": "a strong comparison showing a much smaller amount than something else"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "growing up",
+          "meaning": "during childhood and adolescence"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a solid foundation for [understanding]",
+          "meaning": "a strong, reliable base of knowledge to build on"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "other disciplines",
+          "meaning": "different academic fields or areas of study"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "tie into [something]",
+          "meaning": "connect closely with or relate directly to another subject"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "in one way or another",
+          "meaning": "in some manner, even if indirectly"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "natural disasters",
+          "meaning": "extreme natural events such as earthquakes, floods, or storms"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "trace the origins of [something]",
+          "meaning": "find or follow where something began and how it developed"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "make sense of [something]",
+          "meaning": "understand something that might otherwise seem confusing"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "everyday weather patterns",
+          "meaning": "regular, recurring local weather and climate behavior"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "give you the necessary context",
+          "meaning": "provide the background information needed to understand something properly"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "one of those [subjects] whose...",
+          "meaning": "a framing pattern highlighting a defining quality of a category"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "extend far beyond [the classroom]",
+          "meaning": "reach much further than a narrow setting or limit"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be mandatory in school",
+          "meaning": "be required by the curriculum with no option to skip"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "rely heavily on [something]",
+          "meaning": "depend strongly on a particular method or resource"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "rote memorization",
+          "meaning": "learning facts through repetition without deeper understanding"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "label a map",
+          "meaning": "identify and write the names of places on a map"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "get locked out of [class]",
+          "meaning": "be shut outside and prevented from entering a room"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "borderline traumatizing",
+          "meaning": "almost emotionally shocking, often said with dry humor"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "stick with [someone]",
+          "meaning": "stay in your memory long after you first learned it"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "to this day",
+          "meaning": "even now, continuing all the way to the present"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "never really cross my mind",
+          "meaning": "never even occur to me as a thought or possibility"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "not in my wheelhouse",
+          "meaning": "outside my area of skill, strength, or comfort"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "structure",
+          "phrase": "a huge difference between [A] and [B]",
+          "meaning": "a major gap separating two things that might seem similar"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "have a general interest in [something]",
+          "meaning": "be casually curious about a topic without specializing"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "the depth of knowledge",
+          "meaning": "thorough, detailed mastery of a subject"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "teach [something] effectively",
+          "meaning": "explain and instruct in a way that genuinely helps learners"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "structure",
+          "phrase": "see myself [taking a course]",
+          "meaning": "imagine myself doing something in the future"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a formal [geography] course",
+          "meaning": "a structured, official class with a syllabus or teacher"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "anytime soon",
+          "meaning": "in the near future (typically used in negative statements)"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "structure",
+          "phrase": "given how closely [X] ties into [Y]",
+          "meaning": "considering the tight connection between two areas"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "end up [V-ing]",
+          "meaning": "eventually do or experience something without planning to"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "pick up [quite a bit]",
+          "meaning": "learn information or skills casually through exposure"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be constantly exposed to [something]",
+          "meaning": "regularly come across or encounter something"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "social media feed",
+          "meaning": "the stream of posts and updates shown on social platforms"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I didn't devote nearly ___ much time ___ it ___ I did ___ math or literature growing ___.",
+          "cues": [],
+          "answers": [
+            "as",
+            "to",
+            "as",
+            "to",
+            "up"
+          ],
+          "full_sentence": "I didn't devote nearly as much time to it as I did to math or literature growing up.",
+          "note": "nearly as much X as | devote time to | did to (parallel prep.) | growing up"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "But geography gives you ___ solid foundation ___ understanding the world, especially because so many other disciplines tie ___ it ___ one way ___ another.",
+          "cues": [],
+          "answers": [
+            "a",
+            "for",
+            "into",
+            "in",
+            "or"
+          ],
+          "full_sentence": "But geography gives you a solid foundation for understanding the world, especially because so many other disciplines tie into it in one way or another.",
+          "note": "a solid foundation for + V-ing | tie into | in one way or another"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "___ you're trying to understand natural disasters, trace the origins ___ different cultures, or make sense ___ everyday weather patterns, geography gives you ___ necessary context.",
+          "cues": [],
+          "answers": [
+            "Whether",
+            "of",
+            "of",
+            "the"
+          ],
+          "full_sentence": "Whether you're trying to understand natural disasters, trace the origins of different cultures, or make sense of everyday weather patterns, geography gives you the necessary context.",
+          "note": "Whether A, B, or C | origins of | make sense of | the necessary context"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "It's one ___ those subjects ___ relevance extends ___ beyond ___ you learn ___ the classroom.",
+          "cues": [],
+          "answers": [
+            "of",
+            "whose",
+            "far",
+            "what",
+            "in"
+          ],
+          "full_sentence": "It's one of those subjects whose relevance extends far beyond what you learn in the classroom.",
+          "note": "one of those + plural noun | whose + noun | far beyond | what you learn in"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I had ___ incredibly strict teacher ___ relied heavily ___ rote memorization.",
+          "cues": [],
+          "answers": [
+            "this",
+            "who",
+            "on"
+          ],
+          "full_sentence": "I had this incredibly strict teacher who relied heavily on rote memorization.",
+          "note": "narrative 'this' | who (person) | rely heavily on"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "If you couldn't label ___ map, you'd literally ___ locked ___ ___ class.",
+          "cues": [],
+          "answers": [
+            "a",
+            "get",
+            "out",
+            "of"
+          ],
+          "full_sentence": "If you couldn't label a map, you'd literally get locked out of class.",
+          "note": "label a map | get + past participle (passive) | locked out of"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "It was borderline traumatizing, but some ___ that knowledge ___ actually stuck ___ me ___ ___ day.",
+          "cues": [],
+          "answers": [
+            "of",
+            "has",
+            "with",
+            "to",
+            "this"
+          ],
+          "full_sentence": "It was borderline traumatizing, but some of that knowledge has actually stuck with me to this day.",
+          "note": "some of that knowledge (uncountable -> has) | stuck with me | to this day"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I enjoy ___ ___ geography, but ___ it is definitely not ___ my wheelhouse.",
+          "cues": [],
+          "answers": [
+            "learning",
+            "about",
+            "teaching",
+            "in"
+          ],
+          "full_sentence": "I enjoy learning about geography, but teaching it is definitely not in my wheelhouse.",
+          "note": "enjoy + V-ing | learn about | gerund subject 'teaching it is' | in my wheelhouse"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "There's a huge difference ___ having ___ general interest ___ something and having the depth ___ knowledge you'd need ___ teach it effectively.",
+          "cues": [],
+          "answers": [
+            "between",
+            "a",
+            "in",
+            "of",
+            "to"
+          ],
+          "full_sentence": "There's a huge difference between having a general interest in something and having the depth of knowledge you'd need to teach it effectively.",
+          "note": "difference between V-ing and V-ing | a general interest in | depth of knowledge | need to + V"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "I ___ really see ___ ___ ___ formal geography course anytime soon.",
+          "cues": [],
+          "answers": [
+            "can't",
+            "myself",
+            "taking",
+            "a"
+          ],
+          "full_sentence": "I can't really see myself taking a formal geography course anytime soon.",
+          "note": "can't see myself + V-ing | take a course | anytime soon (negative)"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "But ___ how closely geography ties ___ finance and economics, I end ___ picking ___ quite ___ bit anyway.",
+          "cues": [],
+          "answers": [
+            "given",
+            "into",
+            "up",
+            "up",
+            "a"
+          ],
+          "full_sentence": "But given how closely geography ties into finance and economics, I end up picking up quite a bit anyway.",
+          "note": "given how + adv. | tie into | end up + V-ing | pick up | quite a bit"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "Plus, I'm constantly exposed ___ new information ___ ___ social media feed.",
+          "cues": [],
+          "answers": [
+            "to",
+            "through",
+            "my"
+          ],
+          "full_sentence": "Plus, I'm constantly exposed to new information through my social media feed.",
+          "note": "be exposed to | through my social media feed"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I didn't ___ ___ ___ much time ___ it ___ I did ___ math or literature ___ ___.",
+          "cues": [
+            "dedicate",
+            "almost",
+            "comparison",
+            "prep.",
+            "comparison",
+            "prep.",
+            "becoming older (V-ing)",
+            "particle"
+          ],
+          "answers": [
+            "devote",
+            "nearly",
+            "as",
+            "to",
+            "as",
+            "to",
+            "growing",
+            "up"
+          ],
+          "full_sentence": "I didn't devote nearly as much time to it as I did to math or literature growing up."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "But geography gives you a ___ ___ ___ ___ the world, especially because so many other ___ ___ ___ it ___ one way or ___.",
+          "cues": [
+            "strong/reliable",
+            "base",
+            "prep.",
+            "comprehending (V-ing)",
+            "academic fields",
+            "connect",
+            "prep.",
+            "prep.",
+            "one more"
+          ],
+          "answers": [
+            "solid",
+            "foundation",
+            "for",
+            "understanding",
+            "disciplines",
+            "tie",
+            "into",
+            "in",
+            "another"
+          ],
+          "full_sentence": "But geography gives you a solid foundation for understanding the world, especially because so many other disciplines tie into it in one way or another."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "___ you're trying to understand natural ___, ___ the ___ ___ different cultures, or ___ ___ ___ everyday weather patterns, geography gives you the necessary ___.",
+          "cues": [
+            "conj.",
+            "catastrophes",
+            "follow back",
+            "beginnings",
+            "prep.",
+            "verb",
+            "meaning",
+            "prep.",
+            "background"
+          ],
+          "answers": [
+            "Whether",
+            "disasters",
+            "trace",
+            "origins",
+            "of",
+            "make",
+            "sense",
+            "of",
+            "context"
+          ],
+          "full_sentence": "Whether you're trying to understand natural disasters, trace the origins of different cultures, or make sense of everyday weather patterns, geography gives you the necessary context."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "It's one ___ those subjects ___ ___ ___ ___ ___ ___ you learn in the ___.",
+          "cues": [
+            "prep.",
+            "poss. rel. pronoun",
+            "applicability",
+            "reaches",
+            "adv.",
+            "past/outside",
+            "rel. pronoun",
+            "school setting"
+          ],
+          "answers": [
+            "of",
+            "whose",
+            "relevance",
+            "extends",
+            "far",
+            "beyond",
+            "what",
+            "classroom"
+          ],
+          "full_sentence": "It's one of those subjects whose relevance extends far beyond what you learn in the classroom."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I had this ___ ___ teacher ___ ___ ___ ___ ___ memorization.",
+          "cues": [
+            "extremely",
+            "demanding/stern",
+            "rel. pronoun",
+            "depended",
+            "strongly",
+            "prep.",
+            "mechanical/repetitive"
+          ],
+          "answers": [
+            "incredibly",
+            "strict",
+            "who",
+            "relied",
+            "heavily",
+            "on",
+            "rote"
+          ],
+          "full_sentence": "I had this incredibly strict teacher who relied heavily on rote memorization."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "If you couldn't ___ ___ map, you'd ___ ___ ___ ___ ___ class.",
+          "cues": [
+            "mark names on",
+            "article",
+            "no exaggeration",
+            "passive aux.",
+            "shut/barred",
+            "particle",
+            "prep."
+          ],
+          "answers": [
+            "label",
+            "a",
+            "literally",
+            "get",
+            "locked",
+            "out",
+            "of"
+          ],
+          "full_sentence": "If you couldn't label a map, you'd literally get locked out of class."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "It was ___ ___, but some ___ that knowledge ___ actually ___ ___ me ___ ___ ___.",
+          "cues": [
+            "almost/nearly",
+            "emotionally shocking",
+            "prep.",
+            "aux.",
+            "remained",
+            "prep.",
+            "prep.",
+            "demonstrative",
+            "present time"
+          ],
+          "answers": [
+            "borderline",
+            "traumatizing",
+            "of",
+            "has",
+            "stuck",
+            "with",
+            "to",
+            "this",
+            "day"
+          ],
+          "full_sentence": "It was borderline traumatizing, but some of that knowledge has actually stuck with me to this day."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I enjoy ___ ___ geography, but ___ it is ___ not ___ my ___.",
+          "cues": [
+            "studying (V-ing)",
+            "prep.",
+            "instructing (V-ing)",
+            "certainly",
+            "prep.",
+            "area of expertise"
+          ],
+          "answers": [
+            "learning",
+            "about",
+            "teaching",
+            "definitely",
+            "in",
+            "wheelhouse"
+          ],
+          "full_sentence": "I enjoy learning about geography, but teaching it is definitely not in my wheelhouse."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "There's a ___ ___ ___ having a general ___ ___ something and having the ___ ___ knowledge you'd need ___ teach it ___.",
+          "cues": [
+            "massive",
+            "gap/contrast",
+            "prep.",
+            "curiosity",
+            "prep.",
+            "thoroughness",
+            "prep.",
+            "infinitive",
+            "well/capably"
+          ],
+          "answers": [
+            "huge",
+            "difference",
+            "between",
+            "interest",
+            "in",
+            "depth",
+            "of",
+            "to",
+            "effectively"
+          ],
+          "full_sentence": "There's a huge difference between having a general interest in something and having the depth of knowledge you'd need to teach it effectively."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "I can't really ___ ___ ___ a ___ geography ___ ___ ___.",
+          "cues": [
+            "imagine",
+            "reflexive",
+            "enrolling in (V-ing)",
+            "official/structured",
+            "class",
+            "at all",
+            "in the near future"
+          ],
+          "answers": [
+            "see",
+            "myself",
+            "taking",
+            "formal",
+            "course",
+            "anytime",
+            "soon"
+          ],
+          "full_sentence": "I can't really see myself taking a formal geography course anytime soon."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "But ___ how ___ geography ___ ___ finance and economics, I ___ ___ ___ ___ quite a ___ anyway.",
+          "cues": [
+            "considering",
+            "tightly",
+            "connects",
+            "prep.",
+            "eventually (verb)",
+            "particle",
+            "learning casually (V-ing)",
+            "particle",
+            "amount"
+          ],
+          "answers": [
+            "given",
+            "closely",
+            "ties",
+            "into",
+            "end",
+            "up",
+            "picking",
+            "up",
+            "bit"
+          ],
+          "full_sentence": "But given how closely geography ties into finance and economics, I end up picking up quite a bit anyway."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "Plus, I'm ___ ___ ___ new information ___ my social ___ ___.",
+          "cues": [
+            "continually",
+            "shown/subjected",
+            "prep.",
+            "prep.",
+            "platforms",
+            "content stream"
+          ],
+          "answers": [
+            "constantly",
+            "exposed",
+            "to",
+            "through",
+            "media",
+            "feed"
+          ],
+          "full_sentence": "Plus, I'm constantly exposed to new information through my social media feed."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I didn't ___ ___ ___ ___ ___ ___ it ___ I ___ ___ math or literature ___ ___.",
+          "cues": [],
+          "answers": [
+            "devote",
+            "nearly",
+            "as",
+            "much",
+            "time",
+            "to",
+            "as",
+            "did",
+            "to",
+            "growing",
+            "up"
+          ],
+          "full_sentence": "I didn't devote nearly as much time to it as I did to math or literature growing up."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "But geography gives you ___ ___ ___ ___ ___ the world, especially because so many ___ ___ ___ ___ it ___ ___ ___ or ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "solid",
+            "foundation",
+            "for",
+            "understanding",
+            "other",
+            "disciplines",
+            "tie",
+            "into",
+            "in",
+            "one",
+            "way",
+            "another"
+          ],
+          "full_sentence": "But geography gives you a solid foundation for understanding the world, especially because so many other disciplines tie into it in one way or another."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___ you're trying to understand ___ ___, ___ ___ ___ ___ different cultures, or ___ ___ ___ ___ ___ ___, geography gives you the necessary ___.",
+          "cues": [],
+          "answers": [
+            "Whether",
+            "natural",
+            "disasters",
+            "trace",
+            "the",
+            "origins",
+            "of",
+            "make",
+            "sense",
+            "of",
+            "everyday",
+            "weather",
+            "patterns",
+            "context"
+          ],
+          "full_sentence": "Whether you're trying to understand natural disasters, trace the origins of different cultures, or make sense of everyday weather patterns, geography gives you the necessary context."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "It's ___ ___ those subjects ___ ___ ___ ___ ___ ___ you learn ___ the ___.",
+          "cues": [],
+          "answers": [
+            "one",
+            "of",
+            "whose",
+            "relevance",
+            "extends",
+            "far",
+            "beyond",
+            "what",
+            "in",
+            "classroom"
+          ],
+          "full_sentence": "It's one of those subjects whose relevance extends far beyond what you learn in the classroom."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I had ___ ___ ___ teacher ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "this",
+            "incredibly",
+            "strict",
+            "who",
+            "relied",
+            "heavily",
+            "on",
+            "rote",
+            "memorization"
+          ],
+          "full_sentence": "I had this incredibly strict teacher who relied heavily on rote memorization."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "If you ___ ___ ___ ___, you'd ___ ___ ___ ___ ___ class.",
+          "cues": [],
+          "answers": [
+            "couldn't",
+            "label",
+            "a",
+            "map",
+            "literally",
+            "get",
+            "locked",
+            "out",
+            "of"
+          ],
+          "full_sentence": "If you couldn't label a map, you'd literally get locked out of class."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "It was ___ ___, but some ___ that ___ ___ ___ ___ ___ me ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "borderline",
+            "traumatizing",
+            "of",
+            "knowledge",
+            "has",
+            "actually",
+            "stuck",
+            "with",
+            "to",
+            "this",
+            "day"
+          ],
+          "full_sentence": "It was borderline traumatizing, but some of that knowledge has actually stuck with me to this day."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I ___ ___ ___ geography, but ___ it is ___ not ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "enjoy",
+            "learning",
+            "about",
+            "teaching",
+            "definitely",
+            "in",
+            "my",
+            "wheelhouse"
+          ],
+          "full_sentence": "I enjoy learning about geography, but teaching it is definitely not in my wheelhouse."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "There's a ___ ___ ___ ___ a ___ ___ ___ something and ___ the ___ ___ ___ you'd need ___ teach it ___.",
+          "cues": [],
+          "answers": [
+            "huge",
+            "difference",
+            "between",
+            "having",
+            "general",
+            "interest",
+            "in",
+            "having",
+            "depth",
+            "of",
+            "knowledge",
+            "to",
+            "effectively"
+          ],
+          "full_sentence": "There's a huge difference between having a general interest in something and having the depth of knowledge you'd need to teach it effectively."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "I ___ really ___ ___ ___ ___ ___ geography ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "can't",
+            "see",
+            "myself",
+            "taking",
+            "a",
+            "formal",
+            "course",
+            "anytime",
+            "soon"
+          ],
+          "full_sentence": "I can't really see myself taking a formal geography course anytime soon."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "But ___ ___ ___ geography ___ ___ finance and economics, I ___ ___ ___ ___ ___ ___ ___ anyway.",
+          "cues": [],
+          "answers": [
+            "given",
+            "how",
+            "closely",
+            "ties",
+            "into",
+            "end",
+            "up",
+            "picking",
+            "up",
+            "quite",
+            "a",
+            "bit"
+          ],
+          "full_sentence": "But given how closely geography ties into finance and economics, I end up picking up quite a bit anyway."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "Plus, I'm ___ ___ ___ new ___ ___ my ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "constantly",
+            "exposed",
+            "to",
+            "information",
+            "through",
+            "social",
+            "media",
+            "feed"
+          ],
+          "full_sentence": "Plus, I'm constantly exposed to new information through my social media feed."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "didn't devote nearly as much time to [A] as I did to [B] growing up",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Sports vs. reading",
+              "prompt": "Say you spent far less time playing sports than reading as a kid.",
+              "answer": "I didn't devote nearly as much time to sports as I did to reading growing up."
+            },
+            {
+              "label": "B",
+              "context": "Music vs. academics",
+              "prompt": "Say you practiced music way less than schoolwork during childhood.",
+              "answer": "I didn't devote nearly as much time to practicing music as I did to my core classes growing up."
+            },
+            {
+              "label": "C",
+              "context": "Cooking vs. studying",
+              "prompt": "Say you barely spent time in the kitchen compared to studying when you were younger.",
+              "answer": "I didn't devote nearly as much time to cooking as I did to studying growing up."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "give you a solid foundation for [V-ing], especially because so many other [noun] tie into it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "History",
+              "prompt": "Say history builds a strong base for understanding current events because politics and culture connect to it.",
+              "answer": "History gives you a solid foundation for understanding current events, especially because so many other fields like politics and literature tie into it."
+            },
+            {
+              "label": "B",
+              "context": "Basic statistics",
+              "prompt": "Say basic statistics helps you evaluate news because finance and science rely on it.",
+              "answer": "Basic statistics gives you a solid foundation for evaluating everyday news, especially because so many other areas like finance and healthcare tie into it."
+            },
+            {
+              "label": "C",
+              "context": "Psychology",
+              "prompt": "Say psychology helps you understand human behavior because marketing and design connect to it.",
+              "answer": "Psychology gives you a solid foundation for understanding how people make decisions, especially because so many other fields like marketing and design tie into it."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "whether you're trying to [A], [B], or make sense of [C], [subject] gives you the necessary context",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Reading economics",
+              "prompt": "Say economics gives context for understanding inflation, job markets, or housing prices.",
+              "answer": "Whether you're trying to follow inflation, understand the job market, or make sense of housing prices, basic economics gives you the necessary context."
+            },
+            {
+              "label": "B",
+              "context": "Learning a local language when traveling",
+              "prompt": "Say knowing a bit of the local language helps with reading signs, ordering food, or understanding humor.",
+              "answer": "Whether you're trying to read street signs, order food, or make sense of local humor, learning a bit of the language gives you the necessary context."
+            },
+            {
+              "label": "C",
+              "context": "Studying nutrition",
+              "prompt": "Say nutrition knowledge helps with reading labels, planning meals, or understanding energy dips.",
+              "answer": "Whether you're trying to read food labels, plan balanced meals, or make sense of afternoon energy dips, basic nutrition gives you the necessary context."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "one of those [noun] whose relevance extends far beyond [noun/clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Writing clearly",
+              "prompt": "Say clear writing matters well beyond school essays.",
+              "answer": "Clear writing is one of those skills whose relevance extends far beyond school essays."
+            },
+            {
+              "label": "B",
+              "context": "Personal finance",
+              "prompt": "Say financial literacy matters far beyond just paying bills.",
+              "answer": "Financial literacy is one of those subjects whose relevance extends far beyond what you ever see in a textbook."
+            },
+            {
+              "label": "C",
+              "context": "Public speaking",
+              "prompt": "Say public speaking is useful far outside formal presentations.",
+              "answer": "Public speaking is one of those skills whose relevance extends far beyond standing on a stage."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "rely heavily on [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Navigation apps",
+              "prompt": "Say you depend a lot on Google Maps whenever you visit a new district.",
+              "answer": "I rely heavily on map apps whenever I'm navigating an unfamiliar part of town."
+            },
+            {
+              "label": "B",
+              "context": "Exam prep",
+              "prompt": "Say many high school classes still depend too much on memorization.",
+              "answer": "A lot of traditional exam prep still relies heavily on memorization rather than actual application."
+            },
+            {
+              "label": "C",
+              "context": "Remote work",
+              "prompt": "Say modern teams depend a lot on asynchronous messaging.",
+              "answer": "Most remote teams rely heavily on written updates to keep projects moving."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "borderline [adj.], but [clause] has actually stuck with me to this day",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Strict piano lessons",
+              "prompt": "Say your childhood piano drills were almost miserable, yet your sense of rhythm stayed with you.",
+              "answer": "Those weekly piano drills were borderline miserable, but the sense of rhythm I built has actually stuck with me to this day."
+            },
+            {
+              "label": "B",
+              "context": "A tough English teacher",
+              "prompt": "Say your teacher's red-pen feedback was almost brutal, yet her grammar rules stayed with you.",
+              "answer": "Her red-pen feedback was borderline brutal, but half of those writing habits have actually stuck with me to this day."
+            },
+            {
+              "label": "C",
+              "context": "Long handwritten notes",
+              "prompt": "Say copying vocabulary lists by hand felt tedious, yet the words stayed with you.",
+              "answer": "Copying those notes out by hand was borderline exhausting, but a surprising amount of it has actually stuck with me to this day."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "never really crossed my mind + definitely not in my wheelhouse",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Running a restaurant",
+              "prompt": "Say you like eating out, but managing a restaurant is not your thing.",
+              "answer": "Running a restaurant has never really crossed my mind. I love good food, but hospitality management is definitely not in my wheelhouse."
+            },
+            {
+              "label": "B",
+              "context": "Doing stand-up comedy",
+              "prompt": "Say you enjoy dry humor, but performing comedy on stage isn't for you.",
+              "answer": "Doing stand-up has never really crossed my mind. I enjoy dry humor, but performing on stage is definitely not in my wheelhouse."
+            },
+            {
+              "label": "C",
+              "context": "Working in sales",
+              "prompt": "Say you've never thought about a cold-calling sales job because it's outside your strengths.",
+              "answer": "Going into sales has never really crossed my mind, because cold-calling people is definitely not in my wheelhouse."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "there's a huge difference between having a general interest in [noun] and having the depth of knowledge you'd need to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Film criticism",
+              "prompt": "Contrast enjoying movies with having the expertise to write serious film criticism.",
+              "answer": "There's a huge difference between having a general interest in movies and having the depth of knowledge you'd need to critique them professionally."
+            },
+            {
+              "label": "B",
+              "context": "Investing",
+              "prompt": "Contrast casually following markets with managing other people's money.",
+              "answer": "There's a huge difference between having a general interest in investing and having the depth of knowledge you'd need to manage other people's money."
+            },
+            {
+              "label": "C",
+              "context": "Architecture",
+              "prompt": "Contrast admiring buildings with designing safe structures.",
+              "answer": "There's a huge difference between having a general interest in architecture and having the depth of knowledge you'd need to design a building properly."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "can't really see myself [V-ing] anytime soon",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Buying a car",
+              "prompt": "Say you don't picture yourself owning a car in the near future.",
+              "answer": "I can't really see myself buying a car anytime soon, especially with city traffic."
+            },
+            {
+              "label": "B",
+              "context": "Going back to grad school",
+              "prompt": "Say you don't imagine enrolling in another degree program soon.",
+              "answer": "I can't really see myself going back for another full-time degree anytime soon."
+            },
+            {
+              "label": "C",
+              "context": "Deleting social media completely",
+              "prompt": "Say you don't picture yourself quitting social media entirely right now.",
+              "answer": "I can't really see myself deleting all my social media accounts anytime soon."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "given how closely [A] ties into [B], I end up picking up quite a bit anyway",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Technology and daily work",
+              "prompt": "Say because tech connects so closely to your work, you learn a lot about it naturally.",
+              "answer": "Given how closely technology ties into my daily work, I end up picking up quite a bit anyway."
+            },
+            {
+              "label": "B",
+              "context": "History and travel",
+              "prompt": "Say because local history connects to places you visit, you learn plenty just by traveling.",
+              "answer": "Given how closely local history ties into travel, I end up picking up quite a bit anyway."
+            },
+            {
+              "label": "C",
+              "context": "Design and publishing",
+              "prompt": "Say because typography connects to making study materials, you learn a lot by doing it.",
+              "answer": "Given how closely visual design ties into creating study materials, I end up picking up quite a bit anyway."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I didn't devote nearly as much time on geography than I did to math growing up.",
+          "corrected": "I didn't devote nearly as much time to geography as I did to math growing up.",
+          "focus": "devote time to (not 'on'); as much ... as (not 'than')"
+        },
+        {
+          "id": "e2",
+          "flawed": "Geography gives you a solid foundation for understand the world because other disciplines tie with it.",
+          "corrected": "Geography gives you a solid foundation for understanding the world because other disciplines tie into it.",
+          "focus": "foundation for + V-ing; tie into (not 'tie with')"
+        },
+        {
+          "id": "e3",
+          "flawed": "Whether you're trying to trace the origins of different culture or make sense about weather patterns, geography helps.",
+          "corrected": "Whether you're trying to trace the origins of different cultures or make sense of weather patterns, geography helps.",
+          "focus": "different + plural noun ('cultures'); make sense of (not 'about')"
+        },
+        {
+          "id": "e4",
+          "flawed": "It's one of those subject which relevance extend far beyond what you learn in the classroom.",
+          "corrected": "It's one of those subjects whose relevance extends far beyond what you learn in the classroom.",
+          "focus": "one of those + plural noun; whose + singular noun + singular verb ('extends')"
+        },
+        {
+          "id": "e5",
+          "flawed": "I had an incredibly strict teacher who relied heavy in rote memorization.",
+          "corrected": "I had an incredibly strict teacher who relied heavily on rote memorization.",
+          "focus": "adverb 'heavily' (not 'heavy'); rely on (not 'in')"
+        },
+        {
+          "id": "e6",
+          "flawed": "If you couldn't label a map, you'd literally get lock out from class.",
+          "corrected": "If you couldn't label a map, you'd literally get locked out of class.",
+          "focus": "get + past participle ('locked'); locked out of (not 'from')"
+        },
+        {
+          "id": "e7",
+          "flawed": "Some of those knowledges have actually stuck on me until this day.",
+          "corrected": "Some of that knowledge has actually stuck with me to this day.",
+          "focus": "uncountable 'knowledge' (that + has); stuck with me; to this day"
+        },
+        {
+          "id": "e8",
+          "flawed": "No, it's never really crossed in my mind, and teaching is definitely not on my wheelhouse.",
+          "corrected": "No, it's never really crossed my mind, and teaching is definitely not in my wheelhouse.",
+          "focus": "cross my mind (transitive, no 'in'); in my wheelhouse (not 'on')"
+        },
+        {
+          "id": "e9",
+          "flawed": "I enjoy to learn about geography, but teach it is definitely not for me.",
+          "corrected": "I enjoy learning about geography, but teaching it is definitely not for me.",
+          "focus": "enjoy + V-ing; gerund subject ('teaching it is')"
+        },
+        {
+          "id": "e10",
+          "flawed": "There's a huge difference between have a general interest on something and have the depth of knowledge to teach it.",
+          "corrected": "There's a huge difference between having a general interest in something and having the depth of knowledge to teach it.",
+          "focus": "between + V-ing and + V-ing; interest in (not 'on')"
+        },
+        {
+          "id": "e11",
+          "flawed": "I can't really see myself to take a formal geography course anytime soon.",
+          "corrected": "I can't really see myself taking a formal geography course anytime soon.",
+          "focus": "see myself + V-ing (not 'to + V')"
+        },
+        {
+          "id": "e12",
+          "flawed": "Given how close geography ties into finance, I end up to pick up quite a bit anyway.",
+          "corrected": "Given how closely geography ties into finance, I end up picking up quite a bit anyway.",
+          "focus": "adverb 'closely' (modifies verb 'ties'); end up + V-ing (not 'to + V')"
+        },
+        {
+          "id": "e13",
+          "flawed": "Plus, I'm constantly exposing with new information through my social media feed.",
+          "corrected": "Plus, I'm constantly exposed to new information through my social media feed.",
+          "focus": "passive 'be exposed to' (not 'exposing with')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "didn't devote",
+            "nearly as much time",
+            "as I did to",
+            "math or literature",
+            "growing up"
+          ],
+          "answer": "I didn't devote nearly as much time to it as I did to math or literature growing up."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "solid foundation for",
+            "understanding the world",
+            "other disciplines",
+            "tie into",
+            "in one way or another"
+          ],
+          "answer": "But geography gives you a solid foundation for understanding the world, especially because so many other disciplines tie into it in one way or another."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "whether you're trying to",
+            "natural disasters",
+            "trace the origins of",
+            "make sense of",
+            "everyday weather patterns",
+            "necessary context"
+          ],
+          "answer": "Whether you're trying to understand natural disasters, trace the origins of different cultures, or make sense of everyday weather patterns, geography gives you the necessary context."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "one of those subjects",
+            "whose relevance",
+            "extends far beyond",
+            "in the classroom"
+          ],
+          "answer": "It's one of those subjects whose relevance extends far beyond what you learn in the classroom."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "incredibly strict teacher",
+            "relied heavily on",
+            "rote memorization"
+          ],
+          "answer": "I had this incredibly strict teacher who relied heavily on rote memorization."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "couldn't label a map",
+            "literally",
+            "get locked out of class"
+          ],
+          "answer": "If you couldn't label a map, you'd literally get locked out of class."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "borderline traumatizing",
+            "some of that knowledge",
+            "stuck with me",
+            "to this day"
+          ],
+          "answer": "It was borderline traumatizing, but some of that knowledge has actually stuck with me to this day."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "enjoy learning about",
+            "teaching it",
+            "definitely not in my wheelhouse"
+          ],
+          "answer": "I enjoy learning about geography, but teaching it is definitely not in my wheelhouse."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "huge difference between",
+            "general interest in",
+            "depth of knowledge",
+            "teach it effectively"
+          ],
+          "answer": "There's a huge difference between having a general interest in something and having the depth of knowledge you'd need to teach it effectively."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "can't really see myself",
+            "formal geography course",
+            "anytime soon"
+          ],
+          "answer": "I can't really see myself taking a formal geography course anytime soon."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "given how closely",
+            "ties into finance and economics",
+            "end up picking up",
+            "quite a bit anyway"
+          ],
+          "answer": "But given how closely geography ties into finance and economics, I end up picking up quite a bit anyway."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "constantly exposed to",
+            "new information",
+            "through my social media feed"
+          ],
+          "answer": "Plus, I'm constantly exposed to new information through my social media feed."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "How do you like geography?",
+          "target_phrases": [
+            "devote nearly as much time to",
+            "growing up",
+            "a solid foundation for understanding",
+            "other disciplines",
+            "tie into",
+            "in one way or another"
+          ],
+          "model_answer": "I actually kind of like it. I didn't devote nearly as much time to it as I did to math or literature growing up. But geography gives you a solid foundation for understanding the world, especially because so many other disciplines tie into it in one way or another.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you think geography is useful?",
+          "target_phrases": [
+            "natural disasters",
+            "trace the origins of",
+            "make sense of",
+            "everyday weather patterns",
+            "give you the necessary context",
+            "one of those subjects whose relevance",
+            "extends far beyond"
+          ],
+          "model_answer": "Oh, absolutely. Whether you're trying to understand natural disasters, trace the origins of different cultures, or make sense of everyday weather patterns, geography gives you the necessary context. It's one of those subjects whose relevance extends far beyond what you learn in the classroom.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Have you ever learned geography?",
+          "target_phrases": [
+            "mandatory in school",
+            "relied heavily on",
+            "rote memorization",
+            "label a map",
+            "get locked out of class",
+            "borderline traumatizing",
+            "stuck with me to this day"
+          ],
+          "model_answer": "Yeah, it was mandatory in school. I had this incredibly strict teacher who relied heavily on rote memorization. If you couldn't label a map, you'd literally get locked out of class. It was borderline traumatizing, but some of that knowledge has actually stuck with me to this day.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Do you want to be a geography teacher?",
+          "target_phrases": [
+            "never really crossed my mind",
+            "not in my wheelhouse",
+            "a huge difference between",
+            "having a general interest in",
+            "the depth of knowledge",
+            "teach it effectively"
+          ],
+          "model_answer": "No, it's never really crossed my mind. I enjoy learning about geography, but teaching it is definitely not in my wheelhouse. There's a huge difference between having a general interest in something and having the depth of knowledge you'd need to teach it effectively.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Will you learn more about the geography of other countries?",
+          "target_phrases": [
+            "see myself taking a formal geography course",
+            "anytime soon",
+            "given how closely",
+            "ties into",
+            "end up picking up quite a bit",
+            "constantly exposed to",
+            "social media feed"
+          ],
+          "model_answer": "Probably just informally, yeah. I can't really see myself taking a formal geography course anytime soon. But given how closely geography ties into finance and economics, I end up picking up quite a bit anyway. Plus, I'm constantly exposed to new information through my social media feed.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

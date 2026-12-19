@@ -1,0 +1,1793 @@
+{
+  "card_id": "sp2_card10_older_person_admire_david",
+  "card_number": 10,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "Describe someone who is older than you that you admire",
+  "subject": "David (CELTA tutor)",
+  "cue_points": [
+    "Who this person is",
+    "How you knew this person",
+    "What kinds of things you like to do together",
+    "And explain how you feel about this person"
+  ],
+  "source_question_bank_id": "C010",
+  "word_count": 308,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 17,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 15,
+    "pass2_total_blanks": 30,
+    "pass3_total_blanks": 51,
+    "reconstruction_items": 12,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 11
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Background & Teaching Approach",
+      "summary": "Establishes David's credentials as a veteran educator and explains how he guides teachers to reflect rather than just issuing orders.",
+      "sentence_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p1_m1",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "a veteran educator",
+              "meaning": "a highly experienced teacher or trainer with many years in the field"
+            },
+            {
+              "id": "p1_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "extensive experience",
+              "meaning": "a broad, deep background built over a long period of practice"
+            },
+            {
+              "id": "p1_m3",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "depth of his knowledge",
+              "meaning": "thorough and advanced understanding of a subject"
+            },
+            {
+              "id": "p1_m4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "reasoning behind different teaching techniques",
+              "meaning": "the logical explanation for why specific classroom methods are used"
+            },
+            {
+              "id": "p1_m5",
+              "round": 2,
+              "type": "verb_phrase",
+              "phrase": "reflect on your own teaching practice",
+              "meaning": "think critically and carefully about how you teach and how to improve"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammatical form or function word. No cues are given.",
+          "items": [
+            {
+              "id": "p1_g1_1",
+              "sentence_id": "s1",
+              "prompt": "He's a veteran educator at International House Budapest and ___ extensive experience helping English language teachers develop their classroom skills and become ___ effective educators.",
+              "cues": [],
+              "answers": [
+                "has",
+                "more"
+              ],
+              "full_sentence": "He's a veteran educator at International House Budapest and has extensive experience helping English language teachers develop their classroom skills and become more effective educators."
+            },
+            {
+              "id": "p1_g1_2",
+              "sentence_id": "s2",
+              "prompt": "What I particularly admire ___ him is the depth of his knowledge and the way he approaches teaching.",
+              "cues": [],
+              "answers": [
+                "about"
+              ],
+              "full_sentence": "What I particularly admire about him is the depth of his knowledge and the way he approaches teaching."
+            },
+            {
+              "id": "p1_g1_2b",
+              "sentence_id": "s2b",
+              "prompt": "He's not someone ___ simply tells you what ___ do.",
+              "cues": [],
+              "answers": [
+                "who",
+                "to"
+              ],
+              "full_sentence": "He's not someone who simply tells you what to do."
+            },
+            {
+              "id": "p1_g1_3",
+              "sentence_id": "s3",
+              "prompt": "Instead, he explains the reasoning behind different teaching techniques and encourages you ___ reflect ___ your own teaching practice.",
+              "cues": [],
+              "answers": [
+                "to",
+                "on"
+              ],
+              "full_sentence": "Instead, he explains the reasoning behind different teaching techniques and encourages you to reflect on your own teaching practice."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning-based cues provided in order.",
+          "items": [
+            {
+              "id": "p1_g2_1",
+              "sentence_id": "s1",
+              "prompt": "He's a ___ educator at International House Budapest and has ___ experience helping English language teachers develop their classroom skills and become more ___ educators.",
+              "cues": [
+                "highly seasoned from many years",
+                "broad and substantial",
+                "producing strong results"
+              ],
+              "answers": [
+                "veteran",
+                "extensive",
+                "effective"
+              ],
+              "full_sentence": "He's a veteran educator at International House Budapest and has extensive experience helping English language teachers develop their classroom skills and become more effective educators."
+            },
+            {
+              "id": "p1_g2_2",
+              "sentence_id": "s2",
+              "prompt": "What I particularly ___ about him is the ___ of his knowledge and the way he ___ teaching.",
+              "cues": [
+                "respect deeply",
+                "profound level of understanding",
+                "handles or goes about"
+              ],
+              "answers": [
+                "admire",
+                "depth",
+                "approaches"
+              ],
+              "full_sentence": "What I particularly admire about him is the depth of his knowledge and the way he approaches teaching."
+            },
+            {
+              "id": "p1_g2_2b",
+              "sentence_id": "s2b",
+              "prompt": "He's not someone who ___ ___ you ___ to do.",
+              "cues": [
+                "adv: merely, just",
+                "verb: directs verbally",
+                "pron: exact action"
+              ],
+              "answers": [
+                "simply",
+                "tells",
+                "what"
+              ],
+              "full_sentence": "He's not someone who simply tells you what to do."
+            },
+            {
+              "id": "p1_g2_3",
+              "sentence_id": "s3",
+              "prompt": "Instead, he explains the ___ behind different teaching ___ and encourages you to ___ on your own teaching practice.",
+              "cues": [
+                "logical basis or rationale",
+                "specific methods or strategies",
+                "think back thoughtfully"
+              ],
+              "answers": [
+                "reasoning",
+                "techniques",
+                "reflect"
+              ],
+              "full_sentence": "Instead, he explains the reasoning behind different teaching techniques and encourages you to reflect on your own teaching practice."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by supplying all missing grammar and vocabulary items.",
+          "items": [
+            {
+              "id": "p1_g3_1",
+              "sentence_id": "s1",
+              "prompt": "He's a ___ educator at International House Budapest and ___ ___ experience helping English language teachers ___ their classroom skills and become more ___ educators.",
+              "cues": [],
+              "answers": [
+                "veteran",
+                "has",
+                "extensive",
+                "develop",
+                "effective"
+              ],
+              "full_sentence": "He's a veteran educator at International House Budapest and has extensive experience helping English language teachers develop their classroom skills and become more effective educators."
+            },
+            {
+              "id": "p1_g3_2",
+              "sentence_id": "s2",
+              "prompt": "What I ___ ___ ___ him is the ___ of his knowledge and the way he approaches teaching.",
+              "cues": [],
+              "answers": [
+                "particularly",
+                "admire",
+                "about",
+                "depth"
+              ],
+              "full_sentence": "What I particularly admire about him is the depth of his knowledge and the way he approaches teaching."
+            },
+            {
+              "id": "p1_g3_2b",
+              "sentence_id": "s2b",
+              "prompt": "He's not ___ ___ ___ ___ you ___ ___ do.",
+              "cues": [],
+              "answers": [
+                "someone",
+                "who",
+                "simply",
+                "tells",
+                "what",
+                "to"
+              ],
+              "full_sentence": "He's not someone who simply tells you what to do."
+            },
+            {
+              "id": "p1_g3_3",
+              "sentence_id": "s3",
+              "prompt": "Instead, he explains the ___ behind different teaching ___ and encourages you ___ ___ ___ your own teaching practice.",
+              "cues": [],
+              "answers": [
+                "reasoning",
+                "techniques",
+                "to",
+                "reflect",
+                "on"
+              ],
+              "full_sentence": "Instead, he explains the reasoning behind different teaching techniques and encourages you to reflect on your own teaching practice."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword prompts to speak or write the complete original sentence naturally.",
+          "items": [
+            {
+              "id": "p1_r1",
+              "sentence_id": "s1",
+              "cues": [
+                "veteran educator",
+                "International House Budapest",
+                "extensive experience",
+                "classroom skills",
+                "effective educators"
+              ],
+              "answer": "He's a veteran educator at International House Budapest and has extensive experience helping English language teachers develop their classroom skills and become more effective educators."
+            },
+            {
+              "id": "p1_r2",
+              "sentence_id": "s2",
+              "cues": [
+                "what I particularly admire",
+                "depth of his knowledge",
+                "way he approaches teaching"
+              ],
+              "answer": "What I particularly admire about him is the depth of his knowledge and the way he approaches teaching."
+            },
+            {
+              "id": "p1_r_2b",
+              "sentence_id": "s2b",
+              "cues": [
+                "not merely giving orders",
+                "directing actions"
+              ],
+              "answer": "He's not someone who simply tells you what to do."
+            },
+            {
+              "id": "p1_r3",
+              "sentence_id": "s3",
+              "cues": [
+                "instead",
+                "explains the reasoning",
+                "teaching techniques",
+                "encourages",
+                "reflect on",
+                "teaching practice"
+              ],
+              "answer": "Instead, he explains the reasoning behind different teaching techniques and encourages you to reflect on your own teaching practice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Insight & Classroom Judgment",
+      "summary": "Shows David's ability to pinpoint specific weaknesses, give actionable advice, and judge what succeeds in class.",
+      "sentence_ids": [
+        "s4",
+        "s5"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p2_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "identify very specific weaknesses",
+              "meaning": "pinpoint exact areas where performance needs improvement"
+            },
+            {
+              "id": "p2_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "offer practical suggestions",
+              "meaning": "provide realistic, usable advice that can be applied right away"
+            },
+            {
+              "id": "p2_m3",
+              "round": 2,
+              "type": "verb_phrase",
+              "phrase": "address them",
+              "meaning": "deal with or solve identified problems directly"
+            },
+            {
+              "id": "p2_m4",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "a really good eye for",
+              "meaning": "sharp judgment and instinct for spotting quality or effectiveness"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammatical form or function word. No cues are given.",
+          "items": [
+            {
+              "id": "p2_g1_1",
+              "sentence_id": "s4",
+              "prompt": "I also find it impressive ___ he can identify very specific weaknesses in someone's teaching and offer practical suggestions on how ___ address them.",
+              "cues": [],
+              "answers": [
+                "that",
+                "to"
+              ],
+              "full_sentence": "I also find it impressive that he can identify very specific weaknesses in someone's teaching and offer practical suggestions on how to address them."
+            },
+            {
+              "id": "p2_g1_2",
+              "sentence_id": "s5",
+              "prompt": "He's developed a really good eye ___ what works in a classroom and what doesn't.",
+              "cues": [],
+              "answers": [
+                "for"
+              ],
+              "full_sentence": "He's developed a really good eye for what works in a classroom and what doesn't."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning-based cues provided in order.",
+          "items": [
+            {
+              "id": "p2_g2_1",
+              "sentence_id": "s4",
+              "prompt": "I also find it impressive that he can ___ very specific ___ in someone's teaching and offer ___ suggestions on how to ___ them.",
+              "cues": [
+                "spot accurately",
+                "shortcomings or problem areas",
+                "realistic and useful",
+                "tackle or resolve"
+              ],
+              "answers": [
+                "identify",
+                "weaknesses",
+                "practical",
+                "address"
+              ],
+              "full_sentence": "I also find it impressive that he can identify very specific weaknesses in someone's teaching and offer practical suggestions on how to address them."
+            },
+            {
+              "id": "p2_g2_2",
+              "sentence_id": "s5",
+              "prompt": "He's ___ a really good ___ for what works in a classroom and what doesn't.",
+              "cues": [
+                "built up gradually over time",
+                "body part used idiomatically for sharp judgment"
+              ],
+              "answers": [
+                "developed",
+                "eye"
+              ],
+              "full_sentence": "He's developed a really good eye for what works in a classroom and what doesn't."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by supplying all missing grammar and vocabulary items.",
+          "items": [
+            {
+              "id": "p2_g3_1",
+              "sentence_id": "s4",
+              "prompt": "I also find it impressive ___ he can ___ very specific ___ in someone's teaching and offer ___ suggestions on how ___ ___ them.",
+              "cues": [],
+              "answers": [
+                "that",
+                "identify",
+                "weaknesses",
+                "practical",
+                "to",
+                "address"
+              ],
+              "full_sentence": "I also find it impressive that he can identify very specific weaknesses in someone's teaching and offer practical suggestions on how to address them."
+            },
+            {
+              "id": "p2_g3_2",
+              "sentence_id": "s5",
+              "prompt": "He's ___ a really good ___ ___ what works in a classroom and what doesn't.",
+              "cues": [],
+              "answers": [
+                "developed",
+                "eye",
+                "for"
+              ],
+              "full_sentence": "He's developed a really good eye for what works in a classroom and what doesn't."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword prompts to speak or write the complete original sentence naturally.",
+          "items": [
+            {
+              "id": "p2_r1",
+              "sentence_id": "s4",
+              "cues": [
+                "find it impressive",
+                "identify specific weaknesses",
+                "practical suggestions",
+                "how to address them"
+              ],
+              "answer": "I also find it impressive that he can identify very specific weaknesses in someone's teaching and offer practical suggestions on how to address them."
+            },
+            {
+              "id": "p2_r2",
+              "sentence_id": "s5",
+              "cues": [
+                "developed",
+                "really good eye",
+                "what works",
+                "classroom",
+                "what doesn't"
+              ],
+              "answer": "He's developed a really good eye for what works in a classroom and what doesn't."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Energy, Discipline & Structure",
+      "summary": "Describes David's energetic yet organized personality and the integrity of practicing what he teaches.",
+      "sentence_ids": [
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p3_m1",
+              "round": 1,
+              "type": "adjective_pair",
+              "phrase": "energetic and disciplined",
+              "meaning": "full of lively drive while maintaining strict self-control"
+            },
+            {
+              "id": "p3_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "infectious enthusiasm",
+              "meaning": "strong excitement that quickly spreads to others around you"
+            },
+            {
+              "id": "p3_m3",
+              "round": 2,
+              "type": "adjective_pair",
+              "phrase": "organized and methodical",
+              "meaning": "well-structured and systematic in planning and working"
+            },
+            {
+              "id": "p3_m4",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "practices what he preaches",
+              "meaning": "actually follows the same advice and standards he tells others to follow"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammatical form or function word. No cues are given.",
+          "items": [
+            {
+              "id": "p3_g1_1",
+              "sentence_id": "s6",
+              "prompt": "Personality-wise, I'd say he's incredibly energetic ___ disciplined.",
+              "cues": [],
+              "answers": [
+                "and"
+              ],
+              "full_sentence": "Personality-wise, I'd say he's incredibly energetic and disciplined."
+            },
+            {
+              "id": "p3_g1_2",
+              "sentence_id": "s7",
+              "prompt": "He brings a lot of energy ___ the classroom and has an infectious enthusiasm for teaching.",
+              "cues": [],
+              "answers": [
+                "into"
+              ],
+              "full_sentence": "He brings a lot of energy into the classroom and has an infectious enthusiasm for teaching."
+            },
+            {
+              "id": "p3_g1_3",
+              "sentence_id": "s8",
+              "prompt": "He's also very organized and methodical ___ the way he approaches his work.",
+              "cues": [],
+              "answers": [
+                "in"
+              ],
+              "full_sentence": "He's also very organized and methodical in the way he approaches his work."
+            },
+            {
+              "id": "p3_g1_8b",
+              "sentence_id": "s8b",
+              "prompt": "Everything seems ___ have a clear purpose, and he's particularly good ___ structuring his training sessions so that people can follow his reasoning.",
+              "cues": [],
+              "answers": [
+                "to",
+                "at"
+              ],
+              "full_sentence": "Everything seems to have a clear purpose, and he's particularly good at structuring his training sessions so that people can follow his reasoning."
+            },
+            {
+              "id": "p3_g1_4",
+              "sentence_id": "s9",
+              "prompt": "He clearly practices ___ he preaches, and that's something I really admire.",
+              "cues": [],
+              "answers": [
+                "what"
+              ],
+              "full_sentence": "He clearly practices what he preaches, and that's something I really admire."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning-based cues provided in order.",
+          "items": [
+            {
+              "id": "p3_g2_1",
+              "sentence_id": "s6",
+              "prompt": "Personality-wise, I'd say he's incredibly ___ and ___.",
+              "cues": [
+                "full of lively stamina",
+                "self-controlled and consistent"
+              ],
+              "answers": [
+                "energetic",
+                "disciplined"
+              ],
+              "full_sentence": "Personality-wise, I'd say he's incredibly energetic and disciplined."
+            },
+            {
+              "id": "p3_g2_2",
+              "sentence_id": "s7",
+              "prompt": "He brings a lot of energy into the classroom and has an ___ ___ for teaching.",
+              "cues": [
+                "spreading easily to everyone nearby",
+                "strong eager passion"
+              ],
+              "answers": [
+                "infectious",
+                "enthusiasm"
+              ],
+              "full_sentence": "He brings a lot of energy into the classroom and has an infectious enthusiasm for teaching."
+            },
+            {
+              "id": "p3_g2_3",
+              "sentence_id": "s8",
+              "prompt": "He's also very ___ and ___ in the way he approaches his work.",
+              "cues": [
+                "neatly arranged and prepared",
+                "step-by-step and systematic"
+              ],
+              "answers": [
+                "organized",
+                "methodical"
+              ],
+              "full_sentence": "He's also very organized and methodical in the way he approaches his work."
+            },
+            {
+              "id": "p3_g2_8b",
+              "sentence_id": "s8b",
+              "prompt": "Everything seems to have a ___ ___, and he's particularly good at ___ his training sessions so that people can ___ his ___.",
+              "cues": [
+                "adj: obvious, well-defined",
+                "noun: goal or aim",
+                "gerund: organizing logically",
+                "verb: track or grasp",
+                "noun: logical thinking"
+              ],
+              "answers": [
+                "clear",
+                "purpose",
+                "structuring",
+                "follow",
+                "reasoning"
+              ],
+              "full_sentence": "Everything seems to have a clear purpose, and he's particularly good at structuring his training sessions so that people can follow his reasoning."
+            },
+            {
+              "id": "p3_g2_4",
+              "sentence_id": "s9",
+              "prompt": "He clearly ___ what he ___, and that's something I really admire.",
+              "cues": [
+                "acts out in daily behavior",
+                "advises or advocates to others"
+              ],
+              "answers": [
+                "practices",
+                "preaches"
+              ],
+              "full_sentence": "He clearly practices what he preaches, and that's something I really admire."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by supplying all missing grammar and vocabulary items.",
+          "items": [
+            {
+              "id": "p3_g3_1",
+              "sentence_id": "s6",
+              "prompt": "Personality-wise, I'd say he's ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "incredibly",
+                "energetic",
+                "and",
+                "disciplined"
+              ],
+              "full_sentence": "Personality-wise, I'd say he's incredibly energetic and disciplined."
+            },
+            {
+              "id": "p3_g3_2",
+              "sentence_id": "s7",
+              "prompt": "He brings a lot of energy ___ the classroom and has ___ ___ ___ for teaching.",
+              "cues": [],
+              "answers": [
+                "into",
+                "an",
+                "infectious",
+                "enthusiasm"
+              ],
+              "full_sentence": "He brings a lot of energy into the classroom and has an infectious enthusiasm for teaching."
+            },
+            {
+              "id": "p3_g3_3",
+              "sentence_id": "s8",
+              "prompt": "He's also very ___ and ___ ___ the way he approaches his work.",
+              "cues": [],
+              "answers": [
+                "organized",
+                "methodical",
+                "in"
+              ],
+              "full_sentence": "He's also very organized and methodical in the way he approaches his work."
+            },
+            {
+              "id": "p3_g3_8b",
+              "sentence_id": "s8b",
+              "prompt": "Everything ___ to have a ___ ___, and he's particularly good ___ ___ his training sessions so that people can ___ his ___.",
+              "cues": [],
+              "answers": [
+                "seems",
+                "clear",
+                "purpose",
+                "at",
+                "structuring",
+                "follow",
+                "reasoning"
+              ],
+              "full_sentence": "Everything seems to have a clear purpose, and he's particularly good at structuring his training sessions so that people can follow his reasoning."
+            },
+            {
+              "id": "p3_g3_4",
+              "sentence_id": "s9",
+              "prompt": "He clearly ___ ___ he ___, and that's something I really ___.",
+              "cues": [],
+              "answers": [
+                "practices",
+                "what",
+                "preaches",
+                "admire"
+              ],
+              "full_sentence": "He clearly practices what he preaches, and that's something I really admire."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword prompts to speak or write the complete original sentence naturally.",
+          "items": [
+            {
+              "id": "p3_r1",
+              "sentence_id": "s6",
+              "cues": [
+                "personality-wise",
+                "incredibly",
+                "energetic and disciplined"
+              ],
+              "answer": "Personality-wise, I'd say he's incredibly energetic and disciplined."
+            },
+            {
+              "id": "p3_r2",
+              "sentence_id": "s7",
+              "cues": [
+                "brings energy",
+                "classroom",
+                "infectious enthusiasm",
+                "teaching"
+              ],
+              "answer": "He brings a lot of energy into the classroom and has an infectious enthusiasm for teaching."
+            },
+            {
+              "id": "p3_r3",
+              "sentence_id": "s8",
+              "cues": [
+                "very organized",
+                "methodical",
+                "way he approaches",
+                "work"
+              ],
+              "answer": "He's also very organized and methodical in the way he approaches his work."
+            },
+            {
+              "id": "p3_r_8b",
+              "sentence_id": "s8b",
+              "cues": [
+                "obvious aim",
+                "organizing lessons",
+                "track logical thinking"
+              ],
+              "answer": "Everything seems to have a clear purpose, and he's particularly good at structuring his training sessions so that people can follow his reasoning."
+            },
+            {
+              "id": "p3_r4",
+              "sentence_id": "s9",
+              "cues": [
+                "clearly",
+                "practices what he preaches",
+                "something I really admire"
+              ],
+              "answer": "He clearly practices what he preaches, and that's something I really admire."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Online Mentorship & Role Model",
+      "summary": "Summarizes how the online CELTA interaction happened, the value of his feedback, and why he is a role model.",
+      "sentence_ids": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p4_m1",
+              "round": 1,
+              "type": "verb_phrase",
+              "phrase": "took place during",
+              "meaning": "happened or occurred over the course of a specific event"
+            },
+            {
+              "id": "p4_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "constructive feedback",
+              "meaning": "helpful criticism designed to guide improvement rather than discourage"
+            },
+            {
+              "id": "p4_m3",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "a role model to me",
+              "meaning": "a person whose character and habits inspire you to emulate them"
+            },
+            {
+              "id": "p4_m4",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "passion, professionalism, and warmth",
+              "meaning": "a blend of genuine love for work, high standards, and human kindness"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammatical form or function word. No cues are given.",
+          "items": [
+            {
+              "id": "p4_g1_9b",
+              "sentence_id": "s9b",
+              "prompt": "Since the course was online, we haven't had the chance ___ meet ___ person.",
+              "cues": [],
+              "answers": [
+                "to",
+                "in"
+              ],
+              "full_sentence": "Since the course was online, we haven't had the chance to meet in person."
+            },
+            {
+              "id": "p4_g1_1",
+              "sentence_id": "s10",
+              "prompt": "Most of our interaction took place ___ training sessions, teaching practice, and feedback discussions.",
+              "cues": [],
+              "answers": [
+                "during"
+              ],
+              "full_sentence": "Most of our interaction took place during training sessions, teaching practice, and feedback discussions."
+            },
+            {
+              "id": "p4_g1_2",
+              "sentence_id": "s11",
+              "prompt": "I particularly enjoyed those sessions because I learned so much ___ his guidance and constructive feedback.",
+              "cues": [],
+              "answers": [
+                "from"
+              ],
+              "full_sentence": "I particularly enjoyed those sessions because I learned so much from his guidance and constructive feedback."
+            },
+            {
+              "id": "p4_g1_3",
+              "sentence_id": "s12",
+              "prompt": "Overall, he's a role model ___ me, not just because of his professional knowledge, but because of the passion, professionalism, and warmth he brings to teaching every single day.",
+              "cues": [],
+              "answers": [
+                "to"
+              ],
+              "full_sentence": "Overall, he's a role model to me, not just because of his professional knowledge, but because of the passion, professionalism, and warmth he brings to teaching every single day."
+            },
+            {
+              "id": "p4_g1_12b",
+              "sentence_id": "s12b",
+              "prompt": "I hope that one day I'll have the chance ___ visit Hungary and finally meet him ___ person.",
+              "cues": [],
+              "answers": [
+                "to",
+                "in"
+              ],
+              "full_sentence": "I hope that one day I'll have the chance to visit Hungary and finally meet him in person."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning-based cues provided in order.",
+          "items": [
+            {
+              "id": "p4_g2_9b",
+              "sentence_id": "s9b",
+              "prompt": "___ the course was ___, we haven't had the ___ to meet ___.",
+              "cues": [
+                "conj: because",
+                "adj: held over the internet",
+                "noun: opportunity",
+                "prep phrase: face-to-face"
+              ],
+              "answers": [
+                "Since",
+                "online",
+                "chance",
+                "in person"
+              ],
+              "full_sentence": "Since the course was online, we haven't had the chance to meet in person."
+            },
+            {
+              "id": "p4_g2_1",
+              "sentence_id": "s10",
+              "prompt": "Most of our ___ took place during training ___, teaching practice, and feedback discussions.",
+              "cues": [
+                "mutual exchange and contact",
+                "scheduled class periods"
+              ],
+              "answers": [
+                "interaction",
+                "sessions"
+              ],
+              "full_sentence": "Most of our interaction took place during training sessions, teaching practice, and feedback discussions."
+            },
+            {
+              "id": "p4_g2_2",
+              "sentence_id": "s11",
+              "prompt": "I particularly enjoyed those sessions because I learned so much from his ___ and ___ feedback.",
+              "cues": [
+                "mentoring advice and direction",
+                "helpful and improvement-focused"
+              ],
+              "answers": [
+                "guidance",
+                "constructive"
+              ],
+              "full_sentence": "I particularly enjoyed those sessions because I learned so much from his guidance and constructive feedback."
+            },
+            {
+              "id": "p4_g2_3",
+              "sentence_id": "s12",
+              "prompt": "Overall, he's a ___ model to me, not just because of his professional knowledge, but because of the ___, professionalism, and ___ he brings to teaching every single day.",
+              "cues": [
+                "example worth imitating",
+                "deep emotional drive",
+                "friendly human kindness"
+              ],
+              "answers": [
+                "role",
+                "passion",
+                "warmth"
+              ],
+              "full_sentence": "Overall, he's a role model to me, not just because of his professional knowledge, but because of the passion, professionalism, and warmth he brings to teaching every single day."
+            },
+            {
+              "id": "p4_g2_12b",
+              "sentence_id": "s12b",
+              "prompt": "I ___ that one day I'll have the ___ to ___ Hungary and ___ meet him ___.",
+              "cues": [
+                "verb: wish warmly",
+                "noun: opportunity",
+                "verb: travel to",
+                "adv: at last",
+                "prep phrase: face-to-face"
+              ],
+              "answers": [
+                "hope",
+                "chance",
+                "visit",
+                "finally",
+                "in person"
+              ],
+              "full_sentence": "I hope that one day I'll have the chance to visit Hungary and finally meet him in person."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by supplying all missing grammar and vocabulary items.",
+          "items": [
+            {
+              "id": "p4_g3_9b",
+              "sentence_id": "s9b",
+              "prompt": "___ the course was ___, we ___ ___ the ___ to meet ___ ___.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "online",
+                "haven't",
+                "had",
+                "chance",
+                "in",
+                "person"
+              ],
+              "full_sentence": "Since the course was online, we haven't had the chance to meet in person."
+            },
+            {
+              "id": "p4_g3_1",
+              "sentence_id": "s10",
+              "prompt": "Most of our ___ took place ___ training ___, teaching practice, and feedback ___.",
+              "cues": [],
+              "answers": [
+                "interaction",
+                "during",
+                "sessions",
+                "discussions"
+              ],
+              "full_sentence": "Most of our interaction took place during training sessions, teaching practice, and feedback discussions."
+            },
+            {
+              "id": "p4_g3_2",
+              "sentence_id": "s11",
+              "prompt": "I particularly enjoyed those sessions because I learned so much ___ his ___ and ___ ___.",
+              "cues": [],
+              "answers": [
+                "from",
+                "guidance",
+                "constructive",
+                "feedback"
+              ],
+              "full_sentence": "I particularly enjoyed those sessions because I learned so much from his guidance and constructive feedback."
+            },
+            {
+              "id": "p4_g3_3",
+              "sentence_id": "s12",
+              "prompt": "Overall, he's a ___ model ___ me, not just because of his professional knowledge, but because of the ___, ___, and ___ he brings to teaching every single day.",
+              "cues": [],
+              "answers": [
+                "role",
+                "to",
+                "passion",
+                "professionalism",
+                "warmth"
+              ],
+              "full_sentence": "Overall, he's a role model to me, not just because of his professional knowledge, but because of the passion, professionalism, and warmth he brings to teaching every single day."
+            },
+            {
+              "id": "p4_g3_12b",
+              "sentence_id": "s12b",
+              "prompt": "I ___ that one day ___ ___ the ___ to ___ Hungary and ___ meet him ___ ___.",
+              "cues": [],
+              "answers": [
+                "hope",
+                "I'll",
+                "have",
+                "chance",
+                "visit",
+                "finally",
+                "in",
+                "person"
+              ],
+              "full_sentence": "I hope that one day I'll have the chance to visit Hungary and finally meet him in person."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword prompts to speak or write the complete original sentence naturally.",
+          "items": [
+            {
+              "id": "p4_r_9b",
+              "sentence_id": "s9b",
+              "cues": [
+                "virtual format",
+                "no opportunity",
+                "face-to-face meeting"
+              ],
+              "answer": "Since the course was online, we haven't had the chance to meet in person."
+            },
+            {
+              "id": "p4_r1",
+              "sentence_id": "s10",
+              "cues": [
+                "most of our interaction",
+                "took place during",
+                "training sessions",
+                "teaching practice",
+                "feedback discussions"
+              ],
+              "answer": "Most of our interaction took place during training sessions, teaching practice, and feedback discussions."
+            },
+            {
+              "id": "p4_r2",
+              "sentence_id": "s11",
+              "cues": [
+                "particularly enjoyed",
+                "learned so much",
+                "guidance",
+                "constructive feedback"
+              ],
+              "answer": "I particularly enjoyed those sessions because I learned so much from his guidance and constructive feedback."
+            },
+            {
+              "id": "p4_r3",
+              "sentence_id": "s12",
+              "cues": [
+                "role model",
+                "not just professional knowledge",
+                "passion",
+                "professionalism",
+                "warmth",
+                "every single day"
+              ],
+              "answer": "Overall, he's a role model to me, not just because of his professional knowledge, but because of the passion, professionalism, and warmth he brings to teaching every single day."
+            },
+            {
+              "id": "p4_r_12b",
+              "sentence_id": "s12b",
+              "cues": [
+                "future wish",
+                "travel to Hungary",
+                "meet face-to-face"
+              ],
+              "answer": "I hope that one day I'll have the chance to visit Hungary and finally meet him in person."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify the grammatical mistake in each sentence and rewrite it accurately.",
+      "items": [
+        {
+          "id": "ec1",
+          "part_ref": "part_1",
+          "flawed": "He have extensive experience helping English language teachers.",
+          "corrected": "He has extensive experience helping English language teachers.",
+          "focus": "Third-person singular verb agreement"
+        },
+        {
+          "id": "ec2",
+          "part_ref": "part_1",
+          "flawed": "He helps teachers to developing their classroom skills.",
+          "corrected": "He helps teachers develop their classroom skills.",
+          "focus": "Infinitive/bare infinitive after 'help'"
+        },
+        {
+          "id": "ec3",
+          "part_ref": "part_1",
+          "flawed": "What I particularly admire about him are the depth of his knowledge.",
+          "corrected": "What I particularly admire about him is the depth of his knowledge.",
+          "focus": "Singular verb after 'what' clause"
+        },
+        {
+          "id": "ec4",
+          "part_ref": "part_1",
+          "flawed": "He encourages you reflect on your own teaching practice.",
+          "corrected": "He encourages you to reflect on your own teaching practice.",
+          "focus": "Object + 'to' infinitive after 'encourage'"
+        },
+        {
+          "id": "ec5",
+          "part_ref": "part_2",
+          "flawed": "He can identifies very specific weaknesses in someone's teaching.",
+          "corrected": "He can identify very specific weaknesses in someone's teaching.",
+          "focus": "Bare infinitive after modal 'can'"
+        },
+        {
+          "id": "ec6",
+          "part_ref": "part_2",
+          "flawed": "He offers practical suggestions on how address those weaknesses.",
+          "corrected": "He offers practical suggestions on how to address those weaknesses.",
+          "focus": "'how to' + verb structure"
+        },
+        {
+          "id": "ec7",
+          "part_ref": "part_2",
+          "flawed": "He's developed a really good eye on what works in a classroom.",
+          "corrected": "He's developed a really good eye for what works in a classroom.",
+          "focus": "Preposition 'for' in 'have an eye for'"
+        },
+        {
+          "id": "ec8",
+          "part_ref": "part_3",
+          "flawed": "He has a infectious enthusiasm for teaching.",
+          "corrected": "He has an infectious enthusiasm for teaching.",
+          "focus": "Indefinite article 'an' before vowel sound"
+        },
+        {
+          "id": "ec9",
+          "part_ref": "part_3",
+          "flawed": "He is very organized and methodical on the way he approaches his work.",
+          "corrected": "He is very organized and methodical in the way he approaches his work.",
+          "focus": "Preposition 'in the way'"
+        },
+        {
+          "id": "ec10",
+          "part_ref": "part_3",
+          "flawed": "He clearly practice what he preaches every day.",
+          "corrected": "He clearly practices what he preaches every day.",
+          "focus": "Third-person singular verb agreement"
+        },
+        {
+          "id": "ec11",
+          "part_ref": "part_4",
+          "flawed": "Since the course was last year, most of our interaction take place during training sessions.",
+          "corrected": "Since the course was last year, most of our interaction took place during training sessions.",
+          "focus": "Past tense agreement for completed course"
+        },
+        {
+          "id": "ec12",
+          "part_ref": "part_4",
+          "flawed": "I learned so much by his guidance and constructive feedback.",
+          "corrected": "I learned so much from his guidance and constructive feedback.",
+          "focus": "Preposition 'learn from'"
+        },
+        {
+          "id": "ec13",
+          "part_ref": "part_4",
+          "flawed": "He's a role model to me not just because his professional knowledge.",
+          "corrected": "He's a role model to me not just because of his professional knowledge.",
+          "focus": "'because of' before a noun phrase"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each target frame from Card 10 to answer three different verified IELTS Speaking questions across Parts 1, 2, and 3.",
+      "items": [
+        {
+          "id": "ct1",
+          "part_ref": "part_1",
+          "target_frame": "a veteran educator with extensive experience",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C010",
+              "ielts_question": "Describe an interesting older person you met or admire",
+              "context": "Admiring an older mentor",
+              "prompt": "Use the frame to introduce an experienced older person.",
+              "sample_response": "David is a veteran educator with extensive experience training teachers across Europe."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0200",
+              "ielts_question": "Do you have a teacher from your past that you still remember?",
+              "context": "Memorable past teacher",
+              "prompt": "Use the frame to recall a teacher who stood out.",
+              "sample_response": "My high school literature teacher was a veteran educator with extensive experience who made classic books come alive."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "ielts_question": "Might it ever be a good idea for retired people to go back to full-time education?",
+              "context": "Retired people studying again",
+              "prompt": "Use the frame to explain why senior learners thrive in class.",
+              "sample_response": "A veteran educator with extensive experience can even inspire retired adults who return to full-time study."
+            }
+          ]
+        },
+        {
+          "id": "ct2",
+          "part_ref": "part_1",
+          "target_frame": "the depth of [his/her] knowledge and the way [he/she] approaches...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0180",
+              "ielts_question": "Which is more important to you - the teachers or the other students on your course? (Why?)",
+              "context": "Importance of teachers vs. peers",
+              "prompt": "Use the frame to explain why teachers matter most on a course.",
+              "sample_response": "What matters most to me is the depth of a teacher's knowledge and the way they approach complex topics."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C150",
+              "ielts_question": "Describe a creative person (artist, musician) you admire",
+              "context": "Admiring a creative person",
+              "prompt": "Use the frame to praise a musician or artist.",
+              "sample_response": "What I admire about her is the depth of her knowledge and the way she approaches storytelling through music."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "ielts_question": "Describe a useful skill you learned from an older person or as a child",
+              "context": "Learning a useful skill",
+              "prompt": "Use the frame to describe an older mentor's teaching style.",
+              "sample_response": "What stood out was the depth of his knowledge and the way he approached every beginner's mistake."
+            }
+          ]
+        },
+        {
+          "id": "ct3",
+          "part_ref": "part_1",
+          "target_frame": "explains the reasoning behind [noun] and encourages you to reflect",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0140",
+              "ielts_question": "Did any teacher require you to strictly follow these rules?",
+              "context": "Strict classroom rules",
+              "prompt": "Use the frame to show a fair way teachers enforce rules.",
+              "sample_response": "She didn't just enforce rules blindly; she explained the reasoning behind them and encouraged us to reflect on our behavior."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0180",
+              "ielts_question": "Which is more important to you - the teachers or the other students on your course? (Why?)",
+              "context": "Value of good teachers",
+              "prompt": "Use the frame to justify prioritizing skilled instructors.",
+              "sample_response": "A strong tutor explains the reasoning behind each exercise and encourages you to reflect on your progress."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0122",
+              "ielts_question": "Is it easy to succeed in the college entrance examination in Vietnam, and is it easy for companies to succeed without damaging the environment?",
+              "context": "Succeeding in exams",
+              "prompt": "Use the frame to describe effective exam preparation.",
+              "sample_response": "Good teachers explain the reasoning behind exam questions and encourage students to reflect instead of memorizing blindly."
+            }
+          ]
+        },
+        {
+          "id": "ct4",
+          "part_ref": "part_2",
+          "target_frame": "identify very specific weaknesses and offer practical suggestions",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0180",
+              "ielts_question": "Which is more important to you - the teachers or the other students on your course? (Why?)",
+              "context": "Comparing teachers and classmates",
+              "prompt": "Use the frame to describe what classmates rarely match.",
+              "sample_response": "An experienced teacher can identify very specific weaknesses and offer practical suggestions right on the spot."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C028",
+              "ielts_question": "Describe a person who learned something new without a teacher",
+              "context": "Learning without a teacher",
+              "prompt": "Use the frame to highlight the challenge of self-study.",
+              "sample_response": "When you learn without a teacher, it's harder to identify very specific weaknesses and find practical suggestions."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0122",
+              "ielts_question": "Is it easy to succeed in the college entrance examination in Vietnam, and is it easy for companies to succeed without damaging the environment?",
+              "context": "Preparing for tough exams",
+              "prompt": "Use the frame to show what helps students succeed.",
+              "sample_response": "To pass Vietnam's college entrance exam, students need mentors who identify very specific weaknesses and offer practical suggestions."
+            }
+          ]
+        },
+        {
+          "id": "ct5",
+          "part_ref": "part_2",
+          "target_frame": "developed a really good eye for what works and what doesn't",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C150",
+              "ielts_question": "Describe a creative person (artist, musician) you admire",
+              "context": "Creative artist you admire",
+              "prompt": "Use the frame to compliment a creator's instinct.",
+              "sample_response": "Through years of practice, he developed a really good eye for what works visually and what doesn't."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C010",
+              "ielts_question": "Describe an interesting older person you met or admire",
+              "context": "Experienced older person",
+              "prompt": "Use the frame to show wisdom gained with age.",
+              "sample_response": "After decades in the field, she's developed a really good eye for what works in real life and what doesn't."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0093",
+              "ielts_question": "Did you ever tell anybody that you are interested in this subject?",
+              "context": "Sharing interest in a subject",
+              "prompt": "Use the frame to explain why you seek expert advice.",
+              "sample_response": "I told my mentor about my interest because he has a really good eye for what works in this subject and what doesn't."
+            }
+          ]
+        },
+        {
+          "id": "ct6",
+          "part_ref": "part_3",
+          "target_frame": "infectious enthusiasm for [noun/gerund]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0200",
+              "ielts_question": "Do you have a teacher from your past that you still remember?",
+              "context": "Unforgettable past teacher",
+              "prompt": "Use the frame to recall a teacher's energy.",
+              "sample_response": "I still remember my primary teacher because of her infectious enthusiasm for reading."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C150",
+              "ielts_question": "Describe a creative person (artist, musician) you admire",
+              "context": "Admiring a musician or artist",
+              "prompt": "Use the frame to describe a charismatic performer.",
+              "sample_response": "His infectious enthusiasm for jazz makes every single performance feel exciting."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "ielts_question": "Might it ever be a good idea for retired people to go back to full-time education?",
+              "context": "Older adults in education",
+              "prompt": "Use the frame to explain how retirees lift a classroom.",
+              "sample_response": "Retired learners often bring an infectious enthusiasm for learning that motivates younger classmates."
+            }
+          ]
+        },
+        {
+          "id": "ct7",
+          "part_ref": "part_3",
+          "target_frame": "very organized and methodical in the way [he/she] approaches...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0140",
+              "ielts_question": "Did any teacher require you to strictly follow these rules?",
+              "context": "Strict teacher and discipline",
+              "prompt": "Use the frame to explain a teacher's structured style.",
+              "sample_response": "He was very organized and methodical in the way he approached classroom rules and deadlines."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C028",
+              "ielts_question": "Describe a person who learned something new without a teacher",
+              "context": "Self-taught learner",
+              "prompt": "Use the frame to describe how someone taught themselves effectively.",
+              "sample_response": "Even without a teacher, she was very organized and methodical in the way she approached her daily study plan."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "ielts_question": "Describe a useful skill you learned from an older person or as a child",
+              "context": "Learning a skill from elders",
+              "prompt": "Use the frame to praise a mentor's step-by-step method.",
+              "sample_response": "My grandfather was very organized and methodical in the way he approached teaching me woodworking."
+            }
+          ]
+        },
+        {
+          "id": "ct8",
+          "part_ref": "part_3",
+          "target_frame": "practices what [he/she] preaches",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0140",
+              "ielts_question": "Did any teacher require you to strictly follow these rules?",
+              "context": "Following strict rules",
+              "prompt": "Use the frame to describe a fair authority figure.",
+              "sample_response": "What earned our respect was that she always practiced what she preached about punctuality."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C010",
+              "ielts_question": "Describe an interesting older person you met or admire",
+              "context": "Older person you respect",
+              "prompt": "Use the frame to explain why someone feels authentic.",
+              "sample_response": "He clearly practices what he preaches, which is why younger colleagues trust his advice."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0122",
+              "ielts_question": "Is it easy to succeed in the college entrance examination in Vietnam, and is it easy for companies to succeed without damaging the environment?",
+              "context": "Companies protecting the environment",
+              "prompt": "Use the frame to talk about genuine corporate responsibility.",
+              "sample_response": "Companies succeed sustainably only when leadership genuinely practices what it preaches on green standards."
+            }
+          ]
+        },
+        {
+          "id": "ct9",
+          "part_ref": "part_4",
+          "target_frame": "learned so much from [his/her] guidance and constructive feedback",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0199",
+              "ielts_question": "Are you still in touch with your primary school teachers?",
+              "context": "Keeping in touch with teachers",
+              "prompt": "Use the frame to explain why a teacher stayed meaningful.",
+              "sample_response": "Even years later, I remember how much I learned from her guidance and constructive feedback."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "ielts_question": "Describe a useful skill you learned from an older person or as a child",
+              "context": "Useful skill from an elder",
+              "prompt": "Use the frame to thank an older mentor.",
+              "sample_response": "My skills improved fast because I learned so much from his guidance and constructive feedback."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0093",
+              "ielts_question": "Did you ever tell anybody that you are interested in this subject?",
+              "context": "Talking about your interest",
+              "prompt": "Use the frame to explain how sharing your goal helped.",
+              "sample_response": "Once I told my tutor I loved the subject, I learned so much from his guidance and constructive feedback."
+            }
+          ]
+        },
+        {
+          "id": "ct10",
+          "part_ref": "part_4",
+          "target_frame": "a role model to me, not just because of X, but because of Y",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C010",
+              "ielts_question": "Describe an interesting older person you met or admire",
+              "context": "Summary of an admired elder",
+              "prompt": "Use the frame to deliver a strong closing sentence.",
+              "sample_response": "He's a role model to me, not just because of his career success, but because of his humility and warmth."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0200",
+              "ielts_question": "Do you have a teacher from your past that you still remember?",
+              "context": "Teacher you still remember",
+              "prompt": "Use the frame to explain a teacher's lasting impact.",
+              "sample_response": "She's a role model to me, not just because of her subject knowledge, but because of the patience she showed every student."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C150",
+              "ielts_question": "Describe a creative person (artist, musician) you admire",
+              "context": "Creative person you admire",
+              "prompt": "Use the frame to balance talent with character.",
+              "sample_response": "She's a role model to me, not just because of her artistic talent, but because of the discipline she brings to her craft."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a fluent 2-minute talk using the cue card and outline, then compare with the full model answer.",
+      "items": [
+        {
+          "id": "sp1",
+          "question": "Describe someone who is older than you that you admire",
+          "cue_points": [
+            "Who this person is",
+            "How you knew this person",
+            "What kinds of things you like to do together",
+            "And explain how you feel about this person"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Background & Teaching Approach",
+              "goal": "Introduce David as a veteran educator and explain his reflective approach.",
+              "keywords": [
+                "veteran educator",
+                "extensive experience",
+                "depth of knowledge",
+                "reasoning",
+                "reflect"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Insight & Classroom Judgment",
+              "goal": "Highlight how he spots specific weaknesses and knows what works.",
+              "keywords": [
+                "specific weaknesses",
+                "practical suggestions",
+                "address them",
+                "good eye"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Energy, Discipline & Structure",
+              "goal": "Describe his energetic, methodical personality and personal integrity.",
+              "keywords": [
+                "energetic and disciplined",
+                "infectious enthusiasm",
+                "organized and methodical",
+                "practices what he preaches"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Online Mentorship & Role Model",
+              "goal": "Summarize the online sessions, constructive feedback, and why he is a role model.",
+              "keywords": [
+                "training sessions",
+                "constructive feedback",
+                "role model",
+                "passion, professionalism, and warmth"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0140",
+              "text": "Did any teacher require you to strictly follow these rules?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0180",
+              "text": "Which is more important to you - the teachers or the other students on your course? (Why?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0199",
+              "text": "Are you still in touch with your primary school teachers?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0200",
+              "text": "Do you have a teacher from your past that you still remember?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C010",
+              "text": "Describe an interesting older person you met or admire"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C028",
+              "text": "Describe a person who learned something new without a teacher"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "text": "Describe a useful skill you learned from an older person or as a child"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C150",
+              "text": "Describe a creative person (artist, musician) you admire"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0093",
+              "text": "Did you ever tell anybody that you are interested in this subject?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0122",
+              "text": "Is it easy to succeed in the college entrance examination in Vietnam, and is it easy for companies to succeed without damaging the environment?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "text": "Might it ever be a good idea for retired people to go back to full-time education?"
+            }
+          ],
+          "target_phrases": [
+            "a veteran educator",
+            "extensive experience",
+            "depth of his knowledge",
+            "reflect on your own teaching practice",
+            "identify very specific weaknesses",
+            "offer practical suggestions",
+            "a really good eye for",
+            "energetic and disciplined",
+            "infectious enthusiasm",
+            "organized and methodical",
+            "practices what he preaches",
+            "constructive feedback",
+            "a role model to me"
+          ],
+          "model_answer": "If there's someone older than me whom I genuinely look up to, it's David, one of my CELTA tutors from the course I recently completed. He's a veteran educator at International House Budapest and has extensive experience helping English language teachers develop their classroom skills and become more effective educators.\n\nWhat I particularly admire about him is the depth of his knowledge and the way he approaches teaching. He's not someone who simply tells you what to do. Instead, he explains the reasoning behind different teaching techniques and encourages you to reflect on your own teaching practice. I also find it impressive that he can identify very specific weaknesses in someone's teaching and offer practical suggestions on how to address them. I suppose that's what comes with years of experience. He's developed a really good eye for what works in a classroom and what doesn't.\n\nPersonality-wise, I'd say he's incredibly energetic and disciplined. He brings a lot of energy into the classroom and has an infectious enthusiasm for teaching. He's also very organized and methodical in the way he approaches his work. Everything seems to have a clear purpose, and he's particularly good at structuring his training sessions so that people can follow his reasoning. He clearly practices what he preaches, and that's something I really admire.\n\nSince the course was online, we haven't had the chance to meet in person. Most of our interaction took place during training sessions, teaching practice, and feedback discussions. I particularly enjoyed those sessions because I learned so much from his guidance and constructive feedback.\n\nOverall, he's a role model to me, not just because of his professional knowledge, but because of the passion, professionalism, and warmth he brings to teaching every single day. I hope that one day I'll have the chance to visit Hungary and finally meet him in person."
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@
  *    canonical IDs (like `SE-V4-U01-L06`) so future topics never break your history.
  */
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
+import type { SpeakingAiFeedback, SpeakingReviewQueueItem } from '../types/speaking';
 
 export type MasteryStage = 1 | 2 | 3 | 4 | 5;
 
@@ -68,7 +69,13 @@ export type AttemptKind =
   | 'source_rewrite'
   | 'grammar_rewrite'
   | 'transfer'
-  | 'personal_precision';
+  | 'personal_precision'
+  | 'sp_matching'
+  | 'sp_gap_fill'
+  | 'sp_error_correction'
+  | 'sp_reconstruction'
+  | 'sp_context_transfer'
+  | 'sp_prompt';
 
 export interface AttemptRecord {
   itemId: string;
@@ -100,7 +107,14 @@ export interface BookmarkRecord {
   createdAt: number;
 }
 
-export type NoteScope = 'general' | 'unit' | 'vocabulary' | 'reading' | 'construct' | 'learned';
+export type NoteScope =
+  | 'general'
+  | 'unit'
+  | 'vocabulary'
+  | 'reading'
+  | 'construct'
+  | 'learned'
+  | 'speaking';
 
 export interface NoteRecord {
   id: string;
@@ -153,6 +167,16 @@ export interface LastLocation {
   step: UnitStepId;
   unitTitle?: string;
   topicTitle?: string;
+  updatedAt: number;
+}
+
+export interface LastSpeakingLocation {
+  kind: 'sp1' | 'sp2';
+  id: string;
+  file: string;
+  number: number;
+  title: string;
+  subject?: string;
   updatedAt: number;
 }
 
@@ -596,25 +620,34 @@ export interface LearnerSnapshot {
   topicCovers: Record<string, string>;
   spacedItems: SpacedItem[];
   soundEnabled: boolean;
+  lastSpeakingLocation: LastSpeakingLocation | null;
+  speakingReviewQueue: SpeakingReviewQueueItem[];
+  speakingFeedback: Record<string, SpeakingAiFeedback>;
 }
 
 /**
  * Single source of truth for Daily Review due items across Sidebar, Today, and Review.
- * Pools:
- *  - Exercises missed / marked "Revisit in Review" / due today
- *  - Vocabulary items due for review
- *  - Notebook notes due today (+0,+1,+3,+7,+14,+30) (excluding linkedSpaced duplicates)
- *  - "What else I learned today" items due today (+0,+1,+3,+7,+14,+30)
  */
 export function getDailyReviewSummary(snapshot: LearnerSnapshot) {
   const todayKey = getLocalDateKey();
   const now = Date.now();
 
   const dueExercises = Object.values(snapshot.attempts).filter((a) => {
-    if (a.kind === 'matching') return false;
+    if (
+      a.kind === 'matching' ||
+      a.kind === 'sp_matching' ||
+      a.kind === 'sp_context_transfer' ||
+      a.kind === 'sp_prompt'
+    ) {
+      return false;
+    }
     if (a.rating === 'revisit') return true;
     if (!a.correct) return true;
-    if (a.nextReviewDate && a.nextReviewDate <= todayKey && (a.reviewStageIndex ?? 0) < SR_INTERVALS.length) {
+    if (
+      a.nextReviewDate &&
+      a.nextReviewDate <= todayKey &&
+      (a.reviewStageIndex ?? 0) < SR_INTERVALS.length
+    ) {
       return true;
     }
     return false;
@@ -629,7 +662,7 @@ export function getDailyReviewSummary(snapshot: LearnerSnapshot) {
   );
 
   const dueNotes = snapshot.notes.filter((n) => {
-    if (n.linkedSpacedId) return false; // already counted in dueSpaced
+    if (n.linkedSpacedId) return false;
     if (!n.content.trim()) return false;
     const stage = n.reviewStageIndex ?? 0;
     if (stage >= SR_INTERVALS.length) return false;
@@ -637,12 +670,20 @@ export function getDailyReviewSummary(snapshot: LearnerSnapshot) {
     return dueDate <= todayKey;
   });
 
+  const dueSpeakingReview = snapshot.speakingReviewQueue;
+
   return {
     dueExercises,
     dueVocab,
     dueSpaced,
     dueNotes,
-    totalDue: dueExercises.length + dueVocab.length + dueSpaced.length + dueNotes.length,
+    dueSpeakingReview,
+    totalDue:
+      dueExercises.length +
+      dueVocab.length +
+      dueSpaced.length +
+      dueNotes.length +
+      dueSpeakingReview.length,
   };
 }
 
@@ -668,11 +709,22 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     db.getAll('spacedItems'),
   ]);
 
-  const [weeklyPlan, lastLocation, topicCovers, soundEnabled] = await Promise.all([
+  const [
+    weeklyPlan,
+    lastLocation,
+    topicCovers,
+    soundEnabled,
+    lastSpeakingLocation,
+    speakingReviewQueue,
+    speakingFeedback,
+  ] = await Promise.all([
     getSetting<WeeklyPlan>('weeklyPlan', DEFAULT_WEEKLY_PLAN),
     getSetting<LastLocation | null>('lastLocation', null),
     getSetting<Record<string, string>>('topicCovers', {}),
     getSetting<boolean>('soundEnabled', true),
+    getSetting<LastSpeakingLocation | null>('lastSpeakingLocation', null),
+    getSetting<SpeakingReviewQueueItem[]>('speakingReviewQueue', []),
+    getSetting<Record<string, SpeakingAiFeedback>>('speakingFeedback', {}),
   ]);
 
   return {
@@ -688,6 +740,9 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     topicCovers,
     spacedItems: spacedItems.sort((a, b) => a.nextDueDate.localeCompare(b.nextDueDate)),
     soundEnabled,
+    lastSpeakingLocation,
+    speakingReviewQueue,
+    speakingFeedback,
   };
 }
 
@@ -728,5 +783,10 @@ export async function importLearnerBackup(rawJson: string): Promise<void> {
   if (Array.isArray(parsed.spacedItems)) await putAll('spacedItems', parsed.spacedItems);
   if (parsed.weeklyPlan) await setSetting('weeklyPlan', parsed.weeklyPlan);
   if (parsed.lastLocation) await setSetting('lastLocation', parsed.lastLocation);
+  if (parsed.lastSpeakingLocation)
+    await setSetting('lastSpeakingLocation', parsed.lastSpeakingLocation);
   if (parsed.topicCovers) await setSetting('topicCovers', parsed.topicCovers);
+  if (Array.isArray(parsed.speakingReviewQueue))
+    await setSetting('speakingReviewQueue', parsed.speakingReviewQueue);
+  if (parsed.speakingFeedback) await setSetting('speakingFeedback', parsed.speakingFeedback);
 }

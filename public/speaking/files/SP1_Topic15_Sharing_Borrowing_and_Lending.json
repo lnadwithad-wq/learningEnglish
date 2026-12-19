@@ -1,0 +1,2116 @@
+{
+  "topic_id": 15,
+  "topic": "Sharing, Borrowing & Lending",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 50,
+    "matching_rounds": 5,
+    "core_sentences": 17,
+    "gap_fill_items_total": 51,
+    "pass1_total_blanks": 69,
+    "pass2_total_blanks": 141,
+    "pass3_total_blanks": 205,
+    "context_transfer_prompts": 33,
+    "error_correction_items": 14,
+    "reconstruction_items": 17,
+    "speaking_questions": 5
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "depend on [the item]",
+          "meaning": "vary according to what the specific thing is"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "at the moment",
+          "meaning": "right now; currently"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "structure",
+          "phrase": "be totally fine [lending it out]",
+          "meaning": "have no problem at all doing something"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "lend [something] out",
+          "meaning": "let someone borrow an item temporarily"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "just sitting there",
+          "meaning": "remaining unused in one place"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "structure",
+          "phrase": "when it comes to [personal things]",
+          "meaning": "regarding or speaking about a particular topic"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "on a daily basis",
+          "meaning": "every single day as part of a regular routine"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "a hard no",
+          "meaning": "a firm, non-negotiable refusal"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "blunt and direct",
+          "meaning": "straightforward and honest without sugarcoating"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "structure",
+          "phrase": "let's be honest",
+          "meaning": "a conversational lead-in before stating a candid truth"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "structure",
+          "phrase": "not [rich] enough to [verb]",
+          "meaning": "lacking enough of a quality or resource to do something"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "need [something] for myself",
+          "meaning": "require an item for my own personal use"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "one of those things that [verb]",
+          "meaning": "a familiar category of items sharing a particular trait"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "without creating much hassle",
+          "meaning": "without causing inconvenience or trouble"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "for either person",
+          "meaning": "for both sides involved in an exchange"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "have [a copy] lying around",
+          "meaning": "have something sitting unused around the house"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "all sorts of [books]",
+          "meaning": "many different kinds and varieties of something"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "catch my interest",
+          "meaning": "grab my attention and make me curious"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "most of the time",
+          "meaning": "usually; in the majority of cases"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "check [books] out",
+          "meaning": "formally borrow items from a library"
+        },
+        {
+          "id": "m21",
+          "round": 3,
+          "type": "structure",
+          "phrase": "to be honest",
+          "meaning": "used to give a frank, unfiltered personal opinion"
+        },
+        {
+          "id": "m22",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "make a point of [V-ing]",
+          "meaning": "deliberately make sure to do something"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "reach out",
+          "meaning": "contact someone by message, call, or in person"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "ask for [something] back",
+          "meaning": "request the return of an item you lent"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "structure",
+          "phrase": "happen to have [done something]",
+          "meaning": "accidentally or by chance have done something"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "talk [something] out",
+          "meaning": "discuss a problem openly until it is resolved"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "figure out how to [settle it]",
+          "meaning": "work out a practical solution to a problem"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "settle [an issue]",
+          "meaning": "resolve a disagreement or matter fairly"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "not a fan of [V-ing]",
+          "meaning": "not liking or supporting a particular behavior"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "give [someone] the silent treatment",
+          "meaning": "deliberately ignore someone to show anger"
+        },
+        {
+          "id": "m31",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "address [it] directly",
+          "meaning": "deal with an issue openly and face-to-face"
+        },
+        {
+          "id": "m32",
+          "round": 4,
+          "type": "structure",
+          "phrase": "that said",
+          "meaning": "however; introducing a contrast or qualification"
+        },
+        {
+          "id": "m33",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "brush [something] off",
+          "meaning": "dismiss or ignore something as if it does not matter"
+        },
+        {
+          "id": "m34",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "in an emergency",
+          "meaning": "during an urgent or unexpected crisis"
+        },
+        {
+          "id": "m35",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "more than happy to [verb]",
+          "meaning": "very willing and glad to do something"
+        },
+        {
+          "id": "m36",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "help [someone] out",
+          "meaning": "assist someone when they need support"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "nothing particularly secretive",
+          "meaning": "nothing especially private or hidden"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "locked behind a password",
+          "meaning": "protected from access by a passcode or login"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "snoop around",
+          "meaning": "pry secretly into someone else's private things"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "hand [something] over to [someone]",
+          "meaning": "pass or give an item directly to another person"
+        },
+        {
+          "id": "m41",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "leave [someone] alone for a bit",
+          "meaning": "stop bothering someone for a short while"
+        },
+        {
+          "id": "m42",
+          "round": 5,
+          "type": "idiom",
+          "phrase": "hands down",
+          "meaning": "without any doubt; easily the top choice"
+        },
+        {
+          "id": "m43",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "a huge part of our culture",
+          "meaning": "a central, deeply rooted element of our traditions"
+        },
+        {
+          "id": "m44",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "deeply communal",
+          "meaning": "strongly centered on shared group experience"
+        },
+        {
+          "id": "m45",
+          "round": 5,
+          "type": "idiom",
+          "phrase": "my love language",
+          "meaning": "the main way I naturally show care and affection"
+        },
+        {
+          "id": "m46",
+          "round": 5,
+          "type": "structure",
+          "phrase": "beyond that",
+          "meaning": "in addition to what was just mentioned"
+        },
+        {
+          "id": "m47",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "be the same size",
+          "meaning": "wear identical clothing or shoe measurements"
+        },
+        {
+          "id": "m48",
+          "round": 5,
+          "type": "structure",
+          "phrase": "I figure, why not?",
+          "meaning": "a casual way of saying there is no good reason to refuse"
+        },
+        {
+          "id": "m49",
+          "round": 5,
+          "type": "structure",
+          "phrase": "as long as [clause]",
+          "meaning": "on the condition that something happens or does not happen"
+        },
+        {
+          "id": "m50",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "without asking me first",
+          "meaning": "doing something before getting my permission"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "If it's a book I'm not reading ___ ___ moment, I'm totally fine lending it ___ ___ it's just sitting there anyway.",
+          "cues": [],
+          "answers": [
+            "at",
+            "the",
+            "out",
+            "since"
+          ],
+          "full_sentence": "If it's a book I'm not reading at the moment, I'm totally fine lending it out since it's just sitting there anyway.",
+          "note": "at the moment | lend it out | since + clause"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "When it comes ___ personal things I actually use ___ ___ daily basis, though, that's ___ hard no.",
+          "cues": [],
+          "answers": [
+            "to",
+            "on",
+            "a",
+            "a"
+          ],
+          "full_sentence": "When it comes to personal things I actually use on a daily basis, though, that's a hard no.",
+          "note": "when it comes to + noun | on a daily basis | a hard no"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "I'm pretty blunt and direct ___ it because, let's ___ honest, I'm not rich enough ___ own two ___ everything.",
+          "cues": [],
+          "answers": [
+            "about",
+            "be",
+            "to",
+            "of"
+          ],
+          "full_sentence": "I'm pretty blunt and direct about it because, let's be honest, I'm not rich enough to own two of everything.",
+          "note": "blunt and direct about | let's be honest | adj + enough to + V | two of everything"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "Books are one ___ those things that ___ easy to borrow ___ creating much hassle ___ either person, especially if a friend has already finished reading it and has a copy lying ___.",
+          "cues": [],
+          "answers": [
+            "of",
+            "are",
+            "without",
+            "for",
+            "around"
+          ],
+          "full_sentence": "Books are one of those things that are easy to borrow without creating much hassle for either person, especially if a friend has already finished reading it and has a copy lying around.",
+          "note": "one of those things that are | without + V-ing | for either person | lying around"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I've borrowed all sorts ___ books ___ friends, mostly stuff ___ life or whatever caught ___ interest.",
+          "cues": [],
+          "answers": [
+            "of",
+            "from",
+            "about",
+            "my"
+          ],
+          "full_sentence": "I've borrowed all sorts of books from friends, mostly stuff about life or whatever caught my interest.",
+          "note": "all sorts of | borrow from | stuff about | catch my interest"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Most ___ ___ time, though, I just check them ___ ___ my school library.",
+          "cues": [],
+          "answers": [
+            "of",
+            "the",
+            "out",
+            "from"
+          ],
+          "full_sentence": "Most of the time, though, I just check them out from my school library.",
+          "note": "most of the time | check them out | from my school library"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "I'd definitely make ___ point ___ reaching ___ and asking ___ it back.",
+          "cues": [],
+          "answers": [
+            "a",
+            "of",
+            "out",
+            "for"
+          ],
+          "full_sentence": "I'd definitely make a point of reaching out and asking for it back.",
+          "note": "make a point of + V-ing | reach out | ask for it back"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "If they happen ___ ___ lost it, fine, we can talk it ___ and figure ___ how ___ settle it.",
+          "cues": [],
+          "answers": [
+            "to",
+            "have",
+            "out",
+            "out",
+            "to"
+          ],
+          "full_sentence": "If they happen to have lost it, fine, we can talk it out and figure out how to settle it.",
+          "note": "happen to have + V3 | talk it out | figure out how to + V"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "I'm not ___ fan ___ giving people ___ silent treatment, so I'd ___ address it directly.",
+          "cues": [],
+          "answers": [
+            "a",
+            "of",
+            "the",
+            "rather"
+          ],
+          "full_sentence": "I'm not a fan of giving people the silent treatment, so I'd rather address it directly.",
+          "note": "not a fan of + V-ing | the silent treatment | would rather + bare V"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "___ said, if someone just brushed it ___ and never returned my things, I definitely ___ lend them anything again.",
+          "cues": [],
+          "answers": [
+            "That",
+            "off",
+            "wouldn't"
+          ],
+          "full_sentence": "That said, if someone just brushed it off and never returned my things, I definitely wouldn't lend them anything again.",
+          "note": "That said | brush it off | second conditional wouldn't + V"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "Sure, especially if someone's ___ ___ emergency, I'd be more ___ happy ___ help them ___.",
+          "cues": [],
+          "answers": [
+            "in",
+            "an",
+            "than",
+            "to",
+            "out"
+          ],
+          "full_sentence": "Sure, especially if someone's in an emergency, I'd be more than happy to help them out.",
+          "note": "in an emergency | more than happy to + V | help someone out"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "There's nothing particularly secretive ___ my phone anyway, and anything private like banking apps ___ locked ___ a password, so it's not easy to snoop ___.",
+          "cues": [],
+          "answers": [
+            "on",
+            "is",
+            "behind",
+            "around"
+          ],
+          "full_sentence": "There's nothing particularly secretive on my phone anyway, and anything private like banking apps is locked behind a password, so it's not easy to snoop around.",
+          "note": "on my phone | anything ... is (singular) | locked behind | snoop around"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "In fact, I hand my phone ___ ___ my nephews and little cousins all ___ time just so they can play games and leave me alone ___ a bit.",
+          "cues": [],
+          "answers": [
+            "over",
+            "to",
+            "the",
+            "for"
+          ],
+          "full_sentence": "In fact, I hand my phone over to my nephews and little cousins all the time just so they can play games and leave me alone for a bit.",
+          "note": "hand X over to Y | all the time | for a bit"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "I'm Vietnamese, ___ sharing food ___ ___ huge part ___ our culture.",
+          "cues": [],
+          "answers": [
+            "so",
+            "is",
+            "a",
+            "of"
+          ],
+          "full_sentence": "I'm Vietnamese, so sharing food is a huge part of our culture.",
+          "note": "gerund subject + singular is | a huge part of"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "___ deeply communal, ___ honestly, ___ basically ___ love language.",
+          "cues": [],
+          "answers": [
+            "It's",
+            "and",
+            "it's",
+            "my"
+          ],
+          "full_sentence": "It's deeply communal, and honestly, it's basically my love language.",
+          "note": "It's + adj | parallel clause with it's + my"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "Beyond ___, I share clothes ___ my sister all ___ time.",
+          "cues": [],
+          "answers": [
+            "that",
+            "with",
+            "the"
+          ],
+          "full_sentence": "Beyond that, I share clothes with my sister all the time.",
+          "note": "Beyond that | share X with Y | all the time"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "I'm completely fine ___ it ___ long ___ she doesn't ruin anything or take something ___ asking me first.",
+          "cues": [],
+          "answers": [
+            "with",
+            "as",
+            "as",
+            "without"
+          ],
+          "full_sentence": "I'm completely fine with it as long as she doesn't ruin anything or take something without asking me first.",
+          "note": "fine with | as long as | without + V-ing"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "If it's a book I'm not reading ___ ___ ___, I'm totally ___ ___ it ___ ___ it's just ___ there anyway.",
+          "cues": [
+            "prep.",
+            "article",
+            "present time",
+            "okay/comfortable",
+            "loaning (V-ing)",
+            "particle",
+            "because",
+            "staying unused (V-ing)"
+          ],
+          "answers": [
+            "at",
+            "the",
+            "moment",
+            "fine",
+            "lending",
+            "out",
+            "since",
+            "sitting"
+          ],
+          "full_sentence": "If it's a book I'm not reading at the moment, I'm totally fine lending it out since it's just sitting there anyway."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "When it ___ ___ personal things I actually use ___ ___ ___ ___, though, that's ___ ___ no.",
+          "cues": [
+            "relates (verb)",
+            "prep.",
+            "prep.",
+            "article",
+            "everyday",
+            "schedule/routine",
+            "article",
+            "firm/strict"
+          ],
+          "answers": [
+            "comes",
+            "to",
+            "on",
+            "a",
+            "daily",
+            "basis",
+            "a",
+            "hard"
+          ],
+          "full_sentence": "When it comes to personal things I actually use on a daily basis, though, that's a hard no."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "I'm pretty ___ and ___ ___ it because, let's ___ ___, I'm not rich ___ ___ ___ two ___ everything.",
+          "cues": [
+            "plain-spoken",
+            "straightforward",
+            "prep.",
+            "verb",
+            "candid/frank",
+            "sufficiently",
+            "infinitive",
+            "possess",
+            "prep."
+          ],
+          "answers": [
+            "blunt",
+            "direct",
+            "about",
+            "be",
+            "honest",
+            "enough",
+            "to",
+            "own",
+            "of"
+          ],
+          "full_sentence": "I'm pretty blunt and direct about it because, let's be honest, I'm not rich enough to own two of everything."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "Books are one ___ those things that ___ easy to borrow ___ ___ much ___ ___ either person, especially if a friend has already finished reading it and has a copy ___ ___.",
+          "cues": [
+            "prep.",
+            "plural verb",
+            "prep.",
+            "causing (V-ing)",
+            "inconvenience",
+            "prep.",
+            "resting unused (V-ing)",
+            "particle"
+          ],
+          "answers": [
+            "of",
+            "are",
+            "without",
+            "creating",
+            "hassle",
+            "for",
+            "lying",
+            "around"
+          ],
+          "full_sentence": "Books are one of those things that are easy to borrow without creating much hassle for either person, especially if a friend has already finished reading it and has a copy lying around."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I've ___ all ___ ___ books ___ friends, mostly stuff ___ life or whatever ___ ___ ___.",
+          "cues": [
+            "taken temporarily",
+            "varieties/kinds",
+            "prep.",
+            "prep.",
+            "prep.",
+            "grabbed (past)",
+            "possessive",
+            "curiosity/attention"
+          ],
+          "answers": [
+            "borrowed",
+            "sorts",
+            "of",
+            "from",
+            "about",
+            "caught",
+            "my",
+            "interest"
+          ],
+          "full_sentence": "I've borrowed all sorts of books from friends, mostly stuff about life or whatever caught my interest."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Most ___ ___ ___, though, I just ___ them ___ ___ my school ___.",
+          "cues": [
+            "prep.",
+            "article",
+            "period/instances",
+            "borrow formally",
+            "particle",
+            "prep.",
+            "book-lending place"
+          ],
+          "answers": [
+            "of",
+            "the",
+            "time",
+            "check",
+            "out",
+            "from",
+            "library"
+          ],
+          "full_sentence": "Most of the time, though, I just check them out from my school library."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "I'd definitely ___ ___ ___ ___ ___ ___ and ___ ___ it ___.",
+          "cues": [
+            "do/create",
+            "article",
+            "deliberate effort",
+            "prep.",
+            "contacting (V-ing)",
+            "particle",
+            "requesting (V-ing)",
+            "prep.",
+            "return adverb"
+          ],
+          "answers": [
+            "make",
+            "a",
+            "point",
+            "of",
+            "reaching",
+            "out",
+            "asking",
+            "for",
+            "back"
+          ],
+          "full_sentence": "I'd definitely make a point of reaching out and asking for it back."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "If they ___ ___ ___ lost it, fine, we can ___ it ___ and ___ ___ how ___ ___ it.",
+          "cues": [
+            "chance (verb)",
+            "infinitive",
+            "auxiliary",
+            "discuss",
+            "particle",
+            "work (verb)",
+            "particle",
+            "infinitive",
+            "resolve fairly"
+          ],
+          "answers": [
+            "happen",
+            "to",
+            "have",
+            "talk",
+            "out",
+            "figure",
+            "out",
+            "to",
+            "settle"
+          ],
+          "full_sentence": "If they happen to have lost it, fine, we can talk it out and figure out how to settle it."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "I'm not ___ ___ ___ giving people ___ ___ ___, so I'd ___ ___ it ___.",
+          "cues": [
+            "article",
+            "supporter/lover",
+            "prep.",
+            "article",
+            "quiet/unspoken",
+            "cold behavior",
+            "preference modal",
+            "deal with",
+            "head-on/openly"
+          ],
+          "answers": [
+            "a",
+            "fan",
+            "of",
+            "the",
+            "silent",
+            "treatment",
+            "rather",
+            "address",
+            "directly"
+          ],
+          "full_sentence": "I'm not a fan of giving people the silent treatment, so I'd rather address it directly."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ ___, if someone just ___ it ___ and never ___ my things, I definitely ___ ___ them anything again.",
+          "cues": [
+            "demonstrative",
+            "spoken (past part.)",
+            "dismissed (past)",
+            "particle",
+            "gave back",
+            "negative modal",
+            "loan temporarily"
+          ],
+          "answers": [
+            "That",
+            "said",
+            "brushed",
+            "off",
+            "returned",
+            "wouldn't",
+            "lend"
+          ],
+          "full_sentence": "That said, if someone just brushed it off and never returned my things, I definitely wouldn't lend them anything again."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "Sure, especially if someone's ___ ___ ___, I'd be ___ ___ ___ ___ ___ them ___.",
+          "cues": [
+            "prep.",
+            "article",
+            "urgent crisis",
+            "comparative adv.",
+            "conj.",
+            "glad/willing",
+            "infinitive",
+            "assist",
+            "particle"
+          ],
+          "answers": [
+            "in",
+            "an",
+            "emergency",
+            "more",
+            "than",
+            "happy",
+            "to",
+            "help",
+            "out"
+          ],
+          "full_sentence": "Sure, especially if someone's in an emergency, I'd be more than happy to help them out."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "There's nothing particularly ___ ___ my phone anyway, and anything ___ like banking apps ___ ___ ___ a ___, so it's not easy to ___ ___.",
+          "cues": [
+            "hidden/confidential",
+            "prep.",
+            "personal/restricted",
+            "singular verb",
+            "secured (past part.)",
+            "prep.",
+            "secret login code",
+            "pry secretly",
+            "particle"
+          ],
+          "answers": [
+            "secretive",
+            "on",
+            "private",
+            "is",
+            "locked",
+            "behind",
+            "password",
+            "snoop",
+            "around"
+          ],
+          "full_sentence": "There's nothing particularly secretive on my phone anyway, and anything private like banking apps is locked behind a password, so it's not easy to snoop around."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "In fact, I ___ my phone ___ ___ my nephews and little cousins all ___ ___ just so they can play games and ___ me ___ ___ a ___.",
+          "cues": [
+            "pass directly",
+            "particle",
+            "prep.",
+            "article",
+            "every occasion",
+            "let stay/stop bothering",
+            "by myself",
+            "prep.",
+            "short while"
+          ],
+          "answers": [
+            "hand",
+            "over",
+            "to",
+            "the",
+            "time",
+            "leave",
+            "alone",
+            "for",
+            "bit"
+          ],
+          "full_sentence": "In fact, I hand my phone over to my nephews and little cousins all the time just so they can play games and leave me alone for a bit."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "I'm Vietnamese, ___ ___ food ___ ___ ___ ___ ___ our ___.",
+          "cues": [
+            "result conj.",
+            "splitting/enjoying together",
+            "singular verb",
+            "article",
+            "enormous",
+            "element/piece",
+            "prep.",
+            "shared heritage"
+          ],
+          "answers": [
+            "so",
+            "sharing",
+            "is",
+            "a",
+            "huge",
+            "part",
+            "of",
+            "culture"
+          ],
+          "full_sentence": "I'm Vietnamese, so sharing food is a huge part of our culture."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "___ deeply ___, ___ ___, ___ ___ ___ love language.",
+          "cues": [
+            "contraction",
+            "group-centered",
+            "conj.",
+            "frankly",
+            "contraction",
+            "essentially",
+            "possessive"
+          ],
+          "answers": [
+            "It's",
+            "communal",
+            "and",
+            "honestly",
+            "it's",
+            "basically",
+            "my"
+          ],
+          "full_sentence": "It's deeply communal, and honestly, it's basically my love language."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "___ ___, I ___ ___ ___ my sister all ___ ___.",
+          "cues": [
+            "in addition to",
+            "demonstrative",
+            "split/use together",
+            "garments/outfits",
+            "prep.",
+            "article",
+            "every occasion"
+          ],
+          "answers": [
+            "Beyond",
+            "that",
+            "share",
+            "clothes",
+            "with",
+            "the",
+            "time"
+          ],
+          "full_sentence": "Beyond that, I share clothes with my sister all the time."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "I'm ___ ___ ___ it ___ ___ ___ she doesn't ___ anything or take something ___ ___ me ___.",
+          "cues": [
+            "totally/fully",
+            "okay/comfortable",
+            "prep.",
+            "condition (1)",
+            "condition (2)",
+            "condition (3)",
+            "spoil/damage",
+            "prep.",
+            "requesting permission",
+            "beforehand"
+          ],
+          "answers": [
+            "completely",
+            "fine",
+            "with",
+            "as",
+            "long",
+            "as",
+            "ruin",
+            "without",
+            "asking",
+            "first"
+          ],
+          "full_sentence": "I'm completely fine with it as long as she doesn't ruin anything or take something without asking me first."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "If it's a book I'm not ___ ___ ___ ___, I'm ___ ___ ___ ___ ___ ___ it's ___ ___ ___ anyway.",
+          "cues": [],
+          "answers": [
+            "reading",
+            "at",
+            "the",
+            "moment",
+            "totally",
+            "fine",
+            "lending",
+            "it",
+            "out",
+            "since",
+            "just",
+            "sitting",
+            "there"
+          ],
+          "full_sentence": "If it's a book I'm not reading at the moment, I'm totally fine lending it out since it's just sitting there anyway."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ ___ ___ ___ ___ things I ___ ___ ___ ___ ___ ___, though, that's ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "When",
+            "it",
+            "comes",
+            "to",
+            "personal",
+            "actually",
+            "use",
+            "on",
+            "a",
+            "daily",
+            "basis",
+            "a",
+            "hard",
+            "no"
+          ],
+          "full_sentence": "When it comes to personal things I actually use on a daily basis, though, that's a hard no."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "I'm ___ ___ and ___ ___ it because, ___ ___ ___, I'm not ___ ___ ___ ___ ___ ___ everything.",
+          "cues": [],
+          "answers": [
+            "pretty",
+            "blunt",
+            "direct",
+            "about",
+            "let's",
+            "be",
+            "honest",
+            "rich",
+            "enough",
+            "to",
+            "own",
+            "two",
+            "of"
+          ],
+          "full_sentence": "I'm pretty blunt and direct about it because, let's be honest, I'm not rich enough to own two of everything."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "Books are ___ ___ ___ things that ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ person, especially if a friend has already ___ ___ it and has a copy ___ ___.",
+          "cues": [],
+          "answers": [
+            "one",
+            "of",
+            "those",
+            "are",
+            "easy",
+            "to",
+            "borrow",
+            "without",
+            "creating",
+            "much",
+            "hassle",
+            "for",
+            "either",
+            "finished",
+            "reading",
+            "lying",
+            "around"
+          ],
+          "full_sentence": "Books are one of those things that are easy to borrow without creating much hassle for either person, especially if a friend has already finished reading it and has a copy lying around."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I've ___ ___ ___ ___ books ___ friends, ___ ___ ___ life or ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "borrowed",
+            "all",
+            "sorts",
+            "of",
+            "from",
+            "mostly",
+            "stuff",
+            "about",
+            "whatever",
+            "caught",
+            "my",
+            "interest"
+          ],
+          "full_sentence": "I've borrowed all sorts of books from friends, mostly stuff about life or whatever caught my interest."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___ ___ ___ ___, though, I just ___ ___ ___ ___ my ___ ___.",
+          "cues": [],
+          "answers": [
+            "Most",
+            "of",
+            "the",
+            "time",
+            "check",
+            "them",
+            "out",
+            "from",
+            "school",
+            "library"
+          ],
+          "full_sentence": "Most of the time, though, I just check them out from my school library."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "I'd ___ ___ ___ ___ ___ ___ ___ and ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "definitely",
+            "make",
+            "a",
+            "point",
+            "of",
+            "reaching",
+            "out",
+            "asking",
+            "for",
+            "it",
+            "back"
+          ],
+          "full_sentence": "I'd definitely make a point of reaching out and asking for it back."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "If they ___ ___ ___ ___ it, fine, we can ___ ___ ___ and ___ ___ ___ ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "happen",
+            "to",
+            "have",
+            "lost",
+            "talk",
+            "it",
+            "out",
+            "figure",
+            "out",
+            "how",
+            "to",
+            "settle"
+          ],
+          "full_sentence": "If they happen to have lost it, fine, we can talk it out and figure out how to settle it."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "I'm not ___ ___ ___ ___ people ___ ___ ___, so I'd ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "fan",
+            "of",
+            "giving",
+            "the",
+            "silent",
+            "treatment",
+            "rather",
+            "address",
+            "it",
+            "directly"
+          ],
+          "full_sentence": "I'm not a fan of giving people the silent treatment, so I'd rather address it directly."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___, if someone just ___ ___ ___ and never ___ my things, I ___ ___ ___ ___ anything ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "brushed",
+            "it",
+            "off",
+            "returned",
+            "definitely",
+            "wouldn't",
+            "lend",
+            "them",
+            "again"
+          ],
+          "full_sentence": "That said, if someone just brushed it off and never returned my things, I definitely wouldn't lend them anything again."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "Sure, ___ if someone's ___ ___ ___, I'd be ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "especially",
+            "in",
+            "an",
+            "emergency",
+            "more",
+            "than",
+            "happy",
+            "to",
+            "help",
+            "them",
+            "out"
+          ],
+          "full_sentence": "Sure, especially if someone's in an emergency, I'd be more than happy to help them out."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "There's nothing ___ ___ ___ my phone anyway, and anything ___ like banking apps ___ ___ ___ ___ ___, so it's not ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "particularly",
+            "secretive",
+            "on",
+            "private",
+            "is",
+            "locked",
+            "behind",
+            "a",
+            "password",
+            "easy",
+            "to",
+            "snoop",
+            "around"
+          ],
+          "full_sentence": "There's nothing particularly secretive on my phone anyway, and anything private like banking apps is locked behind a password, so it's not easy to snoop around."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "___ ___, I ___ my phone ___ ___ my nephews and little cousins ___ ___ ___ just so they can play games and ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "In",
+            "fact",
+            "hand",
+            "over",
+            "to",
+            "all",
+            "the",
+            "time",
+            "leave",
+            "me",
+            "alone",
+            "for",
+            "a",
+            "bit"
+          ],
+          "full_sentence": "In fact, I hand my phone over to my nephews and little cousins all the time just so they can play games and leave me alone for a bit."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "I'm Vietnamese, ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "so",
+            "sharing",
+            "food",
+            "is",
+            "a",
+            "huge",
+            "part",
+            "of",
+            "our",
+            "culture"
+          ],
+          "full_sentence": "I'm Vietnamese, so sharing food is a huge part of our culture."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "___ ___ ___, ___ ___, ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "It's",
+            "deeply",
+            "communal",
+            "and",
+            "honestly",
+            "it's",
+            "basically",
+            "my",
+            "love",
+            "language"
+          ],
+          "full_sentence": "It's deeply communal, and honestly, it's basically my love language."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "___ ___, I ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Beyond",
+            "that",
+            "share",
+            "clothes",
+            "with",
+            "my",
+            "sister",
+            "all",
+            "the",
+            "time"
+          ],
+          "full_sentence": "Beyond that, I share clothes with my sister all the time."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "I'm ___ ___ ___ ___ ___ ___ ___ she doesn't ___ anything or ___ something ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "completely",
+            "fine",
+            "with",
+            "it",
+            "as",
+            "long",
+            "as",
+            "ruin",
+            "take",
+            "without",
+            "asking",
+            "me",
+            "first"
+          ],
+          "full_sentence": "I'm completely fine with it as long as she doesn't ruin anything or take something without asking me first."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "when it comes to [noun], though, that's a hard no",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Working on weekends",
+              "prompt": "Say you are flexible during the week, but Sunday meetings are completely off the table.",
+              "answer": "I'm pretty flexible on weekdays. When it comes to Sunday meetings, though, that's a hard no."
+            },
+            {
+              "label": "B",
+              "context": "Sharing skincare products",
+              "prompt": "Say you don't mind sharing snacks, but you refuse to share face creams.",
+              "answer": "I'm fine sharing snacks. When it comes to my skincare products, though, that's a hard no."
+            },
+            {
+              "label": "C",
+              "context": "Late-night phone calls",
+              "prompt": "Say you always reply to texts, but unannounced calls after 11 p.m. are out of the question.",
+              "answer": "I'll answer texts pretty late. When it comes to random phone calls after eleven, though, that's a hard no."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "be pretty blunt and direct about [noun] because, let's be honest, [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Splitting a dinner bill",
+              "prompt": "Say you are upfront about splitting costs fairly because nobody wants awkwardness later.",
+              "answer": "I'm pretty blunt and direct about splitting the bill because, let's be honest, nobody wants to feel taken advantage of."
+            },
+            {
+              "label": "B",
+              "context": "Declining a party invite",
+              "prompt": "Say you are straightforward when turning down plans because making up excuses is exhausting.",
+              "answer": "I'm pretty blunt and direct about turning down invites because, let's be honest, inventing fake excuses is exhausting."
+            },
+            {
+              "label": "C",
+              "context": "Setting tutoring fees",
+              "prompt": "Say you are clear about your rates from day one because your time has value.",
+              "answer": "I'm pretty blunt and direct about my rates because, let's be honest, it saves everyone time right from the start."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "[plural noun] are one of those things that are easy to [verb] without creating much hassle",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Digital playlists",
+              "prompt": "Say playlists are effortless to share with friends.",
+              "answer": "Playlists are one of those things that are easy to share with friends without creating much hassle."
+            },
+            {
+              "label": "B",
+              "context": "Board games",
+              "prompt": "Say board games are simple to lend out over a weekend.",
+              "answer": "Board games are one of those things that are easy to lend out for a weekend without creating much hassle."
+            },
+            {
+              "label": "C",
+              "context": "PDF study notes",
+              "prompt": "Say clean study notes are quick to pass along to classmates.",
+              "answer": "Digital study notes are one of those things that are easy to pass along without creating much hassle."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "have [noun] lying around",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Spare phone chargers",
+              "prompt": "Say you always keep extra cables around your desk.",
+              "answer": "I always have a couple of spare phone chargers lying around my desk."
+            },
+            {
+              "label": "B",
+              "context": "Unused notebooks",
+              "prompt": "Say you have a stack of blank notebooks sitting at home.",
+              "answer": "I have way too many half-used notebooks lying around my room."
+            },
+            {
+              "label": "C",
+              "context": "Extra tote bags",
+              "prompt": "Say you have plenty of canvas bags sitting by the door if a friend needs one.",
+              "answer": "If you need a tote bag, I have at least five lying around by the front door."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "make a point of [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Returning borrowed items quickly",
+              "prompt": "Say you deliberately return anything you borrow in better condition than you got it.",
+              "answer": "I always make a point of returning borrowed things promptly and in good shape."
+            },
+            {
+              "label": "B",
+              "context": "Taking a walk after work",
+              "prompt": "Say you deliberately step outside for twenty minutes every evening.",
+              "answer": "Even on busy days, I make a point of going for a short walk after work."
+            },
+            {
+              "label": "C",
+              "context": "Backing up files",
+              "prompt": "Say you intentionally back up your laptop every Friday.",
+              "answer": "After losing a draft once, I make a point of backing up my files every Friday."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "if they happen to have [past participle], we can talk it out and figure out how to settle it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A damaged jacket",
+              "prompt": "Say if a friend accidentally stained your jacket, you would calmly discuss dry cleaning.",
+              "answer": "If they happen to have stained my jacket, fine, we can talk it out and figure out how to settle it."
+            },
+            {
+              "label": "B",
+              "context": "A forgotten utility bill",
+              "prompt": "Say if a roommate missed a bill payment, you would work out how to split the late fee.",
+              "answer": "If they happen to have missed the electric bill, we can talk it out and figure out how to settle it."
+            },
+            {
+              "label": "C",
+              "context": "A scratched camera lens",
+              "prompt": "Say if a coworker accidentally scratched your gear, you would handle the repair cost calmly.",
+              "answer": "If they happen to have scratched the lens, we can talk it out and figure out how to settle it fairly."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "not a fan of [V-ing], so I'd rather [verb] directly",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Passive-aggressive texts",
+              "prompt": "Say you dislike hinting at problems over text and prefer bringing them up clearly.",
+              "answer": "I'm not a fan of sending passive-aggressive texts, so I'd rather bring the issue up directly."
+            },
+            {
+              "label": "B",
+              "context": "Office gossip",
+              "prompt": "Say you dislike complaining behind someone's back and prefer speaking to them.",
+              "answer": "I'm not a fan of complaining behind people's backs, so I'd rather talk to them directly."
+            },
+            {
+              "label": "C",
+              "context": "Dragging out awkward conversations",
+              "prompt": "Say you hate avoiding tough topics and prefer clearing the air immediately.",
+              "answer": "I'm not a fan of dragging out awkward silences, so I'd rather clear the air directly."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "that said, if someone just brushed it off, I definitely wouldn't [verb] again",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Canceling last minute",
+              "prompt": "Say if a friend bailed without an apology, you wouldn't make plans with them again.",
+              "answer": "That said, if someone just brushed it off after canceling last minute, I definitely wouldn't make plans with them again."
+            },
+            {
+              "label": "B",
+              "context": "Giving a job referral",
+              "prompt": "Say if someone ignored your advice and flaked on an interview, you wouldn't refer them again.",
+              "answer": "That said, if someone just brushed it off after missing the interview, I definitely wouldn't refer them again."
+            },
+            {
+              "label": "C",
+              "context": "Lending money",
+              "prompt": "Say if someone acted like a small loan didn't matter, you wouldn't cover them again.",
+              "answer": "That said, if someone just brushed it off and never paid me back, I definitely wouldn't cover them again."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "be more than happy to help [someone] out",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A neighbor moving boxes",
+              "prompt": "Say you would gladly help a neighbor carry groceries or boxes.",
+              "answer": "If my neighbor has their hands full with moving boxes, I'm more than happy to help them out."
+            },
+            {
+              "label": "B",
+              "context": "Proofreading a friend's resume",
+              "prompt": "Say you are always glad to look over a friend's resume before an interview.",
+              "answer": "Whenever a close friend needs a second pair of eyes on their resume, I'm more than happy to help them out."
+            },
+            {
+              "label": "C",
+              "context": "A tourist looking for directions",
+              "prompt": "Say if someone looks lost at a bus stop, you gladly step in.",
+              "answer": "If a tourist looks completely lost trying to read the bus map, I'm more than happy to help them out."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "hands down + a huge part of [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Morning coffee",
+              "prompt": "Say coffee is easily your favorite ritual and central to your workday.",
+              "answer": "Morning coffee, hands down. It's a huge part of my daily routine."
+            },
+            {
+              "label": "B",
+              "context": "Tet family dinners",
+              "prompt": "Say gathering for Tet meals is easily the most meaningful tradition in your family.",
+              "answer": "Tet family dinners, hands down. Gathering around the table is a huge part of our family life."
+            },
+            {
+              "label": "C",
+              "context": "Street food in Vietnam",
+              "prompt": "Say sidewalk street food is easily the defining part of local social life.",
+              "answer": "Street food, hands down. Grabbing a quick bowl on a plastic stool is a huge part of our city's social life."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "be completely fine with [noun/V-ing] as long as [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A friend staying over",
+              "prompt": "Say you don't mind hosting a friend as long as they give you a heads-up first.",
+              "answer": "I'm completely fine with a friend crashing on my couch as long as they give me a heads-up first."
+            },
+            {
+              "label": "B",
+              "context": "Lending your laptop",
+              "prompt": "Say you don't mind letting someone use your laptop as long as they use the guest profile.",
+              "answer": "I'm completely fine with letting someone use my laptop as long as they stick to the guest account."
+            },
+            {
+              "label": "C",
+              "context": "Sharing a workspace",
+              "prompt": "Say you are fine sharing a desk as long as the other person keeps it tidy.",
+              "answer": "I'm completely fine with sharing a desk as long as the other person doesn't leave clutter everywhere."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I'm totally fine to lend out it since it's just sitting there anyway.",
+          "corrected": "I'm totally fine lending it out since it's just sitting there anyway.",
+          "focus": "fine + V-ing; pronoun 'it' goes between verb and particle (lend it out)"
+        },
+        {
+          "id": "e2",
+          "flawed": "When it comes to personal things I use in a daily basis, though, that's hard no.",
+          "corrected": "When it comes to personal things I use on a daily basis, though, that's a hard no.",
+          "focus": "on a daily basis (not 'in'); a hard no (needs article 'a')"
+        },
+        {
+          "id": "e3",
+          "flawed": "I'm not enough rich to own two of everything, so I need it for me.",
+          "corrected": "I'm not rich enough to own two of everything, so I need it for myself.",
+          "focus": "adjective + enough (rich enough); reflexive 'for myself'"
+        },
+        {
+          "id": "e4",
+          "flawed": "Books are one of those thing that is easy to borrow without create much hassle.",
+          "corrected": "Books are one of those things that are easy to borrow without creating much hassle.",
+          "focus": "one of those + plural noun + plural verb; without + V-ing"
+        },
+        {
+          "id": "e5",
+          "flawed": "I've borrowed all sort of books from friends if they have a copy lay around.",
+          "corrected": "I've borrowed all sorts of books from friends if they have a copy lying around.",
+          "focus": "all sorts of (plural); have + object + V-ing (lying around)"
+        },
+        {
+          "id": "e6",
+          "flawed": "Most of the time, though, I just check out them from my school library.",
+          "corrected": "Most of the time, though, I just check them out from my school library.",
+          "focus": "pronoun 'them' sits inside separable phrasal verb: check them out"
+        },
+        {
+          "id": "e7",
+          "flawed": "I'd definitely make a point to reach out and ask it back.",
+          "corrected": "I'd definitely make a point of reaching out and asking for it back.",
+          "focus": "make a point of + V-ing; ask for something back"
+        },
+        {
+          "id": "e8",
+          "flawed": "If they happen to lost it, we can talk it out and figure out how settle it.",
+          "corrected": "If they happen to have lost it, we can talk it out and figure out how to settle it.",
+          "focus": "happen to have + past participle; how to + base verb"
+        },
+        {
+          "id": "e9",
+          "flawed": "I'm not a fan of give people the silent treatment, so I'd rather to address it directly.",
+          "corrected": "I'm not a fan of giving people the silent treatment, so I'd rather address it directly.",
+          "focus": "not a fan of + V-ing; would rather + bare infinitive (no 'to')"
+        },
+        {
+          "id": "e10",
+          "flawed": "If someone just brushed off it and never returned my things, I wouldn't borrow them anything again.",
+          "corrected": "If someone just brushed it off and never returned my things, I wouldn't lend them anything again.",
+          "focus": "brush it off (pronoun inside); lend (give temporarily) vs. borrow (take)"
+        },
+        {
+          "id": "e11",
+          "flawed": "Especially if someone's in an emergency, I'd be more than happy for helping them out.",
+          "corrected": "Especially if someone's in an emergency, I'd be more than happy to help them out.",
+          "focus": "more than happy to + base verb (not 'for + V-ing')"
+        },
+        {
+          "id": "e12",
+          "flawed": "Anything private like banking apps are locked behind password, so it's not easy to snoop around.",
+          "corrected": "Anything private like banking apps is locked behind a password, so it's not easy to snoop around.",
+          "focus": "indefinite pronoun 'anything' takes singular 'is'; countable 'a password'"
+        },
+        {
+          "id": "e13",
+          "flawed": "I hand over my phone my nephews all the time just so they leave me alone for bit.",
+          "corrected": "I hand my phone over to my nephews all the time just so they leave me alone for a bit.",
+          "focus": "hand X over to Y (needs 'to'); for a bit (needs 'a')"
+        },
+        {
+          "id": "e14",
+          "flawed": "I'm completely fine with it as long as she doesn't ruin anything or takes something without ask me first.",
+          "corrected": "I'm completely fine with it as long as she doesn't ruin anything or take something without asking me first.",
+          "focus": "parallel bare verb 'take' after 'doesn't'; without + V-ing"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "book",
+            "not reading at the moment",
+            "totally fine lending it out",
+            "just sitting there anyway"
+          ],
+          "answer": "If it's a book I'm not reading at the moment, I'm totally fine lending it out since it's just sitting there anyway."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "when it comes to",
+            "personal things",
+            "on a daily basis",
+            "though",
+            "a hard no"
+          ],
+          "answer": "When it comes to personal things I actually use on a daily basis, though, that's a hard no."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "pretty blunt and direct",
+            "let's be honest",
+            "not rich enough",
+            "own two of everything"
+          ],
+          "answer": "I'm pretty blunt and direct about it because, let's be honest, I'm not rich enough to own two of everything."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "one of those things",
+            "easy to borrow",
+            "without creating much hassle",
+            "either person",
+            "copy lying around"
+          ],
+          "answer": "Books are one of those things that are easy to borrow without creating much hassle for either person, especially if a friend has already finished reading it and has a copy lying around."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "borrowed",
+            "all sorts of books",
+            "mostly stuff about life",
+            "whatever caught my interest"
+          ],
+          "answer": "I've borrowed all sorts of books from friends, mostly stuff about life or whatever caught my interest."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "most of the time",
+            "though",
+            "check them out",
+            "school library"
+          ],
+          "answer": "Most of the time, though, I just check them out from my school library."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "definitely",
+            "make a point of",
+            "reaching out",
+            "asking for it back"
+          ],
+          "answer": "I'd definitely make a point of reaching out and asking for it back."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "happen to have lost it",
+            "fine",
+            "talk it out",
+            "figure out how to settle it"
+          ],
+          "answer": "If they happen to have lost it, fine, we can talk it out and figure out how to settle it."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "not a fan of",
+            "giving people the silent treatment",
+            "rather",
+            "address it directly"
+          ],
+          "answer": "I'm not a fan of giving people the silent treatment, so I'd rather address it directly."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "that said",
+            "brushed it off",
+            "never returned my things",
+            "definitely wouldn't lend"
+          ],
+          "answer": "That said, if someone just brushed it off and never returned my things, I definitely wouldn't lend them anything again."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "sure",
+            "in an emergency",
+            "more than happy",
+            "help them out"
+          ],
+          "answer": "Sure, especially if someone's in an emergency, I'd be more than happy to help them out."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "nothing particularly secretive",
+            "banking apps",
+            "locked behind a password",
+            "snoop around"
+          ],
+          "answer": "There's nothing particularly secretive on my phone anyway, and anything private like banking apps is locked behind a password, so it's not easy to snoop around."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "in fact",
+            "hand my phone over to",
+            "nephews and little cousins",
+            "play games",
+            "leave me alone for a bit"
+          ],
+          "answer": "In fact, I hand my phone over to my nephews and little cousins all the time just so they can play games and leave me alone for a bit."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "Vietnamese",
+            "sharing food",
+            "huge part of our culture"
+          ],
+          "answer": "I'm Vietnamese, so sharing food is a huge part of our culture."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "deeply communal",
+            "honestly",
+            "basically",
+            "my love language"
+          ],
+          "answer": "It's deeply communal, and honestly, it's basically my love language."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "beyond that",
+            "share clothes with",
+            "my sister",
+            "all the time"
+          ],
+          "answer": "Beyond that, I share clothes with my sister all the time."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "completely fine with it",
+            "as long as",
+            "doesn't ruin anything",
+            "without asking me first"
+          ],
+          "answer": "I'm completely fine with it as long as she doesn't ruin anything or take something without asking me first."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you like to lend things to others?",
+          "target_phrases": [
+            "depends on the item",
+            "at the moment",
+            "totally fine lending it out",
+            "just sitting there anyway",
+            "when it comes to",
+            "on a daily basis",
+            "a hard no",
+            "blunt and direct",
+            "let's be honest",
+            "need it for myself"
+          ],
+          "model_answer": "It kind of depends on the item. If it's a book I'm not reading at the moment, I'm totally fine lending it out since it's just sitting there anyway. When it comes to personal things I actually use on a daily basis, though, that's a hard no. I'm pretty blunt and direct about it because, let's be honest, I'm not rich enough to own two of everything. If I only have one, I need it for myself.",
+          "short_version_20_25s": "It kind of depends on the item. If it's a book I'm not reading right now, I'm happy to lend it out. For personal things I use every day, though, that's a hard no. I'm pretty blunt about it because I'm not rich enough to own duplicates of everything.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Have you ever borrowed books from others?",
+          "target_phrases": [
+            "one of those things that",
+            "without creating much hassle",
+            "for either person",
+            "has a copy lying around",
+            "all sorts of books",
+            "caught my interest",
+            "most of the time",
+            "check them out"
+          ],
+          "model_answer": "Definitely. Books are one of those things that are easy to borrow without creating much hassle for either person, especially if a friend has already finished reading it and has a copy lying around. I've borrowed all sorts of books from friends, mostly stuff about life or whatever caught my interest. Most of the time, though, I just check them out from my school library.",
+          "short_version_20_25s": "Definitely. Books are easy to borrow without creating any real hassle, especially when a friend has already finished a copy and has it lying around. I've borrowed plenty of random books from friends over the years, though most of the time I just use my school library.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "How would you feel if someone borrowed something from you and never gave it back?",
+          "target_phrases": [
+            "to be honest",
+            "make a point of reaching out",
+            "asking for it back",
+            "happen to have lost it",
+            "talk it out",
+            "figure out how to settle it",
+            "not a fan of",
+            "the silent treatment",
+            "address it directly",
+            "that said",
+            "brushed it off"
+          ],
+          "model_answer": "I'd be pretty annoyed, to be honest. I'd definitely make a point of reaching out and asking for it back. If they happen to have lost it, fine, we can talk it out and figure out how to settle it. I'm not a fan of giving people the silent treatment, so I'd rather address it directly. That said, if someone just brushed it off and never returned my things, I definitely wouldn't lend them anything again.",
+          "short_version_20_25s": "I'd be pretty annoyed, honestly. I'm not a fan of the silent treatment, so I'd reach out directly and ask for it back, and if they lost it, we can figure out how to settle it. That said, if they just ignored it, I'd never lend them anything again.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Do you let others borrow your phone?",
+          "target_phrases": [
+            "in an emergency",
+            "more than happy to help them out",
+            "nothing particularly secretive",
+            "locked behind a password",
+            "snoop around",
+            "hand my phone over to",
+            "leave me alone for a bit"
+          ],
+          "model_answer": "Sure, especially if someone's in an emergency, I'd be more than happy to help them out. There's nothing particularly secretive on my phone anyway, and anything private like banking apps is locked behind a password, so it's not easy to snoop around. In fact, I hand my phone over to my nephews and little cousins all the time just so they can play games and leave me alone for a bit.",
+          "short_version_20_25s": "Yeah, definitely, especially in an emergency. There's nothing particularly secretive on my phone, and my banking apps are password-protected anyway. Honestly, I hand my phone to my nephews and little cousins all the time just so they can play games and stop bothering me for a few minutes.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "What kinds of things do you like to share with others?",
+          "target_phrases": [
+            "hands down",
+            "a huge part of our culture",
+            "deeply communal",
+            "my love language",
+            "beyond that",
+            "the same size",
+            "I figure, why not?",
+            "as long as",
+            "without asking me first"
+          ],
+          "model_answer": "Food, hands down. I'm Vietnamese, so sharing food is a huge part of our culture. It's deeply communal, and honestly, it's basically my love language. Beyond that, I share clothes with my sister all the time. We're the same size, so I figure, why not? I'm completely fine with it as long as she doesn't ruin anything or take something without asking me first.",
+          "short_version_20_25s": "Food, hands down. I'm Vietnamese, so sharing food is deeply communal in our culture, and honestly, it's basically my love language. Beyond that, I share clothes with my sister since we're the same size, as long as she asks first and doesn't ruin anything.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

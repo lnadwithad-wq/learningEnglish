@@ -1,0 +1,1963 @@
+{
+  "card_id": "sp2_card30_famous_person_meng_ziyi",
+  "card_number": 30,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "A famous person you would like to meet (Meng Ziyi)",
+  "subject": "Meng Ziyi",
+  "cue_points": [
+    "Who this person is",
+    "How you knew about him/her",
+    "What you would like to do or talk about if you met",
+    "And explain why you would like to meet this person"
+  ],
+  "source_question_bank_id": "C002",
+  "word_count": 276,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 22,
+    "core_sentences": 14,
+    "gap_fill_items_total": 42,
+    "pass1_total_blanks": 40,
+    "pass2_total_blanks": 99,
+    "pass3_total_blanks": 193,
+    "reconstruction_items": 14,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 10
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Introducing Meng Ziyi and Her Fame",
+      "summary": "Explain who she is, where you found her, and her fame level in China.",
+      "sentence_ids": [
+        "c30_s1",
+        "c30_s2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase, collocation, or expression from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p1_m_1",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "come across",
+              "meaning": "discover or encounter someone or something by chance"
+            },
+            {
+              "id": "p1_m_2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "a household name",
+              "meaning": "a person or brand known by almost everyone"
+            },
+            {
+              "id": "p1_m_3",
+              "round": 1,
+              "type": "adverb",
+              "phrase": "worldwide",
+              "meaning": "all around the globe; internationally"
+            },
+            {
+              "id": "p1_m_4",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "social media platform",
+              "meaning": "an online service for sharing posts, photos, or videos"
+            },
+            {
+              "id": "p1_m_5",
+              "round": 2,
+              "type": "phrase",
+              "phrase": "well known in",
+              "meaning": "widely recognized inside a particular place or market"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammar forms, prepositions, articles, or tense markers.",
+          "items": [
+            {
+              "id": "p1_g1_1",
+              "sentence_id": "c30_s1",
+              "prompt": "The first person who comes to my mind for this prompt is Meng Ziyi, who ___ a Chinese actress I first came ___ on RedNote, which is ___ huge Chinese social media platform.",
+              "cues": [],
+              "answers": [
+                "is",
+                "across",
+                "a"
+              ],
+              "full_sentence": "The first person who comes to my mind for this prompt is Meng Ziyi, who is a Chinese actress I first came across on RedNote, which is a huge Chinese social media platform."
+            },
+            {
+              "id": "p1_g1_2",
+              "sentence_id": "c30_s2",
+              "prompt": "She might not ___ a household name worldwide, ___ she's really well known ___ mainland China.",
+              "cues": [],
+              "answers": [
+                "be",
+                "but",
+                "in"
+              ],
+              "full_sentence": "She might not be a household name worldwide, but she's really well known in mainland China."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations, key vocabulary, and grammar words.",
+          "items": [
+            {
+              "id": "p1_g2_1",
+              "sentence_id": "c30_s1",
+              "prompt": "The first person who comes to my mind for this prompt is Meng Ziyi, who is a ___ ___ I first ___ ___ on RedNote, which is a ___ Chinese ___ ___ ___.",
+              "cues": [
+                "adj: nationality",
+                "noun: female performer",
+                "verb: encountered, past",
+                "prep: over/through",
+                "adj: massive",
+                "adj: community",
+                "noun: digital channels",
+                "noun: online service"
+              ],
+              "answers": [
+                "Chinese",
+                "actress",
+                "came",
+                "across",
+                "huge",
+                "social",
+                "media",
+                "platform"
+              ],
+              "full_sentence": "The first person who comes to my mind for this prompt is Meng Ziyi, who is a Chinese actress I first came across on RedNote, which is a huge Chinese social media platform."
+            },
+            {
+              "id": "p1_g2_2",
+              "sentence_id": "c30_s2",
+              "prompt": "She might not be a ___ ___ ___, but she's really ___ ___ in ___ ___.",
+              "cues": [
+                "noun: domestic/home",
+                "noun: fame title",
+                "adv: globally",
+                "adv: widely",
+                "adj: recognized",
+                "adj: continental",
+                "proper noun: country"
+              ],
+              "answers": [
+                "household",
+                "name",
+                "worldwide",
+                "well",
+                "known",
+                "mainland",
+                "China"
+              ],
+              "full_sentence": "She might not be a household name worldwide, but she's really well known in mainland China."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentences from memory with no hints provided for the missing words and phrases.",
+          "items": [
+            {
+              "id": "p1_g3_1",
+              "sentence_id": "c30_s1",
+              "prompt": "The first person who comes to my mind for this prompt is Meng Ziyi, ___ ___ ___ ___ ___ I first ___ ___ on ___, ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "who",
+                "is",
+                "a",
+                "Chinese",
+                "actress",
+                "came",
+                "across",
+                "RedNote",
+                "which",
+                "is",
+                "a",
+                "huge",
+                "Chinese",
+                "social",
+                "media",
+                "platform"
+              ],
+              "full_sentence": "The first person who comes to my mind for this prompt is Meng Ziyi, who is a Chinese actress I first came across on RedNote, which is a huge Chinese social media platform."
+            },
+            {
+              "id": "p1_g3_2",
+              "sentence_id": "c30_s2",
+              "prompt": "She ___ ___ ___ a ___ ___ ___, ___ ___ really ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "might",
+                "not",
+                "be",
+                "household",
+                "name",
+                "worldwide",
+                "but",
+                "she's",
+                "well",
+                "known",
+                "in",
+                "mainland",
+                "China"
+              ],
+              "full_sentence": "She might not be a household name worldwide, but she's really well known in mainland China."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild each complete spoken sentence accurately using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "p1_rc_1",
+              "sentence_id": "c30_s1",
+              "cues": [
+                "Meng Ziyi / Chinese actress",
+                "first came across / RedNote",
+                "huge Chinese / social media platform"
+              ],
+              "answer": "The first person who comes to my mind for this prompt is Meng Ziyi, who is a Chinese actress I first came across on RedNote, which is a huge Chinese social media platform."
+            },
+            {
+              "id": "p1_rc_2",
+              "sentence_id": "c30_s2",
+              "cues": [
+                "might not be / household name / worldwide",
+                "really well known / mainland China"
+              ],
+              "answer": "She might not be a household name worldwide, but she's really well known in mainland China."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Personality and Emotional Intelligence",
+      "summary": "Describe her warm personality and natural knack for putting people at ease.",
+      "sentence_ids": [
+        "c30_s3",
+        "c30_s4",
+        "c30_s5"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase, collocation, or expression from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p2_m_1",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "draw someone to",
+              "meaning": "attract someone strongly to a person or thing"
+            },
+            {
+              "id": "p2_m_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "naturally warm and outgoing",
+              "meaning": "genuinely friendly and sociable without forcing it"
+            },
+            {
+              "id": "p2_m_3",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "an effortless knack for",
+              "meaning": "a natural, easy talent for doing something well"
+            },
+            {
+              "id": "p2_m_4",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "put people at ease",
+              "meaning": "help others feel relaxed and comfortable"
+            },
+            {
+              "id": "p2_m_5",
+              "round": 2,
+              "type": "adjective_pair",
+              "phrase": "fake or calculated",
+              "meaning": "insincere or carefully staged to impress others"
+            },
+            {
+              "id": "p2_m_6",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "emotional intelligence",
+              "meaning": "skill at reading feelings and responding thoughtfully"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammar forms, prepositions, articles, or tense markers.",
+          "items": [
+            {
+              "id": "p2_g1_1",
+              "sentence_id": "c30_s3",
+              "prompt": "What immediately ___ me ___ her is her personality.",
+              "cues": [],
+              "answers": [
+                "drew",
+                "to"
+              ],
+              "full_sentence": "What immediately drew me to her is her personality."
+            },
+            {
+              "id": "p2_g1_2",
+              "sentence_id": "c30_s4",
+              "prompt": "She's naturally warm ___ outgoing, and she has this effortless knack ___ putting people ___ ease without ever seeming fake or calculated.",
+              "cues": [],
+              "answers": [
+                "and",
+                "for",
+                "at"
+              ],
+              "full_sentence": "She's naturally warm and outgoing, and she has this effortless knack for putting people at ease without ever seeming fake or calculated."
+            },
+            {
+              "id": "p2_g1_3",
+              "sentence_id": "c30_s5",
+              "prompt": "Since I sometimes struggle ___ find ___ right thing to say ___ awkward social moments, I really notice that kind ___ emotional intelligence.",
+              "cues": [],
+              "answers": [
+                "to",
+                "the",
+                "in",
+                "of"
+              ],
+              "full_sentence": "Since I sometimes struggle to find the right thing to say in awkward social moments, I really notice that kind of emotional intelligence."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations, key vocabulary, and grammar words.",
+          "items": [
+            {
+              "id": "p2_g2_1",
+              "sentence_id": "c30_s3",
+              "prompt": "What ___ ___ me to her is her ___.",
+              "cues": [
+                "adv: right away",
+                "verb: attracted, past",
+                "noun: character"
+              ],
+              "answers": [
+                "immediately",
+                "drew",
+                "personality"
+              ],
+              "full_sentence": "What immediately drew me to her is her personality."
+            },
+            {
+              "id": "p2_g2_2",
+              "sentence_id": "c30_s4",
+              "prompt": "She's ___ ___ and ___, and she has this ___ ___ for ___ people at ___ without ever seeming ___ or ___.",
+              "cues": [
+                "adv: by instinct",
+                "adj: kindhearted",
+                "adj: sociable",
+                "adj: smooth/easy",
+                "noun: natural talent",
+                "verb-ing: placing",
+                "noun: comfort",
+                "adj: insincere",
+                "adj: staged"
+              ],
+              "answers": [
+                "naturally",
+                "warm",
+                "outgoing",
+                "effortless",
+                "knack",
+                "putting",
+                "ease",
+                "fake",
+                "calculated"
+              ],
+              "full_sentence": "She's naturally warm and outgoing, and she has this effortless knack for putting people at ease without ever seeming fake or calculated."
+            },
+            {
+              "id": "p2_g2_3",
+              "sentence_id": "c30_s5",
+              "prompt": "Since I sometimes ___ to ___ the ___ thing to say in ___ ___ ___, I really ___ that kind of ___ ___.",
+              "cues": [
+                "verb: have difficulty",
+                "verb: locate",
+                "adj: fitting",
+                "adj: uncomfortable",
+                "adj: interpersonal",
+                "plural noun: situations",
+                "verb: spot",
+                "adj: feeling-based",
+                "noun: sharp awareness"
+              ],
+              "answers": [
+                "struggle",
+                "find",
+                "right",
+                "awkward",
+                "social",
+                "moments",
+                "notice",
+                "emotional",
+                "intelligence"
+              ],
+              "full_sentence": "Since I sometimes struggle to find the right thing to say in awkward social moments, I really notice that kind of emotional intelligence."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentences from memory with no hints provided for the missing words and phrases.",
+          "items": [
+            {
+              "id": "p2_g3_1",
+              "sentence_id": "c30_s3",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "What",
+                "immediately",
+                "drew",
+                "me",
+                "to",
+                "her",
+                "is",
+                "her",
+                "personality"
+              ],
+              "full_sentence": "What immediately drew me to her is her personality."
+            },
+            {
+              "id": "p2_g3_2",
+              "sentence_id": "c30_s4",
+              "prompt": "She's ___ ___ and ___, and she ___ this ___ ___ ___ ___ ___ ___ ___ without ___ ___ ___ or ___.",
+              "cues": [],
+              "answers": [
+                "naturally",
+                "warm",
+                "outgoing",
+                "has",
+                "effortless",
+                "knack",
+                "for",
+                "putting",
+                "people",
+                "at",
+                "ease",
+                "ever",
+                "seeming",
+                "fake",
+                "calculated"
+              ],
+              "full_sentence": "She's naturally warm and outgoing, and she has this effortless knack for putting people at ease without ever seeming fake or calculated."
+            },
+            {
+              "id": "p2_g3_3",
+              "sentence_id": "c30_s5",
+              "prompt": "___ I sometimes ___ ___ ___ the ___ ___ ___ ___ in ___ ___ ___, I really ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "struggle",
+                "to",
+                "find",
+                "right",
+                "thing",
+                "to",
+                "say",
+                "awkward",
+                "social",
+                "moments",
+                "notice",
+                "that",
+                "kind",
+                "of",
+                "emotional",
+                "intelligence"
+              ],
+              "full_sentence": "Since I sometimes struggle to find the right thing to say in awkward social moments, I really notice that kind of emotional intelligence."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild each complete spoken sentence accurately using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "p2_rc_1",
+              "sentence_id": "c30_s3",
+              "cues": [
+                "what immediately / drew me to her",
+                "is her personality"
+              ],
+              "answer": "What immediately drew me to her is her personality."
+            },
+            {
+              "id": "p2_rc_2",
+              "sentence_id": "c30_s4",
+              "cues": [
+                "naturally warm / outgoing",
+                "effortless knack / putting people at ease",
+                "without ever seeming / fake or calculated"
+              ],
+              "answer": "She's naturally warm and outgoing, and she has this effortless knack for putting people at ease without ever seeming fake or calculated."
+            },
+            {
+              "id": "p2_rc_3",
+              "sentence_id": "c30_s5",
+              "cues": [
+                "since / sometimes struggle / find the right thing to say",
+                "awkward social moments",
+                "really notice / emotional intelligence"
+              ],
+              "answer": "Since I sometimes struggle to find the right thing to say in awkward social moments, I really notice that kind of emotional intelligence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "The Memorable Clip and Quick Save",
+      "summary": "Tell the story of her quick, thoughtful joke that rescued an awkward moment.",
+      "sentence_ids": [
+        "c30_s6",
+        "c30_s7",
+        "c30_s8",
+        "c30_s9",
+        "c30_s10"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase, collocation, or expression from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p3_m_1",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "crack someone up",
+              "meaning": "make someone burst out laughing"
+            },
+            {
+              "id": "p3_m_2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "visibly self-conscious",
+              "meaning": "obviously embarrassed or overly aware of one's looks"
+            },
+            {
+              "id": "p3_m_3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "without missing a beat",
+              "meaning": "immediately, without pausing or hesitating"
+            },
+            {
+              "id": "p3_m_4",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "a quick, thoughtful save",
+              "meaning": "a fast, kind remark that rescues an awkward moment"
+            },
+            {
+              "id": "p3_m_5",
+              "round": 2,
+              "type": "verb_phrase",
+              "phrase": "shift the mood",
+              "meaning": "change the emotional atmosphere in a room"
+            },
+            {
+              "id": "p3_m_6",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "laugh it off",
+              "meaning": "make a joke to dismiss an embarrassing situation"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammar forms, prepositions, articles, or tense markers.",
+          "items": [
+            {
+              "id": "p3_g1_1",
+              "sentence_id": "c30_s6",
+              "prompt": "There's one clip ___ her ___ still cracks me ___.",
+              "cues": [],
+              "answers": [
+                "of",
+                "that",
+                "up"
+              ],
+              "full_sentence": "There's one clip of her that still cracks me up."
+            },
+            {
+              "id": "p3_g1_2",
+              "sentence_id": "c30_s7",
+              "prompt": "One of her co-stars ___ just gotten his wisdom teeth removed, so his cheeks ___ super swollen and he looked visibly self-conscious.",
+              "cues": [],
+              "answers": [
+                "had",
+                "were"
+              ],
+              "full_sentence": "One of her co-stars had just gotten his wisdom teeth removed, so his cheeks were super swollen and he looked visibly self-conscious."
+            },
+            {
+              "id": "p3_g1_3",
+              "sentence_id": "c30_s8",
+              "prompt": "Without missing ___ beat, she joked ___ she thought he just had tons ___ natural collagen in his cheeks and that it made him look younger.",
+              "cues": [],
+              "answers": [
+                "a",
+                "that",
+                "of"
+              ],
+              "full_sentence": "Without missing a beat, she joked that she thought he just had tons of natural collagen in his cheeks and that it made him look younger."
+            },
+            {
+              "id": "p3_g1_4",
+              "sentence_id": "c30_s9",
+              "prompt": "It ___ such ___ quick, thoughtful save, and it completely shifted ___ mood.",
+              "cues": [],
+              "answers": [
+                "was",
+                "a",
+                "the"
+              ],
+              "full_sentence": "It was such a quick, thoughtful save, and it completely shifted the mood."
+            },
+            {
+              "id": "p3_g1_5",
+              "sentence_id": "c30_s10",
+              "prompt": "Instead ___ letting him sit there embarrassed, she gave him ___ easy way ___ laugh it off.",
+              "cues": [],
+              "answers": [
+                "of",
+                "an",
+                "to"
+              ],
+              "full_sentence": "Instead of letting him sit there embarrassed, she gave him an easy way to laugh it off."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations, key vocabulary, and grammar words.",
+          "items": [
+            {
+              "id": "p3_g2_1",
+              "sentence_id": "c30_s6",
+              "prompt": "There's one ___ of her that ___ ___ ___ ___.",
+              "cues": [
+                "noun: short video",
+                "adv: even now",
+                "verb: breaks into laughter",
+                "obj pron: speaker",
+                "adv particle: burst"
+              ],
+              "answers": [
+                "clip",
+                "still",
+                "cracks",
+                "me",
+                "up"
+              ],
+              "full_sentence": "There's one clip of her that still cracks me up."
+            },
+            {
+              "id": "p3_g2_2",
+              "sentence_id": "c30_s7",
+              "prompt": "One of her ___ had just gotten his ___ ___ ___, so his ___ were super ___ and he looked ___ ___.",
+              "cues": [
+                "plural noun: fellow actors",
+                "noun: back molars",
+                "plural noun: dental set",
+                "verb: extracted",
+                "plural noun: face sides",
+                "adj: puffed up",
+                "adv: clearly",
+                "hyphenated adj: shy/uneasy"
+              ],
+              "answers": [
+                "co-stars",
+                "wisdom",
+                "teeth",
+                "removed",
+                "cheeks",
+                "swollen",
+                "visibly",
+                "self-conscious"
+              ],
+              "full_sentence": "One of her co-stars had just gotten his wisdom teeth removed, so his cheeks were super swollen and he looked visibly self-conscious."
+            },
+            {
+              "id": "p3_g2_3",
+              "sentence_id": "c30_s8",
+              "prompt": "Without ___ a ___, she ___ that she thought he just had ___ of ___ ___ in his cheeks and that it made him look ___.",
+              "cues": [
+                "verb-ing: skipping",
+                "noun: tempo/pause",
+                "verb: teased, past",
+                "plural noun: heaps",
+                "adj: organic",
+                "noun: skin protein",
+                "adj: more youthful"
+              ],
+              "answers": [
+                "missing",
+                "beat",
+                "joked",
+                "tons",
+                "natural",
+                "collagen",
+                "younger"
+              ],
+              "full_sentence": "Without missing a beat, she joked that she thought he just had tons of natural collagen in his cheeks and that it made him look younger."
+            },
+            {
+              "id": "p3_g2_4",
+              "sentence_id": "c30_s9",
+              "prompt": "It was ___ a ___, ___ ___, and it ___ ___ the ___.",
+              "cues": [
+                "determiner: so great",
+                "adj: fast",
+                "adj: considerate",
+                "noun: rescue",
+                "adv: totally",
+                "verb: changed, past",
+                "noun: atmosphere"
+              ],
+              "answers": [
+                "such",
+                "quick",
+                "thoughtful",
+                "save",
+                "completely",
+                "shifted",
+                "mood"
+              ],
+              "full_sentence": "It was such a quick, thoughtful save, and it completely shifted the mood."
+            },
+            {
+              "id": "p3_g2_5",
+              "sentence_id": "c30_s10",
+              "prompt": "Instead of ___ him sit there ___, she ___ him an ___ ___ to ___ ___ ___.",
+              "cues": [
+                "verb-ing: allowing",
+                "adj: flustered",
+                "verb: offered, past",
+                "adj: simple",
+                "noun: method",
+                "verb: chuckle",
+                "obj pron: the issue",
+                "adv particle: away"
+              ],
+              "answers": [
+                "letting",
+                "embarrassed",
+                "gave",
+                "easy",
+                "way",
+                "laugh",
+                "it",
+                "off"
+              ],
+              "full_sentence": "Instead of letting him sit there embarrassed, she gave him an easy way to laugh it off."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentences from memory with no hints provided for the missing words and phrases.",
+          "items": [
+            {
+              "id": "p3_g3_1",
+              "sentence_id": "c30_s6",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "There's",
+                "one",
+                "clip",
+                "of",
+                "her",
+                "that",
+                "still",
+                "cracks",
+                "me",
+                "up"
+              ],
+              "full_sentence": "There's one clip of her that still cracks me up."
+            },
+            {
+              "id": "p3_g3_2",
+              "sentence_id": "c30_s7",
+              "prompt": "One of her ___ ___ just ___ his ___ ___ ___, so his ___ ___ ___ ___ and he ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "co-stars",
+                "had",
+                "gotten",
+                "wisdom",
+                "teeth",
+                "removed",
+                "cheeks",
+                "were",
+                "super",
+                "swollen",
+                "looked",
+                "visibly",
+                "self-conscious"
+              ],
+              "full_sentence": "One of her co-stars had just gotten his wisdom teeth removed, so his cheeks were super swollen and he looked visibly self-conscious."
+            },
+            {
+              "id": "p3_g3_3",
+              "sentence_id": "c30_s8",
+              "prompt": "___ ___ ___ ___, she ___ ___ she ___ he just had ___ ___ ___ ___ in his ___ and that it ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Without",
+                "missing",
+                "a",
+                "beat",
+                "joked",
+                "that",
+                "thought",
+                "tons",
+                "of",
+                "natural",
+                "collagen",
+                "cheeks",
+                "made",
+                "him",
+                "look",
+                "younger"
+              ],
+              "full_sentence": "Without missing a beat, she joked that she thought he just had tons of natural collagen in his cheeks and that it made him look younger."
+            },
+            {
+              "id": "p3_g3_4",
+              "sentence_id": "c30_s9",
+              "prompt": "It ___ ___ ___ ___, ___ ___, and ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "was",
+                "such",
+                "a",
+                "quick",
+                "thoughtful",
+                "save",
+                "it",
+                "completely",
+                "shifted",
+                "the",
+                "mood"
+              ],
+              "full_sentence": "It was such a quick, thoughtful save, and it completely shifted the mood."
+            },
+            {
+              "id": "p3_g3_5",
+              "sentence_id": "c30_s10",
+              "prompt": "___ ___ ___ ___ ___ ___ ___, she ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Instead",
+                "of",
+                "letting",
+                "him",
+                "sit",
+                "there",
+                "embarrassed",
+                "gave",
+                "him",
+                "an",
+                "easy",
+                "way",
+                "to",
+                "laugh",
+                "it",
+                "off"
+              ],
+              "full_sentence": "Instead of letting him sit there embarrassed, she gave him an easy way to laugh it off."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild each complete spoken sentence accurately using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "p3_rc_1",
+              "sentence_id": "c30_s6",
+              "cues": [
+                "there's one clip / of her",
+                "still cracks me up"
+              ],
+              "answer": "There's one clip of her that still cracks me up."
+            },
+            {
+              "id": "p3_rc_2",
+              "sentence_id": "c30_s7",
+              "cues": [
+                "one of her co-stars / had just gotten / wisdom teeth removed",
+                "cheeks / super swollen",
+                "looked visibly self-conscious"
+              ],
+              "answer": "One of her co-stars had just gotten his wisdom teeth removed, so his cheeks were super swollen and he looked visibly self-conscious."
+            },
+            {
+              "id": "p3_rc_3",
+              "sentence_id": "c30_s8",
+              "cues": [
+                "without missing a beat",
+                "joked / tons of natural collagen / cheeks",
+                "made him look younger"
+              ],
+              "answer": "Without missing a beat, she joked that she thought he just had tons of natural collagen in his cheeks and that it made him look younger."
+            },
+            {
+              "id": "p3_rc_4",
+              "sentence_id": "c30_s9",
+              "cues": [
+                "such a quick / thoughtful save",
+                "completely shifted / the mood"
+              ],
+              "answer": "It was such a quick, thoughtful save, and it completely shifted the mood."
+            },
+            {
+              "id": "p3_rc_5",
+              "sentence_id": "c30_s10",
+              "cues": [
+                "instead of / letting him sit there embarrassed",
+                "gave him / an easy way",
+                "laugh it off"
+              ],
+              "answer": "Instead of letting him sit there embarrassed, she gave him an easy way to laugh it off."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Humor, Resilience, and Meeting Her",
+      "summary": "Highlight her funny side, resilience against online hate, and why you want to meet her.",
+      "sentence_ids": [
+        "c30_s11",
+        "c30_s12",
+        "c30_s13",
+        "c30_s14"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase, collocation, or expression from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p4_m_1",
+              "round": 1,
+              "type": "phrase",
+              "phrase": "unintentionally hilarious",
+              "meaning": "very funny without trying to be"
+            },
+            {
+              "id": "p4_m_2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "completely clueless",
+              "meaning": "having zero idea how to do something"
+            },
+            {
+              "id": "p4_m_3",
+              "round": 1,
+              "type": "verb_phrase",
+              "phrase": "obsess over looking flawless",
+              "meaning": "worry excessively about appearing perfect"
+            },
+            {
+              "id": "p4_m_4",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "unfair online hate",
+              "meaning": "harsh, undeserved criticism on the internet"
+            },
+            {
+              "id": "p4_m_5",
+              "round": 2,
+              "type": "verb_phrase",
+              "phrase": "deal with",
+              "meaning": "handle or endure a difficult situation"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammar forms, prepositions, articles, or tense markers.",
+          "items": [
+            {
+              "id": "p4_g1_1",
+              "sentence_id": "c30_s11",
+              "prompt": "She's also unintentionally hilarious. She can be completely clueless ___ variety show games, and she's notoriously not a great singer, ___ she'll still confidently grab ___ mic whenever someone asks.",
+              "cues": [],
+              "answers": [
+                "at",
+                "yet",
+                "the"
+              ],
+              "full_sentence": "She's also unintentionally hilarious. She can be completely clueless at variety show games, and she's notoriously not a great singer, yet she'll still confidently grab the mic whenever someone asks."
+            },
+            {
+              "id": "p4_g1_2",
+              "sentence_id": "c30_s12",
+              "prompt": "I love ___ she doesn't obsess ___ looking flawless.",
+              "cues": [],
+              "answers": [
+                "that",
+                "over"
+              ],
+              "full_sentence": "I love that she doesn't obsess over looking flawless."
+            },
+            {
+              "id": "p4_g1_3",
+              "sentence_id": "c30_s13",
+              "prompt": "The entertainment industry can ___ brutal, and she's dealt ___ plenty ___ unfair online hate.",
+              "cues": [],
+              "answers": [
+                "be",
+                "with",
+                "of"
+              ],
+              "full_sentence": "The entertainment industry can be brutal, and she's dealt with plenty of unfair online hate."
+            },
+            {
+              "id": "p4_g1_4",
+              "sentence_id": "c30_s14",
+              "prompt": "If I ever visited Hengdian in China, ___ tons of dramas ___ filmed, I'd love to meet her just to tell her how much I admire ___ way she treats people.",
+              "cues": [],
+              "answers": [
+                "where",
+                "are",
+                "the"
+              ],
+              "full_sentence": "If I ever visited Hengdian in China, where tons of dramas are filmed, I'd love to meet her just to tell her how much I admire the way she treats people."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations, key vocabulary, and grammar words.",
+          "items": [
+            {
+              "id": "p4_g2_1",
+              "sentence_id": "c30_s11",
+              "prompt": "She's also ___ ___. She can be ___ ___ at variety show games, and she's ___ not a great ___, yet she'll still ___ ___ the mic whenever someone asks.",
+              "cues": [
+                "adv: by accident",
+                "adj: very funny",
+                "adv: totally",
+                "adj: lost",
+                "adv: famously",
+                "noun: vocalist",
+                "adv: boldly",
+                "verb: seize"
+              ],
+              "answers": [
+                "unintentionally",
+                "hilarious",
+                "completely",
+                "clueless",
+                "notoriously",
+                "singer",
+                "confidently",
+                "grab"
+              ],
+              "full_sentence": "She's also unintentionally hilarious. She can be completely clueless at variety show games, and she's notoriously not a great singer, yet she'll still confidently grab the mic whenever someone asks."
+            },
+            {
+              "id": "p4_g2_2",
+              "sentence_id": "c30_s12",
+              "prompt": "I ___ that she doesn't ___ over ___ ___.",
+              "cues": [
+                "verb: adore",
+                "verb: fixate",
+                "verb-ing: appearing",
+                "adj: perfect"
+              ],
+              "answers": [
+                "love",
+                "obsess",
+                "looking",
+                "flawless"
+              ],
+              "full_sentence": "I love that she doesn't obsess over looking flawless."
+            },
+            {
+              "id": "p4_g2_3",
+              "sentence_id": "c30_s13",
+              "prompt": "The ___ ___ can be ___, and she's ___ with ___ of ___ ___ ___.",
+              "cues": [
+                "noun: showbiz",
+                "noun: sector",
+                "adj: harsh",
+                "verb: coped, participle",
+                "noun: lots",
+                "adj: unjust",
+                "adj: internet-based",
+                "noun: hostility"
+              ],
+              "answers": [
+                "entertainment",
+                "industry",
+                "brutal",
+                "dealt",
+                "plenty",
+                "unfair",
+                "online",
+                "hate"
+              ],
+              "full_sentence": "The entertainment industry can be brutal, and she's dealt with plenty of unfair online hate."
+            },
+            {
+              "id": "p4_g2_4",
+              "sentence_id": "c30_s14",
+              "prompt": "If I ever ___ Hengdian in China, where ___ of ___ are ___, I'd love to ___ her just to tell her how much I ___ the way she ___ ___.",
+              "cues": [
+                "verb: traveled to, past",
+                "plural noun: heaps",
+                "plural noun: TV series",
+                "verb: shot, passive",
+                "verb: encounter",
+                "verb: respect",
+                "verb: handles",
+                "plural noun: others"
+              ],
+              "answers": [
+                "visited",
+                "tons",
+                "dramas",
+                "filmed",
+                "meet",
+                "admire",
+                "treats",
+                "people"
+              ],
+              "full_sentence": "If I ever visited Hengdian in China, where tons of dramas are filmed, I'd love to meet her just to tell her how much I admire the way she treats people."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentences from memory with no hints provided for the missing words and phrases.",
+          "items": [
+            {
+              "id": "p4_g3_1",
+              "sentence_id": "c30_s11",
+              "prompt": "She's also ___ ___. She can be ___ ___ ___ ___ ___ ___, and she's ___ not a great ___, ___ she'll ___ ___ ___ ___ ___ whenever someone asks.",
+              "cues": [],
+              "answers": [
+                "unintentionally",
+                "hilarious",
+                "completely",
+                "clueless",
+                "at",
+                "variety",
+                "show",
+                "games",
+                "notoriously",
+                "singer",
+                "yet",
+                "still",
+                "confidently",
+                "grab",
+                "the",
+                "mic"
+              ],
+              "full_sentence": "She's also unintentionally hilarious. She can be completely clueless at variety show games, and she's notoriously not a great singer, yet she'll still confidently grab the mic whenever someone asks."
+            },
+            {
+              "id": "p4_g3_2",
+              "sentence_id": "c30_s12",
+              "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "love",
+                "that",
+                "she",
+                "doesn't",
+                "obsess",
+                "over",
+                "looking",
+                "flawless"
+              ],
+              "full_sentence": "I love that she doesn't obsess over looking flawless."
+            },
+            {
+              "id": "p4_g3_3",
+              "sentence_id": "c30_s13",
+              "prompt": "The ___ ___ ___ ___ ___, and ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "entertainment",
+                "industry",
+                "can",
+                "be",
+                "brutal",
+                "she's",
+                "dealt",
+                "with",
+                "plenty",
+                "of",
+                "unfair",
+                "online",
+                "hate"
+              ],
+              "full_sentence": "The entertainment industry can be brutal, and she's dealt with plenty of unfair online hate."
+            },
+            {
+              "id": "p4_g3_4",
+              "sentence_id": "c30_s14",
+              "prompt": "If I ever ___ Hengdian in China, ___ ___ ___ ___ ___ ___, ___ love to ___ ___ ___ ___ ___ ___ how ___ I ___ ___ ___ she ___ ___.",
+              "cues": [],
+              "answers": [
+                "visited",
+                "where",
+                "tons",
+                "of",
+                "dramas",
+                "are",
+                "filmed",
+                "I'd",
+                "meet",
+                "her",
+                "just",
+                "to",
+                "tell",
+                "her",
+                "much",
+                "admire",
+                "the",
+                "way",
+                "treats",
+                "people"
+              ],
+              "full_sentence": "If I ever visited Hengdian in China, where tons of dramas are filmed, I'd love to meet her just to tell her how much I admire the way she treats people."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild each complete spoken sentence accurately using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "p4_rc_1",
+              "sentence_id": "c30_s11",
+              "cues": [
+                "unintentionally hilarious",
+                "completely clueless / variety show games",
+                "notoriously not a great singer",
+                "yet / confidently grab the mic / whenever someone asks"
+              ],
+              "answer": "She's also unintentionally hilarious. She can be completely clueless at variety show games, and she's notoriously not a great singer, yet she'll still confidently grab the mic whenever someone asks."
+            },
+            {
+              "id": "p4_rc_2",
+              "sentence_id": "c30_s12",
+              "cues": [
+                "love that / doesn't obsess over",
+                "looking flawless"
+              ],
+              "answer": "I love that she doesn't obsess over looking flawless."
+            },
+            {
+              "id": "p4_rc_3",
+              "sentence_id": "c30_s13",
+              "cues": [
+                "entertainment industry / can be brutal",
+                "dealt with / plenty of / unfair online hate"
+              ],
+              "answer": "The entertainment industry can be brutal, and she's dealt with plenty of unfair online hate."
+            },
+            {
+              "id": "p4_rc_4",
+              "sentence_id": "c30_s14",
+              "cues": [
+                "if I ever visited / Hengdian in China",
+                "where tons of dramas are filmed",
+                "love to meet her / tell her how much I admire / the way she treats people"
+              ],
+              "answer": "If I ever visited Hengdian in China, where tons of dramas are filmed, I'd love to meet her just to tell her how much I admire the way she treats people."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the grammar, preposition, word-form, or conditional error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "part_1",
+          "flawed": "She is a Chinese actress I first came over on RedNote.",
+          "corrected": "She is a Chinese actress I first came across on RedNote.",
+          "focus": "phrasal verb (come across)"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "part_1",
+          "flawed": "She might not be a household name worldwide, but she is well know in China.",
+          "corrected": "She might not be a household name worldwide, but she is well known in China.",
+          "focus": "past participle adjective (well known)"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "part_2",
+          "flawed": "What immediately drew me at her is her personality.",
+          "corrected": "What immediately drew me to her is her personality.",
+          "focus": "fixed preposition (draw someone to)"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "part_2",
+          "flawed": "She has an effortless knack of putting people in ease.",
+          "corrected": "She has an effortless knack for putting people at ease.",
+          "focus": "fixed prepositions (knack for, at ease)"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "part_2",
+          "flawed": "I sometimes struggle finding the right thing to say in awkward moments.",
+          "corrected": "I sometimes struggle to find the right thing to say in awkward moments.",
+          "focus": "verb pattern (struggle to + base verb)"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "part_3",
+          "flawed": "There is one clip of her that still crack me up.",
+          "corrected": "There is one clip of her that still cracks me up.",
+          "focus": "subject-verb agreement (clip ... cracks)"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "part_3",
+          "flawed": "One of her co-stars had just got his wisdom teeth remove.",
+          "corrected": "One of her co-stars had just gotten his wisdom teeth removed.",
+          "focus": "causative passive (get something done)"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "part_3",
+          "flawed": "He looked visible self-conscious because of his swollen cheeks.",
+          "corrected": "He looked visibly self-conscious because of his swollen cheeks.",
+          "focus": "adverb modifying adjective (visibly self-conscious)"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "part_3",
+          "flawed": "It was a so quick save that completely shifted the mood.",
+          "corrected": "It was such a quick save that completely shifted the mood.",
+          "focus": "such + a/an + adj + singular noun"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "part_3",
+          "flawed": "Instead of let him sit there embarrassed, she made a joke.",
+          "corrected": "Instead of letting him sit there embarrassed, she made a joke.",
+          "focus": "gerund after preposition (instead of + -ing)"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "part_4",
+          "flawed": "She can be completely clueless in variety show games.",
+          "corrected": "She can be completely clueless at variety show games.",
+          "focus": "fixed preposition (clueless at)"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "part_4",
+          "flawed": "I love that she does not obsess about look flawless.",
+          "corrected": "I love that she does not obsess over looking flawless.",
+          "focus": "preposition and gerund (obsess over + -ing)"
+        },
+        {
+          "id": "ec_13",
+          "part_ref": "part_4",
+          "flawed": "If I ever visit Hengdian, I will love to meet her just for tell her I admire her.",
+          "corrected": "If I ever visited Hengdian, I would love to meet her just to tell her I admire her.",
+          "focus": "second conditional and infinitive of purpose"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Reuse each target frame naturally across IELTS Part 1, Part 2, and Part 3 fame and media questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "part_1",
+          "target_frame": "come across ... on ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0053",
+              "ielts_question": "Do you know any famous people in your area?",
+              "context": "Local celebrities",
+              "prompt": "Mention finding someone online.",
+              "sample_response": "I actually came across a local singer on short video apps before realizing we live in the same city."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C125",
+              "ielts_question": "Describe a movie you watched that disappointed you or was your least favourite",
+              "context": "Disappointing movie",
+              "prompt": "Explain how you heard about it.",
+              "sample_response": "I came across great trailers for that movie on social media, so my expectations were way too high."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0013",
+              "ielts_question": "Is it possible for people to become famous without talent?",
+              "context": "Fame without talent",
+              "prompt": "Explain online viral discovery.",
+              "sample_response": "Nowadays people can go viral simply because millions come across a short clip on their feed."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "part_1",
+          "target_frame": "not a household name worldwide, but well known in ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0053",
+              "ielts_question": "Do you know any famous people in your area?",
+              "context": "Famous people in your area",
+              "prompt": "Describe regional fame accurately.",
+              "sample_response": "He is not a household name worldwide, but he is well known in our local music scene."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "ielts_question": "Describe a popular or famous person in your country/area",
+              "context": "Popular person in your country",
+              "prompt": "Frame domestic popularity.",
+              "sample_response": "She might not be a household name worldwide, but she is really well known in my country."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0779",
+              "ielts_question": "What are the differences between actors/actresses who earn much and those who earn little?",
+              "context": "Actors earning much vs little",
+              "prompt": "Link name recognition to pay.",
+              "sample_response": "Global stars command huge fees, while actors only well known in niche markets earn far less."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "part_2",
+          "target_frame": "What immediately drew me to ... is ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0333",
+              "ielts_question": "Do you like to go to the cinema/movies at weekends? (Why?)/Why not?",
+              "context": "Going to the cinema",
+              "prompt": "Highlight an appeal factor.",
+              "sample_response": "What immediately draws me to the cinema is the big screen and shared audience energy."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "ielts_question": "Describe a famous person you would like to meet",
+              "context": "Famous person you want to meet",
+              "prompt": "Lead with a standout trait.",
+              "sample_response": "What immediately drew me to her is how genuine she seems in unscripted interviews."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0001",
+              "ielts_question": "Do people become famous because of their talent?",
+              "context": "Why people become famous",
+              "prompt": "Point to charisma beyond craft.",
+              "sample_response": "Sometimes what immediately draws audiences to a star is warmth rather than pure technique."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "part_2",
+          "target_frame": "an effortless knack for putting people at ease",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0053",
+              "ielts_question": "Do you know any famous people in your area?",
+              "context": "Local public figure",
+              "prompt": "Praise approachable charm.",
+              "sample_response": "Our local radio host has an effortless knack for putting callers at ease on air."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C131",
+              "ielts_question": "Describe an advertisement featuring a famous person",
+              "context": "Ad featuring a famous person",
+              "prompt": "Explain why the ad worked.",
+              "sample_response": "The presenter had an effortless knack for putting viewers at ease, so the ad felt trustworthy."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0001",
+              "ielts_question": "Do people become famous because of their talent?",
+              "context": "Talent and fame",
+              "prompt": "Count social skill as a talent.",
+              "sample_response": "Having an effortless knack for putting people at ease is a rare talent in entertainment."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "part_2",
+          "target_frame": "without ever seeming fake or calculated",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0059",
+              "ielts_question": "What's your hometown famous for?",
+              "context": "What your hometown is famous for",
+              "prompt": "Describe authentic local hospitality.",
+              "sample_response": "Locals welcome tourists warmly without ever seeming fake or calculated."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C131",
+              "ielts_question": "Describe an advertisement featuring a famous person",
+              "context": "Celebrity endorsement",
+              "prompt": "Distinguish real ads from forced ones.",
+              "sample_response": "Good endorsements feel natural without ever seeming fake or calculated."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0013",
+              "ielts_question": "Is it possible for people to become famous without talent?",
+              "context": "Fame without talent",
+              "prompt": "Explain why audiences value authenticity.",
+              "sample_response": "Viewers quickly drop influencers who act warm only when it looks fake or calculated."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "part_3",
+          "target_frame": "without missing a beat",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0333",
+              "ielts_question": "Do you like to go to the cinema/movies at weekends? (Why?)/Why not?",
+              "context": "Cinema weekends",
+              "prompt": "Describe sharp comedic timing.",
+              "sample_response": "I love comedies where actors deliver witty lines without missing a beat."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "ielts_question": "Describe a popular or famous person in your country/area",
+              "context": "Popular person",
+              "prompt": "Recall a live TV moment.",
+              "sample_response": "When the microphone cut out on stage, she cracked a joke without missing a beat."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0779",
+              "ielts_question": "What are the differences between actors/actresses who earn much and those who earn little?",
+              "context": "High-earning vs low-earning actors",
+              "prompt": "Describe professional composure.",
+              "sample_response": "Top actors handle unexpected setbacks on set without missing a beat."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "part_3",
+          "target_frame": "completely shift the mood / laugh it off",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0059",
+              "ielts_question": "What's your hometown famous for?",
+              "context": "Hometown atmosphere",
+              "prompt": "Describe friendly local humor.",
+              "sample_response": "Even in stressful traffic, neighbors tend to crack jokes and laugh it off."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C125",
+              "ielts_question": "Describe a movie you watched that disappointed you or was your least favourite",
+              "context": "Disappointing movie",
+              "prompt": "Note a rare good moment.",
+              "sample_response": "The plot dragged badly, though one funny scene briefly shifted the mood in the theater."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0001",
+              "ielts_question": "Do people become famous because of their talent?",
+              "context": "Talent and public appeal",
+              "prompt": "Show how humor wins crowds.",
+              "sample_response": "Stars who can shift the mood and help people laugh off awkward moments win loyal fans."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "part_4",
+          "target_frame": "unintentionally hilarious",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0333",
+              "ielts_question": "Do you like to go to the cinema/movies at weekends? (Why?)/Why not?",
+              "context": "Weekend movies",
+              "prompt": "Describe why you enjoy light films.",
+              "sample_response": "Sometimes a movie with clumsy side characters turns out to be unintentionally hilarious."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C125",
+              "ielts_question": "Describe a movie you watched that disappointed you or was your least favourite",
+              "context": "Least favorite movie",
+              "prompt": "Describe a movie flop.",
+              "sample_response": "The serious drama was so stiff that some scenes became unintentionally hilarious."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0013",
+              "ielts_question": "Is it possible for people to become famous without talent?",
+              "context": "Becoming famous without talent",
+              "prompt": "Explain accidental viral fame.",
+              "sample_response": "Plenty of internet clips blow up simply because someone is unintentionally hilarious."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "part_4",
+          "target_frame": "obsess over looking flawless",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0053",
+              "ielts_question": "Do you know any famous people in your area?",
+              "context": "Local celebrities",
+              "prompt": "Compare relatable vs polished stars.",
+              "sample_response": "I prefer local creators who stay relaxed instead of obsessing over looking flawless."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C131",
+              "ielts_question": "Describe an advertisement featuring a famous person",
+              "context": "Advertisement with a star",
+              "prompt": "Explain why imperfect ads connect.",
+              "sample_response": "That ad stood out because the actress did not obsess over looking flawless on camera."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0013",
+              "ielts_question": "Is it possible for people to become famous without talent?",
+              "context": "Fame without traditional skill",
+              "prompt": "Explain modern audience tastes.",
+              "sample_response": "Social media viewers often connect faster with stars who do not obsess over looking flawless."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "part_4",
+          "target_frame": "dealt with plenty of unfair online hate",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0059",
+              "ielts_question": "What's your hometown famous for?",
+              "context": "What hometown is known for",
+              "prompt": "Note the downside of attention.",
+              "sample_response": "Being famous attracts tourists, though some local spots also deal with unfair online hate."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "ielts_question": "Describe a famous person you would like to meet",
+              "context": "Famous person you admire",
+              "prompt": "Praise resilience under scrutiny.",
+              "sample_response": "Even after dealing with plenty of unfair online hate, she stayed kind to everyone around her."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0779",
+              "ielts_question": "What are the differences between actors/actresses who earn much and those who earn little?",
+              "context": "High-earning actors",
+              "prompt": "Point out hidden costs of fame.",
+              "sample_response": "Higher-paid actors earn far more, but they also deal with plenty of unfair online hate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a complete 2-minute answer using the outline and target phrases, then compare with the model answer.",
+      "items": [
+        {
+          "id": "sp_card30",
+          "question": "A famous person you would like to meet (Meng Ziyi)",
+          "cue_points": [
+            "Who this person is",
+            "How you knew about him/her",
+            "What you would like to do or talk about if you met",
+            "And explain why you would like to meet this person"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Introducing Meng Ziyi and Her Fame",
+              "goal": "Introduce Meng Ziyi, RedNote, and her level of fame in China.",
+              "keywords": [
+                "came across",
+                "RedNote",
+                "household name worldwide",
+                "mainland China"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Personality and Emotional Intelligence",
+              "goal": "Explain why her warmth and emotional intelligence drew you in.",
+              "keywords": [
+                "warm and outgoing",
+                "effortless knack",
+                "putting people at ease",
+                "emotional intelligence"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "The Memorable Clip and Quick Save",
+              "goal": "Tell the wisdom-teeth clip anecdote and her quick save.",
+              "keywords": [
+                "cracks me up",
+                "wisdom teeth",
+                "without missing a beat",
+                "laugh it off"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Humor, Resilience, and Meeting Her",
+              "goal": "Mention her humor, resilience, and wish to meet her in Hengdian.",
+              "keywords": [
+                "unintentionally hilarious",
+                "obsess over looking flawless",
+                "unfair online hate",
+                "Hengdian"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0053",
+              "text": "Do you know any famous people in your area?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0059",
+              "text": "What's your hometown famous for?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0333",
+              "text": "Do you like to go to the cinema/movies at weekends? (Why?)/Why not?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "text": "Describe a famous person you would like to meet"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "text": "Describe a popular or famous person in your country/area"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C125",
+              "text": "Describe a movie you watched that disappointed you or was your least favourite"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C131",
+              "text": "Describe an advertisement featuring a famous person"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0001",
+              "text": "Do people become famous because of their talent?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0013",
+              "text": "Is it possible for people to become famous without talent?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0779",
+              "text": "What are the differences between actors/actresses who earn much and those who earn little?"
+            }
+          ],
+          "target_phrases": [
+            "come across",
+            "a household name worldwide",
+            "effortless knack for",
+            "put people at ease",
+            "fake or calculated",
+            "emotional intelligence",
+            "crack someone up",
+            "without missing a beat",
+            "shift the mood",
+            "laugh it off",
+            "unintentionally hilarious",
+            "obsess over looking flawless",
+            "unfair online hate"
+          ],
+          "model_answer": "The first person who comes to my mind for this prompt is Meng Ziyi, who is a Chinese actress I first came across on RedNote, which is a huge Chinese social media platform. She might not be a household name worldwide, but she's really well known in mainland China.\n\nWhat immediately drew me to her is her personality. She's naturally warm and outgoing, and she has this effortless knack for putting people at ease without ever seeming fake or calculated. Since I sometimes struggle to find the right thing to say in awkward social moments, I really notice that kind of emotional intelligence.\n\nThere's one clip of her that still cracks me up. One of her co-stars had just gotten his wisdom teeth removed, so his cheeks were super swollen and he looked visibly self-conscious. Without missing a beat, she joked that she thought he just had tons of natural collagen in his cheeks and that it made him look younger. It was such a quick, thoughtful save, and it completely shifted the mood. Instead of letting him sit there embarrassed, she gave him an easy way to laugh it off.\n\nShe's also unintentionally hilarious. She can be completely clueless at variety show games, and she's notoriously not a great singer, yet she'll still confidently grab the mic whenever someone asks. I love that she doesn't obsess over looking flawless.\n\nThe entertainment industry can be brutal, and she's dealt with plenty of unfair online hate. If I ever visited Hengdian in China, where tons of dramas are filmed, I'd love to meet her just to tell her how much I admire the way she treats people."
+        }
+      ]
+    }
+  ]
+}

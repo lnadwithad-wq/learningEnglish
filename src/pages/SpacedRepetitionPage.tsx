@@ -41,6 +41,7 @@ export function SpacedReviewCard({
   title,
   body,
   tag,
+  variant = 'neutral',
   stageIndex,
   nextDueDate,
   todayKey,
@@ -51,6 +52,7 @@ export function SpacedReviewCard({
   title?: string;
   body: string;
   tag?: string;
+  variant?: 'writing' | 'speaking' | 'neutral';
   stageIndex: number;
   nextDueDate: string;
   todayKey: string;
@@ -61,14 +63,18 @@ export function SpacedReviewCard({
   const isDone = stageIndex >= SR_INTERVALS.length;
   const isDue = !isDone && nextDueDate <= todayKey;
   const badge = formatDueBadge(stageIndex, nextDueDate, todayKey);
+  const surfaceCls =
+    variant === 'speaking'
+      ? 'surface-speaking'
+      : variant === 'writing'
+      ? 'surface-writing'
+      : '';
 
   return (
     <div
-      className="card-flat row-between"
+      className={`card-flat row-between ${surfaceCls}`}
       style={{
-        padding: '13px 16px',
-        background: isDue ? 'rgba(255, 250, 244, 0.96)' : 'rgba(255, 255, 255, 0.84)',
-        borderColor: isDue ? 'rgba(154, 102, 102, 0.32)' : undefined,
+        padding: '14px 16px',
         alignItems: 'flex-start',
       }}
     >
@@ -76,31 +82,11 @@ export function SpacedReviewCard({
         <div className="row" style={{ flexWrap: 'wrap', gap: 7 }}>
           {tag && <span className="pill">{tag}</span>}
           {title && <strong style={{ fontSize: 14.5 }}>{title}</strong>}
-          <span className={`pill ${badge.cls}`}>{badge.label}</span>
+          {!isDue && <span className={`pill ${badge.cls}`}>{badge.label}</span>}
           <SpeakButton text={body} title="Listen" />
         </div>
 
         <p style={{ fontSize: 14.5, lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>{body}</p>
-
-        <div className="row" style={{ flexWrap: 'wrap', gap: 5, marginTop: 2 }}>
-          {SR_INTERVALS.map((days, idx) => {
-            const done = idx < stageIndex;
-            const current = idx === stageIndex;
-            return (
-              <span
-                key={days}
-                className={`pill ${done ? 'pill-green' : current ? 'pill-peach' : ''}`}
-                style={{
-                  fontSize: 11,
-                  padding: '2px 8px',
-                  opacity: !done && !current ? 0.45 : 1,
-                }}
-              >
-                +{days}d
-              </span>
-            );
-          })}
-        </div>
       </div>
 
       <div className="row" style={{ flexShrink: 0, gap: 6 }}>
@@ -283,6 +269,13 @@ export function SpacedRepetitionPanel({ showFilters = false }: { showFilters?: b
             <SpacedReviewCard
               key={note.id}
               tag={note.scope}
+              variant={
+                note.scope === 'speaking'
+                  ? 'speaking'
+                  : note.scope === 'general' || note.scope === 'learned'
+                  ? 'neutral'
+                  : 'writing'
+              }
               title={note.title}
               body={note.content}
               stageIndex={note.reviewStageIndex ?? 0}

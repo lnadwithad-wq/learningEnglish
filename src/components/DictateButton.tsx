@@ -3,9 +3,13 @@
  *
  * Free Chrome speech-to-text powered by Google's cloud speech engine via
  * Web Speech Recognition (webkitSpeechRecognition / SpeechRecognition).
- * Configured with continuous + interimResults + gentle auto-reconnect so
- * fast, connected English speech transcribes smoothly into sentences,
- * paragraphs, and speaking transcripts.
+ *
+ * Key UX improvements:
+ *  - Global `stopAllDictation()` automatically stops any active microphone when
+ *    clicking Check, Compare with model, Save to Portfolio, Check All, or starting
+ *    another mic button (so dictation never stays stuck on!).
+ *  - Continuous + interimResults + gentle silence timeout (auto-stops cleanly
+ *    after a long pause or immediately on submit).
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff } from 'lucide-react';
@@ -30,6 +34,19 @@ interface SpeechRecognitionLike {
   onend: (() => void) | null;
   start: () => void;
   stop: () => void;
+}
+
+const activeStopHandlers = new Set<() => void>();
+
+/** Immediately stop every active dictation session on the page */
+export function stopAllDictation(): void {
+  for (const fn of Array.from(activeStopHandlers)) {
+    try {
+      fn();
+    } catch {
+      // ignore
+    }
+  }
 }
 
 function getSpeechRecognitionCtor(): (new () => SpeechRecognitionLike) | null {
@@ -81,13 +98,13 @@ export function DictateButton({
   };
 
   useEffect(() => {
+    const stopper = () => {
+      if (activeRef.current) stopListening();
+    };
+    activeStopHandlers.add(stopper);
     return () => {
-      activeRef.current = false;
-      try {
-        recRef.current?.stop();
-      } catch {
-        // ignore
-      }
+      activeStopHandlers.delete(stopper);
+      if (activeRef.current) stopListening();
     };
   }, []);
 
@@ -98,6 +115,9 @@ export function DictateButton({
       setErrorMsg('Voice dictation works best in Google Chrome or Edge.');
       return;
     }
+
+    // Stop any other mic button currently listening so two inputs never collide
+    stopAllDictation();
 
     const startInstance = () => {
       const rec = new Ctor();
@@ -128,7 +148,8 @@ export function DictateButton({
           setErrorMsg('Microphone permission was blocked.');
           stopListening();
         } else if (ev.error === 'no-speech') {
-          // Quiet pause — let onend auto-restart smoothly
+          // Quiet pause — stop gracefully so the mic doesn't hang forever
+          stopListening();
         } else if (ev.error !== 'aborted') {
           setErrorMsg('Speech recognition paused — click Dictate to resume.');
           stopListening();
@@ -137,7 +158,6 @@ export function DictateButton({
 
       rec.onend = () => {
         interimRef.current?.('');
-        // Seamlessly keep listening if Chrome timed out after a pause in connected speech
         if (activeRef.current) {
           try {
             rec.start();
@@ -170,17 +190,15 @@ export function DictateButton({
         style={{
           padding: compact ? '5px 10px' : '7px 12px',
           fontSize: compact ? 12.5 : 13,
-          background: listening ? '#d96b8c' : undefined,
-          borderColor: listening ? '#d96b8c' : undefined,
+          background: listening ? '#c96f86' : undefined,
+          borderColor: listening ? '#c96f86' : undefined,
           color: listening ? '#fff' : undefined,
         }}
       >
         {listening ? <MicOff size={14} /> : <Mic size={14} />}
-        <span>{listening ? 'Listening...' : label}</span>
+        <span>{listening ? 'Stop' : label}</span>
       </button>
-      {errorMsg && (
-        <span style={{ fontSize: 12, color: '#9c4545' }}>{errorMsg}</span>
-      )}
+      {errorMsg && <span style={{ fontSize: 12, color: '#9c4545' }}>{errorMsg}</span>}
     </span>
   );
 }

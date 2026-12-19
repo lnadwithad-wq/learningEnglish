@@ -1,0 +1,2080 @@
+{
+  "card_id": "sp2_card45_group_activity_finance_project",
+  "card_number": 45,
+  "part": "Speaking Part 2",
+  "category": "Events & Experiences",
+  "prompt": "Something you did with a group of people",
+  "subject": "Sophomore-year U.S. dollar forecast finance project",
+  "cue_points": [
+    "What the group activity was and when it happened",
+    "Who you did it with and what your role was",
+    "What challenges or disagreements came up along the way",
+    "And explain what you learned from the experience"
+  ],
+  "source_question_bank_id": "C229",
+  "word_count": 274,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 28,
+    "core_sentences": 15,
+    "gap_fill_items_total": 45,
+    "pass1_total_blanks": 54,
+    "pass2_total_blanks": 99,
+    "pass3_total_blanks": 190,
+    "reconstruction_items": 15,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Project Context and Objective",
+      "summary": "Introduce the sophomore-year finance project, explain the core forecasting goal, and set the tense global market backdrop.",
+      "sentence_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m1_1",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "tackle a tough project",
+              "meaning": "take on a difficult assignment with determination"
+            },
+            {
+              "id": "m1_2",
+              "round": 1,
+              "type": "adverb",
+              "phrase": "vividly",
+              "meaning": "in a very clear, detailed, and memorable way"
+            },
+            {
+              "id": "m1_3",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "sophomore year",
+              "meaning": "the second year of college or university"
+            },
+            {
+              "id": "m1_4",
+              "round": 2,
+              "type": "verb",
+              "phrase": "forecast",
+              "meaning": "predict future values or trends using analysis"
+            },
+            {
+              "id": "m1_5",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "return to office",
+              "meaning": "take back an elected government position"
+            },
+            {
+              "id": "m1_6",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "on edge",
+              "meaning": "nervous, tense, and easily startled by new events"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s1_p1",
+              "sentence_id": "s1",
+              "prompt": "One group activity I still remember vividly was tackling a tough finance project ___ several classmates ___ ___ sophomore year.",
+              "cues": [],
+              "answers": [
+                "with",
+                "during",
+                "my"
+              ],
+              "full_sentence": "One group activity I still remember vividly was tackling a tough finance project with several classmates during my sophomore year."
+            },
+            {
+              "id": "s2_p1",
+              "sentence_id": "s2",
+              "prompt": "Our job was ___ forecast the value ___ the U.S. dollar ___ Donald Trump returned ___ office.",
+              "cues": [],
+              "answers": [
+                "to",
+                "of",
+                "after",
+                "to"
+              ],
+              "full_sentence": "Our job was to forecast the value of the U.S. dollar after Donald Trump returned to office."
+            },
+            {
+              "id": "s3_p1",
+              "sentence_id": "s3",
+              "prompt": "So it was a moment ___ global markets ___ already ___ edge.",
+              "cues": [],
+              "answers": [
+                "when",
+                "were",
+                "on"
+              ],
+              "full_sentence": "So it was a moment when global markets were already on edge."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s1_p2",
+              "sentence_id": "s1",
+              "prompt": "One group activity I still ___ ___ was ___ a ___ finance project ___ several classmates ___ my sophomore year.",
+              "cues": [
+                "verb: recall",
+                "adv: clearly in mind",
+                "v-ing: taking on",
+                "adj: demanding",
+                "prep: alongside peers",
+                "prep: across a period"
+              ],
+              "answers": [
+                "remember",
+                "vividly",
+                "tackling",
+                "tough",
+                "with",
+                "during"
+              ],
+              "full_sentence": "One group activity I still remember vividly was tackling a tough finance project with several classmates during my sophomore year."
+            },
+            {
+              "id": "s2_p2",
+              "sentence_id": "s2",
+              "prompt": "Our job was ___ ___ the ___ ___ the U.S. dollar after Donald Trump ___ to ___.",
+              "cues": [
+                "prep: infinitive marker",
+                "verb: estimate ahead",
+                "noun: worth/price",
+                "prep: belonging link",
+                "verb: came back",
+                "noun: elected role"
+              ],
+              "answers": [
+                "to",
+                "forecast",
+                "value",
+                "of",
+                "returned",
+                "office"
+              ],
+              "full_sentence": "Our job was to forecast the value of the U.S. dollar after Donald Trump returned to office."
+            },
+            {
+              "id": "s3_p2",
+              "sentence_id": "s3",
+              "prompt": "So it was a ___ ___ ___ ___ were ___ on ___.",
+              "cues": [
+                "noun: brief period",
+                "conj: relative time",
+                "adj: worldwide",
+                "noun: trading arenas",
+                "adv: by that point",
+                "noun: tense state"
+              ],
+              "answers": [
+                "moment",
+                "when",
+                "global",
+                "markets",
+                "already",
+                "edge"
+              ],
+              "full_sentence": "So it was a moment when global markets were already on edge."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s1_p3",
+              "sentence_id": "s1",
+              "prompt": "One ___ activity I ___ ___ ___ was ___ a ___ ___ project ___ ___ classmates ___ my ___ year.",
+              "cues": [],
+              "answers": [
+                "group",
+                "still",
+                "remember",
+                "vividly",
+                "tackling",
+                "tough",
+                "finance",
+                "with",
+                "several",
+                "during",
+                "sophomore"
+              ],
+              "full_sentence": "One group activity I still remember vividly was tackling a tough finance project with several classmates during my sophomore year."
+            },
+            {
+              "id": "s2_p3",
+              "sentence_id": "s2",
+              "prompt": "Our ___ was ___ ___ the ___ ___ the U.S. dollar ___ Donald Trump ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "job",
+                "to",
+                "forecast",
+                "value",
+                "of",
+                "after",
+                "returned",
+                "to",
+                "office"
+              ],
+              "full_sentence": "Our job was to forecast the value of the U.S. dollar after Donald Trump returned to office."
+            },
+            {
+              "id": "s3_p3",
+              "sentence_id": "s3",
+              "prompt": "So it was a ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "moment",
+                "when",
+                "global",
+                "markets",
+                "were",
+                "already",
+                "on",
+                "edge"
+              ],
+              "full_sentence": "So it was a moment when global markets were already on edge."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s1_rc",
+              "sentence_id": "s1",
+              "cues": [
+                "One group activity I still remember vividly",
+                "tackling a tough finance project",
+                "with several classmates",
+                "during my sophomore year"
+              ],
+              "answer": "One group activity I still remember vividly was tackling a tough finance project with several classmates during my sophomore year."
+            },
+            {
+              "id": "s2_rc",
+              "sentence_id": "s2",
+              "cues": [
+                "Our job was to forecast",
+                "the value of the U.S. dollar",
+                "after Donald Trump returned to office"
+              ],
+              "answer": "Our job was to forecast the value of the U.S. dollar after Donald Trump returned to office."
+            },
+            {
+              "id": "s3_rc",
+              "sentence_id": "s3",
+              "cues": [
+                "So it was a moment when",
+                "global markets were",
+                "already on edge"
+              ],
+              "answer": "So it was a moment when global markets were already on edge."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Complexity, Initial Plan and Setback",
+      "summary": "Describe why the topic had so many variables, outline how the team divided the work, and recount the professor's tough feedback.",
+      "sentence_ids": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m2_1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "a beast of a topic",
+              "meaning": "an unusually big, demanding, and exhausting subject"
+            },
+            {
+              "id": "m2_2",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "moving parts",
+              "meaning": "many changing factors inside a complex system"
+            },
+            {
+              "id": "m2_3",
+              "round": 1,
+              "type": "verb",
+              "phrase": "juggle",
+              "meaning": "manage several different tasks or variables at once"
+            },
+            {
+              "id": "m2_4",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "split up",
+              "meaning": "divide work or items among several people"
+            },
+            {
+              "id": "m2_5",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "initial framework",
+              "meaning": "an early outline or structure for an analysis"
+            },
+            {
+              "id": "m2_6",
+              "round": 2,
+              "type": "verb",
+              "phrase": "pitch",
+              "meaning": "present a plan or idea to win approval"
+            },
+            {
+              "id": "m2_7",
+              "round": 2,
+              "type": "verb",
+              "phrase": "rework",
+              "meaning": "revise and rebuild something extensively"
+            },
+            {
+              "id": "m2_8",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "sink into",
+              "meaning": "invest a lot of time, effort, or money in something"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s4_p1",
+              "sentence_id": "s4",
+              "prompt": "It was a beast of a topic ___ there ___ so many moving parts ___ juggle, ___ fiscal policy and Federal Reserve decisions ___ international trade and geopolitical headlines.",
+              "cues": [],
+              "answers": [
+                "because",
+                "were",
+                "to",
+                "from",
+                "to"
+              ],
+              "full_sentence": "It was a beast of a topic because there were so many moving parts to juggle, from fiscal policy and Federal Reserve decisions to international trade and geopolitical headlines."
+            },
+            {
+              "id": "s5_p1",
+              "sentence_id": "s5",
+              "prompt": "We started ___ splitting ___ the research ___ drafting ___ initial framework.",
+              "cues": [],
+              "answers": [
+                "by",
+                "up",
+                "and",
+                "an"
+              ],
+              "full_sentence": "We started by splitting up the research and drafting an initial framework."
+            },
+            {
+              "id": "s6_p1",
+              "sentence_id": "s6",
+              "prompt": "Then, ___ we pitched our plan ___ our professor, she told us we needed ___ rework the whole model.",
+              "cues": [],
+              "answers": [
+                "after",
+                "to",
+                "to"
+              ],
+              "full_sentence": "Then, after we pitched our plan to our professor, she told us we needed to rework the whole model."
+            },
+            {
+              "id": "s7_p1",
+              "sentence_id": "s7",
+              "prompt": "That stung a bit, especially ___ ___ the hours we'd already sunk ___ it.",
+              "cues": [],
+              "answers": [
+                "after",
+                "all",
+                "into"
+              ],
+              "full_sentence": "That stung a bit, especially after all the hours we'd already sunk into it."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s4_p2",
+              "sentence_id": "s4",
+              "prompt": "It was a ___ of a topic ___ there were so many ___ parts to ___, from ___ policy and Federal Reserve decisions to international trade and ___ ___.",
+              "cues": [
+                "noun: huge challenge",
+                "conj: gives reason",
+                "adj: shifting/active",
+                "verb: balance several",
+                "adj: tax/spending",
+                "adj: global-political",
+                "noun: news titles"
+              ],
+              "answers": [
+                "beast",
+                "because",
+                "moving",
+                "juggle",
+                "fiscal",
+                "geopolitical",
+                "headlines"
+              ],
+              "full_sentence": "It was a beast of a topic because there were so many moving parts to juggle, from fiscal policy and Federal Reserve decisions to international trade and geopolitical headlines."
+            },
+            {
+              "id": "s5_p2",
+              "sentence_id": "s5",
+              "prompt": "We ___ ___ ___ ___ the research and ___ an ___ ___.",
+              "cues": [
+                "verb: began",
+                "prep: shows method",
+                "v-ing: dividing",
+                "adv: apart into shares",
+                "v-ing: sketching out",
+                "adj: first/early",
+                "noun: core structure"
+              ],
+              "answers": [
+                "started",
+                "by",
+                "splitting",
+                "up",
+                "drafting",
+                "initial",
+                "framework"
+              ],
+              "full_sentence": "We started by splitting up the research and drafting an initial framework."
+            },
+            {
+              "id": "s6_p2",
+              "sentence_id": "s6",
+              "prompt": "Then, ___ we ___ our ___ ___ our professor, she told us we ___ to ___ the ___ model.",
+              "cues": [
+                "conj: following",
+                "verb: proposed formally",
+                "noun: strategy",
+                "prep: target audience",
+                "verb: required",
+                "verb: redo completely",
+                "adj: entire"
+              ],
+              "answers": [
+                "after",
+                "pitched",
+                "plan",
+                "to",
+                "needed",
+                "rework",
+                "whole"
+              ],
+              "full_sentence": "Then, after we pitched our plan to our professor, she told us we needed to rework the whole model."
+            },
+            {
+              "id": "s7_p2",
+              "sentence_id": "s7",
+              "prompt": "That ___ a ___, ___ after all the ___ we'd ___ ___ ___ it.",
+              "cues": [
+                "verb: hurt emotionally",
+                "noun: small degree",
+                "adv: particularly",
+                "noun: time spent",
+                "adv: beforehand",
+                "verb: poured/invested",
+                "prep: directed inside"
+              ],
+              "answers": [
+                "stung",
+                "bit",
+                "especially",
+                "hours",
+                "already",
+                "sunk",
+                "into"
+              ],
+              "full_sentence": "That stung a bit, especially after all the hours we'd already sunk into it."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s4_p3",
+              "sentence_id": "s4",
+              "prompt": "It was a ___ ___ a ___ ___ ___ ___ so ___ ___ ___ ___ ___, ___ ___ policy and Federal Reserve decisions ___ international trade and ___ ___.",
+              "cues": [],
+              "answers": [
+                "beast",
+                "of",
+                "topic",
+                "because",
+                "there",
+                "were",
+                "many",
+                "moving",
+                "parts",
+                "to",
+                "juggle",
+                "from",
+                "fiscal",
+                "to",
+                "geopolitical",
+                "headlines"
+              ],
+              "full_sentence": "It was a beast of a topic because there were so many moving parts to juggle, from fiscal policy and Federal Reserve decisions to international trade and geopolitical headlines."
+            },
+            {
+              "id": "s5_p3",
+              "sentence_id": "s5",
+              "prompt": "We ___ ___ ___ ___ the ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "started",
+                "by",
+                "splitting",
+                "up",
+                "research",
+                "and",
+                "drafting",
+                "an",
+                "initial",
+                "framework"
+              ],
+              "full_sentence": "We started by splitting up the research and drafting an initial framework."
+            },
+            {
+              "id": "s6_p3",
+              "sentence_id": "s6",
+              "prompt": "___, ___ we ___ ___ ___ ___ our ___, she ___ us we ___ ___ ___ the ___ ___.",
+              "cues": [],
+              "answers": [
+                "Then",
+                "after",
+                "pitched",
+                "our",
+                "plan",
+                "to",
+                "professor",
+                "told",
+                "needed",
+                "to",
+                "rework",
+                "whole",
+                "model"
+              ],
+              "full_sentence": "Then, after we pitched our plan to our professor, she told us we needed to rework the whole model."
+            },
+            {
+              "id": "s7_p3",
+              "sentence_id": "s7",
+              "prompt": "That ___ ___ ___, ___ ___ ___ the ___ ___ ___ ___ ___ it.",
+              "cues": [],
+              "answers": [
+                "stung",
+                "a",
+                "bit",
+                "especially",
+                "after",
+                "all",
+                "hours",
+                "we'd",
+                "already",
+                "sunk",
+                "into"
+              ],
+              "full_sentence": "That stung a bit, especially after all the hours we'd already sunk into it."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s4_rc",
+              "sentence_id": "s4",
+              "cues": [
+                "It was a beast of a topic",
+                "so many moving parts to juggle",
+                "fiscal policy and Federal Reserve decisions",
+                "international trade and geopolitical headlines"
+              ],
+              "answer": "It was a beast of a topic because there were so many moving parts to juggle, from fiscal policy and Federal Reserve decisions to international trade and geopolitical headlines."
+            },
+            {
+              "id": "s5_rc",
+              "sentence_id": "s5",
+              "cues": [
+                "We started by",
+                "splitting up the research",
+                "drafting an initial framework"
+              ],
+              "answer": "We started by splitting up the research and drafting an initial framework."
+            },
+            {
+              "id": "s6_rc",
+              "sentence_id": "s6",
+              "cues": [
+                "after we pitched our plan to our professor",
+                "she told us we needed",
+                "to rework the whole model"
+              ],
+              "answer": "Then, after we pitched our plan to our professor, she told us we needed to rework the whole model."
+            },
+            {
+              "id": "s7_rc",
+              "sentence_id": "s7",
+              "cues": [
+                "That stung a bit",
+                "especially after all the hours",
+                "we'd already sunk into it"
+              ],
+              "answer": "That stung a bit, especially after all the hours we'd already sunk into it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Resolving a Disagreement Together",
+      "summary": "Explain the deadlock with a teammate over practical vs. theoretical modeling and how sketching the system broke the stalemate.",
+      "sentence_ids": [
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m3_1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "hit a wall",
+              "meaning": "reach a point where progress seems blocked"
+            },
+            {
+              "id": "m3_2",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "tie to",
+              "meaning": "connect an idea or step directly to evidence or cause"
+            },
+            {
+              "id": "m3_3",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "theoretical",
+              "meaning": "based on abstract ideas rather than practical action"
+            },
+            {
+              "id": "m3_4",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "talk past each other",
+              "meaning": "argue without actually addressing the other person's point"
+            },
+            {
+              "id": "m3_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "sketch out",
+              "meaning": "draw a rough diagram or outline quickly"
+            },
+            {
+              "id": "m3_6",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "feed into",
+              "meaning": "flow into and influence the next stage or result"
+            },
+            {
+              "id": "m3_7",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "jump right in",
+              "meaning": "join an activity eagerly and without hesitation"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s8_p1",
+              "sentence_id": "s8",
+              "prompt": "On top ___ that, one teammate and I hit a wall disagreeing ___ ___ the forecast should ___ built.",
+              "cues": [],
+              "answers": [
+                "of",
+                "over",
+                "how",
+                "be"
+              ],
+              "full_sentence": "On top of that, one teammate and I hit a wall disagreeing over how the forecast should be built."
+            },
+            {
+              "id": "s9_p1",
+              "sentence_id": "s9",
+              "prompt": "I wanted ___ tie every step directly ___ policy actions and clear economic mechanisms, ___ his explanation felt much ___ theoretical.",
+              "cues": [],
+              "answers": [
+                "to",
+                "to",
+                "while",
+                "more"
+              ],
+              "full_sentence": "I wanted to tie every step directly to policy actions and clear economic mechanisms, while his explanation felt much more theoretical."
+            },
+            {
+              "id": "s10_p1",
+              "sentence_id": "s10",
+              "prompt": "Instead ___ talking past ___ other all afternoon, we finally grabbed pencils ___ paper and sketched the whole system ___.",
+              "cues": [],
+              "answers": [
+                "of",
+                "each",
+                "and",
+                "out"
+              ],
+              "full_sentence": "Instead of talking past each other all afternoon, we finally grabbed pencils and paper and sketched the whole system out."
+            },
+            {
+              "id": "s11_p1",
+              "sentence_id": "s11",
+              "prompt": "We drew arrows showing ___ each factor fed ___ the next, and the rest ___ the team jumped right ___.",
+              "cues": [],
+              "answers": [
+                "how",
+                "into",
+                "of",
+                "in"
+              ],
+              "full_sentence": "We drew arrows showing how each factor fed into the next, and the rest of the team jumped right in."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s8_p2",
+              "sentence_id": "s8",
+              "prompt": "On top of that, one teammate and I ___ a ___ ___ ___ how the ___ should be ___.",
+              "cues": [
+                "verb: struck",
+                "noun: barrier",
+                "v-ing: clashing",
+                "prep: concerning",
+                "noun: projection",
+                "verb: constructed"
+              ],
+              "answers": [
+                "hit",
+                "wall",
+                "disagreeing",
+                "over",
+                "forecast",
+                "built"
+              ],
+              "full_sentence": "On top of that, one teammate and I hit a wall disagreeing over how the forecast should be built."
+            },
+            {
+              "id": "s9_p2",
+              "sentence_id": "s9",
+              "prompt": "I wanted to ___ every step ___ ___ policy actions and ___ economic ___, while his ___ felt much more ___.",
+              "cues": [
+                "verb: link closely",
+                "adv: straight",
+                "prep: connecting arrow",
+                "adj: plain/obvious",
+                "noun: causal processes",
+                "noun: account",
+                "adj: abstract"
+              ],
+              "answers": [
+                "tie",
+                "directly",
+                "to",
+                "clear",
+                "mechanisms",
+                "explanation",
+                "theoretical"
+              ],
+              "full_sentence": "I wanted to tie every step directly to policy actions and clear economic mechanisms, while his explanation felt much more theoretical."
+            },
+            {
+              "id": "s10_p2",
+              "sentence_id": "s10",
+              "prompt": "___ of ___ ___ ___ other all afternoon, we finally ___ pencils and paper and ___ the whole system ___.",
+              "cues": [
+                "adv: rather than",
+                "v-ing: speaking",
+                "prep: bypassing",
+                "pron: paired with other",
+                "verb: picked up fast",
+                "verb: drew roughly",
+                "adv: completely"
+              ],
+              "answers": [
+                "Instead",
+                "talking",
+                "past",
+                "each",
+                "grabbed",
+                "sketched",
+                "out"
+              ],
+              "full_sentence": "Instead of talking past each other all afternoon, we finally grabbed pencils and paper and sketched the whole system out."
+            },
+            {
+              "id": "s11_p2",
+              "sentence_id": "s11",
+              "prompt": "We ___ ___ showing how each ___ ___ ___ the next, and the ___ of the team ___ right in.",
+              "cues": [
+                "verb: illustrated",
+                "noun: pointer lines",
+                "noun: variable",
+                "verb: supplied/flowed",
+                "prep: entering next",
+                "noun: remaining people",
+                "verb: joined eagerly"
+              ],
+              "answers": [
+                "drew",
+                "arrows",
+                "factor",
+                "fed",
+                "into",
+                "rest",
+                "jumped"
+              ],
+              "full_sentence": "We drew arrows showing how each factor fed into the next, and the rest of the team jumped right in."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s8_p3",
+              "sentence_id": "s8",
+              "prompt": "___ ___ ___ that, one ___ and I ___ ___ ___ ___ ___ ___ the ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "On",
+                "top",
+                "of",
+                "teammate",
+                "hit",
+                "a",
+                "wall",
+                "disagreeing",
+                "over",
+                "how",
+                "forecast",
+                "should",
+                "be",
+                "built"
+              ],
+              "full_sentence": "On top of that, one teammate and I hit a wall disagreeing over how the forecast should be built."
+            },
+            {
+              "id": "s9_p3",
+              "sentence_id": "s9",
+              "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ actions and ___ ___ ___, ___ his ___ felt much more ___.",
+              "cues": [],
+              "answers": [
+                "wanted",
+                "to",
+                "tie",
+                "every",
+                "step",
+                "directly",
+                "to",
+                "policy",
+                "clear",
+                "economic",
+                "mechanisms",
+                "while",
+                "explanation",
+                "theoretical"
+              ],
+              "full_sentence": "I wanted to tie every step directly to policy actions and clear economic mechanisms, while his explanation felt much more theoretical."
+            },
+            {
+              "id": "s10_p3",
+              "sentence_id": "s10",
+              "prompt": "___ ___ ___ ___ ___ ___ all afternoon, we ___ ___ ___ ___ paper and ___ the ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Instead",
+                "of",
+                "talking",
+                "past",
+                "each",
+                "other",
+                "finally",
+                "grabbed",
+                "pencils",
+                "and",
+                "sketched",
+                "whole",
+                "system",
+                "out"
+              ],
+              "full_sentence": "Instead of talking past each other all afternoon, we finally grabbed pencils and paper and sketched the whole system out."
+            },
+            {
+              "id": "s11_p3",
+              "sentence_id": "s11",
+              "prompt": "We ___ ___ ___ ___ ___ ___ ___ ___ the ___, and the ___ ___ the ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "drew",
+                "arrows",
+                "showing",
+                "how",
+                "each",
+                "factor",
+                "fed",
+                "into",
+                "next",
+                "rest",
+                "of",
+                "team",
+                "jumped",
+                "right",
+                "in"
+              ],
+              "full_sentence": "We drew arrows showing how each factor fed into the next, and the rest of the team jumped right in."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s8_rc",
+              "sentence_id": "s8",
+              "cues": [
+                "On top of that",
+                "one teammate and I hit a wall",
+                "disagreeing over how the forecast should be built"
+              ],
+              "answer": "On top of that, one teammate and I hit a wall disagreeing over how the forecast should be built."
+            },
+            {
+              "id": "s9_rc",
+              "sentence_id": "s9",
+              "cues": [
+                "tie every step directly to policy actions",
+                "clear economic mechanisms",
+                "while his explanation felt much more theoretical"
+              ],
+              "answer": "I wanted to tie every step directly to policy actions and clear economic mechanisms, while his explanation felt much more theoretical."
+            },
+            {
+              "id": "s10_rc",
+              "sentence_id": "s10",
+              "cues": [
+                "Instead of talking past each other",
+                "grabbed pencils and paper",
+                "sketched the whole system out"
+              ],
+              "answer": "Instead of talking past each other all afternoon, we finally grabbed pencils and paper and sketched the whole system out."
+            },
+            {
+              "id": "s11_rc",
+              "sentence_id": "s11",
+              "cues": [
+                "We drew arrows showing",
+                "how each factor fed into the next",
+                "the rest of the team jumped right in"
+              ],
+              "answer": "We drew arrows showing how each factor fed into the next, and the rest of the team jumped right in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Final Model and Takeaway on Teamwork",
+      "summary": "Show how the team combined ideas into a winning presentation and reflect on what genuine teamwork actually means.",
+      "sentence_ids": [
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m4_1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "bit by bit",
+              "meaning": "gradually, one small step at a time"
+            },
+            {
+              "id": "m4_2",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "land on",
+              "meaning": "finally choose or agree upon something"
+            },
+            {
+              "id": "m4_3",
+              "round": 1,
+              "type": "verb",
+              "phrase": "tweak",
+              "meaning": "make small adjustments to improve something"
+            },
+            {
+              "id": "m4_4",
+              "round": 1,
+              "type": "adverb",
+              "phrase": "genuinely",
+              "meaning": "sincerely and honestly, not politely pretending"
+            },
+            {
+              "id": "m4_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "stick with",
+              "meaning": "remain memorable in someone's mind over time"
+            },
+            {
+              "id": "m4_6",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "chop up",
+              "meaning": "divide something casually into separate pieces"
+            },
+            {
+              "id": "m4_7",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "change course",
+              "meaning": "switch direction or adjust a plan when needed"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s12_p1",
+              "sentence_id": "s12",
+              "prompt": "Bit ___ bit, we kept the strongest ideas ___ both sides ___ we landed ___ a model everyone felt confident presenting.",
+              "cues": [],
+              "answers": [
+                "by",
+                "from",
+                "until",
+                "on"
+              ],
+              "full_sentence": "Bit by bit, we kept the strongest ideas from both sides until we landed on a model everyone felt confident presenting."
+            },
+            {
+              "id": "s13_p1",
+              "sentence_id": "s13",
+              "prompt": "Even ___ we were still tweaking slides ___ presentation day, our professor ___ genuinely impressed.",
+              "cues": [],
+              "answers": [
+                "though",
+                "on",
+                "was"
+              ],
+              "full_sentence": "Even though we were still tweaking slides on presentation day, our professor was genuinely impressed."
+            },
+            {
+              "id": "s14_p1",
+              "sentence_id": "s14",
+              "prompt": "What stuck ___ me is ___ real teamwork isn't just chopping ___ a to-do list.",
+              "cues": [],
+              "answers": [
+                "with",
+                "that",
+                "up"
+              ],
+              "full_sentence": "What stuck with me is that real teamwork isn't just chopping up a to-do list."
+            },
+            {
+              "id": "s15_p1",
+              "sentence_id": "s15",
+              "prompt": "It's explaining your logic clearly, actually listening, and staying willing ___ change course ___ the group finds ___ better answer.",
+              "cues": [],
+              "answers": [
+                "to",
+                "when",
+                "a"
+              ],
+              "full_sentence": "It's explaining your logic clearly, actually listening, and staying willing to change course when the group finds a better answer."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s12_p2",
+              "sentence_id": "s12",
+              "prompt": "___ ___ bit, we kept the ___ ideas from both sides ___ we ___ ___ a model everyone felt ___ presenting.",
+              "cues": [
+                "noun: small piece",
+                "prep: paired with piece",
+                "adj: most solid",
+                "conj: up to point",
+                "verb: settled finally",
+                "prep: chosen target",
+                "adj: assured"
+              ],
+              "answers": [
+                "Bit",
+                "by",
+                "strongest",
+                "until",
+                "landed",
+                "on",
+                "confident"
+              ],
+              "full_sentence": "Bit by bit, we kept the strongest ideas from both sides until we landed on a model everyone felt confident presenting."
+            },
+            {
+              "id": "s13_p2",
+              "sentence_id": "s13",
+              "prompt": "___ ___ we were still ___ ___ on presentation day, our professor was ___ ___.",
+              "cues": [
+                "adv: emphasizes contrast",
+                "conj: despite fact",
+                "v-ing: adjusting slightly",
+                "noun: deck pages",
+                "adv: sincerely",
+                "adj: favorably struck"
+              ],
+              "answers": [
+                "Even",
+                "though",
+                "tweaking",
+                "slides",
+                "genuinely",
+                "impressed"
+              ],
+              "full_sentence": "Even though we were still tweaking slides on presentation day, our professor was genuinely impressed."
+            },
+            {
+              "id": "s14_p2",
+              "sentence_id": "s14",
+              "prompt": "What ___ ___ me is that ___ teamwork isn't just ___ ___ a to-do ___.",
+              "cues": [
+                "verb: stayed firmly",
+                "prep: alongside me",
+                "adj: authentic/true",
+                "v-ing: cutting casually",
+                "adv: into pieces",
+                "noun: task sheet"
+              ],
+              "answers": [
+                "stuck",
+                "with",
+                "real",
+                "chopping",
+                "up",
+                "list"
+              ],
+              "full_sentence": "What stuck with me is that real teamwork isn't just chopping up a to-do list."
+            },
+            {
+              "id": "s15_p2",
+              "sentence_id": "s15",
+              "prompt": "It's ___ your ___ ___, actually ___, and staying ___ to ___ ___ when the group finds a better answer.",
+              "cues": [
+                "v-ing: laying out",
+                "noun: reasoning",
+                "adv: plainly",
+                "v-ing: paying ear",
+                "adj: open/ready",
+                "verb: shift",
+                "noun: path/direction"
+              ],
+              "answers": [
+                "explaining",
+                "logic",
+                "clearly",
+                "listening",
+                "willing",
+                "change",
+                "course"
+              ],
+              "full_sentence": "It's explaining your logic clearly, actually listening, and staying willing to change course when the group finds a better answer."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s12_p3",
+              "sentence_id": "s12",
+              "prompt": "___ ___ ___, we ___ the ___ ___ ___ ___ ___ ___ we ___ ___ a ___ ___ ___ ___ presenting.",
+              "cues": [],
+              "answers": [
+                "Bit",
+                "by",
+                "bit",
+                "kept",
+                "strongest",
+                "ideas",
+                "from",
+                "both",
+                "sides",
+                "until",
+                "landed",
+                "on",
+                "model",
+                "everyone",
+                "felt",
+                "confident"
+              ],
+              "full_sentence": "Bit by bit, we kept the strongest ideas from both sides until we landed on a model everyone felt confident presenting."
+            },
+            {
+              "id": "s13_p3",
+              "sentence_id": "s13",
+              "prompt": "___ ___ we were ___ ___ ___ ___ ___ ___, our ___ was ___ ___.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "though",
+                "still",
+                "tweaking",
+                "slides",
+                "on",
+                "presentation",
+                "day",
+                "professor",
+                "genuinely",
+                "impressed"
+              ],
+              "full_sentence": "Even though we were still tweaking slides on presentation day, our professor was genuinely impressed."
+            },
+            {
+              "id": "s14_p3",
+              "sentence_id": "s14",
+              "prompt": "___ ___ ___ ___ is ___ ___ ___ ___ ___ ___ ___ a ___ ___.",
+              "cues": [],
+              "answers": [
+                "What",
+                "stuck",
+                "with",
+                "me",
+                "that",
+                "real",
+                "teamwork",
+                "isn't",
+                "just",
+                "chopping",
+                "up",
+                "to-do",
+                "list"
+              ],
+              "full_sentence": "What stuck with me is that real teamwork isn't just chopping up a to-do list."
+            },
+            {
+              "id": "s15_p3",
+              "sentence_id": "s15",
+              "prompt": "It's ___ ___ ___ ___, ___ ___, and ___ ___ ___ ___ ___ ___ the group ___ a ___ ___.",
+              "cues": [],
+              "answers": [
+                "explaining",
+                "your",
+                "logic",
+                "clearly",
+                "actually",
+                "listening",
+                "staying",
+                "willing",
+                "to",
+                "change",
+                "course",
+                "when",
+                "finds",
+                "better",
+                "answer"
+              ],
+              "full_sentence": "It's explaining your logic clearly, actually listening, and staying willing to change course when the group finds a better answer."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s12_rc",
+              "sentence_id": "s12",
+              "cues": [
+                "Bit by bit, we kept the strongest ideas",
+                "until we landed on a model",
+                "everyone felt confident presenting"
+              ],
+              "answer": "Bit by bit, we kept the strongest ideas from both sides until we landed on a model everyone felt confident presenting."
+            },
+            {
+              "id": "s13_rc",
+              "sentence_id": "s13",
+              "cues": [
+                "Even though we were still tweaking slides",
+                "on presentation day",
+                "our professor was genuinely impressed"
+              ],
+              "answer": "Even though we were still tweaking slides on presentation day, our professor was genuinely impressed."
+            },
+            {
+              "id": "s14_rc",
+              "sentence_id": "s14",
+              "cues": [
+                "What stuck with me is that",
+                "real teamwork isn't just",
+                "chopping up a to-do list"
+              ],
+              "answer": "What stuck with me is that real teamwork isn't just chopping up a to-do list."
+            },
+            {
+              "id": "s15_rc",
+              "sentence_id": "s15",
+              "cues": [
+                "explaining your logic clearly",
+                "actually listening",
+                "staying willing to change course",
+                "when the group finds a better answer"
+              ],
+              "answer": "It's explaining your logic clearly, actually listening, and staying willing to change course when the group finds a better answer."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "One group activity I still remember vividly was tackle a tough finance project with classmates.",
+          "corrected": "One group activity I still remember vividly was tackling a tough finance project with classmates.",
+          "focus": "gerund complement after 'was' to name an activity"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "So it was a moment when global markets were already in edge.",
+          "corrected": "So it was a moment when global markets were already on edge.",
+          "focus": "fixed idiom preposition ('on edge')"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 2",
+          "flawed": "It was a beast of a topic because there was so many moving parts to juggle.",
+          "corrected": "It was a beast of a topic because there were so many moving parts to juggle.",
+          "focus": "existential agreement with plural noun ('there were ... parts')"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 2",
+          "flawed": "We started by split up the research and drafting an initial framework.",
+          "corrected": "We started by splitting up the research and drafting an initial framework.",
+          "focus": "gerund after preposition ('by splitting up')"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "After we pitched our plan to our professor, she told us we needed rework the whole model.",
+          "corrected": "After we pitched our plan to our professor, she told us we needed to rework the whole model.",
+          "focus": "to-infinitive required after 'need' ('needed to rework')"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 2",
+          "flawed": "That stung a bit, especially after all the hours we'd already sink into it.",
+          "corrected": "That stung a bit, especially after all the hours we'd already sunk into it.",
+          "focus": "past participle in past perfect ('had sunk')"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 3",
+          "flawed": "One teammate and I hit a wall disagreeing over how should the forecast be built.",
+          "corrected": "One teammate and I hit a wall disagreeing over how the forecast should be built.",
+          "focus": "embedded question word order (subject before auxiliary)"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "I wanted to tie every step directly with policy actions and clear economic mechanisms.",
+          "corrected": "I wanted to tie every step directly to policy actions and clear economic mechanisms.",
+          "focus": "dependent preposition ('tie ... to ...')"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 3",
+          "flawed": "Instead of talk past each other all afternoon, we finally grabbed pencils and paper.",
+          "corrected": "Instead of talking past each other all afternoon, we finally grabbed pencils and paper.",
+          "focus": "gerund after 'instead of' ('instead of talking')"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 3",
+          "flawed": "We drew arrows showing how each factor fed to the next.",
+          "corrected": "We drew arrows showing how each factor fed into the next.",
+          "focus": "phrasal verb preposition ('feed into')"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 4",
+          "flawed": "Bit by bit, we kept the strongest ideas from both sides until we landed in a model everyone trusted.",
+          "corrected": "Bit by bit, we kept the strongest ideas from both sides until we landed on a model everyone trusted.",
+          "focus": "phrasal verb for agreeing on a choice ('land on')"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 4",
+          "flawed": "What stuck with me is that real teamwork isn't just chopping up a to-do list and leave it there.",
+          "corrected": "What stuck with me is that real teamwork isn't just chopping up a to-do list and leaving it there.",
+          "focus": "parallel gerund structure ('chopping up ... and leaving')"
+        },
+        {
+          "id": "ec_13",
+          "part_ref": "Part 4",
+          "flawed": "It's explaining your logic clearly, actually listening, and staying willing change course.",
+          "corrected": "It's explaining your logic clearly, actually listening, and staying willing to change course.",
+          "focus": "to-infinitive after adjective ('willing to change')"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each reusable sentence frame to answer related IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "It was a moment when [situation] was/were already on edge.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0945",
+              "ielts_question": "Are you currently working in a group?",
+              "context": "Describing a tense team deadline",
+              "prompt": "Explain the mood when a group assignment got intense.",
+              "sample_response": "Yeah, we're wrapping up a case study right now, and it's a moment when everyone in the group is already on edge about the deadline."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C200",
+              "ielts_question": "Describe a difficult challenge you faced and overcame",
+              "context": "Setting stakes for a hard challenge",
+              "prompt": "Show why a challenge you faced felt high-pressure.",
+              "sample_response": "It happened right before finals, so it was a moment when my whole cohort was already on edge."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1670",
+              "ielts_question": "How do people feel when their plans suddenly change?",
+              "context": "Reactions to sudden plan changes",
+              "prompt": "Explain why sudden changes stress people out.",
+              "sample_response": "When a timeline shifts unexpectedly, it usually hits at a moment when the team is already on edge."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 2",
+          "target_frame": "It was a beast of a topic because there were so many moving parts to juggle.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0160",
+              "ielts_question": "What's the most difficult part of studying science?",
+              "context": "Hardest part of a subject",
+              "prompt": "Explain why a course felt overwhelming.",
+              "sample_response": "The hardest part was modeling real-world data; it was a beast of a topic because there were so many moving parts to juggle."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C229",
+              "ielts_question": "Describe a group activity or project you did with others",
+              "context": "Summarizing project complexity",
+              "prompt": "Describe why a group project took real effort.",
+              "sample_response": "It was a beast of a project because there were so many moving parts to juggle, from research to slide design."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0603",
+              "ielts_question": "What kinds of jobs are difficult to do?",
+              "context": "Characteristics of tough jobs",
+              "prompt": "Identify a type of demanding job and why it is hard.",
+              "sample_response": "Project management can be a beast of a job because there are so many moving parts to juggle every day."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 2",
+          "target_frame": "We started by splitting up [task] and drafting an initial framework.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0947",
+              "ielts_question": "Do you prefer to work alone or in a group?",
+              "context": "Explaining how you organize group work",
+              "prompt": "State how you kick off a collaborative task.",
+              "sample_response": "I don't mind working in a group if we start by splitting up the research and drafting an initial framework first."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C229",
+              "ielts_question": "Describe a group activity or project you did with others",
+              "context": "Outlining first steps of a team project",
+              "prompt": "Describe how your group got organized.",
+              "sample_response": "We started by splitting up the background reading and drafting an initial framework so nobody duplicated work."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0604",
+              "ielts_question": "What kinds of jobs need people to work in a team?",
+              "context": "How workplace teams divide work",
+              "prompt": "Explain how effective teams tackle large assignments.",
+              "sample_response": "Most consulting teams start by splitting up the data collection and drafting an initial framework before meeting again."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "That stung a bit, especially after all the hours we'd already sunk into it.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0326",
+              "ielts_question": "What's the biggest difficulty you have when managing time?",
+              "context": "Frustration when plans collapse",
+              "prompt": "Describe a frustrating moment managing your time.",
+              "sample_response": "When a revision ruins my schedule, it stings a bit, especially after all the hours I've already sunk into planning."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C203",
+              "ielts_question": "Describe a time when you had to change a plan or decision",
+              "context": "Emotional reaction to scrapping a plan",
+              "prompt": "Explain how it felt to rethink your approach.",
+              "sample_response": "Having to scrap the first draft stung a bit, especially after all the hours we'd already sunk into it."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0568",
+              "ielts_question": "Why is negative feedback as important as positive feedback at work?",
+              "context": "Why tough feedback is still useful",
+              "prompt": "Acknowledge the emotional sting of criticism at work.",
+              "sample_response": "Negative feedback stings a bit, especially after the hours you've sunk into something, yet it catches blind spots early."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 3",
+          "target_frame": "We hit a wall disagreeing over how [project/task] should be built.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0946",
+              "ielts_question": "Do you like teamwork?",
+              "context": "Downside of group work",
+              "prompt": "Mention a common friction point in teamwork.",
+              "sample_response": "Teamwork is great until you hit a wall disagreeing over how a presentation should be built."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C236",
+              "ielts_question": "Describe a disagreement you had with someone",
+              "context": "Introducing the core conflict",
+              "prompt": "Set up a disagreement you had with someone.",
+              "sample_response": "Halfway through the week, my partner and I hit a wall disagreeing over how our argument should be built."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1665",
+              "ielts_question": "What if people in a group have different opinions on a decision?",
+              "context": "Handling split opinions in a group",
+              "prompt": "Explain what happens when teammates clash.",
+              "sample_response": "Sometimes a group hits a wall disagreeing over how a solution should be built, which forces everyone to clarify their logic."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "I wanted to tie every step directly to [evidence/action], while [other] felt much more theoretical.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0180",
+              "ielts_question": "Which is more important to you - the teachers or the other students on your course? (Why?)",
+              "context": "Learning style contrast",
+              "prompt": "Explain how practical guidance compares to theory.",
+              "sample_response": "I like professors who tie every step directly to real cases instead of leaving the explanation feeling too theoretical."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C236",
+              "ielts_question": "Describe a disagreement you had with someone",
+              "context": "Contrasting two viewpoints",
+              "prompt": "Spell out the difference between your view and the other person's.",
+              "sample_response": "I wanted to tie every step directly to real market behavior, while his pitch felt much more theoretical."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0520",
+              "ielts_question": "Do you agree or disagree that practical experience is more useful than qualifications when working in an international company?",
+              "context": "Practical experience vs. academic theory",
+              "prompt": "Contrast hands-on execution with classroom concepts.",
+              "sample_response": "Practical experience teaches you to tie every step directly to real constraints, whereas textbooks can feel much more theoretical."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 3",
+          "target_frame": "Instead of talking past each other, we finally [concrete action] and sketched the whole thing out.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0318",
+              "ielts_question": "Do you prefer to make a list on paper or your phone?",
+              "context": "Why paper helps clarify thinking",
+              "prompt": "Explain when you prefer writing on paper.",
+              "sample_response": "When an idea gets messy, I stop guessing and grab a pen to sketch the whole thing out on paper."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C015",
+              "ielts_question": "Describe a person who found a clever solution to a problem",
+              "context": "Clever fix to a deadlock",
+              "prompt": "Describe a simple practical move that solved a problem.",
+              "sample_response": "Instead of talking past each other for another hour, we grabbed a whiteboard marker and sketched the whole workflow out."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1574",
+              "ielts_question": "How do we stop an argument from escalating into a fight?",
+              "context": "De-escalating an argument",
+              "prompt": "Give a concrete way to keep disagreements productive.",
+              "sample_response": "Instead of talking past each other, people calm things down faster when they map out both sides visually."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 4",
+          "target_frame": "Bit by bit, we kept the strongest ideas from both sides until we landed on [solution].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0949",
+              "ielts_question": "Have you ever worked with others in a team?",
+              "context": "Positive teamwork memory",
+              "prompt": "Share how a team reached agreement.",
+              "sample_response": "Yes, and bit by bit, we kept the strongest ideas from both sides until we landed on a version everyone liked."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C202",
+              "ielts_question": "Describe a time when you changed an important opinion",
+              "context": "How your opinion evolved",
+              "prompt": "Describe blending two viewpoints into a better one.",
+              "sample_response": "Bit by bit, I kept the strongest points from both arguments until I landed on a much more balanced view."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1636",
+              "ielts_question": "Which is easier: making a decision by yourself or making a decision after group discussion?",
+              "context": "Group discussion vs. solo decisions",
+              "prompt": "Explain why debate can produce a sharper choice.",
+              "sample_response": "When teams keep the strongest ideas from both sides, they usually land on a decision with fewer blind spots."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 4",
+          "target_frame": "What stuck with me is that real [concept] isn't just [surface habit].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0946",
+              "ielts_question": "Do you like teamwork?",
+              "context": "Closing thought on teamwork",
+              "prompt": "State what good teamwork really requires.",
+              "sample_response": "What stuck with me is that real teamwork isn't just splitting slides; it's actually listening when someone disagrees."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C201",
+              "ielts_question": "Describe a difficult/important decision you made that had a good result",
+              "context": "Lesson from an important decision",
+              "prompt": "End your story with a sharp takeaway.",
+              "sample_response": "What stuck with me is that making a good decision isn't just rushing for an easy win; it's weighing the trade-offs."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0510",
+              "ielts_question": "What do you think are the characteristics of a good leader?",
+              "context": "What defines a good leader",
+              "prompt": "Distinguish real leadership from delegating tasks.",
+              "sample_response": "What stands out in good leaders is that leadership isn't just handing out a to-do list; it's aligning people on the goal."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 4",
+          "target_frame": "Staying willing to change course when the group finds a better answer.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0324",
+              "ielts_question": "What are the benefits of making plans?",
+              "context": "Balanced view on planning",
+              "prompt": "Note why plans need flexibility.",
+              "sample_response": "Plans help keep you focused, as long as you stay willing to change course when you find a better answer."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C203",
+              "ielts_question": "Describe a time when you had to change a plan or decision",
+              "context": "Why adapting a plan paid off",
+              "prompt": "Explain the mindset behind adjusting your plan.",
+              "sample_response": "The best move I made was staying willing to change course once the team found a cleaner answer."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1667",
+              "ielts_question": "Can changing plans sometimes lead to better results?",
+              "context": "When changing plans yields better outcomes",
+              "prompt": "Argue why flexibility beats stubbornness.",
+              "sample_response": "Changing plans leads to better results whenever people stay willing to change course after seeing stronger evidence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a full 2-minute answer using the outline and target phrases, then compare with the model script.",
+      "items": [
+        {
+          "id": "sp_45",
+          "question": "Something you did with a group of people",
+          "cue_points": [
+            "What the group activity was and when it happened",
+            "Who you did it with and what your role was",
+            "What challenges or disagreements came up along the way",
+            "And explain what you learned from the experience"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Project Context and Objective",
+              "goal": "Introduce the sophomore-year finance project, state the U.S. dollar forecast goal, and note the tense market backdrop.",
+              "keywords": [
+                "vividly",
+                "sophomore year",
+                "forecast",
+                "returned to office",
+                "global markets",
+                "on edge"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Complexity, Initial Plan and Setback",
+              "goal": "Explain the many variables to juggle, how you divided the research, and the professor's feedback to rework the model.",
+              "keywords": [
+                "beast of a topic",
+                "moving parts",
+                "juggle",
+                "splitting up",
+                "initial framework",
+                "rework"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Resolving a Disagreement Together",
+              "goal": "Describe the deadlock with a teammate over practical vs. theoretical logic and how sketching arrows broke through.",
+              "keywords": [
+                "hit a wall",
+                "tie to",
+                "theoretical",
+                "talking past each other",
+                "sketched out",
+                "fed into"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Final Model and Takeaway on Teamwork",
+              "goal": "Wrap up with the combined final model, the professor's positive reaction, and the real lesson about teamwork.",
+              "keywords": [
+                "bit by bit",
+                "landed on",
+                "tweaking slides",
+                "stuck with me",
+                "chopping up",
+                "change course"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0945",
+              "text": "Are you currently working in a group?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0946",
+              "text": "Do you like teamwork?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0947",
+              "text": "Do you prefer to work alone or in a group?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0949",
+              "text": "Have you ever worked with others in a team?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C229",
+              "text": "Describe a group activity or project you did with others"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C236",
+              "text": "Describe a disagreement you had with someone"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C200",
+              "text": "Describe a difficult challenge you faced and overcame"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C203",
+              "text": "Describe a time when you had to change a plan or decision"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1665",
+              "text": "What if people in a group have different opinions on a decision?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1636",
+              "text": "Which is easier: making a decision by yourself or making a decision after group discussion?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1586",
+              "text": "What would you do if you disagree with someone?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0568",
+              "text": "Why is negative feedback as important as positive feedback at work?"
+            }
+          ],
+          "target_phrases": [
+            "tackling a tough finance project",
+            "already on edge",
+            "a beast of a topic",
+            "so many moving parts to juggle",
+            "splitting up the research",
+            "rework the whole model",
+            "all the hours we'd already sunk into it",
+            "hit a wall",
+            "talking past each other",
+            "sketched the whole system out",
+            "landed on a model",
+            "staying willing to change course"
+          ],
+          "model_answer": "One group activity I still remember vividly was tackling a tough finance project with several classmates during my sophomore year. Our job was to forecast the value of the U.S. dollar after Donald Trump returned to office. So it was a moment when global markets were already on edge.\n\nIt was a beast of a topic because there were so many moving parts to juggle, from fiscal policy and Federal Reserve decisions to international trade and geopolitical headlines. We started by splitting up the research and drafting an initial framework. Then, after we pitched our plan to our professor, she told us we needed to rework the whole model. That stung a bit, especially after all the hours we'd already sunk into it.\n\nOn top of that, one teammate and I hit a wall disagreeing over how the forecast should be built. I wanted to tie every step directly to policy actions and clear economic mechanisms, while his explanation felt much more theoretical. Instead of talking past each other all afternoon, we finally grabbed pencils and paper and sketched the whole system out. We drew arrows showing how each factor fed into the next, and the rest of the team jumped right in.\n\nBit by bit, we kept the strongest ideas from both sides until we landed on a model everyone felt confident presenting. Even though we were still tweaking slides on presentation day, our professor was genuinely impressed. What stuck with me is that real teamwork isn't just chopping up a to-do list. It's explaining your logic clearly, actually listening, and staying willing to change course when the group finds a better answer."
+        }
+      ]
+    }
+  ]
+}

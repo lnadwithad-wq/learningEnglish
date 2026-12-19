@@ -1,0 +1,1734 @@
+{
+  "topic_id": 47,
+  "topic": "Buildings and Architecture",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 27,
+    "matching_rounds": 3,
+    "core_sentences": 15,
+    "gap_fill_items_total": 45,
+    "pass1_total_blanks": 50,
+    "pass2_total_blanks": 112,
+    "pass3_total_blanks": 194,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 12,
+    "reconstruction_items": 15,
+    "speaking_questions": 5
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "a concrete jungle",
+          "meaning": "a crowded urban area filled with tall buildings and little greenery"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "be a bit torn on [something]",
+          "meaning": "have mixed feelings and feel undecided about an issue"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "towering apartment blocks",
+          "meaning": "extremely tall residential buildings containing many flats"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "look pretty out of place",
+          "meaning": "appear visually mismatched or inappropriate for the surroundings"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "French colonial buildings",
+          "meaning": "historic structures built in an architectural style from the French colonial era"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "worth preserving",
+          "meaning": "valuable enough to protect and keep in good condition for the future"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "be dying to see [something]",
+          "meaning": "feel very excited and eager to visit or experience a place"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "be fascinated by [something]",
+          "meaning": "feel intensely interested in and curious about a subject or place"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "structure",
+          "phrase": "for the [history] as much as the [architecture]",
+          "meaning": "for one reason equally as strongly as for another"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "see [something] with my own eyes",
+          "meaning": "experience something in person rather than through photos or screens"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "have so much character",
+          "meaning": "possess strong charm, personality, and distinctive visual appeal"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "modern amenities",
+          "meaning": "up-to-date conveniences and features that make daily living comfortable"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "heat waves",
+          "meaning": "prolonged periods of unusually hot weather"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "work [modern facilities] in",
+          "meaning": "fit or integrate new features carefully into an existing space or design"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "look strikingly like [something]",
+          "meaning": "resemble another well-known object or place in a very noticeable way"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "take loads of photos",
+          "meaning": "capture a very large number of pictures"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "come across [something]",
+          "meaning": "find or notice something by chance while going about your day"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a distinctive design",
+          "meaning": "a unique, easily recognizable architectural look or style"
+        },
+        {
+          "id": "m19",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "look after [old buildings]",
+          "meaning": "care for and maintain something so it stays in good condition"
+        },
+        {
+          "id": "m20",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "proper maintenance",
+          "meaning": "regular, appropriate repair and upkeep to prevent damage"
+        },
+        {
+          "id": "m21",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "become a hazard to [someone]",
+          "meaning": "turn into a physical danger or safety risk for people"
+        },
+        {
+          "id": "m22",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "protect our cultural heritage",
+          "meaning": "safeguard historic traditions, landmarks, and identity for future generations"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "hold on to [something of the past]",
+          "meaning": "keep and preserve a tangible connection to earlier times"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "structurally unsafe",
+          "meaning": "dangerous because the main frame or foundation is weak or damaged"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "safety comes first",
+          "meaning": "protecting people from harm is the top priority above everything else"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "structure",
+          "phrase": "I'd much rather see [it restored]",
+          "meaning": "express a strong preference for a particular outcome"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "original character",
+          "meaning": "the authentic look, feel, and historical details a building first had"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "It's basically ___ concrete jungle, ___ high-rises and skyscrapers everywhere.",
+          "cues": [],
+          "answers": [
+            "a",
+            "with"
+          ],
+          "full_sentence": "It's basically a concrete jungle, with high-rises and skyscrapers everywhere.",
+          "note": "a concrete jungle | with + plural nouns"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "Honestly, I'm ___ bit torn ___ tall buildings.",
+          "cues": [],
+          "answers": [
+            "a",
+            "on"
+          ],
+          "full_sentence": "Honestly, I'm a bit torn on tall buildings.",
+          "note": "a bit torn on + topic"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "But ___ ___ historic center, modern high-rises look pretty out ___ place next ___ all those beautiful French colonial buildings.",
+          "cues": [],
+          "answers": [
+            "in",
+            "the",
+            "of",
+            "to"
+          ],
+          "full_sentence": "But in the historic center, modern high-rises look pretty out of place next to all those beautiful French colonial buildings.",
+          "note": "in the historic center | out of place | next to"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I've already been ___ ___ Imperial City in Hue, my hometown, so I'm dying ___ see ___ Chinese one.",
+          "cues": [],
+          "answers": [
+            "to",
+            "the",
+            "to",
+            "the"
+          ],
+          "full_sentence": "I've already been to the Imperial City in Hue, my hometown, so I'm dying to see the Chinese one.",
+          "note": "been to the + landmark | dying to + V | the Chinese one"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I'm fascinated ___ places like that, ___ the history ___ much ___ the architecture.",
+          "cues": [],
+          "answers": [
+            "by",
+            "for",
+            "as",
+            "as"
+          ],
+          "full_sentence": "I'm fascinated by places like that, for the history as much as the architecture.",
+          "note": "fascinated by | for X as much as Y"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Those are two things I want ___ see ___ my own eyes, not just ___ pictures.",
+          "cues": [],
+          "answers": [
+            "to",
+            "with",
+            "in"
+          ],
+          "full_sentence": "Those are two things I want to see with my own eyes, not just in pictures.",
+          "note": "want to see | with my own eyes | in pictures"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Old buildings have so much character, ___ they don't always have ___ modern amenities people need.",
+          "cues": [],
+          "answers": [
+            "but",
+            "the"
+          ],
+          "full_sentence": "Old buildings have so much character, but they don't always have the modern amenities people need.",
+          "note": "contrast conjunction | the modern amenities"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "Some historic buildings in Europe can't ___ altered much, so ___ heat waves, residents struggle because they can't just install air conditioning.",
+          "cues": [],
+          "answers": [
+            "be",
+            "during"
+          ],
+          "full_sentence": "Some historic buildings in Europe can't be altered much, so during heat waves, residents struggle because they can't just install air conditioning.",
+          "note": "can't be altered (passive) | during + period"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Ideally, you keep ___ architecture and charm and work modern facilities ___ wherever possible.",
+          "cues": [],
+          "answers": [
+            "the",
+            "in"
+          ],
+          "full_sentence": "Ideally, you keep the architecture and charm and work modern facilities in wherever possible.",
+          "note": "the architecture and charm | work + object + in"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "There's ___ building in Ho Chi Minh City ___ looks strikingly like Stark Tower, and I took loads ___ photos ___ it ___ send ___ my friends.",
+          "cues": [],
+          "answers": [
+            "a",
+            "that",
+            "of",
+            "of",
+            "to",
+            "to"
+          ],
+          "full_sentence": "There's a building in Ho Chi Minh City that looks strikingly like Stark Tower, and I took loads of photos of it to send to my friends.",
+          "note": "a building that | loads of photos of it | to send to"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I also photograph historical buildings ___ I come ___ them.",
+          "cues": [],
+          "answers": [
+            "whenever",
+            "across"
+          ],
+          "full_sentence": "I also photograph historical buildings whenever I come across them.",
+          "note": "whenever + clause | come across"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I just find architecture fascinating, especially when there's ___ distinctive design or ___ interesting history ___ it.",
+          "cues": [],
+          "answers": [
+            "a",
+            "an",
+            "behind"
+          ],
+          "full_sentence": "I just find architecture fascinating, especially when there's a distinctive design or an interesting history behind it.",
+          "note": "a distinctive design | an interesting history behind it"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "Old buildings deteriorate, and ___ proper maintenance they can become ___ hazard ___ ___ people inside or even passers-by.",
+          "cues": [],
+          "answers": [
+            "without",
+            "a",
+            "to",
+            "the"
+          ],
+          "full_sentence": "Old buildings deteriorate, and without proper maintenance they can become a hazard to the people inside or even passers-by.",
+          "note": "without + noun | become a hazard to + the people"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "But it's also about protecting our cultural heritage, because buildings let us hold ___ ___ something ___ ___ past, ___ both architecture and history.",
+          "cues": [],
+          "answers": [
+            "on",
+            "to",
+            "of",
+            "the",
+            "in"
+          ],
+          "full_sentence": "But it's also about protecting our cultural heritage, because buildings let us hold on to something of the past, in both architecture and history.",
+          "note": "hold on to | something of the past | in both X and Y"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "But where possible, I'd much rather see it restored or reinforced ___ ___ much ___ ___ original character ___ possible.",
+          "cues": [],
+          "answers": [
+            "with",
+            "as",
+            "of",
+            "the",
+            "as"
+          ],
+          "full_sentence": "But where possible, I'd much rather see it restored or reinforced with as much of the original character as possible.",
+          "note": "as much of the X as possible"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "It's basically ___ ___ ___, ___ high-rises and ___ everywhere.",
+          "cues": [
+            "article",
+            "cement/stone",
+            "dense city",
+            "prep.",
+            "ultra-tall towers"
+          ],
+          "answers": [
+            "a",
+            "concrete",
+            "jungle",
+            "with",
+            "skyscrapers"
+          ],
+          "full_sentence": "It's basically a concrete jungle, with high-rises and skyscrapers everywhere."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "___, I'm ___ bit ___ ___ tall buildings.",
+          "cues": [
+            "frankly",
+            "article",
+            "split/undecided",
+            "prep."
+          ],
+          "answers": [
+            "Honestly",
+            "a",
+            "torn",
+            "on"
+          ],
+          "full_sentence": "Honestly, I'm a bit torn on tall buildings."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "But ___ ___ ___ center, modern high-rises look pretty ___ ___ ___ next ___ all those beautiful French ___ buildings.",
+          "cues": [
+            "prep.",
+            "article",
+            "old/heritage",
+            "outside",
+            "prep.",
+            "spot/location",
+            "prep.",
+            "era-styled"
+          ],
+          "answers": [
+            "in",
+            "the",
+            "historic",
+            "out",
+            "of",
+            "place",
+            "to",
+            "colonial"
+          ],
+          "full_sentence": "But in the historic center, modern high-rises look pretty out of place next to all those beautiful French colonial buildings."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I've ___ been ___ ___ Imperial City in Hue, my ___, so I'm ___ ___ see ___ Chinese one.",
+          "cues": [
+            "by now",
+            "prep.",
+            "article",
+            "native place",
+            "eager/longing",
+            "infinitive",
+            "article"
+          ],
+          "answers": [
+            "already",
+            "to",
+            "the",
+            "hometown",
+            "dying",
+            "to",
+            "the"
+          ],
+          "full_sentence": "I've already been to the Imperial City in Hue, my hometown, so I'm dying to see the Chinese one."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I'm ___ ___ places like that, ___ the ___ ___ much ___ the ___.",
+          "cues": [
+            "captivated",
+            "prep.",
+            "prep.",
+            "past events",
+            "conj.",
+            "conj.",
+            "building design"
+          ],
+          "answers": [
+            "fascinated",
+            "by",
+            "for",
+            "history",
+            "as",
+            "as",
+            "architecture"
+          ],
+          "full_sentence": "I'm fascinated by places like that, for the history as much as the architecture."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Those are two things I want ___ see ___ my ___ ___, not ___ ___ ___.",
+          "cues": [
+            "infinitive",
+            "prep.",
+            "personal",
+            "vision organs",
+            "only",
+            "prep.",
+            "photos"
+          ],
+          "answers": [
+            "to",
+            "with",
+            "own",
+            "eyes",
+            "just",
+            "in",
+            "pictures"
+          ],
+          "full_sentence": "Those are two things I want to see with my own eyes, not just in pictures."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "Old buildings have ___ much ___, ___ they don't ___ have ___ ___ ___ people need.",
+          "cues": [
+            "very",
+            "soul/personality",
+            "conj.",
+            "consistently",
+            "article",
+            "contemporary",
+            "comforts/features"
+          ],
+          "answers": [
+            "so",
+            "character",
+            "but",
+            "always",
+            "the",
+            "modern",
+            "amenities"
+          ],
+          "full_sentence": "Old buildings have so much character, but they don't always have the modern amenities people need."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "Some ___ buildings in Europe can't ___ ___ much, so ___ ___ ___, residents ___ because they can't just ___ air conditioning.",
+          "cues": [
+            "heritage",
+            "aux.",
+            "modified",
+            "prep.",
+            "extreme warmth",
+            "hot spells",
+            "have a hard time",
+            "fit/put in"
+          ],
+          "answers": [
+            "historic",
+            "be",
+            "altered",
+            "during",
+            "heat",
+            "waves",
+            "struggle",
+            "install"
+          ],
+          "full_sentence": "Some historic buildings in Europe can't be altered much, so during heat waves, residents struggle because they can't just install air conditioning."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "___, you keep ___ architecture and ___ and ___ modern ___ ___ wherever possible.",
+          "cues": [
+            "in a perfect world",
+            "article",
+            "appeal/allure",
+            "fit/integrate",
+            "amenities/features",
+            "particle"
+          ],
+          "answers": [
+            "Ideally",
+            "the",
+            "charm",
+            "work",
+            "facilities",
+            "in"
+          ],
+          "full_sentence": "Ideally, you keep the architecture and charm and work modern facilities in wherever possible."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "There's ___ building in Ho Chi Minh City ___ looks ___ ___ Stark Tower, and I took ___ ___ ___ ___ it ___ send ___ my friends.",
+          "cues": [
+            "article",
+            "rel. pronoun",
+            "remarkably",
+            "similar to",
+            "heaps/tons",
+            "prep.",
+            "pictures",
+            "prep.",
+            "infinitive",
+            "prep."
+          ],
+          "answers": [
+            "a",
+            "that",
+            "strikingly",
+            "like",
+            "loads",
+            "of",
+            "photos",
+            "of",
+            "to",
+            "to"
+          ],
+          "full_sentence": "There's a building in Ho Chi Minh City that looks strikingly like Stark Tower, and I took loads of photos of it to send to my friends."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I also ___ ___ buildings ___ I ___ ___ them.",
+          "cues": [
+            "snap/shoot",
+            "heritage/old",
+            "each time",
+            "run/stumble",
+            "particle"
+          ],
+          "answers": [
+            "photograph",
+            "historical",
+            "whenever",
+            "come",
+            "across"
+          ],
+          "full_sentence": "I also photograph historical buildings whenever I come across them."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I just find architecture ___, ___ when there's ___ ___ ___ or ___ interesting ___ ___ it.",
+          "cues": [
+            "captivating",
+            "above all",
+            "article",
+            "unique/standout",
+            "look/style",
+            "article",
+            "past/background",
+            "prep."
+          ],
+          "answers": [
+            "fascinating",
+            "especially",
+            "a",
+            "distinctive",
+            "design",
+            "an",
+            "history",
+            "behind"
+          ],
+          "full_sentence": "I just find architecture fascinating, especially when there's a distinctive design or an interesting history behind it."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "Old buildings ___, and ___ ___ ___ they can become ___ ___ ___ ___ people inside or even ___.",
+          "cues": [
+            "decay/crumble",
+            "prep.",
+            "adequate/suitable",
+            "upkeep/repair",
+            "article",
+            "risk/danger",
+            "prep.",
+            "article",
+            "pedestrians"
+          ],
+          "answers": [
+            "deteriorate",
+            "without",
+            "proper",
+            "maintenance",
+            "a",
+            "hazard",
+            "to",
+            "the",
+            "passers-by"
+          ],
+          "full_sentence": "Old buildings deteriorate, and without proper maintenance they can become a hazard to the people inside or even passers-by."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "But it's also about ___ our ___ ___, because buildings let us ___ ___ ___ something ___ ___ ___, ___ both architecture and history.",
+          "cues": [
+            "safeguarding",
+            "societal",
+            "legacy",
+            "cling/keep",
+            "particle",
+            "prep.",
+            "prep.",
+            "article",
+            "bygone era",
+            "prep."
+          ],
+          "answers": [
+            "protecting",
+            "cultural",
+            "heritage",
+            "hold",
+            "on",
+            "to",
+            "of",
+            "the",
+            "past",
+            "in"
+          ],
+          "full_sentence": "But it's also about protecting our cultural heritage, because buildings let us hold on to something of the past, in both architecture and history."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "But where ___, I'd ___ rather see it ___ or ___ ___ ___ much ___ ___ ___ ___ ___ possible.",
+          "cues": [
+            "feasible",
+            "far/a lot",
+            "repaired/renewed",
+            "strengthened",
+            "prep.",
+            "conj.",
+            "prep.",
+            "article",
+            "authentic",
+            "soul/feel",
+            "conj."
+          ],
+          "answers": [
+            "possible",
+            "much",
+            "restored",
+            "reinforced",
+            "with",
+            "as",
+            "of",
+            "the",
+            "original",
+            "character",
+            "as"
+          ],
+          "full_sentence": "But where possible, I'd much rather see it restored or reinforced with as much of the original character as possible."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "It's ___ ___ ___ ___, ___ ___ and ___ ___.",
+          "cues": [],
+          "answers": [
+            "basically",
+            "a",
+            "concrete",
+            "jungle",
+            "with",
+            "high-rises",
+            "skyscrapers",
+            "everywhere"
+          ],
+          "full_sentence": "It's basically a concrete jungle, with high-rises and skyscrapers everywhere."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___, I'm ___ ___ ___ ___ ___ buildings.",
+          "cues": [],
+          "answers": [
+            "Honestly",
+            "a",
+            "bit",
+            "torn",
+            "on",
+            "tall"
+          ],
+          "full_sentence": "Honestly, I'm a bit torn on tall buildings."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "But ___ ___ ___ ___, ___ ___ look ___ ___ ___ ___ ___ ___ all those ___ ___ ___ buildings.",
+          "cues": [],
+          "answers": [
+            "in",
+            "the",
+            "historic",
+            "center",
+            "modern",
+            "high-rises",
+            "pretty",
+            "out",
+            "of",
+            "place",
+            "next",
+            "to",
+            "beautiful",
+            "French",
+            "colonial"
+          ],
+          "full_sentence": "But in the historic center, modern high-rises look pretty out of place next to all those beautiful French colonial buildings."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I've ___ ___ ___ ___ Imperial City ___ Hue, ___ ___, so I'm ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "already",
+            "been",
+            "to",
+            "the",
+            "in",
+            "my",
+            "hometown",
+            "dying",
+            "to",
+            "see",
+            "the",
+            "Chinese",
+            "one"
+          ],
+          "full_sentence": "I've already been to the Imperial City in Hue, my hometown, so I'm dying to see the Chinese one."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I'm ___ ___ ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "fascinated",
+            "by",
+            "places",
+            "like",
+            "that",
+            "for",
+            "the",
+            "history",
+            "as",
+            "much",
+            "as",
+            "the",
+            "architecture"
+          ],
+          "full_sentence": "I'm fascinated by places like that, for the history as much as the architecture."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "Those are ___ ___ I ___ ___ ___ ___ ___ ___ ___, not ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "two",
+            "things",
+            "want",
+            "to",
+            "see",
+            "with",
+            "my",
+            "own",
+            "eyes",
+            "just",
+            "in",
+            "pictures"
+          ],
+          "full_sentence": "Those are two things I want to see with my own eyes, not just in pictures."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ buildings ___ ___ ___ ___, ___ they ___ ___ ___ ___ ___ ___ ___ need.",
+          "cues": [],
+          "answers": [
+            "Old",
+            "have",
+            "so",
+            "much",
+            "character",
+            "but",
+            "don't",
+            "always",
+            "have",
+            "the",
+            "modern",
+            "amenities",
+            "people"
+          ],
+          "full_sentence": "Old buildings have so much character, but they don't always have the modern amenities people need."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "Some ___ buildings ___ Europe ___ ___ ___ ___, so ___ ___ ___, ___ ___ because they ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "historic",
+            "in",
+            "can't",
+            "be",
+            "altered",
+            "much",
+            "during",
+            "heat",
+            "waves",
+            "residents",
+            "struggle",
+            "can't",
+            "just",
+            "install",
+            "air",
+            "conditioning"
+          ],
+          "full_sentence": "Some historic buildings in Europe can't be altered much, so during heat waves, residents struggle because they can't just install air conditioning."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___, you ___ ___ ___ and ___ and ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Ideally",
+            "keep",
+            "the",
+            "architecture",
+            "charm",
+            "work",
+            "modern",
+            "facilities",
+            "in",
+            "wherever",
+            "possible"
+          ],
+          "full_sentence": "Ideally, you keep the architecture and charm and work modern facilities in wherever possible."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "There's ___ ___ ___ Ho Chi Minh City ___ ___ ___ ___ Stark Tower, and I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ friends.",
+          "cues": [],
+          "answers": [
+            "a",
+            "building",
+            "in",
+            "that",
+            "looks",
+            "strikingly",
+            "like",
+            "took",
+            "loads",
+            "of",
+            "photos",
+            "of",
+            "it",
+            "to",
+            "send",
+            "to",
+            "my"
+          ],
+          "full_sentence": "There's a building in Ho Chi Minh City that looks strikingly like Stark Tower, and I took loads of photos of it to send to my friends."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I ___ ___ ___ ___ ___ I ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "also",
+            "photograph",
+            "historical",
+            "buildings",
+            "whenever",
+            "come",
+            "across",
+            "them"
+          ],
+          "full_sentence": "I also photograph historical buildings whenever I come across them."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "I ___ ___ ___ ___, ___ ___ there's ___ ___ ___ or ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "just",
+            "find",
+            "architecture",
+            "fascinating",
+            "especially",
+            "when",
+            "a",
+            "distinctive",
+            "design",
+            "an",
+            "interesting",
+            "history",
+            "behind",
+            "it"
+          ],
+          "full_sentence": "I just find architecture fascinating, especially when there's a distinctive design or an interesting history behind it."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "Old buildings ___, and ___ ___ ___ they ___ ___ ___ ___ ___ ___ ___ ___ or even ___.",
+          "cues": [],
+          "answers": [
+            "deteriorate",
+            "without",
+            "proper",
+            "maintenance",
+            "can",
+            "become",
+            "a",
+            "hazard",
+            "to",
+            "the",
+            "people",
+            "inside",
+            "passers-by"
+          ],
+          "full_sentence": "Old buildings deteriorate, and without proper maintenance they can become a hazard to the people inside or even passers-by."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "But it's also ___ ___ ___ ___ ___, because buildings ___ ___ ___ ___ ___ ___ ___ ___ ___, ___ ___ ___ and ___.",
+          "cues": [],
+          "answers": [
+            "about",
+            "protecting",
+            "our",
+            "cultural",
+            "heritage",
+            "let",
+            "us",
+            "hold",
+            "on",
+            "to",
+            "something",
+            "of",
+            "the",
+            "past",
+            "in",
+            "both",
+            "architecture",
+            "history"
+          ],
+          "full_sentence": "But it's also about protecting our cultural heritage, because buildings let us hold on to something of the past, in both architecture and history."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "But ___ ___, I'd ___ ___ ___ ___ ___ or ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "where",
+            "possible",
+            "much",
+            "rather",
+            "see",
+            "it",
+            "restored",
+            "reinforced",
+            "with",
+            "as",
+            "much",
+            "of",
+            "the",
+            "original",
+            "character",
+            "as",
+            "possible"
+          ],
+          "full_sentence": "But where possible, I'd much rather see it restored or reinforced with as much of the original character as possible."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "a bit torn on [something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Remote work",
+              "prompt": "Say you have mixed feelings about working from home every day.",
+              "answer": "Honestly, I'm a bit torn on remote work because I love the flexibility, but I miss chatting with coworkers."
+            },
+            {
+              "label": "B",
+              "context": "Electric cars",
+              "prompt": "Say you are undecided about buying an electric vehicle right now.",
+              "answer": "I'm a bit torn on electric cars since they're great for the city, though charging on long trips still worries me."
+            },
+            {
+              "label": "C",
+              "context": "City expansion",
+              "prompt": "Say you feel conflicted about building new shopping malls downtown.",
+              "answer": "Most locals are a bit torn on the new mall because it brings jobs, yet it adds a ton of traffic."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "look pretty out of place next to [something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Interior design",
+              "prompt": "Say a neon plastic chair clashes with a wooden dining room.",
+              "answer": "That bright green chair would look pretty out of place next to our dark oak dining table."
+            },
+            {
+              "label": "B",
+              "context": "Outfits",
+              "prompt": "Say running shoes clash with a formal business suit.",
+              "answer": "Wearing muddy sneakers would look pretty out of place next to a tailored gray suit."
+            },
+            {
+              "label": "C",
+              "context": "Public spaces",
+              "prompt": "Say a giant digital billboard spoils a quiet historic square.",
+              "answer": "A flashing billboard would look pretty out of place next to a quiet centuries-old stone fountain."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "be dying to see [something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Travel plans",
+              "prompt": "Say you are eager to visit Kyoto in the fall.",
+              "answer": "I've seen so many photos of Kyoto in autumn that I'm dying to see it myself."
+            },
+            {
+              "label": "B",
+              "context": "Movies",
+              "prompt": "Say you are really excited to watch a new documentary.",
+              "answer": "My friends keep raving about that architecture documentary, so I'm dying to see it this weekend."
+            },
+            {
+              "label": "C",
+              "context": "Concerts",
+              "prompt": "Say you cannot wait to watch your favorite band perform live.",
+              "answer": "They're finally touring in Asia next spring, and I'm dying to see them perform live."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "for the [X] as much as the [Y]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing a cafe",
+              "prompt": "Say you go there equally for the quiet atmosphere and the coffee.",
+              "answer": "I usually head to that little cafe for the peaceful vibe as much as the coffee."
+            },
+            {
+              "label": "B",
+              "context": "Weekend hiking",
+              "prompt": "Say you hike equally for the views and the stress relief.",
+              "answer": "I go hiking on Sundays for the mental reset as much as the mountain views."
+            },
+            {
+              "label": "C",
+              "context": "Visiting a museum",
+              "prompt": "Say you enjoy the building itself equally with the exhibits.",
+              "answer": "Whenever I travel, I pick art museums for the building itself as much as the exhibits inside."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "see [something] with my own eyes",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Natural wonders",
+              "prompt": "Say you want to view the Northern Lights in person.",
+              "answer": "Videos never do the Northern Lights justice, so I want to see them with my own eyes someday."
+            },
+            {
+              "label": "B",
+              "context": "Sports",
+              "prompt": "Say you want to attend a major soccer match inside the stadium.",
+              "answer": "Watching on TV is fun, but I'd love to see a World Cup game with my own eyes."
+            },
+            {
+              "label": "C",
+              "context": "Checking damage",
+              "prompt": "Say you prefer inspecting a used car in person before buying.",
+              "answer": "I never trust online listings alone because I need to see the car with my own eyes first."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "work [something] in",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Schedule",
+              "prompt": "Say you try to fit a short workout into a busy day.",
+              "answer": "Even on crazy workdays, I try to work a twenty-minute walk in right after lunch."
+            },
+            {
+              "label": "B",
+              "context": "Home renovation",
+              "prompt": "Say the designer managed to fit extra storage into a tiny kitchen.",
+              "answer": "Our contractor somehow managed to work two tall pantry cabinets in without crowding the kitchen."
+            },
+            {
+              "label": "C",
+              "context": "Budgeting",
+              "prompt": "Say you fit a small weekend trip into your monthly savings plan.",
+              "answer": "If we cut back on takeout, we can easily work a quick beach trip in next month."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "come across [something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Walking in a new city",
+              "prompt": "Say you unexpectedly found a hidden bookstore.",
+              "answer": "While wandering down a narrow side street, I came across a tiny secondhand bookstore."
+            },
+            {
+              "label": "B",
+              "context": "Reading online",
+              "prompt": "Say you stumbled upon a useful article about study habits.",
+              "answer": "I came across a great article last night about remembering new vocabulary longer."
+            },
+            {
+              "label": "C",
+              "context": "Cleaning up",
+              "prompt": "Say you found old family photos while packing boxes.",
+              "answer": "While clearing out the attic, I came across a box of old black-and-white photos of my grandparents."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "become a hazard to [someone]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Sidewalks",
+              "prompt": "Say cracked pavement puts pedestrians at risk.",
+              "answer": "If the city ignores those broken sidewalks, they'll quickly become a hazard to older pedestrians."
+            },
+            {
+              "label": "B",
+              "context": "Home safety",
+              "prompt": "Say loose wires on the floor can trip family members.",
+              "answer": "Leaving extension cords across the hallway can become a hazard to anyone walking at night."
+            },
+            {
+              "label": "C",
+              "context": "Weather",
+              "prompt": "Say dead tree branches endanger parked cars and cyclists.",
+              "answer": "After a heavy storm, hanging tree branches often become a hazard to cyclists on the main road."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "hold on to [something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Family recipes",
+              "prompt": "Say cooking traditional dishes keeps family memory alive.",
+              "answer": "Cooking my grandmother's soup recipes lets us hold on to a meaningful part of our family history."
+            },
+            {
+              "label": "B",
+              "context": "Personal items",
+              "prompt": "Say you keep an old ticket stub from your first trip abroad.",
+              "answer": "I still hold on to the boarding pass from my very first solo trip just for the memories."
+            },
+            {
+              "label": "C",
+              "context": "Local traditions",
+              "prompt": "Say communities try to keep traditional crafts alive.",
+              "answer": "Small workshops help the younger generation hold on to traditional pottery techniques."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "I'd much rather see [something + past participle]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Old parks",
+              "prompt": "Say you prefer renovating a park instead of turning it into a parking lot.",
+              "answer": "I'd much rather see that old park cleaned up and expanded than paved over for parking."
+            },
+            {
+              "label": "B",
+              "context": "Public transit",
+              "prompt": "Say you prefer upgrading buses instead of widening highways.",
+              "answer": "I'd much rather see the bus network modernized than another lane added to the highway."
+            },
+            {
+              "label": "C",
+              "context": "Unused buildings",
+              "prompt": "Say you prefer turning an empty warehouse into a community center.",
+              "answer": "I'd much rather see that empty warehouse converted into a library than left to crumble."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Honestly, I'm a bit torn to tall buildings.",
+          "corrected": "Honestly, I'm a bit torn on tall buildings.",
+          "focus": "preposition collocation: 'torn on' (not 'torn to')"
+        },
+        {
+          "id": "e2",
+          "flawed": "Modern high-rises look pretty out of place next with colonial buildings.",
+          "corrected": "Modern high-rises look pretty out of place next to colonial buildings.",
+          "focus": "preposition: 'next to' (not 'next with')"
+        },
+        {
+          "id": "e3",
+          "flawed": "I've already been at the Imperial City in Hue twice.",
+          "corrected": "I've already been to the Imperial City in Hue twice.",
+          "focus": "preposition: 'been to' a destination (not 'been at')"
+        },
+        {
+          "id": "e4",
+          "flawed": "I'm dying for see the Forbidden City in Beijing someday.",
+          "corrected": "I'm dying to see the Forbidden City in Beijing someday.",
+          "focus": "verb pattern: 'be dying to + base verb' (not 'dying for + base verb')"
+        },
+        {
+          "id": "e5",
+          "flawed": "I'm fascinated of old architecture and local history.",
+          "corrected": "I'm fascinated by old architecture and local history.",
+          "focus": "preposition: 'fascinated by' (not 'fascinated of')"
+        },
+        {
+          "id": "e6",
+          "flawed": "I want to see the Great Wall by my own eyes.",
+          "corrected": "I want to see the Great Wall with my own eyes.",
+          "focus": "idiom preposition: 'with my own eyes' (not 'by my own eyes')"
+        },
+        {
+          "id": "e7",
+          "flawed": "Some historic buildings in Europe can't alter much.",
+          "corrected": "Some historic buildings in Europe can't be altered much.",
+          "focus": "passive voice: 'can't be altered' (buildings receive the action)"
+        },
+        {
+          "id": "e8",
+          "flawed": "There's a building in my city that look strikingly like Stark Tower.",
+          "corrected": "There's a building in my city that looks strikingly like Stark Tower.",
+          "focus": "subject-verb agreement: singular 'a building ... that looks'"
+        },
+        {
+          "id": "e9",
+          "flawed": "I always take photos of old houses whenever I come across to them.",
+          "corrected": "I always take photos of old houses whenever I come across them.",
+          "focus": "transitive phrasal verb: 'come across them' (no extra 'to')"
+        },
+        {
+          "id": "e10",
+          "flawed": "Without proper maintenance, old buildings can become a hazard on people inside.",
+          "corrected": "Without proper maintenance, old buildings can become a hazard to people inside.",
+          "focus": "preposition collocation: 'a hazard to' (not 'a hazard on')"
+        },
+        {
+          "id": "e11",
+          "flawed": "Historic buildings let us hold on something of the past.",
+          "corrected": "Historic buildings let us hold on to something of the past.",
+          "focus": "missing preposition: 'hold on to' something"
+        },
+        {
+          "id": "e12",
+          "flawed": "I'd much rather see the old theater restore than demolished.",
+          "corrected": "I'd much rather see the old theater restored than demolished.",
+          "focus": "past participle complement: 'see something restored' (passive meaning)"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "basically",
+            "concrete jungle",
+            "high-rises",
+            "skyscrapers everywhere"
+          ],
+          "answer": "It's basically a concrete jungle, with high-rises and skyscrapers everywhere."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "honestly",
+            "a bit torn on",
+            "tall buildings"
+          ],
+          "answer": "Honestly, I'm a bit torn on tall buildings."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "historic center",
+            "modern high-rises",
+            "out of place",
+            "next to",
+            "French colonial buildings"
+          ],
+          "answer": "But in the historic center, modern high-rises look pretty out of place next to all those beautiful French colonial buildings."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "already been to",
+            "Imperial City in Hue",
+            "my hometown",
+            "dying to see",
+            "the Chinese one"
+          ],
+          "answer": "I've already been to the Imperial City in Hue, my hometown, so I'm dying to see the Chinese one."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "fascinated by",
+            "places like that",
+            "for the history",
+            "as much as",
+            "the architecture"
+          ],
+          "answer": "I'm fascinated by places like that, for the history as much as the architecture."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "two things",
+            "want to see",
+            "with my own eyes",
+            "not just in pictures"
+          ],
+          "answer": "Those are two things I want to see with my own eyes, not just in pictures."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "so much character",
+            "don't always have",
+            "modern amenities",
+            "people need"
+          ],
+          "answer": "Old buildings have so much character, but they don't always have the modern amenities people need."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "historic buildings in Europe",
+            "can't be altered much",
+            "during heat waves",
+            "residents struggle",
+            "install air conditioning"
+          ],
+          "answer": "Some historic buildings in Europe can't be altered much, so during heat waves, residents struggle because they can't just install air conditioning."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "ideally",
+            "keep the architecture and charm",
+            "work modern facilities in",
+            "wherever possible"
+          ],
+          "answer": "Ideally, you keep the architecture and charm and work modern facilities in wherever possible."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "building in Ho Chi Minh City",
+            "looks strikingly like",
+            "took loads of photos",
+            "send to my friends"
+          ],
+          "answer": "There's a building in Ho Chi Minh City that looks strikingly like Stark Tower, and I took loads of photos of it to send to my friends."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "photograph",
+            "historical buildings",
+            "whenever",
+            "come across them"
+          ],
+          "answer": "I also photograph historical buildings whenever I come across them."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "find architecture fascinating",
+            "especially when",
+            "distinctive design",
+            "interesting history behind it"
+          ],
+          "answer": "I just find architecture fascinating, especially when there's a distinctive design or an interesting history behind it."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "old buildings deteriorate",
+            "without proper maintenance",
+            "become a hazard",
+            "people inside",
+            "passers-by"
+          ],
+          "answer": "Old buildings deteriorate, and without proper maintenance they can become a hazard to the people inside or even passers-by."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "protecting our cultural heritage",
+            "let us hold on to",
+            "something of the past",
+            "both architecture and history"
+          ],
+          "answer": "But it's also about protecting our cultural heritage, because buildings let us hold on to something of the past, in both architecture and history."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "where possible",
+            "much rather see it",
+            "restored or reinforced",
+            "as much of the original character as possible"
+          ],
+          "answer": "But where possible, I'd much rather see it restored or reinforced with as much of the original character as possible."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Are there many tall buildings where you live?",
+          "target_phrases": [
+            "a concrete jungle",
+            "be a bit torn on",
+            "towering apartment blocks",
+            "look pretty out of place",
+            "French colonial buildings",
+            "worth preserving"
+          ],
+          "model_answer": "In Hanoi? Absolutely. It's basically a concrete jungle, with high-rises and skyscrapers everywhere. Honestly, I'm a bit torn on tall buildings. Around Times City, close to where I live, the towering apartment blocks are kind of impressive. But in the historic center, modern high-rises look pretty out of place next to all those beautiful French colonial buildings. I think that character is worth preserving.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Is there an old building you'd like to visit in the future?",
+          "target_phrases": [
+            "be dying to see",
+            "be fascinated by",
+            "for the history as much as the architecture",
+            "see with my own eyes"
+          ],
+          "model_answer": "The Forbidden City in Beijing. I've already been to the Imperial City in Hue, my hometown, so I'm dying to see the Chinese one. I'm fascinated by places like that, for the history as much as the architecture. And while I'm there, I'd love to see the Great Wall too. Those are two things I want to see with my own eyes, not just in pictures.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you prefer living in an old building or a modern house?",
+          "target_phrases": [
+            "have so much character",
+            "modern amenities",
+            "heat waves",
+            "work modern facilities in"
+          ],
+          "model_answer": "Why not both? Old buildings have so much character, but they don't always have the modern amenities people need. Some historic buildings in Europe can't be altered much, so during heat waves, residents struggle because they can't just install air conditioning. Ideally, you keep the architecture and charm and work modern facilities in wherever possible.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Do you take photos of buildings?",
+          "target_phrases": [
+            "look strikingly like",
+            "take loads of photos",
+            "come across",
+            "a distinctive design"
+          ],
+          "model_answer": "Yes, absolutely! There's a building in Ho Chi Minh City that looks strikingly like Stark Tower, and I took loads of photos of it to send to my friends. I also photograph historical buildings whenever I come across them. I just find architecture fascinating, especially when there's a distinctive design or an interesting history behind it. Basically, if a building is beautiful, I'll take a photo. Why not?",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Do you think it's important to look after old buildings?",
+          "target_phrases": [
+            "look after old buildings",
+            "proper maintenance",
+            "become a hazard to",
+            "protect our cultural heritage",
+            "hold on to something of the past",
+            "structurally unsafe",
+            "safety comes first",
+            "original character"
+          ],
+          "model_answer": "Yes, definitely. For one, it's a safety issue. Old buildings deteriorate, and without proper maintenance they can become a hazard to the people inside or even passers-by. But it's also about protecting our cultural heritage, because buildings let us hold on to something of the past, in both architecture and history. Of course, if a building is structurally unsafe, safety comes first, and sometimes it has to be demolished. But where possible, I'd much rather see it restored or reinforced with as much of the original character as possible.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

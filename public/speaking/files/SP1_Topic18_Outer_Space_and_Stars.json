@@ -1,0 +1,2127 @@
+{
+  "topic_id": 18,
+  "topic": "Outer Space & Stars",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 48,
+    "matching_rounds": 4,
+    "core_sentences": 17,
+    "gap_fill_items_total": 51,
+    "pass1_total_blanks": 69,
+    "pass2_total_blanks": 137,
+    "pass3_total_blanks": 200,
+    "context_transfer_prompts": 36,
+    "error_correction_items": 15,
+    "reconstruction_items": 17,
+    "speaking_questions": 6
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "get the chance to [verb]",
+          "meaning": "have the opportunity to do something rare or desirable"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "structure",
+          "phrase": "the closest I'll ever get",
+          "meaning": "the nearest I will ever come to experiencing something in reality"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "of all time",
+          "meaning": "across all eras; the absolute best ever"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "completely mesmerizing",
+          "meaning": "so visually or emotionally captivating that you cannot look away"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "structure",
+          "phrase": "find [myself] going back to [something]",
+          "meaning": "repeatedly return to something almost automatically because you enjoy it"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "the sheer amount of [imagination]",
+          "meaning": "the astonishing, massive quantity of a quality or effort"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "go into [something]",
+          "meaning": "be invested in or required to create something"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "inherently human",
+          "meaning": "a natural, built-in part of what it means to be a person"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "turn [ideas] into something visible on screen",
+          "meaning": "transform abstract concepts into concrete movie visuals"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "you never know",
+          "meaning": "anything is possible; it is impossible to be certain about the future"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "structure",
+          "phrase": "either way",
+          "meaning": "regardless of which of two possibilities turns out to be true"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a great watch",
+          "meaning": "a movie or show that is consistently entertaining to view"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "hands down",
+          "meaning": "without any doubt or close competition"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "bring [worlds] to life",
+          "meaning": "make fictional settings feel vivid, real, and immersive"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "never get old",
+          "meaning": "stay enjoyable no matter how many times you experience it"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "structure",
+          "phrase": "catch [myself] going back to [something]",
+          "meaning": "notice yourself returning to a favorite habit or movie again"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a tremendous amount of [creativity]",
+          "meaning": "a huge, impressive level of a skill or effort"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "build a universe",
+          "meaning": "create a detailed, self-consistent fictional world"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "genuinely meaningful",
+          "meaning": "carrying real emotional depth rather than feeling superficial"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "go down a rabbit hole",
+          "meaning": "get pulled deeper and deeper into researching or watching a topic"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "wrap [my] head around [a concept]",
+          "meaning": "manage to mentally understand a complex or abstract idea"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "fully conceptualize [something]",
+          "meaning": "form a complete, clear mental picture of an abstract idea"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "the sheer scale of [the universe]",
+          "meaning": "the overwhelming, almost unimaginable size of something"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "stretch [my] brain",
+          "meaning": "push your mind to think harder and beyond its usual limits"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "an intellectual challenge",
+          "meaning": "a stimulating mental task that makes you think deeply"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "structure",
+          "phrase": "to be honest",
+          "meaning": "a candid spoken marker introducing a frank admission"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "structure",
+          "phrase": "for one",
+          "meaning": "introducing the first clear reason in an explanation"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "prohibitively expensive",
+          "meaning": "so costly that it prevents ordinary people from doing or buying it"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "practically impossible",
+          "meaning": "so unlikely or difficult that it is effectively not achievable"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "out of the question",
+          "meaning": "completely unrealistic or not even worth considering"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "structure",
+          "phrase": "even if I could, though",
+          "meaning": "introducing a hypothetical counterpoint even when assuming ability"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "be torn",
+          "meaning": "feel pulled between two competing reactions or choices"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be hit with a wave of [sadness]",
+          "meaning": "suddenly experience an intense rush of a particular emotion"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "stare out into [emptiness]",
+          "meaning": "gaze far outward into a vast, open expanse"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "warm and nurturing",
+          "meaning": "comforting, protective, and supportive of life"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "structure",
+          "phrase": "would definitely be something",
+          "meaning": "would be a truly remarkable or unforgettable experience"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "completely awestruck",
+          "meaning": "filled with deep wonder and amazement"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "be terrible with [names]",
+          "meaning": "struggle badly to remember a specific category of details"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "take the time to [verb]",
+          "meaning": "deliberately set aside effort and hours to do something properly"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "back home",
+          "meaning": "in your hometown or family home rather than where you live now"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "a pretty remote area",
+          "meaning": "a fairly isolated place far from big cities and light pollution"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "right from [our rooftop]",
+          "meaning": "directly from a convenient spot without needing to travel"
+        },
+        {
+          "id": "m43",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "always fascinated [me]",
+          "meaning": "consistently held strong curiosity and interest over a long time"
+        },
+        {
+          "id": "m44",
+          "round": 4,
+          "type": "structure",
+          "phrase": "not smart enough for [something]",
+          "meaning": "feeling intimidated by the intellectual difficulty of a field"
+        },
+        {
+          "id": "m45",
+          "round": 4,
+          "type": "structure",
+          "phrase": "can't even imagine how [long/much]",
+          "meaning": "emphasizing that the scale of effort or time is beyond comprehension"
+        },
+        {
+          "id": "m46",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "dig into [a topic]",
+          "meaning": "explore or study a subject thoroughly and enthusiastically"
+        },
+        {
+          "id": "m47",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "pack [a universe] with [creatures]",
+          "meaning": "fill a setting richly with a large variety of elements"
+        },
+        {
+          "id": "m48",
+          "round": 4,
+          "type": "structure",
+          "phrase": "along with [something]",
+          "meaning": "in addition to and paired with another notable element"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I know I'll never get ___ chance ___ leave Earth and go ___ outer space, so movies are ___ closest I'll ever get.",
+          "cues": [],
+          "answers": [
+            "the",
+            "to",
+            "into",
+            "the"
+          ],
+          "full_sentence": "I know I'll never get the chance to leave Earth and go into outer space, so movies are the closest I'll ever get.",
+          "note": "get the chance to + V | go into outer space | the closest I'll ever get"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "I can't even imagine ___ long ___ took ___ produce something ___ that, and it's just completely mesmerizing.",
+          "cues": [],
+          "answers": [
+            "how",
+            "it",
+            "to",
+            "like"
+          ],
+          "full_sentence": "I can't even imagine how long it took to produce something like that, and it's just completely mesmerizing.",
+          "note": "how long it took to + V (statement word order) | something like that"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "I often find ___ ___ back ___ it whenever I want something good ___ watch.",
+          "cues": [],
+          "answers": [
+            "myself",
+            "going",
+            "to",
+            "to"
+          ],
+          "full_sentence": "I often find myself going back to it whenever I want something good to watch.",
+          "note": "find myself + V-ing | go back to | something good to watch"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I love the sheer amount ___ imagination and curiosity that goes ___ sci-fi, ___ feels so inherently human, along ___ the incredible talent it takes to turn those ideas ___ something visible on screen through CGI and design.",
+          "cues": [],
+          "answers": [
+            "of",
+            "into",
+            "which",
+            "with",
+            "into"
+          ],
+          "full_sentence": "I love the sheer amount of imagination and curiosity that goes into sci-fi, which feels so inherently human, along with the incredible talent it takes to turn those ideas into something visible on screen through CGI and design.",
+          "note": "amount of | go into | non-defining 'which' | along with | turn X into Y"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I think it's intriguing ___ watch scenarios ___ probably ___ ever happen.",
+          "cues": [],
+          "answers": [
+            "to",
+            "that",
+            "wouldn't"
+          ],
+          "full_sentence": "I think it's intriguing to watch scenarios that probably wouldn't ever happen.",
+          "note": "it's intriguing to + V | scenarios that wouldn't ever happen"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Either way, ___ ___ see space, robots, and wild alien creatures, especially ___ something like *Avatar*, ___ always a great watch.",
+          "cues": [],
+          "answers": [
+            "getting",
+            "to",
+            "in",
+            "is"
+          ],
+          "full_sentence": "Either way, getting to see space, robots, and wild alien creatures, especially in something like *Avatar*, is always a great watch.",
+          "note": "gerund subject 'getting to see ...' takes singular verb 'is'"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "I often catch ___ going back to those movies because it takes a tremendous amount ___ imagination and creativity ___ build a universe with so many different creatures ___ still ___ a story that's genuinely meaningful and funny.",
+          "cues": [],
+          "answers": [
+            "myself",
+            "of",
+            "to",
+            "while",
+            "telling"
+          ],
+          "full_sentence": "I often catch myself going back to those movies because it takes a tremendous amount of imagination and creativity to build a universe with so many different creatures while still telling a story that's genuinely meaningful and funny.",
+          "note": "catch myself + V-ing | amount of | while + V-ing"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I've actually found ___ going ___ a rabbit hole watching videos about space and stars, really trying ___ wrap my head ___ concepts ___ time travel, four-dimensional beings, and higher dimensions.",
+          "cues": [],
+          "answers": [
+            "myself",
+            "down",
+            "to",
+            "around",
+            "like"
+          ],
+          "full_sentence": "I've actually found myself going down a rabbit hole watching videos about space and stars, really trying to wrap my head around concepts like time travel, four-dimensional beings, and higher dimensions.",
+          "note": "find myself + V-ing | go down a rabbit hole | wrap my head around"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "It's genuinely fascinating because I've never ___ able ___ fully conceptualize four dimensions or ___ sheer scale ___ the universe.",
+          "cues": [],
+          "answers": [
+            "been",
+            "to",
+            "the",
+            "of"
+          ],
+          "full_sentence": "It's genuinely fascinating because I've never been able to fully conceptualize four dimensions or the sheer scale of the universe.",
+          "note": "have never been able to + V | the sheer scale of"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "___ ___ space really stretches my brain, and I enjoy ___ challenge.",
+          "cues": [],
+          "answers": [
+            "Learning",
+            "about",
+            "that"
+          ],
+          "full_sentence": "Learning about space really stretches my brain, and I enjoy that challenge.",
+          "note": "gerund subject 'Learning about' + singular verb 'stretches'"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "___ one, it's prohibitively expensive, ___ it's practically impossible ___ you're ___ aerospace engineer or researcher.",
+          "cues": [],
+          "answers": [
+            "For",
+            "so",
+            "unless",
+            "an"
+          ],
+          "full_sentence": "For one, it's prohibitively expensive, so it's practically impossible unless you're an aerospace engineer or researcher.",
+          "note": "For one | unless + clause | an aerospace engineer"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I don't know ___ I'd be completely mesmerized ___ space itself, or just hit ___ a wave of sadness staring ___ into all that emptiness and darkness, then looking down ___ Earth to see our warm, nurturing home below.",
+          "cues": [],
+          "answers": [
+            "whether",
+            "by",
+            "with",
+            "out",
+            "at"
+          ],
+          "full_sentence": "I don't know whether I'd be completely mesmerized by space itself, or just hit with a wave of sadness staring out into all that emptiness and darkness, then looking down at Earth to see our warm, nurturing home below.",
+          "note": "whether ... or | mesmerized by | hit with | stare out into | look down at"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "___ that contrast ___ definitely ___ something, though.",
+          "cues": [],
+          "answers": [
+            "Seeing",
+            "would",
+            "be"
+          ],
+          "full_sentence": "Seeing that contrast would definitely be something, though.",
+          "note": "gerund subject 'Seeing that contrast' + would be"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "I'm terrible ___ names, so I'd love to take ___ time ___ actually learn the names ___ different galaxies and famous stars.",
+          "cues": [],
+          "answers": [
+            "with",
+            "the",
+            "to",
+            "of"
+          ],
+          "full_sentence": "I'm terrible with names, so I'd love to take the time to actually learn the names of different galaxies and famous stars.",
+          "note": "terrible with | take the time to + V | names of"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "Stargazing is actually something I can easily do ___ home, because we live ___ a pretty remote area ___ you can see the Milky Way clearly right ___ our rooftop.",
+          "cues": [],
+          "answers": [
+            "back",
+            "in",
+            "where",
+            "from"
+          ],
+          "full_sentence": "Stargazing is actually something I can easily do back home, because we live in a pretty remote area where you can see the Milky Way clearly right from our rooftop.",
+          "note": "back home | live in an area where | right from our rooftop"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "It's always fascinated me, ___ ___ I sometimes feel ___ I'm not smart enough ___ it.",
+          "cues": [],
+          "answers": [
+            "even",
+            "though",
+            "like",
+            "for"
+          ],
+          "full_sentence": "It's always fascinated me, even though I sometimes feel like I'm not smart enough for it.",
+          "note": "even though | feel like + clause | smart enough for"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "If I ___ a little more free time ___ sit ___ and dig ___ it, I think it'd be pretty cool.",
+          "cues": [],
+          "answers": [
+            "had",
+            "to",
+            "down",
+            "into"
+          ],
+          "full_sentence": "If I had a little more free time to sit down and dig into it, I think it'd be pretty cool.",
+          "note": "2nd conditional 'If I had ... it'd be' | sit down and dig into"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I know I'll never get ___ ___ ___ leave Earth and go ___ outer space, so movies are ___ ___ I'll ever ___.",
+          "cues": [
+            "definite article",
+            "opportunity",
+            "infinitive marker",
+            "preposition of entry",
+            "definite article",
+            "nearest",
+            "reach/attain"
+          ],
+          "answers": [
+            "the",
+            "chance",
+            "to",
+            "into",
+            "the",
+            "closest",
+            "get"
+          ],
+          "full_sentence": "I know I'll never get the chance to leave Earth and go into outer space, so movies are the closest I'll ever get."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "I can't even ___ ___ long ___ took ___ ___ something ___ that, and it's just ___ ___.",
+          "cues": [
+            "picture mentally",
+            "question adverb",
+            "dummy subject",
+            "infinitive marker",
+            "create/render",
+            "preposition of similarity",
+            "totally",
+            "captivating"
+          ],
+          "answers": [
+            "imagine",
+            "how",
+            "it",
+            "to",
+            "produce",
+            "like",
+            "completely",
+            "mesmerizing"
+          ],
+          "full_sentence": "I can't even imagine how long it took to produce something like that, and it's just completely mesmerizing."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "I often ___ ___ ___ ___ ___ it ___ I want something good ___ watch.",
+          "cues": [
+            "notice/discover",
+            "reflexive pronoun",
+            "returning (V-ing)",
+            "adverb particle",
+            "preposition",
+            "at any time",
+            "infinitive marker"
+          ],
+          "answers": [
+            "find",
+            "myself",
+            "going",
+            "back",
+            "to",
+            "whenever",
+            "to"
+          ],
+          "full_sentence": "I often find myself going back to it whenever I want something good to watch."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I love the ___ amount ___ imagination and ___ that goes ___ sci-fi, ___ feels so ___ human, ___ ___ the incredible talent it takes to ___ those ideas ___ something ___ on screen through CGI and design.",
+          "cues": [
+            "astonishing/pure",
+            "preposition",
+            "eagerness to know",
+            "preposition of entry",
+            "non-defining pronoun",
+            "intrinsically",
+            "paired adverb",
+            "preposition",
+            "transform",
+            "preposition of change",
+            "able to be seen"
+          ],
+          "answers": [
+            "sheer",
+            "of",
+            "curiosity",
+            "into",
+            "which",
+            "inherently",
+            "along",
+            "with",
+            "turn",
+            "into",
+            "visible"
+          ],
+          "full_sentence": "I love the sheer amount of imagination and curiosity that goes into sci-fi, which feels so inherently human, along with the incredible talent it takes to turn those ideas into something visible on screen through CGI and design."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I think it's ___ ___ watch ___ ___ probably ___ ever ___.",
+          "cues": [
+            "fascinating",
+            "infinitive marker",
+            "possible situations",
+            "relative pronoun",
+            "negative modal",
+            "take place"
+          ],
+          "answers": [
+            "intriguing",
+            "to",
+            "scenarios",
+            "that",
+            "wouldn't",
+            "happen"
+          ],
+          "full_sentence": "I think it's intriguing to watch scenarios that probably wouldn't ever happen."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "___ way, ___ ___ see space, robots, and wild alien ___, especially ___ something like *Avatar*, ___ always a great ___.",
+          "cues": [
+            "whichever of two",
+            "having the chance (V-ing)",
+            "infinitive marker",
+            "beings/monsters",
+            "preposition",
+            "singular linking verb",
+            "viewing experience"
+          ],
+          "answers": [
+            "Either",
+            "getting",
+            "to",
+            "creatures",
+            "in",
+            "is",
+            "watch"
+          ],
+          "full_sentence": "Either way, getting to see space, robots, and wild alien creatures, especially in something like *Avatar*, is always a great watch."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "I often ___ ___ going back to those movies because it takes a ___ amount ___ imagination and creativity ___ ___ a ___ with so many different creatures ___ still ___ a story that's ___ ___ and funny.",
+          "cues": [
+            "notice/spot",
+            "reflexive pronoun",
+            "huge/massive",
+            "preposition",
+            "infinitive marker",
+            "construct",
+            "fictional cosmos",
+            "conjunction of simultaneity",
+            "narrating (V-ing)",
+            "truly",
+            "deeply significant"
+          ],
+          "answers": [
+            "catch",
+            "myself",
+            "tremendous",
+            "of",
+            "to",
+            "build",
+            "universe",
+            "while",
+            "telling",
+            "genuinely",
+            "meaningful"
+          ],
+          "full_sentence": "I often catch myself going back to those movies because it takes a tremendous amount of imagination and creativity to build a universe with so many different creatures while still telling a story that's genuinely meaningful and funny."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I've actually ___ ___ going ___ a ___ ___ watching videos about space and stars, really trying ___ ___ my ___ ___ concepts ___ time travel, four-dimensional beings, and higher dimensions.",
+          "cues": [
+            "discovered",
+            "reflexive pronoun",
+            "preposition of descent",
+            "idiom animal",
+            "idiom tunnel",
+            "infinitive marker",
+            "grasp mentally",
+            "mind/skull",
+            "preposition",
+            "preposition of example"
+          ],
+          "answers": [
+            "found",
+            "myself",
+            "down",
+            "rabbit",
+            "hole",
+            "to",
+            "wrap",
+            "head",
+            "around",
+            "like"
+          ],
+          "full_sentence": "I've actually found myself going down a rabbit hole watching videos about space and stars, really trying to wrap my head around concepts like time travel, four-dimensional beings, and higher dimensions."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "It's ___ ___ because I've never ___ able ___ ___ ___ four dimensions or ___ ___ ___ ___ the universe.",
+          "cues": [
+            "truly",
+            "captivating",
+            "past participle of be",
+            "infinitive marker",
+            "completely",
+            "form a mental model of",
+            "definite article",
+            "astonishing/pure",
+            "vast size",
+            "preposition"
+          ],
+          "answers": [
+            "genuinely",
+            "fascinating",
+            "been",
+            "to",
+            "fully",
+            "conceptualize",
+            "the",
+            "sheer",
+            "scale",
+            "of"
+          ],
+          "full_sentence": "It's genuinely fascinating because I've never been able to fully conceptualize four dimensions or the sheer scale of the universe."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ ___ space really ___ my ___, and I enjoy ___ ___.",
+          "cues": [
+            "studying (V-ing)",
+            "preposition",
+            "pushes/expands",
+            "mind/organ",
+            "demonstrative",
+            "stimulating test"
+          ],
+          "answers": [
+            "Learning",
+            "about",
+            "stretches",
+            "brain",
+            "that",
+            "challenge"
+          ],
+          "full_sentence": "Learning about space really stretches my brain, and I enjoy that challenge."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "___ one, it's ___ ___, ___ it's ___ ___ ___ you're ___ aerospace engineer or researcher.",
+          "cues": [
+            "preposition",
+            "way too",
+            "costly",
+            "result conjunction",
+            "effectively",
+            "unachievable",
+            "except if",
+            "indefinite article"
+          ],
+          "answers": [
+            "For",
+            "prohibitively",
+            "expensive",
+            "so",
+            "practically",
+            "impossible",
+            "unless",
+            "an"
+          ],
+          "full_sentence": "For one, it's prohibitively expensive, so it's practically impossible unless you're an aerospace engineer or researcher."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I don't know ___ I'd be completely ___ ___ space itself, or just ___ ___ a ___ of sadness ___ ___ into all that ___ and darkness, then looking down ___ Earth to see our warm, ___ home below.",
+          "cues": [
+            "choice conjunction",
+            "captivated",
+            "agent preposition",
+            "struck",
+            "preposition",
+            "surge/swell",
+            "gazing (V-ing)",
+            "adverb particle",
+            "void/nothingness",
+            "preposition",
+            "caring/life-supporting"
+          ],
+          "answers": [
+            "whether",
+            "mesmerized",
+            "by",
+            "hit",
+            "with",
+            "wave",
+            "staring",
+            "out",
+            "emptiness",
+            "at",
+            "nurturing"
+          ],
+          "full_sentence": "I don't know whether I'd be completely mesmerized by space itself, or just hit with a wave of sadness staring out into all that emptiness and darkness, then looking down at Earth to see our warm, nurturing home below."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "___ that ___ ___ ___ ___ something, though.",
+          "cues": [
+            "witnessing (V-ing)",
+            "sharp difference",
+            "conditional modal",
+            "certainly",
+            "linking verb"
+          ],
+          "answers": [
+            "Seeing",
+            "contrast",
+            "would",
+            "definitely",
+            "be"
+          ],
+          "full_sentence": "Seeing that contrast would definitely be something, though."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "I'm ___ ___ names, so I'd love to ___ ___ ___ ___ actually learn the names ___ different ___ and famous stars.",
+          "cues": [
+            "awful",
+            "preposition",
+            "dedicate/spend",
+            "definite article",
+            "hours/effort",
+            "infinitive marker",
+            "preposition",
+            "star systems"
+          ],
+          "answers": [
+            "terrible",
+            "with",
+            "take",
+            "the",
+            "time",
+            "to",
+            "of",
+            "galaxies"
+          ],
+          "full_sentence": "I'm terrible with names, so I'd love to take the time to actually learn the names of different galaxies and famous stars."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "___ is actually something I can easily do ___ home, because we live ___ a pretty ___ area ___ you can see the Milky Way clearly ___ ___ our ___.",
+          "cues": [
+            "watching night skies",
+            "adverb of return",
+            "preposition",
+            "isolated/far-off",
+            "relative adverb",
+            "directly",
+            "preposition",
+            "upper level of a house"
+          ],
+          "answers": [
+            "Stargazing",
+            "back",
+            "in",
+            "remote",
+            "where",
+            "right",
+            "from",
+            "rooftop"
+          ],
+          "full_sentence": "Stargazing is actually something I can easily do back home, because we live in a pretty remote area where you can see the Milky Way clearly right from our rooftop."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "It's always ___ me, ___ ___ I sometimes feel ___ I'm not ___ ___ ___ it.",
+          "cues": [
+            "intrigued deeply",
+            "concession part 1",
+            "concession part 2",
+            "preposition",
+            "clever/intelligent",
+            "sufficiently",
+            "preposition"
+          ],
+          "answers": [
+            "fascinated",
+            "even",
+            "though",
+            "like",
+            "smart",
+            "enough",
+            "for"
+          ],
+          "full_sentence": "It's always fascinated me, even though I sometimes feel like I'm not smart enough for it."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "If I ___ a little more ___ time ___ ___ ___ and ___ ___ it, I think it'd be pretty cool.",
+          "cues": [
+            "possessed",
+            "unoccupied/spare",
+            "infinitive marker",
+            "take a seat",
+            "adverb particle",
+            "explore deeply",
+            "preposition"
+          ],
+          "answers": [
+            "had",
+            "free",
+            "to",
+            "sit",
+            "down",
+            "dig",
+            "into"
+          ],
+          "full_sentence": "If I had a little more free time to sit down and dig into it, I think it'd be pretty cool."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I know I'll never ___ ___ ___ ___ ___ Earth and ___ ___ outer space, so movies are ___ ___ I'll ___ ___.",
+          "cues": [],
+          "answers": [
+            "get",
+            "the",
+            "chance",
+            "to",
+            "leave",
+            "go",
+            "into",
+            "the",
+            "closest",
+            "ever",
+            "get"
+          ],
+          "full_sentence": "I know I'll never get the chance to leave Earth and go into outer space, so movies are the closest I'll ever get."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ ___ something ___ that, and it's just ___ ___.",
+          "cues": [],
+          "answers": [
+            "can't",
+            "even",
+            "imagine",
+            "how",
+            "long",
+            "it",
+            "took",
+            "to",
+            "produce",
+            "like",
+            "completely",
+            "mesmerizing"
+          ],
+          "full_sentence": "I can't even imagine how long it took to produce something like that, and it's just completely mesmerizing."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "I often ___ ___ ___ ___ ___ it ___ I want ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "find",
+            "myself",
+            "going",
+            "back",
+            "to",
+            "whenever",
+            "something",
+            "good",
+            "to",
+            "watch"
+          ],
+          "full_sentence": "I often find myself going back to it whenever I want something good to watch."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I love the ___ ___ ___ ___ and ___ that ___ ___ sci-fi, ___ feels so ___ ___, ___ ___ the incredible talent it takes to ___ those ideas ___ something ___ on ___ through CGI and design.",
+          "cues": [],
+          "answers": [
+            "sheer",
+            "amount",
+            "of",
+            "imagination",
+            "curiosity",
+            "goes",
+            "into",
+            "which",
+            "inherently",
+            "human",
+            "along",
+            "with",
+            "turn",
+            "into",
+            "visible",
+            "screen"
+          ],
+          "full_sentence": "I love the sheer amount of imagination and curiosity that goes into sci-fi, which feels so inherently human, along with the incredible talent it takes to turn those ideas into something visible on screen through CGI and design."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I think it's ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "intriguing",
+            "to",
+            "watch",
+            "scenarios",
+            "that",
+            "probably",
+            "wouldn't",
+            "ever",
+            "happen"
+          ],
+          "full_sentence": "I think it's intriguing to watch scenarios that probably wouldn't ever happen."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___ ___, ___ ___ see space, robots, and ___ alien ___, especially ___ something like *Avatar*, ___ always ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Either",
+            "way",
+            "getting",
+            "to",
+            "wild",
+            "creatures",
+            "in",
+            "is",
+            "a",
+            "great",
+            "watch"
+          ],
+          "full_sentence": "Either way, getting to see space, robots, and wild alien creatures, especially in something like *Avatar*, is always a great watch."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "I often ___ ___ ___ ___ to those movies because it takes a ___ ___ ___ ___ and ___ ___ ___ a ___ with so many different creatures ___ still ___ a story that's ___ ___ and funny.",
+          "cues": [],
+          "answers": [
+            "catch",
+            "myself",
+            "going",
+            "back",
+            "tremendous",
+            "amount",
+            "of",
+            "imagination",
+            "creativity",
+            "to",
+            "build",
+            "universe",
+            "while",
+            "telling",
+            "genuinely",
+            "meaningful"
+          ],
+          "full_sentence": "I often catch myself going back to those movies because it takes a tremendous amount of imagination and creativity to build a universe with so many different creatures while still telling a story that's genuinely meaningful and funny."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I've actually ___ ___ ___ ___ a ___ ___ watching videos about space and stars, really ___ ___ ___ ___ ___ ___ ___ ___ time travel, four-dimensional beings, and higher dimensions.",
+          "cues": [],
+          "answers": [
+            "found",
+            "myself",
+            "going",
+            "down",
+            "rabbit",
+            "hole",
+            "trying",
+            "to",
+            "wrap",
+            "my",
+            "head",
+            "around",
+            "concepts",
+            "like"
+          ],
+          "full_sentence": "I've actually found myself going down a rabbit hole watching videos about space and stars, really trying to wrap my head around concepts like time travel, four-dimensional beings, and higher dimensions."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "It's ___ ___ because I've ___ ___ ___ ___ ___ ___ four dimensions or ___ ___ ___ ___ the ___.",
+          "cues": [],
+          "answers": [
+            "genuinely",
+            "fascinating",
+            "never",
+            "been",
+            "able",
+            "to",
+            "fully",
+            "conceptualize",
+            "the",
+            "sheer",
+            "scale",
+            "of",
+            "universe"
+          ],
+          "full_sentence": "It's genuinely fascinating because I've never been able to fully conceptualize four dimensions or the sheer scale of the universe."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___ space ___ ___ ___ ___, and I ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Learning",
+            "about",
+            "really",
+            "stretches",
+            "my",
+            "brain",
+            "enjoy",
+            "that",
+            "challenge"
+          ],
+          "full_sentence": "Learning about space really stretches my brain, and I enjoy that challenge."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "___ ___, it's ___ ___, ___ it's ___ ___ ___ you're ___ ___ engineer or ___.",
+          "cues": [],
+          "answers": [
+            "For",
+            "one",
+            "prohibitively",
+            "expensive",
+            "so",
+            "practically",
+            "impossible",
+            "unless",
+            "an",
+            "aerospace",
+            "researcher"
+          ],
+          "full_sentence": "For one, it's prohibitively expensive, so it's practically impossible unless you're an aerospace engineer or researcher."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "I don't know ___ I'd be ___ ___ ___ space itself, or just ___ ___ ___ ___ ___ sadness ___ ___ ___ all that ___ and ___, then looking down ___ Earth to see our ___, ___ home below.",
+          "cues": [],
+          "answers": [
+            "whether",
+            "completely",
+            "mesmerized",
+            "by",
+            "hit",
+            "with",
+            "a",
+            "wave",
+            "of",
+            "staring",
+            "out",
+            "into",
+            "emptiness",
+            "darkness",
+            "at",
+            "warm",
+            "nurturing"
+          ],
+          "full_sentence": "I don't know whether I'd be completely mesmerized by space itself, or just hit with a wave of sadness staring out into all that emptiness and darkness, then looking down at Earth to see our warm, nurturing home below."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "___ ___ ___ ___ ___ ___ ___, though.",
+          "cues": [],
+          "answers": [
+            "Seeing",
+            "that",
+            "contrast",
+            "would",
+            "definitely",
+            "be",
+            "something"
+          ],
+          "full_sentence": "Seeing that contrast would definitely be something, though."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "I'm ___ ___ ___, so I'd love to ___ ___ ___ ___ actually ___ the names ___ different ___ and famous ___.",
+          "cues": [],
+          "answers": [
+            "terrible",
+            "with",
+            "names",
+            "take",
+            "the",
+            "time",
+            "to",
+            "learn",
+            "of",
+            "galaxies",
+            "stars"
+          ],
+          "full_sentence": "I'm terrible with names, so I'd love to take the time to actually learn the names of different galaxies and famous stars."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "___ is actually something I can ___ do ___ ___, because we live ___ a ___ ___ ___ ___ you can see the Milky Way ___ ___ ___ our ___.",
+          "cues": [],
+          "answers": [
+            "Stargazing",
+            "easily",
+            "back",
+            "home",
+            "in",
+            "pretty",
+            "remote",
+            "area",
+            "where",
+            "clearly",
+            "right",
+            "from",
+            "rooftop"
+          ],
+          "full_sentence": "Stargazing is actually something I can easily do back home, because we live in a pretty remote area where you can see the Milky Way clearly right from our rooftop."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "It's ___ ___ me, ___ ___ I sometimes ___ ___ I'm not ___ ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "always",
+            "fascinated",
+            "even",
+            "though",
+            "feel",
+            "like",
+            "smart",
+            "enough",
+            "for"
+          ],
+          "full_sentence": "It's always fascinated me, even though I sometimes feel like I'm not smart enough for it."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "If I ___ a little more ___ ___ ___ ___ ___ and ___ ___ it, I think ___ be ___ ___.",
+          "cues": [],
+          "answers": [
+            "had",
+            "free",
+            "time",
+            "to",
+            "sit",
+            "down",
+            "dig",
+            "into",
+            "it'd",
+            "pretty",
+            "cool"
+          ],
+          "full_sentence": "If I had a little more free time to sit down and dig into it, I think it'd be pretty cool."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "never get the chance to [verb], so [noun] is the closest I'll ever get",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Deep-sea exploration",
+              "prompt": "Say you will never dive to the ocean floor, so nature documentaries are as close as you'll come.",
+              "answer": "I know I'll never get the chance to dive to the bottom of the ocean, so nature documentaries are the closest I'll ever get."
+            },
+            {
+              "label": "B",
+              "context": "Seeing historical eras",
+              "prompt": "Say you can't visit ancient cities, so historical fiction is the nearest experience.",
+              "answer": "I'll never get the chance to see ancient Rome in person, so well-researched period dramas are the closest I'll ever get."
+            },
+            {
+              "label": "C",
+              "context": "Flying a fighter jet",
+              "prompt": "Say flight simulators are the nearest you'll come to piloting a plane.",
+              "answer": "I'll probably never get the chance to fly a plane myself, so realistic flight simulators are the closest I'll ever get."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "find/catch myself going back to [noun] whenever [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A comfort album",
+              "prompt": "Say you keep replaying one quiet album whenever you need to focus.",
+              "answer": "I often find myself going back to the same instrumental album whenever I need to get serious work done."
+            },
+            {
+              "label": "B",
+              "context": "A favorite cafe",
+              "prompt": "Say you keep returning to a quiet coffee shop whenever you want to read.",
+              "answer": "I always catch myself going back to that corner cafe whenever I want a quiet afternoon to read."
+            },
+            {
+              "label": "C",
+              "context": "A classic essay",
+              "prompt": "Say you reread a favorite book whenever you feel creatively stuck.",
+              "answer": "I often find myself going back to that collection of essays whenever I feel stuck on a writing project."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "the sheer amount of [noun] that goes into [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Hand-drawn animation",
+              "prompt": "Admire how much patience and craft goes into traditional animated films.",
+              "answer": "I'm always struck by the sheer amount of patience and craftsmanship that goes into hand-drawn animation."
+            },
+            {
+              "label": "B",
+              "context": "Running a small bakery",
+              "prompt": "Comment on how much behind-the-scenes prep goes into fresh pastries.",
+              "answer": "Most customers don't see the sheer amount of early-morning prep that goes into running a good bakery."
+            },
+            {
+              "label": "C",
+              "context": "Designing a course",
+              "prompt": "Mention how much thought goes into building a solid curriculum.",
+              "answer": "People underestimate the sheer amount of planning and revision that goes into designing a really good course."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "go down a rabbit hole [V-ing], trying to wrap my head around [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Linguistics videos",
+              "prompt": "Say you stayed up late watching videos on how ancient languages evolved.",
+              "answer": "I went down a huge rabbit hole watching linguistics videos, trying to wrap my head around how dead languages get decoded."
+            },
+            {
+              "label": "B",
+              "context": "Personal finance",
+              "prompt": "Say you spent a weekend reading articles to understand tax brackets and index funds.",
+              "answer": "Last weekend I went down a rabbit hole reading finance threads, trying to wrap my head around how index funds actually compound."
+            },
+            {
+              "label": "C",
+              "context": "Film cinematography",
+              "prompt": "Say you watched breakdown clips trying to understand practical camera tricks.",
+              "answer": "I've found myself going down a rabbit hole watching behind-the-scenes clips, trying to wrap my head around how they pull off practical effects."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "fully conceptualize [noun] / the sheer scale of [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Geological time",
+              "prompt": "Say it's hard to picture millions of years of Earth's history.",
+              "answer": "I've never been able to fully conceptualize geological time or the sheer scale of how old the Earth actually is."
+            },
+            {
+              "label": "B",
+              "context": "Global supply chains",
+              "prompt": "Say it's hard to grasp how big international shipping networks really are.",
+              "answer": "It's hard to fully conceptualize the sheer scale of global shipping until you see a major port in person."
+            },
+            {
+              "label": "C",
+              "context": "Data centers",
+              "prompt": "Say most people can't picture how much infrastructure powers the internet.",
+              "answer": "Most of us can't fully conceptualize the sheer scale of the physical infrastructure behind a simple web search."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "[V-ing] really stretches my brain, and I enjoy that challenge",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning to code",
+              "prompt": "Say debugging logic problems pushes your mind in a good way.",
+              "answer": "Building small scripts from scratch really stretches my brain, and I enjoy that challenge."
+            },
+            {
+              "label": "B",
+              "context": "Translating nuanced prose",
+              "prompt": "Say capturing subtle tone between two languages is a fun mental workout.",
+              "answer": "Translating literary essays really stretches my brain, and I genuinely enjoy that challenge."
+            },
+            {
+              "label": "C",
+              "context": "Playing strategy games",
+              "prompt": "Say planning several moves ahead in chess keeps your mind sharp.",
+              "answer": "Playing slow chess games really stretches my brain, and I enjoy that challenge."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "for one, it's prohibitively expensive, so it's practically impossible unless [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Buying an apartment downtown",
+              "prompt": "Say central real estate is out of reach unless you have family wealth.",
+              "answer": "For one, downtown real estate is prohibitively expensive, so it's practically impossible unless you already have serious savings."
+            },
+            {
+              "label": "B",
+              "context": "Traveling to Antarctica",
+              "prompt": "Say visiting Antarctica costs far too much unless you go as a researcher.",
+              "answer": "For one, a trip to Antarctica is prohibitively expensive, so it's practically impossible unless you're part of a research team."
+            },
+            {
+              "label": "C",
+              "context": "Restoring a vintage car",
+              "prompt": "Say classic car restoration is too pricey unless you do the labor yourself.",
+              "answer": "For one, vintage parts are prohibitively expensive, so restoring an old car is practically impossible unless you're a mechanic yourself."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "I don't know whether I'd be [adj] or just hit with a wave of [emotion]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Moving abroad permanently",
+              "prompt": "Say you're unsure if relocating would feel exciting or suddenly lonely.",
+              "answer": "I don't know whether I'd be energized by a fresh start or just hit with a wave of homesickness after the first month."
+            },
+            {
+              "label": "B",
+              "context": "Visiting your old school",
+              "prompt": "Say going back to your childhood school would bring mixed feelings.",
+              "answer": "I don't know whether I'd be amused by how small everything looks or just hit with a wave of nostalgia."
+            },
+            {
+              "label": "C",
+              "context": "Finishing a massive project",
+              "prompt": "Say you aren't sure if finishing a book would feel triumphant or weirdly empty.",
+              "answer": "I don't know whether I'd be completely thrilled when it's done or just hit with a wave of exhaustion."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "I'm terrible with [noun], so I'd love to take the time to actually [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Geography and maps",
+              "prompt": "Say you struggle with world geography and want to sit down and learn it properly.",
+              "answer": "I'm terrible with geography, so I'd love to take the time to actually learn where smaller countries are on a map."
+            },
+            {
+              "label": "B",
+              "context": "Plant names",
+              "prompt": "Say you forget plant species and want to learn the trees in your neighborhood.",
+              "answer": "I'm terrible with plant names, so I'd love to take the time to actually learn the trees and flowers around my neighborhood."
+            },
+            {
+              "label": "C",
+              "context": "Historical dates",
+              "prompt": "Say you mix up timelines and want to build a clearer mental chronology.",
+              "answer": "I'm terrible with historical dates, so I'd love to take the time to actually map out major eras in order."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "live in a pretty remote area where you can [verb] right from [place]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A coastal village",
+              "prompt": "Describe a quiet seaside hometown where you can hear the ocean from your porch.",
+              "answer": "My grandparents live in a pretty remote coastal area where you can hear the waves right from their front porch."
+            },
+            {
+              "label": "B",
+              "context": "A mountain cabin",
+              "prompt": "Describe a secluded valley where you can watch mist roll in from the window.",
+              "answer": "We stayed in a pretty remote mountain area where you could watch the mist roll through the pines right from the balcony."
+            },
+            {
+              "label": "C",
+              "context": "Rural countryside",
+              "prompt": "Describe a quiet countryside home where you can step straight onto hiking trails.",
+              "answer": "They live in a pretty remote area where you can walk straight onto forest trails right from the back gate."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "it's always fascinated me, even though I sometimes feel like I'm not [adj] enough for it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Architecture",
+              "prompt": "Say architecture interests you, even if you doubt your spatial math skills.",
+              "answer": "Architecture has always fascinated me, even though I sometimes feel like I'm not technical enough for it."
+            },
+            {
+              "label": "B",
+              "context": "Classical music composition",
+              "prompt": "Say music theory fascinates you, even if you doubt your ear for pitch.",
+              "answer": "Music theory has always fascinated me, even though I sometimes feel like I'm not musical enough for it."
+            },
+            {
+              "label": "C",
+              "context": "Investigative journalism",
+              "prompt": "Say long-form reporting appeals to you, even if you feel too introverted.",
+              "answer": "Investigative journalism has always fascinated me, even though I sometimes feel like I'm not extroverted enough for it."
+            }
+          ]
+        },
+        {
+          "id": "t12",
+          "target_frame": "if I had a little more free time to sit down and dig into [noun], I think it'd be pretty cool",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Film scoring",
+              "prompt": "Say you'd love to explore how movie soundtracks are composed if your schedule opened up.",
+              "answer": "If I had a little more free time to sit down and dig into film scoring, I think it'd be pretty cool."
+            },
+            {
+              "label": "B",
+              "context": "Behavioral economics",
+              "prompt": "Say you'd enjoy studying decision psychology when you have more breathing room.",
+              "answer": "If I had a little more free time to sit down and dig into behavioral economics, I think it'd be pretty cool."
+            },
+            {
+              "label": "C",
+              "context": "Bookbinding",
+              "prompt": "Say you'd like to learn traditional bookbinding if you had spare weekends.",
+              "answer": "If I had a little more free time to sit down and dig into traditional bookbinding, I think it'd be pretty cool."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I'll never get chance to leave Earth and go in outer space, so movies are closest I'll ever get.",
+          "corrected": "I'll never get the chance to leave Earth and go into outer space, so movies are the closest I'll ever get.",
+          "focus": "get the chance to; go into outer space; the closest (superlative needs 'the')"
+        },
+        {
+          "id": "e2",
+          "flawed": "I can't even imagine how long did it take to produce something like that.",
+          "corrected": "I can't even imagine how long it took to produce something like that.",
+          "focus": "embedded wh-clause uses statement word order: how long it took (not 'did it take')"
+        },
+        {
+          "id": "e3",
+          "flawed": "I often find myself to go back to it whenever I want something good for watching.",
+          "corrected": "I often find myself going back to it whenever I want something good to watch.",
+          "focus": "find myself + V-ing; something good to watch (not 'for watching')"
+        },
+        {
+          "id": "e4",
+          "flawed": "I love the sheer amount of imagination and curiosity that go into sci-fi, what feels so inherently human.",
+          "corrected": "I love the sheer amount of imagination and curiosity that goes into sci-fi, which feels so inherently human.",
+          "focus": "singular head noun 'amount' -> goes; non-defining relative pronoun 'which' (not 'what')"
+        },
+        {
+          "id": "e5",
+          "flawed": "It takes incredible talent to turn those ideas to something visible in screen.",
+          "corrected": "It takes incredible talent to turn those ideas into something visible on screen.",
+          "focus": "turn X into Y; on screen (not 'in screen')"
+        },
+        {
+          "id": "e6",
+          "flawed": "Getting to see space, robots, and wild alien creatures are always a great watch.",
+          "corrected": "Getting to see space, robots, and wild alien creatures is always a great watch.",
+          "focus": "gerund phrase subject 'Getting to see ...' takes singular verb 'is'"
+        },
+        {
+          "id": "e7",
+          "flawed": "It takes a tremendous amount of creativity to build a universe while still tell a genuinely meaningful story.",
+          "corrected": "It takes a tremendous amount of creativity to build a universe while still telling a genuinely meaningful story.",
+          "focus": "while + V-ing (reduced clause)"
+        },
+        {
+          "id": "e8",
+          "flawed": "I've found myself going down a rabbit hole, really trying to wrap my head over concepts like time travel.",
+          "corrected": "I've found myself going down a rabbit hole, really trying to wrap my head around concepts like time travel.",
+          "focus": "wrap my head around (not 'over')"
+        },
+        {
+          "id": "e9",
+          "flawed": "I've never been able to fully conceptualize four dimensions or the sheer scale about the universe.",
+          "corrected": "I've never been able to fully conceptualize four dimensions or the sheer scale of the universe.",
+          "focus": "the sheer scale of (not 'about')"
+        },
+        {
+          "id": "e10",
+          "flawed": "Learning about space really stretch my brain, and I enjoy that challenge.",
+          "corrected": "Learning about space really stretches my brain, and I enjoy that challenge.",
+          "focus": "singular gerund subject 'Learning about space' takes 3rd-person singular 'stretches'"
+        },
+        {
+          "id": "e11",
+          "flawed": "It's prohibitively expensive, so it's practically impossible unless you're aerospace engineer.",
+          "corrected": "It's prohibitively expensive, so it's practically impossible unless you're an aerospace engineer.",
+          "focus": "singular countable profession requires indefinite article 'an'"
+        },
+        {
+          "id": "e12",
+          "flawed": "I don't know whether I'd be completely mesmerizing by space itself or hit on a wave of sadness.",
+          "corrected": "I don't know whether I'd be completely mesmerized by space itself or hit with a wave of sadness.",
+          "focus": "participial adjective 'mesmerized' (feeling) vs. 'mesmerizing'; hit with a wave of"
+        },
+        {
+          "id": "e13",
+          "flawed": "I'm terrible in names, so I'd love to take time to actually learn the names of different galaxies.",
+          "corrected": "I'm terrible with names, so I'd love to take the time to actually learn the names of different galaxies.",
+          "focus": "terrible with names (not 'in'); take the time to + V"
+        },
+        {
+          "id": "e14",
+          "flawed": "We live in a pretty remote area which you can see the Milky Way clearly right from our rooftop.",
+          "corrected": "We live in a pretty remote area where you can see the Milky Way clearly right from our rooftop.",
+          "focus": "relative adverb 'where' (or 'in which') for location, not bare 'which'"
+        },
+        {
+          "id": "e15",
+          "flawed": "If I have a little more free time to sit down and dig into it, I think it'd be pretty cool.",
+          "corrected": "If I had a little more free time to sit down and dig into it, I think it'd be pretty cool.",
+          "focus": "2nd conditional requires past simple 'had' in the if-clause to pair with 'it'd be'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "never get the chance",
+            "leave Earth",
+            "outer space",
+            "closest I'll ever get"
+          ],
+          "answer": "I know I'll never get the chance to leave Earth and go into outer space, so movies are the closest I'll ever get."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "can't even imagine",
+            "how long it took",
+            "produce something like that",
+            "completely mesmerizing"
+          ],
+          "answer": "I can't even imagine how long it took to produce something like that, and it's just completely mesmerizing."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "often find myself",
+            "going back to it",
+            "whenever",
+            "something good to watch"
+          ],
+          "answer": "I often find myself going back to it whenever I want something good to watch."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "sheer amount of imagination and curiosity",
+            "goes into sci-fi",
+            "inherently human",
+            "along with",
+            "turn those ideas into something visible on screen",
+            "CGI and design"
+          ],
+          "answer": "I love the sheer amount of imagination and curiosity that goes into sci-fi, which feels so inherently human, along with the incredible talent it takes to turn those ideas into something visible on screen through CGI and design."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "intriguing to watch",
+            "scenarios",
+            "probably wouldn't ever happen"
+          ],
+          "answer": "I think it's intriguing to watch scenarios that probably wouldn't ever happen."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "either way",
+            "getting to see",
+            "space, robots, and wild alien creatures",
+            "*Avatar*",
+            "great watch"
+          ],
+          "answer": "Either way, getting to see space, robots, and wild alien creatures, especially in something like *Avatar*, is always a great watch."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "catch myself going back",
+            "tremendous amount of imagination and creativity",
+            "build a universe",
+            "while still telling a story",
+            "genuinely meaningful and funny"
+          ],
+          "answer": "I often catch myself going back to those movies because it takes a tremendous amount of imagination and creativity to build a universe with so many different creatures while still telling a story that's genuinely meaningful and funny."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "found myself going down a rabbit hole",
+            "watching videos",
+            "wrap my head around",
+            "time travel, four-dimensional beings, and higher dimensions"
+          ],
+          "answer": "I've actually found myself going down a rabbit hole watching videos about space and stars, really trying to wrap my head around concepts like time travel, four-dimensional beings, and higher dimensions."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "genuinely fascinating",
+            "never been able to",
+            "fully conceptualize",
+            "four dimensions",
+            "sheer scale of the universe"
+          ],
+          "answer": "It's genuinely fascinating because I've never been able to fully conceptualize four dimensions or the sheer scale of the universe."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "learning about space",
+            "stretches my brain",
+            "enjoy that challenge"
+          ],
+          "answer": "Learning about space really stretches my brain, and I enjoy that challenge."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "for one",
+            "prohibitively expensive",
+            "practically impossible",
+            "unless",
+            "aerospace engineer or researcher"
+          ],
+          "answer": "For one, it's prohibitively expensive, so it's practically impossible unless you're an aerospace engineer or researcher."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "whether",
+            "completely mesmerized by space itself",
+            "hit with a wave of sadness",
+            "staring out into all that emptiness and darkness",
+            "looking down at Earth",
+            "warm, nurturing home below"
+          ],
+          "answer": "I don't know whether I'd be completely mesmerized by space itself, or just hit with a wave of sadness staring out into all that emptiness and darkness, then looking down at Earth to see our warm, nurturing home below."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "seeing that contrast",
+            "definitely be something",
+            "though"
+          ],
+          "answer": "Seeing that contrast would definitely be something, though."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "terrible with names",
+            "take the time to",
+            "learn the names of",
+            "different galaxies and famous stars"
+          ],
+          "answer": "I'm terrible with names, so I'd love to take the time to actually learn the names of different galaxies and famous stars."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "stargazing",
+            "back home",
+            "pretty remote area",
+            "see the Milky Way clearly",
+            "right from our rooftop"
+          ],
+          "answer": "Stargazing is actually something I can easily do back home, because we live in a pretty remote area where you can see the Milky Way clearly right from our rooftop."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "always fascinated me",
+            "even though",
+            "feel like",
+            "not smart enough for it"
+          ],
+          "answer": "It's always fascinated me, even though I sometimes feel like I'm not smart enough for it."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "if I had",
+            "a little more free time",
+            "sit down and dig into it",
+            "pretty cool"
+          ],
+          "answer": "If I had a little more free time to sit down and dig into it, I think it'd be pretty cool."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you enjoy films about outer space and stars?",
+          "target_phrases": [
+            "get the chance to leave Earth",
+            "the closest I'll ever get",
+            "of all time",
+            "can't even imagine how long it took",
+            "completely mesmerizing",
+            "find myself going back to it"
+          ],
+          "model_answer": "Definitely, mostly because I know I'll never get the chance to leave Earth and go into outer space, so movies are the closest I'll ever get. My favorite movie of all time is actually *Interstellar*, which is obviously iconic. I particularly love the black hole visuals they rendered for it. I can't even imagine how long it took to produce something like that, and it's just completely mesmerizing. I often find myself going back to it whenever I want something good to watch.",
+          "short_version_20_25s": "Definitely. Since I'll never get the chance to go to outer space myself, movies are the closest I'll get. *Interstellar* is hands down my favorite. The black hole visuals are completely mesmerizing, and I can't even imagine how much work went into rendering them. I keep going back to it.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you like science fiction movies?",
+          "target_phrases": [
+            "sheer amount of imagination and curiosity",
+            "goes into sci-fi",
+            "inherently human",
+            "along with",
+            "turn those ideas into something visible on screen",
+            "either way",
+            "a great watch"
+          ],
+          "model_answer": "Absolutely. I love the sheer amount of imagination and curiosity that goes into sci-fi, which feels so inherently human, along with the incredible talent it takes to turn those ideas into something visible on screen through CGI and design. I think it's intriguing to watch scenarios that probably wouldn't ever happen. Well, or will they? You never know. Either way, getting to see space, robots, and wild alien creatures, especially in something like *Avatar*, is always a great watch.",
+          "short_version_20_25s": "Absolutely. I love the sheer imagination and curiosity behind sci-fi, plus the talent it takes to bring those worlds to life visually. It's intriguing watching scenarios that probably won't happen, or maybe they will, who knows. Either way, movies like *Avatar* with space, robots, and alien creatures never get old.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you like science fiction movies set in space?",
+          "target_phrases": [
+            "catch myself going back to",
+            "tremendous amount of imagination and creativity",
+            "build a universe",
+            "while still telling a story",
+            "genuinely meaningful and funny"
+          ],
+          "model_answer": "Yes, *Guardians of the Galaxy* is one of my favorites. I love Rocket, and I love Groot too. I often catch myself going back to those movies because it takes a tremendous amount of imagination and creativity to build a universe with so many different creatures while still telling a story that's genuinely meaningful and funny.",
+          "short_version_20_25s": "Yes, *Guardians of the Galaxy* is a big favorite of mine. I love Rocket and Groot. I keep going back to those movies because it takes so much creativity to pack a universe with all those creatures while still telling a story that's genuinely meaningful and funny.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Have you ever learned about outer space and stars?",
+          "target_phrases": [
+            "going down a rabbit hole",
+            "wrap my head around",
+            "genuinely fascinating",
+            "fully conceptualize",
+            "sheer scale of the universe",
+            "stretches my brain"
+          ],
+          "model_answer": "Definitely. I've actually found myself going down a rabbit hole watching videos about space and stars, really trying to wrap my head around concepts like time travel, four-dimensional beings, and higher dimensions. It's genuinely fascinating because I've never been able to fully conceptualize four dimensions or the sheer scale of the universe. Learning about space really stretches my brain, and I enjoy that challenge.",
+          "short_version_20_25s": "Definitely. I've gone down plenty of rabbit holes trying to wrap my head around time travel and higher dimensions. I still can't fully conceptualize four dimensions or the sheer scale of the universe, so learning about space feels like a really fun intellectual challenge.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Do you want to go into outer space in the future?",
+          "target_phrases": [
+            "to be honest",
+            "for one",
+            "prohibitively expensive",
+            "practically impossible",
+            "I'm torn",
+            "hit with a wave of sadness",
+            "staring out into all that emptiness",
+            "warm, nurturing home"
+          ],
+          "model_answer": "I don't really know, to be honest. For one, it's prohibitively expensive, so it's practically impossible unless you're an aerospace engineer or researcher. Even if I could, though, I'm torn. I don't know whether I'd be completely mesmerized by space itself, or just hit with a wave of sadness staring out into all that emptiness and darkness, then looking down at Earth to see our warm, nurturing home below. Seeing that contrast would definitely be something, though.",
+          "short_version_20_25s": "I'm honestly torn. For one, it's prohibitively expensive, so it's practically out of the question. Even if I could go, I don't know if I'd be completely awestruck or just disheartened staring into all that cold emptiness while looking down at our warm, nurturing Earth.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "Would you like to know more about space and the stars?",
+          "target_phrases": [
+            "terrible with names",
+            "take the time to",
+            "back home",
+            "pretty remote area",
+            "right from our rooftop",
+            "always fascinated me",
+            "not smart enough for it",
+            "sit down and dig into it"
+          ],
+          "model_answer": "Yes, definitely. I'm terrible with names, so I'd love to take the time to actually learn the names of different galaxies and famous stars. Stargazing is actually something I can easily do back home, because we live in a pretty remote area where you can see the Milky Way clearly right from our rooftop. I'd also love to learn more about astrophysics. It's always fascinated me, even though I sometimes feel like I'm not smart enough for it. If I had a little more free time to sit down and dig into it, I think it'd be pretty cool.",
+          "short_version_20_25s": "Definitely. I'm terrible with names, so I'd love to learn the different galaxies and constellations, especially since we can see the Milky Way right from my rooftop back home. I'd also love to dig into astrophysics when I have more time, even if I joke that I'm not smart enough for it.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { Save } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
 import type { LanguageItem } from '../../types/curriculum';
 import { playCorrect } from '../../utils/soundEngine';
-import { DictateButton } from '../DictateButton';
+import { DictateButton, stopAllDictation } from '../DictateButton';
 
 interface LongTextEditorProps {
   promptId: string;
@@ -195,6 +195,7 @@ export function LongTextEditor({
   );
 
   const handleSave = async () => {
+    stopAllDictation();
     if (!text.trim()) return;
     await upsertPortfolio({
       id: existing?.id ?? `writing:${promptId}`,

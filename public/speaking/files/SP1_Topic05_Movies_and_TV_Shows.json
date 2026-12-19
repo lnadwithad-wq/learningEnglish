@@ -1,0 +1,2423 @@
+{
+  "topic_id": 5,
+  "topic": "Movies, movie theaters and TV shows",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 52,
+    "matching_rounds": 4,
+    "core_sentences": 20,
+    "gap_fill_items_total": 60,
+    "pass1_total_blanks": 85,
+    "pass2_total_blanks": 171,
+    "pass3_total_blanks": 238,
+    "context_transfer_prompts": 36,
+    "error_correction_items": 15,
+    "reconstruction_items": 20,
+    "speaking_questions": 7
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "structure",
+          "phrase": "be as much about [A] as it is about [B]",
+          "meaning": "be equally concerned with one thing as with another"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "get out of the house",
+          "meaning": "leave home for a break or social outing"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "sit through [a few ads]",
+          "meaning": "stay and endure something tedious until it finishes"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "resort to [piracy]",
+          "meaning": "turn to a less desirable option because better ones are unavailable"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "have access to [content]",
+          "meaning": "be able to reach, use, or obtain something"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "legitimate streaming services",
+          "meaning": "official, legal platforms for watching movies and shows online"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "structure",
+          "phrase": "wouldn't mind [paying for a subscription]",
+          "meaning": "be completely willing to do something without complaint"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "structure",
+          "phrase": "if it meant [I could access everything legally]",
+          "meaning": "on the condition that it produced a certain desired outcome"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "from the comfort of [my own room]",
+          "meaning": "while staying relaxed and cozy inside your own space"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "at my own pace",
+          "meaning": "at whatever speed feels right, without rushing"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "dress up",
+          "meaning": "put on nicer or more presentable clothes to go out"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "risk [spending a ridiculous amount of money]",
+          "meaning": "take the chance of losing money or facing a bad outcome"
+        },
+        {
+          "id": "m13",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a welcome exception",
+          "meaning": "a pleasant and refreshing break from a disappointing pattern"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "structure",
+          "phrase": "not even once",
+          "meaning": "never at all, used to emphasize zero occurrences"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "at the time",
+          "meaning": "during that particular period in the past"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "on top of that",
+          "meaning": "in addition to everything already mentioned"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a pretty remote area",
+          "meaning": "an isolated place far from major cities or facilities"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "not have much in the way of [entertainment]",
+          "meaning": "have very little of a particular category or type of thing"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "apart from [a TV]",
+          "meaning": "except for; aside from"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "structure",
+          "phrase": "let alone [a movie theater nearby]",
+          "meaning": "used after a negative statement to show something else is even less likely"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be absolutely obsessed with [something]",
+          "meaning": "be completely fascinated by and unable to stop thinking about something"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "looking back",
+          "meaning": "reflecting on the past from your current perspective"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "come over",
+          "meaning": "visit someone's home casually"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be almost positive [that...]",
+          "meaning": "feel nearly certain that something is true"
+        },
+        {
+          "id": "m25",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "pirated copies",
+          "meaning": "illegally copied or downloaded versions of movies or media"
+        },
+        {
+          "id": "m26",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "not even begin to compare to [something]",
+          "meaning": "be vastly inferior to or nowhere near the level of something else"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "cutting-edge animation",
+          "meaning": "the most advanced, state-of-the-art animated visuals available"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "seriously top-notch",
+          "meaning": "genuinely first-rate and of very high quality"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "kudos to [whoever wrote those movies]",
+          "meaning": "praise and credit given to someone for an achievement"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "hold up remarkably well",
+          "meaning": "remain impressive, funny, or effective even after a long time"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "even after all these years",
+          "meaning": "still true despite a very long time having passed"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "make [something] available for free",
+          "meaning": "release or offer something so anyone can use it at no cost"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "go through a phase",
+          "meaning": "experience a temporary period of strong interest or behavior"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "have [someone] hooked",
+          "meaning": "keep someone completely captivated and eager for more"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "go down a rabbit hole",
+          "meaning": "get drawn deeper and deeper into researching or exploring something"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "look up [the author]",
+          "meaning": "search for information about a person or topic"
+        },
+        {
+          "id": "m37",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "end up [reading the original novel]",
+          "meaning": "eventually do or arrive at something, often unplanned"
+        },
+        {
+          "id": "m38",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "hands down",
+          "meaning": "easily and without any doubt or close competition"
+        },
+        {
+          "id": "m39",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "top [something]",
+          "meaning": "be better than or surpass a previous favorite"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "the sheer amount of [thought and effort]",
+          "meaning": "an astonishingly large degree or quantity of something"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "go into [the science behind it]",
+          "meaning": "be invested or put into creating or building something"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "get [someone] interested in [astrophysics]",
+          "meaning": "spark someone's curiosity or enthusiasm for a subject"
+        },
+        {
+          "id": "m43",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "in the first place",
+          "meaning": "originally; as the initial reason something began"
+        },
+        {
+          "id": "m44",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "be emotionally invested in [fictional characters]",
+          "meaning": "care deeply about what happens to someone or something"
+        },
+        {
+          "id": "m45",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "contribute to [published scientific research]",
+          "meaning": "add meaningful work or findings toward a larger effort"
+        },
+        {
+          "id": "m46",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "introduce [someone] to [concepts]",
+          "meaning": "make someone aware of a new idea or topic for the first time"
+        },
+        {
+          "id": "m47",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "be enough to give [someone] goosebumps",
+          "meaning": "be so moving or powerful that it sends a chill down your spine"
+        },
+        {
+          "id": "m48",
+          "round": 4,
+          "type": "structure",
+          "phrase": "something as ordinary as [a cornfield]",
+          "meaning": "an everyday, unremarkable example used to highlight a striking effect"
+        },
+        {
+          "id": "m49",
+          "round": 4,
+          "type": "structure",
+          "phrase": "you can tell [how much effort went into it]",
+          "meaning": "it is immediately obvious from the finished result"
+        },
+        {
+          "id": "m50",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "watch [something] over and over again",
+          "meaning": "rewatch something repeatedly without losing interest"
+        },
+        {
+          "id": "m51",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "without ever getting tired of [it]",
+          "meaning": "without losing enthusiasm or becoming bored over time"
+        },
+        {
+          "id": "m52",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "leave a lasting impression on [someone]",
+          "meaning": "make a deep, memorable impact that stays with you"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "Going to the movies is ___ much ___ getting out ___ the house and having fun with friends ___ it is ___ the movie itself.",
+          "cues": [],
+          "answers": [
+            "as",
+            "about",
+            "of",
+            "as",
+            "about"
+          ],
+          "full_sentence": "Going to the movies is as much about getting out of the house and having fun with friends as it is about the movie itself.",
+          "note": "as much about A as it is about B | get out of"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "___ home, people can stream pretty much anything ___ sitting ___ ___ few ads.",
+          "cues": [],
+          "answers": [
+            "At",
+            "by",
+            "through",
+            "a"
+          ],
+          "full_sentence": "At home, people can stream pretty much anything by sitting through a few ads.",
+          "note": "At home | by + V-ing | sit through | a few"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "Sometimes people resort ___ piracy simply because they don't have access ___ ___ content ___ legitimate streaming services.",
+          "cues": [],
+          "answers": [
+            "to",
+            "to",
+            "the",
+            "through"
+          ],
+          "full_sentence": "Sometimes people resort to piracy simply because they don't have access to the content through legitimate streaming services.",
+          "note": "resort to | access to | through legitimate streaming services"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I genuinely wouldn't mind ___ ___ a subscription ___ it ___ I could access everything legally.",
+          "cues": [],
+          "answers": [
+            "paying",
+            "for",
+            "if",
+            "meant"
+          ],
+          "full_sentence": "I genuinely wouldn't mind paying for a subscription if it meant I could access everything legally.",
+          "note": "wouldn't mind + V-ing | pay for | if it meant (2nd conditional)"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Personally, I love ___ movies ___ ___ comfort ___ my own room.",
+          "cues": [],
+          "answers": [
+            "watching",
+            "from",
+            "the",
+            "of"
+          ],
+          "full_sentence": "Personally, I love watching movies from the comfort of my own room.",
+          "note": "love + V-ing | from the comfort of"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "I can watch ___ my own pace, ___ I want, ___ having ___ dress ___ or go anywhere.",
+          "cues": [],
+          "answers": [
+            "at",
+            "whenever",
+            "without",
+            "to",
+            "up"
+          ],
+          "full_sentence": "I can watch at my own pace, whenever I want, without having to dress up or go anywhere.",
+          "note": "at my own pace | without + V-ing | have to | dress up"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Plus, I don't have to risk ___ a ridiculous amount ___ money ___ ___ terrible movie.",
+          "cues": [],
+          "answers": [
+            "spending",
+            "of",
+            "on",
+            "a"
+          ],
+          "full_sentence": "Plus, I don't have to risk spending a ridiculous amount of money on a terrible movie.",
+          "note": "risk + V-ing | amount of | spend money on"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "The city I grew ___ ___ wasn't particularly developed ___ the time, and ___ top ___ that, I lived in a pretty remote area.",
+          "cues": [],
+          "answers": [
+            "up",
+            "in",
+            "at",
+            "on",
+            "of"
+          ],
+          "full_sentence": "The city I grew up in wasn't particularly developed at the time, and on top of that, I lived in a pretty remote area.",
+          "note": "grew up in (keep trailing 'in') | at the time | on top of that"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "We didn't have ___ ___ the way ___ entertainment apart ___ a TV, let alone a movie theater nearby.",
+          "cues": [],
+          "answers": [
+            "much",
+            "in",
+            "of",
+            "from"
+          ],
+          "full_sentence": "We didn't have much in the way of entertainment apart from a TV, let alone a movie theater nearby.",
+          "note": "much (uncountable) | in the way of | apart from"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "Looking ___, I don't know ___ they were genuinely my favorites or ___ I just didn't have access ___ much else.",
+          "cues": [],
+          "answers": [
+            "back",
+            "if",
+            "if",
+            "to"
+          ],
+          "full_sentence": "Looking back, I don't know if they were genuinely my favorites or if I just didn't have access to much else.",
+          "note": "looking back | don't know if... or if... | access to"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "But I remember ___ them ___ my cousin's laptop ___ she came ___.",
+          "cues": [],
+          "answers": [
+            "watching",
+            "on",
+            "whenever",
+            "over"
+          ],
+          "full_sentence": "But I remember watching them on my cousin's laptop whenever she came over.",
+          "note": "remember + V-ing (past memory) | on a laptop | come over"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "Visually, they don't even begin ___ compare ___ ___ cutting-edge animation we have today, ___ the writing was seriously top-notch.",
+          "cues": [],
+          "answers": [
+            "to",
+            "to",
+            "the",
+            "but"
+          ],
+          "full_sentence": "Visually, they don't even begin to compare to the cutting-edge animation we have today, but the writing was seriously top-notch.",
+          "note": "begin to + V | compare to | the cutting-edge animation"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "Kudos ___ ___ wrote those movies, because the humor still holds ___ remarkably well, even ___ all these years.",
+          "cues": [],
+          "answers": [
+            "to",
+            "whoever",
+            "up",
+            "after"
+          ],
+          "full_sentence": "Kudos to whoever wrote those movies, because the humor still holds up remarkably well, even after all these years.",
+          "note": "kudos to whoever (subject of 'wrote') | hold up | even after"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "I went ___ a phase ___ I was absolutely obsessed ___ this Chinese drama ___ Pursuit of Jade.",
+          "cues": [],
+          "answers": [
+            "through",
+            "where",
+            "with",
+            "called"
+          ],
+          "full_sentence": "I went through a phase where I was absolutely obsessed with this Chinese drama called Pursuit of Jade.",
+          "note": "go through a phase where | obsessed with | called"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "The cinematography, the aesthetics, the acting, the storyline, everything ___ it ___ ___ hooked.",
+          "cues": [],
+          "answers": [
+            "about",
+            "had",
+            "me"
+          ],
+          "full_sentence": "The cinematography, the aesthetics, the acting, the storyline, everything about it had me hooked.",
+          "note": "everything about it | have someone hooked"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "I went ___ a rabbit hole, looked ___ the author, and ended ___ ___ the original novel.",
+          "cues": [],
+          "answers": [
+            "down",
+            "up",
+            "up",
+            "reading"
+          ],
+          "full_sentence": "I went down a rabbit hole, looked up the author, and ended up reading the original novel.",
+          "note": "go down a rabbit hole | look up | end up + V-ing"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "___ I particularly love ___ it is the sheer amount of thought and effort ___ went ___ the science behind it, especially the depiction ___ the black hole.",
+          "cues": [],
+          "answers": [
+            "What",
+            "about",
+            "that",
+            "into",
+            "of"
+          ],
+          "full_sentence": "What I particularly love about it is the sheer amount of thought and effort that went into the science behind it, especially the depiction of the black hole.",
+          "note": "What I love about | that went into | depiction of"
+        },
+        {
+          "id": "g18",
+          "sentence_id": "s18",
+          "prompt": "It was ___ got me interested ___ astrophysics ___ ___ first place.",
+          "cues": [],
+          "answers": [
+            "what",
+            "in",
+            "in",
+            "the"
+          ],
+          "full_sentence": "It was what got me interested in astrophysics in the first place.",
+          "note": "what got me interested in | in the first place"
+        },
+        {
+          "id": "g19",
+          "sentence_id": "s19",
+          "prompt": "It's one ___ those movies I could see ___ ___ over and over again ___ ever getting tired ___ it.",
+          "cues": [],
+          "answers": [
+            "of",
+            "myself",
+            "watching",
+            "without",
+            "of"
+          ],
+          "full_sentence": "It's one of those movies I could see myself watching over and over again without ever getting tired of it.",
+          "note": "one of those + plural | see myself + V-ing | without + V-ing | tired of"
+        },
+        {
+          "id": "g20",
+          "sentence_id": "s20",
+          "prompt": "Very ___ movies have left ___ lasting ___ impression ___ me ___ Interstellar did.",
+          "cues": [],
+          "answers": [
+            "few",
+            "as",
+            "an",
+            "on",
+            "as"
+          ],
+          "full_sentence": "Very few movies have left as lasting an impression on me as Interstellar did.",
+          "note": "very few + plural | as + adj + a/an + noun + as | impression on"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "Going to the movies is ___ ___ ___ ___ out ___ the house and having ___ with friends ___ it is ___ the movie ___.",
+          "cues": [
+            "conj.",
+            "equally",
+            "prep.",
+            "leaving (V-ing)",
+            "prep.",
+            "enjoyment",
+            "conj.",
+            "prep.",
+            "emphatic pronoun"
+          ],
+          "answers": [
+            "as",
+            "much",
+            "about",
+            "getting",
+            "of",
+            "fun",
+            "as",
+            "about",
+            "itself"
+          ],
+          "full_sentence": "Going to the movies is as much about getting out of the house and having fun with friends as it is about the movie itself."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "___ home, people can ___ ___ much anything ___ ___ ___ ___ few ___.",
+          "cues": [
+            "prep.",
+            "watch online",
+            "nearly/almost",
+            "prep.",
+            "enduring (V-ing)",
+            "particle",
+            "article",
+            "commercials"
+          ],
+          "answers": [
+            "At",
+            "stream",
+            "pretty",
+            "by",
+            "sitting",
+            "through",
+            "a",
+            "ads"
+          ],
+          "full_sentence": "At home, people can stream pretty much anything by sitting through a few ads."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "Sometimes people ___ ___ ___ simply because they don't have ___ ___ ___ content ___ ___ ___ services.",
+          "cues": [
+            "turn reluctantly",
+            "prep.",
+            "illegal downloading",
+            "availability",
+            "prep.",
+            "article",
+            "prep.",
+            "legal/official",
+            "online video"
+          ],
+          "answers": [
+            "resort",
+            "to",
+            "piracy",
+            "access",
+            "to",
+            "the",
+            "through",
+            "legitimate",
+            "streaming"
+          ],
+          "full_sentence": "Sometimes people resort to piracy simply because they don't have access to the content through legitimate streaming services."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I ___ wouldn't ___ ___ ___ a ___ ___ it ___ I could ___ everything ___.",
+          "cues": [
+            "truly",
+            "object to",
+            "giving money (V-ing)",
+            "prep.",
+            "monthly plan",
+            "conj.",
+            "implied (past)",
+            "reach/use",
+            "by law"
+          ],
+          "answers": [
+            "genuinely",
+            "mind",
+            "paying",
+            "for",
+            "subscription",
+            "if",
+            "meant",
+            "access",
+            "legally"
+          ],
+          "full_sentence": "I genuinely wouldn't mind paying for a subscription if it meant I could access everything legally."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "___, I love ___ movies ___ ___ ___ ___ my ___ room.",
+          "cues": [
+            "for my part",
+            "viewing (V-ing)",
+            "prep.",
+            "article",
+            "cozy ease",
+            "prep.",
+            "personal"
+          ],
+          "answers": [
+            "Personally",
+            "watching",
+            "from",
+            "the",
+            "comfort",
+            "of",
+            "own"
+          ],
+          "full_sentence": "Personally, I love watching movies from the comfort of my own room."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "I can watch ___ my own ___, ___ I want, ___ having ___ ___ ___ or go ___.",
+          "cues": [
+            "prep.",
+            "speed",
+            "at any time",
+            "prep.",
+            "infinitive",
+            "wear nice clothes",
+            "particle",
+            "any place"
+          ],
+          "answers": [
+            "at",
+            "pace",
+            "whenever",
+            "without",
+            "to",
+            "dress",
+            "up",
+            "anywhere"
+          ],
+          "full_sentence": "I can watch at my own pace, whenever I want, without having to dress up or go anywhere."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "Plus, I don't have to ___ ___ a ___ ___ ___ money ___ ___ ___ movie.",
+          "cues": [
+            "take a chance",
+            "paying out (V-ing)",
+            "absurd",
+            "quantity",
+            "prep.",
+            "prep.",
+            "article",
+            "awful"
+          ],
+          "answers": [
+            "risk",
+            "spending",
+            "ridiculous",
+            "amount",
+            "of",
+            "on",
+            "a",
+            "terrible"
+          ],
+          "full_sentence": "Plus, I don't have to risk spending a ridiculous amount of money on a terrible movie."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "The city I ___ ___ ___ wasn't ___ ___ ___ the time, and ___ ___ ___ that, I lived in a pretty ___ area.",
+          "cues": [
+            "was raised",
+            "particle",
+            "prep.",
+            "especially",
+            "modernized",
+            "prep.",
+            "prep.",
+            "addition idiom",
+            "prep.",
+            "isolated/far"
+          ],
+          "answers": [
+            "grew",
+            "up",
+            "in",
+            "particularly",
+            "developed",
+            "at",
+            "on",
+            "top",
+            "of",
+            "remote"
+          ],
+          "full_sentence": "The city I grew up in wasn't particularly developed at the time, and on top of that, I lived in a pretty remote area."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "We didn't have ___ ___ the ___ ___ ___ ___ ___ a TV, ___ ___ a movie theater nearby.",
+          "cues": [
+            "uncountable qty",
+            "prep.",
+            "category idiom",
+            "prep.",
+            "fun/amusement",
+            "aside",
+            "prep.",
+            "even less likely (1)",
+            "even less likely (2)"
+          ],
+          "answers": [
+            "much",
+            "in",
+            "way",
+            "of",
+            "entertainment",
+            "apart",
+            "from",
+            "let",
+            "alone"
+          ],
+          "full_sentence": "We didn't have much in the way of entertainment apart from a TV, let alone a movie theater nearby."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ ___, I don't know ___ they were ___ my ___ or ___ I just didn't have ___ ___ much ___.",
+          "cues": [
+            "reflecting",
+            "particle",
+            "conj.",
+            "truly",
+            "top picks",
+            "conj.",
+            "availability",
+            "prep.",
+            "other"
+          ],
+          "answers": [
+            "Looking",
+            "back",
+            "if",
+            "genuinely",
+            "favorites",
+            "if",
+            "access",
+            "to",
+            "else"
+          ],
+          "full_sentence": "Looking back, I don't know if they were genuinely my favorites or if I just didn't have access to much else."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "But I ___ ___ them ___ my cousin's ___ ___ she ___ ___.",
+          "cues": [
+            "recall",
+            "viewing (V-ing)",
+            "prep.",
+            "portable computer",
+            "every time",
+            "visited (verb)",
+            "particle"
+          ],
+          "answers": [
+            "remember",
+            "watching",
+            "on",
+            "laptop",
+            "whenever",
+            "came",
+            "over"
+          ],
+          "full_sentence": "But I remember watching them on my cousin's laptop whenever she came over."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "___, they don't even ___ ___ ___ ___ ___ ___ animation we have today, ___ the writing was ___ ___.",
+          "cues": [
+            "in terms of looks",
+            "start",
+            "infinitive",
+            "measure up",
+            "prep.",
+            "article",
+            "state-of-the-art",
+            "conj.",
+            "genuinely",
+            "first-rate"
+          ],
+          "answers": [
+            "Visually",
+            "begin",
+            "to",
+            "compare",
+            "to",
+            "the",
+            "cutting-edge",
+            "but",
+            "seriously",
+            "top-notch"
+          ],
+          "full_sentence": "Visually, they don't even begin to compare to the cutting-edge animation we have today, but the writing was seriously top-notch."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "___ ___ ___ wrote those movies, because the ___ still ___ ___ ___ well, even ___ all these years.",
+          "cues": [
+            "praise/credit",
+            "prep.",
+            "any person who",
+            "comedy/wit",
+            "stays strong",
+            "particle",
+            "impressively",
+            "prep."
+          ],
+          "answers": [
+            "Kudos",
+            "to",
+            "whoever",
+            "humor",
+            "holds",
+            "up",
+            "remarkably",
+            "after"
+          ],
+          "full_sentence": "Kudos to whoever wrote those movies, because the humor still holds up remarkably well, even after all these years."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "I went ___ a ___ ___ I was ___ ___ ___ this Chinese ___ ___ Pursuit of Jade.",
+          "cues": [
+            "prep.",
+            "temporary period",
+            "rel. adverb",
+            "completely",
+            "fixated",
+            "prep.",
+            "TV series genre",
+            "titled"
+          ],
+          "answers": [
+            "through",
+            "phase",
+            "where",
+            "absolutely",
+            "obsessed",
+            "with",
+            "drama",
+            "called"
+          ],
+          "full_sentence": "I went through a phase where I was absolutely obsessed with this Chinese drama called Pursuit of Jade."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "The ___, the ___, the acting, the ___, everything ___ it ___ ___ ___.",
+          "cues": [
+            "camera/film craft",
+            "visual beauty",
+            "plot",
+            "prep.",
+            "kept (past)",
+            "pronoun",
+            "captivated"
+          ],
+          "answers": [
+            "cinematography",
+            "aesthetics",
+            "storyline",
+            "about",
+            "had",
+            "me",
+            "hooked"
+          ],
+          "full_sentence": "The cinematography, the aesthetics, the acting, the storyline, everything about it had me hooked."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "I went ___ a ___ ___, ___ ___ the author, and ___ ___ ___ the ___ novel.",
+          "cues": [
+            "prep.",
+            "deep dive (1)",
+            "deep dive (2)",
+            "searched",
+            "particle",
+            "eventually",
+            "particle",
+            "V-ing",
+            "first/source"
+          ],
+          "answers": [
+            "down",
+            "rabbit",
+            "hole",
+            "looked",
+            "up",
+            "ended",
+            "up",
+            "reading",
+            "original"
+          ],
+          "full_sentence": "I went down a rabbit hole, looked up the author, and ended up reading the original novel."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "___ I ___ love ___ it is the ___ ___ of thought and ___ ___ went ___ the science behind it, especially the ___ ___ the black hole.",
+          "cues": [
+            "rel. pronoun",
+            "especially",
+            "prep.",
+            "astonishing",
+            "quantity",
+            "hard work",
+            "rel. pronoun",
+            "prep.",
+            "portrayal",
+            "prep."
+          ],
+          "answers": [
+            "What",
+            "particularly",
+            "about",
+            "sheer",
+            "amount",
+            "effort",
+            "that",
+            "into",
+            "depiction",
+            "of"
+          ],
+          "full_sentence": "What I particularly love about it is the sheer amount of thought and effort that went into the science behind it, especially the depiction of the black hole."
+        },
+        {
+          "id": "c18",
+          "sentence_id": "s18",
+          "prompt": "It was ___ ___ me ___ ___ ___ ___ ___ ___ place.",
+          "cues": [
+            "rel. pronoun",
+            "sparked",
+            "curious/keen",
+            "prep.",
+            "space physics",
+            "prep.",
+            "article",
+            "initial"
+          ],
+          "answers": [
+            "what",
+            "got",
+            "interested",
+            "in",
+            "astrophysics",
+            "in",
+            "the",
+            "first"
+          ],
+          "full_sentence": "It was what got me interested in astrophysics in the first place."
+        },
+        {
+          "id": "c19",
+          "sentence_id": "s19",
+          "prompt": "It's one ___ those movies I could ___ ___ ___ ___ and ___ again ___ ever getting ___ ___ it.",
+          "cues": [
+            "prep.",
+            "imagine",
+            "reflexive",
+            "viewing (V-ing)",
+            "repeatedly (1)",
+            "repeatedly (2)",
+            "prep.",
+            "bored",
+            "prep."
+          ],
+          "answers": [
+            "of",
+            "see",
+            "myself",
+            "watching",
+            "over",
+            "over",
+            "without",
+            "tired",
+            "of"
+          ],
+          "full_sentence": "It's one of those movies I could see myself watching over and over again without ever getting tired of it."
+        },
+        {
+          "id": "c20",
+          "sentence_id": "s20",
+          "prompt": "Very ___ movies have ___ ___ ___ ___ ___ ___ me ___ Interstellar ___.",
+          "cues": [
+            "hardly any",
+            "created (past part.)",
+            "conj.",
+            "enduring",
+            "article",
+            "impact/mark",
+            "prep.",
+            "conj.",
+            "auxiliary"
+          ],
+          "answers": [
+            "few",
+            "left",
+            "as",
+            "lasting",
+            "an",
+            "impression",
+            "on",
+            "as",
+            "did"
+          ],
+          "full_sentence": "Very few movies have left as lasting an impression on me as Interstellar did."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "Going to the movies is ___ ___ ___ ___ ___ ___ the house and ___ ___ ___ friends ___ ___ ___ ___ the movie ___.",
+          "cues": [],
+          "answers": [
+            "as",
+            "much",
+            "about",
+            "getting",
+            "out",
+            "of",
+            "having",
+            "fun",
+            "with",
+            "as",
+            "it",
+            "is",
+            "about",
+            "itself"
+          ],
+          "full_sentence": "Going to the movies is as much about getting out of the house and having fun with friends as it is about the movie itself."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ home, people can ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "At",
+            "stream",
+            "pretty",
+            "much",
+            "anything",
+            "by",
+            "sitting",
+            "through",
+            "a",
+            "few",
+            "ads"
+          ],
+          "full_sentence": "At home, people can stream pretty much anything by sitting through a few ads."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "Sometimes people ___ ___ ___ ___ because they don't ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "resort",
+            "to",
+            "piracy",
+            "simply",
+            "have",
+            "access",
+            "to",
+            "the",
+            "content",
+            "through",
+            "legitimate",
+            "streaming",
+            "services"
+          ],
+          "full_sentence": "Sometimes people resort to piracy simply because they don't have access to the content through legitimate streaming services."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I ___ ___ ___ ___ ___ a ___ ___ ___ ___ I could ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "genuinely",
+            "wouldn't",
+            "mind",
+            "paying",
+            "for",
+            "subscription",
+            "if",
+            "it",
+            "meant",
+            "access",
+            "everything",
+            "legally"
+          ],
+          "full_sentence": "I genuinely wouldn't mind paying for a subscription if it meant I could access everything legally."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___, I ___ ___ movies ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Personally",
+            "love",
+            "watching",
+            "from",
+            "the",
+            "comfort",
+            "of",
+            "my",
+            "own",
+            "room"
+          ],
+          "full_sentence": "Personally, I love watching movies from the comfort of my own room."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "I can watch ___ ___ ___ ___, ___ I want, ___ ___ ___ ___ ___ or ___ ___.",
+          "cues": [],
+          "answers": [
+            "at",
+            "my",
+            "own",
+            "pace",
+            "whenever",
+            "without",
+            "having",
+            "to",
+            "dress",
+            "up",
+            "go",
+            "anywhere"
+          ],
+          "full_sentence": "I can watch at my own pace, whenever I want, without having to dress up or go anywhere."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___, I don't have to ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ movie.",
+          "cues": [],
+          "answers": [
+            "Plus",
+            "risk",
+            "spending",
+            "a",
+            "ridiculous",
+            "amount",
+            "of",
+            "money",
+            "on",
+            "a",
+            "terrible"
+          ],
+          "full_sentence": "Plus, I don't have to risk spending a ridiculous amount of money on a terrible movie."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "The city I ___ ___ ___ wasn't ___ ___ ___ ___ ___, and ___ ___ ___ ___, I lived in a ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "grew",
+            "up",
+            "in",
+            "particularly",
+            "developed",
+            "at",
+            "the",
+            "time",
+            "on",
+            "top",
+            "of",
+            "that",
+            "pretty",
+            "remote",
+            "area"
+          ],
+          "full_sentence": "The city I grew up in wasn't particularly developed at the time, and on top of that, I lived in a pretty remote area."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "We didn't have ___ ___ ___ ___ ___ ___ ___ ___ a TV, ___ ___ a ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "much",
+            "in",
+            "the",
+            "way",
+            "of",
+            "entertainment",
+            "apart",
+            "from",
+            "let",
+            "alone",
+            "movie",
+            "theater",
+            "nearby"
+          ],
+          "full_sentence": "We didn't have much in the way of entertainment apart from a TV, let alone a movie theater nearby."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___, I don't know ___ they were ___ my ___ ___ ___ I just didn't ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Looking",
+            "back",
+            "if",
+            "genuinely",
+            "favorites",
+            "or",
+            "if",
+            "have",
+            "access",
+            "to",
+            "much",
+            "else"
+          ],
+          "full_sentence": "Looking back, I don't know if they were genuinely my favorites or if I just didn't have access to much else."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "But I ___ ___ ___ ___ my ___ ___ ___ she ___ ___.",
+          "cues": [],
+          "answers": [
+            "remember",
+            "watching",
+            "them",
+            "on",
+            "cousin's",
+            "laptop",
+            "whenever",
+            "came",
+            "over"
+          ],
+          "full_sentence": "But I remember watching them on my cousin's laptop whenever she came over."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "___, they don't ___ ___ ___ ___ ___ ___ ___ ___ we have today, ___ the ___ was ___ ___.",
+          "cues": [],
+          "answers": [
+            "Visually",
+            "even",
+            "begin",
+            "to",
+            "compare",
+            "to",
+            "the",
+            "cutting-edge",
+            "animation",
+            "but",
+            "writing",
+            "seriously",
+            "top-notch"
+          ],
+          "full_sentence": "Visually, they don't even begin to compare to the cutting-edge animation we have today, but the writing was seriously top-notch."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "___ ___ ___ ___ those movies, because the ___ ___ ___ ___ ___ ___, ___ ___ all these years.",
+          "cues": [],
+          "answers": [
+            "Kudos",
+            "to",
+            "whoever",
+            "wrote",
+            "humor",
+            "still",
+            "holds",
+            "up",
+            "remarkably",
+            "well",
+            "even",
+            "after"
+          ],
+          "full_sentence": "Kudos to whoever wrote those movies, because the humor still holds up remarkably well, even after all these years."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "I ___ ___ a ___ ___ I was ___ ___ ___ this Chinese ___ ___ Pursuit of Jade.",
+          "cues": [],
+          "answers": [
+            "went",
+            "through",
+            "phase",
+            "where",
+            "absolutely",
+            "obsessed",
+            "with",
+            "drama",
+            "called"
+          ],
+          "full_sentence": "I went through a phase where I was absolutely obsessed with this Chinese drama called Pursuit of Jade."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "The ___, the ___, the ___, the ___, ___ ___ it ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "cinematography",
+            "aesthetics",
+            "acting",
+            "storyline",
+            "everything",
+            "about",
+            "had",
+            "me",
+            "hooked"
+          ],
+          "full_sentence": "The cinematography, the aesthetics, the acting, the storyline, everything about it had me hooked."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "I ___ ___ a ___ ___, ___ ___ the ___, and ___ ___ ___ the ___ ___.",
+          "cues": [],
+          "answers": [
+            "went",
+            "down",
+            "rabbit",
+            "hole",
+            "looked",
+            "up",
+            "author",
+            "ended",
+            "up",
+            "reading",
+            "original",
+            "novel"
+          ],
+          "full_sentence": "I went down a rabbit hole, looked up the author, and ended up reading the original novel."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "___ I ___ ___ ___ it is the ___ ___ ___ ___ and ___ ___ ___ ___ the science ___ it, especially the ___ ___ the black hole.",
+          "cues": [],
+          "answers": [
+            "What",
+            "particularly",
+            "love",
+            "about",
+            "sheer",
+            "amount",
+            "of",
+            "thought",
+            "effort",
+            "that",
+            "went",
+            "into",
+            "behind",
+            "depiction",
+            "of"
+          ],
+          "full_sentence": "What I particularly love about it is the sheer amount of thought and effort that went into the science behind it, especially the depiction of the black hole."
+        },
+        {
+          "id": "x18",
+          "sentence_id": "s18",
+          "prompt": "It was ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "what",
+            "got",
+            "me",
+            "interested",
+            "in",
+            "astrophysics",
+            "in",
+            "the",
+            "first",
+            "place"
+          ],
+          "full_sentence": "It was what got me interested in astrophysics in the first place."
+        },
+        {
+          "id": "x19",
+          "sentence_id": "s19",
+          "prompt": "It's ___ ___ those movies I could ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "one",
+            "of",
+            "see",
+            "myself",
+            "watching",
+            "over",
+            "and",
+            "over",
+            "again",
+            "without",
+            "ever",
+            "getting",
+            "tired",
+            "of"
+          ],
+          "full_sentence": "It's one of those movies I could see myself watching over and over again without ever getting tired of it."
+        },
+        {
+          "id": "x20",
+          "sentence_id": "s20",
+          "prompt": "___ ___ movies ___ ___ ___ ___ ___ ___ ___ ___ ___ Interstellar ___.",
+          "cues": [],
+          "answers": [
+            "Very",
+            "few",
+            "have",
+            "left",
+            "as",
+            "lasting",
+            "an",
+            "impression",
+            "on",
+            "me",
+            "as",
+            "did"
+          ],
+          "full_sentence": "Very few movies have left as lasting an impression on me as Interstellar did."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "be as much about [A] as it is about [B]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Studying at a coffee shop",
+              "prompt": "Say going to a cafe to work is equally about changing your environment and getting coffee.",
+              "answer": "Working at a coffee shop is as much about getting a change of scenery as it is about the coffee itself."
+            },
+            {
+              "label": "B",
+              "context": "Cooking dinner with friends",
+              "prompt": "Say hosting a dinner is equally about catching up and eating good food.",
+              "answer": "Cooking dinner with friends is as much about catching up and unwinding as it is about the actual food."
+            },
+            {
+              "label": "C",
+              "context": "Traveling solo",
+              "prompt": "Say solo travel is equally about enjoying your own company and seeing new places.",
+              "answer": "Traveling solo is as much about enjoying your own company as it is about ticking off famous landmarks."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "wouldn't mind [V-ing] if it meant [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "An ad-free music app",
+              "prompt": "Say you'd happily pay a monthly fee to avoid annoying interruptions.",
+              "answer": "I genuinely wouldn't mind paying a small monthly fee if it meant I never had to sit through another ad."
+            },
+            {
+              "label": "B",
+              "context": "A quieter apartment",
+              "prompt": "Say you'd accept a slightly longer commute for real peace and quiet at home.",
+              "answer": "I wouldn't mind commuting an extra fifteen minutes if it meant I could live on a genuinely quiet street."
+            },
+            {
+              "label": "C",
+              "context": "Waking up early",
+              "prompt": "Say you'd be fine getting up earlier to have an unhurried morning.",
+              "answer": "I wouldn't mind waking up an hour earlier if it meant I could ease into my day without rushing."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "from the comfort of [noun] + at my own pace",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Taking an online course",
+              "prompt": "Say you like learning online because you can stay home and pause whenever you need.",
+              "answer": "I love taking online courses from the comfort of my own desk because I can move through the lessons at my own pace."
+            },
+            {
+              "label": "B",
+              "context": "Shopping for books",
+              "prompt": "Say browsing online lets you compare reviews comfortably without feeling rushed.",
+              "answer": "Browsing for books from the comfort of my room lets me read reviews and choose at my own pace."
+            },
+            {
+              "label": "C",
+              "context": "Working out at home",
+              "prompt": "Say home workouts appeal to you because there's no commute or pressure.",
+              "answer": "Working out from the comfort of my own apartment means I can exercise at my own pace without waiting for equipment."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "not have much in the way of [noun] apart from [noun], let alone [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A small coastal town",
+              "prompt": "Say a quiet town had almost no nightlife besides a few cafes, and definitely no late-night clubs.",
+              "answer": "The town didn't have much in the way of nightlife apart from a few quiet cafes, let alone a proper music venue."
+            },
+            {
+              "label": "B",
+              "context": "A first minimalist apartment",
+              "prompt": "Say when you first moved in, you only had a mattress and a desk, not even a couch.",
+              "answer": "When I first moved in, I didn't have much in the way of furniture apart from a bed and a desk, let alone a dining table."
+            },
+            {
+              "label": "C",
+              "context": "A tiny school library",
+              "prompt": "Say your old school library had few English books beyond basic textbooks, and certainly no modern fiction.",
+              "answer": "Our school library didn't have much in the way of English reading material apart from old textbooks, let alone contemporary novels."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "on top of that + in a pretty [adj] [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A stressful exam week",
+              "prompt": "Say you had three deadlines and, additionally, you were dealing with a bad cold.",
+              "answer": "I had three major deadlines that week, and on top of that, I was trying to study in a pretty noisy dorm."
+            },
+            {
+              "label": "B",
+              "context": "A hotel stay",
+              "prompt": "Say the room was overpriced and also located in an inconvenient neighborhood.",
+              "answer": "The hotel was way overpriced for what it offered, and on top of that, it was in a pretty inconvenient part of town."
+            },
+            {
+              "label": "C",
+              "context": "A long road trip",
+              "prompt": "Say the traffic was awful and, moreover, you were driving in heavy rain.",
+              "answer": "The highway was completely backed up, and on top of that, we were driving in a pretty heavy downpour."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "looking back, I don't know if [clause] or if [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A childhood snack",
+              "prompt": "Say you aren't sure whether a childhood snack actually tasted great or just felt nostalgic.",
+              "answer": "Looking back, I don't know if that street snack was genuinely that delicious or if I'm just nostalgic for it."
+            },
+            {
+              "label": "B",
+              "context": "Choosing an old hobby",
+              "prompt": "Say you wonder whether you really loved the piano or just liked the routine.",
+              "answer": "Looking back, I don't know if I was genuinely passionate about playing the piano or if I just liked having a structured routine."
+            },
+            {
+              "label": "C",
+              "context": "A university class",
+              "prompt": "Say you aren't sure if the subject itself was fascinating or if the professor made it seem that way.",
+              "answer": "Looking back, I don't know if the subject itself was that fascinating or if the professor was just an incredible storyteller."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "not even begin to compare to [noun], but [subject] still holds up remarkably well",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A classic video game",
+              "prompt": "Say an older game's graphics lag behind modern titles, yet its gameplay is still great.",
+              "answer": "Graphically, it doesn't even begin to compare to modern releases, but the gameplay still holds up remarkably well."
+            },
+            {
+              "label": "B",
+              "context": "A decades-old novel",
+              "prompt": "Say a classic book feels slower than modern thrillers, yet its sharp dialogue still works.",
+              "answer": "In terms of pacing, it doesn't even begin to compare to modern page-turners, but the dialogue still holds up remarkably well."
+            },
+            {
+              "label": "C",
+              "context": "An old comedy album",
+              "prompt": "Say the audio quality is dated compared to today's specials, yet the jokes are still funny.",
+              "answer": "The recording quality doesn't even begin to compare to today's specials, but the timing and wit still hold up remarkably well."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "go through a phase where I was absolutely obsessed with [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Pour-over coffee",
+              "prompt": "Say you had a period when you were fixated on brewing specialty coffee at home.",
+              "answer": "I went through a phase where I was absolutely obsessed with pour-over coffee and weighed every single gram of beans."
+            },
+            {
+              "label": "B",
+              "context": "True crime podcasts",
+              "prompt": "Say there was a stretch when you listened to investigative podcasts nonstop.",
+              "answer": "I went through a phase where I was absolutely obsessed with long-form investigative podcasts and binged them on every walk."
+            },
+            {
+              "label": "C",
+              "context": "Minimalist stationery",
+              "prompt": "Say you once spent weeks researching Japanese fountain pens and notebooks.",
+              "answer": "I went through a phase where I was absolutely obsessed with Japanese stationery and spent way too much time comparing paper weights."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "go down a rabbit hole + end up [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Researching mechanical keyboards",
+              "prompt": "Say you looked up one keyboard review and eventually built a custom one yourself.",
+              "answer": "I went down a rabbit hole watching switch sound tests and ended up ordering parts to build my own keyboard."
+            },
+            {
+              "label": "B",
+              "context": "Late-night Wikipedia reading",
+              "prompt": "Say you clicked one historical link and stayed up until 2 a.m. reading about ancient trade routes.",
+              "answer": "I went down a Wikipedia rabbit hole at midnight and ended up reading about ancient maritime trade routes until two in the morning."
+            },
+            {
+              "label": "C",
+              "context": "Watching bread-making videos",
+              "prompt": "Say you watched one sourdough clip and eventually started your own starter.",
+              "answer": "I went down a rabbit hole of baking tutorials and ended up keeping a sourdough starter on my kitchen counter for three months."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "what I particularly love about [noun] is the sheer amount of [noun] that went into [noun/V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A handmade ceramic tea set",
+              "prompt": "Say you admire the extraordinary patience and craftsmanship behind a ceramic set.",
+              "answer": "What I particularly love about handmade ceramics is the sheer amount of patience and craftsmanship that went into shaping each piece."
+            },
+            {
+              "label": "B",
+              "context": "A nature documentary",
+              "prompt": "Say you admire how much planning and fieldwork went into capturing rare wildlife footage.",
+              "answer": "What I particularly love about that documentary is the sheer amount of fieldwork and patience that went into getting a single shot."
+            },
+            {
+              "label": "C",
+              "context": "An indie video game",
+              "prompt": "Say you admire the care and detail a tiny team put into building the world.",
+              "answer": "What I particularly love about that game is the sheer amount of detail and care that went into building its soundtrack and world."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "be what got me interested in [noun] in the first place",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning English seriously",
+              "prompt": "Say watching American sitcoms originally sparked your interest in natural English.",
+              "answer": "Watching American sitcoms without subtitles was what got me interested in natural spoken English in the first place."
+            },
+            {
+              "label": "B",
+              "context": "Reading popular science",
+              "prompt": "Say one Carl Sagan book originally drew you into science writing.",
+              "answer": "Reading Cosmos in high school was what got me interested in popular science in the first place."
+            },
+            {
+              "label": "C",
+              "context": "Studying typography",
+              "prompt": "Say designing your own study notes originally sparked your interest in layout design.",
+              "answer": "Formatting my own study guides was what got me interested in typography and editorial design in the first place."
+            }
+          ]
+        },
+        {
+          "id": "t12",
+          "target_frame": "very few [plural noun] have left as lasting an impression on me as [noun] did",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A memorable trip",
+              "prompt": "Say almost no other trip stayed with you the way visiting Da Lat did.",
+              "answer": "Very few trips have left as lasting an impression on me as that quiet autumn week in Da Lat did."
+            },
+            {
+              "label": "B",
+              "context": "A favorite teacher",
+              "prompt": "Say hardly any other teacher shaped your thinking as deeply as your literature teacher.",
+              "answer": "Very few teachers have left as lasting an impression on me as my high school literature teacher did."
+            },
+            {
+              "label": "C",
+              "context": "A favorite book",
+              "prompt": "Say almost no other novel stayed in your mind the way one particular book did.",
+              "answer": "Very few books have left as lasting an impression on me as that novel did when I first read it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Going to the movies is as much about getting out of the house than it is about the movie itself.",
+          "corrected": "Going to the movies is as much about getting out of the house as it is about the movie itself.",
+          "focus": "as much about A as it is about B (correlative 'as... as', not 'than')"
+        },
+        {
+          "id": "e2",
+          "flawed": "People resort in piracy because they don't have access with legitimate streaming services.",
+          "corrected": "People resort to piracy because they don't have access to legitimate streaming services.",
+          "focus": "resort to (not 'in'); have access to (not 'with')"
+        },
+        {
+          "id": "e3",
+          "flawed": "I wouldn't mind to pay for a subscription if it means I could access everything legally.",
+          "corrected": "I wouldn't mind paying for a subscription if it meant I could access everything legally.",
+          "focus": "wouldn't mind + V-ing (not 'to + V'); 2nd conditional 'if it meant... I could'"
+        },
+        {
+          "id": "e4",
+          "flawed": "I love watching movies in the comfort of my room and in my own pace.",
+          "corrected": "I love watching movies from the comfort of my own room and at my own pace.",
+          "focus": "from the comfort of (not 'in'); at my own pace (not 'in')"
+        },
+        {
+          "id": "e5",
+          "flawed": "I don't have to risk to spend a ridiculous amount of money for a terrible movie.",
+          "corrected": "I don't have to risk spending a ridiculous amount of money on a terrible movie.",
+          "focus": "risk + V-ing (not 'to + V'); spend money on (not 'for')"
+        },
+        {
+          "id": "e6",
+          "flawed": "The city I grew up wasn't particularly developed in that time.",
+          "corrected": "The city I grew up in wasn't particularly developed at the time.",
+          "focus": "keep trailing preposition 'grew up in'; at the time (not 'in that time')"
+        },
+        {
+          "id": "e7",
+          "flawed": "We didn't have many in the way of entertainment apart from a TV, let alone having a movie theater nearby.",
+          "corrected": "We didn't have much in the way of entertainment apart from a TV, let alone a movie theater nearby.",
+          "focus": "much (uncountable 'entertainment'); parallel noun after 'let alone'"
+        },
+        {
+          "id": "e8",
+          "flawed": "I remember to watch Barbie movies on my cousin's laptop whenever she came over.",
+          "corrected": "I remember watching Barbie movies on my cousin's laptop whenever she came over.",
+          "focus": "remember + V-ing for a past memory (not 'remember to + V')"
+        },
+        {
+          "id": "e9",
+          "flawed": "Visually, they don't even begin comparing with the cutting-edge animation we have today.",
+          "corrected": "Visually, they don't even begin to compare to the cutting-edge animation we have today.",
+          "focus": "fixed idiom: don't even begin to compare to"
+        },
+        {
+          "id": "e10",
+          "flawed": "Kudos to whomever wrote those movies, because the humor still holds on remarkably well.",
+          "corrected": "Kudos to whoever wrote those movies, because the humor still holds up remarkably well.",
+          "focus": "whoever (subject of 'wrote', not 'whomever'); hold up (age well, not 'hold on')"
+        },
+        {
+          "id": "e11",
+          "flawed": "I went through a phase where I was absolutely obsessed about this Chinese drama.",
+          "corrected": "I went through a phase where I was absolutely obsessed with this Chinese drama.",
+          "focus": "obsessed with (not 'about' or 'by')"
+        },
+        {
+          "id": "e12",
+          "flawed": "I went down a rabbit hole, looked up the author, and ended up to read the original novel.",
+          "corrected": "I went down a rabbit hole, looked up the author, and ended up reading the original novel.",
+          "focus": "end up + V-ing (not 'to + V')"
+        },
+        {
+          "id": "e13",
+          "flawed": "What I love about it is the sheer number of thought and effort that went in the science behind it.",
+          "corrected": "What I love about it is the sheer amount of thought and effort that went into the science behind it.",
+          "focus": "amount of (uncountable 'thought and effort'); go into (not 'go in')"
+        },
+        {
+          "id": "e14",
+          "flawed": "It was what got me interesting in astrophysics at the first place.",
+          "corrected": "It was what got me interested in astrophysics in the first place.",
+          "focus": "interested in (experiencer '-ed', not '-ing'); in the first place (not 'at')"
+        },
+        {
+          "id": "e15",
+          "flawed": "Very few movies have left as a lasting impression on me like Interstellar did.",
+          "corrected": "Very few movies have left as lasting an impression on me as Interstellar did.",
+          "focus": "word order: as + adj + a/an + noun + as (not 'as a lasting... like')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "going to the movies",
+            "as much about",
+            "getting out of the house",
+            "having fun with friends",
+            "as it is about",
+            "the movie itself"
+          ],
+          "answer": "Going to the movies is as much about getting out of the house and having fun with friends as it is about the movie itself."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "at home",
+            "stream pretty much anything",
+            "by sitting through",
+            "a few ads"
+          ],
+          "answer": "At home, people can stream pretty much anything by sitting through a few ads."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "resort to piracy",
+            "simply because",
+            "access to the content",
+            "through legitimate streaming services"
+          ],
+          "answer": "Sometimes people resort to piracy simply because they don't have access to the content through legitimate streaming services."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "genuinely wouldn't mind",
+            "paying for a subscription",
+            "if it meant",
+            "access everything legally"
+          ],
+          "answer": "I genuinely wouldn't mind paying for a subscription if it meant I could access everything legally."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "personally",
+            "love watching movies",
+            "from the comfort of",
+            "my own room"
+          ],
+          "answer": "Personally, I love watching movies from the comfort of my own room."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "at my own pace",
+            "whenever I want",
+            "without having to",
+            "dress up or go anywhere"
+          ],
+          "answer": "I can watch at my own pace, whenever I want, without having to dress up or go anywhere."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "plus",
+            "don't have to risk",
+            "spending a ridiculous amount of money",
+            "on a terrible movie"
+          ],
+          "answer": "Plus, I don't have to risk spending a ridiculous amount of money on a terrible movie."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "city I grew up in",
+            "wasn't particularly developed",
+            "at the time",
+            "on top of that",
+            "pretty remote area"
+          ],
+          "answer": "The city I grew up in wasn't particularly developed at the time, and on top of that, I lived in a pretty remote area."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "didn't have much in the way of",
+            "entertainment",
+            "apart from a TV",
+            "let alone",
+            "movie theater nearby"
+          ],
+          "answer": "We didn't have much in the way of entertainment apart from a TV, let alone a movie theater nearby."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "looking back",
+            "don't know if",
+            "genuinely my favorites",
+            "or if",
+            "didn't have access to much else"
+          ],
+          "answer": "Looking back, I don't know if they were genuinely my favorites or if I just didn't have access to much else."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "but I remember",
+            "watching them",
+            "cousin's laptop",
+            "whenever she came over"
+          ],
+          "answer": "But I remember watching them on my cousin's laptop whenever she came over."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "visually",
+            "don't even begin to compare to",
+            "cutting-edge animation",
+            "writing was seriously top-notch"
+          ],
+          "answer": "Visually, they don't even begin to compare to the cutting-edge animation we have today, but the writing was seriously top-notch."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "kudos to whoever",
+            "wrote those movies",
+            "humor still holds up",
+            "remarkably well",
+            "even after all these years"
+          ],
+          "answer": "Kudos to whoever wrote those movies, because the humor still holds up remarkably well, even after all these years."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "went through a phase",
+            "absolutely obsessed with",
+            "Chinese drama called",
+            "Pursuit of Jade"
+          ],
+          "answer": "I went through a phase where I was absolutely obsessed with this Chinese drama called Pursuit of Jade."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "cinematography, aesthetics, acting, storyline",
+            "everything about it",
+            "had me hooked"
+          ],
+          "answer": "The cinematography, the aesthetics, the acting, the storyline, everything about it had me hooked."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "went down a rabbit hole",
+            "looked up the author",
+            "ended up reading",
+            "original novel"
+          ],
+          "answer": "I went down a rabbit hole, looked up the author, and ended up reading the original novel."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "what I particularly love",
+            "sheer amount of thought and effort",
+            "went into the science behind it",
+            "depiction of the black hole"
+          ],
+          "answer": "What I particularly love about it is the sheer amount of thought and effort that went into the science behind it, especially the depiction of the black hole."
+        },
+        {
+          "id": "r18",
+          "sentence_id": "s18",
+          "cues": [
+            "it was what",
+            "got me interested in",
+            "astrophysics",
+            "in the first place"
+          ],
+          "answer": "It was what got me interested in astrophysics in the first place."
+        },
+        {
+          "id": "r19",
+          "sentence_id": "s19",
+          "cues": [
+            "one of those movies",
+            "see myself watching",
+            "over and over again",
+            "without ever getting tired of it"
+          ],
+          "answer": "It's one of those movies I could see myself watching over and over again without ever getting tired of it."
+        },
+        {
+          "id": "r20",
+          "sentence_id": "s20",
+          "cues": [
+            "very few movies",
+            "have left",
+            "as lasting an impression on me",
+            "as Interstellar did"
+          ],
+          "answer": "Very few movies have left as lasting an impression on me as Interstellar did."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Which is more popular in your country, going to the movies or watching movies at home?",
+          "target_phrases": [
+            "as much about [A] as it is about [B]",
+            "getting out of the house",
+            "stream pretty much anything",
+            "sitting through a few ads",
+            "resort to piracy",
+            "legitimate streaming services",
+            "wouldn't mind paying for a subscription"
+          ],
+          "model_answer": "I think both are popular, but for different reasons. Going to the movies is as much about getting out of the house and having fun with friends as it is about the movie itself. At home, people can stream pretty much anything by sitting through a few ads.",
+          "additional_sentences": [
+            "Sometimes people resort to piracy simply because they don't have access to the content through legitimate streaming services.",
+            "Can we please get Disney+ to launch in Vietnam already?",
+            "I genuinely wouldn't mind paying for a subscription if it meant I could access everything legally."
+          ]
+        },
+        {
+          "id": "q2",
+          "question": "Do you prefer going to the movies or watching movies at home?",
+          "target_phrases": [
+            "from the comfort of my own room",
+            "at my own pace",
+            "without having to dress up",
+            "risk spending a ridiculous amount of money",
+            "a welcome exception"
+          ],
+          "model_answer": "Personally, I love watching movies from the comfort of my own room. I can watch at my own pace, whenever I want, without having to dress up or go anywhere. Plus, I don't have to risk spending a ridiculous amount of money on a terrible movie.",
+          "additional_sentences": [
+            "I've found the quality of movies over the past few years pretty disappointing, to be honest. 2026 has been a welcome exception, though."
+          ]
+        },
+        {
+          "id": "q3",
+          "question": "Did you go to the movies a lot when you were a child?",
+          "target_phrases": [
+            "not even once",
+            "wasn't particularly developed at the time",
+            "on top of that",
+            "pretty remote area",
+            "much in the way of entertainment",
+            "apart from a TV",
+            "let alone a movie theater nearby"
+          ],
+          "model_answer": "No, not even once, actually. The city I grew up in wasn't particularly developed at the time, and on top of that, I lived in a pretty remote area. We didn't have much in the way of entertainment apart from a TV, let alone a movie theater nearby.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "What kinds of movies did you enjoy as a child?",
+          "target_phrases": [
+            "absolutely obsessed with",
+            "looking back",
+            "have access to much else",
+            "whenever she came over",
+            "almost positive",
+            "pirated copies"
+          ],
+          "model_answer": "I was absolutely obsessed with Barbie movies. Looking back, I don't know if they were genuinely my favorites or if I just didn't have access to much else. But I remember watching them on my cousin's laptop whenever she came over. I'm almost positive they were pirated copies.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Do you still like the same movies you liked as a child?",
+          "target_phrases": [
+            "don't even begin to compare to",
+            "cutting-edge animation",
+            "seriously top-notch",
+            "kudos to whoever",
+            "holds up remarkably well",
+            "even after all these years"
+          ],
+          "model_answer": "Barbie movies? Absolutely. Visually, they don't even begin to compare to the cutting-edge animation we have today, but the writing was seriously top-notch. Kudos to whoever wrote those movies, because the humor still holds up remarkably well, even after all these years.",
+          "additional_sentences": [
+            "Apparently, they've made quite a few of those movies available on YouTube for free now, which I'm really happy about."
+          ]
+        },
+        {
+          "id": "q6",
+          "question": "What's your favorite TV show?",
+          "target_phrases": [
+            "went through a phase",
+            "absolutely obsessed with",
+            "had me hooked",
+            "went down a rabbit hole",
+            "looked up the author",
+            "ended up reading",
+            "hands down"
+          ],
+          "model_answer": "I went through a phase where I was absolutely obsessed with this Chinese drama called Pursuit of Jade. The cinematography, the aesthetics, the acting, the storyline, everything about it had me hooked. I went down a rabbit hole, looked up the author, and ended up reading the original novel.",
+          "additional_sentences": [
+            "That led me to another novel she'd written, which is hands down my favorite novel of all time.",
+            "I still haven't found anything that tops it."
+          ]
+        },
+        {
+          "id": "q7",
+          "question": "What's your favorite movie of all time?",
+          "target_phrases": [
+            "hands down",
+            "sheer amount of thought and effort",
+            "went into the science behind it",
+            "got me interested in",
+            "in the first place",
+            "give me goosebumps",
+            "without ever getting tired of it",
+            "left as lasting an impression on me as"
+          ],
+          "model_answer": "Hands down, Interstellar. What I particularly love about it is the sheer amount of thought and effort that went into the science behind it, especially the depiction of the black hole. It was what got me interested in astrophysics in the first place.",
+          "additional_sentences": [
+            "The work that went into depicting the black hole actually contributed to published scientific research.",
+            "It was the movie that first introduced me to concepts like time dilation and gravitational lensing.",
+            "The score alone was enough to give me goosebumps.",
+            "Even something as ordinary as a cornfield was made to look incredibly cinematic.",
+            "You can tell how much love and effort went into making that movie.",
+            "It's one of those movies I could see myself watching over and over again without ever getting tired of it.",
+            "Very few movies have left as lasting an impression on me as Interstellar did."
+          ]
+        }
+      ]
+    }
+  ]
+}

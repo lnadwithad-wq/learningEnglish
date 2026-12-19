@@ -8,8 +8,8 @@ export default defineConfig({
   server: {
     port: 5173,
     watch: {
-      // Ignore synced static curriculum folder so re-running sync-data never interrupts Vite
-      ignored: ['**/public/curriculum/**'],
+      // Ignore synced static curriculum & speaking folders so re-running sync scripts never interrupts Vite
+      ignored: ['**/public/curriculum/**', '**/public/speaking/**'],
     },
   },
 });

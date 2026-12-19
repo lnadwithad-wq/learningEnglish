@@ -1,85 +1,88 @@
 /**
  * speechService.ts
  *
- * Natural English pronunciation service powered by Chrome's Web Speech Synthesis API.
- * Deliberately selects high-accuracy natural American English voices first
- * ("Google US English", Microsoft Natural/Online US voices, macOS Samantha/Alex)
- * and avoids robotic/mispronouncing legacy OS SAPI & mismatched en-GB voices.
+ * Natural General American English pronunciation service powered by Chrome's
+ * Web Speech Synthesis API.
+ *
+ * Strictly filters ONLY verified English (en-US prioritized) voices so Chrome
+ * NEVER falls back to a Russian or foreign system voice, and always resolves
+ * voices fresh inside speakText() after Chrome finishes loading them.
  */
 
-let cachedVoice: SpeechSynthesisVoice | null = null;
 let currentSpeakToken = 0;
 
-const PREFERRED_VOICE_PATTERNS: RegExp[] = [
+const PREFERRED_US_PATTERNS: RegExp[] = [
   /^Google US English$/i,
-  /Microsoft (Aria|Jenny|Guy|Ava|Andrew|Emma|Brian) Online.*Natural.*United States/i,
+  /Microsoft (Aria|Jenny|Guy|Ava|Andrew|Emma|Brian|Steffan|Christopher) Online.*Natural.*United States/i,
   /Microsoft.*Natural.*en[-_]US/i,
   /^Samantha$/i,
   /^Alex$/i,
   /^Ava$/i,
-  /en[-_]US.*Natural/i,
+  /^Allison$/i,
   /Google.*en[-_]US/i,
 ];
 
-function scoreVoice(v: SpeechSynthesisVoice): number {
-  const name = v.name || '';
+function scoreEnglishVoice(v: SpeechSynthesisVoice): number {
+  const name = (v.name || '').trim();
   const lang = (v.lang || '').replace('_', '-').toLowerCase();
 
-  // Strictly avoid known robotic/low-quality or mismatched voices
-  if (/espeak|festival|compact/i.test(name)) return -100;
+  // HARD GUARD: reject any non-English voice (prevents Russian / foreign accent fallback!)
+  if (!lang.startsWith('en')) return -1;
+  if (/espeak|festival|compact|russian|pavel|irina/i.test(name)) return -1;
 
-  for (let i = 0; i < PREFERRED_VOICE_PATTERNS.length; i++) {
-    if (PREFERRED_VOICE_PATTERNS[i].test(name)) {
-      return 1000 - i * 50;
+  for (let i = 0; i < PREFERRED_US_PATTERNS.length; i++) {
+    if (PREFERRED_US_PATTERNS[i].test(name)) {
+      return 2000 - i * 50;
     }
   }
 
   let score = 0;
-  if (lang === 'en-us') score += 200;
-  else if (lang.startsWith('en-us')) score += 160;
-  else if (lang.startsWith('en')) score += 40;
-  else return -500;
+  if (lang === 'en-us') score += 500;
+  else if (lang.startsWith('en-us')) score += 450;
+  else if (lang === 'en-ca') score += 260;
+  else if (lang === 'en-gb') score += 120; // Only if no en-US voice exists at all
+  else score += 80;
 
-  if (/natural|neural|online|google/i.test(name)) score += 120;
-  if (!v.localService) score += 60; // Cloud neural voices in Chrome pronounce advanced vocab accurately
-  if (/zira|david|mark/i.test(name)) score -= 30; // Legacy SAPI fallback only if nothing better exists
+  if (/natural|neural|online|google/i.test(name)) score += 200;
+  if (!v.localService) score += 100;
+  // Deprioritize legacy local Windows SAPI voices when better US voices exist
+  if (/microsoft (david|zira|mark|george|hazel|susan)/i.test(name)) score -= 80;
+
   return score;
 }
 
 export function pickBestAmericanVoice(): SpeechSynthesisVoice | null {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices();
-  if (!voices.length) return cachedVoice;
+  if (!voices.length) return null;
 
   let best: SpeechSynthesisVoice | null = null;
-  let bestScore = -Infinity;
+  let bestScore = -1;
   for (const v of voices) {
-    const s = scoreVoice(v);
+    const s = scoreEnglishVoice(v);
     if (s > bestScore) {
       bestScore = s;
       best = v;
     }
   }
-  cachedVoice = best;
   return best;
 }
 
-// Pre-warm voice list as soon as Chrome populates voices asynchronously
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => {
-    cachedVoice = null;
     pickBestAmericanVoice();
   };
   pickBestAmericanVoice();
 }
 
-/** Clean markdown, blanks, and learner shorthand before reading aloud */
+/** Clean markdown, blanks, brackets, and learner shorthand before reading aloud */
 export function sanitizeForSpeech(raw: string): string {
   return raw
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\*([^*]+)\*/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
-    .replace(/_{2,}/g, ' blank ')
+    .replace(/\[([^\]]+)\]/g, '$1')
+    .replace(/_{2,}/g, ' ')
     .replace(/\bsth\b/gi, 'something')
     .replace(/\bsb\b/gi, 'someone')
     .replace(/\s*\/\s*/g, ', or ')
@@ -150,7 +153,10 @@ export function speakText(
     }
     const utt = new SpeechSynthesisUtterance(chunks[index]);
     utt.lang = 'en-US';
-    if (voice) utt.voice = voice;
+    if (voice && (voice.lang || '').replace('_', '-').toLowerCase().startsWith('en')) {
+      utt.voice = voice;
+      utt.lang = voice.lang;
+    }
     utt.rate = rate;
     utt.pitch = 1.0;
 

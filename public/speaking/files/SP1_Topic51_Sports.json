@@ -1,0 +1,1716 @@
+{
+  "topic_id": 51,
+  "topic": "Sports",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 30,
+    "matching_rounds": 3,
+    "core_sentences": 15,
+    "gap_fill_items_total": 45,
+    "pass1_total_blanks": 52,
+    "pass2_total_blanks": 104,
+    "pass3_total_blanks": 138,
+    "context_transfer_prompts": 33,
+    "error_correction_items": 13,
+    "reconstruction_items": 15,
+    "speaking_questions": 6
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "bring [energy] to a performance",
+          "meaning": "add excitement, presence, or liveliness to a show or routine"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "eat up [time]",
+          "meaning": "consume a large amount of a limited resource such as hours"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "check scores",
+          "meaning": "look up the latest results of a game without watching it live"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "sit through [a whole match]",
+          "meaning": "stay from start to finish during something long or tiring"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "from a young age",
+          "meaning": "starting early in childhood"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "discipline and consistency",
+          "meaning": "self-control paired with steady, regular effort"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "add up over time",
+          "meaning": "accumulate gradually into a noticeable result"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "pick up [that mindset]",
+          "meaning": "adopt or develop a particular attitude or way of thinking"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "better late than never",
+          "meaning": "it is still worthwhile to start something even after a delay"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "work on [getting stronger]",
+          "meaning": "put ongoing effort into improving a skill or trait"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "hunt for [football matches]",
+          "meaning": "search actively and with effort for something hard to find"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "subscribe to streaming services",
+          "meaning": "pay regularly for online platforms that deliver video content"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "get the impression [clause]",
+          "meaning": "form a general idea or feeling about something based on clues"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "readily available",
+          "meaning": "easy to obtain or access without extra hassle"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "interpersonal skills",
+          "meaning": "abilities used to communicate and cooperate effectively with others"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "support system",
+          "meaning": "a network of people who encourage and assist you"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "resolve conflicts",
+          "meaning": "settle disagreements calmly and productively"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "put [your] ego aside",
+          "meaning": "set personal pride aside for the sake of a group or goal"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "structure",
+          "phrase": "put [the team] ahead of [your own achievements]",
+          "meaning": "prioritize collective success over personal credit"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "carry over well beyond [sports]",
+          "meaning": "continue to apply usefully in other areas of life"
+        },
+        {
+          "id": "m21",
+          "round": 3,
+          "type": "structure",
+          "phrase": "though I'm biased",
+          "meaning": "admitting your opinion is shaped by personal preference or experience"
+        },
+        {
+          "id": "m22",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "nearly drown",
+          "meaning": "come very close to suffocating underwater"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "go underwater",
+          "meaning": "submerge beneath the surface of water"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "what's up with [me]",
+          "meaning": "used casually to wonder why someone behaves in a puzzling way"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "in control of [a boat]",
+          "meaning": "able to steer or manage something safely and directly"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "hold [me] up",
+          "meaning": "physically support someone so they stay afloat or upright"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "surrounded by water",
+          "meaning": "completely enclosed on all sides by a body of water"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "strong currents",
+          "meaning": "powerful, fast-moving flows within a river or ocean"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "get a muscle cramp",
+          "meaning": "experience a sudden, painful tightening in a muscle"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "run out of energy",
+          "meaning": "use up all your stamina and become completely exhausted"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I love ___ choreography, the technical skill, and the energy skaters bring ___ ___ performance.",
+          "cues": [],
+          "answers": [
+            "the",
+            "to",
+            "a"
+          ],
+          "full_sentence": "I love the choreography, the technical skill, and the energy skaters bring to a performance.",
+          "note": "bring X to a performance"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "___ sports eats ___ time I could spend ___ other shows.",
+          "cues": [],
+          "answers": [
+            "Watching",
+            "up",
+            "on"
+          ],
+          "full_sentence": "Watching sports eats up time I could spend on other shows.",
+          "note": "gerund subject + singular 'eats' | eat up | spend time on"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "___ the World Cup, ___ instance, I just checked scores ___ TikTok and watched the highlights afterward.",
+          "cues": [],
+          "answers": [
+            "During",
+            "for",
+            "on"
+          ],
+          "full_sentence": "During the World Cup, for instance, I just checked scores on TikTok and watched the highlights afterward.",
+          "note": "During + event | for instance | on TikTok"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "___ active ___ a young age gets you more ___ just fitness.",
+          "cues": [],
+          "answers": [
+            "Being",
+            "from",
+            "than"
+          ],
+          "full_sentence": "Being active from a young age gets you more than just fitness.",
+          "note": "gerund subject 'Being' | from a young age | more than"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "It teaches you discipline and consistency, and ___ small improvements add ___ ___ time.",
+          "cues": [],
+          "answers": [
+            "that",
+            "up",
+            "over"
+          ],
+          "full_sentence": "It teaches you discipline and consistency, and that small improvements add up over time.",
+          "note": "that-clause | add up | over time"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "I haven't watched it ___ about six years, ___ I'm probably ___ wrong person ___ ask!",
+          "cues": [],
+          "answers": [
+            "in",
+            "so",
+            "the",
+            "to"
+          ],
+          "full_sentence": "I haven't watched it in about six years, so I'm probably the wrong person to ask!",
+          "note": "haven't ... in + duration | the wrong person to ask"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "My dad has ___ hunt ___ football matches online or subscribe ___ streaming services, though, so I get the impression it's not all readily available ___ regular TV.",
+          "cues": [],
+          "answers": [
+            "to",
+            "for",
+            "to",
+            "on"
+          ],
+          "full_sentence": "My dad has to hunt for football matches online or subscribe to streaming services, though, so I get the impression it's not all readily available on regular TV.",
+          "note": "hunt for | subscribe to | on regular TV"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "___ individual sports, you're mainly responsible ___ your own performance, ___ you still have coaches and a whole support system behind you, so you're not truly ___ your own.",
+          "cues": [],
+          "answers": [
+            "In",
+            "for",
+            "though",
+            "on"
+          ],
+          "full_sentence": "In individual sports, you're mainly responsible for your own performance, though you still have coaches and a whole support system behind you, so you're not truly on your own.",
+          "note": "responsible for | though | on your own"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "You learn ___ work with different personalities, resolve conflicts, put your ego ___, and put the team ahead ___ your own achievements, even if that means ___ someone else is better ___ something.",
+          "cues": [],
+          "answers": [
+            "to",
+            "aside",
+            "of",
+            "admitting",
+            "at"
+          ],
+          "full_sentence": "You learn to work with different personalities, resolve conflicts, put your ego aside, and put the team ahead of your own achievements, even if that means admitting someone else is better at something.",
+          "note": "learn to | put aside | ahead of | means + V-ing | better at"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "And I think those lessons carry ___ well ___ sports.",
+          "cues": [],
+          "answers": [
+            "over",
+            "beyond"
+          ],
+          "full_sentence": "And I think those lessons carry over well beyond sports.",
+          "note": "carry over | well beyond"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I nearly drowned once, ___ ever since, I've been pretty afraid ___ ___ underwater.",
+          "cues": [],
+          "answers": [
+            "and",
+            "of",
+            "going"
+          ],
+          "full_sentence": "I nearly drowned once, and ever since, I've been pretty afraid of going underwater.",
+          "note": "ever since + present perfect | afraid of + V-ing"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I guess it feels different ___ I'm ___ control ___ a boat or have something holding me ___.",
+          "cues": [],
+          "answers": [
+            "when",
+            "in",
+            "of",
+            "up"
+          ],
+          "full_sentence": "I guess it feels different when I'm in control of a boat or have something holding me up.",
+          "note": "in control of | hold someone up"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "Swimming pools are probably ___ safest, especially ___ ___ lifeguards.",
+          "cues": [],
+          "answers": [
+            "the",
+            "ones",
+            "with"
+          ],
+          "full_sentence": "Swimming pools are probably the safest, especially ones with lifeguards.",
+          "note": "superlative 'the safest' | ones with"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "In my hometown, though, people also swim ___ rivers, ___ I find pretty dangerous, even ___ experienced swimmers.",
+          "cues": [],
+          "answers": [
+            "in",
+            "which",
+            "for"
+          ],
+          "full_sentence": "In my hometown, though, people also swim in rivers, which I find pretty dangerous, even for experienced swimmers.",
+          "note": "non-defining 'which' | dangerous for"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "You never know ___ happening underwater, how strong the currents are, or ___ you'll suddenly get ___ muscle cramp or run ___ ___ energy.",
+          "cues": [],
+          "answers": [
+            "what's",
+            "whether",
+            "a",
+            "out",
+            "of"
+          ],
+          "full_sentence": "You never know what's happening underwater, how strong the currents are, or whether you'll suddenly get a muscle cramp or run out of energy.",
+          "note": "what's happening | whether | run out of"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I love ___ ___, the technical skill, and the ___ skaters ___ ___ ___ ___.",
+          "cues": [
+            "article",
+            "dance design",
+            "vitality",
+            "add",
+            "prep.",
+            "article",
+            "show/routine"
+          ],
+          "answers": [
+            "the",
+            "choreography",
+            "energy",
+            "bring",
+            "to",
+            "a",
+            "performance"
+          ],
+          "full_sentence": "I love the choreography, the technical skill, and the energy skaters bring to a performance."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "___ sports ___ ___ time I could ___ ___ other shows.",
+          "cues": [
+            "gerund",
+            "consumes",
+            "particle",
+            "devote",
+            "prep."
+          ],
+          "answers": [
+            "Watching",
+            "eats",
+            "up",
+            "spend",
+            "on"
+          ],
+          "full_sentence": "Watching sports eats up time I could spend on other shows."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "___ the World Cup, ___ ___, I just ___ ___ ___ TikTok and watched the ___ afterward.",
+          "cues": [
+            "prep.",
+            "prep.",
+            "example",
+            "looked up",
+            "results",
+            "prep.",
+            "best moments"
+          ],
+          "answers": [
+            "During",
+            "for",
+            "instance",
+            "checked",
+            "scores",
+            "on",
+            "highlights"
+          ],
+          "full_sentence": "During the World Cup, for instance, I just checked scores on TikTok and watched the highlights afterward."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "___ ___ ___ a young age gets you ___ ___ just ___.",
+          "cues": [
+            "gerund",
+            "energetic/moving",
+            "prep.",
+            "beyond",
+            "conj.",
+            "health shape"
+          ],
+          "answers": [
+            "Being",
+            "active",
+            "from",
+            "more",
+            "than",
+            "fitness"
+          ],
+          "full_sentence": "Being active from a young age gets you more than just fitness."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "It teaches you ___ and ___, and ___ small ___ ___ ___ ___ time.",
+          "cues": [
+            "self-control",
+            "steadiness",
+            "conj.",
+            "gains",
+            "sum",
+            "particle",
+            "across"
+          ],
+          "answers": [
+            "discipline",
+            "consistency",
+            "that",
+            "improvements",
+            "add",
+            "up",
+            "over"
+          ],
+          "full_sentence": "It teaches you discipline and consistency, and that small improvements add up over time."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "I haven't watched it ___ about six years, ___ I'm probably ___ ___ ___ ___ ask!",
+          "cues": [
+            "prep.",
+            "conj.",
+            "article",
+            "incorrect",
+            "individual",
+            "infinitive"
+          ],
+          "answers": [
+            "in",
+            "so",
+            "the",
+            "wrong",
+            "person",
+            "to"
+          ],
+          "full_sentence": "I haven't watched it in about six years, so I'm probably the wrong person to ask!"
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "My dad has ___ ___ ___ football matches online or ___ ___ ___ ___, though, so I get the ___ it's not all ___ ___ ___ regular TV.",
+          "cues": [
+            "infinitive",
+            "search",
+            "prep.",
+            "sign up",
+            "prep.",
+            "live-video",
+            "platforms",
+            "sense/idea",
+            "easily",
+            "accessible",
+            "prep."
+          ],
+          "answers": [
+            "to",
+            "hunt",
+            "for",
+            "subscribe",
+            "to",
+            "streaming",
+            "services",
+            "impression",
+            "readily",
+            "available",
+            "on"
+          ],
+          "full_sentence": "My dad has to hunt for football matches online or subscribe to streaming services, though, so I get the impression it's not all readily available on regular TV."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "___ individual sports, you're mainly ___ ___ your own performance, ___ you still have coaches and a whole ___ ___ behind you, so you're not truly ___ your own.",
+          "cues": [
+            "prep.",
+            "accountable",
+            "prep.",
+            "contrast conj.",
+            "backing",
+            "network",
+            "prep."
+          ],
+          "answers": [
+            "In",
+            "responsible",
+            "for",
+            "though",
+            "support",
+            "system",
+            "on"
+          ],
+          "full_sentence": "In individual sports, you're mainly responsible for your own performance, though you still have coaches and a whole support system behind you, so you're not truly on your own."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "You learn ___ work with different ___, ___ ___, put your ___ ___, and put the team ___ ___ your own ___, even if that means ___ someone else is better ___ something.",
+          "cues": [
+            "infinitive",
+            "characters",
+            "settle",
+            "disputes",
+            "pride",
+            "out of the way",
+            "in front",
+            "prep.",
+            "successes",
+            "conceding",
+            "prep."
+          ],
+          "answers": [
+            "to",
+            "personalities",
+            "resolve",
+            "conflicts",
+            "ego",
+            "aside",
+            "ahead",
+            "of",
+            "achievements",
+            "admitting",
+            "at"
+          ],
+          "full_sentence": "You learn to work with different personalities, resolve conflicts, put your ego aside, and put the team ahead of your own achievements, even if that means admitting someone else is better at something."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "And I think those ___ ___ ___ well ___ sports.",
+          "cues": [
+            "takeaways",
+            "transfer",
+            "particle",
+            "past"
+          ],
+          "answers": [
+            "lessons",
+            "carry",
+            "over",
+            "beyond"
+          ],
+          "full_sentence": "And I think those lessons carry over well beyond sports."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I nearly ___ once, ___ ever since, I've been pretty ___ ___ ___ ___.",
+          "cues": [
+            "sank/suffocated",
+            "conj.",
+            "scared",
+            "prep.",
+            "heading",
+            "beneath surface"
+          ],
+          "answers": [
+            "drowned",
+            "and",
+            "afraid",
+            "of",
+            "going",
+            "underwater"
+          ],
+          "full_sentence": "I nearly drowned once, and ever since, I've been pretty afraid of going underwater."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I guess it feels different ___ I'm ___ ___ ___ a boat or have something ___ me ___.",
+          "cues": [
+            "conj.",
+            "prep.",
+            "command",
+            "prep.",
+            "keeping",
+            "particle"
+          ],
+          "answers": [
+            "when",
+            "in",
+            "control",
+            "of",
+            "holding",
+            "up"
+          ],
+          "full_sentence": "I guess it feels different when I'm in control of a boat or have something holding me up."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "Swimming pools are probably ___ ___, especially ___ ___ ___.",
+          "cues": [
+            "article",
+            "least risky",
+            "pronoun",
+            "prep.",
+            "rescue staff"
+          ],
+          "answers": [
+            "the",
+            "safest",
+            "ones",
+            "with",
+            "lifeguards"
+          ],
+          "full_sentence": "Swimming pools are probably the safest, especially ones with lifeguards."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "In my hometown, though, people also swim ___ rivers, ___ I find pretty ___, even ___ ___ swimmers.",
+          "cues": [
+            "prep.",
+            "rel. pronoun",
+            "unsafe",
+            "prep.",
+            "seasoned"
+          ],
+          "answers": [
+            "in",
+            "which",
+            "dangerous",
+            "for",
+            "experienced"
+          ],
+          "full_sentence": "In my hometown, though, people also swim in rivers, which I find pretty dangerous, even for experienced swimmers."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "You never know ___ happening ___, how strong the ___ are, or ___ you'll suddenly get ___ ___ ___ or ___ ___ ___ ___.",
+          "cues": [
+            "contraction",
+            "below surface",
+            "river flows",
+            "conj.",
+            "article",
+            "sinew/body",
+            "spasm",
+            "drain",
+            "particle",
+            "prep.",
+            "stamina"
+          ],
+          "answers": [
+            "what's",
+            "underwater",
+            "currents",
+            "whether",
+            "a",
+            "muscle",
+            "cramp",
+            "run",
+            "out",
+            "of",
+            "energy"
+          ],
+          "full_sentence": "You never know what's happening underwater, how strong the currents are, or whether you'll suddenly get a muscle cramp or run out of energy."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I love ___ ___, the ___ ___, and the ___ skaters ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "the",
+            "choreography",
+            "technical",
+            "skill",
+            "energy",
+            "bring",
+            "to",
+            "a",
+            "performance"
+          ],
+          "full_sentence": "I love the choreography, the technical skill, and the energy skaters bring to a performance."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ sports ___ ___ ___ I could ___ ___ ___ shows.",
+          "cues": [],
+          "answers": [
+            "Watching",
+            "eats",
+            "up",
+            "time",
+            "spend",
+            "on",
+            "other"
+          ],
+          "full_sentence": "Watching sports eats up time I could spend on other shows."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___ the World Cup, ___ ___, I just ___ ___ ___ TikTok and ___ ___ ___ afterward.",
+          "cues": [],
+          "answers": [
+            "During",
+            "for",
+            "instance",
+            "checked",
+            "scores",
+            "on",
+            "watched",
+            "the",
+            "highlights"
+          ],
+          "full_sentence": "During the World Cup, for instance, I just checked scores on TikTok and watched the highlights afterward."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "___ ___ ___ ___ young age ___ you ___ ___ just ___.",
+          "cues": [],
+          "answers": [
+            "Being",
+            "active",
+            "from",
+            "a",
+            "gets",
+            "more",
+            "than",
+            "fitness"
+          ],
+          "full_sentence": "Being active from a young age gets you more than just fitness."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "It ___ you ___ and ___, and ___ small ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "teaches",
+            "discipline",
+            "consistency",
+            "that",
+            "improvements",
+            "add",
+            "up",
+            "over",
+            "time"
+          ],
+          "full_sentence": "It teaches you discipline and consistency, and that small improvements add up over time."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "I haven't ___ it ___ about six years, ___ I'm probably ___ ___ ___ ___ ___!",
+          "cues": [],
+          "answers": [
+            "watched",
+            "in",
+            "so",
+            "the",
+            "wrong",
+            "person",
+            "to",
+            "ask"
+          ],
+          "full_sentence": "I haven't watched it in about six years, so I'm probably the wrong person to ask!"
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "My dad has ___ ___ ___ football matches online or ___ ___ ___ ___, though, so I ___ ___ ___ it's not all ___ ___ ___ regular TV.",
+          "cues": [],
+          "answers": [
+            "to",
+            "hunt",
+            "for",
+            "subscribe",
+            "to",
+            "streaming",
+            "services",
+            "get",
+            "the",
+            "impression",
+            "readily",
+            "available",
+            "on"
+          ],
+          "full_sentence": "My dad has to hunt for football matches online or subscribe to streaming services, though, so I get the impression it's not all readily available on regular TV."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "___ individual sports, you're mainly ___ ___ your own ___, ___ you still have coaches and a whole ___ ___ ___ you, so you're not truly ___ ___ own.",
+          "cues": [],
+          "answers": [
+            "In",
+            "responsible",
+            "for",
+            "performance",
+            "though",
+            "support",
+            "system",
+            "behind",
+            "on",
+            "your"
+          ],
+          "full_sentence": "In individual sports, you're mainly responsible for your own performance, though you still have coaches and a whole support system behind you, so you're not truly on your own."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "You learn ___ ___ ___ different ___, ___ ___, ___ your ___ ___, and ___ the team ___ ___ your own ___, even if that means ___ someone else is ___ ___ something.",
+          "cues": [],
+          "answers": [
+            "to",
+            "work",
+            "with",
+            "personalities",
+            "resolve",
+            "conflicts",
+            "put",
+            "ego",
+            "aside",
+            "put",
+            "ahead",
+            "of",
+            "achievements",
+            "admitting",
+            "better",
+            "at"
+          ],
+          "full_sentence": "You learn to work with different personalities, resolve conflicts, put your ego aside, and put the team ahead of your own achievements, even if that means admitting someone else is better at something."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "And I think ___ ___ ___ ___ ___ ___ sports.",
+          "cues": [],
+          "answers": [
+            "those",
+            "lessons",
+            "carry",
+            "over",
+            "well",
+            "beyond"
+          ],
+          "full_sentence": "And I think those lessons carry over well beyond sports."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I ___ ___ once, ___ ever since, I've been pretty ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "nearly",
+            "drowned",
+            "and",
+            "afraid",
+            "of",
+            "going",
+            "underwater"
+          ],
+          "full_sentence": "I nearly drowned once, and ever since, I've been pretty afraid of going underwater."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "I guess it ___ ___ ___ I'm ___ ___ ___ a boat or have something ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "feels",
+            "different",
+            "when",
+            "in",
+            "control",
+            "of",
+            "holding",
+            "me",
+            "up"
+          ],
+          "full_sentence": "I guess it feels different when I'm in control of a boat or have something holding me up."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "Swimming pools are ___ ___ ___, ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "probably",
+            "the",
+            "safest",
+            "especially",
+            "ones",
+            "with",
+            "lifeguards"
+          ],
+          "full_sentence": "Swimming pools are probably the safest, especially ones with lifeguards."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "In my hometown, though, people also swim ___ rivers, ___ I ___ pretty ___, even ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "in",
+            "which",
+            "find",
+            "dangerous",
+            "for",
+            "experienced",
+            "swimmers"
+          ],
+          "full_sentence": "In my hometown, though, people also swim in rivers, which I find pretty dangerous, even for experienced swimmers."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "You never know ___ happening ___, how ___ the ___ are, or ___ you'll suddenly ___ ___ ___ ___ or ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "what's",
+            "underwater",
+            "strong",
+            "currents",
+            "whether",
+            "get",
+            "a",
+            "muscle",
+            "cramp",
+            "run",
+            "out",
+            "of",
+            "energy"
+          ],
+          "full_sentence": "You never know what's happening underwater, how strong the currents are, or whether you'll suddenly get a muscle cramp or run out of energy."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "[activity] eats up time I could spend on [other things]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Social media",
+              "prompt": "Say mindless scrolling uses up hours you could spend reading.",
+              "answer": "Mindless scrolling eats up time I could spend on reading actual books."
+            },
+            {
+              "label": "B",
+              "context": "Commuting",
+              "prompt": "Say sitting in traffic wastes time you could spend working out.",
+              "answer": "Commuting in rush-hour traffic eats up time I could spend on working out or cooking dinner."
+            },
+            {
+              "label": "C",
+              "context": "Long meetings",
+              "prompt": "Say unnecessary status meetings take away time for deep work.",
+              "answer": "Back-to-back status meetings eat up time I could spend on deep, focused work."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "way more efficient than sitting through [something long]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Meetings",
+              "prompt": "Say reading a summary email beats enduring an hour-long call.",
+              "answer": "Skimming a two-paragraph recap is way more efficient than sitting through an hour-long call."
+            },
+            {
+              "label": "B",
+              "context": "Tutorials",
+              "prompt": "Say scanning written docs beats enduring a slow video.",
+              "answer": "Scanning the written guide is way more efficient than sitting through a thirty-minute tutorial video."
+            },
+            {
+              "label": "C",
+              "context": "Lectures",
+              "prompt": "Say reviewing slide notes beats enduring a dry seminar.",
+              "answer": "Reviewing the annotated slides is way more efficient than sitting through a dry two-hour seminar."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "small [improvements] add up over time",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Language learning",
+              "prompt": "Say ten minutes of daily listening builds fluency gradually.",
+              "answer": "Ten minutes of daily listening might seem tiny, but those small habits add up over time."
+            },
+            {
+              "label": "B",
+              "context": "Saving money",
+              "prompt": "Say trimming little expenses grows into real savings.",
+              "answer": "Skipping takeout once a week feels minor, yet small savings really add up over time."
+            },
+            {
+              "label": "C",
+              "context": "Reading",
+              "prompt": "Say reading five pages a night adds up to many books a year.",
+              "answer": "Reading just five pages before bed proves how small efforts add up over time."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "better late than never",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning piano",
+              "prompt": "Say starting music lessons in your thirties is still worth it.",
+              "answer": "I finally signed up for piano lessons at thirty; better late than never, right?"
+            },
+            {
+              "label": "B",
+              "context": "Exercise",
+              "prompt": "Say beginning a gym routine later in life still counts.",
+              "answer": "I didn't take strength training seriously until this year, but better late than never."
+            },
+            {
+              "label": "C",
+              "context": "Replying to a friend",
+              "prompt": "Say texting back after a busy week is still good.",
+              "answer": "I finally sent her a long voice note after forgetting all week. Better late than never."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "I get the impression [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A new coworker",
+              "prompt": "Say a colleague seems calm under pressure.",
+              "answer": "I get the impression our new lead handles tight deadlines without panicking."
+            },
+            {
+              "label": "B",
+              "context": "Neighborhood cafe",
+              "prompt": "Say a cafe seems popular with remote workers.",
+              "answer": "I get the impression that corner cafe is mostly packed with freelancers all morning."
+            },
+            {
+              "label": "C",
+              "context": "Office policy",
+              "prompt": "Say management seems open to flexible hours.",
+              "answer": "From yesterday's email, I get the impression they're open to more flexible start times."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "not all readily available on [platform/place]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Movies",
+              "prompt": "Say older films aren't easy to find on one streaming app.",
+              "answer": "Classic indie movies aren't all readily available on a single streaming platform."
+            },
+            {
+              "label": "B",
+              "context": "Ingredients",
+              "prompt": "Say authentic spices aren't easy to find at regular supermarkets.",
+              "answer": "Fresh regional herbs aren't all readily available at standard grocery stores."
+            },
+            {
+              "label": "C",
+              "context": "Books",
+              "prompt": "Say technical references aren't always online for free.",
+              "answer": "Reliable Vietnamese history books aren't all readily available in digital editions."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "a whole support system behind [you]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Starting a business",
+              "prompt": "Say founders rely on mentors, family, and teammates.",
+              "answer": "Even solo founders usually have a whole support system behind them, from mentors to family."
+            },
+            {
+              "label": "B",
+              "context": "Preparing for exams",
+              "prompt": "Say students succeed thanks to teachers and study groups.",
+              "answer": "When you have a whole support system behind you, exam prep feels far less isolating."
+            },
+            {
+              "label": "C",
+              "context": "New parents",
+              "prompt": "Say raising a baby is easier with relatives nearby.",
+              "answer": "Living near grandparents gives new parents a whole support system behind them."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "put [your] ego aside and [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Code review",
+              "prompt": "Say accepting feedback gracefully helps the project.",
+              "answer": "Sometimes you have to put your ego aside and accept blunt feedback on your draft."
+            },
+            {
+              "label": "B",
+              "context": "Asking for help",
+              "prompt": "Say admitting you are stuck saves everyone hours.",
+              "answer": "It takes maturity to put your ego aside and ask a junior colleague how the tool works."
+            },
+            {
+              "label": "C",
+              "context": "Arguments",
+              "prompt": "Say apologizing first fixes friendships faster.",
+              "answer": "When a small misunderstanding blows up, I try to put my ego aside and apologize first."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "those lessons carry over well beyond [field]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Music",
+              "prompt": "Say patience from practicing applies to careers too.",
+              "answer": "Learning to practice patiently builds focus, and those lessons carry over well beyond music."
+            },
+            {
+              "label": "B",
+              "context": "Cooking",
+              "prompt": "Say planning meal prep improves project management.",
+              "answer": "Timing five dishes at once teaches prioritization, and those lessons carry over well beyond the kitchen."
+            },
+            {
+              "label": "C",
+              "context": "Volunteering",
+              "prompt": "Say community work strengthens leadership skills.",
+              "answer": "Organizing volunteers teaches empathy, and those lessons carry over well beyond charity work."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "I'd say yes, though I'm biased, because [reason]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Coffee shops",
+              "prompt": "Say a cafe is the best in town while admitting you are a regular.",
+              "answer": "I'd say yes, it's the best cafe here, though I'm biased, because the barista knows my order."
+            },
+            {
+              "label": "B",
+              "context": "Hometown food",
+              "prompt": "Say your hometown has great noodles while admitting your roots.",
+              "answer": "I'd say yes, our local soup is unbeatable, though I'm biased, because I grew up eating it."
+            },
+            {
+              "label": "C",
+              "context": "Remote work",
+              "prompt": "Say working from home is more productive for you.",
+              "answer": "I'd say yes, remote work wins hands down, though I'm biased, because I hate commuting."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "run out of energy",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Long workday",
+              "prompt": "Say you lose stamina by late afternoon.",
+              "answer": "If I skip lunch, I completely run out of energy by four in the afternoon."
+            },
+            {
+              "label": "B",
+              "context": "Sightseeing",
+              "prompt": "Say walking all day exhausts travelers quickly.",
+              "answer": "We packed too many museums into day one and ran out of energy before dinner."
+            },
+            {
+              "label": "C",
+              "context": "Hosting guests",
+              "prompt": "Say socializing for hours drains your battery.",
+              "answer": "I love hosting dinner, but after three straight hours of talking I run out of energy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Watch sports eats up time I could spend on other shows.",
+          "corrected": "Watching sports eats up time I could spend on other shows.",
+          "focus": "gerund subject: 'Watching sports' (not bare verb 'Watch sports')"
+        },
+        {
+          "id": "e2",
+          "flawed": "Watching sports eat up time I could spend on other shows.",
+          "corrected": "Watching sports eats up time I could spend on other shows.",
+          "focus": "subject-verb agreement: gerund subject takes singular 'eats'"
+        },
+        {
+          "id": "e3",
+          "flawed": "I just checked scores in TikTok and watched the highlights afterward.",
+          "corrected": "I just checked scores on TikTok and watched the highlights afterward.",
+          "focus": "preposition for social platforms: 'on TikTok' (not 'in TikTok')"
+        },
+        {
+          "id": "e4",
+          "flawed": "Being active from a young age gets you more as just fitness.",
+          "corrected": "Being active from a young age gets you more than just fitness.",
+          "focus": "comparative conjunction: 'more than' (not 'more as')"
+        },
+        {
+          "id": "e5",
+          "flawed": "I haven't watched TV since about six years.",
+          "corrected": "I haven't watched TV in about six years.",
+          "focus": "duration preposition: 'in/for about six years' (not 'since')"
+        },
+        {
+          "id": "e6",
+          "flawed": "My dad has to hunt of football matches online.",
+          "corrected": "My dad has to hunt for football matches online.",
+          "focus": "phrasal verb preposition: 'hunt for' (not 'hunt of')"
+        },
+        {
+          "id": "e7",
+          "flawed": "He had to subscribe in streaming services to watch the games.",
+          "corrected": "He had to subscribe to streaming services to watch the games.",
+          "focus": "verb preposition: 'subscribe to' (not 'subscribe in')"
+        },
+        {
+          "id": "e8",
+          "flawed": "You're mainly responsible of your own performance in individual sports.",
+          "corrected": "You're mainly responsible for your own performance in individual sports.",
+          "focus": "adjective preposition: 'responsible for' (not 'responsible of')"
+        },
+        {
+          "id": "e9",
+          "flawed": "You're not truly in your own when you have coaches behind you.",
+          "corrected": "You're not truly on your own when you have coaches behind you.",
+          "focus": "fixed idiom: 'on your own' (not 'in your own')"
+        },
+        {
+          "id": "e10",
+          "flawed": "Even if that means admit someone else is better at something.",
+          "corrected": "Even if that means admitting someone else is better at something.",
+          "focus": "verb pattern: 'mean + gerund' -> 'means admitting'"
+        },
+        {
+          "id": "e11",
+          "flawed": "I've been pretty afraid of go underwater ever since.",
+          "corrected": "I've been pretty afraid of going underwater ever since.",
+          "focus": "preposition + gerund: 'afraid of going' (not 'afraid of go')"
+        },
+        {
+          "id": "e12",
+          "flawed": "It feels different when I'm in control on a boat.",
+          "corrected": "It feels different when I'm in control of a boat.",
+          "focus": "fixed phrase: 'in control of' (not 'in control on')"
+        },
+        {
+          "id": "e13",
+          "flawed": "People also swim in rivers, what I find pretty dangerous.",
+          "corrected": "People also swim in rivers, which I find pretty dangerous.",
+          "focus": "non-defining relative pronoun: 'which' (not 'what')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "choreography",
+            "technical skill",
+            "energy skaters bring",
+            "to a performance"
+          ],
+          "answer": "I love the choreography, the technical skill, and the energy skaters bring to a performance."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "watching sports",
+            "eats up time",
+            "spend on other shows"
+          ],
+          "answer": "Watching sports eats up time I could spend on other shows."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "World Cup",
+            "for instance",
+            "checked scores on TikTok",
+            "watched highlights afterward"
+          ],
+          "answer": "During the World Cup, for instance, I just checked scores on TikTok and watched the highlights afterward."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "being active",
+            "from a young age",
+            "more than just fitness"
+          ],
+          "answer": "Being active from a young age gets you more than just fitness."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "discipline and consistency",
+            "small improvements",
+            "add up over time"
+          ],
+          "answer": "It teaches you discipline and consistency, and that small improvements add up over time."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "haven't watched it",
+            "about six years",
+            "wrong person to ask"
+          ],
+          "answer": "I haven't watched it in about six years, so I'm probably the wrong person to ask!"
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "hunt for football matches",
+            "subscribe to streaming services",
+            "get the impression",
+            "readily available on regular TV"
+          ],
+          "answer": "My dad has to hunt for football matches online or subscribe to streaming services, though, so I get the impression it's not all readily available on regular TV."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "responsible for your own performance",
+            "whole support system",
+            "not truly on your own"
+          ],
+          "answer": "In individual sports, you're mainly responsible for your own performance, though you still have coaches and a whole support system behind you, so you're not truly on your own."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "different personalities",
+            "resolve conflicts",
+            "put your ego aside",
+            "put team ahead of achievements",
+            "admitting someone else is better"
+          ],
+          "answer": "You learn to work with different personalities, resolve conflicts, put your ego aside, and put the team ahead of your own achievements, even if that means admitting someone else is better at something."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "those lessons",
+            "carry over",
+            "well beyond sports"
+          ],
+          "answer": "And I think those lessons carry over well beyond sports."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "nearly drowned once",
+            "ever since",
+            "afraid of going underwater"
+          ],
+          "answer": "I nearly drowned once, and ever since, I've been pretty afraid of going underwater."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "feels different",
+            "in control of a boat",
+            "something holding me up"
+          ],
+          "answer": "I guess it feels different when I'm in control of a boat or have something holding me up."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "swimming pools",
+            "probably the safest",
+            "ones with lifeguards"
+          ],
+          "answer": "Swimming pools are probably the safest, especially ones with lifeguards."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "in my hometown",
+            "swim in rivers",
+            "pretty dangerous",
+            "experienced swimmers"
+          ],
+          "answer": "In my hometown, though, people also swim in rivers, which I find pretty dangerous, even for experienced swimmers."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "happening underwater",
+            "strong currents",
+            "muscle cramp",
+            "run out of energy"
+          ],
+          "answer": "You never know what's happening underwater, how strong the currents are, or whether you'll suddenly get a muscle cramp or run out of energy."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you enjoy watching sports?",
+          "target_phrases": [
+            "bring energy to a performance",
+            "eat up time",
+            "check scores",
+            "sit through a whole match"
+          ],
+          "model_answer": "I do, actually, but mostly figure skating. I love the choreography, the technical skill, and the energy skaters bring to a performance. Other than that, not really. Watching sports eats up time I could spend on other shows. During the World Cup, for instance, I just checked scores on TikTok and watched the highlights afterward. Way more efficient than sitting through a whole match!",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Did you play any sports when you were younger?",
+          "target_phrases": [
+            "from a young age",
+            "discipline and consistency",
+            "add up over time",
+            "pick up that mindset",
+            "better late than never",
+            "work on getting stronger"
+          ],
+          "model_answer": "Sadly, no, and I wish I had. Being active from a young age gets you more than just fitness. It teaches you discipline and consistency, and that small improvements add up over time. I wish I'd picked up that mindset earlier. Better late than never, though. I'm working on getting stronger now.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you think there's too much sport on television in your country?",
+          "target_phrases": [
+            "hunt for football matches",
+            "subscribe to streaming services",
+            "get the impression",
+            "readily available"
+          ],
+          "model_answer": "Honestly, no idea, because I don't really watch TV. I haven't watched it in about six years, so I'm probably the wrong person to ask! My dad has to hunt for football matches online or subscribe to streaming services, though, so I get the impression it's not all readily available on regular TV. But I wouldn't want to judge without knowing more.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "What are the differences between team sports and individual sports?",
+          "target_phrases": [
+            "interpersonal skills",
+            "support system",
+            "resolve conflicts",
+            "put your ego aside",
+            "put the team ahead of your own achievements",
+            "carry over well beyond sports"
+          ],
+          "model_answer": "I think the biggest difference is the interpersonal skills. In individual sports, you're mainly responsible for your own performance, though you still have coaches and a whole support system behind you, so you're not truly on your own. But team sports demand a different kind of cooperation. You learn to work with different personalities, resolve conflicts, put your ego aside, and put the team ahead of your own achievements, even if that means admitting someone else is better at something. And I think those lessons carry over well beyond sports.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Is it difficult to learn how to swim?",
+          "target_phrases": [
+            "though I'm biased",
+            "nearly drown",
+            "go underwater",
+            "what's up with me",
+            "in control of a boat",
+            "hold me up",
+            "surrounded by water"
+          ],
+          "model_answer": "I'd say yes, though I'm biased, because I can't swim. I nearly drowned once, and ever since, I've been pretty afraid of going underwater. The funny thing is I can sail a small boat and go kayaking. I don't know what's up with me! I guess it feels different when I'm in control of a boat or have something holding me up. But being completely surrounded by water? No, thanks.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "Where do people in your country usually go swimming?",
+          "target_phrases": [
+            "strong currents",
+            "get a muscle cramp",
+            "run out of energy"
+          ],
+          "model_answer": "Swimming pools are probably the safest, especially ones with lifeguards. In my hometown, though, people also swim in rivers, which I find pretty dangerous, even for experienced swimmers. You never know what's happening underwater, how strong the currents are, or whether you'll suddenly get a muscle cramp or run out of energy.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

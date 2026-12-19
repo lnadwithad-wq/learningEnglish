@@ -1,0 +1,1452 @@
+{
+  "topic_id": 50,
+  "topic": "Teachers",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 24,
+    "matching_rounds": 2,
+    "core_sentences": 13,
+    "gap_fill_items_total": 39,
+    "pass1_total_blanks": 32,
+    "pass2_total_blanks": 90,
+    "pass3_total_blanks": 125,
+    "context_transfer_prompts": 27,
+    "error_correction_items": 12,
+    "reconstruction_items": 13,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a math-focused class",
+          "meaning": "a school track or group centered heavily on mathematics"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "the history behind [them]",
+          "meaning": "the background events and origins that explain something"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "got all of us hooked",
+          "meaning": "made everyone deeply interested and eager for more"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "structure",
+          "phrase": "less about [the subject] and more about [how you communicate it]",
+          "meaning": "used to show that the second factor matters more than the first"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "get people to learn",
+          "meaning": "successfully motivate or help others pick up new knowledge"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "left a much better impression",
+          "meaning": "created a far more positive lasting memory or feeling"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "structure",
+          "phrase": "this might sound dark",
+          "meaning": "used to warn someone before mentioning a harsh or painful memory"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "made me feel inferior",
+          "meaning": "caused someone to feel lower in value or ability than others"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "kept comparing me with [another student]",
+          "meaning": "repeatedly judged someone against another person"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "structure",
+          "phrase": "now that [I'm a teacher myself]",
+          "meaning": "because of a new situation or role that applies today"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "affected how I saw myself",
+          "meaning": "changed my view of my own worth or confidence"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "fonder memories",
+          "meaning": "warmer and more affectionate recollections of the past"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "in my parents' day",
+          "meaning": "during the time period when my parents were young"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "little room for [students] to [speak up]",
+          "meaning": "almost no freedom or opportunity to do something"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "speak up",
+          "meaning": "express your opinion openly without holding back"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "talk to [teachers] more freely",
+          "meaning": "have conversations openly and comfortably without fear"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "structure",
+          "phrase": "there's nothing wrong with [telling a teacher]",
+          "meaning": "used to say an action is completely reasonable and acceptable"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "talking behind their back",
+          "meaning": "saying negative things about someone when they are not there"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "bad-mouthing them",
+          "meaning": "criticizing someone harshly or disrespectfully to others"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "constructive criticism",
+          "meaning": "helpful, specific feedback meant to improve performance"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "run regular evaluations",
+          "meaning": "conduct formal reviews on a consistent schedule"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "knows the subject inside out",
+          "meaning": "understands a topic thoroughly in every detail"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "bad at delivering lessons",
+          "meaning": "weak at presenting and explaining material effectively in class"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "creates unnecessary stress",
+          "meaning": "causes avoidable pressure or anxiety"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "We were ___ a math-focused class, so nobody cared ___ literature, but she told stories about the poems, the authors, and the history ___ them, and she got all ___ us hooked.",
+          "cues": [],
+          "answers": [
+            "in",
+            "about",
+            "behind",
+            "of"
+          ],
+          "full_sentence": "We were in a math-focused class, so nobody cared about literature, but she told stories about the poems, the authors, and the history behind them, and she got all of us hooked.",
+          "note": "in a class | care about | history behind | all of us hooked"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "It's less ___ the subject and more about ___ you communicate it and get people ___ learn.",
+          "cues": [],
+          "answers": [
+            "about",
+            "how",
+            "to"
+          ],
+          "full_sentence": "It's less about the subject and more about how you communicate it and get people to learn.",
+          "note": "less about ... more about | get someone to + V"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "My high school teachers left ___ much better impression.",
+          "cues": [],
+          "answers": [
+            "a"
+          ],
+          "full_sentence": "My high school teachers left a much better impression.",
+          "note": "leave a good/better impression"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "This might sound dark, but some ___ my teachers in primary and middle school bullied me and made me feel inferior, and kept comparing me ___ another student ___ was considered really smart.",
+          "cues": [],
+          "answers": [
+            "of",
+            "with",
+            "who"
+          ],
+          "full_sentence": "This might sound dark, but some of my teachers in primary and middle school bullied me and made me feel inferior, and kept comparing me with another student who was considered really smart.",
+          "note": "some of | compare with | rel. pronoun who"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Now ___ I'm a teacher myself, I honestly can't understand ___ they thought that was okay.",
+          "cues": [],
+          "answers": [
+            "that",
+            "why"
+          ],
+          "full_sentence": "Now that I'm a teacher myself, I honestly can't understand why they thought that was okay.",
+          "note": "now that + clause | indirect question with why"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "It affected ___ I saw myself, so I have way fonder memories ___ high school.",
+          "cues": [],
+          "answers": [
+            "how",
+            "of"
+          ],
+          "full_sentence": "It affected how I saw myself, so I have way fonder memories of high school.",
+          "note": "affect how | fond memories of"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Teachers were much stricter ___ my parents' day, ___ some even hit students.",
+          "cues": [],
+          "answers": [
+            "in",
+            "and"
+          ],
+          "full_sentence": "Teachers were much stricter in my parents' day, and some even hit students.",
+          "note": "in someone's day | comparative + much"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "The relationship was formal, ___ little room ___ students ___ speak up.",
+          "cues": [],
+          "answers": [
+            "with",
+            "for",
+            "to"
+          ],
+          "full_sentence": "The relationship was formal, with little room for students to speak up.",
+          "note": "with little room for + someone + to V | speak up"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Students can talk ___ teachers more freely and even share personal things, almost ___ friends.",
+          "cues": [],
+          "answers": [
+            "to",
+            "like"
+          ],
+          "full_sentence": "Students can talk to teachers more freely and even share personal things, almost like friends.",
+          "note": "talk to | almost like"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "There's nothing wrong ___ telling a teacher ___ could be better, but that's different ___ talking behind their back or bad-mouthing them.",
+          "cues": [],
+          "answers": [
+            "with",
+            "what",
+            "from"
+          ],
+          "full_sentence": "There's nothing wrong with telling a teacher what could be better, but that's different from talking behind their back or bad-mouthing them.",
+          "note": "nothing wrong with + V-ing | different from + V-ing"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I really believe everyone can grow ___ constructive criticism, teachers included, ___ schools should run regular evaluations.",
+          "cues": [],
+          "answers": [
+            "from",
+            "so"
+          ],
+          "full_sentence": "I really believe everyone can grow from constructive criticism, teachers included, so schools should run regular evaluations.",
+          "note": "grow from | run regular evaluations"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "Say a teacher knows the subject inside ___ but is bad ___ delivering lessons.",
+          "cues": [],
+          "answers": [
+            "out",
+            "at"
+          ],
+          "full_sentence": "Say a teacher knows the subject inside out but is bad at delivering lessons.",
+          "note": "know inside out | bad at + V-ing"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "Or they assess students ___ a way ___ creates unnecessary stress, like two tests ___ a single week.",
+          "cues": [],
+          "answers": [
+            "in",
+            "that",
+            "in"
+          ],
+          "full_sentence": "Or they assess students in a way that creates unnecessary stress, like two tests in a single week.",
+          "note": "in a way that | in a single week"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "We were ___ a ___ class, so nobody ___ ___ literature, but she told stories about the poems, the authors, and the ___ ___ them, and she ___ all ___ us ___.",
+          "cues": [
+            "prep.",
+            "centered on numbers",
+            "minded",
+            "prep.",
+            "past context",
+            "prep.",
+            "made",
+            "prep.",
+            "captivated"
+          ],
+          "answers": [
+            "in",
+            "math-focused",
+            "cared",
+            "about",
+            "history",
+            "behind",
+            "got",
+            "of",
+            "hooked"
+          ],
+          "full_sentence": "We were in a math-focused class, so nobody cared about literature, but she told stories about the poems, the authors, and the history behind them, and she got all of us hooked."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "It's ___ ___ the ___ and more about ___ you ___ it and ___ people ___ learn.",
+          "cues": [
+            "not as much",
+            "prep.",
+            "topic",
+            "in what way",
+            "convey",
+            "motivate",
+            "infinitive"
+          ],
+          "answers": [
+            "less",
+            "about",
+            "subject",
+            "how",
+            "communicate",
+            "get",
+            "to"
+          ],
+          "full_sentence": "It's less about the subject and more about how you communicate it and get people to learn."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "My high school teachers ___ ___ much better ___.",
+          "cues": [
+            "created",
+            "article",
+            "lasting mark"
+          ],
+          "answers": [
+            "left",
+            "a",
+            "impression"
+          ],
+          "full_sentence": "My high school teachers left a much better impression."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "This might sound ___, but some ___ my teachers in primary and middle school ___ me and made me feel ___, and ___ ___ me ___ another student ___ was ___ really smart.",
+          "cues": [
+            "bleak/grim",
+            "prep.",
+            "harassed",
+            "lesser",
+            "continued",
+            "measuring",
+            "prep.",
+            "rel. pronoun",
+            "regarded as"
+          ],
+          "answers": [
+            "dark",
+            "of",
+            "bullied",
+            "inferior",
+            "kept",
+            "comparing",
+            "with",
+            "who",
+            "considered"
+          ],
+          "full_sentence": "This might sound dark, but some of my teachers in primary and middle school bullied me and made me feel inferior, and kept comparing me with another student who was considered really smart."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "___ ___ I'm a teacher ___, I ___ can't ___ ___ they thought that was okay.",
+          "cues": [
+            "since",
+            "conj.",
+            "reflexive",
+            "truly/frankly",
+            "grasp",
+            "conj."
+          ],
+          "answers": [
+            "Now",
+            "that",
+            "myself",
+            "honestly",
+            "understand",
+            "why"
+          ],
+          "full_sentence": "Now that I'm a teacher myself, I honestly can't understand why they thought that was okay."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "It ___ ___ I saw ___, so I have way ___ ___ ___ high school.",
+          "cues": [
+            "shaped/impacted",
+            "the way",
+            "reflexive",
+            "warmer",
+            "recollections",
+            "prep."
+          ],
+          "answers": [
+            "affected",
+            "how",
+            "myself",
+            "fonder",
+            "memories",
+            "of"
+          ],
+          "full_sentence": "It affected how I saw myself, so I have way fonder memories of high school."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "Teachers were much ___ ___ my parents' ___, ___ some even ___ students.",
+          "cues": [
+            "harsher",
+            "prep.",
+            "era/time",
+            "conj.",
+            "struck"
+          ],
+          "answers": [
+            "stricter",
+            "in",
+            "day",
+            "and",
+            "hit"
+          ],
+          "full_sentence": "Teachers were much stricter in my parents' day, and some even hit students."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "The relationship was ___, ___ ___ ___ ___ students ___ ___ ___.",
+          "cues": [
+            "distant/stiff",
+            "prep.",
+            "scarce",
+            "space/chance",
+            "prep.",
+            "infinitive",
+            "voice views",
+            "particle"
+          ],
+          "answers": [
+            "formal",
+            "with",
+            "little",
+            "room",
+            "for",
+            "to",
+            "speak",
+            "up"
+          ],
+          "full_sentence": "The relationship was formal, with little room for students to speak up."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Students can talk ___ teachers more ___ and even ___ ___ things, almost ___ friends.",
+          "cues": [
+            "prep.",
+            "openly",
+            "disclose",
+            "private",
+            "prep."
+          ],
+          "answers": [
+            "to",
+            "freely",
+            "share",
+            "personal",
+            "like"
+          ],
+          "full_sentence": "Students can talk to teachers more freely and even share personal things, almost like friends."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "There's nothing wrong ___ ___ a teacher ___ could be better, but that's ___ ___ ___ ___ their ___ or ___ them.",
+          "cues": [
+            "prep.",
+            "informing",
+            "pronoun",
+            "distinct",
+            "prep.",
+            "gossiping",
+            "prep.",
+            "out of sight",
+            "trashing"
+          ],
+          "answers": [
+            "with",
+            "telling",
+            "what",
+            "different",
+            "from",
+            "talking",
+            "behind",
+            "back",
+            "bad-mouthing"
+          ],
+          "full_sentence": "There's nothing wrong with telling a teacher what could be better, but that's different from talking behind their back or bad-mouthing them."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I really believe everyone can ___ ___ ___ ___, teachers included, ___ schools should ___ ___ ___.",
+          "cues": [
+            "improve",
+            "prep.",
+            "helpful",
+            "feedback",
+            "conj.",
+            "conduct",
+            "routine",
+            "reviews"
+          ],
+          "answers": [
+            "grow",
+            "from",
+            "constructive",
+            "criticism",
+            "so",
+            "run",
+            "regular",
+            "evaluations"
+          ],
+          "full_sentence": "I really believe everyone can grow from constructive criticism, teachers included, so schools should run regular evaluations."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "Say a teacher knows the ___ ___ ___ but is ___ ___ ___ ___.",
+          "cues": [
+            "material",
+            "thoroughly",
+            "particle",
+            "weak",
+            "prep.",
+            "presenting",
+            "classes"
+          ],
+          "answers": [
+            "subject",
+            "inside",
+            "out",
+            "bad",
+            "at",
+            "delivering",
+            "lessons"
+          ],
+          "full_sentence": "Say a teacher knows the subject inside out but is bad at delivering lessons."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "Or they ___ students ___ a way ___ ___ ___ ___, like two tests ___ a ___ week.",
+          "cues": [
+            "grade/evaluate",
+            "prep.",
+            "rel. pronoun",
+            "causes",
+            "avoidable",
+            "pressure",
+            "prep.",
+            "sole/one"
+          ],
+          "answers": [
+            "assess",
+            "in",
+            "that",
+            "creates",
+            "unnecessary",
+            "stress",
+            "in",
+            "single"
+          ],
+          "full_sentence": "Or they assess students in a way that creates unnecessary stress, like two tests in a single week."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "We were ___ a ___ class, so nobody ___ ___ ___, but she ___ ___ about the poems, the authors, and the ___ ___ them, and she ___ ___ ___ us ___.",
+          "cues": [],
+          "answers": [
+            "in",
+            "math-focused",
+            "cared",
+            "about",
+            "literature",
+            "told",
+            "stories",
+            "history",
+            "behind",
+            "got",
+            "all",
+            "of",
+            "hooked"
+          ],
+          "full_sentence": "We were in a math-focused class, so nobody cared about literature, but she told stories about the poems, the authors, and the history behind them, and she got all of us hooked."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "It's ___ ___ the ___ and ___ ___ ___ you ___ it and ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "less",
+            "about",
+            "subject",
+            "more",
+            "about",
+            "how",
+            "communicate",
+            "get",
+            "people",
+            "to",
+            "learn"
+          ],
+          "full_sentence": "It's less about the subject and more about how you communicate it and get people to learn."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "My high school teachers ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "left",
+            "a",
+            "much",
+            "better",
+            "impression"
+          ],
+          "full_sentence": "My high school teachers left a much better impression."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "This ___ sound ___, but some ___ my teachers in primary and middle school ___ me and ___ me ___ ___, and ___ ___ me ___ another student ___ was ___ really ___.",
+          "cues": [],
+          "answers": [
+            "might",
+            "dark",
+            "of",
+            "bullied",
+            "made",
+            "feel",
+            "inferior",
+            "kept",
+            "comparing",
+            "with",
+            "who",
+            "considered",
+            "smart"
+          ],
+          "full_sentence": "This might sound dark, but some of my teachers in primary and middle school bullied me and made me feel inferior, and kept comparing me with another student who was considered really smart."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ ___ I'm a teacher ___, I ___ ___ ___ ___ they ___ that was ___.",
+          "cues": [],
+          "answers": [
+            "Now",
+            "that",
+            "myself",
+            "honestly",
+            "can't",
+            "understand",
+            "why",
+            "thought",
+            "okay"
+          ],
+          "full_sentence": "Now that I'm a teacher myself, I honestly can't understand why they thought that was okay."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "It ___ ___ I ___ ___, so I have ___ ___ ___ ___ high school.",
+          "cues": [],
+          "answers": [
+            "affected",
+            "how",
+            "saw",
+            "myself",
+            "way",
+            "fonder",
+            "memories",
+            "of"
+          ],
+          "full_sentence": "It affected how I saw myself, so I have way fonder memories of high school."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "Teachers were ___ ___ ___ my parents' ___, ___ some ___ ___ students.",
+          "cues": [],
+          "answers": [
+            "much",
+            "stricter",
+            "in",
+            "day",
+            "and",
+            "even",
+            "hit"
+          ],
+          "full_sentence": "Teachers were much stricter in my parents' day, and some even hit students."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "The ___ was ___, ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "relationship",
+            "formal",
+            "with",
+            "little",
+            "room",
+            "for",
+            "students",
+            "to",
+            "speak",
+            "up"
+          ],
+          "full_sentence": "The relationship was formal, with little room for students to speak up."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "Students can ___ ___ teachers more ___ and even ___ ___ ___, ___ ___ friends.",
+          "cues": [],
+          "answers": [
+            "talk",
+            "to",
+            "freely",
+            "share",
+            "personal",
+            "things",
+            "almost",
+            "like"
+          ],
+          "full_sentence": "Students can talk to teachers more freely and even share personal things, almost like friends."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "There's ___ ___ ___ ___ a teacher ___ could be ___, but that's ___ ___ ___ ___ their ___ or ___ them.",
+          "cues": [],
+          "answers": [
+            "nothing",
+            "wrong",
+            "with",
+            "telling",
+            "what",
+            "better",
+            "different",
+            "from",
+            "talking",
+            "behind",
+            "back",
+            "bad-mouthing"
+          ],
+          "full_sentence": "There's nothing wrong with telling a teacher what could be better, but that's different from talking behind their back or bad-mouthing them."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I really ___ everyone can ___ ___ ___ ___, teachers ___, ___ schools ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "believe",
+            "grow",
+            "from",
+            "constructive",
+            "criticism",
+            "included",
+            "so",
+            "should",
+            "run",
+            "regular",
+            "evaluations"
+          ],
+          "full_sentence": "I really believe everyone can grow from constructive criticism, teachers included, so schools should run regular evaluations."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "Say a teacher ___ the ___ ___ ___ but is ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "knows",
+            "subject",
+            "inside",
+            "out",
+            "bad",
+            "at",
+            "delivering",
+            "lessons"
+          ],
+          "full_sentence": "Say a teacher knows the subject inside out but is bad at delivering lessons."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "Or they ___ students ___ a ___ ___ ___ ___ ___, ___ two tests ___ a ___ week.",
+          "cues": [],
+          "answers": [
+            "assess",
+            "in",
+            "way",
+            "that",
+            "creates",
+            "unnecessary",
+            "stress",
+            "like",
+            "in",
+            "single"
+          ],
+          "full_sentence": "Or they assess students in a way that creates unnecessary stress, like two tests in a single week."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "got all of us hooked",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A new TV series",
+              "prompt": "Say the first episode immediately captured your roommates' attention.",
+              "answer": "My roommate put on the pilot episode of that mystery show, and it got all of us hooked."
+            },
+            {
+              "label": "B",
+              "context": "A board game",
+              "prompt": "Say one round of a new game made the whole group want to keep playing.",
+              "answer": "Once we learned the rules, that card game got all of us hooked for the rest of the night."
+            },
+            {
+              "label": "C",
+              "context": "A podcast",
+              "prompt": "Say a friend recommended a storytelling podcast everyone loved.",
+              "answer": "He played ten minutes of a history podcast on our road trip and got all of us hooked."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "less about [X] and more about [Y]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Good cooking",
+              "prompt": "Say great cooking depends more on fresh ingredients than fancy tools.",
+              "answer": "Great home cooking is less about fancy equipment and more about fresh ingredients."
+            },
+            {
+              "label": "B",
+              "context": "Learning a language",
+              "prompt": "Say fluency comes more from daily practice than talent.",
+              "answer": "Getting fluent is less about natural talent and more about showing up every day."
+            },
+            {
+              "label": "C",
+              "context": "Teamwork",
+              "prompt": "Say a strong team relies more on clear communication than big egos.",
+              "answer": "Good teamwork is less about having superstars and more about listening to each other."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "left a much better impression",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Job interviews",
+              "prompt": "Say the second company felt far more welcoming than the first.",
+              "answer": "The second interview team listened carefully and left a much better impression."
+            },
+            {
+              "label": "B",
+              "context": "Cafes",
+              "prompt": "Say the new bakery felt warmer than the chain across the street.",
+              "answer": "The little bakery down the block left a much better impression than the big chain."
+            },
+            {
+              "label": "C",
+              "context": "Hotels",
+              "prompt": "Say helpful front-desk staff made a bigger difference than luxury decor.",
+              "answer": "The friendly staff at the smaller hotel left a much better impression on us."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "now that [I'm ...]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Living independently",
+              "prompt": "Say paying your own bills makes you appreciate your parents' effort.",
+              "answer": "Now that I pay my own bills, I finally appreciate how hard my parents budgeted."
+            },
+            {
+              "label": "B",
+              "context": "Working full-time",
+              "prompt": "Say having a full-time job changed how you spend weekends.",
+              "answer": "Now that I work full-time, I protect my quiet Sunday mornings a lot more."
+            },
+            {
+              "label": "C",
+              "context": "Owning a pet",
+              "prompt": "Say adopting a dog made you understand your friend's schedule.",
+              "answer": "Now that I have a dog myself, I totally get why she rushes home after dinner."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "little room for [people] to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Tight schedules",
+              "prompt": "Say back-to-back flights leave no margin for delays.",
+              "answer": "A forty-minute layover leaves little room for the airline to recover from a delay."
+            },
+            {
+              "label": "B",
+              "context": "Rigid workplaces",
+              "prompt": "Say overly scripted jobs stop employees from being creative.",
+              "answer": "That rigid process left little room for the team to try new ideas."
+            },
+            {
+              "label": "C",
+              "context": "Small apartments",
+              "prompt": "Say a tiny studio gives you almost no space to host guests.",
+              "answer": "My first studio left little room for me to even set up a dining table."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "there's nothing wrong with [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Taking a break",
+              "prompt": "Say resting on a weekend afternoon is completely fine.",
+              "answer": "There's nothing wrong with taking a slow Sunday afternoon to recharge."
+            },
+            {
+              "label": "B",
+              "context": "Asking for help",
+              "prompt": "Say asking a coworker to double-check your work is smart.",
+              "answer": "There's nothing wrong with asking someone to review a draft before you send it."
+            },
+            {
+              "label": "C",
+              "context": "Saying no",
+              "prompt": "Say turning down extra plans when you are tired is reasonable.",
+              "answer": "There's nothing wrong with skipping a party when you genuinely need sleep."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "talking behind [their] back",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Office conflict",
+              "prompt": "Say direct feedback is healthier than gossiping about a colleague.",
+              "answer": "If you have an issue with a coworker, say it directly instead of talking behind their back."
+            },
+            {
+              "label": "B",
+              "context": "Friend groups",
+              "prompt": "Say complaining privately about a friend breaks trust.",
+              "answer": "Nothing ruins a friend group faster than people talking behind each other's backs."
+            },
+            {
+              "label": "C",
+              "context": "Sports teams",
+              "prompt": "Say teammates need to raise problems openly in the locker room.",
+              "answer": "Our captain hates gossip and tells us never to start talking behind a teammate's back."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "knows [the subject] inside out",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Mechanics",
+              "prompt": "Say your mechanic understands older cars completely.",
+              "answer": "I trust Maria with my car because she knows older Japanese engines inside out."
+            },
+            {
+              "label": "B",
+              "context": "Software",
+              "prompt": "Say one teammate understands the whole codebase.",
+              "answer": "Whenever something breaks, we call Sam because he knows the billing system inside out."
+            },
+            {
+              "label": "C",
+              "context": "Travel guides",
+              "prompt": "Say the local guide knew every hidden alley in the old town.",
+              "answer": "Our tour guide grew up in the neighborhood and knew the old quarter inside out."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "creates unnecessary stress",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Last-minute changes",
+              "prompt": "Say moving deadlines without warning stresses the whole team.",
+              "answer": "Changing a meeting agenda ten minutes beforehand creates unnecessary stress for everyone."
+            },
+            {
+              "label": "B",
+              "context": "Email notifications",
+              "prompt": "Say getting work alerts late at night causes avoidable tension.",
+              "answer": "Checking work emails right before bed just creates unnecessary stress."
+            },
+            {
+              "label": "C",
+              "context": "Overpacking a trip",
+              "prompt": "Say planning six stops a day ruins a relaxing vacation.",
+              "answer": "Cramming too many stops into one travel day creates unnecessary stress."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Nobody cared on literature until she started telling stories about the poems.",
+          "corrected": "Nobody cared about literature until she started telling stories about the poems.",
+          "focus": "preposition collocation: 'care about', not 'care on'"
+        },
+        {
+          "id": "e2",
+          "flawed": "She communicated the subject well and got all of us hook.",
+          "corrected": "She communicated the subject well and got all of us hooked.",
+          "focus": "adjective form in 'get someone hooked' (past participle, not base verb)"
+        },
+        {
+          "id": "e3",
+          "flawed": "Great teaching is about how you get people learn.",
+          "corrected": "Great teaching is about how you get people to learn.",
+          "focus": "causative verb pattern: 'get someone to do', not bare infinitive"
+        },
+        {
+          "id": "e4",
+          "flawed": "My high school teachers left much better impression.",
+          "corrected": "My high school teachers left a much better impression.",
+          "focus": "missing indefinite article before singular countable noun 'impression'"
+        },
+        {
+          "id": "e5",
+          "flawed": "Some teachers made me to feel inferior in front of the class.",
+          "corrected": "Some teachers made me feel inferior in front of the class.",
+          "focus": "causative 'make': 'make someone feel', not 'make someone to feel'"
+        },
+        {
+          "id": "e6",
+          "flawed": "She kept comparing me with another student which was considered really smart.",
+          "corrected": "She kept comparing me with another student who was considered really smart.",
+          "focus": "relative pronoun for a person: 'who', not 'which'"
+        },
+        {
+          "id": "e7",
+          "flawed": "Now that I am a teacher myself, I can't understand why did they do that.",
+          "corrected": "Now that I am a teacher myself, I can't understand why they did that.",
+          "focus": "indirect question word order: 'why they did', not 'why did they'"
+        },
+        {
+          "id": "e8",
+          "flawed": "It affected how I saw myself, so I have much fonder memories to high school.",
+          "corrected": "It affected how I saw myself, so I have much fonder memories of high school.",
+          "focus": "preposition collocation: 'memories of', not 'memories to'"
+        },
+        {
+          "id": "e9",
+          "flawed": "The relationship was formal, with few room for students to speak up.",
+          "corrected": "The relationship was formal, with little room for students to speak up.",
+          "focus": "quantifier with uncountable noun 'room': 'little room', not 'few room'"
+        },
+        {
+          "id": "e10",
+          "flawed": "There's nothing wrong with tell a teacher what could be better.",
+          "corrected": "There's nothing wrong with telling a teacher what could be better.",
+          "focus": "preposition + gerund: 'with telling', not bare infinitive 'with tell'"
+        },
+        {
+          "id": "e11",
+          "flawed": "I really believe everyone can grow from constructive criticism, so schools should running regular evaluations.",
+          "corrected": "I really believe everyone can grow from constructive criticism, so schools should run regular evaluations.",
+          "focus": "modal + bare infinitive: 'should run', not 'should running'"
+        },
+        {
+          "id": "e12",
+          "flawed": "He knows the subject inside out, but he's bad at deliver lessons.",
+          "corrected": "He knows the subject inside out, but he's bad at delivering lessons.",
+          "focus": "preposition + gerund: 'bad at delivering', not 'bad at deliver'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "math-focused class",
+            "nobody cared about",
+            "history behind them",
+            "got all of us hooked"
+          ],
+          "answer": "We were in a math-focused class, so nobody cared about literature, but she told stories about the poems, the authors, and the history behind them, and she got all of us hooked."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "less about the subject",
+            "more about",
+            "how you communicate it",
+            "get people to learn"
+          ],
+          "answer": "It's less about the subject and more about how you communicate it and get people to learn."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "high school teachers",
+            "left a much better impression"
+          ],
+          "answer": "My high school teachers left a much better impression."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "this might sound dark",
+            "bullied me",
+            "feel inferior",
+            "comparing me with"
+          ],
+          "answer": "This might sound dark, but some of my teachers in primary and middle school bullied me and made me feel inferior, and kept comparing me with another student who was considered really smart."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "now that",
+            "teacher myself",
+            "can't understand",
+            "why they thought"
+          ],
+          "answer": "Now that I'm a teacher myself, I honestly can't understand why they thought that was okay."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "affected how I saw myself",
+            "way fonder memories"
+          ],
+          "answer": "It affected how I saw myself, so I have way fonder memories of high school."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "much stricter",
+            "in my parents' day",
+            "hit students"
+          ],
+          "answer": "Teachers were much stricter in my parents' day, and some even hit students."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "formal",
+            "little room",
+            "speak up"
+          ],
+          "answer": "The relationship was formal, with little room for students to speak up."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "talk to teachers more freely",
+            "share personal things",
+            "almost like friends"
+          ],
+          "answer": "Students can talk to teachers more freely and even share personal things, almost like friends."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "nothing wrong with",
+            "what could be better",
+            "talking behind their back",
+            "bad-mouthing them"
+          ],
+          "answer": "There's nothing wrong with telling a teacher what could be better, but that's different from talking behind their back or bad-mouthing them."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "grow from",
+            "constructive criticism",
+            "run regular evaluations"
+          ],
+          "answer": "I really believe everyone can grow from constructive criticism, teachers included, so schools should run regular evaluations."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "knows the subject inside out",
+            "bad at delivering lessons"
+          ],
+          "answer": "Say a teacher knows the subject inside out but is bad at delivering lessons."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "assess students",
+            "creates unnecessary stress",
+            "two tests in a single week"
+          ],
+          "answer": "Or they assess students in a way that creates unnecessary stress, like two tests in a single week."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you have a favorite teacher?",
+          "target_phrases": [
+            "a math-focused class",
+            "the history behind them",
+            "got all of us hooked",
+            "less about the subject and more about how you communicate it",
+            "get people to learn"
+          ],
+          "model_answer": "Yes! My literature teacher in high school. We were in a math-focused class, so nobody cared about literature, but she told stories about the poems, the authors, and the history behind them, and she got all of us hooked. And I think that's what makes a great teacher. It's less about the subject and more about how you communicate it and get people to learn.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Which teachers do you prefer, those from primary school or junior high school?",
+          "target_phrases": [
+            "left a much better impression",
+            "this might sound dark",
+            "made me feel inferior",
+            "kept comparing me with another student",
+            "now that I'm a teacher myself",
+            "affected how I saw myself",
+            "fonder memories"
+          ],
+          "model_answer": "Neither, actually. My high school teachers left a much better impression. This might sound dark, but some of my teachers in primary and middle school bullied me and made me feel inferior, and kept comparing me with another student who was considered really smart. Now that I'm a teacher myself, I honestly can't understand why they thought that was okay. It affected how I saw myself, so I have way fonder memories of high school.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you think teachers are different now from when your parents were at school?",
+          "target_phrases": [
+            "in my parents' day",
+            "little room for students to speak up",
+            "speak up",
+            "talk to teachers more freely"
+          ],
+          "model_answer": "Definitely. Teachers were much stricter in my parents' day, and some even hit students. The relationship was formal, with little room for students to speak up. These days, it's a lot more relaxed. Students can talk to teachers more freely and even share personal things, almost like friends.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Do you think high school students should be encouraged to give feedback on their teachers?",
+          "target_phrases": [
+            "there's nothing wrong with telling a teacher",
+            "talking behind their back",
+            "bad-mouthing them",
+            "constructive criticism",
+            "run regular evaluations",
+            "knows the subject inside out",
+            "bad at delivering lessons",
+            "creates unnecessary stress"
+          ],
+          "model_answer": "Yes, as long as it's constructive. There's nothing wrong with telling a teacher what could be better, but that's different from talking behind their back or bad-mouthing them. I really believe everyone can grow from constructive criticism, teachers included, so schools should run regular evaluations. Say a teacher knows the subject inside out but is bad at delivering lessons. Or they assess students in a way that creates unnecessary stress, like two tests in a single week. Those are fixable, but only if someone actually listens to students.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1697 @@
+{
+  "topic_id": 11,
+  "topic": "Patience",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 36,
+    "matching_rounds": 3,
+    "core_sentences": 14,
+    "gap_fill_items_total": 42,
+    "pass1_total_blanks": 57,
+    "pass2_total_blanks": 104,
+    "pass3_total_blanks": 146,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 12,
+    "reconstruction_items": 14,
+    "speaking_questions": 5
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "structure",
+          "phrase": "I'd say so",
+          "meaning": "a natural, slightly measured way to say yes"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "mellow out",
+          "meaning": "become calmer and less reactive over time"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "quite a bit",
+          "meaning": "to a noticeable degree; considerably"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "over the years",
+          "meaning": "gradually across a long period of time"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "have a long fuse",
+          "meaning": "be slow to get angry; take a lot to provoke"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "structure",
+          "phrase": "it takes a lot to [verb]",
+          "meaning": "something rarely happens unless there is a major trigger"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "get under [someone's] skin",
+          "meaning": "irritate or bother someone deeply"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "lose [my] temper",
+          "meaning": "suddenly become visibly angry"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "[my] biggest pet peeve",
+          "meaning": "the specific thing that annoys someone most"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "justify the abuse of power",
+          "meaning": "try to excuse or defend using authority unfairly"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "drive [someone] up the wall",
+          "meaning": "frustrate or annoy someone intensely"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "dismiss [something] as [something]",
+          "meaning": "brush off a serious issue by labeling it as minor or inevitable"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "the exploitation of ordinary people",
+          "meaning": "unfairly taking advantage of everyday people for profit or gain"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "just human nature",
+          "meaning": "treated as an unavoidable, built-in part of how people behave"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "have very little patience for [something]",
+          "meaning": "have almost no tolerance for a particular attitude or behavior"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "structure",
+          "phrase": "it kind of depends on [clause]",
+          "meaning": "the answer varies depending on the situation"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "manage to [verb]",
+          "meaning": "succeed in doing something that takes effort"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "get into a flow state",
+          "meaning": "enter a state of deep, effortless concentration"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "work for hours without losing focus",
+          "meaning": "stay steadily concentrated on a task for a long stretch"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "get to that point",
+          "meaning": "reach a specific stage or state"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "the hard part",
+          "meaning": "the most difficult aspect of doing something"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "particularly tedious",
+          "meaning": "especially repetitive, dull, and draining"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "structure",
+          "phrase": "catch [myself] [V-ing]",
+          "meaning": "suddenly notice yourself doing something unintentionally"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "zone out",
+          "meaning": "lose concentration and drift off mentally"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "come with the territory",
+          "meaning": "be a natural, unavoidable part of a role or situation"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "structure",
+          "phrase": "it takes time for [someone] to [verb]",
+          "meaning": "a process requires patience and cannot be rushed"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "internalize [new language]",
+          "meaning": "absorb knowledge so deeply that using it feels natural"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "figure out [where someone is struggling]",
+          "meaning": "identify and understand the exact root of a problem"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "break [things] down into manageable steps",
+          "meaning": "divide a complex task into smaller, easier parts"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "walk [someone] through [something]",
+          "meaning": "guide someone carefully through a process step by step"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "have [their] own struggles",
+          "meaning": "deal with personal difficulties that others may not see"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "structure",
+          "phrase": "that said",
+          "meaning": "a natural transition introducing a contrast or qualification"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "draw a hard line at [something]",
+          "meaning": "set a strict, non-negotiable boundary against something"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be understanding of [people]",
+          "meaning": "show empathy and patience toward others' situations"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "structure",
+          "phrase": "without necessarily [V-ing]",
+          "meaning": "doing one thing without automatically implying or doing another"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "condone [what someone says or does]",
+          "meaning": "accept, excuse, or approve of behavior that is wrong"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I've mellowed ___ quite a bit ___ ___ years, and I have ___ pretty long fuse nowadays.",
+          "cues": [],
+          "answers": [
+            "out",
+            "over",
+            "the",
+            "a"
+          ],
+          "full_sentence": "I've mellowed out quite a bit over the years, and I have a pretty long fuse nowadays.",
+          "note": "mellow out | over the years | have a pretty long fuse"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "It takes ___ lot ___ genuinely get ___ my skin or make ___ lose my temper.",
+          "cues": [],
+          "answers": [
+            "a",
+            "to",
+            "under",
+            "me"
+          ],
+          "full_sentence": "It takes a lot to genuinely get under my skin or make me lose my temper.",
+          "note": "takes a lot to + V | get under my skin | make me + base V"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "My biggest pet peeve ___ pretty specific, actually. It's ___ people justify ___ abuse ___ power.",
+          "cues": [],
+          "answers": [
+            "is",
+            "when",
+            "the",
+            "of"
+          ],
+          "full_sentence": "My biggest pet peeve is pretty specific, actually. It's when people justify the abuse of power.",
+          "note": "pet peeve is | It's when + clause | the abuse of power"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "It drives ___ ___ the wall ___ people dismiss the exploitation ___ ordinary people ___ just human nature.",
+          "cues": [],
+          "answers": [
+            "me",
+            "up",
+            "when",
+            "of",
+            "as"
+          ],
+          "full_sentence": "It drives me up the wall when people dismiss the exploitation of ordinary people as just human nature.",
+          "note": "drive me up the wall | exploitation of | dismiss X as Y"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I have very ___ patience ___ that mindset, ___ I usually just disengage.",
+          "cues": [],
+          "answers": [
+            "little",
+            "for",
+            "so"
+          ],
+          "full_sentence": "I have very little patience for that mindset, so I usually just disengage.",
+          "note": "little patience (uncountable) | patience for | so + result"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "If I manage ___ get ___ a flow state, I can happily work ___ hours ___ ___ focus.",
+          "cues": [],
+          "answers": [
+            "to",
+            "into",
+            "for",
+            "without",
+            "losing"
+          ],
+          "full_sentence": "If I manage to get into a flow state, I can happily work for hours without losing focus.",
+          "note": "manage to + V | get into | for hours | without + V-ing"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Getting ___ that point ___ ___ hard part, though.",
+          "cues": [],
+          "answers": [
+            "to",
+            "is",
+            "the"
+          ],
+          "full_sentence": "Getting to that point is the hard part, though.",
+          "note": "getting to + noun | singular gerund subject + is | the hard part"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "If the work ___ particularly tedious, I still catch ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "is",
+            "myself",
+            "zoning",
+            "out"
+          ],
+          "full_sentence": "If the work is particularly tedious, I still catch myself zoning out.",
+          "note": "catch myself + V-ing | zone out"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "___ ___ English teacher, patience pretty much comes ___ ___ territory.",
+          "cues": [],
+          "answers": [
+            "As",
+            "an",
+            "with",
+            "the"
+          ],
+          "full_sentence": "As an English teacher, patience pretty much comes with the territory.",
+          "note": "As an + profession | comes with the territory"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "It ___ time ___ students ___ internalize new language.",
+          "cues": [],
+          "answers": [
+            "takes",
+            "for",
+            "to"
+          ],
+          "full_sentence": "It takes time for students to internalize new language.",
+          "note": "It takes time for + person + to + base V"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I actually enjoy figuring ___ ___ they're struggling and breaking things ___ ___ manageable steps that I can walk them ___.",
+          "cues": [],
+          "answers": [
+            "out",
+            "where",
+            "down",
+            "into",
+            "through"
+          ],
+          "full_sentence": "I actually enjoy figuring out where they're struggling and breaking things down into manageable steps that I can walk them through.",
+          "note": "figure out | break down into | walk someone through"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "Growing ___ ___ made me realize ___ everyone has ___ own struggles, ___ I've become much more understanding.",
+          "cues": [],
+          "answers": [
+            "up",
+            "has",
+            "that",
+            "their",
+            "so"
+          ],
+          "full_sentence": "Growing up has made me realize that everyone has their own struggles, so I've become much more understanding.",
+          "note": "Growing up has made me + base V | everyone -> their | so"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "That ___, there ___ certain things I draw ___ hard line ___.",
+          "cues": [],
+          "answers": [
+            "said",
+            "are",
+            "a",
+            "at"
+          ],
+          "full_sentence": "That said, there are certain things I draw a hard line at.",
+          "note": "That said | there are | draw a hard line at"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "I think you can ___ understanding ___ people ___ necessarily ___ everything they say or do.",
+          "cues": [],
+          "answers": [
+            "be",
+            "of",
+            "without",
+            "condoning"
+          ],
+          "full_sentence": "I think you can be understanding of people without necessarily condoning everything they say or do.",
+          "note": "be understanding of | without + V-ing"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I've ___ ___ quite a ___ ___ ___ ___, and I have a pretty ___ ___ nowadays.",
+          "cues": [
+            "become calmer",
+            "particle",
+            "small amount",
+            "prep.",
+            "article",
+            "long period",
+            "slow to anger",
+            "temper cord"
+          ],
+          "answers": [
+            "mellowed",
+            "out",
+            "bit",
+            "over",
+            "the",
+            "years",
+            "long",
+            "fuse"
+          ],
+          "full_sentence": "I've mellowed out quite a bit over the years, and I have a pretty long fuse nowadays."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "It ___ a ___ ___ ___ get ___ my ___ or make me ___ my ___.",
+          "cues": [
+            "requires",
+            "great deal",
+            "infinitive",
+            "truly",
+            "prep.",
+            "body surface",
+            "fail to keep",
+            "anger/composure"
+          ],
+          "answers": [
+            "takes",
+            "lot",
+            "to",
+            "genuinely",
+            "under",
+            "skin",
+            "lose",
+            "temper"
+          ],
+          "full_sentence": "It takes a lot to genuinely get under my skin or make me lose my temper."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "My biggest ___ ___ is pretty ___, actually. It's ___ people ___ the ___ ___ ___.",
+          "cues": [
+            "personal annoyance (1)",
+            "annoyance",
+            "narrow/exact",
+            "conj.",
+            "excuse/defend",
+            "misuse",
+            "prep.",
+            "authority"
+          ],
+          "answers": [
+            "pet",
+            "peeve",
+            "specific",
+            "when",
+            "justify",
+            "abuse",
+            "of",
+            "power"
+          ],
+          "full_sentence": "My biggest pet peeve is pretty specific, actually. It's when people justify the abuse of power."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "It ___ me ___ the ___ when people ___ the ___ ___ ordinary people ___ just ___ ___.",
+          "cues": [
+            "pushes/makes",
+            "prep.",
+            "room barrier",
+            "brush off",
+            "unfair use",
+            "prep.",
+            "prep.",
+            "mankind",
+            "innate traits"
+          ],
+          "answers": [
+            "drives",
+            "up",
+            "wall",
+            "dismiss",
+            "exploitation",
+            "of",
+            "as",
+            "human",
+            "nature"
+          ],
+          "full_sentence": "It drives me up the wall when people dismiss the exploitation of ordinary people as just human nature."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I have very ___ ___ ___ that ___, so I ___ just ___.",
+          "cues": [
+            "small amount",
+            "tolerance",
+            "prep.",
+            "way of thinking",
+            "normally",
+            "step back"
+          ],
+          "answers": [
+            "little",
+            "patience",
+            "for",
+            "mindset",
+            "usually",
+            "disengage"
+          ],
+          "full_sentence": "I have very little patience for that mindset, so I usually just disengage."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "If I ___ ___ get ___ a ___ ___, I can happily work ___ hours ___ ___ ___.",
+          "cues": [
+            "succeed",
+            "infinitive",
+            "prep.",
+            "deep focus",
+            "condition",
+            "prep.",
+            "prep.",
+            "dropping (V-ing)",
+            "concentration"
+          ],
+          "answers": [
+            "manage",
+            "to",
+            "into",
+            "flow",
+            "state",
+            "for",
+            "without",
+            "losing",
+            "focus"
+          ],
+          "full_sentence": "If I manage to get into a flow state, I can happily work for hours without losing focus."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "___ ___ that ___ is the ___ part, ___.",
+          "cues": [
+            "reaching (V-ing)",
+            "prep.",
+            "stage",
+            "difficult",
+            "contrast adverb"
+          ],
+          "answers": [
+            "Getting",
+            "to",
+            "point",
+            "hard",
+            "though"
+          ],
+          "full_sentence": "Getting to that point is the hard part, though."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "If the work is ___ ___, I ___ ___ ___ ___ ___.",
+          "cues": [
+            "especially",
+            "dull/repetitive",
+            "even now",
+            "notice",
+            "reflexive",
+            "drifting off (V-ing)",
+            "particle"
+          ],
+          "answers": [
+            "particularly",
+            "tedious",
+            "still",
+            "catch",
+            "myself",
+            "zoning",
+            "out"
+          ],
+          "full_sentence": "If the work is particularly tedious, I still catch myself zoning out."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "___ an English teacher, patience ___ ___ ___ ___ the ___.",
+          "cues": [
+            "prep.",
+            "fairly",
+            "idiom adverb",
+            "arrives/belongs",
+            "prep.",
+            "role/domain"
+          ],
+          "answers": [
+            "As",
+            "pretty",
+            "much",
+            "comes",
+            "with",
+            "territory"
+          ],
+          "full_sentence": "As an English teacher, patience pretty much comes with the territory."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "It ___ ___ ___ students ___ ___ new language.",
+          "cues": [
+            "requires",
+            "duration",
+            "prep.",
+            "infinitive",
+            "absorb deeply"
+          ],
+          "answers": [
+            "takes",
+            "time",
+            "for",
+            "to",
+            "internalize"
+          ],
+          "full_sentence": "It takes time for students to internalize new language."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I actually enjoy ___ ___ ___ they're ___ and ___ things ___ ___ ___ steps that I can ___ them ___.",
+          "cues": [
+            "identifying (V-ing)",
+            "particle",
+            "rel. adverb",
+            "having difficulty",
+            "dividing (V-ing)",
+            "particle",
+            "prep.",
+            "easy to handle",
+            "guide",
+            "prep."
+          ],
+          "answers": [
+            "figuring",
+            "out",
+            "where",
+            "struggling",
+            "breaking",
+            "down",
+            "into",
+            "manageable",
+            "walk",
+            "through"
+          ],
+          "full_sentence": "I actually enjoy figuring out where they're struggling and breaking things down into manageable steps that I can walk them through."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "___ ___ has made me ___ that everyone has ___ ___ ___, ___ I've ___ much more ___.",
+          "cues": [
+            "maturing (V-ing)",
+            "particle",
+            "understand",
+            "possessive",
+            "personal",
+            "difficulties",
+            "conj.",
+            "turned into",
+            "empathetic"
+          ],
+          "answers": [
+            "Growing",
+            "up",
+            "realize",
+            "their",
+            "own",
+            "struggles",
+            "so",
+            "become",
+            "understanding"
+          ],
+          "full_sentence": "Growing up has made me realize that everyone has their own struggles, so I've become much more understanding."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "___ ___, there are ___ things I ___ a ___ ___ ___.",
+          "cues": [
+            "contrast ref.",
+            "spoken (p.p.)",
+            "specific",
+            "set/mark",
+            "strict/firm",
+            "boundary",
+            "prep."
+          ],
+          "answers": [
+            "That",
+            "said",
+            "certain",
+            "draw",
+            "hard",
+            "line",
+            "at"
+          ],
+          "full_sentence": "That said, there are certain things I draw a hard line at."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "I think you can be ___ ___ people ___ ___ ___ everything they ___ or ___.",
+          "cues": [
+            "empathetic",
+            "prep.",
+            "prep.",
+            "automatically",
+            "approving (V-ing)",
+            "speak",
+            "act"
+          ],
+          "answers": [
+            "understanding",
+            "of",
+            "without",
+            "necessarily",
+            "condoning",
+            "say",
+            "do"
+          ],
+          "full_sentence": "I think you can be understanding of people without necessarily condoning everything they say or do."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I've ___ ___ ___ ___ ___ ___ ___ ___, and I have a ___ ___ ___ nowadays.",
+          "cues": [],
+          "answers": [
+            "mellowed",
+            "out",
+            "quite",
+            "a",
+            "bit",
+            "over",
+            "the",
+            "years",
+            "pretty",
+            "long",
+            "fuse"
+          ],
+          "full_sentence": "I've mellowed out quite a bit over the years, and I have a pretty long fuse nowadays."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "It ___ ___ ___ ___ ___ ___ ___ ___ ___ or ___ me ___ my ___.",
+          "cues": [],
+          "answers": [
+            "takes",
+            "a",
+            "lot",
+            "to",
+            "genuinely",
+            "get",
+            "under",
+            "my",
+            "skin",
+            "make",
+            "lose",
+            "temper"
+          ],
+          "full_sentence": "It takes a lot to genuinely get under my skin or make me lose my temper."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "My ___ ___ ___ is ___ ___, actually. It's ___ people ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "biggest",
+            "pet",
+            "peeve",
+            "pretty",
+            "specific",
+            "when",
+            "justify",
+            "the",
+            "abuse",
+            "of",
+            "power"
+          ],
+          "full_sentence": "My biggest pet peeve is pretty specific, actually. It's when people justify the abuse of power."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "It ___ ___ ___ ___ ___ ___ people ___ the ___ ___ ___ people ___ just ___ ___.",
+          "cues": [],
+          "answers": [
+            "drives",
+            "me",
+            "up",
+            "the",
+            "wall",
+            "when",
+            "dismiss",
+            "exploitation",
+            "of",
+            "ordinary",
+            "as",
+            "human",
+            "nature"
+          ],
+          "full_sentence": "It drives me up the wall when people dismiss the exploitation of ordinary people as just human nature."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I have ___ ___ ___ ___ ___ ___, ___ I ___ just ___.",
+          "cues": [],
+          "answers": [
+            "very",
+            "little",
+            "patience",
+            "for",
+            "that",
+            "mindset",
+            "so",
+            "usually",
+            "disengage"
+          ],
+          "full_sentence": "I have very little patience for that mindset, so I usually just disengage."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "If I ___ ___ ___ ___ ___ ___ ___, I can ___ ___ ___ hours ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "manage",
+            "to",
+            "get",
+            "into",
+            "a",
+            "flow",
+            "state",
+            "happily",
+            "work",
+            "for",
+            "without",
+            "losing",
+            "focus"
+          ],
+          "full_sentence": "If I manage to get into a flow state, I can happily work for hours without losing focus."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ ___ ___ ___ ___ the ___ ___, though.",
+          "cues": [],
+          "answers": [
+            "Getting",
+            "to",
+            "that",
+            "point",
+            "is",
+            "hard",
+            "part"
+          ],
+          "full_sentence": "Getting to that point is the hard part, though."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "If the ___ ___ ___ ___, I ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "work",
+            "is",
+            "particularly",
+            "tedious",
+            "still",
+            "catch",
+            "myself",
+            "zoning",
+            "out"
+          ],
+          "full_sentence": "If the work is particularly tedious, I still catch myself zoning out."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ ___ English teacher, ___ ___ ___ ___ ___ the ___.",
+          "cues": [],
+          "answers": [
+            "As",
+            "an",
+            "patience",
+            "pretty",
+            "much",
+            "comes",
+            "with",
+            "territory"
+          ],
+          "full_sentence": "As an English teacher, patience pretty much comes with the territory."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "It ___ ___ ___ students ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "takes",
+            "time",
+            "for",
+            "to",
+            "internalize",
+            "new",
+            "language"
+          ],
+          "full_sentence": "It takes time for students to internalize new language."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I actually ___ ___ ___ ___ they're ___ and ___ ___ ___ ___ ___ ___ that I can ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "enjoy",
+            "figuring",
+            "out",
+            "where",
+            "struggling",
+            "breaking",
+            "things",
+            "down",
+            "into",
+            "manageable",
+            "steps",
+            "walk",
+            "them",
+            "through"
+          ],
+          "full_sentence": "I actually enjoy figuring out where they're struggling and breaking things down into manageable steps that I can walk them through."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "___ ___ has ___ me ___ ___ everyone has ___ ___ ___, ___ I've ___ much ___ ___.",
+          "cues": [],
+          "answers": [
+            "Growing",
+            "up",
+            "made",
+            "realize",
+            "that",
+            "their",
+            "own",
+            "struggles",
+            "so",
+            "become",
+            "more",
+            "understanding"
+          ],
+          "full_sentence": "Growing up has made me realize that everyone has their own struggles, so I've become much more understanding."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "___ ___, ___ ___ ___ things I ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "there",
+            "are",
+            "certain",
+            "draw",
+            "a",
+            "hard",
+            "line",
+            "at"
+          ],
+          "full_sentence": "That said, there are certain things I draw a hard line at."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "I think you ___ ___ ___ ___ people ___ ___ ___ ___ they ___ or ___.",
+          "cues": [],
+          "answers": [
+            "can",
+            "be",
+            "understanding",
+            "of",
+            "without",
+            "necessarily",
+            "condoning",
+            "everything",
+            "say",
+            "do"
+          ],
+          "full_sentence": "I think you can be understanding of people without necessarily condoning everything they say or do."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "mellow out quite a bit over the years + have a pretty long fuse",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Dealing with travel delays",
+              "prompt": "Say you used to stress over late flights, but now you stay calm easily.",
+              "answer": "I've mellowed out quite a bit over the years, so I have a pretty long fuse when flights get delayed."
+            },
+            {
+              "label": "B",
+              "context": "Reading rude comments online",
+              "prompt": "Say you don't react to online negativity the way you used to.",
+              "answer": "I've mellowed out quite a bit over the years, and I have a pretty long fuse for random negativity online nowadays."
+            },
+            {
+              "label": "C",
+              "context": "Handling minor mistakes at work",
+              "prompt": "Say small logistical mix-ups rarely bother you anymore.",
+              "answer": "I've mellowed out quite a bit over the years, so I have a pretty long fuse when small things go wrong at work."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "it takes a lot to genuinely get under my skin or make me lose my temper",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Crowded commutes",
+              "prompt": "Say heavy traffic is annoying, but it rarely makes you truly angry.",
+              "answer": "Traffic can be annoying, sure, but it takes a lot to genuinely get under my skin or make me lose my temper."
+            },
+            {
+              "label": "B",
+              "context": "Blunt feedback on a project",
+              "prompt": "Say you can handle direct criticism without getting defensive or angry.",
+              "answer": "I'm fine with blunt feedback, honestly. It takes a lot to genuinely get under my skin or make me lose my temper."
+            },
+            {
+              "label": "C",
+              "context": "Noisy neighbors",
+              "prompt": "Say occasional noise doesn't rattle you unless it goes on all night.",
+              "answer": "I can tune out most background noise, so it takes a lot to genuinely get under my skin or make me lose my temper."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "it drives me up the wall when people dismiss [noun] as [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Burnout at work",
+              "prompt": "Say you hate it when people brush off genuine burnout as laziness.",
+              "answer": "It drives me up the wall when people dismiss genuine burnout as just laziness."
+            },
+            {
+              "label": "B",
+              "context": "Poor city planning",
+              "prompt": "Say it frustrates you when people excuse bad urban design as unavoidable.",
+              "answer": "It drives me up the wall when people dismiss terrible city planning as just the price of growth."
+            },
+            {
+              "label": "C",
+              "context": "Careless communication",
+              "prompt": "Say it irritates you when people pass off rudeness as brutal honesty.",
+              "answer": "It drives me up the wall when people dismiss plain rudeness as just being brutally honest."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "have very little patience for [noun], so I usually just disengage",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Performative arguments online",
+              "prompt": "Say you step away when someone is arguing in bad faith.",
+              "answer": "I have very little patience for bad-faith arguments online, so I usually just disengage."
+            },
+            {
+              "label": "B",
+              "context": "Passive-aggressive behavior",
+              "prompt": "Say you don't entertain indirect sniping in group settings.",
+              "answer": "I have very little patience for passive-aggressive comments, so I usually just disengage."
+            },
+            {
+              "label": "C",
+              "context": "Unsolicited life advice",
+              "prompt": "Say you politely stop engaging when strangers lecture you about your choices.",
+              "answer": "I have very little patience for unsolicited lectures, so I usually just disengage."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "manage to get into a flow state + work for hours without losing focus",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Writing an essay",
+              "prompt": "Say once you hit your stride writing, time flies without distractions.",
+              "answer": "If I manage to get into a flow state while writing, I can easily work for hours without losing focus."
+            },
+            {
+              "label": "B",
+              "context": "Building a side project",
+              "prompt": "Say deep focus lets you stay locked in on a coding or design task.",
+              "answer": "Once I manage to get into a flow state on a design project, I can happily work for hours without losing focus."
+            },
+            {
+              "label": "C",
+              "context": "Painting on a weekend",
+              "prompt": "Say you can paint for a whole afternoon when you settle into the zone.",
+              "answer": "If I manage to get into a flow state while painting, I can work for hours without losing focus."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "if [the task] is particularly tedious, I still catch myself zoning out",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Formatting spreadsheets",
+              "prompt": "Say repetitive data cleanup makes your mind drift.",
+              "answer": "If a spreadsheet cleanup is particularly tedious, I still catch myself zoning out after twenty minutes."
+            },
+            {
+              "label": "B",
+              "context": "Sitting through long meetings",
+              "prompt": "Say you drift off mentally during rambling status updates.",
+              "answer": "If a meeting is particularly tedious, I still catch myself zoning out halfway through."
+            },
+            {
+              "label": "C",
+              "context": "Reading dry paperwork",
+              "prompt": "Say dense legal or admin forms make you lose concentration.",
+              "answer": "If the paperwork is particularly tedious, I still catch myself zoning out and rereading the same line."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "[noun] pretty much comes with the territory",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Freelance work",
+              "prompt": "Say unpredictable income is an unavoidable part of freelancing.",
+              "answer": "When you freelance, dealing with an irregular schedule pretty much comes with the territory."
+            },
+            {
+              "label": "B",
+              "context": "Living in a busy city",
+              "prompt": "Say background noise is just part of living downtown.",
+              "answer": "If you live right in the city center, constant traffic noise pretty much comes with the territory."
+            },
+            {
+              "label": "C",
+              "context": "Learning a foreign language",
+              "prompt": "Say making awkward mistakes is a normal part of learning a new language.",
+              "answer": "When you're learning a new language, making awkward mistakes pretty much comes with the territory."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "figure out where [someone is] struggling and break things down into manageable steps",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Helping a friend with software",
+              "prompt": "Say you like pinpointing what confuses a friend and guiding them piece by piece.",
+              "answer": "When a friend gets stuck on new software, I try to figure out where they're struggling and break things down into manageable steps."
+            },
+            {
+              "label": "B",
+              "context": "Mentoring a new coworker",
+              "prompt": "Say good onboarding means spotting gaps and simplifying the workflow.",
+              "answer": "With a new teammate, it helps to figure out where they're struggling and break things down into manageable steps."
+            },
+            {
+              "label": "C",
+              "context": "Tackling a huge study goal",
+              "prompt": "Say you approach a tough exam by diagnosing weak spots and chunking the material.",
+              "answer": "Before a big exam, I figure out where I'm struggling and break things down into manageable steps."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "that said, there are certain things I draw a hard line at",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Setting boundaries with clients",
+              "prompt": "Say you are generally flexible, but you won't tolerate disrespect.",
+              "answer": "I'm pretty flexible with deadlines, usually. That said, there are certain things I draw a hard line at, like last-minute disrespect."
+            },
+            {
+              "label": "B",
+              "context": "Choosing friends as an adult",
+              "prompt": "Say you accept people's quirks, but dishonesty is a dealbreaker.",
+              "answer": "I don't expect anyone to be perfect. That said, there are certain things I draw a hard line at, especially dishonesty."
+            },
+            {
+              "label": "C",
+              "context": "Protecting your downtime",
+              "prompt": "Say you don't mind occasional late work, but you guard your weekends.",
+              "answer": "I don't mind pitching in during a busy week. That said, there are certain things I draw a hard line at, like answering work messages on Sunday."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "be understanding of [people] without necessarily condoning [noun/V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A stressed friend snapping",
+              "prompt": "Say you can empathize with a friend's pressure without excusing rude behavior.",
+              "answer": "I think you can be understanding of a stressed friend without necessarily condoning them snapping at everyone."
+            },
+            {
+              "label": "B",
+              "context": "Someone cutting corners under pressure",
+              "prompt": "Say you can see why someone rushed without approving of sloppy work.",
+              "answer": "You can be understanding of people working under tight deadlines without necessarily condoning cutting corners."
+            },
+            {
+              "label": "C",
+              "context": "Older relatives with outdated views",
+              "prompt": "Say you can respect someone's background without agreeing with harsh remarks.",
+              "answer": "I think you can be understanding of older relatives' backgrounds without necessarily condoning every opinion they hold."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I've mellowed down quite a bit over the years, and I have pretty long fuse nowadays.",
+          "corrected": "I've mellowed out quite a bit over the years, and I have a pretty long fuse nowadays.",
+          "focus": "mellow out (not down); a pretty long fuse (needs 'a')"
+        },
+        {
+          "id": "e2",
+          "flawed": "It takes a lot to genuinely get under of my skin or make me to lose my temper.",
+          "corrected": "It takes a lot to genuinely get under my skin or make me lose my temper.",
+          "focus": "get under my skin (no 'of'); make someone + bare infinitive (no 'to')"
+        },
+        {
+          "id": "e3",
+          "flawed": "It drives me on the wall when people dismiss the exploitation of ordinary people like just human nature.",
+          "corrected": "It drives me up the wall when people dismiss the exploitation of ordinary people as just human nature.",
+          "focus": "drive someone up the wall (not 'on'); dismiss X as Y (not 'like')"
+        },
+        {
+          "id": "e4",
+          "flawed": "I have very few patience about that mindset, so I usually just disengage.",
+          "corrected": "I have very little patience for that mindset, so I usually just disengage.",
+          "focus": "uncountable 'patience' takes 'little' (not 'few'); patience for (not 'about') a mindset"
+        },
+        {
+          "id": "e5",
+          "flawed": "It kind of depends on what am I doing.",
+          "corrected": "It kind of depends on what I'm doing.",
+          "focus": "embedded wh-clause uses statement word order: what I'm doing"
+        },
+        {
+          "id": "e6",
+          "flawed": "If I manage getting into a flow state, I can happily work for hours without lose focus.",
+          "corrected": "If I manage to get into a flow state, I can happily work for hours without losing focus.",
+          "focus": "manage to + base verb; without + V-ing"
+        },
+        {
+          "id": "e7",
+          "flawed": "If the work is particularly tedious, I still catch myself to zone out.",
+          "corrected": "If the work is particularly tedious, I still catch myself zoning out.",
+          "focus": "catch myself + V-ing (not to + V)"
+        },
+        {
+          "id": "e8",
+          "flawed": "As English teacher, patience pretty much comes in the territory.",
+          "corrected": "As an English teacher, patience pretty much comes with the territory.",
+          "focus": "indefinite article 'an' before singular profession; comes with the territory"
+        },
+        {
+          "id": "e9",
+          "flawed": "It takes time for students internalizing new language.",
+          "corrected": "It takes time for students to internalize new language.",
+          "focus": "It takes time for + person + to + base verb"
+        },
+        {
+          "id": "e10",
+          "flawed": "I enjoy to figure out where they're struggling and breaking things down to manageable steps I can walk them.",
+          "corrected": "I enjoy figuring out where they're struggling and breaking things down into manageable steps that I can walk them through.",
+          "focus": "enjoy + V-ing; break down into; walk someone through (do not drop 'through')"
+        },
+        {
+          "id": "e11",
+          "flawed": "Growing up has made me realizing that everyone has their own struggles, so I've become much more understood.",
+          "corrected": "Growing up has made me realize that everyone has their own struggles, so I've become much more understanding.",
+          "focus": "make someone + base verb; active adjective 'understanding' (not 'understood')"
+        },
+        {
+          "id": "e12",
+          "flawed": "That said, there are certain things I draw a hard line, and you can be understanding to people without necessarily condone everything they do.",
+          "corrected": "That said, there are certain things I draw a hard line at, and you can be understanding of people without necessarily condoning everything they do.",
+          "focus": "draw a hard line at; understanding of; without + V-ing"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "mellowed out",
+            "quite a bit",
+            "over the years",
+            "pretty long fuse",
+            "nowadays"
+          ],
+          "answer": "I've mellowed out quite a bit over the years, and I have a pretty long fuse nowadays."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "takes a lot",
+            "genuinely",
+            "get under my skin",
+            "make me",
+            "lose my temper"
+          ],
+          "answer": "It takes a lot to genuinely get under my skin or make me lose my temper."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "biggest pet peeve",
+            "pretty specific",
+            "when people justify",
+            "abuse of power"
+          ],
+          "answer": "My biggest pet peeve is pretty specific, actually. It's when people justify the abuse of power."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "drives me up the wall",
+            "dismiss",
+            "exploitation of ordinary people",
+            "as just human nature"
+          ],
+          "answer": "It drives me up the wall when people dismiss the exploitation of ordinary people as just human nature."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "very little patience for",
+            "that mindset",
+            "usually just disengage"
+          ],
+          "answer": "I have very little patience for that mindset, so I usually just disengage."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "manage to",
+            "get into a flow state",
+            "happily work for hours",
+            "without losing focus"
+          ],
+          "answer": "If I manage to get into a flow state, I can happily work for hours without losing focus."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "getting to that point",
+            "the hard part",
+            "though"
+          ],
+          "answer": "Getting to that point is the hard part, though."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "work",
+            "particularly tedious",
+            "still catch myself",
+            "zoning out"
+          ],
+          "answer": "If the work is particularly tedious, I still catch myself zoning out."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "as an English teacher",
+            "patience",
+            "pretty much",
+            "comes with the territory"
+          ],
+          "answer": "As an English teacher, patience pretty much comes with the territory."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "takes time",
+            "for students",
+            "internalize",
+            "new language"
+          ],
+          "answer": "It takes time for students to internalize new language."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "enjoy figuring out",
+            "where they're struggling",
+            "breaking things down",
+            "manageable steps",
+            "walk them through"
+          ],
+          "answer": "I actually enjoy figuring out where they're struggling and breaking things down into manageable steps that I can walk them through."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "growing up",
+            "made me realize",
+            "everyone has their own struggles",
+            "become much more understanding"
+          ],
+          "answer": "Growing up has made me realize that everyone has their own struggles, so I've become much more understanding."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "that said",
+            "certain things",
+            "draw a hard line at"
+          ],
+          "answer": "That said, there are certain things I draw a hard line at."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "understanding of people",
+            "without necessarily",
+            "condoning",
+            "everything they say or do"
+          ],
+          "answer": "I think you can be understanding of people without necessarily condoning everything they say or do."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Are you a patient person?",
+          "target_phrases": [
+            "I'd say so",
+            "mellowed out quite a bit",
+            "over the years",
+            "pretty long fuse",
+            "takes a lot to",
+            "get under my skin",
+            "lose my temper"
+          ],
+          "model_answer": "I'd say so, yeah. I've mellowed out quite a bit over the years, and I have a pretty long fuse nowadays. It takes a lot to genuinely get under my skin or make me lose my temper.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "What is it that makes you feel impatient?",
+          "target_phrases": [
+            "biggest pet peeve",
+            "justify the abuse of power",
+            "drives me up the wall",
+            "dismiss ... as just human nature",
+            "exploitation of ordinary people",
+            "very little patience for",
+            "disengage"
+          ],
+          "model_answer": "My biggest pet peeve is pretty specific, actually. It's when people justify the abuse of power. It drives me up the wall when people dismiss the exploitation of ordinary people as just human nature. I have very little patience for that mindset, so I usually just disengage.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "How do you feel when you have to do something for a long time?",
+          "target_phrases": [
+            "kind of depends on",
+            "manage to get into a flow state",
+            "work for hours without losing focus",
+            "getting to that point",
+            "the hard part",
+            "particularly tedious",
+            "catch myself zoning out"
+          ],
+          "model_answer": "It kind of depends on what I'm doing. If I manage to get into a flow state, I can happily work for hours without losing focus. Getting to that point is the hard part, though. If the work is particularly tedious, I still catch myself zoning out.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Does your job require you to be patient?",
+          "target_phrases": [
+            "comes with the territory",
+            "takes time for students to internalize",
+            "figuring out where they're struggling",
+            "breaking things down into manageable steps",
+            "walk them through"
+          ],
+          "model_answer": "Oh, absolutely. As an English teacher, patience pretty much comes with the territory. It takes time for students to internalize new language. But I actually enjoy figuring out where they're struggling and breaking things down into manageable steps that I can walk them through.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Are you more patient now than when you were a child?",
+          "target_phrases": [
+            "everyone has their own struggles",
+            "become much more understanding",
+            "that said",
+            "draw a hard line at",
+            "be understanding of people",
+            "without necessarily condoning"
+          ],
+          "model_answer": "Definitely. Growing up has made me realize that everyone has their own struggles, so I've become much more understanding. That said, there are certain things I draw a hard line at. I think you can be understanding of people without necessarily condoning everything they say or do.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

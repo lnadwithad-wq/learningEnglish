@@ -1,0 +1,1989 @@
+{
+  "card_id": "sp2_card24_place_recommend_visitors_hue",
+  "card_number": 24,
+  "part": "Speaking Part 2",
+  "category": "Places",
+  "prompt": "Describe a place in your country that you would recommend to visitors",
+  "subject": "Huế",
+  "cue_points": [
+    "Where this place is and how to get there",
+    "What visitors can see and do there",
+    "What kind of food or local culture they can experience",
+    "And explain why you would recommend this place"
+  ],
+  "source_question_bank_id": "C061",
+  "word_count": 286,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 28,
+    "core_sentences": 14,
+    "gap_fill_items_total": 42,
+    "pass1_total_blanks": 50,
+    "pass2_total_blanks": 92,
+    "pass3_total_blanks": 159,
+    "reconstruction_items": 14,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Getting There and the Scenic Journey",
+      "summary": "Explain the best route to reach Hue and paint a vivid picture of the coastal train journey over the Hai Van Pass.",
+      "sentence_ids": [
+        "s1",
+        "s2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m1_1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "hop on",
+              "meaning": "get onto a bus, train, or other vehicle casually"
+            },
+            {
+              "id": "m1_2",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "heritage train",
+              "meaning": "a historic or scenic railway service celebrating local culture"
+            },
+            {
+              "id": "m1_3",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "take you right along",
+              "meaning": "lead a traveler directly beside a landmark or coast"
+            },
+            {
+              "id": "m1_4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "massive mountains",
+              "meaning": "enormous, towering peaks rising steeply"
+            },
+            {
+              "id": "m1_5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "stunning ocean views",
+              "meaning": "breathtaking sights of the sea"
+            },
+            {
+              "id": "m1_6",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "unforgettable",
+              "meaning": "so special or vivid that you always remember it"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s1_p1",
+              "sentence_id": "s1",
+              "prompt": "Honestly, the best way ___ get there is ___ hopping ___ the heritage train ___ Da Nang.",
+              "cues": [],
+              "answers": [
+                "to",
+                "by",
+                "on",
+                "from"
+              ],
+              "full_sentence": "Honestly, the best way to get there is by hopping on the heritage train from Da Nang."
+            },
+            {
+              "id": "s2_p1",
+              "sentence_id": "s2",
+              "prompt": "That train ride takes you right ___ the Hai Van Pass, ___ massive mountains on one side and stunning ocean views ___ Lang Co Bay on the other, ___ the trip itself is already unforgettable.",
+              "cues": [],
+              "answers": [
+                "along",
+                "with",
+                "of",
+                "so"
+              ],
+              "full_sentence": "That train ride takes you right along the Hai Van Pass, with massive mountains on one side and stunning ocean views of Lang Co Bay on the other, so the trip itself is already unforgettable."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s1_p2",
+              "sentence_id": "s1",
+              "prompt": "___, the best way to ___ there is by ___ ___ the ___ train from Da Nang.",
+              "cues": [
+                "adv: candidly",
+                "verb: arrive",
+                "v-ing: boarding casually",
+                "prep: onto vehicle",
+                "noun: historic legacy"
+              ],
+              "answers": [
+                "Honestly",
+                "get",
+                "hopping",
+                "on",
+                "heritage"
+              ],
+              "full_sentence": "Honestly, the best way to get there is by hopping on the heritage train from Da Nang."
+            },
+            {
+              "id": "s2_p2",
+              "sentence_id": "s2",
+              "prompt": "That train ride ___ you right ___ the Hai Van Pass, with ___ mountains on one side and ___ ocean ___ of Lang Co Bay on the other, so the trip ___ is already ___.",
+              "cues": [
+                "verb: carries/leads",
+                "prep: beside line",
+                "adj: huge",
+                "adj: breathtaking",
+                "noun: sights (plural)",
+                "pron: reflexive",
+                "adj: hard to erase"
+              ],
+              "answers": [
+                "takes",
+                "along",
+                "massive",
+                "stunning",
+                "views",
+                "itself",
+                "unforgettable"
+              ],
+              "full_sentence": "That train ride takes you right along the Hai Van Pass, with massive mountains on one side and stunning ocean views of Lang Co Bay on the other, so the trip itself is already unforgettable."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s1_p3",
+              "sentence_id": "s1",
+              "prompt": "___, the ___ ___ ___ ___ there is ___ ___ ___ the ___ ___ ___ Da Nang.",
+              "cues": [],
+              "answers": [
+                "Honestly",
+                "best",
+                "way",
+                "to",
+                "get",
+                "by",
+                "hopping",
+                "on",
+                "heritage",
+                "train",
+                "from"
+              ],
+              "full_sentence": "Honestly, the best way to get there is by hopping on the heritage train from Da Nang."
+            },
+            {
+              "id": "s2_p3",
+              "sentence_id": "s2",
+              "prompt": "That ___ ___ ___ you right ___ the Hai Van Pass, with ___ ___ on ___ ___ and ___ ___ ___ of Lang Co Bay on the ___, so the ___ ___ is ___ ___.",
+              "cues": [],
+              "answers": [
+                "train",
+                "ride",
+                "takes",
+                "along",
+                "massive",
+                "mountains",
+                "one",
+                "side",
+                "stunning",
+                "ocean",
+                "views",
+                "other",
+                "trip",
+                "itself",
+                "already",
+                "unforgettable"
+              ],
+              "full_sentence": "That train ride takes you right along the Hai Van Pass, with massive mountains on one side and stunning ocean views of Lang Co Bay on the other, so the trip itself is already unforgettable."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s1_rc",
+              "sentence_id": "s1",
+              "cues": [
+                "Honestly, the best way",
+                "to get there",
+                "hopping on the heritage train",
+                "from Da Nang"
+              ],
+              "answer": "Honestly, the best way to get there is by hopping on the heritage train from Da Nang."
+            },
+            {
+              "id": "s2_rc",
+              "sentence_id": "s2",
+              "cues": [
+                "train ride takes you right along",
+                "Hai Van Pass",
+                "massive mountains on one side",
+                "stunning ocean views of Lang Co Bay",
+                "trip itself is already unforgettable"
+              ],
+              "answer": "That train ride takes you right along the Hai Van Pass, with massive mountains on one side and stunning ocean views of Lang Co Bay on the other, so the trip itself is already unforgettable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "History, Landmarks and Scenery",
+      "summary": "Introduce Hue's rich royal heritage, name its most iconic historical monuments, and mention the surrounding natural variety.",
+      "sentence_ids": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m2_1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "take in",
+              "meaning": "see, absorb, and enjoy many sights or experiences"
+            },
+            {
+              "id": "m2_2",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "imperial capital",
+              "meaning": "the main city where emperors once ruled a country"
+            },
+            {
+              "id": "m2_3",
+              "round": 1,
+              "type": "adjective phrase",
+              "phrase": "packed with incredible history",
+              "meaning": "filled with fascinating past events and old monuments"
+            },
+            {
+              "id": "m2_4",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "ancient royal tombs",
+              "meaning": "very old burial monuments built for former kings or emperors"
+            },
+            {
+              "id": "m2_5",
+              "round": 2,
+              "type": "adjective phrase",
+              "phrase": "iconic",
+              "meaning": "widely recognized as a famous symbol of a place"
+            },
+            {
+              "id": "m2_6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "a great mix of",
+              "meaning": "a pleasing variety containing several different things"
+            },
+            {
+              "id": "m2_7",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "quiet countryside",
+              "meaning": "peaceful rural areas outside the city"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s3_p1",
+              "sentence_id": "s3",
+              "prompt": "___ you get to Hue, there's so much ___ take ___.",
+              "cues": [],
+              "answers": [
+                "Once",
+                "to",
+                "in"
+              ],
+              "full_sentence": "Once you get to Hue, there's so much to take in."
+            },
+            {
+              "id": "s4_p1",
+              "sentence_id": "s4",
+              "prompt": "___ it used ___ be Vietnam's imperial capital, it's packed ___ incredible history, from the Imperial City and ancient royal tombs ___ the iconic Thien Mu Pagoda.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "to",
+                "with",
+                "to"
+              ],
+              "full_sentence": "Since it used to be Vietnam's imperial capital, it's packed with incredible history, from the Imperial City and ancient royal tombs to the iconic Thien Mu Pagoda."
+            },
+            {
+              "id": "s5_p1",
+              "sentence_id": "s5",
+              "prompt": "Plus, you have ___ great mix ___ rivers, beaches, and quiet countryside ___ nearby.",
+              "cues": [],
+              "answers": [
+                "a",
+                "of",
+                "right"
+              ],
+              "full_sentence": "Plus, you have a great mix of rivers, beaches, and quiet countryside right nearby."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s3_p2",
+              "sentence_id": "s3",
+              "prompt": "___ you ___ to Hue, there's so ___ to ___ ___.",
+              "cues": [
+                "conj: as soon as",
+                "verb: arrive",
+                "det: great quantity",
+                "verb: absorb",
+                "adv: inside mind"
+              ],
+              "answers": [
+                "Once",
+                "get",
+                "much",
+                "take",
+                "in"
+              ],
+              "full_sentence": "Once you get to Hue, there's so much to take in."
+            },
+            {
+              "id": "s4_p2",
+              "sentence_id": "s4",
+              "prompt": "Since it ___ to be Vietnam's ___ ___, it's ___ ___ ___ history, from the Imperial City and ___ ___ ___ to the ___ Thien Mu Pagoda.",
+              "cues": [
+                "verb: past habit",
+                "adj: dynastic",
+                "noun: main city",
+                "adj: completely filled",
+                "prep: paired after filled",
+                "adj: extraordinary",
+                "adj: very old",
+                "adj: kingly",
+                "noun: burial vaults",
+                "adj: symbolic/famous"
+              ],
+              "answers": [
+                "used",
+                "imperial",
+                "capital",
+                "packed",
+                "with",
+                "incredible",
+                "ancient",
+                "royal",
+                "tombs",
+                "iconic"
+              ],
+              "full_sentence": "Since it used to be Vietnam's imperial capital, it's packed with incredible history, from the Imperial City and ancient royal tombs to the iconic Thien Mu Pagoda."
+            },
+            {
+              "id": "s5_p2",
+              "sentence_id": "s5",
+              "prompt": "___, you have a ___ ___ ___ rivers, beaches, and ___ ___ right ___.",
+              "cues": [
+                "adv: in addition",
+                "adj: wonderful",
+                "noun: variety/blend",
+                "prep: genitive link",
+                "adj: peaceful",
+                "noun: rural area",
+                "adv: close at hand"
+              ],
+              "answers": [
+                "Plus",
+                "great",
+                "mix",
+                "of",
+                "quiet",
+                "countryside",
+                "nearby"
+              ],
+              "full_sentence": "Plus, you have a great mix of rivers, beaches, and quiet countryside right nearby."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s3_p3",
+              "sentence_id": "s3",
+              "prompt": "___ you ___ ___ Hue, ___ so ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Once",
+                "get",
+                "to",
+                "there's",
+                "much",
+                "to",
+                "take",
+                "in"
+              ],
+              "full_sentence": "Once you get to Hue, there's so much to take in."
+            },
+            {
+              "id": "s4_p3",
+              "sentence_id": "s4",
+              "prompt": "___ it ___ ___ be Vietnam's ___ ___, it's ___ ___ ___ ___, ___ the Imperial City and ___ ___ ___ ___ the ___ Thien Mu Pagoda.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "used",
+                "to",
+                "imperial",
+                "capital",
+                "packed",
+                "with",
+                "incredible",
+                "history",
+                "from",
+                "ancient",
+                "royal",
+                "tombs",
+                "to",
+                "iconic"
+              ],
+              "full_sentence": "Since it used to be Vietnam's imperial capital, it's packed with incredible history, from the Imperial City and ancient royal tombs to the iconic Thien Mu Pagoda."
+            },
+            {
+              "id": "s5_p3",
+              "sentence_id": "s5",
+              "prompt": "___, you ___ a ___ ___ ___ ___, ___, and ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Plus",
+                "have",
+                "great",
+                "mix",
+                "of",
+                "rivers",
+                "beaches",
+                "quiet",
+                "countryside",
+                "right",
+                "nearby"
+              ],
+              "full_sentence": "Plus, you have a great mix of rivers, beaches, and quiet countryside right nearby."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s3_rc",
+              "sentence_id": "s3",
+              "cues": [
+                "Once you get to Hue",
+                "there's so much",
+                "to take in"
+              ],
+              "answer": "Once you get to Hue, there's so much to take in."
+            },
+            {
+              "id": "s4_rc",
+              "sentence_id": "s4",
+              "cues": [
+                "used to be Vietnam's imperial capital",
+                "packed with incredible history",
+                "Imperial City and ancient royal tombs",
+                "iconic Thien Mu Pagoda"
+              ],
+              "answer": "Since it used to be Vietnam's imperial capital, it's packed with incredible history, from the Imperial City and ancient royal tombs to the iconic Thien Mu Pagoda."
+            },
+            {
+              "id": "s5_rc",
+              "sentence_id": "s5",
+              "cues": [
+                "Plus, you have",
+                "great mix of",
+                "rivers, beaches, and quiet countryside",
+                "right nearby"
+              ],
+              "answer": "Plus, you have a great mix of rivers, beaches, and quiet countryside right nearby."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Local Food Scene and Value",
+      "summary": "Emphasize Hue's standout cuisine, affordable prices compared with tourist hotspots, and specific signature dishes.",
+      "sentence_ids": [
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m3_1",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "the biggest selling point",
+              "meaning": "the single strongest advantage that attracts people"
+            },
+            {
+              "id": "m3_2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "hands down",
+              "meaning": "without any doubt or close competition"
+            },
+            {
+              "id": "m3_3",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "food scene",
+              "meaning": "the overall variety and culture of restaurants and street food"
+            },
+            {
+              "id": "m3_4",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "eat like royalty",
+              "meaning": "enjoy rich, delicious, abundant food"
+            },
+            {
+              "id": "m3_5",
+              "round": 2,
+              "type": "prepositional phrase",
+              "phrase": "on a budget",
+              "meaning": "spending only a limited amount of money"
+            },
+            {
+              "id": "m3_6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "get way more for your money",
+              "meaning": "receive far greater value for what you pay"
+            },
+            {
+              "id": "m3_7",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "tourist traps",
+              "meaning": "overpriced places aimed mainly at visitors"
+            },
+            {
+              "id": "m3_8",
+              "round": 2,
+              "type": "phrase",
+              "phrase": "famous all over the world",
+              "meaning": "well known internationally"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s6_p1",
+              "sentence_id": "s6",
+              "prompt": "Still, ___ me, the biggest selling point ___ hands down ___ food.",
+              "cues": [],
+              "answers": [
+                "for",
+                "is",
+                "the"
+              ],
+              "full_sentence": "Still, for me, the biggest selling point is hands down the food."
+            },
+            {
+              "id": "s7_p1",
+              "sentence_id": "s7",
+              "prompt": "Hue has ___ amazing food scene ___ you can eat ___ royalty ___ a budget.",
+              "cues": [],
+              "answers": [
+                "an",
+                "where",
+                "like",
+                "on"
+              ],
+              "full_sentence": "Hue has an amazing food scene where you can eat like royalty on a budget."
+            },
+            {
+              "id": "s8_p1",
+              "sentence_id": "s8",
+              "prompt": "You get way more ___ your money here ___ in ___ big tourist traps.",
+              "cues": [],
+              "answers": [
+                "for",
+                "than",
+                "the"
+              ],
+              "full_sentence": "You get way more for your money here than in the big tourist traps."
+            },
+            {
+              "id": "s9_p1",
+              "sentence_id": "s9",
+              "prompt": "Some ___ my personal favorites are banh ep, banh loc, and banh xeo, along ___ bun bo Hue, ___ is famous all ___ the world.",
+              "cues": [],
+              "answers": [
+                "of",
+                "with",
+                "which",
+                "over"
+              ],
+              "full_sentence": "Some of my personal favorites are banh ep, banh loc, and banh xeo, along with bun bo Hue, which is famous all over the world."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s6_p2",
+              "sentence_id": "s6",
+              "prompt": "___, for me, the ___ ___ ___ is ___ ___ the food.",
+              "cues": [
+                "adv: nevertheless",
+                "adj: superlative largest",
+                "adj: promotional",
+                "noun: key advantage",
+                "noun: idiom palms",
+                "adv: idiom lowered"
+              ],
+              "answers": [
+                "Still",
+                "biggest",
+                "selling",
+                "point",
+                "hands",
+                "down"
+              ],
+              "full_sentence": "Still, for me, the biggest selling point is hands down the food."
+            },
+            {
+              "id": "s7_p2",
+              "sentence_id": "s7",
+              "prompt": "Hue has an ___ ___ ___ where you can ___ like ___ ___ a ___.",
+              "cues": [
+                "adj: fantastic",
+                "noun: cuisine",
+                "noun: local culture",
+                "verb: dine",
+                "noun: kings/queens",
+                "prep: spending limit",
+                "noun: tight money plan"
+              ],
+              "answers": [
+                "amazing",
+                "food",
+                "scene",
+                "eat",
+                "royalty",
+                "on",
+                "budget"
+              ],
+              "full_sentence": "Hue has an amazing food scene where you can eat like royalty on a budget."
+            },
+            {
+              "id": "s8_p2",
+              "sentence_id": "s8",
+              "prompt": "You ___ ___ more for your ___ here ___ in the big ___ ___.",
+              "cues": [
+                "verb: receive",
+                "adv: much/far",
+                "noun: cash spent",
+                "conj: comparison",
+                "noun: visitor type",
+                "noun: overpriced spots"
+              ],
+              "answers": [
+                "get",
+                "way",
+                "money",
+                "than",
+                "tourist",
+                "traps"
+              ],
+              "full_sentence": "You get way more for your money here than in the big tourist traps."
+            },
+            {
+              "id": "s9_p2",
+              "sentence_id": "s9",
+              "prompt": "Some of my ___ ___ are banh ep, banh loc, and banh xeo, ___ ___ bun bo Hue, which is ___ all ___ the ___.",
+              "cues": [
+                "adj: individual",
+                "noun: top picks",
+                "adv: together",
+                "prep: accompanied by",
+                "adj: renowned",
+                "prep: across",
+                "noun: globe"
+              ],
+              "answers": [
+                "personal",
+                "favorites",
+                "along",
+                "with",
+                "famous",
+                "over",
+                "world"
+              ],
+              "full_sentence": "Some of my personal favorites are banh ep, banh loc, and banh xeo, along with bun bo Hue, which is famous all over the world."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s6_p3",
+              "sentence_id": "s6",
+              "prompt": "___, ___ me, the ___ ___ ___ is ___ ___ the ___.",
+              "cues": [],
+              "answers": [
+                "Still",
+                "for",
+                "biggest",
+                "selling",
+                "point",
+                "hands",
+                "down",
+                "food"
+              ],
+              "full_sentence": "Still, for me, the biggest selling point is hands down the food."
+            },
+            {
+              "id": "s7_p3",
+              "sentence_id": "s7",
+              "prompt": "Hue has an ___ ___ ___ ___ you ___ ___ ___ ___ ___ a ___.",
+              "cues": [],
+              "answers": [
+                "amazing",
+                "food",
+                "scene",
+                "where",
+                "can",
+                "eat",
+                "like",
+                "royalty",
+                "on",
+                "budget"
+              ],
+              "full_sentence": "Hue has an amazing food scene where you can eat like royalty on a budget."
+            },
+            {
+              "id": "s8_p3",
+              "sentence_id": "s8",
+              "prompt": "You ___ ___ ___ ___ your ___ here ___ in the ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "get",
+                "way",
+                "more",
+                "for",
+                "money",
+                "than",
+                "big",
+                "tourist",
+                "traps"
+              ],
+              "full_sentence": "You get way more for your money here than in the big tourist traps."
+            },
+            {
+              "id": "s9_p3",
+              "sentence_id": "s9",
+              "prompt": "___ ___ my ___ ___ are banh ep, banh loc, and banh xeo, ___ ___ bun bo Hue, ___ is ___ ___ ___ the ___.",
+              "cues": [],
+              "answers": [
+                "Some",
+                "of",
+                "personal",
+                "favorites",
+                "along",
+                "with",
+                "which",
+                "famous",
+                "all",
+                "over",
+                "world"
+              ],
+              "full_sentence": "Some of my personal favorites are banh ep, banh loc, and banh xeo, along with bun bo Hue, which is famous all over the world."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s6_rc",
+              "sentence_id": "s6",
+              "cues": [
+                "Still, for me",
+                "biggest selling point",
+                "hands down the food"
+              ],
+              "answer": "Still, for me, the biggest selling point is hands down the food."
+            },
+            {
+              "id": "s7_rc",
+              "sentence_id": "s7",
+              "cues": [
+                "amazing food scene",
+                "where you can eat like royalty",
+                "on a budget"
+              ],
+              "answer": "Hue has an amazing food scene where you can eat like royalty on a budget."
+            },
+            {
+              "id": "s8_rc",
+              "sentence_id": "s8",
+              "cues": [
+                "get way more for your money",
+                "than in the big tourist traps"
+              ],
+              "answer": "You get way more for your money here than in the big tourist traps."
+            },
+            {
+              "id": "s9_rc",
+              "sentence_id": "s9",
+              "cues": [
+                "Some of my personal favorites",
+                "banh ep, banh loc, and banh xeo",
+                "along with bun bo Hue",
+                "famous all over the world"
+              ],
+              "answer": "Some of my personal favorites are banh ep, banh loc, and banh xeo, along with bun bo Hue, which is famous all over the world."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Hospitality, Weather Tips and Recommendation",
+      "summary": "Praise local warmth, give practical advice on the rainy season versus the best months to visit, and close with an honest endorsement.",
+      "sentence_ids": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m4_1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "warm and welcoming",
+              "meaning": "kind, friendly, and happy to receive visitors"
+            },
+            {
+              "id": "m4_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "brutal summer heat",
+              "meaning": "extremely harsh and uncomfortable hot weather"
+            },
+            {
+              "id": "m4_3",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "help someone out",
+              "meaning": "give someone useful assistance"
+            },
+            {
+              "id": "m4_4",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "my only heads-up",
+              "meaning": "the single practical warning or tip I want to share"
+            },
+            {
+              "id": "m4_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "mess up travel plans",
+              "meaning": "spoil or disrupt a scheduled trip"
+            },
+            {
+              "id": "m4_6",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "a little biased",
+              "meaning": "slightly inclined to favor something for personal reasons"
+            },
+            {
+              "id": "m4_7",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "have a little bit of everything for everyone",
+              "meaning": "offer varied attractions suited to all kinds of tastes"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s10_p1",
+              "sentence_id": "s10",
+              "prompt": "I also love ___ warm and welcoming ___ locals are.",
+              "cues": [],
+              "answers": [
+                "how",
+                "the"
+              ],
+              "full_sentence": "I also love how warm and welcoming the locals are."
+            },
+            {
+              "id": "s11_p1",
+              "sentence_id": "s11",
+              "prompt": "___ during the most brutal summer heat, people are always happy ___ help tourists ___ with directions and ___ smile.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "to",
+                "out",
+                "a"
+              ],
+              "full_sentence": "Even during the most brutal summer heat, people are always happy to help tourists out with directions and a smile."
+            },
+            {
+              "id": "s12_p1",
+              "sentence_id": "s12",
+              "prompt": "My only heads-up ___ visitors is to watch the weather, ___ the rainy season ___ September to December can bring heavy flooding ___ messes up travel plans.",
+              "cues": [],
+              "answers": [
+                "for",
+                "because",
+                "from",
+                "that"
+              ],
+              "full_sentence": "My only heads-up for visitors is to watch the weather, because the rainy season from September to December can bring heavy flooding that messes up travel plans."
+            },
+            {
+              "id": "s13_p1",
+              "sentence_id": "s13",
+              "prompt": "___ you go ___ February and April, especially ___ March, the weather ___ gorgeous.",
+              "cues": [],
+              "answers": [
+                "If",
+                "between",
+                "in",
+                "is"
+              ],
+              "full_sentence": "If you go between February and April, especially in March, the weather is gorgeous."
+            },
+            {
+              "id": "s14_p1",
+              "sentence_id": "s14",
+              "prompt": "Sure, I'm ___ little biased ___ it's my hometown, ___ Hue truly has a little bit ___ everything for everyone.",
+              "cues": [],
+              "answers": [
+                "a",
+                "since",
+                "but",
+                "of"
+              ],
+              "full_sentence": "Sure, I'm a little biased since it's my hometown, but Hue truly has a little bit of everything for everyone."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s10_p2",
+              "sentence_id": "s10",
+              "prompt": "I also love how ___ and ___ the ___ are.",
+              "cues": [
+                "adj: affectionate",
+                "adj: hospitable",
+                "noun: residents"
+              ],
+              "answers": [
+                "warm",
+                "welcoming",
+                "locals"
+              ],
+              "full_sentence": "I also love how warm and welcoming the locals are."
+            },
+            {
+              "id": "s11_p2",
+              "sentence_id": "s11",
+              "prompt": "Even ___ the most ___ summer ___, people are always ___ to ___ tourists ___ with ___ and a ___.",
+              "cues": [
+                "prep: throughout",
+                "adj: harsh/intense",
+                "noun: high temp",
+                "adj: glad/willing",
+                "verb: assist",
+                "adv: completely aid",
+                "noun: route info",
+                "noun: cheerful look"
+              ],
+              "answers": [
+                "during",
+                "brutal",
+                "heat",
+                "happy",
+                "help",
+                "out",
+                "directions",
+                "smile"
+              ],
+              "full_sentence": "Even during the most brutal summer heat, people are always happy to help tourists out with directions and a smile."
+            },
+            {
+              "id": "s12_p2",
+              "sentence_id": "s12",
+              "prompt": "My only ___ for ___ is to ___ the ___, because the ___ ___ from September to December can bring ___ ___ that ___ up travel plans.",
+              "cues": [
+                "noun: tip/warning",
+                "noun: tourists",
+                "verb: monitor",
+                "noun: climate/sky",
+                "adj: wet",
+                "noun: period of year",
+                "adj: severe/dense",
+                "noun: overflow water",
+                "verb: spoils/ruins"
+              ],
+              "answers": [
+                "heads-up",
+                "visitors",
+                "watch",
+                "weather",
+                "rainy",
+                "season",
+                "heavy",
+                "flooding",
+                "messes"
+              ],
+              "full_sentence": "My only heads-up for visitors is to watch the weather, because the rainy season from September to December can bring heavy flooding that messes up travel plans."
+            },
+            {
+              "id": "s13_p2",
+              "sentence_id": "s13",
+              "prompt": "If you ___ ___ February and April, ___ in March, the ___ is ___.",
+              "cues": [
+                "verb: travel",
+                "prep: range middle",
+                "adv: notably",
+                "noun: conditions",
+                "adj: stunning/lovely"
+              ],
+              "answers": [
+                "go",
+                "between",
+                "especially",
+                "weather",
+                "gorgeous"
+              ],
+              "full_sentence": "If you go between February and April, especially in March, the weather is gorgeous."
+            },
+            {
+              "id": "s14_p2",
+              "sentence_id": "s14",
+              "prompt": "Sure, I'm a little ___ since it's my ___, but Hue ___ has a ___ ___ of ___ for ___.",
+              "cues": [
+                "adj: partial/prejudiced",
+                "noun: native city",
+                "adv: genuinely",
+                "adj: small",
+                "noun: piece/share",
+                "pron: all things",
+                "pron: all people"
+              ],
+              "answers": [
+                "biased",
+                "hometown",
+                "truly",
+                "little",
+                "bit",
+                "everything",
+                "everyone"
+              ],
+              "full_sentence": "Sure, I'm a little biased since it's my hometown, but Hue truly has a little bit of everything for everyone."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s10_p3",
+              "sentence_id": "s10",
+              "prompt": "I ___ ___ ___ ___ and ___ the ___ are.",
+              "cues": [],
+              "answers": [
+                "also",
+                "love",
+                "how",
+                "warm",
+                "welcoming",
+                "locals"
+              ],
+              "full_sentence": "I also love how warm and welcoming the locals are."
+            },
+            {
+              "id": "s11_p3",
+              "sentence_id": "s11",
+              "prompt": "___ ___ the ___ ___ ___ ___, people are ___ ___ ___ ___ ___ ___ ___ ___ and a ___.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "during",
+                "most",
+                "brutal",
+                "summer",
+                "heat",
+                "always",
+                "happy",
+                "to",
+                "help",
+                "tourists",
+                "out",
+                "with",
+                "directions",
+                "smile"
+              ],
+              "full_sentence": "Even during the most brutal summer heat, people are always happy to help tourists out with directions and a smile."
+            },
+            {
+              "id": "s12_p3",
+              "sentence_id": "s12",
+              "prompt": "My ___ ___ ___ ___ is to ___ the ___, ___ the ___ ___ ___ September to December can ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "only",
+                "heads-up",
+                "for",
+                "visitors",
+                "watch",
+                "weather",
+                "because",
+                "rainy",
+                "season",
+                "from",
+                "bring",
+                "heavy",
+                "flooding",
+                "that",
+                "messes",
+                "up",
+                "travel",
+                "plans"
+              ],
+              "full_sentence": "My only heads-up for visitors is to watch the weather, because the rainy season from September to December can bring heavy flooding that messes up travel plans."
+            },
+            {
+              "id": "s13_p3",
+              "sentence_id": "s13",
+              "prompt": "___ you ___ ___ February and April, ___ ___ March, the ___ is ___.",
+              "cues": [],
+              "answers": [
+                "If",
+                "go",
+                "between",
+                "especially",
+                "in",
+                "weather",
+                "gorgeous"
+              ],
+              "full_sentence": "If you go between February and April, especially in March, the weather is gorgeous."
+            },
+            {
+              "id": "s14_p3",
+              "sentence_id": "s14",
+              "prompt": "___, I'm a ___ ___ ___ it's my ___, ___ Hue ___ ___ a ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Sure",
+                "little",
+                "biased",
+                "since",
+                "hometown",
+                "but",
+                "truly",
+                "has",
+                "little",
+                "bit",
+                "of",
+                "everything",
+                "for",
+                "everyone"
+              ],
+              "full_sentence": "Sure, I'm a little biased since it's my hometown, but Hue truly has a little bit of everything for everyone."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s10_rc",
+              "sentence_id": "s10",
+              "cues": [
+                "also love how",
+                "warm and welcoming",
+                "the locals are"
+              ],
+              "answer": "I also love how warm and welcoming the locals are."
+            },
+            {
+              "id": "s11_rc",
+              "sentence_id": "s11",
+              "cues": [
+                "Even during the most brutal summer heat",
+                "always happy to help tourists out",
+                "with directions and a smile"
+              ],
+              "answer": "Even during the most brutal summer heat, people are always happy to help tourists out with directions and a smile."
+            },
+            {
+              "id": "s12_rc",
+              "sentence_id": "s12",
+              "cues": [
+                "My only heads-up for visitors",
+                "watch the weather",
+                "rainy season from September to December",
+                "heavy flooding",
+                "messes up travel plans"
+              ],
+              "answer": "My only heads-up for visitors is to watch the weather, because the rainy season from September to December can bring heavy flooding that messes up travel plans."
+            },
+            {
+              "id": "s13_rc",
+              "sentence_id": "s13",
+              "cues": [
+                "between February and April",
+                "especially in March",
+                "weather is gorgeous"
+              ],
+              "answer": "If you go between February and April, especially in March, the weather is gorgeous."
+            },
+            {
+              "id": "s14_rc",
+              "sentence_id": "s14",
+              "cues": [
+                "Sure, I'm a little biased",
+                "since it's my hometown",
+                "truly has a little bit of everything for everyone"
+              ],
+              "answer": "Sure, I'm a little biased since it's my hometown, but Hue truly has a little bit of everything for everyone."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "Honestly, the best way to get there is by hop on the heritage train from Da Nang.",
+          "corrected": "Honestly, the best way to get there is by hopping on the heritage train from Da Nang.",
+          "focus": "gerund after preposition ('by hopping on')"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "That train ride takes you right along the Hai Van Pass, with stunning ocean views in Lang Co Bay.",
+          "corrected": "That train ride takes you right along the Hai Van Pass, with stunning ocean views of Lang Co Bay.",
+          "focus": "dependent preposition ('views of')"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 2",
+          "flawed": "Once you get to Hue, there's so much to take up.",
+          "corrected": "Once you get to Hue, there's so much to take in.",
+          "focus": "phrasal verb for absorbing sights ('take in')"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 2",
+          "flawed": "Since it used to being Vietnam's imperial capital, it's packed with incredible history.",
+          "corrected": "Since it used to be Vietnam's imperial capital, it's packed with incredible history.",
+          "focus": "'used to + base verb' for past state"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "The city is packed by incredible history, from ancient royal tombs to Thien Mu Pagoda.",
+          "corrected": "The city is packed with incredible history, from ancient royal tombs to Thien Mu Pagoda.",
+          "focus": "dependent preposition ('packed with')"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 3",
+          "flawed": "Hue has an amazing food scene where you can eat like royalty in a budget.",
+          "corrected": "Hue has an amazing food scene where you can eat like royalty on a budget.",
+          "focus": "fixed prepositional phrase ('on a budget')"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 3",
+          "flawed": "You get way more for your money here as in the big tourist traps.",
+          "corrected": "You get way more for your money here than in the big tourist traps.",
+          "focus": "comparative conjunction ('more ... than')"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "Bun bo Hue is famous all around of the world.",
+          "corrected": "Bun bo Hue is famous all over the world.",
+          "focus": "fixed phrase ('all over the world')"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 4",
+          "flawed": "I also love how warm and welcoming are the locals.",
+          "corrected": "I also love how warm and welcoming the locals are.",
+          "focus": "embedded clause word order (subject before verb)"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 4",
+          "flawed": "People are always happy to help tourists out with directions and smile.",
+          "corrected": "People are always happy to help tourists out with directions and a smile.",
+          "focus": "singular countable noun requires article ('a smile')"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 4",
+          "flawed": "The rainy season can bring heavy flooding that mess up travel plans.",
+          "corrected": "The rainy season can bring heavy flooding that messes up travel plans.",
+          "focus": "subject-verb agreement with singular uncountable noun ('flooding ... messes')"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 4",
+          "flawed": "If you go between February to April, especially in March, the weather is gorgeous.",
+          "corrected": "If you go between February and April, especially in March, the weather is gorgeous.",
+          "focus": "correlative preposition pair ('between ... and ...')"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each reusable sentence frame to answer related IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "Honestly, the best way to get there is by [V-ing], so the trip itself is unforgettable.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0003",
+              "ielts_question": "Is there an old building you'd like to visit in the future? (Why/Why not?)",
+              "context": "Reaching a historic landmark",
+              "prompt": "Describe how you would travel to visit an old building.",
+              "sample_response": "I'd love to visit the citadel again, and honestly, the best way to get there is by taking the coastal train so the trip itself is unforgettable."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "ielts_question": "Describe an interesting or beautiful city you visited and enjoyed",
+              "context": "Scenic arrival in a city",
+              "prompt": "Open your city story with how to get there.",
+              "sample_response": "Honestly, the best way to get to Da Lat is by driving up the pine-lined mountain pass, so the trip itself is unforgettable."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0221",
+              "ielts_question": "Who likes to travel more, older people or younger people?",
+              "context": "Slow scenic travel vs fast flights",
+              "prompt": "Compare how older and younger travelers prefer reaching destinations.",
+              "sample_response": "Older travelers often feel the best way to get somewhere is by taking a comfortable scenic train so the trip itself feels relaxing and unforgettable."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 1",
+          "target_frame": "That route takes you right along [landmark], with [view 1] on one side and [view 2] on the other.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0010",
+              "ielts_question": "Have you ever visited any important old buildings? (Why/Why not?)",
+              "context": "Walking through a historic quarter",
+              "prompt": "Describe the surroundings leading to an old building you visited.",
+              "sample_response": "Yes, the walk took me right along the old river wall, with mossy temples on one side and lantern-lit streets on the other."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C056",
+              "ielts_question": "Describe a place in your hometown you would like to take parents/friends",
+              "context": "Taking friends around your hometown",
+              "prompt": "Paint a visual contrast of a scenic local road.",
+              "sample_response": "I'd drive them right along the coastal road, with green cliffs on one side and calm turquoise water on the other."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0689",
+              "ielts_question": "Can you trust other people's travel journals on the Internet?",
+              "context": "Evaluating travel blog descriptions",
+              "prompt": "Give an example of vivid detail in a travel journal.",
+              "sample_response": "Trusted blogs usually note real landmarks, like how a path takes you right along a ridge with hills on one side and sea cliffs on the other."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 2",
+          "target_frame": "Once you get to [place], there's so much to take in.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0011",
+              "ielts_question": "Is there a building that you would like to visit?",
+              "context": "A museum or palace complex",
+              "prompt": "Explain why a particular building is worth visiting.",
+              "sample_response": "I'd love to visit the Louvre because once you get there, there's so much art and architecture to take in."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "ielts_question": "Describe an interesting or beautiful city you visited and enjoyed",
+              "context": "Transitioning into city activities",
+              "prompt": "Introduce the highlights of a city you enjoyed.",
+              "sample_response": "Once you get to Hoi An, there's so much to take in, from centuries-old wooden houses to glowing night markets."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0221",
+              "ielts_question": "Who likes to travel more, older people or younger people?",
+              "context": "Energetic young tourists",
+              "prompt": "Explain why younger people love packed itineraries.",
+              "sample_response": "Younger people love fast-paced trips because once they get to a new city, there's so much to take in and photograph."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "Since it used to be [historical role], it's packed with incredible history.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0010",
+              "ielts_question": "Have you ever visited any important old buildings? (Why/Why not?)",
+              "context": "Important old building",
+              "prompt": "Explain why a landmark you saw felt historically important.",
+              "sample_response": "Yes, I visited the old citadel; since it used to be the imperial seat, it's packed with incredible history."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C050",
+              "ielts_question": "Describe an unusual or interesting building you would like to visit",
+              "context": "Historical palace or fortress",
+              "prompt": "Introduce an unusual old building you want to explore.",
+              "sample_response": "Since that fortress used to be a royal residence, it's packed with incredible history behind every courtyard gate."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0587",
+              "ielts_question": "Who should pay for the preservation of historic buildings?",
+              "context": "Public funding for heritage",
+              "prompt": "Justify why historic sites deserve preservation budgets.",
+              "sample_response": "Governments should help fund upkeep, especially when a building used to be a national landmark and is packed with incredible history."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 2",
+          "target_frame": "Plus, you have a great mix of [item 1], [item 2], and [item 3] right nearby.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0012",
+              "ielts_question": "Is there a famous building that you would like to have a visit?",
+              "context": "District around a famous building",
+              "prompt": "Add what else visitors can enjoy near that building.",
+              "sample_response": "I'd love to see the Opera House. Plus, you have a great mix of cafes, parks, and historic avenues right nearby."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C056",
+              "ielts_question": "Describe a place in your hometown you would like to take parents/friends",
+              "context": "Showcasing hometown variety",
+              "prompt": "Explain why parents or friends would enjoy visiting your hometown.",
+              "sample_response": "Plus, you have a great mix of rivers, beaches, and peaceful countryside right nearby for a relaxed weekend."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0830",
+              "ielts_question": "Do you think it is possible that all of the population move to cities?",
+              "context": "Why people still value rural living",
+              "prompt": "Argue that not everyone wants to live in dense concrete cities.",
+              "sample_response": "Some people stay outside megacities because they want a great mix of fresh air, open space, and quiet countryside right nearby."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "Still, for me, the biggest selling point is hands down [noun].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0003",
+              "ielts_question": "Is there an old building you'd like to visit in the future? (Why/Why not?)",
+              "context": "Why a specific monument appeals to you",
+              "prompt": "Name the main draw of an old building you want to see.",
+              "sample_response": "Still, for me, the biggest selling point of that cathedral is hands down its stained-glass ceiling."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C056",
+              "ielts_question": "Describe a place in your hometown you would like to take parents/friends",
+              "context": "Highlighting your hometown's top feature",
+              "prompt": "Transition to the highlight you want friends to try.",
+              "sample_response": "Still, for me, the biggest selling point of taking friends home is hands down the local street food."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0830",
+              "ielts_question": "Do you think it is possible that all of the population move to cities?",
+              "context": "Main attraction of urban life",
+              "prompt": "Identify the strongest reason people move to big cities.",
+              "sample_response": "For most young graduates, the biggest selling point of city life is hands down the range of career opportunities."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 3",
+          "target_frame": "You get way more for your money here than in the big tourist traps.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0012",
+              "ielts_question": "Is there a famous building that you would like to have a visit?",
+              "context": "Authentic cultural experience",
+              "prompt": "Explain why you prefer authentic local spots near landmarks.",
+              "sample_response": "I'd visit the landmark early, then eat in neighborhood alleys where you get way more for your money than in the big tourist traps."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "ielts_question": "Describe an interesting or beautiful city you visited and enjoyed",
+              "context": "Affordable food and stays",
+              "prompt": "Explain why a city you visited felt great value.",
+              "sample_response": "I loved visiting Quy Nhon because you get way more for your money there than in the big tourist traps."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0689",
+              "ielts_question": "Can you trust other people's travel journals on the Internet?",
+              "context": "Spotting sponsored travel reviews",
+              "prompt": "Explain how real traveler reviews differ from paid ads.",
+              "sample_response": "Honest journals usually help readers find local spots where you get way more for your money than in the big tourist traps."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 3",
+          "target_frame": "I also love how warm and welcoming the locals are.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0010",
+              "ielts_question": "Have you ever visited any important old buildings? (Why/Why not?)",
+              "context": "Friendly temple caretakers",
+              "prompt": "Mention the human warmth you noticed at a historic site.",
+              "sample_response": "Besides the architecture, I loved how warm and welcoming the local caretakers were when answering questions."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C058",
+              "ielts_question": "Describe the home of someone you know well that you often visit",
+              "context": "Visiting a friend's family home",
+              "prompt": "Describe what makes you feel comfortable at someone's house.",
+              "sample_response": "I also love how warm and welcoming everyone in my friend's family is every time I stop by."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0221",
+              "ielts_question": "Who likes to travel more, older people or younger people?",
+              "context": "Meaningful travel for older visitors",
+              "prompt": "Note what makes cultural destinations appealing to seniors.",
+              "sample_response": "Older travelers especially appreciate destinations where the locals are warm and welcoming and happy to chat."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 4",
+          "target_frame": "My only heads-up for visitors is to [tip], because [reason] can mess up travel plans.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0003",
+              "ielts_question": "Is there an old building you'd like to visit in the future? (Why/Why not?)",
+              "context": "Booking ahead for popular monuments",
+              "prompt": "Add a practical note about visiting a famous old building.",
+              "sample_response": "My only heads-up for visitors is to book tickets early, because long queues can really mess up travel plans."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "ielts_question": "Describe an interesting or beautiful city you visited and enjoyed",
+              "context": "Seasonal weather warning",
+              "prompt": "Give one realistic caution about the city you recommend.",
+              "sample_response": "My only heads-up for visitors is to watch the forecast, because sudden storms in autumn can mess up travel plans."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0689",
+              "ielts_question": "Can you trust other people's travel journals on the Internet?",
+              "context": "Cross-checking online travel tips",
+              "prompt": "Warn travelers about outdated information online.",
+              "sample_response": "My only heads-up for readers is to check publication dates, because outdated opening hours can easily mess up travel plans."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 4",
+          "target_frame": "Sure, I'm a little biased since it's my hometown, but [place] truly has a little bit of everything for everyone.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0011",
+              "ielts_question": "Is there a building that you would like to visit?",
+              "context": "A landmark complex with broad appeal",
+              "prompt": "Conclude why a famous site appeals to many kinds of visitors.",
+              "sample_response": "I might be a little biased, but that historic complex truly has a little bit of everything for everyone, from gardens to museums."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C056",
+              "ielts_question": "Describe a place in your hometown you would like to take parents/friends",
+              "context": "Closing line for hometown recommendation",
+              "prompt": "End your answer warmly and naturally.",
+              "sample_response": "Sure, I'm a little biased since it's my hometown, but it truly has a little bit of everything for everyone."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0587",
+              "ielts_question": "Who should pay for the preservation of historic buildings?",
+              "context": "Value of historic districts for society",
+              "prompt": "Close an argument about preserving heritage areas.",
+              "sample_response": "When cities protect old quarters well, they create public spaces that truly have a little bit of everything for everyone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a full 2-minute answer using the outline and target phrases, then compare with the model script.",
+      "items": [
+        {
+          "id": "sp_24",
+          "question": "Describe a place in your country that you would recommend to visitors",
+          "cue_points": [
+            "Where this place is and how to get there",
+            "What visitors can see and do there",
+            "What kind of food or local culture they can experience",
+            "And explain why you would recommend this place"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Getting There and the Scenic Journey",
+              "goal": "Introduce Hue's location near Da Nang and describe the unforgettable heritage train ride along Hai Van Pass.",
+              "keywords": [
+                "heritage train",
+                "Da Nang",
+                "Hai Van Pass",
+                "massive mountains",
+                "Lang Co Bay",
+                "unforgettable"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "History, Landmarks and Scenery",
+              "goal": "Highlight Hue's royal past, name its iconic sites, and mention the surrounding rivers, beaches, and countryside.",
+              "keywords": [
+                "take in",
+                "imperial capital",
+                "Imperial City",
+                "ancient royal tombs",
+                "Thien Mu Pagoda",
+                "quiet countryside"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Local Food Scene and Value",
+              "goal": "Make cuisine the standout selling point, emphasize affordability, and list signature dishes.",
+              "keywords": [
+                "biggest selling point",
+                "food scene",
+                "eat like royalty on a budget",
+                "tourist traps",
+                "banh ep",
+                "bun bo Hue"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Hospitality, Weather Tips and Recommendation",
+              "goal": "Praise friendly locals, give practical rainy-season vs spring travel advice, and end warmly.",
+              "keywords": [
+                "warm and welcoming",
+                "brutal summer heat",
+                "heads-up",
+                "rainy season",
+                "February and April",
+                "little bit of everything"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0003",
+              "text": "Is there an old building you'd like to visit in the future? (Why/Why not?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0010",
+              "text": "Have you ever visited any important old buildings? (Why/Why not?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0011",
+              "text": "Is there a building that you would like to visit?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0012",
+              "text": "Is there a famous building that you would like to have a visit?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "text": "Describe an interesting or beautiful city you visited and enjoyed"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C056",
+              "text": "Describe a place in your hometown you would like to take parents/friends"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C050",
+              "text": "Describe an unusual or interesting building you would like to visit"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C058",
+              "text": "Describe the home of someone you know well that you often visit"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0221",
+              "text": "Who likes to travel more, older people or younger people?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0587",
+              "text": "Who should pay for the preservation of historic buildings?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0689",
+              "text": "Can you trust other people's travel journals on the Internet?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0830",
+              "text": "Do you think it is possible that all of the population move to cities?"
+            }
+          ],
+          "target_phrases": [
+            "hopping on the heritage train",
+            "stunning ocean views",
+            "so much to take in",
+            "packed with incredible history",
+            "the biggest selling point is hands down",
+            "eat like royalty on a budget",
+            "get way more for your money",
+            "warm and welcoming",
+            "help tourists out",
+            "my only heads-up",
+            "messes up travel plans",
+            "a little bit of everything for everyone"
+          ],
+          "model_answer": "If I had to recommend one place in Vietnam to foreign visitors, I'd definitely pick my hometown, Hue, right near Da Nang in central Vietnam. Honestly, the best way to get there is by hopping on the heritage train from Da Nang. That train ride takes you right along the Hai Van Pass, with massive mountains on one side and stunning ocean views of Lang Co Bay on the other, so the trip itself is already unforgettable.\n\nOnce you get to Hue, there's so much to take in. Since it used to be Vietnam's imperial capital, it's packed with incredible history, from the Imperial City and ancient royal tombs to the iconic Thien Mu Pagoda. Plus, you have a great mix of rivers, beaches, and quiet countryside right nearby.\n\nStill, for me, the biggest selling point is hands down the food. Hue has an amazing food scene where you can eat like royalty on a budget. You get way more for your money here than in the big tourist traps. Some of my personal favorites are banh ep, banh loc, and banh xeo, along with bun bo Hue, which is famous all over the world.\n\nI also love how warm and welcoming the locals are. Even during the most brutal summer heat, people are always happy to help tourists out with directions and a smile. My only heads-up for visitors is to watch the weather, because the rainy season from September to December can bring heavy flooding that messes up travel plans. If you go between February and April, especially in March, the weather is gorgeous. Sure, I'm a little biased since it's my hometown, but Hue truly has a little bit of everything for everyone."
+        }
+      ]
+    }
+  ]
+}

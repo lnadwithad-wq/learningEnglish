@@ -1,0 +1,1346 @@
+{
+  "topic_id": 40,
+  "topic": "Watches",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 22,
+    "matching_rounds": 2,
+    "core_sentences": 11,
+    "gap_fill_items_total": 33,
+    "pass1_total_blanks": 32,
+    "pass2_total_blanks": 79,
+    "pass3_total_blanks": 136,
+    "context_transfer_prompts": 27,
+    "error_correction_items": 11,
+    "reconstruction_items": 11,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "tell [me] the time",
+          "meaning": "show what hour and minute it currently is"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "never felt the need",
+          "meaning": "never experienced any reason or urge to have or do something"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "seem like a hassle",
+          "meaning": "appear to be an annoying inconvenience or extra effort"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "take [them] off",
+          "meaning": "remove something you are wearing from your body"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "put [them] back on",
+          "meaning": "wear an item again after removing it earlier"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "keep track of [another belonging]",
+          "meaning": "remember where something is so you do not lose it"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "structure",
+          "phrase": "yet another [belonging]",
+          "meaning": "one more added to an already long list of things"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "look after [something]",
+          "meaning": "take care of or stay responsible for an item or person"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "still work perfectly",
+          "meaning": "continue functioning without flaws after a long time"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "pick well",
+          "meaning": "make a smart, successful choice"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "structure",
+          "phrase": "there are exceptions",
+          "meaning": "used to introduce cases that do not follow the general pattern"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "worth several thousand dollars",
+          "meaning": "having a monetary value of a few thousand dollars"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "fitness tracking",
+          "meaning": "digital monitoring of steps, heart rate, and workouts"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "give up on [smartwatches]",
+          "meaning": "stop using or trying something after losing patience with it"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "another device to charge",
+          "meaning": "one more electronic gadget whose battery needs topping up"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "come down to [personal interest]",
+          "meaning": "ultimately depend on or be caused by one main factor"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be genuinely into [watches]",
+          "meaning": "have a real, enthusiastic appreciation for a subject"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "history behind a brand",
+          "meaning": "the heritage and story of how a company developed"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "elegant analog dials",
+          "meaning": "classic, graceful clock faces with physical hands instead of screens"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "structure",
+          "phrase": "as long as [it doesn't need maintenance]",
+          "meaning": "only on the condition that a requirement is met"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "need too much maintenance",
+          "meaning": "require excessive upkeep, servicing, or repairs"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "personal expression",
+          "meaning": "showing who you are and what you value through style"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "My phone tells me ___ time, so I've never felt ___ need.",
+          "cues": [],
+          "answers": [
+            "the",
+            "the"
+          ],
+          "full_sentence": "My phone tells me the time, so I've never felt the need.",
+          "note": "tell someone the time | feel the need (both take definite article 'the')"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "You have to take them ___ before showering, remember ___ put them back ___, and keep track ___ yet another belonging.",
+          "cues": [],
+          "answers": [
+            "off",
+            "to",
+            "on",
+            "of"
+          ],
+          "full_sentence": "You have to take them off before showering, remember to put them back on, and keep track of yet another belonging.",
+          "note": "take off / put back on | remember to + base verb | keep track of + noun"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "Some people love them, but ___ me, it's just one more thing ___ look ___.",
+          "cues": [],
+          "answers": [
+            "for",
+            "to",
+            "after"
+          ],
+          "full_sentence": "Some people love them, but for me, it's just one more thing to look after.",
+          "note": "for me (in my case) | thing to look after (phrasal verb)"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I gave my younger brother ___ cheap Casio, and he's been wearing it ___ about seven years.",
+          "cues": [],
+          "answers": [
+            "a",
+            "for"
+          ],
+          "full_sentence": "I gave my younger brother a cheap Casio, and he's been wearing it for about seven years.",
+          "note": "a/an + singular brand item | present perfect continuous + for + duration"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "It still works perfectly, so I think I picked ___.",
+          "cues": [],
+          "answers": [
+            "well"
+          ],
+          "full_sentence": "It still works perfectly, so I think I picked well.",
+          "note": "verb + adverb 'well' (not adjective 'good')"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Honestly, most people don't wear watches ___ ___.",
+          "cues": [],
+          "answers": [
+            "at",
+            "all"
+          ],
+          "full_sentence": "Honestly, most people don't wear watches at all.",
+          "note": "negative clause + 'at all' for emphasis"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Some people have luxury watches worth several thousand dollars ___ their parents gifted them, and others wear Apple Watches ___ the fitness tracking and notifications, but I know people ___ gave ___ ___ smartwatches because nobody wants another device ___ charge.",
+          "cues": [],
+          "answers": [
+            "that",
+            "for",
+            "who",
+            "up",
+            "on",
+            "to"
+          ],
+          "full_sentence": "Some people have luxury watches worth several thousand dollars that their parents gifted them, and others wear Apple Watches for the fitness tracking and notifications, but I know people who gave up on smartwatches because nobody wants another device to charge.",
+          "note": "relative pronouns (that/who) | give up on + noun | device to charge"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I think it comes ___ ___ personal interest.",
+          "cues": [],
+          "answers": [
+            "down",
+            "to"
+          ],
+          "full_sentence": "I think it comes down to personal interest.",
+          "note": "phrasal verb: come down to + noun (depend on one key factor)"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Some people are genuinely ___ watches as craftsmanship: the mechanics, materials, and history ___ a brand, so ___ them, it's more than telling ___ time.",
+          "cues": [],
+          "answers": [
+            "into",
+            "behind",
+            "for",
+            "the"
+          ],
+          "full_sentence": "Some people are genuinely into watches as craftsmanship: the mechanics, materials, and history behind a brand, so for them, it's more than telling the time.",
+          "note": "be into + noun | history behind a brand | for them | telling the time"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "I've seen vintage Japanese watches ___ elegant analog dials ___ look almost like jewelry, and I'd love one someday, ___ long ___ it doesn't need too much maintenance.",
+          "cues": [],
+          "answers": [
+            "with",
+            "that",
+            "as",
+            "as"
+          ],
+          "full_sentence": "I've seen vintage Japanese watches with elegant analog dials that look almost like jewelry, and I'd love one someday, as long as it doesn't need too much maintenance.",
+          "note": "with + feature | relative pronoun 'that' | as long as (conditional)"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "___ some, it's ___ hobby, like cars or fashion.",
+          "cues": [],
+          "answers": [
+            "For",
+            "a"
+          ],
+          "full_sentence": "For some, it's a hobby, like cars or fashion.",
+          "note": "For some (contrasting group) | a + singular countable noun"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "My phone ___ me ___ time, so I've never ___ ___ ___.",
+          "cues": [
+            "shows",
+            "article",
+            "sensed",
+            "article",
+            "urge/reason"
+          ],
+          "answers": [
+            "tells",
+            "the",
+            "felt",
+            "the",
+            "need"
+          ],
+          "full_sentence": "My phone tells me the time, so I've never felt the need."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "You have to ___ them ___ before ___, remember ___ ___ them back ___, and ___ ___ ___ yet another ___.",
+          "cues": [
+            "remove",
+            "particle",
+            "bathing",
+            "infinitive",
+            "place",
+            "particle",
+            "monitor",
+            "tab",
+            "prep.",
+            "item owned"
+          ],
+          "answers": [
+            "take",
+            "off",
+            "showering",
+            "to",
+            "put",
+            "on",
+            "keep",
+            "track",
+            "of",
+            "belonging"
+          ],
+          "full_sentence": "You have to take them off before showering, remember to put them back on, and keep track of yet another belonging."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "Some people love them, but ___ me, it's just ___ ___ ___ ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "single",
+            "extra",
+            "item",
+            "infinitive",
+            "verb",
+            "tend/guard"
+          ],
+          "answers": [
+            "for",
+            "one",
+            "more",
+            "thing",
+            "to",
+            "look",
+            "after"
+          ],
+          "full_sentence": "Some people love them, but for me, it's just one more thing to look after."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I gave my younger brother ___ ___ Casio, and he's ___ ___ it ___ about seven years.",
+          "cues": [
+            "article",
+            "budget",
+            "aux.",
+            "sporting",
+            "prep."
+          ],
+          "answers": [
+            "a",
+            "cheap",
+            "been",
+            "wearing",
+            "for"
+          ],
+          "full_sentence": "I gave my younger brother a cheap Casio, and he's been wearing it for about seven years."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "It still ___ ___, so I think I ___ ___.",
+          "cues": [
+            "runs",
+            "flawlessly",
+            "chose",
+            "adverb"
+          ],
+          "answers": [
+            "works",
+            "perfectly",
+            "picked",
+            "well"
+          ],
+          "full_sentence": "It still works perfectly, so I think I picked well."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "___, most people ___ wear watches ___ ___.",
+          "cues": [
+            "frankly",
+            "aux.",
+            "prep.",
+            "whatsoever"
+          ],
+          "answers": [
+            "Honestly",
+            "don't",
+            "at",
+            "all"
+          ],
+          "full_sentence": "Honestly, most people don't wear watches at all."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "Some people have ___ watches ___ several thousand dollars ___ their parents ___ them, and others wear Apple Watches ___ the ___ ___ and ___, but I know people ___ ___ ___ ___ smartwatches because nobody wants another ___ ___ ___.",
+          "cues": [
+            "high-end",
+            "valued at",
+            "rel. pronoun",
+            "gave",
+            "prep.",
+            "health",
+            "monitoring",
+            "alerts",
+            "rel. pronoun",
+            "quit",
+            "particle",
+            "prep.",
+            "gadget",
+            "infinitive",
+            "plug in"
+          ],
+          "answers": [
+            "luxury",
+            "worth",
+            "that",
+            "gifted",
+            "for",
+            "fitness",
+            "tracking",
+            "notifications",
+            "who",
+            "gave",
+            "up",
+            "on",
+            "device",
+            "to",
+            "charge"
+          ],
+          "full_sentence": "Some people have luxury watches worth several thousand dollars that their parents gifted them, and others wear Apple Watches for the fitness tracking and notifications, but I know people who gave up on smartwatches because nobody wants another device to charge."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I think it ___ ___ ___ ___ ___.",
+          "cues": [
+            "boils",
+            "particle",
+            "prep.",
+            "individual",
+            "curiosity"
+          ],
+          "answers": [
+            "comes",
+            "down",
+            "to",
+            "personal",
+            "interest"
+          ],
+          "full_sentence": "I think it comes down to personal interest."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Some people are ___ ___ watches as ___: the ___, materials, and ___ ___ a brand, so ___ them, it's more than ___ ___ time.",
+          "cues": [
+            "truly",
+            "prep.",
+            "skilled artistry",
+            "inner gears",
+            "heritage",
+            "prep.",
+            "prep.",
+            "reading",
+            "article"
+          ],
+          "answers": [
+            "genuinely",
+            "into",
+            "craftsmanship",
+            "mechanics",
+            "history",
+            "behind",
+            "for",
+            "telling",
+            "the"
+          ],
+          "full_sentence": "Some people are genuinely into watches as craftsmanship: the mechanics, materials, and history behind a brand, so for them, it's more than telling the time."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "I've seen ___ Japanese watches ___ ___ ___ ___ that look almost like ___, and I'd love one ___, ___ ___ ___ it doesn't need too much ___.",
+          "cues": [
+            "classic retro",
+            "prep.",
+            "graceful",
+            "non-digital",
+            "faces",
+            "ornaments",
+            "in the future",
+            "conj.",
+            "conj.",
+            "conj.",
+            "upkeep"
+          ],
+          "answers": [
+            "vintage",
+            "with",
+            "elegant",
+            "analog",
+            "dials",
+            "jewelry",
+            "someday",
+            "as",
+            "long",
+            "as",
+            "maintenance"
+          ],
+          "full_sentence": "I've seen vintage Japanese watches with elegant analog dials that look almost like jewelry, and I'd love one someday, as long as it doesn't need too much maintenance."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "___ some, it's ___ ___, ___ cars or fashion.",
+          "cues": [
+            "prep.",
+            "article",
+            "pastime",
+            "such as"
+          ],
+          "answers": [
+            "For",
+            "a",
+            "hobby",
+            "like"
+          ],
+          "full_sentence": "For some, it's a hobby, like cars or fashion."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "My ___ ___ ___ ___ ___, so I've ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "phone",
+            "tells",
+            "me",
+            "the",
+            "time",
+            "never",
+            "felt",
+            "the",
+            "need"
+          ],
+          "full_sentence": "My phone tells me the time, so I've never felt the need."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "You ___ ___ ___ them ___ ___ ___, ___ ___ ___ them ___ ___, and ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "have",
+            "to",
+            "take",
+            "off",
+            "before",
+            "showering",
+            "remember",
+            "to",
+            "put",
+            "back",
+            "on",
+            "keep",
+            "track",
+            "of",
+            "yet",
+            "another",
+            "belonging"
+          ],
+          "full_sentence": "You have to take them off before showering, remember to put them back on, and keep track of yet another belonging."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "Some people ___ ___, but ___ ___, it's ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "love",
+            "them",
+            "for",
+            "me",
+            "just",
+            "one",
+            "more",
+            "thing",
+            "to",
+            "look",
+            "after"
+          ],
+          "full_sentence": "Some people love them, but for me, it's just one more thing to look after."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I ___ my ___ brother ___ ___ Casio, and he's ___ ___ ___ ___ ___ seven years.",
+          "cues": [],
+          "answers": [
+            "gave",
+            "younger",
+            "a",
+            "cheap",
+            "been",
+            "wearing",
+            "it",
+            "for",
+            "about"
+          ],
+          "full_sentence": "I gave my younger brother a cheap Casio, and he's been wearing it for about seven years."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "It ___ ___ ___, so I ___ I ___ ___.",
+          "cues": [],
+          "answers": [
+            "still",
+            "works",
+            "perfectly",
+            "think",
+            "picked",
+            "well"
+          ],
+          "full_sentence": "It still works perfectly, so I think I picked well."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___, ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Honestly",
+            "most",
+            "people",
+            "don't",
+            "wear",
+            "watches",
+            "at",
+            "all"
+          ],
+          "full_sentence": "Honestly, most people don't wear watches at all."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "Some people ___ ___ watches ___ ___ ___ dollars ___ their parents ___ them, and ___ ___ Apple Watches ___ ___ ___ ___ and ___, but I ___ people ___ ___ ___ ___ smartwatches ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "have",
+            "luxury",
+            "worth",
+            "several",
+            "thousand",
+            "that",
+            "gifted",
+            "others",
+            "wear",
+            "for",
+            "the",
+            "fitness",
+            "tracking",
+            "notifications",
+            "know",
+            "who",
+            "gave",
+            "up",
+            "on",
+            "because",
+            "nobody",
+            "wants",
+            "another",
+            "device",
+            "to",
+            "charge"
+          ],
+          "full_sentence": "Some people have luxury watches worth several thousand dollars that their parents gifted them, and others wear Apple Watches for the fitness tracking and notifications, but I know people who gave up on smartwatches because nobody wants another device to charge."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "think",
+            "it",
+            "comes",
+            "down",
+            "to",
+            "personal",
+            "interest"
+          ],
+          "full_sentence": "I think it comes down to personal interest."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "Some people ___ ___ ___ watches ___ ___: the ___, ___, and ___ ___ a ___, so ___ them, it's ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "are",
+            "genuinely",
+            "into",
+            "as",
+            "craftsmanship",
+            "mechanics",
+            "materials",
+            "history",
+            "behind",
+            "brand",
+            "for",
+            "more",
+            "than",
+            "telling",
+            "the",
+            "time"
+          ],
+          "full_sentence": "Some people are genuinely into watches as craftsmanship: the mechanics, materials, and history behind a brand, so for them, it's more than telling the time."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "I've ___ ___ Japanese watches ___ ___ ___ ___ ___ ___ ___ like ___, and I'd ___ one ___, ___ ___ ___ it ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "seen",
+            "vintage",
+            "with",
+            "elegant",
+            "analog",
+            "dials",
+            "that",
+            "look",
+            "almost",
+            "jewelry",
+            "love",
+            "someday",
+            "as",
+            "long",
+            "as",
+            "doesn't",
+            "need",
+            "too",
+            "much",
+            "maintenance"
+          ],
+          "full_sentence": "I've seen vintage Japanese watches with elegant analog dials that look almost like jewelry, and I'd love one someday, as long as it doesn't need too much maintenance."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "___ ___, it's ___ ___, ___ ___ or ___.",
+          "cues": [],
+          "answers": [
+            "For",
+            "some",
+            "a",
+            "hobby",
+            "like",
+            "cars",
+            "fashion"
+          ],
+          "full_sentence": "For some, it's a hobby, like cars or fashion."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "never felt the need to [V]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Smart speakers",
+              "prompt": "Say you do everything on your phone so you never needed a smart speaker.",
+              "answer": "My phone already sets timers and plays music, so I've never felt the need to buy a smart speaker."
+            },
+            {
+              "label": "B",
+              "context": "Buying a TV",
+              "prompt": "Say you watch shows on your laptop instead.",
+              "answer": "I stream everything on my laptop, so I've never felt the need to get a television."
+            },
+            {
+              "label": "C",
+              "context": "Upgrading a phone",
+              "prompt": "Say your current phone still works smoothly.",
+              "answer": "As long as my battery holds up, I've never felt the need to upgrade every year."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "seem like a hassle",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Owning a car in Hanoi",
+              "prompt": "Say finding parking and sitting in traffic sounds exhausting.",
+              "answer": "Driving a car in the city center seems like a hassle when parking is impossible to find."
+            },
+            {
+              "label": "B",
+              "context": "Complex skincare",
+              "prompt": "Say a ten-step routine feels like too much effort.",
+              "answer": "A ten-step skincare routine seems like a hassle when I'm barely awake at seven in the morning."
+            },
+            {
+              "label": "C",
+              "context": "High-maintenance pets",
+              "prompt": "Say owning a big dog in a tiny apartment sounds hard.",
+              "answer": "Keeping a huge dog in a studio apartment seems like a hassle if you work late most days."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "keep track of yet another [belonging]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Wireless earbuds",
+              "prompt": "Say tiny earbuds are just one more thing you might lose.",
+              "answer": "I stick to wired earphones because I don't want to keep track of yet another tiny case."
+            },
+            {
+              "label": "B",
+              "context": "Keycards and tags",
+              "prompt": "Say getting another office badge feels annoying.",
+              "answer": "Adding a gym fob to my bag just means I have to keep track of yet another card."
+            },
+            {
+              "label": "C",
+              "context": "Water bottles",
+              "prompt": "Say bringing a separate coffee tumbler adds clutter.",
+              "answer": "Carrying both a water bottle and a tumbler makes me keep track of yet another bottle all day."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "give up on [X] because nobody wants another [Y]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Fitness trackers",
+              "prompt": "Say people stopped wearing smart bands to avoid extra charging.",
+              "answer": "A lot of my friends gave up on fitness trackers because nobody wants another gadget to plug in every night."
+            },
+            {
+              "label": "B",
+              "context": "Subscription apps",
+              "prompt": "Say people cancel new apps to avoid more monthly bills.",
+              "answer": "I gave up on paid meal-planning apps because nobody wants another monthly bill to manage."
+            },
+            {
+              "label": "C",
+              "context": "Loyalty cards",
+              "prompt": "Say shoppers stopped signing up for store apps.",
+              "answer": "Most shoppers gave up on store-specific apps because nobody wants another login on their phone."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "it comes down to personal interest",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Collecting sneakers",
+              "prompt": "Say whether expensive sneakers feel worth it depends on what someone likes.",
+              "answer": "Whether spending hundreds on sneakers makes sense really comes down to personal interest."
+            },
+            {
+              "label": "B",
+              "context": "Choosing a hobby",
+              "prompt": "Say some people love hiking while others prefer reading indoors.",
+              "answer": "There's no best weekend hobby; it just comes down to personal interest."
+            },
+            {
+              "label": "C",
+              "context": "Spending on concerts",
+              "prompt": "Say some fans gladly pay big money for live music.",
+              "answer": "Paying that much for front-row tickets really comes down to personal interest."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "be genuinely into [X]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Specialty coffee",
+              "prompt": "Say a friend truly loves learning about coffee beans and brewing.",
+              "answer": "My cousin is genuinely into pour-over coffee and knows every roasting region by heart."
+            },
+            {
+              "label": "B",
+              "context": "Vintage cameras",
+              "prompt": "Say someone appreciates old film cameras for their mechanics.",
+              "answer": "He's genuinely into film photography, so he doesn't mind waiting days to get photos developed."
+            },
+            {
+              "label": "C",
+              "context": "Classic cinema",
+              "prompt": "Say a classmate truly enjoys older black-and-white movies.",
+              "answer": "She's genuinely into classic cinema and spends weekends watching restored films."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "more than [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cooking at home",
+              "prompt": "Say for food lovers, cooking is not just about feeding yourself.",
+              "answer": "For people who love hosting, cooking is more than just putting food on the table."
+            },
+            {
+              "label": "B",
+              "context": "Travel",
+              "prompt": "Say travel is about perspective, not only ticking off landmarks.",
+              "answer": "Good travel is more than checking famous spots off a list."
+            },
+            {
+              "label": "C",
+              "context": "Learning a language",
+              "prompt": "Say language study is also about understanding culture.",
+              "answer": "Studying Mandarin is more than memorizing characters; it opens up a whole culture."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "as long as it doesn't need too much maintenance",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Houseplants",
+              "prompt": "Say you'd buy a plant if it is easy to keep alive.",
+              "answer": "I'd love a couple of desk plants, as long as they don't need too much maintenance."
+            },
+            {
+              "label": "B",
+              "context": "White sneakers",
+              "prompt": "Say you'd wear light shoes if they aren't hard to clean.",
+              "answer": "Suede boots look great, and I'd buy a pair as long as they don't need too much maintenance."
+            },
+            {
+              "label": "C",
+              "context": "Hairstyles",
+              "prompt": "Say you'd try bangs if they don't take ages to style.",
+              "answer": "I'm open to trying a shorter haircut, as long as it doesn't need too much maintenance every morning."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "one more thing to look after",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Extra luggage",
+              "prompt": "Say bringing a second bag while traveling feels burdensome.",
+              "answer": "A separate camera bag is just one more thing to look after at the airport."
+            },
+            {
+              "label": "B",
+              "context": "Expensive sunglasses",
+              "prompt": "Say owning designer shades makes you worry about scratching them.",
+              "answer": "I'd stress over losing designer sunglasses; they'd feel like one more thing to look after."
+            },
+            {
+              "label": "C",
+              "context": "Small accessories",
+              "prompt": "Say wearing delicate rings makes you anxious when washing your hands.",
+              "answer": "Taking delicate rings off at every sink feels like just one more thing to look after."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "My phone says me the time, so I've never felt the need.",
+          "corrected": "My phone tells me the time, so I've never felt the need.",
+          "focus": "collocation verb: 'tell someone the time' (not 'say someone the time')"
+        },
+        {
+          "id": "e2",
+          "flawed": "You have to take them off before shower.",
+          "corrected": "You have to take them off before showering.",
+          "focus": "preposition + gerund: 'before showering' (not bare verb 'before shower')"
+        },
+        {
+          "id": "e3",
+          "flawed": "Remember putting them back on after your shower.",
+          "corrected": "Remember to put them back on after your shower.",
+          "focus": "'remember to + V' for future action (not 'remember + V-ing' for past memory)"
+        },
+        {
+          "id": "e4",
+          "flawed": "For me, it's just one more thing to look for.",
+          "corrected": "For me, it's just one more thing to look after.",
+          "focus": "phrasal verb: 'look after' = take care of (not 'look for' = search for)"
+        },
+        {
+          "id": "e5",
+          "flawed": "He's been wearing that watch since about seven years.",
+          "corrected": "He's been wearing that watch for about seven years.",
+          "focus": "duration preposition: 'for about seven years' (not 'since' + duration)"
+        },
+        {
+          "id": "e6",
+          "flawed": "It still works perfectly, so I think I picked good.",
+          "corrected": "It still works perfectly, so I think I picked well.",
+          "focus": "adverb modifying verb: 'picked well' (not adjective 'good')"
+        },
+        {
+          "id": "e7",
+          "flawed": "Some people have luxury watches worthy several thousand dollars.",
+          "corrected": "Some people have luxury watches worth several thousand dollars.",
+          "focus": "price/value adjective: 'worth + amount' (not 'worthy + amount')"
+        },
+        {
+          "id": "e8",
+          "flawed": "I know people who gave up on smartwatches because nobody wants charge them.",
+          "corrected": "I know people who gave up on smartwatches because nobody wants to charge them.",
+          "focus": "infinitive after 'want': 'wants to charge' (not bare 'wants charge')"
+        },
+        {
+          "id": "e9",
+          "flawed": "I think it comes down in personal interest.",
+          "corrected": "I think it comes down to personal interest.",
+          "focus": "fixed phrasal verb: 'come down to' (not 'come down in')"
+        },
+        {
+          "id": "e10",
+          "flawed": "I'd love a vintage watch someday, as long as it doesn't need too many maintenance.",
+          "corrected": "I'd love a vintage watch someday, as long as it doesn't need too much maintenance.",
+          "focus": "uncountable quantifier: 'too much maintenance' (not 'too many')"
+        },
+        {
+          "id": "e11",
+          "flawed": "For some people, wearing a watch is more than tell the time.",
+          "corrected": "For some people, wearing a watch is more than telling the time.",
+          "focus": "preposition 'than' + gerund parallel to 'wearing': 'more than telling the time'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "my phone",
+            "tells me the time",
+            "never felt the need"
+          ],
+          "answer": "My phone tells me the time, so I've never felt the need."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "take them off",
+            "before showering",
+            "remember to put them back on",
+            "keep track of",
+            "yet another belonging"
+          ],
+          "answer": "You have to take them off before showering, remember to put them back on, and keep track of yet another belonging."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "some people love them",
+            "for me",
+            "one more thing to look after"
+          ],
+          "answer": "Some people love them, but for me, it's just one more thing to look after."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "gave my younger brother",
+            "cheap Casio",
+            "has been wearing it",
+            "for about seven years"
+          ],
+          "answer": "I gave my younger brother a cheap Casio, and he's been wearing it for about seven years."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "still works perfectly",
+            "I think",
+            "I picked well"
+          ],
+          "answer": "It still works perfectly, so I think I picked well."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "honestly",
+            "most people",
+            "don't wear watches at all"
+          ],
+          "answer": "Honestly, most people don't wear watches at all."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "luxury watches worth several thousand",
+            "parents gifted them",
+            "fitness tracking and notifications",
+            "gave up on smartwatches",
+            "another device to charge"
+          ],
+          "answer": "Some people have luxury watches worth several thousand dollars that their parents gifted them, and others wear Apple Watches for the fitness tracking and notifications, but I know people who gave up on smartwatches because nobody wants another device to charge."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "comes down to",
+            "personal interest"
+          ],
+          "answer": "I think it comes down to personal interest."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "genuinely into watches",
+            "as craftsmanship",
+            "mechanics, materials, history behind a brand",
+            "more than telling the time"
+          ],
+          "answer": "Some people are genuinely into watches as craftsmanship: the mechanics, materials, and history behind a brand, so for them, it's more than telling the time."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "vintage Japanese watches",
+            "elegant analog dials",
+            "look almost like jewelry",
+            "as long as",
+            "too much maintenance"
+          ],
+          "answer": "I've seen vintage Japanese watches with elegant analog dials that look almost like jewelry, and I'd love one someday, as long as it doesn't need too much maintenance."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "for some",
+            "it's a hobby",
+            "like cars or fashion"
+          ],
+          "answer": "For some, it's a hobby, like cars or fashion."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you usually wear a watch now?",
+          "target_phrases": [
+            "tells me the time",
+            "never felt the need",
+            "seem like a hassle",
+            "take them off",
+            "put them back on",
+            "keep track of yet another belonging",
+            "one more thing to look after"
+          ],
+          "model_answer": "No, I don't even own one. My phone tells me the time, so I've never felt the need. Watches also seem like a hassle. You have to take them off before showering, remember to put them back on, and keep track of yet another belonging. Some people love them, but for me, it's just one more thing to look after.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Have you ever received a watch as a gift?",
+          "target_phrases": [
+            "he's been wearing it for about seven years",
+            "still works perfectly",
+            "picked well"
+          ],
+          "model_answer": "No, but I've given one. I gave my younger brother a cheap Casio, and he's been wearing it for about seven years. It still works perfectly, so I think I picked well.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "What kind of watches do people around you like to wear?",
+          "target_phrases": [
+            "there are exceptions",
+            "worth several thousand dollars",
+            "fitness tracking",
+            "gave up on smartwatches",
+            "another device to charge"
+          ],
+          "model_answer": "Honestly, most people don't wear watches at all. Phones made them pretty much unnecessary. There are exceptions. Some people have luxury watches worth several thousand dollars that their parents gifted them, and others wear Apple Watches for the fitness tracking and notifications, but I know people who gave up on smartwatches because nobody wants another device to charge.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Why do some people like to wear expensive watches?",
+          "target_phrases": [
+            "comes down to personal interest",
+            "genuinely into watches",
+            "history behind a brand",
+            "more than telling the time",
+            "elegant analog dials",
+            "as long as it doesn't need too much maintenance",
+            "personal expression"
+          ],
+          "model_answer": "I think it comes down to personal interest. Some people are genuinely into watches as craftsmanship: the mechanics, materials, and history behind a brand, so for them, it's more than telling the time. I've seen vintage Japanese watches with elegant analog dials that look almost like jewelry, and I'd love one someday, as long as it doesn't need too much maintenance. Watches can also be personal expression. For some, it's a hobby, like cars or fashion.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

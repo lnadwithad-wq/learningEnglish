@@ -1,0 +1,2072 @@
+{
+  "card_id": "sp2_card33_secondhand_website_cellphones",
+  "card_number": 33,
+  "part": "Speaking Part 2",
+  "category": "Objects, Websites & Technology",
+  "prompt": "A website that sells second-hand items",
+  "subject": "Cellphone S",
+  "cue_points": [
+    "What website it is and what it sells",
+    "How the website looks and how easy it is to use",
+    "What concerns you usually have when buying second-hand items online",
+    "And explain your experience buying something from it"
+  ],
+  "source_question_bank_id": "C135",
+  "word_count": 301,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 28,
+    "core_sentences": 14,
+    "gap_fill_items_total": 42,
+    "pass1_total_blanks": 68,
+    "pass2_total_blanks": 99,
+    "pass3_total_blanks": 214,
+    "reconstruction_items": 14,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Overview and Recent Purchase",
+      "summary": "Introduce the specific second-hand laptop you bought from Cellphone S and summarize how well it has held up.",
+      "sentence_ids": [
+        "s1",
+        "s2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m1_1",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "a few months ago",
+              "meaning": "several months before the present moment"
+            },
+            {
+              "id": "m1_2",
+              "round": 1,
+              "type": "time phrase",
+              "phrase": "so far",
+              "meaning": "up until this point in time"
+            },
+            {
+              "id": "m1_3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "work wonders",
+              "meaning": "produce remarkably good results"
+            },
+            {
+              "id": "m1_4",
+              "round": 2,
+              "type": "adverb",
+              "phrase": "overall",
+              "meaning": "taking everything into account"
+            },
+            {
+              "id": "m1_5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "a pretty good experience",
+              "meaning": "a generally positive and smooth result"
+            },
+            {
+              "id": "m1_6",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "have an experience with",
+              "meaning": "deal with or use something and form an impression"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s1_p1",
+              "sentence_id": "s1",
+              "prompt": "I ___ctu___lly bought my sister a used MacBook Neo there a ___ months ago.",
+              "cues": [],
+              "answers": [
+                "a",
+                "a",
+                "few"
+              ],
+              "full_sentence": "I actually bought my sister a used MacBook Neo there a few months ago."
+            },
+            {
+              "id": "s2_p1",
+              "sentence_id": "s2",
+              "prompt": "And ___ far, ___ ___ working wonders, so overall, I've had a pretty good experience ___ it.",
+              "cues": [],
+              "answers": [
+                "so",
+                "it's",
+                "been",
+                "with"
+              ],
+              "full_sentence": "And so far, it's been working wonders, so overall, I've had a pretty good experience with it."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s1_p2",
+              "sentence_id": "s1",
+              "prompt": "I ___ ___ my sister a ___ MacBook Neo there a ___ months ___.",
+              "cues": [
+                "adv: in fact",
+                "verb: purchased",
+                "adj: pre-owned",
+                "det: small number",
+                "adv: earlier in time"
+              ],
+              "answers": [
+                "actually",
+                "bought",
+                "used",
+                "few",
+                "ago"
+              ],
+              "full_sentence": "I actually bought my sister a used MacBook Neo there a few months ago."
+            },
+            {
+              "id": "s2_p2",
+              "sentence_id": "s2",
+              "prompt": "And ___ ___, it's been ___ ___, so ___, I've had a pretty good ___ with it.",
+              "cues": [
+                "adv: to this degree",
+                "adv: up to now",
+                "v-ing: functioning",
+                "noun: idiom miracles",
+                "adv: in general",
+                "noun: impression"
+              ],
+              "answers": [
+                "so",
+                "far",
+                "working",
+                "wonders",
+                "overall",
+                "experience"
+              ],
+              "full_sentence": "And so far, it's been working wonders, so overall, I've had a pretty good experience with it."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s1_p3",
+              "sentence_id": "s1",
+              "prompt": "I ___ ___ ___ ___ ___ ___ MacBook Neo ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "actually",
+                "bought",
+                "my",
+                "sister",
+                "a",
+                "used",
+                "there",
+                "a",
+                "few",
+                "months",
+                "ago"
+              ],
+              "full_sentence": "I actually bought my sister a used MacBook Neo there a few months ago."
+            },
+            {
+              "id": "s2_p3",
+              "sentence_id": "s2",
+              "prompt": "And ___ ___, ___ ___ ___ ___, ___ ___, ___ ___ a ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "so",
+                "far",
+                "it's",
+                "been",
+                "working",
+                "wonders",
+                "so",
+                "overall",
+                "I've",
+                "had",
+                "pretty",
+                "good",
+                "experience",
+                "with",
+                "it"
+              ],
+              "full_sentence": "And so far, it's been working wonders, so overall, I've had a pretty good experience with it."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s1_rc",
+              "sentence_id": "s1",
+              "cues": [
+                "actually bought my sister",
+                "a used MacBook Neo",
+                "a few months ago"
+              ],
+              "answer": "I actually bought my sister a used MacBook Neo there a few months ago."
+            },
+            {
+              "id": "s2_rc",
+              "sentence_id": "s2",
+              "cues": [
+                "so far, it's been working wonders",
+                "so overall",
+                "pretty good experience with it"
+              ],
+              "answer": "And so far, it's been working wonders, so overall, I've had a pretty good experience with it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Website Design and Usability",
+      "summary": "Describe the visual identity, clean layout, and practical browsing tools that make the site easy to research on.",
+      "sentence_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m2_1",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "recognizable",
+              "meaning": "easy to identify at a glance"
+            },
+            {
+              "id": "m2_2",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "cohesive layout",
+              "meaning": "a well-organized design whose elements fit together smoothly"
+            },
+            {
+              "id": "m2_3",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "dominant red color",
+              "meaning": "the main red tone that stands out across the page"
+            },
+            {
+              "id": "m2_4",
+              "round": 1,
+              "type": "verb",
+              "phrase": "overwhelm",
+              "meaning": "feel too intense or visually exhausting"
+            },
+            {
+              "id": "m2_5",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "straightforward",
+              "meaning": "simple, clear, and easy to follow"
+            },
+            {
+              "id": "m2_6",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "right up front",
+              "meaning": "shown immediately where users can see it without hunting"
+            },
+            {
+              "id": "m2_7",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "do your homework",
+              "meaning": "research details carefully before making a decision"
+            },
+            {
+              "id": "m2_8",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "sorting options",
+              "meaning": "tools that let you organize listings by price, condition, or model"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s3_p1",
+              "sentence_id": "s3",
+              "prompt": "The website is pretty recognizable, ___ ___ cohesive layout ___ ___ dominant red color ___ just the right shade ___ it doesn't overwhelm you.",
+              "cues": [],
+              "answers": [
+                "with",
+                "a",
+                "and",
+                "a",
+                "that's",
+                "so"
+              ],
+              "full_sentence": "The website is pretty recognizable, with a cohesive layout and a dominant red color that's just the right shade so it doesn't overwhelm you."
+            },
+            {
+              "id": "s4_p1",
+              "sentence_id": "s4",
+              "prompt": "___ I actually liked ___ layout.",
+              "cues": [],
+              "answers": [
+                "And",
+                "the"
+              ],
+              "full_sentence": "And I actually liked the layout."
+            },
+            {
+              "id": "s5_p1",
+              "sentence_id": "s5",
+              "prompt": "___ clean ___ straightforward, ___ big product photos ___ clear specs and prices right up front.",
+              "cues": [],
+              "answers": [
+                "It's",
+                "and",
+                "with",
+                "and"
+              ],
+              "full_sentence": "It's clean and straightforward, with big product photos and clear specs and prices right up front."
+            },
+            {
+              "id": "s6_p1",
+              "sentence_id": "s6",
+              "prompt": "___ ___ I'd still want to check the actual device in-store, I can see ___ the website ___ so handy ___ doing your homework beforehand: ___ ___ tons ___ photos and useful sorting options.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "though",
+                "why",
+                "is",
+                "for",
+                "there",
+                "are",
+                "of"
+              ],
+              "full_sentence": "Even though I'd still want to check the actual device in-store, I can see why the website is so handy for doing your homework beforehand: there are tons of photos and useful sorting options."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s3_p2",
+              "sentence_id": "s3",
+              "prompt": "The website is pretty ___, with a ___ ___ and a ___ red color that's just the right ___ so it ___ ___ you.",
+              "cues": [
+                "adj: easy to spot",
+                "adj: unified",
+                "noun: page arrangement",
+                "adj: primary",
+                "noun: color tone",
+                "aux: neg present",
+                "verb: flood senses"
+              ],
+              "answers": [
+                "recognizable",
+                "cohesive",
+                "layout",
+                "dominant",
+                "shade",
+                "doesn't",
+                "overwhelm"
+              ],
+              "full_sentence": "The website is pretty recognizable, with a cohesive layout and a dominant red color that's just the right shade so it doesn't overwhelm you."
+            },
+            {
+              "id": "s4_p2",
+              "sentence_id": "s4",
+              "prompt": "And I ___ ___ the ___.",
+              "cues": [
+                "adv: honestly",
+                "verb: enjoyed",
+                "noun: design structure"
+              ],
+              "answers": [
+                "actually",
+                "liked",
+                "layout"
+              ],
+              "full_sentence": "And I actually liked the layout."
+            },
+            {
+              "id": "s5_p2",
+              "sentence_id": "s5",
+              "prompt": "It's ___ and ___, with big ___ photos and clear ___ and prices ___ ___ ___.",
+              "cues": [
+                "adj: uncluttered",
+                "adj: simple/direct",
+                "noun: item shown",
+                "noun: tech details",
+                "adv: immediately",
+                "adv: toward top",
+                "adv: visible ahead"
+              ],
+              "answers": [
+                "clean",
+                "straightforward",
+                "product",
+                "specs",
+                "right",
+                "up",
+                "front"
+              ],
+              "full_sentence": "It's clean and straightforward, with big product photos and clear specs and prices right up front."
+            },
+            {
+              "id": "s6_p2",
+              "sentence_id": "s6",
+              "prompt": "___ ___ I'd still want to check the ___ device ___, I can see why the website is so ___ for ___ your ___ ___: there are ___ of photos and useful ___ ___.",
+              "cues": [
+                "conj: despite",
+                "conj: fact that",
+                "adj: real physical",
+                "adv: inside shop",
+                "adj: convenient",
+                "v-ing: carrying out",
+                "noun: idiom research",
+                "adv: in advance",
+                "noun: huge amount",
+                "v-ing: ordering lists",
+                "noun: choices"
+              ],
+              "answers": [
+                "Even",
+                "though",
+                "actual",
+                "in-store",
+                "handy",
+                "doing",
+                "homework",
+                "beforehand",
+                "tons",
+                "sorting",
+                "options"
+              ],
+              "full_sentence": "Even though I'd still want to check the actual device in-store, I can see why the website is so handy for doing your homework beforehand: there are tons of photos and useful sorting options."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s3_p3",
+              "sentence_id": "s3",
+              "prompt": "The ___ is ___ ___, ___ a ___ ___ and a ___ ___ ___ ___ ___ the ___ ___ ___ it ___ ___ you.",
+              "cues": [],
+              "answers": [
+                "website",
+                "pretty",
+                "recognizable",
+                "with",
+                "cohesive",
+                "layout",
+                "dominant",
+                "red",
+                "color",
+                "that's",
+                "just",
+                "right",
+                "shade",
+                "so",
+                "doesn't",
+                "overwhelm"
+              ],
+              "full_sentence": "The website is pretty recognizable, with a cohesive layout and a dominant red color that's just the right shade so it doesn't overwhelm you."
+            },
+            {
+              "id": "s4_p3",
+              "sentence_id": "s4",
+              "prompt": "___ I ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "And",
+                "actually",
+                "liked",
+                "the",
+                "layout"
+              ],
+              "full_sentence": "And I actually liked the layout."
+            },
+            {
+              "id": "s5_p3",
+              "sentence_id": "s5",
+              "prompt": "___ ___ ___ ___, ___ ___ ___ ___ and ___ ___ and ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "It's",
+                "clean",
+                "and",
+                "straightforward",
+                "with",
+                "big",
+                "product",
+                "photos",
+                "clear",
+                "specs",
+                "prices",
+                "right",
+                "up",
+                "front"
+              ],
+              "full_sentence": "It's clean and straightforward, with big product photos and clear specs and prices right up front."
+            },
+            {
+              "id": "s6_p3",
+              "sentence_id": "s6",
+              "prompt": "___ ___ ___ ___ ___ to ___ the ___ ___ ___, I can ___ ___ the website is so ___ ___ ___ ___ ___ ___: there are ___ ___ photos and ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "though",
+                "I'd",
+                "still",
+                "want",
+                "check",
+                "actual",
+                "device",
+                "in-store",
+                "see",
+                "why",
+                "handy",
+                "for",
+                "doing",
+                "your",
+                "homework",
+                "beforehand",
+                "tons",
+                "of",
+                "useful",
+                "sorting",
+                "options"
+              ],
+              "full_sentence": "Even though I'd still want to check the actual device in-store, I can see why the website is so handy for doing your homework beforehand: there are tons of photos and useful sorting options."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s3_rc",
+              "sentence_id": "s3",
+              "cues": [
+                "website is pretty recognizable",
+                "cohesive layout and dominant red color",
+                "just the right shade",
+                "doesn't overwhelm you"
+              ],
+              "answer": "The website is pretty recognizable, with a cohesive layout and a dominant red color that's just the right shade so it doesn't overwhelm you."
+            },
+            {
+              "id": "s4_rc",
+              "sentence_id": "s4",
+              "cues": [
+                "And I actually",
+                "liked the layout"
+              ],
+              "answer": "And I actually liked the layout."
+            },
+            {
+              "id": "s5_rc",
+              "sentence_id": "s5",
+              "cues": [
+                "clean and straightforward",
+                "big product photos",
+                "clear specs and prices",
+                "right up front"
+              ],
+              "answer": "It's clean and straightforward, with big product photos and clear specs and prices right up front."
+            },
+            {
+              "id": "s6_rc",
+              "sentence_id": "s6",
+              "cues": [
+                "check the actual device in-store",
+                "so handy for doing your homework beforehand",
+                "tons of photos",
+                "useful sorting options"
+              ],
+              "answer": "Even though I'd still want to check the actual device in-store, I can see why the website is so handy for doing your homework beforehand: there are tons of photos and useful sorting options."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Concerns About Buying Used Tech Online",
+      "summary": "Explain why second-hand electronics feel risky to purchase without inspecting them physically first.",
+      "sentence_ids": [
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m3_1",
+              "round": 1,
+              "type": "verb",
+              "phrase": "inspect",
+              "meaning": "examine something carefully for flaws or damage"
+            },
+            {
+              "id": "m3_2",
+              "round": 1,
+              "type": "prepositional phrase",
+              "phrase": "in person",
+              "meaning": "physically present rather than online or by phone"
+            },
+            {
+              "id": "m3_3",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "hand over",
+              "meaning": "give something, especially money, to someone else"
+            },
+            {
+              "id": "m3_4",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "only tell you so much",
+              "meaning": "give only limited information and leave out important details"
+            },
+            {
+              "id": "m3_5",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "battery health",
+              "meaning": "the remaining capacity and overall condition of a device's battery"
+            },
+            {
+              "id": "m3_6",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "subtle screen issues",
+              "meaning": "minor display flaws that are hard to notice in photos"
+            },
+            {
+              "id": "m3_7",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "sight unseen",
+              "meaning": "without having looked at or checked something first"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s7_p1",
+              "sentence_id": "s7",
+              "prompt": "Normally, ___ something's already been used, I want ___ hold it and ___spect it in person ___ handing over ___ money.",
+              "cues": [],
+              "answers": [
+                "if",
+                "to",
+                "in",
+                "before",
+                "my"
+              ],
+              "full_sentence": "Normally, if something's already been used, I want to hold it and inspect it in person before handing over my money."
+            },
+            {
+              "id": "s8_p1",
+              "sentence_id": "s8",
+              "prompt": "Photos ___ product descriptions only tell you ___ much.",
+              "cues": [],
+              "answers": [
+                "and",
+                "so"
+              ],
+              "full_sentence": "Photos and product descriptions only tell you so much."
+            },
+            {
+              "id": "s9_p1",
+              "sentence_id": "s9",
+              "prompt": "They can't really show you the true battery health, subtle screen issues, or ___ ___ device ___ ___ opened up ___ repaired before.",
+              "cues": [],
+              "answers": [
+                "whether",
+                "the",
+                "has",
+                "been",
+                "and"
+              ],
+              "full_sentence": "They can't really show you the true battery health, subtle screen issues, or whether the device has been opened up and repaired before."
+            },
+            {
+              "id": "s10_p1",
+              "sentence_id": "s10",
+              "prompt": "Spending ___ much money sight unseen ___ makes ___ uncomfortable.",
+              "cues": [],
+              "answers": [
+                "that",
+                "just",
+                "me"
+              ],
+              "full_sentence": "Spending that much money sight unseen just makes me uncomfortable."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s7_p2",
+              "sentence_id": "s7",
+              "prompt": "___, if something's ___ been used, I want to ___ it and ___ it in ___ before ___ ___ my money.",
+              "cues": [
+                "adv: usually",
+                "adv: previously",
+                "verb: grasp",
+                "verb: examine",
+                "noun: face-to-face",
+                "v-ing: passing cash",
+                "adv: across"
+              ],
+              "answers": [
+                "Normally",
+                "already",
+                "hold",
+                "inspect",
+                "person",
+                "handing",
+                "over"
+              ],
+              "full_sentence": "Normally, if something's already been used, I want to hold it and inspect it in person before handing over my money."
+            },
+            {
+              "id": "s8_p2",
+              "sentence_id": "s8",
+              "prompt": "Photos and ___ ___ ___ ___ you so ___.",
+              "cues": [
+                "noun: item sold",
+                "noun: written details",
+                "adv: merely",
+                "verb: reveal",
+                "det: limited extent"
+              ],
+              "answers": [
+                "product",
+                "descriptions",
+                "only",
+                "tell",
+                "much"
+              ],
+              "full_sentence": "Photos and product descriptions only tell you so much."
+            },
+            {
+              "id": "s9_p2",
+              "sentence_id": "s9",
+              "prompt": "They can't really show you the ___ ___ ___, ___ ___ ___, or ___ the device has been ___ ___ and ___ before.",
+              "cues": [
+                "adj: genuine",
+                "noun: power cell",
+                "noun: condition",
+                "adj: faint/slight",
+                "noun: display",
+                "noun: defects",
+                "conj: if or not",
+                "v-ed: unsealed",
+                "adv: completely",
+                "v-ed: fixed"
+              ],
+              "answers": [
+                "true",
+                "battery",
+                "health",
+                "subtle",
+                "screen",
+                "issues",
+                "whether",
+                "opened",
+                "up",
+                "repaired"
+              ],
+              "full_sentence": "They can't really show you the true battery health, subtle screen issues, or whether the device has been opened up and repaired before."
+            },
+            {
+              "id": "s10_p2",
+              "sentence_id": "s10",
+              "prompt": "___ that ___ money ___ ___ just ___ me ___.",
+              "cues": [
+                "v-ing: paying out",
+                "det: large sum",
+                "noun: idiom vision",
+                "adj: not viewed",
+                "verb: causes",
+                "adj: uneasy"
+              ],
+              "answers": [
+                "Spending",
+                "much",
+                "sight",
+                "unseen",
+                "makes",
+                "uncomfortable"
+              ],
+              "full_sentence": "Spending that much money sight unseen just makes me uncomfortable."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s7_p3",
+              "sentence_id": "s7",
+              "prompt": "___, ___ ___ ___ ___ ___, I ___ ___ ___ ___ and ___ it ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Normally",
+                "if",
+                "something's",
+                "already",
+                "been",
+                "used",
+                "want",
+                "to",
+                "hold",
+                "it",
+                "inspect",
+                "in",
+                "person",
+                "before",
+                "handing",
+                "over",
+                "my",
+                "money"
+              ],
+              "full_sentence": "Normally, if something's already been used, I want to hold it and inspect it in person before handing over my money."
+            },
+            {
+              "id": "s8_p3",
+              "sentence_id": "s8",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Photos",
+                "and",
+                "product",
+                "descriptions",
+                "only",
+                "tell",
+                "you",
+                "so",
+                "much"
+              ],
+              "full_sentence": "Photos and product descriptions only tell you so much."
+            },
+            {
+              "id": "s9_p3",
+              "sentence_id": "s9",
+              "prompt": "___ ___ ___ ___ you the ___ ___ ___, ___ ___ ___, or ___ the ___ ___ ___ ___ ___ and ___ ___.",
+              "cues": [],
+              "answers": [
+                "They",
+                "can't",
+                "really",
+                "show",
+                "true",
+                "battery",
+                "health",
+                "subtle",
+                "screen",
+                "issues",
+                "whether",
+                "device",
+                "has",
+                "been",
+                "opened",
+                "up",
+                "repaired",
+                "before"
+              ],
+              "full_sentence": "They can't really show you the true battery health, subtle screen issues, or whether the device has been opened up and repaired before."
+            },
+            {
+              "id": "s10_p3",
+              "sentence_id": "s10",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Spending",
+                "that",
+                "much",
+                "money",
+                "sight",
+                "unseen",
+                "just",
+                "makes",
+                "me",
+                "uncomfortable"
+              ],
+              "full_sentence": "Spending that much money sight unseen just makes me uncomfortable."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s7_rc",
+              "sentence_id": "s7",
+              "cues": [
+                "if something's already been used",
+                "hold it and inspect it in person",
+                "before handing over my money"
+              ],
+              "answer": "Normally, if something's already been used, I want to hold it and inspect it in person before handing over my money."
+            },
+            {
+              "id": "s8_rc",
+              "sentence_id": "s8",
+              "cues": [
+                "Photos and product descriptions",
+                "only tell you so much"
+              ],
+              "answer": "Photos and product descriptions only tell you so much."
+            },
+            {
+              "id": "s9_rc",
+              "sentence_id": "s9",
+              "cues": [
+                "true battery health",
+                "subtle screen issues",
+                "opened up and repaired before"
+              ],
+              "answer": "They can't really show you the true battery health, subtle screen issues, or whether the device has been opened up and repaired before."
+            },
+            {
+              "id": "s10_rc",
+              "sentence_id": "s10",
+              "cues": [
+                "Spending that much money",
+                "sight unseen",
+                "makes me uncomfortable"
+              ],
+              "answer": "Spending that much money sight unseen just makes me uncomfortable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Sales Support, Decision, and Value",
+      "summary": "Show how the staff built trust remotely, explain the stock constraint, and finish with the savings and warranty.",
+      "sentence_ids": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m4_1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "help a ton",
+              "meaning": "give a huge amount of assistance"
+            },
+            {
+              "id": "m4_2",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "diagnostic tests",
+              "meaning": "technical checks that measure how hardware is performing"
+            },
+            {
+              "id": "m4_3",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "trustworthy",
+              "meaning": "honest and reliable enough to depend on"
+            },
+            {
+              "id": "m4_4",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "end up",
+              "meaning": "finally do or experience something you did not originally plan"
+            },
+            {
+              "id": "m4_5",
+              "round": 2,
+              "type": "prepositional phrase",
+              "phrase": "in stock",
+              "meaning": "available for immediate sale in a store or warehouse"
+            },
+            {
+              "id": "m4_6",
+              "round": 2,
+              "type": "phrase",
+              "phrase": "practically brand new",
+              "meaning": "almost completely unused in look and condition"
+            },
+            {
+              "id": "m4_7",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "a solid steal",
+              "meaning": "a remarkably good deal for the price paid"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s11_p1",
+              "sentence_id": "s11",
+              "prompt": "___ the s___les assistant there helped a ton, sending lots ___ photos, videos, ___ diagnostic tests, and my sister found ___ really useful and trustworthy.",
+              "cues": [],
+              "answers": [
+                "But",
+                "a",
+                "of",
+                "and",
+                "them"
+              ],
+              "full_sentence": "But the sales assistant there helped a ton, sending lots of photos, videos, and diagnostic tests, and my sister found them really useful and trustworthy."
+            },
+            {
+              "id": "s12_p1",
+              "sentence_id": "s12",
+              "prompt": "___ we ended up buying it ___ check___g in person ___ the only one ___ stock ___ ___ Ho Chi Minh City.",
+              "cues": [],
+              "answers": [
+                "So",
+                "without",
+                "in",
+                "because",
+                "in",
+                "was",
+                "in"
+              ],
+              "full_sentence": "So we ended up buying it without checking in person because the only one in stock was in Ho Chi Minh City."
+            },
+            {
+              "id": "s13_p1",
+              "sentence_id": "s13",
+              "prompt": "___ ___ be honest, ___ we had the kind ___ money ___ fly there just to buy ___ laptop, we wouldn't have bought a used ___ anyway.",
+              "cues": [],
+              "answers": [
+                "And",
+                "to",
+                "if",
+                "of",
+                "to",
+                "a",
+                "one"
+              ],
+              "full_sentence": "And to be honest, if we had the kind of money to fly there just to buy a laptop, we wouldn't have bought a used one anyway."
+            },
+            {
+              "id": "s14_p1",
+              "sentence_id": "s14",
+              "prompt": "We ended up saving 3.5 milli___ dong on ___ felt practically brand new, ___ ___ six-month warranty, ___ ___ ___ a solid steal.",
+              "cues": [],
+              "answers": [
+                "on",
+                "what",
+                "with",
+                "a",
+                "so",
+                "it",
+                "was"
+              ],
+              "full_sentence": "We ended up saving 3.5 million dong on what felt practically brand new, with a six-month warranty, so it was a solid steal."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s11_p2",
+              "sentence_id": "s11",
+              "prompt": "But the sales ___ there ___ a ___, ___ lots of photos, videos, and ___ ___, and my sister found them really useful and ___.",
+              "cues": [
+                "noun: store helper",
+                "verb: aided",
+                "noun: huge amount",
+                "v-ing: dispatching",
+                "adj: technical check",
+                "noun: exams/checks",
+                "adj: reliable"
+              ],
+              "answers": [
+                "assistant",
+                "helped",
+                "ton",
+                "sending",
+                "diagnostic",
+                "tests",
+                "trustworthy"
+              ],
+              "full_sentence": "But the sales assistant there helped a ton, sending lots of photos, videos, and diagnostic tests, and my sister found them really useful and trustworthy."
+            },
+            {
+              "id": "s12_p2",
+              "sentence_id": "s12",
+              "prompt": "So we ___ ___ ___ it ___ ___ in ___ because the ___ one in ___ was in Ho Chi Minh City.",
+              "cues": [
+                "verb: finished",
+                "adv: finally",
+                "v-ing: purchasing",
+                "prep: lacking",
+                "v-ing: inspecting",
+                "noun: face-to-face",
+                "adj: sole",
+                "noun: inventory"
+              ],
+              "answers": [
+                "ended",
+                "up",
+                "buying",
+                "without",
+                "checking",
+                "person",
+                "only",
+                "stock"
+              ],
+              "full_sentence": "So we ended up buying it without checking in person because the only one in stock was in Ho Chi Minh City."
+            },
+            {
+              "id": "s13_p2",
+              "sentence_id": "s13",
+              "prompt": "And to be ___, if we had the ___ of ___ to ___ there ___ to buy a laptop, we ___ have ___ a used one ___.",
+              "cues": [
+                "adj: candid",
+                "noun: type/amount",
+                "noun: cash",
+                "verb: take plane",
+                "adv: merely",
+                "aux: neg modal",
+                "v-ed: purchased",
+                "adv: in any case"
+              ],
+              "answers": [
+                "honest",
+                "kind",
+                "money",
+                "fly",
+                "just",
+                "wouldn't",
+                "bought",
+                "anyway"
+              ],
+              "full_sentence": "And to be honest, if we had the kind of money to fly there just to buy a laptop, we wouldn't have bought a used one anyway."
+            },
+            {
+              "id": "s14_p2",
+              "sentence_id": "s14",
+              "prompt": "We ___ ___ ___ 3.5 million dong on what ___ ___ ___ new, with a six-month ___, so it was a ___ ___.",
+              "cues": [
+                "verb: finished",
+                "adv: finally",
+                "v-ing: keeping cash",
+                "verb: seemed",
+                "adv: almost",
+                "adj: mint/fresh",
+                "noun: guarantee",
+                "adj: dependable",
+                "noun: idiom bargain"
+              ],
+              "answers": [
+                "ended",
+                "up",
+                "saving",
+                "felt",
+                "practically",
+                "brand",
+                "warranty",
+                "solid",
+                "steal"
+              ],
+              "full_sentence": "We ended up saving 3.5 million dong on what felt practically brand new, with a six-month warranty, so it was a solid steal."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s11_p3",
+              "sentence_id": "s11",
+              "prompt": "But the ___ ___ ___ ___ ___ ___, ___ ___ ___ ___, ___, and ___ ___, and my ___ ___ ___ ___ ___ and ___.",
+              "cues": [],
+              "answers": [
+                "sales",
+                "assistant",
+                "there",
+                "helped",
+                "a",
+                "ton",
+                "sending",
+                "lots",
+                "of",
+                "photos",
+                "videos",
+                "diagnostic",
+                "tests",
+                "sister",
+                "found",
+                "them",
+                "really",
+                "useful",
+                "trustworthy"
+              ],
+              "full_sentence": "But the sales assistant there helped a ton, sending lots of photos, videos, and diagnostic tests, and my sister found them really useful and trustworthy."
+            },
+            {
+              "id": "s12_p3",
+              "sentence_id": "s12",
+              "prompt": "So we ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ Ho Chi Minh City.",
+              "cues": [],
+              "answers": [
+                "ended",
+                "up",
+                "buying",
+                "it",
+                "without",
+                "checking",
+                "in",
+                "person",
+                "because",
+                "the",
+                "only",
+                "one",
+                "in",
+                "stock",
+                "was",
+                "in"
+              ],
+              "full_sentence": "So we ended up buying it without checking in person because the only one in stock was in Ho Chi Minh City."
+            },
+            {
+              "id": "s13_p3",
+              "sentence_id": "s13",
+              "prompt": "And ___ ___ ___, ___ ___ ___ the ___ ___ ___ ___ ___ ___ ___ ___ ___ a ___, we ___ ___ ___ a ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "to",
+                "be",
+                "honest",
+                "if",
+                "we",
+                "had",
+                "kind",
+                "of",
+                "money",
+                "to",
+                "fly",
+                "there",
+                "just",
+                "to",
+                "buy",
+                "laptop",
+                "wouldn't",
+                "have",
+                "bought",
+                "used",
+                "one",
+                "anyway"
+              ],
+              "full_sentence": "And to be honest, if we had the kind of money to fly there just to buy a laptop, we wouldn't have bought a used one anyway."
+            },
+            {
+              "id": "s14_p3",
+              "sentence_id": "s14",
+              "prompt": "We ___ ___ ___ 3.5 ___ ___ ___ ___ ___ ___ ___ ___, ___ a ___ ___, ___ ___ ___ a ___ ___.",
+              "cues": [],
+              "answers": [
+                "ended",
+                "up",
+                "saving",
+                "million",
+                "dong",
+                "on",
+                "what",
+                "felt",
+                "practically",
+                "brand",
+                "new",
+                "with",
+                "six-month",
+                "warranty",
+                "so",
+                "it",
+                "was",
+                "solid",
+                "steal"
+              ],
+              "full_sentence": "We ended up saving 3.5 million dong on what felt practically brand new, with a six-month warranty, so it was a solid steal."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s11_rc",
+              "sentence_id": "s11",
+              "cues": [
+                "sales assistant there helped a ton",
+                "photos, videos, and diagnostic tests",
+                "useful and trustworthy"
+              ],
+              "answer": "But the sales assistant there helped a ton, sending lots of photos, videos, and diagnostic tests, and my sister found them really useful and trustworthy."
+            },
+            {
+              "id": "s12_rc",
+              "sentence_id": "s12",
+              "cues": [
+                "ended up buying it",
+                "without checking in person",
+                "only one in stock",
+                "Ho Chi Minh City"
+              ],
+              "answer": "So we ended up buying it without checking in person because the only one in stock was in Ho Chi Minh City."
+            },
+            {
+              "id": "s13_rc",
+              "sentence_id": "s13",
+              "cues": [
+                "to be honest",
+                "kind of money to fly there",
+                "wouldn't have bought a used one anyway"
+              ],
+              "answer": "And to be honest, if we had the kind of money to fly there just to buy a laptop, we wouldn't have bought a used one anyway."
+            },
+            {
+              "id": "s14_rc",
+              "sentence_id": "s14",
+              "cues": [
+                "ended up saving 3.5 million dong",
+                "practically brand new",
+                "six-month warranty",
+                "a solid steal"
+              ],
+              "answer": "We ended up saving 3.5 million dong on what felt practically brand new, with a six-month warranty, so it was a solid steal."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "And so far, it's been work wonders for my sister.",
+          "corrected": "And so far, it's been working wonders for my sister.",
+          "focus": "present perfect continuous form ('has been + V-ing')"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "Overall, I've had a pretty good experience about it.",
+          "corrected": "Overall, I've had a pretty good experience with it.",
+          "focus": "dependent preposition ('experience with')"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 2",
+          "flawed": "It has a dominant red color that doesn't overwhelms you.",
+          "corrected": "It has a dominant red color that doesn't overwhelm you.",
+          "focus": "bare infinitive after negative auxiliary ('doesn't + base verb')"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 2",
+          "flawed": "The website is so handy for do your homework beforehand.",
+          "corrected": "The website is so handy for doing your homework beforehand.",
+          "focus": "gerund after preposition ('for doing')"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "There are ton of photos and useful sorting options.",
+          "corrected": "There are tons of photos and useful sorting options.",
+          "focus": "plural quantifier form ('tons of')"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 3",
+          "flawed": "I want to inspect it in person before hand over my money.",
+          "corrected": "I want to inspect it in person before handing over my money.",
+          "focus": "gerund after preposition ('before handing over')"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 3",
+          "flawed": "They can't show whether the device has been open up and repaired before.",
+          "corrected": "They can't show whether the device has been opened up and repaired before.",
+          "focus": "past participle in present perfect passive ('has been opened up')"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "Spend that much money sight unseen just makes me uncomfortable.",
+          "corrected": "Spending that much money sight unseen just makes me uncomfortable.",
+          "focus": "gerund as grammatical subject ('Spending ... makes')"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 4",
+          "flawed": "We ended up buy it without checking in person.",
+          "corrected": "We ended up buying it without checking in person.",
+          "focus": "gerund after phrasal verb ('end up + V-ing')"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 4",
+          "flawed": "Because the only one on stock was in Ho Chi Minh City.",
+          "corrected": "Because the only one in stock was in Ho Chi Minh City.",
+          "focus": "fixed prepositional phrase ('in stock')"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 4",
+          "flawed": "If we had the kind of money to fly there back then, we wouldn't buy a used one anyway.",
+          "corrected": "If we had the kind of money to fly there back then, we wouldn't have bought a used one anyway.",
+          "focus": "mixed conditional referencing a completed past purchase ('wouldn't have bought')"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 4",
+          "flawed": "We bought it with a six-months warranty, so it was a solid steal.",
+          "corrected": "We bought it with a six-month warranty, so it was a solid steal.",
+          "focus": "singular noun in hyphenated compound modifier ('a six-month warranty')"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each reusable sentence frame to answer related IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "So far, it's been working wonders, so overall, I've had a pretty good experience with it.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0464",
+              "ielts_question": "What kinds of websites do you use most often? (Why/Why not?)",
+              "context": "Everyday websites",
+              "prompt": "Wrap up your opinion on a website you visit regularly.",
+              "sample_response": "I use cloud note sites most often. So far, they've been working wonders for my work, so overall, I've had a pretty good experience with them."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C135",
+              "ielts_question": "Describe a website that sells second-hand items",
+              "context": "Second-hand purchase outcome",
+              "prompt": "Summarize how a used item turned out.",
+              "sample_response": "I picked up a refurbished laptop there, and so far, it's been working wonders, so overall, I've had a pretty good experience with it."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0573",
+              "ielts_question": "When an electronic item of yours does not work, would you repair it or buy a new one?",
+              "context": "Repairing older electronics",
+              "prompt": "Justify keeping a repaired device instead of replacing it.",
+              "sample_response": "When a laptop just needs a battery swap, repairing it usually works wonders, and most people end up having a pretty good experience with it."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 2",
+          "target_frame": "It has a cohesive layout and a dominant color that doesn't overwhelm you.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0467",
+              "ielts_question": "Does your favourite website look the same now as when you first used it? (Why/Why not?)",
+              "context": "Website visual consistency",
+              "prompt": "Describe the look of a favorite website today.",
+              "sample_response": "It's cleaner now, with a cohesive layout and a dominant color palette that doesn't overwhelm you while you read."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C091",
+              "ielts_question": "Describe a shop or store you enjoy visiting",
+              "context": "Store interior design",
+              "prompt": "Describe why a physical shop feels pleasant.",
+              "sample_response": "The store has a cohesive layout and a dominant warm wood tone that doesn't overwhelm you the second you walk in."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0735",
+              "ielts_question": "What are the differences between shopping online and in stores?",
+              "context": "Online vs in-store browsing",
+              "prompt": "Point out how good retail sites mimic calm stores.",
+              "sample_response": "Strong online shops rely on a cohesive layout and colors that don't overwhelm you, just like a well-organized physical store."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 2",
+          "target_frame": "It's clean and straightforward, with clear [info] right up front.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0470",
+              "ielts_question": "Which is more important to you, what a website looks like or how easy it is to use? (Why?)",
+              "context": "Usability vs appearance",
+              "prompt": "Explain what makes a website actually usable.",
+              "sample_response": "Usability wins for me. I want a site that's clean and straightforward, with clear menus and key info right up front."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C135",
+              "ielts_question": "Describe a website that sells second-hand items",
+              "context": "Product listing clarity",
+              "prompt": "Praise how a resale platform presents prices and specs.",
+              "sample_response": "Every listing is clean and straightforward, with clear specs, condition notes, and prices right up front."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0716",
+              "ielts_question": "Why are the advantages and disadvantages of buying things online?",
+              "context": "Advantage of online shopping",
+              "prompt": "Highlight how transparent product pages help shoppers.",
+              "sample_response": "One clear advantage of buying online is that a straightforward page puts specs, reviews, and prices right up front."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "Even though I'd still check it in-store, the website is handy for doing your homework beforehand.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0437",
+              "ielts_question": "Is there any technology you want to buy?",
+              "context": "Planning a tech purchase",
+              "prompt": "Explain how you research a gadget you want to buy.",
+              "sample_response": "I'd love a lighter tablet, and even though I'd check it in-store first, brand sites are handy for doing your homework beforehand."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C091",
+              "ielts_question": "Describe a shop or store you enjoy visiting",
+              "context": "Preparing before a store visit",
+              "prompt": "Mention how you use the website of a favorite shop.",
+              "sample_response": "Even though I enjoy visiting in person, their website is handy for doing your homework beforehand so you know what's actually on the shelves."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0735",
+              "ielts_question": "What are the differences between shopping online and in stores?",
+              "context": "Hybrid shopping habits",
+              "prompt": "Explain how people combine online and in-store shopping.",
+              "sample_response": "Most shoppers now do both: websites are handy for doing your homework beforehand, while physical stores let you test things out."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 3",
+          "target_frame": "Normally, if something's already been used, I want to inspect it in person before handing over my money.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0437",
+              "ielts_question": "Is there any technology you want to buy?",
+              "context": "Buying pricey electronics",
+              "prompt": "Add a cautious note about upgrading your tech.",
+              "sample_response": "If I ever buy a pricey second-hand device, I'd still want to inspect it in person before handing over my money."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C106",
+              "ielts_question": "Describe a time when you saved money to buy something you wanted",
+              "context": "Protecting hard-earned savings",
+              "prompt": "Explain why you were careful when spending money you saved.",
+              "sample_response": "After saving for months, I definitely wanted to inspect the item in person before handing over my money."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0716",
+              "ielts_question": "Why are the advantages and disadvantages of buying things online?",
+              "context": "Disadvantage of online shopping",
+              "prompt": "State a core drawback of purchasing remotely.",
+              "sample_response": "A big drawback is that you can't inspect an item in person before handing over your money, which gets risky for pricey or used goods."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "Photos and product descriptions only tell you so much.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0470",
+              "ielts_question": "Which is more important to you, what a website looks like or how easy it is to use? (Why?)",
+              "context": "Limits of flashy web design",
+              "prompt": "Note that polished visuals cannot guarantee quality.",
+              "sample_response": "Even on a gorgeous website, photos and product descriptions only tell you so much about what actually arrives at your door."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C135",
+              "ielts_question": "Describe a website that sells second-hand items",
+              "context": "Caution on used listings",
+              "prompt": "Explain why you cannot trust static photos alone.",
+              "sample_response": "With used tech, photos and product descriptions only tell you so much, especially about hidden wear inside the machine."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0709",
+              "ielts_question": "What do you think customers should do when there are problems with the products they bought online?",
+              "context": "Preventing online purchase disputes",
+              "prompt": "Explain why product problems happen after delivery.",
+              "sample_response": "Disputes happen because photos and product descriptions only tell you so much, so buyers often receive something slightly different than expected."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 3",
+          "target_frame": "Spending that much money sight unseen just makes me uncomfortable.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0437",
+              "ielts_question": "Is there any technology you want to buy?",
+              "context": "Big-ticket tech hesitation",
+              "prompt": "Explain why you hesitate to order expensive gear blindly.",
+              "sample_response": "I might replace my laptop next year, though spending that much money sight unseen just makes me uncomfortable."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C106",
+              "ielts_question": "Describe a time when you saved money to buy something you wanted",
+              "context": "Big purchase after saving",
+              "prompt": "Describe your hesitation before committing savings.",
+              "sample_response": "When you've saved for a while, spending that much money sight unseen just makes you uncomfortable."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0735",
+              "ielts_question": "What are the differences between shopping online and in stores?",
+              "context": "Emotional difference in retail",
+              "prompt": "Contrast high-value online orders with store visits.",
+              "sample_response": "For everyday essentials people don't mind, but for high-ticket electronics, spending that much money sight unseen makes most shoppers uncomfortable."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 4",
+          "target_frame": "The sales assistant helped a ton, sending [evidence] that felt genuinely trustworthy.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0464",
+              "ielts_question": "What kinds of websites do you use most often? (Why/Why not?)",
+              "context": "Customer support online",
+              "prompt": "Mention a helpful feature on shopping websites.",
+              "sample_response": "I appreciate retail sites where a sales assistant actually helps a ton by sending real photos and quick test results."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C100",
+              "ielts_question": "Describe a time when you received good service in a shop/store",
+              "context": "Great customer service story",
+              "prompt": "Highlight how a staff member earned your trust.",
+              "sample_response": "The sales assistant helped a ton, sending clear videos and diagnostic tests that felt genuinely trustworthy rather than pushy."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0709",
+              "ielts_question": "What do you think customers should do when there are problems with the products they bought online?",
+              "context": "Resolving product issues",
+              "prompt": "Suggest how responsive staff ease buyer worries.",
+              "sample_response": "When something goes wrong online, a sales assistant who helps a ton with transparent proof and quick follow-up saves the whole experience."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 4",
+          "target_frame": "We ended up [V-ing] because the only one in stock was [far away / limited].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0467",
+              "ielts_question": "Does your favourite website look the same now as when you first used it? (Why/Why not?)",
+              "context": "Evolving retail sites",
+              "prompt": "Note why you rely on online inventory filters.",
+              "sample_response": "Modern sites show exact stock by city, which matters when the only one in stock is across the country."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C135",
+              "ielts_question": "Describe a website that sells second-hand items",
+              "context": "Buying remotely",
+              "prompt": "Explain why you skipped the in-person check.",
+              "sample_response": "We ended up ordering it online because the only one in stock was in Ho Chi Minh City."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0716",
+              "ielts_question": "Why are the advantages and disadvantages of buying things online?",
+              "context": "Inventory reach advantage",
+              "prompt": "Explain a practical benefit of e-commerce.",
+              "sample_response": "One underrated perk of shopping online is that you can still order something even when the only one in stock is in another city."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 4",
+          "target_frame": "We ended up saving [amount] on what felt practically brand new, with a [warranty], so it was a solid steal.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0437",
+              "ielts_question": "Is there any technology you want to buy?",
+              "context": "Smart future purchase",
+              "prompt": "Mention looking for refurbished value next time.",
+              "sample_response": "I'd gladly buy refurbished again if I can save a chunk of money on something practically brand new with a solid warranty."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C106",
+              "ielts_question": "Describe a time when you saved money to buy something you wanted",
+              "context": "Paying off your patience",
+              "prompt": "End your savings story with a satisfying deal.",
+              "sample_response": "Waiting paid off. I ended up saving several million dong on what felt practically brand new, with a warranty, so it was a solid steal."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0573",
+              "ielts_question": "When an electronic item of yours does not work, would you repair it or buy a new one?",
+              "context": "Repair or buy refurbished",
+              "prompt": "Compare buying used/repaired vs brand new.",
+              "sample_response": "Buying refurbished with a warranty often means saving plenty on something practically brand new instead of overpaying for the newest box."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a full 2-minute answer using the outline and target phrases, then compare with the model script.",
+      "items": [
+        {
+          "id": "sp_33",
+          "question": "A website that sells second-hand items",
+          "cue_points": [
+            "What website it is and what it sells",
+            "How the website looks and how easy it is to use",
+            "What concerns you usually have when buying second-hand items online",
+            "And explain your experience buying something from it"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Overview and Recent Purchase",
+              "goal": "Introduce Cellphone S, mention the used MacBook Neo bought for your sister, and summarize the positive result.",
+              "keywords": [
+                "used MacBook Neo",
+                "a few months ago",
+                "so far",
+                "working wonders",
+                "pretty good experience"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Website Design and Usability",
+              "goal": "Describe the cohesive red visual identity, clean specs up front, and useful browsing tools for research.",
+              "keywords": [
+                "recognizable",
+                "cohesive layout",
+                "straightforward",
+                "right up front",
+                "doing your homework",
+                "sorting options"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Concerns About Buying Used Tech Online",
+              "goal": "Explain the risk of hidden hardware issues and why buying expensive used tech sight unseen feels uneasy.",
+              "keywords": [
+                "inspect it in person",
+                "handing over my money",
+                "only tell you so much",
+                "battery health",
+                "subtle screen issues",
+                "sight unseen"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Sales Support, Decision, and Value",
+              "goal": "Credit the helpful sales assistant, note the Ho Chi Minh City stock constraint, and finish with the savings and warranty.",
+              "keywords": [
+                "helped a ton",
+                "diagnostic tests",
+                "trustworthy",
+                "only one in stock",
+                "practically brand new",
+                "six-month warranty",
+                "solid steal"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0464",
+              "text": "What kinds of websites do you use most often? (Why/Why not?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0470",
+              "text": "Which is more important to you, what a website looks like or how easy it is to use? (Why?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0467",
+              "text": "Does your favourite website look the same now as when you first used it? (Why/Why not?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0437",
+              "text": "Is there any technology you want to buy?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C135",
+              "text": "Describe a website that sells second-hand items"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C091",
+              "text": "Describe a shop or store you enjoy visiting"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C100",
+              "text": "Describe a time when you received good service in a shop/store"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C106",
+              "text": "Describe a time when you saved money to buy something you wanted"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0735",
+              "text": "What are the differences between shopping online and in stores?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0716",
+              "text": "Why are the advantages and disadvantages of buying things online?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0573",
+              "text": "When an electronic item of yours does not work, would you repair it or buy a new one?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0709",
+              "text": "What do you think customers should do when there are problems with the products they bought online?"
+            }
+          ],
+          "target_phrases": [
+            "working wonders",
+            "cohesive layout",
+            "right up front",
+            "doing your homework beforehand",
+            "inspect it in person",
+            "only tell you so much",
+            "battery health",
+            "sight unseen",
+            "diagnostic tests",
+            "in stock",
+            "practically brand new",
+            "a solid steal"
+          ],
+          "model_answer": "When I saw this prompt, I immediately thought of Cellphone S, a Vietnamese tech retailer that sells smartphones, laptops, honestly all kinds of tech devices and accessories, including used devices. I actually bought my sister a used MacBook Neo there a few months ago. And so far, it's been working wonders, so overall, I've had a pretty good experience with it.\n\nThe website is pretty recognizable, with a cohesive layout and a dominant red color that's just the right shade so it doesn't overwhelm you. And I actually liked the layout. It's clean and straightforward, with big product photos and clear specs and prices right up front. Even though I'd still want to check the actual device in-store, I can see why the website is so handy for doing your homework beforehand: there are tons of photos and useful sorting options.\n\nNormally, if something's already been used, I want to hold it and inspect it in person before handing over my money. Photos and product descriptions only tell you so much. They can't really show you the true battery health, subtle screen issues, or whether the device has been opened up and repaired before. Spending that much money sight unseen just makes me uncomfortable.\n\nBut the sales assistant there helped a ton, sending lots of photos, videos, and diagnostic tests, and my sister found them really useful and trustworthy. So we ended up buying it without checking in person because the only one in stock was in Ho Chi Minh City. And to be honest, if we had the kind of money to fly there just to buy a laptop, we wouldn't have bought a used one anyway. We ended up saving 3.5 million dong on what felt practically brand new, with a six-month warranty, so it was a solid steal."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1906 @@
+{
+  "card_id": "sp2_card37_outdoor_activity_thong_nhat_park",
+  "card_number": 37,
+  "part": "Speaking Part 2",
+  "category": "Places",
+  "prompt": "A place you went to and an outdoor activity you did there",
+  "subject": "Thống Nhất Park (Morning Run)",
+  "cue_points": [
+    "Where this place is and what it looks like",
+    "Why you decided to go there and do this activity",
+    "What actually happened during the activity",
+    "And explain what you learned or how you felt afterward"
+  ],
+  "source_question_bank_id": "C189",
+  "word_count": 274,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 24,
+    "core_sentences": 14,
+    "gap_fill_items_total": 42,
+    "pass1_total_blanks": 52,
+    "pass2_total_blanks": 75,
+    "pass3_total_blanks": 139,
+    "reconstruction_items": 14,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "The Park Setting and Morning Atmosphere",
+      "summary": "Locate the park near home, explain how a friend talked you into going, and describe the artificial lake, looping path, and lively yet peaceful morning crowd.",
+      "sentence_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m1_1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "talk someone into",
+              "meaning": "persuade a reluctant person to agree to do something"
+            },
+            {
+              "id": "m1_2",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "artificial lake",
+              "meaning": "a man-made body of water created inside a park or city"
+            },
+            {
+              "id": "m1_3",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "loop all the way around",
+              "meaning": "circle completely around the outer edge of something"
+            },
+            {
+              "id": "m1_4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "be packed with",
+              "meaning": "be completely full of people or activity"
+            },
+            {
+              "id": "m1_5",
+              "round": 2,
+              "type": "verb",
+              "phrase": "stroll",
+              "meaning": "walk slowly in a relaxed way for pleasure"
+            },
+            {
+              "id": "m1_6",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "kick in",
+              "meaning": "start to take effect or become noticeable"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s1_p1",
+              "sentence_id": "s1",
+              "prompt": "It's only a few kilometers ___ where I live, ___ I'd never really thought ___ running there ___ a friend talked me ___ it.",
+              "cues": [],
+              "answers": [
+                "from",
+                "yet",
+                "about",
+                "until",
+                "into"
+              ],
+              "full_sentence": "It's only a few kilometers from where I live, yet I'd never really thought about running there until a friend talked me into it."
+            },
+            {
+              "id": "s2_p1",
+              "sentence_id": "s2",
+              "prompt": "The park is built ___ a big artificial lake ___ a wide walking path looping all ___ way around ___.",
+              "cues": [],
+              "answers": [
+                "around",
+                "with",
+                "the",
+                "it"
+              ],
+              "full_sentence": "The park is built around a big artificial lake with a wide walking path looping all the way around it."
+            },
+            {
+              "id": "s3_p1",
+              "sentence_id": "s3",
+              "prompt": "As early ___ the morning ___ it was, it was packed ___ people doing all kinds ___ different things: older people running, parents strolling ___ their kids, teenagers skating, and groups doing aerobics.",
+              "cues": [],
+              "answers": [
+                "in",
+                "as",
+                "with",
+                "of",
+                "with"
+              ],
+              "full_sentence": "As early in the morning as it was, it was packed with people doing all kinds of different things: older people running, parents strolling with their kids, teenagers skating, and groups doing aerobics."
+            },
+            {
+              "id": "s4_p1",
+              "sentence_id": "s4",
+              "prompt": "It's lively, ___ somehow still super peaceful, especially ___ the heat ___ traffic noise kick ___.",
+              "cues": [],
+              "answers": [
+                "yet",
+                "before",
+                "and",
+                "in"
+              ],
+              "full_sentence": "It's lively, yet somehow still super peaceful, especially before the heat and traffic noise kick in."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s1_p2",
+              "sentence_id": "s1",
+              "prompt": "It's only a ___ kilometers ___ where I live, yet I'd ___ really thought ___ running there until a friend ___ me ___ it.",
+              "cues": [
+                "det: small number",
+                "prep: distance origin",
+                "adv: zero times",
+                "prep: topic of mind",
+                "verb: persuaded (past)",
+                "prep: inside agreement"
+              ],
+              "answers": [
+                "few",
+                "from",
+                "never",
+                "about",
+                "talked",
+                "into"
+              ],
+              "full_sentence": "It's only a few kilometers from where I live, yet I'd never really thought about running there until a friend talked me into it."
+            },
+            {
+              "id": "s2_p2",
+              "sentence_id": "s2",
+              "prompt": "The park is ___ around a big ___ lake with a ___ walking ___ ___ all the way around it.",
+              "cues": [
+                "verb: constructed (p.p.)",
+                "adj: man-made",
+                "adj: broad",
+                "noun: paved track",
+                "v-ing: curving in a ring"
+              ],
+              "answers": [
+                "built",
+                "artificial",
+                "wide",
+                "path",
+                "looping"
+              ],
+              "full_sentence": "The park is built around a big artificial lake with a wide walking path looping all the way around it."
+            },
+            {
+              "id": "s3_p2",
+              "sentence_id": "s3",
+              "prompt": "___ early in the morning as it was, it was ___ with people doing all ___ of different things: older people running, parents ___ with their kids, teenagers ___, and groups doing ___.",
+              "cues": [
+                "conj: concessive opener",
+                "adj: crowded full",
+                "noun: varieties (plural)",
+                "v-ing: walking leisurely",
+                "v-ing: gliding on wheels",
+                "noun: rhythmic group workout"
+              ],
+              "answers": [
+                "As",
+                "packed",
+                "kinds",
+                "strolling",
+                "skating",
+                "aerobics"
+              ],
+              "full_sentence": "As early in the morning as it was, it was packed with people doing all kinds of different things: older people running, parents strolling with their kids, teenagers skating, and groups doing aerobics."
+            },
+            {
+              "id": "s4_p2",
+              "sentence_id": "s4",
+              "prompt": "It's ___, yet ___ still super ___, especially before the ___ and ___ noise ___ in.",
+              "cues": [
+                "adj: energetic",
+                "adv: mysteriously",
+                "adj: calm and quiet",
+                "noun: high temperature",
+                "noun: street vehicles",
+                "verb: begin to hit"
+              ],
+              "answers": [
+                "lively",
+                "somehow",
+                "peaceful",
+                "heat",
+                "traffic",
+                "kick"
+              ],
+              "full_sentence": "It's lively, yet somehow still super peaceful, especially before the heat and traffic noise kick in."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s1_p3",
+              "sentence_id": "s1",
+              "prompt": "It's ___ a ___ ___ from where I ___, yet I'd ___ ___ ___ about ___ there ___ a friend ___ me ___ it.",
+              "cues": [],
+              "answers": [
+                "only",
+                "few",
+                "kilometers",
+                "live",
+                "never",
+                "really",
+                "thought",
+                "running",
+                "until",
+                "talked",
+                "into"
+              ],
+              "full_sentence": "It's only a few kilometers from where I live, yet I'd never really thought about running there until a friend talked me into it."
+            },
+            {
+              "id": "s2_p3",
+              "sentence_id": "s2",
+              "prompt": "The park is ___ ___ a big ___ ___ with a ___ ___ ___ ___ all the ___ ___ it.",
+              "cues": [],
+              "answers": [
+                "built",
+                "around",
+                "artificial",
+                "lake",
+                "wide",
+                "walking",
+                "path",
+                "looping",
+                "way",
+                "around"
+              ],
+              "full_sentence": "The park is built around a big artificial lake with a wide walking path looping all the way around it."
+            },
+            {
+              "id": "s3_p3",
+              "sentence_id": "s3",
+              "prompt": "As ___ in the ___ as it ___, it was ___ ___ people ___ all ___ of ___ things: older people ___, parents ___ with their ___, teenagers ___, and groups doing ___.",
+              "cues": [],
+              "answers": [
+                "early",
+                "morning",
+                "was",
+                "packed",
+                "with",
+                "doing",
+                "kinds",
+                "different",
+                "running",
+                "strolling",
+                "kids",
+                "skating",
+                "aerobics"
+              ],
+              "full_sentence": "As early in the morning as it was, it was packed with people doing all kinds of different things: older people running, parents strolling with their kids, teenagers skating, and groups doing aerobics."
+            },
+            {
+              "id": "s4_p3",
+              "sentence_id": "s4",
+              "prompt": "It's ___, ___ ___ ___ super ___, ___ before the ___ and ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "lively",
+                "yet",
+                "somehow",
+                "still",
+                "peaceful",
+                "especially",
+                "heat",
+                "traffic",
+                "noise",
+                "kick",
+                "in"
+              ],
+              "full_sentence": "It's lively, yet somehow still super peaceful, especially before the heat and traffic noise kick in."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s1_rc",
+              "sentence_id": "s1",
+              "cues": [
+                "only a few kilometers from where I live",
+                "yet I'd never really thought about",
+                "running there until",
+                "a friend talked me into it"
+              ],
+              "answer": "It's only a few kilometers from where I live, yet I'd never really thought about running there until a friend talked me into it."
+            },
+            {
+              "id": "s2_rc",
+              "sentence_id": "s2",
+              "cues": [
+                "built around a big artificial lake",
+                "with a wide walking path",
+                "looping all the way around it"
+              ],
+              "answer": "The park is built around a big artificial lake with a wide walking path looping all the way around it."
+            },
+            {
+              "id": "s3_rc",
+              "sentence_id": "s3",
+              "cues": [
+                "As early in the morning as it was",
+                "packed with people doing all kinds of different things",
+                "older people running, parents strolling",
+                "teenagers skating, and groups doing aerobics"
+              ],
+              "answer": "As early in the morning as it was, it was packed with people doing all kinds of different things: older people running, parents strolling with their kids, teenagers skating, and groups doing aerobics."
+            },
+            {
+              "id": "s4_rc",
+              "sentence_id": "s4",
+              "cues": [
+                "It's lively, yet somehow",
+                "still super peaceful",
+                "especially before the heat",
+                "and traffic noise kick in"
+              ],
+              "answer": "It's lively, yet somehow still super peaceful, especially before the heat and traffic noise kick in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Reluctant Motivation to Join",
+      "summary": "Explain why running was not on your radar and why it was hard to say no to a disciplined, fitness-minded friend.",
+      "sentence_ids": [
+        "s5",
+        "s6"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m2_1",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "sporty",
+              "meaning": "naturally athletic and fond of playing sports"
+            },
+            {
+              "id": "m2_2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "on my radar",
+              "meaning": "something I am actively noticing or thinking about doing"
+            },
+            {
+              "id": "m2_3",
+              "round": 1,
+              "type": "compound adjective",
+              "phrase": "fitness-minded",
+              "meaning": "focused on staying healthy and exercising regularly"
+            },
+            {
+              "id": "m2_4",
+              "round": 2,
+              "type": "adjective phrase",
+              "phrase": "out of shape",
+              "meaning": "not physically fit or used to regular exercise"
+            },
+            {
+              "id": "m2_5",
+              "round": 2,
+              "type": "expression",
+              "phrase": "hard to say no",
+              "meaning": "difficult to decline an invitation or offer politely"
+            },
+            {
+              "id": "m2_6",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "why not?",
+              "meaning": "a casual way to agree to try something new"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s5_p1",
+              "sentence_id": "s5",
+              "prompt": "I'm definitely ___ a sporty person, ___ running wasn't exactly ___ my radar.",
+              "cues": [],
+              "answers": [
+                "not",
+                "so",
+                "on"
+              ],
+              "full_sentence": "I'm definitely not a sporty person, so running wasn't exactly on my radar."
+            },
+            {
+              "id": "s6_p1",
+              "sentence_id": "s6",
+              "prompt": "Still, ___ a super disciplined, fitness-minded friend invites someone ___ out ___ shape as me ___ a jog, it's kind of hard ___ say no. I figured, why not?",
+              "cues": [],
+              "answers": [
+                "when",
+                "as",
+                "of",
+                "for",
+                "to"
+              ],
+              "full_sentence": "Still, when a super disciplined, fitness-minded friend invites someone as out of shape as me for a jog, it's kind of hard to say no. I figured, why not?"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s5_p2",
+              "sentence_id": "s5",
+              "prompt": "I'm ___ not a ___ person, so running wasn't ___ on my ___.",
+              "cues": [
+                "adv: certainly",
+                "adj: athletic",
+                "adv: quite/precisely",
+                "noun: scope of attention"
+              ],
+              "answers": [
+                "definitely",
+                "sporty",
+                "exactly",
+                "radar"
+              ],
+              "full_sentence": "I'm definitely not a sporty person, so running wasn't exactly on my radar."
+            },
+            {
+              "id": "s6_p2",
+              "sentence_id": "s6",
+              "prompt": "___, when a super ___, fitness-minded friend ___ someone as out of ___ as me for a ___, it's kind of hard to say ___. I ___, why not?",
+              "cues": [
+                "adv: nevertheless",
+                "adj: self-controlled",
+                "verb: asks to join",
+                "noun: physical condition",
+                "noun: easy run",
+                "adv: refusal word",
+                "verb: decided casually (past)"
+              ],
+              "answers": [
+                "Still",
+                "disciplined",
+                "invites",
+                "shape",
+                "jog",
+                "no",
+                "figured"
+              ],
+              "full_sentence": "Still, when a super disciplined, fitness-minded friend invites someone as out of shape as me for a jog, it's kind of hard to say no. I figured, why not?"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s5_p3",
+              "sentence_id": "s5",
+              "prompt": "I'm ___ ___ a ___ ___, so ___ wasn't ___ ___ my ___.",
+              "cues": [],
+              "answers": [
+                "definitely",
+                "not",
+                "sporty",
+                "person",
+                "running",
+                "exactly",
+                "on",
+                "radar"
+              ],
+              "full_sentence": "I'm definitely not a sporty person, so running wasn't exactly on my radar."
+            },
+            {
+              "id": "s6_p3",
+              "sentence_id": "s6",
+              "prompt": "Still, ___ a super ___, ___ friend ___ someone as ___ of ___ as me ___ a ___, it's ___ of ___ to ___ ___. I ___, ___ not?",
+              "cues": [],
+              "answers": [
+                "when",
+                "disciplined",
+                "fitness-minded",
+                "invites",
+                "out",
+                "shape",
+                "for",
+                "jog",
+                "kind",
+                "hard",
+                "say",
+                "no",
+                "figured",
+                "why"
+              ],
+              "full_sentence": "Still, when a super disciplined, fitness-minded friend invites someone as out of shape as me for a jog, it's kind of hard to say no. I figured, why not?"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s5_rc",
+              "sentence_id": "s5",
+              "cues": [
+                "I'm definitely not a sporty person",
+                "so running wasn't",
+                "exactly on my radar"
+              ],
+              "answer": "I'm definitely not a sporty person, so running wasn't exactly on my radar."
+            },
+            {
+              "id": "s6_rc",
+              "sentence_id": "s6",
+              "cues": [
+                "Still, when a super disciplined, fitness-minded friend",
+                "invites someone as out of shape as me for a jog",
+                "it's kind of hard to say no",
+                "I figured, why not?"
+              ],
+              "answer": "Still, when a super disciplined, fitness-minded friend invites someone as out of shape as me for a jog, it's kind of hard to say no. I figured, why not?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Getting Through the Run",
+      "summary": "Describe your modest goal of not collapsing halfway through and how quick tips on pacing and breathing kept you from burning out.",
+      "sentence_ids": [
+        "s7",
+        "s8"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m3_1",
+              "round": 1,
+              "type": "verb",
+              "phrase": "collapse",
+              "meaning": "fall down from sudden exhaustion or lack of energy"
+            },
+            {
+              "id": "m3_2",
+              "round": 1,
+              "type": "adverb",
+              "phrase": "halfway through",
+              "meaning": "at the midpoint of an activity or journey"
+            },
+            {
+              "id": "m3_3",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "make someone regret",
+              "meaning": "cause another person to feel sorry about a choice they made"
+            },
+            {
+              "id": "m3_4",
+              "round": 2,
+              "type": "noun",
+              "phrase": "coaching",
+              "meaning": "guidance or instruction to improve performance in an activity"
+            },
+            {
+              "id": "m3_5",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "pacing and breathing",
+              "meaning": "controlling your running speed and airflow steadily"
+            },
+            {
+              "id": "m3_6",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "burn out",
+              "meaning": "use up all your energy too fast and feel exhausted"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s7_p1",
+              "sentence_id": "s7",
+              "prompt": "Honestly, ___ most ___ the run, my main goal was just ___ collapsing halfway through ___ making him regret bringing me ___.",
+              "cues": [],
+              "answers": [
+                "for",
+                "of",
+                "not",
+                "and",
+                "along"
+              ],
+              "full_sentence": "Honestly, for most of the run, my main goal was just not collapsing halfway through and making him regret bringing me along."
+            },
+            {
+              "id": "s8_p1",
+              "sentence_id": "s8",
+              "prompt": "Even ___ I hadn't asked ___ coaching, he gave me a few quick tips ___ pacing and breathing, ___ kept me ___ burning out in the first ten minutes.",
+              "cues": [],
+              "answers": [
+                "though",
+                "for",
+                "on",
+                "which",
+                "from"
+              ],
+              "full_sentence": "Even though I hadn't asked for coaching, he gave me a few quick tips on pacing and breathing, which kept me from burning out in the first ten minutes."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s7_p2",
+              "sentence_id": "s7",
+              "prompt": "___, for most of the run, my ___ ___ was just not ___ ___ through and making him ___ ___ me along.",
+              "cues": [
+                "adv: candidly",
+                "adj: primary",
+                "noun: objective",
+                "v-ing: dropping from fatigue",
+                "adv: midway",
+                "verb: feel sorry about",
+                "v-ing: taking as a companion"
+              ],
+              "answers": [
+                "Honestly",
+                "main",
+                "goal",
+                "collapsing",
+                "halfway",
+                "regret",
+                "bringing"
+              ],
+              "full_sentence": "Honestly, for most of the run, my main goal was just not collapsing halfway through and making him regret bringing me along."
+            },
+            {
+              "id": "s8_p2",
+              "sentence_id": "s8",
+              "prompt": "Even though I hadn't asked for ___, he gave me a few quick ___ on ___ and ___, which ___ me from ___ out in the first ten minutes.",
+              "cues": [
+                "noun: athletic guidance",
+                "noun: brief pointers (plural)",
+                "noun: speed control",
+                "noun: inhaling and exhaling",
+                "verb: prevented (past)",
+                "v-ing: exhausting all energy"
+              ],
+              "answers": [
+                "coaching",
+                "tips",
+                "pacing",
+                "breathing",
+                "kept",
+                "burning"
+              ],
+              "full_sentence": "Even though I hadn't asked for coaching, he gave me a few quick tips on pacing and breathing, which kept me from burning out in the first ten minutes."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s7_p3",
+              "sentence_id": "s7",
+              "prompt": "___, for ___ of the ___, my ___ ___ was just not ___ ___ ___ and ___ him ___ ___ me ___.",
+              "cues": [],
+              "answers": [
+                "Honestly",
+                "most",
+                "run",
+                "main",
+                "goal",
+                "collapsing",
+                "halfway",
+                "through",
+                "making",
+                "regret",
+                "bringing",
+                "along"
+              ],
+              "full_sentence": "Honestly, for most of the run, my main goal was just not collapsing halfway through and making him regret bringing me along."
+            },
+            {
+              "id": "s8_p3",
+              "sentence_id": "s8",
+              "prompt": "Even ___ I hadn't ___ for ___, he ___ me a ___ quick ___ on ___ and ___, ___ ___ me from ___ ___ in the ___ ten minutes.",
+              "cues": [],
+              "answers": [
+                "though",
+                "asked",
+                "coaching",
+                "gave",
+                "few",
+                "tips",
+                "pacing",
+                "breathing",
+                "which",
+                "kept",
+                "burning",
+                "out",
+                "first"
+              ],
+              "full_sentence": "Even though I hadn't asked for coaching, he gave me a few quick tips on pacing and breathing, which kept me from burning out in the first ten minutes."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s7_rc",
+              "sentence_id": "s7",
+              "cues": [
+                "Honestly, for most of the run",
+                "my main goal was just not collapsing",
+                "halfway through",
+                "and making him regret bringing me along"
+              ],
+              "answer": "Honestly, for most of the run, my main goal was just not collapsing halfway through and making him regret bringing me along."
+            },
+            {
+              "id": "s8_rc",
+              "sentence_id": "s8",
+              "cues": [
+                "Even though I hadn't asked for coaching",
+                "he gave me a few quick tips",
+                "on pacing and breathing",
+                "which kept me from burning out in the first ten minutes"
+              ],
+              "answer": "Even though I hadn't asked for coaching, he gave me a few quick tips on pacing and breathing, which kept me from burning out in the first ten minutes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Watching Others and Changing Perspective",
+      "summary": "Share what stuck with you about the casual morning crowd and how it reshaped your view of exercise.",
+      "sentence_ids": [
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m4_1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "stick with someone",
+              "meaning": "stay clearly in your memory long after an event ends"
+            },
+            {
+              "id": "m4_2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "push oneself to the limit",
+              "meaning": "try as hard as physically possible until nearly exhausted"
+            },
+            {
+              "id": "m4_3",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "head home",
+              "meaning": "leave where you are and start going back to your house"
+            },
+            {
+              "id": "m4_4",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "change how I view",
+              "meaning": "shift the way I think about or judge a topic"
+            },
+            {
+              "id": "m4_5",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "intense",
+              "meaning": "extreme, heavy, or very demanding in effort"
+            },
+            {
+              "id": "m4_6",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "more than enough",
+              "meaning": "fully sufficient and even better than necessary"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s9_p1",
+              "sentence_id": "s9",
+              "prompt": "___ stuck ___ me most, though, was watching everyone else ___ the park.",
+              "cues": [],
+              "answers": [
+                "What",
+                "with",
+                "at"
+              ],
+              "full_sentence": "What stuck with me most, though, was watching everyone else at the park."
+            },
+            {
+              "id": "s10_p1",
+              "sentence_id": "s10",
+              "prompt": "Most people weren't training ___ a marathon ___ pushing themselves ___ the limit.",
+              "cues": [],
+              "answers": [
+                "for",
+                "or",
+                "to"
+              ],
+              "full_sentence": "Most people weren't training for a marathon or pushing themselves to the limit."
+            },
+            {
+              "id": "s11_p1",
+              "sentence_id": "s11",
+              "prompt": "They were just ___ there moving ___ bodies enough ___ feel good, then heading home.",
+              "cues": [],
+              "answers": [
+                "out",
+                "their",
+                "to"
+              ],
+              "full_sentence": "They were just out there moving their bodies enough to feel good, then heading home."
+            },
+            {
+              "id": "s12_p1",
+              "sentence_id": "s12",
+              "prompt": "It really changed ___ I view exercise.",
+              "cues": [],
+              "answers": [
+                "how"
+              ],
+              "full_sentence": "It really changed how I view exercise."
+            },
+            {
+              "id": "s13_p1",
+              "sentence_id": "s13",
+              "prompt": "It doesn't have ___ be intense ___ competitive ___ count.",
+              "cues": [],
+              "answers": [
+                "to",
+                "or",
+                "to"
+              ],
+              "full_sentence": "It doesn't have to be intense or competitive to count."
+            },
+            {
+              "id": "s14_p1",
+              "sentence_id": "s14",
+              "prompt": "Sometimes just getting outside ___ moving a little ___ more ___ enough.",
+              "cues": [],
+              "answers": [
+                "and",
+                "is",
+                "than"
+              ],
+              "full_sentence": "Sometimes just getting outside and moving a little is more than enough."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s9_p2",
+              "sentence_id": "s9",
+              "prompt": "What ___ with me ___, ___, was ___ everyone ___ at the park.",
+              "cues": [
+                "verb: stayed memorable (past)",
+                "adv: above all",
+                "adv: however",
+                "v-ing: observing",
+                "adj: other"
+              ],
+              "answers": [
+                "stuck",
+                "most",
+                "though",
+                "watching",
+                "else"
+              ],
+              "full_sentence": "What stuck with me most, though, was watching everyone else at the park."
+            },
+            {
+              "id": "s10_p2",
+              "sentence_id": "s10",
+              "prompt": "Most people weren't ___ for a ___ or ___ ___ to the ___.",
+              "cues": [
+                "v-ing: preparing athletically",
+                "noun: 42-km race",
+                "v-ing: driving hard",
+                "pron: reflexive plural",
+                "noun: maximum boundary"
+              ],
+              "answers": [
+                "training",
+                "marathon",
+                "pushing",
+                "themselves",
+                "limit"
+              ],
+              "full_sentence": "Most people weren't training for a marathon or pushing themselves to the limit."
+            },
+            {
+              "id": "s11_p2",
+              "sentence_id": "s11",
+              "prompt": "They were just out there ___ their ___ ___ to feel ___, then ___ home.",
+              "cues": [
+                "v-ing: staying active",
+                "noun: physical frames (plural)",
+                "adv: sufficiently",
+                "adj: healthy/pleased",
+                "v-ing: going back"
+              ],
+              "answers": [
+                "moving",
+                "bodies",
+                "enough",
+                "good",
+                "heading"
+              ],
+              "full_sentence": "They were just out there moving their bodies enough to feel good, then heading home."
+            },
+            {
+              "id": "s12_p2",
+              "sentence_id": "s12",
+              "prompt": "It ___ ___ how I ___ ___.",
+              "cues": [
+                "adv: genuinely",
+                "verb: altered (past)",
+                "verb: regard/see",
+                "noun: physical activity"
+              ],
+              "answers": [
+                "really",
+                "changed",
+                "view",
+                "exercise"
+              ],
+              "full_sentence": "It really changed how I view exercise."
+            },
+            {
+              "id": "s13_p2",
+              "sentence_id": "s13",
+              "prompt": "It doesn't ___ to be ___ or ___ to ___.",
+              "cues": [
+                "verb: need modal",
+                "adj: extreme/demanding",
+                "adj: focused on winning",
+                "verb: matter/qualify"
+              ],
+              "answers": [
+                "have",
+                "intense",
+                "competitive",
+                "count"
+              ],
+              "full_sentence": "It doesn't have to be intense or competitive to count."
+            },
+            {
+              "id": "s14_p2",
+              "sentence_id": "s14",
+              "prompt": "___ just getting ___ and moving a ___ is ___ than ___.",
+              "cues": [
+                "adv: occasionally",
+                "adv: outdoors",
+                "det: small amount",
+                "adv: greater degree",
+                "adj: sufficient"
+              ],
+              "answers": [
+                "Sometimes",
+                "outside",
+                "little",
+                "more",
+                "enough"
+              ],
+              "full_sentence": "Sometimes just getting outside and moving a little is more than enough."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s9_p3",
+              "sentence_id": "s9",
+              "prompt": "___ ___ ___ me ___, ___, was ___ ___ ___ at the ___.",
+              "cues": [],
+              "answers": [
+                "What",
+                "stuck",
+                "with",
+                "most",
+                "though",
+                "watching",
+                "everyone",
+                "else",
+                "park"
+              ],
+              "full_sentence": "What stuck with me most, though, was watching everyone else at the park."
+            },
+            {
+              "id": "s10_p3",
+              "sentence_id": "s10",
+              "prompt": "Most ___ weren't ___ ___ a ___ or ___ ___ ___ the ___.",
+              "cues": [],
+              "answers": [
+                "people",
+                "training",
+                "for",
+                "marathon",
+                "pushing",
+                "themselves",
+                "to",
+                "limit"
+              ],
+              "full_sentence": "Most people weren't training for a marathon or pushing themselves to the limit."
+            },
+            {
+              "id": "s11_p3",
+              "sentence_id": "s11",
+              "prompt": "They were ___ ___ ___ ___ their ___ ___ ___ feel ___, then ___ ___.",
+              "cues": [],
+              "answers": [
+                "just",
+                "out",
+                "there",
+                "moving",
+                "bodies",
+                "enough",
+                "to",
+                "good",
+                "heading",
+                "home"
+              ],
+              "full_sentence": "They were just out there moving their bodies enough to feel good, then heading home."
+            },
+            {
+              "id": "s12_p3",
+              "sentence_id": "s12",
+              "prompt": "It ___ ___ ___ I ___ ___.",
+              "cues": [],
+              "answers": [
+                "really",
+                "changed",
+                "how",
+                "view",
+                "exercise"
+              ],
+              "full_sentence": "It really changed how I view exercise."
+            },
+            {
+              "id": "s13_p3",
+              "sentence_id": "s13",
+              "prompt": "It doesn't ___ ___ be ___ or ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "have",
+                "to",
+                "intense",
+                "competitive",
+                "to",
+                "count"
+              ],
+              "full_sentence": "It doesn't have to be intense or competitive to count."
+            },
+            {
+              "id": "s14_p3",
+              "sentence_id": "s14",
+              "prompt": "___ just ___ ___ ___ ___ a ___ is ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Sometimes",
+                "getting",
+                "outside",
+                "and",
+                "moving",
+                "little",
+                "more",
+                "than",
+                "enough"
+              ],
+              "full_sentence": "Sometimes just getting outside and moving a little is more than enough."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s9_rc",
+              "sentence_id": "s9",
+              "cues": [
+                "What stuck with me most, though",
+                "was watching everyone else",
+                "at the park"
+              ],
+              "answer": "What stuck with me most, though, was watching everyone else at the park."
+            },
+            {
+              "id": "s10_rc",
+              "sentence_id": "s10",
+              "cues": [
+                "Most people weren't training",
+                "for a marathon",
+                "or pushing themselves to the limit"
+              ],
+              "answer": "Most people weren't training for a marathon or pushing themselves to the limit."
+            },
+            {
+              "id": "s11_rc",
+              "sentence_id": "s11",
+              "cues": [
+                "They were just out there",
+                "moving their bodies enough to feel good",
+                "then heading home"
+              ],
+              "answer": "They were just out there moving their bodies enough to feel good, then heading home."
+            },
+            {
+              "id": "s12_rc",
+              "sentence_id": "s12",
+              "cues": [
+                "It really changed",
+                "how I view exercise"
+              ],
+              "answer": "It really changed how I view exercise."
+            },
+            {
+              "id": "s13_rc",
+              "sentence_id": "s13",
+              "cues": [
+                "It doesn't have to be",
+                "intense or competitive",
+                "to count"
+              ],
+              "answer": "It doesn't have to be intense or competitive to count."
+            },
+            {
+              "id": "s14_rc",
+              "sentence_id": "s14",
+              "cues": [
+                "Sometimes just getting outside",
+                "and moving a little",
+                "is more than enough"
+              ],
+              "answer": "Sometimes just getting outside and moving a little is more than enough."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "I had never really thought about run there until a friend talked me into it.",
+          "corrected": "I'd never really thought about running there until a friend talked me into it.",
+          "focus": "gerund after preposition ('about running')"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "The park is build around a big artificial lake with a wide walking path.",
+          "corrected": "The park is built around a big artificial lake with a wide walking path.",
+          "focus": "passive past participle ('is built')"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 1",
+          "flawed": "As early in the morning as it was, it was packed of people doing different things.",
+          "corrected": "As early in the morning as it was, it was packed with people doing different things.",
+          "focus": "preposition collocation ('packed with')"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 1",
+          "flawed": "It's lively, yet somehow still super peaceful before the heat and traffic noise kicks in.",
+          "corrected": "It's lively, yet somehow still super peaceful before the heat and traffic noise kick in.",
+          "focus": "plural subject-verb agreement ('heat and traffic noise kick in')"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "Running wasn't exactly in my radar because I'm not a sporty person.",
+          "corrected": "Running wasn't exactly on my radar because I'm not a sporty person.",
+          "focus": "fixed idiom preposition ('on my radar')"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 2",
+          "flawed": "When a fitness-minded friend invites someone as out of shape as me for a jog, it's hard for saying no.",
+          "corrected": "When a fitness-minded friend invites someone as out of shape as me for a jog, it's hard to say no.",
+          "focus": "infinitive after adjective ('hard to say no')"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 3",
+          "flawed": "My main goal was just not collapsing halfway through and make him regret bringing me along.",
+          "corrected": "My main goal was just not collapsing halfway through and making him regret bringing me along.",
+          "focus": "parallel gerund structure ('collapsing ... and making')"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "Even though I hadn't asked coaching, he gave me a few quick tips on pacing.",
+          "corrected": "Even though I hadn't asked for coaching, he gave me a few quick tips on pacing.",
+          "focus": "required preposition ('ask for coaching')"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 3",
+          "flawed": "His tips kept me from burn out in the first ten minutes.",
+          "corrected": "His tips kept me from burning out in the first ten minutes.",
+          "focus": "gerund after 'keep someone from' ('from burning out')"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 4",
+          "flawed": "What sticked with me most was watching everyone else at the park.",
+          "corrected": "What stuck with me most was watching everyone else at the park.",
+          "focus": "irregular past tense ('stuck', not 'sticked')"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 4",
+          "flawed": "Most people weren't training for a marathon or pushing themself to the limit.",
+          "corrected": "Most people weren't training for a marathon or pushing themselves to the limit.",
+          "focus": "plural reflexive pronoun ('themselves')"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 4",
+          "flawed": "It doesn't have to be intense or competitive for count.",
+          "corrected": "It doesn't have to be intense or competitive to count.",
+          "focus": "infinitive of purpose ('to count', not 'for count')"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each reusable sentence frame to answer related IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "I'd never really thought about [V-ing] until [person] talked me into it.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0649",
+              "ielts_question": "Do you go running a lot?",
+              "context": "How you started running",
+              "prompt": "Explain how a friend got you into running.",
+              "sample_response": "Not really, I'd never really thought about going for morning runs until a friend talked me into joining him at the park."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C189",
+              "ielts_question": "Describe an outdoor activity you did in a new place",
+              "context": "Trying an outdoor activity",
+              "prompt": "Open your story with how you were persuaded.",
+              "sample_response": "I'd never really thought about hiking a steep trail until a coworker talked me into tagging along on a weekend trip."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0532",
+              "ielts_question": "Do people in your country exercise after work?",
+              "context": "Social nudges to exercise",
+              "prompt": "Discuss why peers motivate adults to work out.",
+              "sample_response": "A lot of adults have never really thought about exercising after work until a friend or colleague talks them into joining a regular routine."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 1",
+          "target_frame": "It's packed with [people] doing all kinds of different things, like [V-ing] and [V-ing].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1047",
+              "ielts_question": "What do you like to do when visiting a park?",
+              "context": "Describing park activity",
+              "prompt": "Paint a picture of what happens at your local park.",
+              "sample_response": "I like people-watching there because it's packed with locals doing all kinds of different things, like strolling along the lake and doing aerobics."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C079",
+              "ielts_question": "Describe a park, garden, or natural place you enjoy visiting",
+              "context": "Lively public park",
+              "prompt": "Describe the energy of a park you enjoy visiting.",
+              "sample_response": "Even at six in the morning, it's packed with people doing all kinds of different things, like jogging around the loop and practicing tai chi."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0247",
+              "ielts_question": "What are the benefits of going to the park for young people and old people?",
+              "context": "Benefits for all ages",
+              "prompt": "Show how parks serve both young and old residents.",
+              "sample_response": "Public parks are valuable because they're packed with different age groups doing all kinds of things, like kids skating and retirees taking brisk walks."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 1",
+          "target_frame": "It's lively, yet somehow still peaceful, especially before [disruption] kicks in.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0277",
+              "ielts_question": "Do you like to get up early in the morning?",
+              "context": "Why waking up early works",
+              "prompt": "Mention the quiet window early in the morning.",
+              "sample_response": "I actually do when I have a reason, because the neighborhood is lively with birds and walkers yet somehow still peaceful before the traffic noise kicks in."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C191",
+              "ielts_question": "Describe a long walk you ever had",
+              "context": "Early morning long walk",
+              "prompt": "Capture the contrast between activity and calm.",
+              "sample_response": "Early along the lakeside, the area felt lively with joggers yet somehow still peaceful, especially before the midday heat kicked in."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0250",
+              "ielts_question": "What sports are popular among elderly people?",
+              "context": "Morning exercise for seniors",
+              "prompt": "Explain why seniors prefer early park hours.",
+              "sample_response": "Older residents love mornings because the park is lively enough to feel social yet somehow still peaceful before the heat and rush-hour noise kick in."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "I'm definitely not a [type] person, so [activity] wasn't exactly on my radar.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0642",
+              "ielts_question": "Do you think doing sports is a good way to relax?",
+              "context": "Relaxing through sports",
+              "prompt": "Frame your attitude honestly before answering.",
+              "sample_response": "I'm definitely not a sporty person, so playing competitive games wasn't exactly on my radar, though light exercise does help me clear my head."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C194",
+              "ielts_question": "Describe an outdoor sport you would like to try for the first time",
+              "context": "New outdoor sport",
+              "prompt": "Contrast your habits with the activity you picked.",
+              "sample_response": "I'm definitely not an adrenaline person, so kayaking wasn't exactly on my radar until I saw how calm the bay looked."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0002",
+              "ielts_question": "Is talent important in sports?",
+              "context": "Talent vs participation",
+              "prompt": "Note how casual participants think about ability.",
+              "sample_response": "Many people feel they're definitely not sporty types, so joining a league isn't even on their radar unless the focus is on fun over talent."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 2",
+          "target_frame": "When a [adjective] friend invites you to [verb], it's kind of hard to say no.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0660",
+              "ielts_question": "Do people enjoy walking in parks in your country?",
+              "context": "Social park walking",
+              "prompt": "Describe how friends encourage park visits.",
+              "sample_response": "Yes, a lot of people go together, and when a disciplined friend invites you to walk a couple of laps, it's kind of hard to say no."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C195",
+              "ielts_question": "Describe something you do to keep fit and healthy",
+              "context": "Keeping fit with a buddy",
+              "prompt": "Explain how you stay consistent with fitness.",
+              "sample_response": "When a super organized friend invites you to meet at the park before work, it's kind of hard to say no and sleep in."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0104",
+              "ielts_question": "Do you think it is best for students to exercise several times a week?",
+              "context": "Regular student exercise",
+              "prompt": "Connect accountability to consistent habits.",
+              "sample_response": "When a motivated classmate invites you to join a weekly game, it's kind of hard to say no, which makes regular exercise much easier to sustain."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "My main goal was just not [V-ing] halfway through and [V-ing] everyone down.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0632",
+              "ielts_question": "In what ways do you try to stay healthy?",
+              "context": "Modest health goals",
+              "prompt": "Keep your fitness expectations realistic.",
+              "sample_response": "I start small, and when I first tried running, my main goal was just not collapsing halfway through and slowing my friend down."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C182",
+              "ielts_question": "Describe a water sport you would like to try in the future",
+              "context": "Trying a water sport",
+              "prompt": "Describe your realistic first-time mindset.",
+              "sample_response": "If I tried paddleboarding, my main goal would just be not falling off halfway through and holding the whole group up."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0264",
+              "ielts_question": "Are sports that for children competitive?",
+              "context": "Pressure in kids' sports",
+              "prompt": "Contrast realistic goals with competitive pressure.",
+              "sample_response": "If youth sports get too intense, a kid's main goal becomes just not messing up halfway through and letting the whole team down."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 3",
+          "target_frame": "[Person] gave me a few quick tips on [skill], which kept me from burning out.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0658",
+              "ielts_question": "What do you think of running as a form of exercise?",
+              "context": "Learning to pace yourself",
+              "prompt": "Explain what makes running manageable for beginners.",
+              "sample_response": "I think it's great once you learn the basics; a friend gave me a few quick tips on pacing and breathing, which kept me from burning out early."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C164",
+              "ielts_question": "Describe a natural talent (sports, music, etc.) you want to improve",
+              "context": "Improving a natural talent",
+              "prompt": "Mention practical coaching that helped you.",
+              "sample_response": "My older cousin gave me a few quick tips on footwork and stamina, which kept me from burning out during long matches."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0160",
+              "ielts_question": "Should students have physical education and do sports at school?",
+              "context": "Value of PE classes",
+              "prompt": "Show how teachers help students exercise safely.",
+              "sample_response": "A good PE teacher gives students a few quick tips on warm-ups and pacing, which keeps them from burning out or quitting sports altogether."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 4",
+          "target_frame": "What stuck with me most was [V-ing] how [observation].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0661",
+              "ielts_question": "Why do people like to walk in parks?",
+              "context": "Atmosphere in parks",
+              "prompt": "Highlight a memorable detail about park walkers.",
+              "sample_response": "It's relaxing, and what stuck with me most on my last visit was watching how effortlessly older residents made walking part of their day."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C181",
+              "ielts_question": "Describe a live sports event you watched or want to attend",
+              "context": "Live sports atmosphere",
+              "prompt": "Summarize the biggest takeaway from the event.",
+              "sample_response": "What stuck with me most wasn't the final score, it was watching how supportive the whole stadium crowd was."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0407",
+              "ielts_question": "What are the differences between the outdoor activities children did in the past and now?",
+              "context": "Past vs present outdoor play",
+              "prompt": "Compare what feels memorable about outdoor play.",
+              "sample_response": "What sticks with most adults from childhood is remembering how spontaneous outdoor play felt compared to today's heavily scheduled clubs."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 4",
+          "target_frame": "Most people weren't [extreme goal] or pushing themselves to the limit; they were just [simple action].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0633",
+              "ielts_question": "What are some ways to live a healthy lifestyle",
+              "context": "Sustainable healthy habits",
+              "prompt": "Describe realistic everyday wellness.",
+              "sample_response": "Most healthy people aren't training like athletes or pushing themselves to the limit; they're just moving consistently and sleeping well."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C175",
+              "ielts_question": "Describe a popular place for sports (e.g. stadium)",
+              "context": "Popular community sports venue",
+              "prompt": "Describe the relaxed crowd at a sports space.",
+              "sample_response": "Most people there aren't chasing trophies or pushing themselves to the limit; they're just playing a casual game after work."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0463",
+              "ielts_question": "What are the benefits of sports for children?",
+              "context": "Everyday benefits of sports",
+              "prompt": "Explain that sports don't require elite performance.",
+              "sample_response": "Kids don't need to train for championships or push themselves to the limit; they just need to move around and build confidence."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 4",
+          "target_frame": "It doesn't have to be [extreme] or [extreme] to count; sometimes just [small step] is more than enough.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0634",
+              "ielts_question": "What do you think is more important, eating healthy or doing exercise?",
+              "context": "Balancing diet and exercise",
+              "prompt": "Make a grounded point about consistency.",
+              "sample_response": "Exercise doesn't have to be intense or competitive to count; sometimes just walking outside after dinner is more than enough."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C166",
+              "ielts_question": "Describe an article on health you read online or in a magazine",
+              "context": "Takeaway from a health article",
+              "prompt": "State the core lesson clearly at the end.",
+              "sample_response": "The article reminded me that staying healthy doesn't have to be complicated or strict to count; sometimes just getting outside is more than enough."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0429",
+              "ielts_question": "Should children be encouraged to play sports regularly? Why?",
+              "context": "Encouraging kids to do sports",
+              "prompt": "Argue for approachable, low-pressure movement.",
+              "sample_response": "Sports don't have to be intense or fiercely competitive to count; sometimes just getting kids outside and moving regularly is more than enough."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a full 2-minute answer using the outline and target phrases, then compare with the model script.",
+      "items": [
+        {
+          "id": "sp_37",
+          "question": "A place you went to and an outdoor activity you did there",
+          "cue_points": [
+            "Where this place is and what it looks like",
+            "Why you decided to go there and do this activity",
+            "What actually happened during the activity",
+            "And explain what you learned or how you felt afterward"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "The Park Setting and Morning Atmosphere",
+              "goal": "Explain how close the park is, how a friend talked you into going, and paint the lively yet peaceful lake scene.",
+              "keywords": [
+                "talked me into it",
+                "artificial lake",
+                "looping all the way around",
+                "packed with people",
+                "strolling",
+                "kick in"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Reluctant Motivation to Join",
+              "goal": "Be candid about not being sporty and explain why you still accepted your disciplined friend's invitation.",
+              "keywords": [
+                "sporty person",
+                "on my radar",
+                "fitness-minded",
+                "out of shape",
+                "hard to say no",
+                "why not?"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Getting Through the Run",
+              "goal": "Share your humorous survival goal and the quick pacing and breathing tips that prevented burning out.",
+              "keywords": [
+                "collapsing halfway through",
+                "regret bringing me along",
+                "coaching",
+                "pacing and breathing",
+                "burning out"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Watching Others and Changing Perspective",
+              "goal": "Highlight the casual park crowd and end with a grounded lesson that light movement still counts.",
+              "keywords": [
+                "stuck with me most",
+                "training for a marathon",
+                "pushing themselves to the limit",
+                "heading home",
+                "intense or competitive",
+                "more than enough"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0648",
+              "text": "Are there many parks near where you live?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0649",
+              "text": "Do you go running a lot?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0658",
+              "text": "What do you think of running as a form of exercise?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q1047",
+              "text": "What do you like to do when visiting a park?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C079",
+              "text": "Describe a park, garden, or natural place you enjoy visiting"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C189",
+              "text": "Describe an outdoor activity you did in a new place"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C191",
+              "text": "Describe a long walk you ever had"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C195",
+              "text": "Describe something you do to keep fit and healthy"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0104",
+              "text": "Do you think it is best for students to exercise several times a week?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0247",
+              "text": "What are the benefits of going to the park for young people and old people?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0463",
+              "text": "What are the benefits of sports for children?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0532",
+              "text": "Do people in your country exercise after work?"
+            }
+          ],
+          "target_phrases": [
+            "talked me into it",
+            "artificial lake",
+            "looping all the way around",
+            "packed with people",
+            "before the heat and traffic noise kick in",
+            "wasn't exactly on my radar",
+            "fitness-minded friend",
+            "as out of shape as me",
+            "collapsing halfway through",
+            "quick tips on pacing and breathing",
+            "kept me from burning out",
+            "more than enough"
+          ],
+          "model_answer": "One outdoor activity I tried recently was going for a morning run at Thống Nhất Park in Hanoi. It's only a few kilometers from where I live, yet I'd never really thought about running there until a friend talked me into it.\n\nThe park is built around a big artificial lake with a wide walking path looping all the way around it. As early in the morning as it was, it was packed with people doing all kinds of different things: older people running, parents strolling with their kids, teenagers skating, and groups doing aerobics. It's lively, yet somehow still super peaceful, especially before the heat and traffic noise kick in.\n\nI'm definitely not a sporty person, so running wasn't exactly on my radar. Still, when a super disciplined, fitness-minded friend invites someone as out of shape as me for a jog, it's kind of hard to say no. I figured, why not?\n\nHonestly, for most of the run, my main goal was just not collapsing halfway through and making him regret bringing me along. Even though I hadn't asked for coaching, he gave me a few quick tips on pacing and breathing, which kept me from burning out in the first ten minutes.\n\nWhat stuck with me most, though, was watching everyone else at the park. Most people weren't training for a marathon or pushing themselves to the limit. They were just out there moving their bodies enough to feel good, then heading home. It really changed how I view exercise. It doesn't have to be intense or competitive to count. Sometimes just getting outside and moving a little is more than enough."
+        }
+      ]
+    }
+  ]
+}

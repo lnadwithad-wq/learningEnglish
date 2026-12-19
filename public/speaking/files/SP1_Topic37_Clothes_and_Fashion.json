@@ -1,0 +1,1387 @@
+{
+  "topic_id": 37,
+  "topic": "Clothes and Fashion",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 24,
+    "matching_rounds": 2,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 37,
+    "pass2_total_blanks": 76,
+    "pass3_total_blanks": 112,
+    "context_transfer_prompts": 27,
+    "error_correction_items": 12,
+    "reconstruction_items": 12,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "structure",
+          "phrase": "I wouldn't say [I'm fashionable]",
+          "meaning": "a polite way to soften a claim that something does not really describe you"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a distinct personal style",
+          "meaning": "an unmistakable, individual way of dressing"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "stick to [it]",
+          "meaning": "stay loyal to a habit, plan, or style without switching"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "body proportions",
+          "meaning": "the relative size and balance of different parts of your body"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "skin tone",
+          "meaning": "the natural shade or undertone of a person's complexion"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "pretty selective about [what I buy]",
+          "meaning": "careful and picky when choosing items from many options"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "personal expression",
+          "meaning": "showing who you are or how you feel through your choices"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "keep up with [trends]",
+          "meaning": "stay current with fast-changing styles or news"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "dress differently depending on [the day]",
+          "meaning": "change how you clothe yourself based on the occasion or schedule"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "versatile enough for [class or an event]",
+          "meaning": "flexible and suitable for several different situations"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "put [me] in a good mood",
+          "meaning": "make someone feel happier and more positive"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "feel put-together",
+          "meaning": "feel neat, polished, and well organized in appearance"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "don't see the point of [a separate wardrobe]",
+          "meaning": "think something serves no useful purpose"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "affordable clothing",
+          "meaning": "garments priced low enough for most people to buy easily"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "on an everyday basis",
+          "meaning": "regularly, as part of normal daily life"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "a different story",
+          "meaning": "a completely separate situation with different rules or facts"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "prohibitively expensive",
+          "meaning": "costing so much that ordinary people cannot buy it"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "way out of reach for [average incomes]",
+          "meaning": "far too costly or difficult for most people to attain"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "pretty particular",
+          "meaning": "fussy or having strict standards about small details"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "cling tightly around [my waist]",
+          "meaning": "hug or press very closely against a part of the body"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "don't sit right",
+          "meaning": "do not rest evenly or look flattering on your frame"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "exaggerated shoulder details",
+          "meaning": "oversized, dramatic design elements around the shoulders"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "broad shoulders",
+          "meaning": "naturally wide upper body frame across the shoulder line"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "go with [nothing]",
+          "meaning": "fail to match or coordinate with any other items you own"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I wouldn't say I'm fashionable, but I definitely have ___ distinct personal style, and I stick ___ ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "to",
+            "it"
+          ],
+          "full_sentence": "I wouldn't say I'm fashionable, but I definitely have a distinct personal style, and I stick to it.",
+          "note": "article 'a' | phrasal verb: stick to it"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "I know what works ___ my body proportions and skin tone, ___ I'm pretty selective ___ what I buy.",
+          "cues": [],
+          "answers": [
+            "with",
+            "so",
+            "about"
+          ],
+          "full_sentence": "I know what works with my body proportions and skin tone, so I'm pretty selective about what I buy.",
+          "note": "work with | selective about + clause"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "So yes, it matters ___ me, but ___ personal expression rather than keeping ___ ___ trends.",
+          "cues": [],
+          "answers": [
+            "to",
+            "as",
+            "up",
+            "with"
+          ],
+          "full_sentence": "So yes, it matters to me, but as personal expression rather than keeping up with trends.",
+          "note": "matter to me | as + noun | keep up with"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "My style is consistent, ___ I don't dress differently depending ___ ___ day.",
+          "cues": [],
+          "answers": [
+            "so",
+            "on",
+            "the"
+          ],
+          "full_sentence": "My style is consistent, so I don't dress differently depending on the day.",
+          "note": "consistent | depending on + noun"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Most ___ my clothes are versatile enough ___ class, errands, meeting friends, or ___ event.",
+          "cues": [],
+          "answers": [
+            "of",
+            "for",
+            "an"
+          ],
+          "full_sentence": "Most of my clothes are versatile enough for class, errands, meeting friends, or an event.",
+          "note": "most of | adj + enough + for | an event"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "It puts me ___ ___ good mood and makes me feel put-together.",
+          "cues": [],
+          "answers": [
+            "in",
+            "a"
+          ],
+          "full_sentence": "It puts me in a good mood and makes me feel put-together.",
+          "note": "put someone in a good mood"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Vietnam has tons ___ affordable clothing, partly because we're right next ___ China and so much clothing ___ made and sold ___ the region.",
+          "cues": [],
+          "answers": [
+            "of",
+            "to",
+            "is",
+            "around"
+          ],
+          "full_sentence": "Vietnam has tons of affordable clothing, partly because we're right next to China and so much clothing is made and sold around the region.",
+          "note": "tons of | right next to | passive: is made and sold | around the region"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "So dressing well ___ ___ everyday basis isn't expensive.",
+          "cues": [],
+          "answers": [
+            "on",
+            "an"
+          ],
+          "full_sentence": "So dressing well on an everyday basis isn't expensive.",
+          "note": "on an everyday basis"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Gucci and Chanel are prohibitively expensive ___ the average Vietnamese person, ___ they're way out ___ reach ___ average incomes.",
+          "cues": [],
+          "answers": [
+            "for",
+            "since",
+            "of",
+            "for"
+          ],
+          "full_sentence": "Gucci and Chanel are prohibitively expensive for the average Vietnamese person, since they're way out of reach for average incomes.",
+          "note": "expensive for | since (because) | out of reach for"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "My scoliosis makes my waist and hips ___ bit uneven, ___ some cuts just don't sit right.",
+          "cues": [],
+          "answers": [
+            "a",
+            "so"
+          ],
+          "full_sentence": "My scoliosis makes my waist and hips a bit uneven, so some cuts just don't sit right.",
+          "note": "a bit + adj | so (result)"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I also avoid exaggerated shoulder details or embellishments ___ ___ upper arms, ___ I already have broad shoulders.",
+          "cues": [],
+          "answers": [
+            "around",
+            "the",
+            "since"
+          ],
+          "full_sentence": "I also avoid exaggerated shoulder details or embellishments around the upper arms, since I already have broad shoulders.",
+          "note": "around the upper arms | since (reason)"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "Basically, I buy things ___ work ___ ___ I already own, not random pieces that look nice alone but go ___ nothing.",
+          "cues": [],
+          "answers": [
+            "that",
+            "with",
+            "what",
+            "with"
+          ],
+          "full_sentence": "Basically, I buy things that work with what I already own, not random pieces that look nice alone but go with nothing.",
+          "note": "work with | what I already own | go with nothing"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I wouldn't say I'm ___, but I definitely have ___ ___ ___ style, and I ___ ___ it.",
+          "cues": [
+            "trendy",
+            "article",
+            "clear/unique",
+            "own",
+            "stay loyal",
+            "prep."
+          ],
+          "answers": [
+            "fashionable",
+            "a",
+            "distinct",
+            "personal",
+            "stick",
+            "to"
+          ],
+          "full_sentence": "I wouldn't say I'm fashionable, but I definitely have a distinct personal style, and I stick to it."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "I know what works ___ my body ___ and skin ___, ___ I'm pretty ___ ___ what I buy.",
+          "cues": [
+            "prep.",
+            "ratios/shape",
+            "shade",
+            "conj.",
+            "picky",
+            "prep."
+          ],
+          "answers": [
+            "with",
+            "proportions",
+            "tone",
+            "so",
+            "selective",
+            "about"
+          ],
+          "full_sentence": "I know what works with my body proportions and skin tone, so I'm pretty selective about what I buy."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "So yes, it ___ ___ me, but ___ personal ___ rather than ___ ___ ___ trends.",
+          "cues": [
+            "counts",
+            "prep.",
+            "prep.",
+            "way of showing",
+            "staying",
+            "particle",
+            "prep."
+          ],
+          "answers": [
+            "matters",
+            "to",
+            "as",
+            "expression",
+            "keeping",
+            "up",
+            "with"
+          ],
+          "full_sentence": "So yes, it matters to me, but as personal expression rather than keeping up with trends."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "My style is ___, ___ I don't dress ___ ___ ___ the day.",
+          "cues": [
+            "steady",
+            "conj.",
+            "variously",
+            "based",
+            "prep."
+          ],
+          "answers": [
+            "consistent",
+            "so",
+            "differently",
+            "depending",
+            "on"
+          ],
+          "full_sentence": "My style is consistent, so I don't dress differently depending on the day."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "Most ___ my clothes are ___ ___ ___ class, ___, meeting friends, or ___ event.",
+          "cues": [
+            "prep.",
+            "flexible",
+            "adverb",
+            "prep.",
+            "short chores",
+            "article"
+          ],
+          "answers": [
+            "of",
+            "versatile",
+            "enough",
+            "for",
+            "errands",
+            "an"
+          ],
+          "full_sentence": "Most of my clothes are versatile enough for class, errands, meeting friends, or an event."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "It ___ me ___ ___ good ___ and makes me feel ___.",
+          "cues": [
+            "verb",
+            "prep.",
+            "article",
+            "state of mind",
+            "neat/polished"
+          ],
+          "answers": [
+            "puts",
+            "in",
+            "a",
+            "mood",
+            "put-together"
+          ],
+          "full_sentence": "It puts me in a good mood and makes me feel put-together."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "Vietnam has ___ ___ ___ clothing, ___ because we're right next ___ China and so much clothing ___ made and sold ___ the ___.",
+          "cues": [
+            "lots",
+            "prep.",
+            "budget-friendly",
+            "to some degree",
+            "prep.",
+            "aux.",
+            "prep.",
+            "area"
+          ],
+          "answers": [
+            "tons",
+            "of",
+            "affordable",
+            "partly",
+            "to",
+            "is",
+            "around",
+            "region"
+          ],
+          "full_sentence": "Vietnam has tons of affordable clothing, partly because we're right next to China and so much clothing is made and sold around the region."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "So ___ well ___ ___ everyday ___ isn't ___.",
+          "cues": [
+            "gerund",
+            "prep.",
+            "article",
+            "foundation/scale",
+            "costly"
+          ],
+          "answers": [
+            "dressing",
+            "on",
+            "an",
+            "basis",
+            "expensive"
+          ],
+          "full_sentence": "So dressing well on an everyday basis isn't expensive."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Gucci and Chanel are ___ expensive ___ the ___ Vietnamese person, ___ they're way ___ ___ ___ for average ___.",
+          "cues": [
+            "excessively",
+            "prep.",
+            "typical",
+            "conj.",
+            "particle",
+            "prep.",
+            "grasp",
+            "earnings"
+          ],
+          "answers": [
+            "prohibitively",
+            "for",
+            "average",
+            "since",
+            "out",
+            "of",
+            "reach",
+            "incomes"
+          ],
+          "full_sentence": "Gucci and Chanel are prohibitively expensive for the average Vietnamese person, since they're way out of reach for average incomes."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "My scoliosis ___ my waist and hips ___ bit ___, ___ some ___ just don't ___ right.",
+          "cues": [
+            "verb",
+            "article",
+            "lopsided",
+            "conj.",
+            "fits/styles",
+            "rest/fall"
+          ],
+          "answers": [
+            "makes",
+            "a",
+            "uneven",
+            "so",
+            "cuts",
+            "sit"
+          ],
+          "full_sentence": "My scoliosis makes my waist and hips a bit uneven, so some cuts just don't sit right."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I also ___ ___ shoulder details or ___ ___ the upper arms, ___ I already have ___ shoulders.",
+          "cues": [
+            "steer clear of",
+            "oversized",
+            "decorations",
+            "prep.",
+            "conj.",
+            "wide"
+          ],
+          "answers": [
+            "avoid",
+            "exaggerated",
+            "embellishments",
+            "around",
+            "since",
+            "broad"
+          ],
+          "full_sentence": "I also avoid exaggerated shoulder details or embellishments around the upper arms, since I already have broad shoulders."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "Basically, I buy things ___ work ___ ___ I already ___, not ___ pieces that look nice ___ but ___ ___ nothing.",
+          "cues": [
+            "rel. pronoun",
+            "prep.",
+            "pronoun",
+            "possess",
+            "stray",
+            "on their own",
+            "match",
+            "prep."
+          ],
+          "answers": [
+            "that",
+            "with",
+            "what",
+            "own",
+            "random",
+            "alone",
+            "go",
+            "with"
+          ],
+          "full_sentence": "Basically, I buy things that work with what I already own, not random pieces that look nice alone but go with nothing."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I ___ say I'm ___, but I ___ have ___ ___ ___ ___, and I ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "wouldn't",
+            "fashionable",
+            "definitely",
+            "a",
+            "distinct",
+            "personal",
+            "style",
+            "stick",
+            "to"
+          ],
+          "full_sentence": "I wouldn't say I'm fashionable, but I definitely have a distinct personal style, and I stick to it."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "I know what ___ ___ my ___ ___ and ___ ___, ___ I'm pretty ___ ___ what I buy.",
+          "cues": [],
+          "answers": [
+            "works",
+            "with",
+            "body",
+            "proportions",
+            "skin",
+            "tone",
+            "so",
+            "selective",
+            "about"
+          ],
+          "full_sentence": "I know what works with my body proportions and skin tone, so I'm pretty selective about what I buy."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "So yes, it ___ ___ me, but ___ ___ ___ ___ ___ ___ ___ ___ trends.",
+          "cues": [],
+          "answers": [
+            "matters",
+            "to",
+            "as",
+            "personal",
+            "expression",
+            "rather",
+            "than",
+            "keeping",
+            "up",
+            "with"
+          ],
+          "full_sentence": "So yes, it matters to me, but as personal expression rather than keeping up with trends."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "My style is ___, ___ I don't ___ ___ ___ ___ ___ day.",
+          "cues": [],
+          "answers": [
+            "consistent",
+            "so",
+            "dress",
+            "differently",
+            "depending",
+            "on",
+            "the"
+          ],
+          "full_sentence": "My style is consistent, so I don't dress differently depending on the day."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "Most ___ my clothes are ___ ___ ___ class, ___, ___ friends, ___ ___ event.",
+          "cues": [],
+          "answers": [
+            "of",
+            "versatile",
+            "enough",
+            "for",
+            "errands",
+            "meeting",
+            "or",
+            "an"
+          ],
+          "full_sentence": "Most of my clothes are versatile enough for class, errands, meeting friends, or an event."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "It ___ me ___ ___ ___ ___ and ___ me ___ ___.",
+          "cues": [],
+          "answers": [
+            "puts",
+            "in",
+            "a",
+            "good",
+            "mood",
+            "makes",
+            "feel",
+            "put-together"
+          ],
+          "full_sentence": "It puts me in a good mood and makes me feel put-together."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "Vietnam has ___ ___ ___ clothing, ___ ___ we're ___ ___ ___ China and so much clothing ___ ___ and ___ ___ the ___.",
+          "cues": [],
+          "answers": [
+            "tons",
+            "of",
+            "affordable",
+            "partly",
+            "because",
+            "right",
+            "next",
+            "to",
+            "is",
+            "made",
+            "sold",
+            "around",
+            "region"
+          ],
+          "full_sentence": "Vietnam has tons of affordable clothing, partly because we're right next to China and so much clothing is made and sold around the region."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "So ___ ___ ___ ___ ___ ___ isn't ___.",
+          "cues": [],
+          "answers": [
+            "dressing",
+            "well",
+            "on",
+            "an",
+            "everyday",
+            "basis",
+            "expensive"
+          ],
+          "full_sentence": "So dressing well on an everyday basis isn't expensive."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "Gucci and Chanel are ___ ___ ___ the ___ Vietnamese person, ___ they're ___ ___ ___ ___ ___ average ___.",
+          "cues": [],
+          "answers": [
+            "prohibitively",
+            "expensive",
+            "for",
+            "average",
+            "since",
+            "way",
+            "out",
+            "of",
+            "reach",
+            "for",
+            "incomes"
+          ],
+          "full_sentence": "Gucci and Chanel are prohibitively expensive for the average Vietnamese person, since they're way out of reach for average incomes."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "My scoliosis ___ my ___ and ___ ___ bit ___, ___ some ___ just don't ___ ___.",
+          "cues": [],
+          "answers": [
+            "makes",
+            "waist",
+            "hips",
+            "a",
+            "uneven",
+            "so",
+            "cuts",
+            "sit",
+            "right"
+          ],
+          "full_sentence": "My scoliosis makes my waist and hips a bit uneven, so some cuts just don't sit right."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I also ___ ___ ___ ___ or ___ ___ the upper arms, ___ I ___ have ___ shoulders.",
+          "cues": [],
+          "answers": [
+            "avoid",
+            "exaggerated",
+            "shoulder",
+            "details",
+            "embellishments",
+            "around",
+            "since",
+            "already",
+            "broad"
+          ],
+          "full_sentence": "I also avoid exaggerated shoulder details or embellishments around the upper arms, since I already have broad shoulders."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "Basically, I buy things ___ ___ ___ ___ I ___ ___, not ___ ___ that look nice ___ but ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "that",
+            "work",
+            "with",
+            "what",
+            "already",
+            "own",
+            "random",
+            "pieces",
+            "alone",
+            "go",
+            "with",
+            "nothing"
+          ],
+          "full_sentence": "Basically, I buy things that work with what I already own, not random pieces that look nice alone but go with nothing."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "I wouldn't say [I'm fashionable], but I definitely [have a distinct personal style].",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cooking ability",
+              "prompt": "Say you are not a chef, yet you reliably make a few tasty weeknight meals.",
+              "answer": "I wouldn't say I'm a great cook, but I definitely have a few reliable weeknight recipes I'm proud of."
+            },
+            {
+              "label": "B",
+              "context": "Tech skills",
+              "prompt": "Say you are not an engineer, yet you troubleshoot laptop glitches fast.",
+              "answer": "I wouldn't say I'm super tech-savvy, but I definitely know how to fix most everyday laptop problems."
+            },
+            {
+              "label": "C",
+              "context": "Fitness level",
+              "prompt": "Say you are not an athlete, yet you walk and stretch every morning.",
+              "answer": "I wouldn't say I'm athletic, but I definitely stick to a steady morning walk and stretching routine."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "stick to [it]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Study schedule",
+              "prompt": "Say you chose a simple study routine and never abandoned it.",
+              "answer": "Once I found a morning review schedule that worked, I decided to stick to it all semester."
+            },
+            {
+              "label": "B",
+              "context": "Coffee order",
+              "prompt": "Say you always order the exact same drink at your neighborhood cafe.",
+              "answer": "I tried seasonal lattes a few times, but now I just stick to an iced americano."
+            },
+            {
+              "label": "C",
+              "context": "Monthly budget",
+              "prompt": "Say keeping a weekly spending cap only works when you follow it consistently.",
+              "answer": "Setting a weekly food budget is easy; the hard part is actually sticking to it on weekends."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "pretty selective about [what I buy]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing podcasts",
+              "prompt": "Say you only follow shows that have solid research and zero filler.",
+              "answer": "I'm pretty selective about the podcasts I follow because I hate wasting commute time on rambling hosts."
+            },
+            {
+              "label": "B",
+              "context": "Picking restaurants",
+              "prompt": "Say you check menus and reviews carefully before eating out.",
+              "answer": "Since I only eat out once a week, I'm pretty selective about where we go."
+            },
+            {
+              "label": "C",
+              "context": "Downloading apps",
+              "prompt": "Say you avoid cluttering your phone with tools you rarely open.",
+              "answer": "I'm pretty selective about which apps I install so my home screen stays clean."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "versatile enough for [class, errands, or an event]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing a backpack",
+              "prompt": "Say one bag handles the office, the gym, and weekend trips.",
+              "answer": "I wanted a dark backpack that was versatile enough for work, the gym, and short weekend trips."
+            },
+            {
+              "label": "B",
+              "context": "Buying a kitchen pan",
+              "prompt": "Say a single skillet works for eggs, stir-fries, and baking.",
+              "answer": "A good cast-iron skillet is versatile enough for frying eggs, searing meat, or baking cornbread."
+            },
+            {
+              "label": "C",
+              "context": "Picking sneakers",
+              "prompt": "Say one pair suits long walks, errands, and casual dinners.",
+              "answer": "White leather sneakers are versatile enough for running errands, commuting, or meeting friends for dinner."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "put [me] in a good mood",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Morning playlist",
+              "prompt": "Say upbeat music while making breakfast lifts your energy.",
+              "answer": "Throwing on an upbeat playlist while I brew coffee immediately puts me in a good mood."
+            },
+            {
+              "label": "B",
+              "context": "Sunny weather",
+              "prompt": "Say clear blue skies after a rainy week lift your spirits.",
+              "answer": "Walking outside to crisp, sunny weather after five rainy days always puts me in a good mood."
+            },
+            {
+              "label": "C",
+              "context": "Tidy desk",
+              "prompt": "Say clearing clutter before starting work makes you feel optimistic.",
+              "answer": "Wiping down my desk before opening my laptop puts me in a good mood right away."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "don't see the point of [a separate weekend wardrobe]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Paper planners",
+              "prompt": "Say using a notebook feels redundant when your phone syncs everything.",
+              "answer": "I don't see the point of carrying a paper planner when my phone calendar sends me instant reminders."
+            },
+            {
+              "label": "B",
+              "context": "Multiple streaming apps",
+              "prompt": "Say paying for four services makes no sense if you only watch one.",
+              "answer": "I don't see the point of keeping four streaming subscriptions active when I barely finish one show a month."
+            },
+            {
+              "label": "C",
+              "context": "Pricey bottled water",
+              "prompt": "Say buying plastic bottles is pointless when you own a filter pitcher.",
+              "answer": "I don't see the point of buying bottled water every day when a reusable bottle works just fine."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "on an everyday basis",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Language practice",
+              "prompt": "Say speaking a little daily beats cramming once a week.",
+              "answer": "Practicing pronunciation for ten minutes on an everyday basis works way better than cramming on Sundays."
+            },
+            {
+              "label": "B",
+              "context": "Commuting",
+              "prompt": "Say riding the bus daily saves you stress and parking fees.",
+              "answer": "Taking the subway on an everyday basis saves me a fortune on gas and downtown parking."
+            },
+            {
+              "label": "C",
+              "context": "Skincare routine",
+              "prompt": "Say a simple routine is easier to keep up with every day.",
+              "answer": "I keep my skincare routine short so it's actually realistic to follow on an everyday basis."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "way out of reach for [average incomes]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "City housing",
+              "prompt": "Say downtown apartments are far too expensive for first-time buyers.",
+              "answer": "Right now, a two-bedroom condo downtown is way out of reach for most young families."
+            },
+            {
+              "label": "B",
+              "context": "Concert tickets",
+              "prompt": "Say front-row seats cost far more than a student can afford.",
+              "answer": "VIP concert tickets have gotten so pricey that they're way out of reach for college students."
+            },
+            {
+              "label": "C",
+              "context": "Private tutoring",
+              "prompt": "Say one-on-one coaching every week stretches most household budgets.",
+              "answer": "Hiring a private coach twice a week is way out of reach for people on entry-level salaries."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "work with what I already own",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cooking dinner",
+              "prompt": "Say you prefer using pantry staples instead of ordering takeout.",
+              "answer": "Before running to the grocery store, I try to cook dinner using ingredients that work with what I already own."
+            },
+            {
+              "label": "B",
+              "context": "Decorating a room",
+              "prompt": "Say new pillows should match your existing sofa and curtains.",
+              "answer": "When I shop for apartment decor, I only pick pieces that work with what I already own."
+            },
+            {
+              "label": "C",
+              "context": "Packing for a trip",
+              "prompt": "Say you build a travel checklist around gear sitting in your closet.",
+              "answer": "Instead of buying brand-new travel gear, I try to pack light and work with what I already own."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I have a distinct personal style, and I stick with to it.",
+          "corrected": "I have a distinct personal style, and I stick to it.",
+          "focus": "phrasal verb: 'stick to it' (no extra 'with')"
+        },
+        {
+          "id": "e2",
+          "flawed": "I'm pretty selective for what I buy at the mall.",
+          "corrected": "I'm pretty selective about what I buy at the mall.",
+          "focus": "preposition: 'selective about' (not 'selective for')"
+        },
+        {
+          "id": "e3",
+          "flawed": "It matters to me as personal expression rather than keep up with trends.",
+          "corrected": "It matters to me as personal expression rather than keeping up with trends.",
+          "focus": "parallel gerund after 'rather than': 'keeping up' (not bare 'keep up')"
+        },
+        {
+          "id": "e4",
+          "flawed": "I don't dress differently depend on the day.",
+          "corrected": "I don't dress differently depending on the day.",
+          "focus": "participle phrase: 'depending on' (not bare verb 'depend on')"
+        },
+        {
+          "id": "e5",
+          "flawed": "Most of my clothes are enough versatile for class or an event.",
+          "corrected": "Most of my clothes are versatile enough for class or an event.",
+          "focus": "word order: adjective + 'enough' ('versatile enough', not 'enough versatile')"
+        },
+        {
+          "id": "e6",
+          "flawed": "It puts me in good mood every morning.",
+          "corrected": "It puts me in a good mood every morning.",
+          "focus": "article: 'in a good mood' (countable singular noun)"
+        },
+        {
+          "id": "e7",
+          "flawed": "Vietnam has tons of affordable clothing because so much clothing are made locally.",
+          "corrected": "Vietnam has tons of affordable clothing because so much clothing is made locally.",
+          "focus": "subject-verb agreement: uncountable 'clothing' takes singular 'is'"
+        },
+        {
+          "id": "e8",
+          "flawed": "Dressing well in an everyday basis isn't expensive.",
+          "corrected": "Dressing well on an everyday basis isn't expensive.",
+          "focus": "preposition: 'on an everyday basis' (not 'in')"
+        },
+        {
+          "id": "e9",
+          "flawed": "Gucci and Chanel are way out from reach for average incomes.",
+          "corrected": "Gucci and Chanel are way out of reach for average incomes.",
+          "focus": "fixed idiom preposition: 'out of reach' (not 'out from reach')"
+        },
+        {
+          "id": "e10",
+          "flawed": "Some cuts just don't sits right on my frame.",
+          "corrected": "Some cuts just don't sit right on my frame.",
+          "focus": "bare infinitive after 'don't': 'don't sit' (not 'don't sits')"
+        },
+        {
+          "id": "e11",
+          "flawed": "I avoid exaggerated shoulder details because I am already having broad shoulders.",
+          "corrected": "I avoid exaggerated shoulder details because I already have broad shoulders.",
+          "focus": "stative verb 'have': simple present 'already have' (not progressive)"
+        },
+        {
+          "id": "e12",
+          "flawed": "I don't buy random pieces that look nice alone but go with nothing in my closet too.",
+          "corrected": "I don't buy random pieces that look nice alone but go with nothing in my closet either.",
+          "focus": "negative agreement: 'either' after negative 'don't' (not 'too')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "wouldn't say",
+            "fashionable",
+            "distinct personal style",
+            "stick to it"
+          ],
+          "answer": "I wouldn't say I'm fashionable, but I definitely have a distinct personal style, and I stick to it."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "what works with",
+            "body proportions",
+            "skin tone",
+            "pretty selective about"
+          ],
+          "answer": "I know what works with my body proportions and skin tone, so I'm pretty selective about what I buy."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "matters to me",
+            "personal expression",
+            "rather than",
+            "keeping up with trends"
+          ],
+          "answer": "So yes, it matters to me, but as personal expression rather than keeping up with trends."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "consistent",
+            "dress differently",
+            "depending on the day"
+          ],
+          "answer": "My style is consistent, so I don't dress differently depending on the day."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "versatile enough for",
+            "class",
+            "errands",
+            "meeting friends",
+            "an event"
+          ],
+          "answer": "Most of my clothes are versatile enough for class, errands, meeting friends, or an event."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "puts me in a good mood",
+            "makes me feel",
+            "put-together"
+          ],
+          "answer": "It puts me in a good mood and makes me feel put-together."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "tons of affordable clothing",
+            "right next to China",
+            "made and sold",
+            "around the region"
+          ],
+          "answer": "Vietnam has tons of affordable clothing, partly because we're right next to China and so much clothing is made and sold around the region."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "dressing well",
+            "on an everyday basis",
+            "isn't expensive"
+          ],
+          "answer": "So dressing well on an everyday basis isn't expensive."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "prohibitively expensive",
+            "average Vietnamese person",
+            "way out of reach",
+            "average incomes"
+          ],
+          "answer": "Gucci and Chanel are prohibitively expensive for the average Vietnamese person, since they're way out of reach for average incomes."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "scoliosis",
+            "a bit uneven",
+            "some cuts",
+            "don't sit right"
+          ],
+          "answer": "My scoliosis makes my waist and hips a bit uneven, so some cuts just don't sit right."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "avoid",
+            "exaggerated shoulder details",
+            "embellishments",
+            "broad shoulders"
+          ],
+          "answer": "I also avoid exaggerated shoulder details or embellishments around the upper arms, since I already have broad shoulders."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "work with what I already own",
+            "random pieces",
+            "look nice alone",
+            "go with nothing"
+          ],
+          "answer": "Basically, I buy things that work with what I already own, not random pieces that look nice alone but go with nothing."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you find fashion an important part of your life?",
+          "target_phrases": [
+            "I wouldn't say I'm fashionable",
+            "a distinct personal style",
+            "stick to it",
+            "body proportions",
+            "skin tone",
+            "pretty selective about",
+            "personal expression",
+            "keep up with trends"
+          ],
+          "model_answer": "I wouldn't say I'm fashionable, but I definitely have a distinct personal style, and I stick to it. I know what works with my body proportions and skin tone, so I'm pretty selective about what I buy. It's not really about following trends, though. So yes, it matters to me, but as personal expression rather than keeping up with trends.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you wear the same style of clothes on weekends and weekdays?",
+          "target_phrases": [
+            "consistent",
+            "dress differently depending on the day",
+            "versatile enough for",
+            "put me in a good mood",
+            "feel put-together",
+            "don't see the point of"
+          ],
+          "model_answer": "Pretty much, yeah. My style is consistent, so I don't dress differently depending on the day. Most of my clothes are versatile enough for class, errands, meeting friends, or an event. I also just like dressing nicely, even when I'm not going anywhere special. It puts me in a good mood and makes me feel put-together. So I don't see the point of a separate weekend wardrobe.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Is maintaining fashion expensive in your country?",
+          "target_phrases": [
+            "tons of affordable clothing",
+            "on an everyday basis",
+            "a different story",
+            "prohibitively expensive",
+            "way out of reach for"
+          ],
+          "model_answer": "Not necessarily. Vietnam has tons of affordable clothing, partly because we're right next to China and so much clothing is made and sold around the region. So dressing well on an everyday basis isn't expensive. Designer brands are a different story. Gucci and Chanel are prohibitively expensive for the average Vietnamese person, since they're way out of reach for average incomes.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "What kinds of clothes do you never wear?",
+          "target_phrases": [
+            "pretty particular",
+            "cling tightly around",
+            "don't sit right",
+            "exaggerated shoulder details",
+            "broad shoulders",
+            "work with what I already own",
+            "go with nothing"
+          ],
+          "model_answer": "I'm pretty particular, so there's a long list. No skinny jeans, and nothing that clings tightly around my waist. My scoliosis makes my waist and hips a bit uneven, so some cuts just don't sit right. I also avoid exaggerated shoulder details or embellishments around the upper arms, since I already have broad shoulders. Then there's color. I'm a soft autumn, so black, stark white, and cobalt blue are out. Basically, I buy things that work with what I already own, not random pieces that look nice alone but go with nothing.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

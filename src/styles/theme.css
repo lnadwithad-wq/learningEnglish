@@ -531,12 +531,68 @@ input:focus, textarea:focus, select:focus {
   background: #B3D6B6;
 }
 
-/* Centered soft-aesthetic emoji quick-insert bar for Notes */
+/* Soft-aesthetic emoji quick-insert bar for Notes */
 .emoji-toolbar {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 4px;
+}
+
+/* =========================================================
+   SHEER DUAL PALETTE (Writing: whisper sage-beige | Speaking: whisper blush-beige)
+   ========================================================= */
+.surface-writing {
+  background: rgba(242, 245, 238, 0.68) !important;
+  border-color: rgba(126, 149, 123, 0.17) !important;
+  backdrop-filter: blur(10px);
+}
+.surface-speaking {
+  background: rgba(251, 243, 244, 0.68) !important;
+  border-color: rgba(190, 144, 155, 0.17) !important;
+  backdrop-filter: blur(10px);
+}
+.unit-shell.writing-theme .unit-sidebar {
+  background: rgba(244, 246, 240, 0.62);
+}
+.unit-shell.speaking-theme .unit-sidebar {
+  background: rgba(252, 244, 245, 0.62);
+}
+.unit-shell.speaking-theme .card,
+.unit-shell.speaking-theme .exercise-box {
+  background: rgba(253, 247, 248, 0.78);
+  border-color: rgba(190, 144, 155, 0.16);
+}
+.unit-shell.writing-theme .card,
+.unit-shell.writing-theme .exercise-box {
+  background: rgba(246, 248, 243, 0.78);
+  border-color: rgba(126, 149, 123, 0.15);
+}
+
+/* Speaking Gemini AI 4-status badges */
+.ai-badge-natural {
+  background: #DCECD9;
+  color: #25532B;
+}
+.ai-badge-works {
+  background: #DDECF8;
+  color: #1F4E73;
+}
+.ai-badge-polish {
+  background: #FAECD4;
+  color: #7A5016;
+}
+.ai-badge-missing {
+  background: #EBE8E4;
+  color: #6B645D;
+}
+.ai-feedback-box {
+  border-radius: 14px;
+  padding: 13px 16px;
+  background: rgba(255, 253, 250, 0.9);
+  border: 1px solid rgba(62, 39, 35, 0.1);
+  display: grid;
+  gap: 10px;
 }
 .emoji-chip {
   padding: 3px 7px;

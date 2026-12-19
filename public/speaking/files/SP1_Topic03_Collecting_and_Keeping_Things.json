@@ -1,0 +1,1503 @@
+{
+  "topic_id": 3,
+  "topic": "Collecting and keeping things",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 30,
+    "matching_rounds": 3,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 52,
+    "pass2_total_blanks": 93,
+    "pass3_total_blanks": 137,
+    "context_transfer_prompts": 27,
+    "error_correction_items": 12,
+    "reconstruction_items": 12,
+    "speaking_questions": 3
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "lean toward [keeping things]",
+          "meaning": "tend to favor or prefer one option over another"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "a bit of a cheapskate",
+          "meaning": "someone who dislikes spending money unnecessarily"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "wear out prematurely",
+          "meaning": "break down or become unusable sooner than expected"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "get my money's worth",
+          "meaning": "receive full value or usefulness for what you paid"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "structure",
+          "phrase": "that said",
+          "meaning": "used to introduce a contrasting point or qualification"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "get rid of [something]",
+          "meaning": "throw away, donate, or remove something you no longer want"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "no longer serve a purpose",
+          "meaning": "stop being useful or needed for anything"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "find [clutter] mentally draining",
+          "meaning": "feel that something exhausts your mental energy"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "put a lot of thought into [something]",
+          "meaning": "consider something carefully before deciding or acting"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "quite frugal",
+          "meaning": "careful and economical with money without being wasteful"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "structure",
+          "phrase": "not much of a [hoarder]",
+          "meaning": "not really the type of person who does or is something"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a cluttered space",
+          "meaning": "a room or area crowded with too many messy or unnecessary items"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "incredibly distracting",
+          "meaning": "making it very hard to stay focused"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "go straight into [the bank]",
+          "meaning": "be put directly into a place or account without delay"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "structure",
+          "phrase": "as for [my keys]",
+          "meaning": "used to shift smoothly to a new subtopic"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "multiple copies",
+          "meaning": "several identical duplicates of something"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "structure",
+          "phrase": "the last thing I want is to [verb]",
+          "meaning": "used to emphasize something you strongly want to avoid"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "find myself in a tight spot",
+          "meaning": "end up in a difficult, awkward, or stressful situation"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "structure",
+          "phrase": "could've easily avoided",
+          "meaning": "had the simple ability to prevent something in the past"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "get locked out of [my own room]",
+          "meaning": "accidentally shut yourself outside a room or building without a key"
+        },
+        {
+          "id": "m21",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "a bit of a handful",
+          "meaning": "a child or person who is difficult to manage or control"
+        },
+        {
+          "id": "m22",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "growing up",
+          "meaning": "during childhood and adolescence"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "take [things] apart",
+          "meaning": "disassemble an object into its separate pieces"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "structure",
+          "phrase": "just to see how [they] worked",
+          "meaning": "purely out of curiosity about the mechanism or process"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "get [someone] into a lot of trouble",
+          "meaning": "cause someone to face serious scolding or consequences"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "hold on to [a few things]",
+          "meaning": "keep or preserve something rather than throwing it away"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "old-fashioned [tear-off calendars]",
+          "meaning": "traditional or no longer commonly used in modern style"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "tear off [a page]",
+          "meaning": "rip a single sheet or piece away from the rest"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "to this day",
+          "meaning": "even now; continuing all the way up to the present"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "hold a lot of sentimental value",
+          "meaning": "be emotionally precious because of personal memories rather than money"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I lean ___ ___ things because I'm a bit ___ ___ cheapskate.",
+          "cues": [],
+          "answers": [
+            "toward",
+            "keeping",
+            "of",
+            "a"
+          ],
+          "full_sentence": "I lean toward keeping things because I'm a bit of a cheapskate.",
+          "note": "lean toward + V-ing | a bit of a + singular noun"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "If something wears ___ prematurely, I feel ___ I haven't ___ my ___ worth.",
+          "cues": [],
+          "answers": [
+            "out",
+            "like",
+            "gotten",
+            "money's"
+          ],
+          "full_sentence": "If something wears out prematurely, I feel like I haven't gotten my money's worth.",
+          "note": "wear out | feel like + clause | haven't gotten | money's worth"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "___ said, I'll happily get rid ___ things ___ no longer serve ___ purpose because I find clutter mentally draining.",
+          "cues": [],
+          "answers": [
+            "That",
+            "of",
+            "that",
+            "a"
+          ],
+          "full_sentence": "That said, I'll happily get rid of things that no longer serve a purpose because I find clutter mentally draining.",
+          "note": "That said | get rid of | relative 'that' | serve a purpose"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I put ___ lot ___ thought ___ everything I buy, and I'm quite frugal, but I'm not much ___ ___ hoarder.",
+          "cues": [],
+          "answers": [
+            "a",
+            "of",
+            "into",
+            "of",
+            "a"
+          ],
+          "full_sentence": "I put a lot of thought into everything I buy, and I'm quite frugal, but I'm not much of a hoarder.",
+          "note": "put a lot of thought into | not much of a + noun"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I find ___ ___ ___ cluttered space incredibly distracting and mentally draining.",
+          "cues": [],
+          "answers": [
+            "living",
+            "in",
+            "a"
+          ],
+          "full_sentence": "I find living in a cluttered space incredibly distracting and mentally draining.",
+          "note": "find + V-ing + adj | in a cluttered space"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Well, most ___ my money ___ straight ___ the bank, and ___ ___ my keys, I actually have multiple copies.",
+          "cues": [],
+          "answers": [
+            "of",
+            "goes",
+            "into",
+            "as",
+            "for"
+          ],
+          "full_sentence": "Well, most of my money goes straight into the bank, and as for my keys, I actually have multiple copies.",
+          "note": "most of my money + singular verb | straight into | as for"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "The last thing I want is ___ find ___ ___ a tight spot that I could've easily avoided, like getting locked ___ ___ my own room.",
+          "cues": [],
+          "answers": [
+            "to",
+            "myself",
+            "in",
+            "out",
+            "of"
+          ],
+          "full_sentence": "The last thing I want is to find myself in a tight spot that I could've easily avoided, like getting locked out of my own room.",
+          "note": "want is to + V | find myself in | get locked out of"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I was a bit ___ ___ handful growing ___, and I'd take things apart just to see how they worked, ___ got me ___ a lot of trouble.",
+          "cues": [],
+          "answers": [
+            "of",
+            "a",
+            "up",
+            "which",
+            "into"
+          ],
+          "full_sentence": "I was a bit of a handful growing up, and I'd take things apart just to see how they worked, which got me into a lot of trouble.",
+          "note": "a bit of a handful | growing up | non-defining 'which' | get into trouble"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "But I've held ___ ___ ___ few things, including a calendar page my parents saved ___ I ___ born.",
+          "cues": [],
+          "answers": [
+            "on",
+            "to",
+            "a",
+            "when",
+            "was"
+          ],
+          "full_sentence": "But I've held on to a few things, including a calendar page my parents saved when I was born.",
+          "note": "hold on to | a few things | when I was born"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "You know ___ old-fashioned tear-off calendars ___ you tear ___ ___ page every day?",
+          "cues": [],
+          "answers": [
+            "those",
+            "where",
+            "off",
+            "a"
+          ],
+          "full_sentence": "You know those old-fashioned tear-off calendars where you tear off a page every day?",
+          "note": "those + plural noun | calendars where | tear off a page"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "My parents saved ___ page ___ the day I ___ born, and I still have it ___ ___ day.",
+          "cues": [],
+          "answers": [
+            "the",
+            "from",
+            "was",
+            "to",
+            "this"
+          ],
+          "full_sentence": "My parents saved the page from the day I was born, and I still have it to this day.",
+          "note": "the page from | was born | to this day"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "It holds ___ lot ___ sentimental value ___ me.",
+          "cues": [],
+          "answers": [
+            "a",
+            "of",
+            "for"
+          ],
+          "full_sentence": "It holds a lot of sentimental value for me.",
+          "note": "a lot of + uncountable value | sentimental value for me"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I ___ ___ ___ things because I'm a ___ ___ ___ ___.",
+          "cues": [
+            "tend/favor",
+            "prep.",
+            "holding onto (V-ing)",
+            "small degree",
+            "prep.",
+            "article",
+            "frugal person (slang)"
+          ],
+          "answers": [
+            "lean",
+            "toward",
+            "keeping",
+            "bit",
+            "of",
+            "a",
+            "cheapskate"
+          ],
+          "full_sentence": "I lean toward keeping things because I'm a bit of a cheapskate."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "If something ___ ___ ___, I feel ___ I haven't ___ my ___ ___.",
+          "cues": [
+            "deteriorates",
+            "particle",
+            "too early",
+            "prep.",
+            "received (p.p.)",
+            "possessive",
+            "full value"
+          ],
+          "answers": [
+            "wears",
+            "out",
+            "prematurely",
+            "like",
+            "gotten",
+            "money's",
+            "worth"
+          ],
+          "full_sentence": "If something wears out prematurely, I feel like I haven't gotten my money's worth."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "___ said, I'll happily get ___ ___ things ___ no longer ___ ___ ___ because I find ___ mentally ___.",
+          "cues": [
+            "contrast marker",
+            "free of",
+            "prep.",
+            "rel. pronoun",
+            "fulfill",
+            "article",
+            "useful role",
+            "messy items",
+            "exhausting"
+          ],
+          "answers": [
+            "That",
+            "rid",
+            "of",
+            "that",
+            "serve",
+            "a",
+            "purpose",
+            "clutter",
+            "draining"
+          ],
+          "full_sentence": "That said, I'll happily get rid of things that no longer serve a purpose because I find clutter mentally draining."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I ___ ___ lot ___ ___ ___ everything I buy, and I'm quite ___, but I'm not much ___ ___ ___.",
+          "cues": [
+            "invest/place",
+            "article",
+            "prep.",
+            "careful thinking",
+            "prep.",
+            "economical",
+            "prep.",
+            "article",
+            "compulsive keeper"
+          ],
+          "answers": [
+            "put",
+            "a",
+            "of",
+            "thought",
+            "into",
+            "frugal",
+            "of",
+            "a",
+            "hoarder"
+          ],
+          "full_sentence": "I put a lot of thought into everything I buy, and I'm quite frugal, but I'm not much of a hoarder."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I find ___ ___ ___ ___ space incredibly ___ and mentally ___.",
+          "cues": [
+            "residing (V-ing)",
+            "prep.",
+            "article",
+            "messy/crowded",
+            "breaking focus",
+            "exhausting"
+          ],
+          "answers": [
+            "living",
+            "in",
+            "a",
+            "cluttered",
+            "distracting",
+            "draining"
+          ],
+          "full_sentence": "I find living in a cluttered space incredibly distracting and mentally draining."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Well, most ___ my money ___ ___ ___ the bank, and ___ ___ my keys, I actually have ___ ___.",
+          "cues": [
+            "prep.",
+            "moves (3rd sg.)",
+            "directly",
+            "prep.",
+            "topic shift",
+            "prep.",
+            "several",
+            "duplicates"
+          ],
+          "answers": [
+            "of",
+            "goes",
+            "straight",
+            "into",
+            "as",
+            "for",
+            "multiple",
+            "copies"
+          ],
+          "full_sentence": "Well, most of my money goes straight into the bank, and as for my keys, I actually have multiple copies."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "The ___ thing I want is ___ find ___ ___ a ___ ___ that I could've easily ___, like getting ___ ___ ___ my own room.",
+          "cues": [
+            "least desired",
+            "infinitive",
+            "reflexive",
+            "prep.",
+            "difficult",
+            "situation",
+            "prevented (p.p.)",
+            "shut",
+            "particle",
+            "prep."
+          ],
+          "answers": [
+            "last",
+            "to",
+            "myself",
+            "in",
+            "tight",
+            "spot",
+            "avoided",
+            "locked",
+            "out",
+            "of"
+          ],
+          "full_sentence": "The last thing I want is to find myself in a tight spot that I could've easily avoided, like getting locked out of my own room."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I was a bit ___ ___ ___ growing ___, and I'd ___ things ___ just to see how they worked, ___ got me ___ a lot of ___.",
+          "cues": [
+            "prep.",
+            "article",
+            "hard-to-manage kid",
+            "particle",
+            "disassemble",
+            "particle",
+            "rel. pronoun",
+            "prep.",
+            "scolding/consequences"
+          ],
+          "answers": [
+            "of",
+            "a",
+            "handful",
+            "up",
+            "take",
+            "apart",
+            "which",
+            "into",
+            "trouble"
+          ],
+          "full_sentence": "I was a bit of a handful growing up, and I'd take things apart just to see how they worked, which got me into a lot of trouble."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "But I've ___ ___ ___ ___ few things, ___ a calendar page my parents ___ ___ I ___ born.",
+          "cues": [
+            "kept (p.p.)",
+            "particle",
+            "prep.",
+            "article",
+            "such as",
+            "kept safe",
+            "conj.",
+            "aux."
+          ],
+          "answers": [
+            "held",
+            "on",
+            "to",
+            "a",
+            "including",
+            "saved",
+            "when",
+            "was"
+          ],
+          "full_sentence": "But I've held on to a few things, including a calendar page my parents saved when I was born."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "You know ___ ___ ___ calendars ___ you ___ ___ ___ page every day?",
+          "cues": [
+            "demonstrative",
+            "traditional",
+            "removable-sheet",
+            "rel. adverb",
+            "rip",
+            "particle",
+            "article"
+          ],
+          "answers": [
+            "those",
+            "old-fashioned",
+            "tear-off",
+            "where",
+            "tear",
+            "off",
+            "a"
+          ],
+          "full_sentence": "You know those old-fashioned tear-off calendars where you tear off a page every day?"
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "My parents ___ ___ page ___ the day I ___ born, and I ___ have it ___ ___ day.",
+          "cues": [
+            "kept safe",
+            "article",
+            "prep.",
+            "aux.",
+            "continuing now",
+            "prep.",
+            "demonstrative"
+          ],
+          "answers": [
+            "saved",
+            "the",
+            "from",
+            "was",
+            "still",
+            "to",
+            "this"
+          ],
+          "full_sentence": "My parents saved the page from the day I was born, and I still have it to this day."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "It ___ ___ lot ___ ___ ___ ___ me.",
+          "cues": [
+            "carries (3rd sg.)",
+            "article",
+            "prep.",
+            "emotional",
+            "worth",
+            "prep."
+          ],
+          "answers": [
+            "holds",
+            "a",
+            "of",
+            "sentimental",
+            "value",
+            "for"
+          ],
+          "full_sentence": "It holds a lot of sentimental value for me."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I ___ ___ ___ ___ because I'm ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "lean",
+            "toward",
+            "keeping",
+            "things",
+            "a",
+            "bit",
+            "of",
+            "a",
+            "cheapskate"
+          ],
+          "full_sentence": "I lean toward keeping things because I'm a bit of a cheapskate."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "If something ___ ___ ___, I ___ ___ I ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "wears",
+            "out",
+            "prematurely",
+            "feel",
+            "like",
+            "haven't",
+            "gotten",
+            "my",
+            "money's",
+            "worth"
+          ],
+          "full_sentence": "If something wears out prematurely, I feel like I haven't gotten my money's worth."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___ ___, I'll happily ___ ___ ___ things ___ ___ ___ ___ ___ ___ because I find ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "get",
+            "rid",
+            "of",
+            "that",
+            "no",
+            "longer",
+            "serve",
+            "a",
+            "purpose",
+            "clutter",
+            "mentally",
+            "draining"
+          ],
+          "full_sentence": "That said, I'll happily get rid of things that no longer serve a purpose because I find clutter mentally draining."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I ___ ___ ___ ___ ___ ___ everything I buy, and I'm ___ ___, but I'm ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "put",
+            "a",
+            "lot",
+            "of",
+            "thought",
+            "into",
+            "quite",
+            "frugal",
+            "not",
+            "much",
+            "of",
+            "a",
+            "hoarder"
+          ],
+          "full_sentence": "I put a lot of thought into everything I buy, and I'm quite frugal, but I'm not much of a hoarder."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ and ___ ___.",
+          "cues": [],
+          "answers": [
+            "find",
+            "living",
+            "in",
+            "a",
+            "cluttered",
+            "space",
+            "incredibly",
+            "distracting",
+            "mentally",
+            "draining"
+          ],
+          "full_sentence": "I find living in a cluttered space incredibly distracting and mentally draining."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "Well, ___ ___ my money ___ ___ ___ the bank, and ___ ___ my keys, I ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "most",
+            "of",
+            "goes",
+            "straight",
+            "into",
+            "as",
+            "for",
+            "actually",
+            "have",
+            "multiple",
+            "copies"
+          ],
+          "full_sentence": "Well, most of my money goes straight into the bank, and as for my keys, I actually have multiple copies."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "The ___ ___ I want is ___ ___ ___ ___ a ___ ___ that I ___ ___ ___, like ___ ___ ___ ___ my own room.",
+          "cues": [],
+          "answers": [
+            "last",
+            "thing",
+            "to",
+            "find",
+            "myself",
+            "in",
+            "tight",
+            "spot",
+            "could've",
+            "easily",
+            "avoided",
+            "getting",
+            "locked",
+            "out",
+            "of"
+          ],
+          "full_sentence": "The last thing I want is to find myself in a tight spot that I could've easily avoided, like getting locked out of my own room."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I was ___ ___ ___ ___ ___ ___ ___, and I'd ___ things ___ ___ to see how they ___, ___ ___ me ___ a lot of ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "bit",
+            "of",
+            "a",
+            "handful",
+            "growing",
+            "up",
+            "take",
+            "apart",
+            "just",
+            "worked",
+            "which",
+            "got",
+            "into",
+            "trouble"
+          ],
+          "full_sentence": "I was a bit of a handful growing up, and I'd take things apart just to see how they worked, which got me into a lot of trouble."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "But I've ___ ___ ___ ___ ___ things, ___ a ___ ___ my parents ___ ___ I ___ ___.",
+          "cues": [],
+          "answers": [
+            "held",
+            "on",
+            "to",
+            "a",
+            "few",
+            "including",
+            "calendar",
+            "page",
+            "saved",
+            "when",
+            "was",
+            "born"
+          ],
+          "full_sentence": "But I've held on to a few things, including a calendar page my parents saved when I was born."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "You know ___ ___ ___ ___ ___ you ___ ___ ___ ___ every day?",
+          "cues": [],
+          "answers": [
+            "those",
+            "old-fashioned",
+            "tear-off",
+            "calendars",
+            "where",
+            "tear",
+            "off",
+            "a",
+            "page"
+          ],
+          "full_sentence": "You know those old-fashioned tear-off calendars where you tear off a page every day?"
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "My parents ___ ___ ___ ___ the day I ___ ___, and I ___ ___ it ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "saved",
+            "the",
+            "page",
+            "from",
+            "was",
+            "born",
+            "still",
+            "have",
+            "to",
+            "this",
+            "day"
+          ],
+          "full_sentence": "My parents saved the page from the day I was born, and I still have it to this day."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "It ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "holds",
+            "a",
+            "lot",
+            "of",
+            "sentimental",
+            "value",
+            "for",
+            "me"
+          ],
+          "full_sentence": "It holds a lot of sentimental value for me."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "lean toward [V-ing] because I'm a bit of a [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing restaurants",
+              "prompt": "Say you usually pick quiet spots over trendy ones because you're a bit of an introvert.",
+              "answer": "I lean toward picking quiet spots because I'm a bit of an introvert."
+            },
+            {
+              "label": "B",
+              "context": "Planning trips",
+              "prompt": "Say you prefer booking everything early because you're a bit of a control freak.",
+              "answer": "I lean toward booking everything well in advance because I'm a bit of a control freak."
+            },
+            {
+              "label": "C",
+              "context": "Study schedule",
+              "prompt": "Say you prefer working late at night because you're a bit of a night owl.",
+              "answer": "I lean toward getting my best work done late at night because I'm a bit of a night owl."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "if something [verbs], I feel like I haven't gotten my money's worth",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Streaming subscriptions",
+              "prompt": "Say if a service sits unused for a month, you feel like you wasted the fee.",
+              "answer": "If a streaming subscription sits unused for a whole month, I feel like I haven't gotten my money's worth."
+            },
+            {
+              "label": "B",
+              "context": "Buying sneakers",
+              "prompt": "Say if a pair of shoes falls apart in a few months, it wasn't worth the price.",
+              "answer": "If a pair of sneakers falls apart after just a few months, I feel like I haven't gotten my money's worth."
+            },
+            {
+              "label": "C",
+              "context": "Gym memberships",
+              "prompt": "Say if you only go twice a month, you feel cheated by the membership cost.",
+              "answer": "If I only make it to the gym twice a month, I feel like I haven't gotten my money's worth."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "that said, I'll happily get rid of [noun] that no longer serve a purpose",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Phone apps",
+              "prompt": "Say you gladly delete apps you never open anymore.",
+              "answer": "That said, I'll happily get rid of apps on my phone that no longer serve a purpose."
+            },
+            {
+              "label": "B",
+              "context": "Cleaning out a closet",
+              "prompt": "Say you donate clothes that don't fit your current routine.",
+              "answer": "That said, I'll happily get rid of clothes in my closet that no longer serve a purpose."
+            },
+            {
+              "label": "C",
+              "context": "Old study files",
+              "prompt": "Say you clear out outdated documents once a course ends.",
+              "answer": "That said, I'll happily get rid of old folders and drafts that no longer serve a purpose."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "find [noun/V-ing] incredibly distracting and mentally draining",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Phone notifications",
+              "prompt": "Say nonstop alerts break your focus and exhaust you.",
+              "answer": "I find constant phone notifications incredibly distracting and mentally draining."
+            },
+            {
+              "label": "B",
+              "context": "Working in a loud cafe",
+              "prompt": "Say trying to read in a noisy coffee shop drains your energy.",
+              "answer": "I find working in a loud, crowded cafe incredibly distracting and mentally draining."
+            },
+            {
+              "label": "C",
+              "context": "Back-to-back calls",
+              "prompt": "Say having meetings all afternoon leaves you wiped out.",
+              "answer": "I find sitting through back-to-back video calls incredibly distracting and mentally draining."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "put a lot of thought into [noun], and I'm quite [adj], but I'm not much of a [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Buying gifts",
+              "prompt": "Say you think carefully about presents and are practical, not a big spender.",
+              "answer": "I put a lot of thought into gifts I buy, and I'm quite practical, but I'm not much of a big spender."
+            },
+            {
+              "label": "B",
+              "context": "Getting dressed",
+              "prompt": "Say you care about your outfits and are neat, not a fashionista.",
+              "answer": "I put a lot of thought into what I wear, and I'm quite particular, but I'm not much of a fashionista."
+            },
+            {
+              "label": "C",
+              "context": "Planning meals",
+              "prompt": "Say you pay attention to what you eat and are disciplined, not a strict dieter.",
+              "answer": "I put a lot of thought into what I cook, and I'm quite disciplined, but I'm not much of a strict dieter."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "the last thing I want is to find myself in a tight spot that I could've easily avoided",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Catching a flight",
+              "prompt": "Say you get to the airport early so you don't end up sprinting to the gate.",
+              "answer": "I always get to the airport early because the last thing I want is to find myself in a tight spot that I could've easily avoided, like missing my boarding call."
+            },
+            {
+              "label": "B",
+              "context": "Backing up work",
+              "prompt": "Say you back up files regularly so a laptop crash doesn't ruin a deadline.",
+              "answer": "I back everything up to the cloud because the last thing I want is to find myself in a tight spot that I could've easily avoided right before a deadline."
+            },
+            {
+              "label": "C",
+              "context": "Checking the forecast",
+              "prompt": "Say you check the weather before leaving so you don't get stuck in a downpour.",
+              "answer": "I always check the forecast before heading out because the last thing I want is to find myself in a tight spot that I could've easily avoided, like getting soaked without a raincoat."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "a bit of a handful growing up + [habit], which got me into a lot of trouble",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Questioning teachers",
+              "prompt": "Say you were hard to manage as a kid because you argued with every rule in class.",
+              "answer": "I was a bit of a handful growing up, and I'd constantly question every rule in class, which got me into a lot of trouble."
+            },
+            {
+              "label": "B",
+              "context": "Wandering off",
+              "prompt": "Say you stressed your parents out by exploring the neighborhood without asking.",
+              "answer": "I was a bit of a handful growing up, and I'd wander off to explore the neighborhood on my own, which got me into a lot of trouble."
+            },
+            {
+              "label": "C",
+              "context": "Staying up past bedtime",
+              "prompt": "Say you were stubborn about sleep and kept reading under the covers.",
+              "answer": "I was a bit of a handful growing up, and I'd sneak a flashlight under the covers to read past midnight, which got me into a lot of trouble."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "hold on to [noun] + to this day",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A high school notebook",
+              "prompt": "Say you still keep an old journal from your teenage years.",
+              "answer": "I've held on to an old notebook from high school, and I still flip through it to this day."
+            },
+            {
+              "label": "B",
+              "context": "A handwritten postcard",
+              "prompt": "Say you still keep a postcard a close friend sent you years ago.",
+              "answer": "I've held on to a postcard a friend mailed me from Kyoto, and I still keep it on my desk to this day."
+            },
+            {
+              "label": "C",
+              "context": "A childhood ticket stub",
+              "prompt": "Say you still have the stub from your first concert.",
+              "answer": "I've held on to the ticket stub from my very first concert, and I still have it tucked in a book to this day."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "hold a lot of sentimental value for me",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A worn-out jacket",
+              "prompt": "Say an old jacket means a lot to you because it belonged to your dad.",
+              "answer": "That faded denim jacket isn't worth much, but it holds a lot of sentimental value for me because it used to be my dad's."
+            },
+            {
+              "label": "B",
+              "context": "A chipped mug",
+              "prompt": "Say you won't toss a mug from your first solo trip.",
+              "answer": "I know the mug is chipped, but it holds a lot of sentimental value for me since I bought it on my first solo trip."
+            },
+            {
+              "label": "C",
+              "context": "A printed photo album",
+              "prompt": "Say a physical album of family pictures is emotionally priceless to you.",
+              "answer": "Even though everything is backed up online now, that printed family album still holds a lot of sentimental value for me."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I lean toward to keep things because I'm a bit of cheapskate.",
+          "corrected": "I lean toward keeping things because I'm a bit of a cheapskate.",
+          "focus": "lean toward + V-ing (not to + V); a bit of a + singular noun"
+        },
+        {
+          "id": "e2",
+          "flawed": "If something wears off prematurely, I feel like I haven't get my money worth.",
+          "corrected": "If something wears out prematurely, I feel like I haven't gotten my money's worth.",
+          "focus": "wear out (for physical items, not wear off); haven't gotten; possessive 'money's worth'"
+        },
+        {
+          "id": "e3",
+          "flawed": "I'll happily get rid things that no longer serve purpose.",
+          "corrected": "I'll happily get rid of things that no longer serve a purpose.",
+          "focus": "get rid of (do not drop 'of'); serve a purpose (needs 'a')"
+        },
+        {
+          "id": "e4",
+          "flawed": "I find clutter is mental drained when I'm trying to focus.",
+          "corrected": "I find clutter mentally draining when I'm trying to focus.",
+          "focus": "find + object + adj (no 'is'); adverb 'mentally' + -ing participle 'draining'"
+        },
+        {
+          "id": "e5",
+          "flawed": "I put a lot of thoughts on everything I buy.",
+          "corrected": "I put a lot of thought into everything I buy.",
+          "focus": "uncountable 'thought' in 'put thought into' (not 'thoughts on')"
+        },
+        {
+          "id": "e6",
+          "flawed": "I'm quite frugally, but I'm not much hoarder.",
+          "corrected": "I'm quite frugal, but I'm not much of a hoarder.",
+          "focus": "predicate adjective 'frugal' after 'be'; not much of a + noun"
+        },
+        {
+          "id": "e7",
+          "flawed": "Most of my money go straight to the bank, and as of my keys, I have multiple copies.",
+          "corrected": "Most of my money goes straight into the bank, and as for my keys, I have multiple copies.",
+          "focus": "singular verb 'goes' with uncountable 'money'; straight into; 'as for' for topic shift"
+        },
+        {
+          "id": "e8",
+          "flawed": "The last thing I want is finding myself at a tight spot.",
+          "corrected": "The last thing I want is to find myself in a tight spot.",
+          "focus": "the last thing I want is to + V; in a tight spot (not 'at')"
+        },
+        {
+          "id": "e9",
+          "flawed": "It's a situation I could've easily avoid, like getting locked out my own room.",
+          "corrected": "It's a situation I could've easily avoided, like getting locked out of my own room.",
+          "focus": "could've + past participle 'avoided'; get locked out of (needs 'of')"
+        },
+        {
+          "id": "e10",
+          "flawed": "I was a bit of handful growing up, and I'd take apart of things just to see how did they work.",
+          "corrected": "I was a bit of a handful growing up, and I'd take things apart just to see how they worked.",
+          "focus": "a bit of a handful; take things apart (no 'of'); statement word order in 'how they worked'"
+        },
+        {
+          "id": "e11",
+          "flawed": "That got me into a lot of troubles, though I've held to a few things from childhood.",
+          "corrected": "That got me into a lot of trouble, though I've held on to a few things from childhood.",
+          "focus": "uncountable 'trouble' in 'get into trouble'; hold on to (needs 'on')"
+        },
+        {
+          "id": "e12",
+          "flawed": "I still have it until this day, and it hold a lot of sentimental values for me.",
+          "corrected": "I still have it to this day, and it holds a lot of sentimental value for me.",
+          "focus": "idiom 'to this day'; 3rd-person singular 'holds'; uncountable 'sentimental value'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "lean toward",
+            "keeping things",
+            "a bit of a cheapskate"
+          ],
+          "answer": "I lean toward keeping things because I'm a bit of a cheapskate."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "wears out prematurely",
+            "feel like",
+            "haven't gotten",
+            "money's worth"
+          ],
+          "answer": "If something wears out prematurely, I feel like I haven't gotten my money's worth."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "that said",
+            "happily get rid of",
+            "no longer serve a purpose",
+            "find clutter",
+            "mentally draining"
+          ],
+          "answer": "That said, I'll happily get rid of things that no longer serve a purpose because I find clutter mentally draining."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "put a lot of thought into",
+            "everything I buy",
+            "quite frugal",
+            "not much of a hoarder"
+          ],
+          "answer": "I put a lot of thought into everything I buy, and I'm quite frugal, but I'm not much of a hoarder."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "find living in",
+            "cluttered space",
+            "incredibly distracting",
+            "mentally draining"
+          ],
+          "answer": "I find living in a cluttered space incredibly distracting and mentally draining."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "most of my money",
+            "goes straight into the bank",
+            "as for my keys",
+            "multiple copies"
+          ],
+          "answer": "Well, most of my money goes straight into the bank, and as for my keys, I actually have multiple copies."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "the last thing I want",
+            "find myself in a tight spot",
+            "could've easily avoided",
+            "getting locked out of"
+          ],
+          "answer": "The last thing I want is to find myself in a tight spot that I could've easily avoided, like getting locked out of my own room."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "a bit of a handful",
+            "growing up",
+            "take things apart",
+            "just to see how they worked",
+            "got me into a lot of trouble"
+          ],
+          "answer": "I was a bit of a handful growing up, and I'd take things apart just to see how they worked, which got me into a lot of trouble."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "held on to",
+            "a few things",
+            "including a calendar page",
+            "parents saved",
+            "when I was born"
+          ],
+          "answer": "But I've held on to a few things, including a calendar page my parents saved when I was born."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "old-fashioned",
+            "tear-off calendars",
+            "where you tear off",
+            "a page every day"
+          ],
+          "answer": "You know those old-fashioned tear-off calendars where you tear off a page every day?"
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "parents saved",
+            "page from the day",
+            "I was born",
+            "still have it",
+            "to this day"
+          ],
+          "answer": "My parents saved the page from the day I was born, and I still have it to this day."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "holds",
+            "a lot of",
+            "sentimental value",
+            "for me"
+          ],
+          "answer": "It holds a lot of sentimental value for me."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you prefer to keep things for a long time or throw them away?",
+          "target_phrases": [
+            "lean toward keeping things",
+            "a bit of a cheapskate",
+            "wears out prematurely",
+            "gotten my money's worth",
+            "that said",
+            "get rid of",
+            "no longer serve a purpose",
+            "find clutter mentally draining",
+            "put a lot of thought into",
+            "quite frugal",
+            "not much of a hoarder"
+          ],
+          "model_answer": "I lean toward keeping things because I'm a bit of a cheapskate. If something wears out prematurely, I feel like I haven't gotten my money's worth. That said, I'll happily get rid of things that no longer serve a purpose because I find clutter mentally draining.",
+          "additional_sentences": [
+            "I put a lot of thought into everything I buy.",
+            "I'm quite frugal, but I'm not much of a hoarder.",
+            "I find living in a cluttered space incredibly distracting and mentally draining."
+          ]
+        },
+        {
+          "id": "q2",
+          "question": "Where do you usually keep things that you need every day, like money or keys?",
+          "target_phrases": [
+            "goes straight into the bank",
+            "as for my keys",
+            "multiple copies",
+            "the last thing I want is to",
+            "find myself in a tight spot",
+            "could've easily avoided",
+            "getting locked out of my own room"
+          ],
+          "model_answer": "Well, most of my money goes straight into the bank. As for my keys, I actually have multiple copies. The last thing I want is to find myself in a tight spot that I could've easily avoided, like getting locked out of my own room.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Have you kept a lot of things from your childhood?",
+          "target_phrases": [
+            "a bit of a handful growing up",
+            "take things apart",
+            "just to see how they worked",
+            "got me into a lot of trouble",
+            "held on to",
+            "old-fashioned tear-off calendars",
+            "tear off a page",
+            "to this day",
+            "holds a lot of sentimental value"
+          ],
+          "model_answer": "Not really. I was a bit of a handful growing up. I'd take things apart just to see how they worked, which got me into a lot of trouble. But I've held on to a few things, including a calendar page my parents saved when I was born.",
+          "additional_sentences": [
+            "You know those old-fashioned tear-off calendars where you tear off a page every day? My parents saved the page from the day I was born, and I still have it to this day. It holds a lot of sentimental value for me."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1556 @@
+{
+  "topic_id": 9,
+  "topic": "Views & Scenery",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 34,
+    "matching_rounds": 3,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 51,
+    "pass2_total_blanks": 103,
+    "pass3_total_blanks": 140,
+    "context_transfer_prompts": 27,
+    "error_correction_items": 12,
+    "reconstruction_items": 12,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "camera roll",
+          "meaning": "the gallery of photos and videos saved on your phone"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "be full of [landscape shots]",
+          "meaning": "contain a very large number of a particular kind of photo or item"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "landscape shots",
+          "meaning": "wide photographs focused on natural scenery or outdoor views"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "pull out [your phone]",
+          "meaning": "take something quickly out of your pocket or bag"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "snap a picture",
+          "meaning": "take a quick, casual photo"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "scroll back through [photos]",
+          "meaning": "swipe backward through older photos or posts on a screen"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "keep a visual diary",
+          "meaning": "record your life and memories through photos rather than writing"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "relive [those little moments]",
+          "meaning": "experience a past memory again vividly in your mind"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "lift my spirits",
+          "meaning": "boost your mood and make you feel happier or lighter"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "for different reasons",
+          "meaning": "because of separate, distinct qualities or motives"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "feel much more grounding",
+          "meaning": "make you feel calmer, more centered, and connected to reality"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "historic buildings",
+          "meaning": "old structures with cultural or architectural significance"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "age gracefully",
+          "meaning": "grow older while becoming more attractive or dignified over time"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "structure",
+          "phrase": "That said, ...",
+          "meaning": "a spoken transition introducing a contrasting point after acknowledging the first"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "structure",
+          "phrase": "there's something incredibly cinematic about [V-ing]",
+          "meaning": "a scene feels dramatic and atmospheric, like a movie"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "look out over [a skyline]",
+          "meaning": "view a wide expanse or landscape from an elevated position"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a sprawling city skyline",
+          "meaning": "a wide, far-reaching urban horizon filled with buildings"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "all lit up at night",
+          "meaning": "brightly illuminated across the whole area after dark"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "structure",
+          "phrase": "hard to compare the two",
+          "meaning": "difficult to rank or weigh two distinct options against each other"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "explore my own backyard",
+          "meaning": "travel around and discover places in your own country or local region"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "structure",
+          "phrase": "have yet to [see]",
+          "meaning": "have not done something so far, though you plan or expect to"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "with my own eyes",
+          "meaning": "in person rather than through photos, videos, or someone else's account"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "structure",
+          "phrase": "rather than just [V-ing]",
+          "meaning": "instead of settling for a simpler or less direct alternative"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "double-tap [pictures]",
+          "meaning": "tap twice on a screen to like a photo on social media"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "structure",
+          "phrase": "once I've done that, ...",
+          "meaning": "after completing that first step, moving on to the next stage"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "structure",
+          "phrase": "see myself [traveling abroad]",
+          "meaning": "picture or imagine yourself doing something in the future"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "take the heritage train",
+          "meaning": "travel by a historic or scenic railway service"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "views along [a pass]",
+          "meaning": "the scenery visible as you travel through a route or mountain road"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be breathtaking",
+          "meaning": "be so stunning or dramatic that it takes your breath away"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "structure",
+          "phrase": "You've got [X] on one side and [Y] on the other",
+          "meaning": "a vivid spoken way to frame two contrasting elements flanking a view"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "towering mountains",
+          "meaning": "extremely tall, imposing peaks rising steeply above you"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a gorgeous stretch of coastline",
+          "meaning": "a remarkably beautiful continuous section of shore by the sea"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "hands down",
+          "meaning": "without question; clearly the best by a wide margin"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "structure",
+          "phrase": "one of the most scenic [train rides] I've taken",
+          "meaning": "ranking a journey among the most visually beautiful you have experienced"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "___ camera roll ___ full ___ landscape shots.",
+          "cues": [],
+          "answers": [
+            "My",
+            "is",
+            "of"
+          ],
+          "full_sentence": "My camera roll is full of landscape shots.",
+          "note": "My camera roll | is full of"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "It's just ___ effortless nowadays ___ pull ___ your phone and snap ___ picture.",
+          "cues": [],
+          "answers": [
+            "so",
+            "to",
+            "out",
+            "a"
+          ],
+          "full_sentence": "It's just so effortless nowadays to pull out your phone and snap a picture.",
+          "note": "so + adj + to + V | pull out | snap a picture"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "I love ___ ___ ___ them months ___ years later.",
+          "cues": [],
+          "answers": [
+            "scrolling",
+            "back",
+            "through",
+            "or"
+          ],
+          "full_sentence": "I love scrolling back through them months or years later.",
+          "note": "love + V-ing | scroll back through | months or years later"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "It's ___ ___ ___ visual diary, and ___ those little moments always lifts my spirits.",
+          "cues": [],
+          "answers": [
+            "like",
+            "keeping",
+            "a",
+            "reliving"
+          ],
+          "full_sentence": "It's like keeping a visual diary, and reliving those little moments always lifts my spirits.",
+          "note": "It's like + V-ing | a visual diary | reliving (gerund subject) + lifts"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Rural scenery feels ___ more grounding, and I love historic buildings ___ ___ materials ___ age gracefully.",
+          "cues": [],
+          "answers": [
+            "much",
+            "made",
+            "from",
+            "that"
+          ],
+          "full_sentence": "Rural scenery feels much more grounding, and I love historic buildings made from materials that age gracefully.",
+          "note": "much more + adj | made from + material | materials that + V"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "That said, there's something incredibly cinematic ___ looking ___ ___ a sprawling city skyline all lit ___ ___ night.",
+          "cues": [],
+          "answers": [
+            "about",
+            "out",
+            "over",
+            "up",
+            "at"
+          ],
+          "full_sentence": "That said, there's something incredibly cinematic about looking out over a sprawling city skyline all lit up at night.",
+          "note": "something + adj + about + V-ing | look out over | lit up | at night"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "It's hard ___ compare ___ two, but I'd love ___ explore ___ own backyard first.",
+          "cues": [],
+          "answers": [
+            "to",
+            "the",
+            "to",
+            "my"
+          ],
+          "full_sentence": "It's hard to compare the two, but I'd love to explore my own backyard first.",
+          "note": "hard to + V | compare the two | I'd love to + V | my own backyard"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "There's so much ___ Vietnam I've yet ___ see ___ my own eyes, rather ___ just double-tapping pictures ___ Instagram.",
+          "cues": [],
+          "answers": [
+            "of",
+            "to",
+            "with",
+            "than",
+            "on"
+          ],
+          "full_sentence": "There's so much of Vietnam I've yet to see with my own eyes, rather than just double-tapping pictures on Instagram.",
+          "note": "so much of | have yet to + V | with my own eyes | rather than | on Instagram"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "___ I've ___ that, I could definitely see ___ ___ abroad.",
+          "cues": [],
+          "answers": [
+            "Once",
+            "done",
+            "myself",
+            "traveling"
+          ],
+          "full_sentence": "Once I've done that, I could definitely see myself traveling abroad.",
+          "note": "Once + present perfect (not 'will') | see myself + V-ing"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "I took ___ heritage train ___ Huế ___ Đà Nẵng, and the views ___ the Hải Vân Pass ___ breathtaking.",
+          "cues": [],
+          "answers": [
+            "the",
+            "from",
+            "to",
+            "along",
+            "were"
+          ],
+          "full_sentence": "I took the heritage train from Huế to Đà Nẵng, and the views along the Hải Vân Pass were breathtaking.",
+          "note": "take the heritage train | from X to Y | views along | plural 'views ... were'"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "You've ___ towering mountains ___ one side and this gorgeous stretch ___ coastline ___ ___ other.",
+          "cues": [],
+          "answers": [
+            "got",
+            "on",
+            "of",
+            "on",
+            "the"
+          ],
+          "full_sentence": "You've got towering mountains on one side and this gorgeous stretch of coastline on the other.",
+          "note": "You've got | on one side ... on the other | stretch of coastline"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "It was hands ___ one ___ ___ most scenic train rides I've ___.",
+          "cues": [],
+          "answers": [
+            "down",
+            "of",
+            "the",
+            "taken"
+          ],
+          "full_sentence": "It was hands down one of the most scenic train rides I've taken.",
+          "note": "hands down | one of the most + adj + plural noun | present perfect 'I've taken'"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "___ ___ roll ___ ___ ___ ___ shots.",
+          "cues": [
+            "possessive",
+            "photo device",
+            "verb",
+            "packed",
+            "prep.",
+            "scenery type"
+          ],
+          "answers": [
+            "My",
+            "camera",
+            "is",
+            "full",
+            "of",
+            "landscape"
+          ],
+          "full_sentence": "My camera roll is full of landscape shots."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "It's just ___ ___ nowadays ___ ___ ___ your phone and ___ ___ ___.",
+          "cues": [
+            "intensifier",
+            "easy/smooth",
+            "infinitive",
+            "take quickly",
+            "particle",
+            "take casually",
+            "article",
+            "photo"
+          ],
+          "answers": [
+            "so",
+            "effortless",
+            "to",
+            "pull",
+            "out",
+            "snap",
+            "a",
+            "picture"
+          ],
+          "full_sentence": "It's just so effortless nowadays to pull out your phone and snap a picture."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "I love ___ ___ ___ ___ months ___ years ___.",
+          "cues": [
+            "swiping (V-ing)",
+            "particle",
+            "prep.",
+            "pronoun",
+            "conj.",
+            "afterward"
+          ],
+          "answers": [
+            "scrolling",
+            "back",
+            "through",
+            "them",
+            "or",
+            "later"
+          ],
+          "full_sentence": "I love scrolling back through them months or years later."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "It's ___ ___ ___ ___ ___, and ___ those little moments always ___ my ___.",
+          "cues": [
+            "prep.",
+            "maintaining (V-ing)",
+            "article",
+            "photo-based",
+            "journal",
+            "experiencing again",
+            "boosts",
+            "mood/energy"
+          ],
+          "answers": [
+            "like",
+            "keeping",
+            "a",
+            "visual",
+            "diary",
+            "reliving",
+            "lifts",
+            "spirits"
+          ],
+          "full_sentence": "It's like keeping a visual diary, and reliving those little moments always lifts my spirits."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "Rural ___ feels ___ more ___, and I love ___ buildings ___ ___ materials ___ ___ ___.",
+          "cues": [
+            "natural views",
+            "intensifier",
+            "calming/centering",
+            "old/heritage",
+            "past participle",
+            "prep.",
+            "rel. pronoun",
+            "grow older",
+            "with elegance"
+          ],
+          "answers": [
+            "scenery",
+            "much",
+            "grounding",
+            "historic",
+            "made",
+            "from",
+            "that",
+            "age",
+            "gracefully"
+          ],
+          "full_sentence": "Rural scenery feels much more grounding, and I love historic buildings made from materials that age gracefully."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "That ___, there's something incredibly ___ ___ ___ ___ ___ a ___ city ___ all ___ ___ ___ night.",
+          "cues": [
+            "contrast marker",
+            "movie-like",
+            "prep.",
+            "gazing (V-ing)",
+            "particle",
+            "prep.",
+            "wide/expansive",
+            "urban horizon",
+            "illuminated",
+            "particle",
+            "prep."
+          ],
+          "answers": [
+            "said",
+            "cinematic",
+            "about",
+            "looking",
+            "out",
+            "over",
+            "sprawling",
+            "skyline",
+            "lit",
+            "up",
+            "at"
+          ],
+          "full_sentence": "That said, there's something incredibly cinematic about looking out over a sprawling city skyline all lit up at night."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "It's ___ ___ ___ ___ two, but I'd love ___ ___ ___ ___ ___ first.",
+          "cues": [
+            "difficult",
+            "infinitive",
+            "weigh/contrast",
+            "article",
+            "infinitive",
+            "discover",
+            "possessive",
+            "personal",
+            "home region"
+          ],
+          "answers": [
+            "hard",
+            "to",
+            "compare",
+            "the",
+            "to",
+            "explore",
+            "my",
+            "own",
+            "backyard"
+          ],
+          "full_sentence": "It's hard to compare the two, but I'd love to explore my own backyard first."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "There's so much ___ Vietnam I've ___ ___ see ___ my ___ ___, ___ ___ just ___ pictures ___ Instagram.",
+          "cues": [
+            "prep.",
+            "still not",
+            "infinitive",
+            "prep.",
+            "personal",
+            "in person",
+            "instead",
+            "conj.",
+            "liking on screen",
+            "prep."
+          ],
+          "answers": [
+            "of",
+            "yet",
+            "to",
+            "with",
+            "own",
+            "eyes",
+            "rather",
+            "than",
+            "double-tapping",
+            "on"
+          ],
+          "full_sentence": "There's so much of Vietnam I've yet to see with my own eyes, rather than just double-tapping pictures on Instagram."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "___ I've ___ that, I could ___ ___ ___ ___ ___.",
+          "cues": [
+            "after (conj.)",
+            "past participle",
+            "certainly",
+            "picture/imagine",
+            "reflexive",
+            "going (V-ing)",
+            "overseas"
+          ],
+          "answers": [
+            "Once",
+            "done",
+            "definitely",
+            "see",
+            "myself",
+            "traveling",
+            "abroad"
+          ],
+          "full_sentence": "Once I've done that, I could definitely see myself traveling abroad."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "I ___ ___ ___ ___ ___ Huế ___ Đà Nẵng, and the ___ ___ the Hải Vân Pass ___ ___.",
+          "cues": [
+            "rode (past)",
+            "article",
+            "historic/cultural",
+            "rail transport",
+            "prep.",
+            "prep.",
+            "scenery",
+            "prep.",
+            "past verb",
+            "stunning"
+          ],
+          "answers": [
+            "took",
+            "the",
+            "heritage",
+            "train",
+            "from",
+            "to",
+            "views",
+            "along",
+            "were",
+            "breathtaking"
+          ],
+          "full_sentence": "I took the heritage train from Huế to Đà Nẵng, and the views along the Hải Vân Pass were breathtaking."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "You've ___ ___ ___ ___ one side and this ___ ___ ___ ___ ___ ___ other.",
+          "cues": [
+            "auxiliary/verb",
+            "very tall",
+            "peaks",
+            "prep.",
+            "stunning",
+            "continuous section",
+            "prep.",
+            "seashore",
+            "prep.",
+            "article"
+          ],
+          "answers": [
+            "got",
+            "towering",
+            "mountains",
+            "on",
+            "gorgeous",
+            "stretch",
+            "of",
+            "coastline",
+            "on",
+            "the"
+          ],
+          "full_sentence": "You've got towering mountains on one side and this gorgeous stretch of coastline on the other."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "It was ___ ___ ___ ___ ___ most ___ ___ ___ I've ___.",
+          "cues": [
+            "unquestionably (1)",
+            "unquestionably (2)",
+            "number",
+            "prep.",
+            "article",
+            "picturesque",
+            "rail",
+            "journeys",
+            "past participle"
+          ],
+          "answers": [
+            "hands",
+            "down",
+            "one",
+            "of",
+            "the",
+            "scenic",
+            "train",
+            "rides",
+            "taken"
+          ],
+          "full_sentence": "It was hands down one of the most scenic train rides I've taken."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___ ___ ___ ___ ___ ___ ___ shots.",
+          "cues": [],
+          "answers": [
+            "My",
+            "camera",
+            "roll",
+            "is",
+            "full",
+            "of",
+            "landscape"
+          ],
+          "full_sentence": "My camera roll is full of landscape shots."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "It's just ___ ___ ___ ___ ___ ___ your ___ and ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "so",
+            "effortless",
+            "nowadays",
+            "to",
+            "pull",
+            "out",
+            "phone",
+            "snap",
+            "a",
+            "picture"
+          ],
+          "full_sentence": "It's just so effortless nowadays to pull out your phone and snap a picture."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "I ___ ___ ___ ___ ___ ___ ___ years ___.",
+          "cues": [],
+          "answers": [
+            "love",
+            "scrolling",
+            "back",
+            "through",
+            "them",
+            "months",
+            "or",
+            "later"
+          ],
+          "full_sentence": "I love scrolling back through them months or years later."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "It's ___ ___ ___ ___ ___, and ___ those ___ ___ always ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "like",
+            "keeping",
+            "a",
+            "visual",
+            "diary",
+            "reliving",
+            "little",
+            "moments",
+            "lifts",
+            "my",
+            "spirits"
+          ],
+          "full_sentence": "It's like keeping a visual diary, and reliving those little moments always lifts my spirits."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ ___ ___ ___ more ___, and I love ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Rural",
+            "scenery",
+            "feels",
+            "much",
+            "grounding",
+            "historic",
+            "buildings",
+            "made",
+            "from",
+            "materials",
+            "that",
+            "age",
+            "gracefully"
+          ],
+          "full_sentence": "Rural scenery feels much more grounding, and I love historic buildings made from materials that age gracefully."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___ ___, there's ___ ___ ___ ___ ___ ___ ___ a ___ ___ ___ ___ ___ ___ ___ night.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "something",
+            "incredibly",
+            "cinematic",
+            "about",
+            "looking",
+            "out",
+            "over",
+            "sprawling",
+            "city",
+            "skyline",
+            "all",
+            "lit",
+            "up",
+            "at"
+          ],
+          "full_sentence": "That said, there's something incredibly cinematic about looking out over a sprawling city skyline all lit up at night."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "It's ___ ___ ___ ___ ___, but ___ love ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "hard",
+            "to",
+            "compare",
+            "the",
+            "two",
+            "I'd",
+            "to",
+            "explore",
+            "my",
+            "own",
+            "backyard",
+            "first"
+          ],
+          "full_sentence": "It's hard to compare the two, but I'd love to explore my own backyard first."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "There's ___ ___ ___ Vietnam ___ ___ ___ ___ ___ ___ ___ ___, ___ ___ just ___ ___ ___ Instagram.",
+          "cues": [],
+          "answers": [
+            "so",
+            "much",
+            "of",
+            "I've",
+            "yet",
+            "to",
+            "see",
+            "with",
+            "my",
+            "own",
+            "eyes",
+            "rather",
+            "than",
+            "double-tapping",
+            "pictures",
+            "on"
+          ],
+          "full_sentence": "There's so much of Vietnam I've yet to see with my own eyes, rather than just double-tapping pictures on Instagram."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ ___ ___ ___, I ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Once",
+            "I've",
+            "done",
+            "that",
+            "could",
+            "definitely",
+            "see",
+            "myself",
+            "traveling",
+            "abroad"
+          ],
+          "full_sentence": "Once I've done that, I could definitely see myself traveling abroad."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "I ___ ___ ___ ___ ___ Huế ___ Đà Nẵng, and ___ ___ ___ ___ Hải Vân Pass ___ ___.",
+          "cues": [],
+          "answers": [
+            "took",
+            "the",
+            "heritage",
+            "train",
+            "from",
+            "to",
+            "the",
+            "views",
+            "along",
+            "the",
+            "were",
+            "breathtaking"
+          ],
+          "full_sentence": "I took the heritage train from Huế to Đà Nẵng, and the views along the Hải Vân Pass were breathtaking."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "___ ___ ___ ___ ___ ___ ___ and this ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "You've",
+            "got",
+            "towering",
+            "mountains",
+            "on",
+            "one",
+            "side",
+            "gorgeous",
+            "stretch",
+            "of",
+            "coastline",
+            "on",
+            "the",
+            "other"
+          ],
+          "full_sentence": "You've got towering mountains on one side and this gorgeous stretch of coastline on the other."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "It was ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "hands",
+            "down",
+            "one",
+            "of",
+            "the",
+            "most",
+            "scenic",
+            "train",
+            "rides",
+            "I've",
+            "taken"
+          ],
+          "full_sentence": "It was hands down one of the most scenic train rides I've taken."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "scroll back through [noun] + lift my spirits",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Old text threads with friends",
+              "prompt": "Say rereading funny group chats from college always puts you in a better mood.",
+              "answer": "I love scrolling back through old group chats from college, because those inside jokes always lift my spirits."
+            },
+            {
+              "label": "B",
+              "context": "Saved music playlists",
+              "prompt": "Say going through playlists you made years ago brightens a dull week.",
+              "answer": "Scrolling back through playlists I put together years ago never fails to lift my spirits on a dull week."
+            },
+            {
+              "label": "C",
+              "context": "Old travel notes",
+              "prompt": "Say reading quick notes from past trips always cheers you up.",
+              "answer": "Sometimes I'll scroll back through old notes from past trips, and just remembering the food we ate lifts my spirits."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "it's like keeping a [noun], and reliving [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Seasonal playlists",
+              "prompt": "Say making a playlist each season works like an audio diary.",
+              "answer": "Making a playlist every season is like keeping an audio diary, and reliving those months through music is surprisingly vivid."
+            },
+            {
+              "label": "B",
+              "context": "A recipe notebook",
+              "prompt": "Say jotting down dishes you cooked is like a food log that brings back memories.",
+              "answer": "Writing down recipes with little margin notes is like keeping a kitchen diary, and reliving those dinners always feels warm."
+            },
+            {
+              "label": "C",
+              "context": "Collecting ticket stubs",
+              "prompt": "Say saving concert and museum tickets lets you revisit past outings.",
+              "answer": "Saving museum tickets in a box is like keeping a paper diary, and reliving those afternoons takes me right back."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "feel much more grounding + age gracefully",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Solid wood furniture",
+              "prompt": "Say natural wood feels calmer than plastic and looks better over time.",
+              "answer": "Solid wood furniture feels much more grounding than glossy plastic, and it's made from a material that ages gracefully."
+            },
+            {
+              "label": "B",
+              "context": "Leather bags or notebooks",
+              "prompt": "Say simple leather goods feel steady and look better with wear.",
+              "answer": "Using a simple leather notebook feels much more grounding than typing everything, and I love things that age gracefully."
+            },
+            {
+              "label": "C",
+              "context": "Old neighborhood cafes",
+              "prompt": "Say quiet, older cafes feel calmer than trendy spots because they wear their age well.",
+              "answer": "Older neighborhood cafes feel much more grounding than trendy minimalist chains, especially the ones that age gracefully."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "That said, there's something incredibly [adj] about [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Early morning airports",
+              "prompt": "Admit early flights are tiring, then say quiet airports at dawn feel atmospheric.",
+              "answer": "I hate waking up at four for a flight. That said, there's something incredibly peaceful about sitting by an airport gate before sunrise."
+            },
+            {
+              "label": "B",
+              "context": "Walking in light rain",
+              "prompt": "Admit rain is inconvenient, then say walking under streetlights in the rain feels movie-like.",
+              "answer": "Rain usually ruins my commute. That said, there's something incredibly cinematic about walking down a quiet street after a late-night storm."
+            },
+            {
+              "label": "C",
+              "context": "Working in a library",
+              "prompt": "Say you usually work at home, then add that a quiet library feels inspiring.",
+              "answer": "I get most of my work done at home. That said, there's something incredibly motivating about reading in a packed, silent library."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "explore my own backyard first",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Local food spots",
+              "prompt": "Say you want to try regional dishes in your own city before chasing hyped restaurants abroad.",
+              "answer": "Before I start planning food trips abroad, I'd really like to explore my own backyard first and try more local neighborhood spots."
+            },
+            {
+              "label": "B",
+              "context": "Weekend road trips",
+              "prompt": "Say you want to visit nearby provinces before booking long-haul flights.",
+              "answer": "Long-haul trips sound great, but I'd rather explore my own backyard first and take a few weekend drives to nearby provinces."
+            },
+            {
+              "label": "C",
+              "context": "Local museums and galleries",
+              "prompt": "Say people often overlook museums in their own city.",
+              "answer": "It's funny how we fly halfway across the world for museums, so I'm trying to explore my own backyard first this year."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "there's so much of [noun] I've yet to [verb], rather than just [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Classic cinema",
+              "prompt": "Say you haven't watched many older films in full instead of only seeing clips online.",
+              "answer": "There's so much of classic cinema I've yet to watch properly, rather than just seeing thirty-second edits online."
+            },
+            {
+              "label": "B",
+              "context": "Home cooking",
+              "prompt": "Say you want to actually cook Vietnamese dishes instead of only bookmarking recipes.",
+              "answer": "There's so much of Vietnamese home cooking I've yet to try making myself, rather than just saving recipe reels."
+            },
+            {
+              "label": "C",
+              "context": "Local history",
+              "prompt": "Say you want to visit historic sites instead of only reading summaries.",
+              "answer": "There's so much of my city's history I've yet to see up close, rather than just skimming articles about it."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "Once I've [past participle], I could definitely see myself [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Finishing an exam",
+              "prompt": "Say after passing your test, you can imagine taking a slow month off to travel.",
+              "answer": "Once I've wrapped up this exam, I could definitely see myself taking a slow trip along the coast."
+            },
+            {
+              "label": "B",
+              "context": "Paying off a goal / saving up",
+              "prompt": "Say after building a solid savings buffer, you can picture freelancing full-time.",
+              "answer": "Once I've built up a comfortable savings cushion, I could definitely see myself working independently."
+            },
+            {
+              "label": "C",
+              "context": "Learning a language",
+              "prompt": "Say after getting comfortable in Japanese, you can picture living there for a few months.",
+              "answer": "Once I've gotten conversational in Japanese, I could definitely see myself spending a few months in Kyoto."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "You've got [X] on one side and [Y] on the other",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A favorite street in Hanoi",
+              "prompt": "Describe a street with old trees and cafes on one side and a quiet lake on the other.",
+              "answer": "I love walking down that street because you've got leafy old cafes on one side and the lake right there on the other."
+            },
+            {
+              "label": "B",
+              "context": "A seaside town",
+              "prompt": "Describe a coastal road with fishing boats on one side and steep cliffs on the other.",
+              "answer": "The drive into town is unreal: you've got colorful fishing boats on one side and steep rocky cliffs on the other."
+            },
+            {
+              "label": "C",
+              "context": "A busy night market",
+              "prompt": "Describe a market lane with sizzling street food on one side and craft stalls on the other.",
+              "answer": "It's sensory overload in the best way: you've got sizzling street-food carts on one side and handmade craft stalls on the other."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "hands down one of the most [adj] [plural noun] I've [past participle]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A documentary",
+              "prompt": "Say a nature documentary was easily one of the most absorbing films you've watched.",
+              "answer": "That ocean documentary was hands down one of the most absorbing films I've watched all year."
+            },
+            {
+              "label": "B",
+              "context": "A meal while traveling",
+              "prompt": "Say a simple bowl of noodles in Hue was easily one of the best meals you've had.",
+              "answer": "That tiny noodle stall in Hue served hands down one of the most memorable meals I've had."
+            },
+            {
+              "label": "C",
+              "context": "A live concert",
+              "prompt": "Say an acoustic show was easily one of the most moving performances you've seen.",
+              "answer": "That acoustic set was hands down one of the most moving live performances I've been to."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "It's just so effortless nowadays for pulling out your phone and snap a picture.",
+          "corrected": "It's just so effortless nowadays to pull out your phone and snap a picture.",
+          "focus": "effortless to + base V (not 'for + V-ing'), parallel with 'snap'"
+        },
+        {
+          "id": "e2",
+          "flawed": "I love scrolling back in them months or years later.",
+          "corrected": "I love scrolling back through them months or years later.",
+          "focus": "scroll back through (not 'in')"
+        },
+        {
+          "id": "e3",
+          "flawed": "Reliving those little moments always lift my spirit.",
+          "corrected": "Reliving those little moments always lifts my spirits.",
+          "focus": "gerund subject 'reliving' takes singular 'lifts'; idiom is plural 'my spirits'"
+        },
+        {
+          "id": "e4",
+          "flawed": "I love historic buildings made by materials that ages gracefully.",
+          "corrected": "I love historic buildings made from materials that age gracefully.",
+          "focus": "made from + material (not 'by'); plural 'materials' takes 'age'"
+        },
+        {
+          "id": "e5",
+          "flawed": "There's something incredibly cinematic about look out to a sprawling city skyline.",
+          "corrected": "There's something incredibly cinematic about looking out over a sprawling city skyline.",
+          "focus": "about + V-ing; look out over (not 'out to')"
+        },
+        {
+          "id": "e6",
+          "flawed": "The sprawling city skyline was all lighting up in night.",
+          "corrected": "The sprawling city skyline was all lit up at night.",
+          "focus": "passive/participial 'all lit up' (not 'lighting up'); at night (not 'in night')"
+        },
+        {
+          "id": "e7",
+          "flawed": "There's so much of Vietnam I've yet seeing by my own eyes.",
+          "corrected": "There's so much of Vietnam I've yet to see with my own eyes.",
+          "focus": "have yet to + base V; with my own eyes (not 'by')"
+        },
+        {
+          "id": "e8",
+          "flawed": "I want to see it in person, rather than just to double-tap pictures in Instagram.",
+          "corrected": "I want to see it in person, rather than just double-tapping pictures on Instagram.",
+          "focus": "rather than + V-ing (or bare infinitive, not 'to'); on Instagram (not 'in')"
+        },
+        {
+          "id": "e9",
+          "flawed": "Once I'll do that, I could definitely see myself to travel abroad.",
+          "corrected": "Once I've done that, I could definitely see myself traveling abroad.",
+          "focus": "Once + present perfect (no 'will' in time clause); see myself + V-ing"
+        },
+        {
+          "id": "e10",
+          "flawed": "The views along the Hải Vân Pass was breathtaking.",
+          "corrected": "The views along the Hải Vân Pass were breathtaking.",
+          "focus": "plural subject 'views' takes plural verb 'were'"
+        },
+        {
+          "id": "e11",
+          "flawed": "You've got towering mountains in one side and a gorgeous stretch of coastlines in the other.",
+          "corrected": "You've got towering mountains on one side and a gorgeous stretch of coastline on the other.",
+          "focus": "on one side ... on the other (not 'in'); uncountable 'coastline'"
+        },
+        {
+          "id": "e12",
+          "flawed": "It was hand down one of the most scenic train ride I've taken.",
+          "corrected": "It was hands down one of the most scenic train rides I've taken.",
+          "focus": "hands down (plural 'hands'); one of the most + plural noun 'rides'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "camera roll",
+            "full of",
+            "landscape shots"
+          ],
+          "answer": "My camera roll is full of landscape shots."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "so effortless nowadays",
+            "pull out your phone",
+            "snap a picture"
+          ],
+          "answer": "It's just so effortless nowadays to pull out your phone and snap a picture."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "love",
+            "scrolling back through",
+            "months or years later"
+          ],
+          "answer": "I love scrolling back through them months or years later."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "like keeping a visual diary",
+            "reliving those little moments",
+            "lifts my spirits"
+          ],
+          "answer": "It's like keeping a visual diary, and reliving those little moments always lifts my spirits."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "rural scenery",
+            "much more grounding",
+            "historic buildings",
+            "made from materials",
+            "age gracefully"
+          ],
+          "answer": "Rural scenery feels much more grounding, and I love historic buildings made from materials that age gracefully."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "That said",
+            "incredibly cinematic",
+            "looking out over",
+            "sprawling city skyline",
+            "all lit up at night"
+          ],
+          "answer": "That said, there's something incredibly cinematic about looking out over a sprawling city skyline all lit up at night."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "hard to compare the two",
+            "I'd love to",
+            "explore my own backyard first"
+          ],
+          "answer": "It's hard to compare the two, but I'd love to explore my own backyard first."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "so much of Vietnam",
+            "yet to see",
+            "with my own eyes",
+            "rather than just",
+            "double-tapping pictures on Instagram"
+          ],
+          "answer": "There's so much of Vietnam I've yet to see with my own eyes, rather than just double-tapping pictures on Instagram."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "Once I've done that",
+            "definitely",
+            "see myself",
+            "traveling abroad"
+          ],
+          "answer": "Once I've done that, I could definitely see myself traveling abroad."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "heritage train",
+            "Huế to Đà Nẵng",
+            "views along the Hải Vân Pass",
+            "breathtaking"
+          ],
+          "answer": "I took the heritage train from Huế to Đà Nẵng, and the views along the Hải Vân Pass were breathtaking."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "You've got",
+            "towering mountains",
+            "on one side",
+            "gorgeous stretch of coastline",
+            "on the other"
+          ],
+          "answer": "You've got towering mountains on one side and this gorgeous stretch of coastline on the other."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "hands down",
+            "one of the most scenic",
+            "train rides I've taken"
+          ],
+          "answer": "It was hands down one of the most scenic train rides I've taken."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you like taking pictures of different views?",
+          "target_phrases": [
+            "camera roll",
+            "full of landscape shots",
+            "pull out your phone",
+            "snap a picture",
+            "scrolling back through",
+            "keeping a visual diary",
+            "reliving those little moments",
+            "lifts my spirits"
+          ],
+          "model_answer": "Absolutely. My camera roll is full of landscape shots. It's just so effortless nowadays to pull out your phone and snap a picture. I love scrolling back through them months or years later. It's like keeping a visual diary, and reliving those little moments always lifts my spirits.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you prefer views in urban areas or rural areas?",
+          "target_phrases": [
+            "for different reasons",
+            "feels much more grounding",
+            "historic buildings",
+            "age gracefully",
+            "That said",
+            "incredibly cinematic",
+            "looking out over",
+            "sprawling city skyline",
+            "all lit up at night"
+          ],
+          "model_answer": "I appreciate both, but for different reasons. Rural scenery feels much more grounding, and I love historic buildings made from materials that age gracefully. That said, there's something incredibly cinematic about looking out over a sprawling city skyline all lit up at night.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you prefer views in your own country or in other countries?",
+          "target_phrases": [
+            "hard to compare the two",
+            "explore my own backyard",
+            "yet to see",
+            "with my own eyes",
+            "rather than just",
+            "double-tapping pictures",
+            "Once I've done that",
+            "see myself traveling abroad"
+          ],
+          "model_answer": "It's hard to compare the two, but I'd love to explore my own backyard first. There's so much of Vietnam I've yet to see with my own eyes, rather than just double-tapping pictures on Instagram. Once I've done that, I could definitely see myself traveling abroad.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Have you seen an unforgettable and beautiful view or scenery?",
+          "target_phrases": [
+            "heritage train",
+            "views along the Hải Vân Pass",
+            "breathtaking",
+            "towering mountains",
+            "on one side ... on the other",
+            "gorgeous stretch of coastline",
+            "hands down",
+            "one of the most scenic train rides"
+          ],
+          "model_answer": "Absolutely. I took the heritage train from Huế to Đà Nẵng, and the views along the Hải Vân Pass were breathtaking. You've got towering mountains on one side and this gorgeous stretch of coastline on the other. It was hands down one of the most scenic train rides I've taken.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

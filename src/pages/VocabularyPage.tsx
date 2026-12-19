@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Bookmark, ExternalLink, Save, Search } from 'lucide-react';
+import { Bookmark, ExternalLink, Save, Search, X } from 'lucide-react';
 import {
   loadCompleteContextIndex,
   loadLexicalContrast,
@@ -7,7 +7,7 @@ import {
   loadSenseDistinctions,
   loadTransferableCore,
 } from '../data/curriculumLoader';
-import { MASTERY_LABELS, type MasteryStage } from '../data/learnerDb';
+import { MASTERY_LABELS } from '../data/learnerDb';
 import { useLearner } from '../context/LearnerContext';
 import type {
   CompleteContextGroup,
@@ -21,6 +21,7 @@ import type {
 import { SentenceEditor } from '../components/exercises/SentenceEditor';
 import { CleanSelect } from '../components/CleanSelect';
 import { SpeakButton } from '../components/SpeakButton';
+import { NoteEditor } from '../components/NoteEditor';
 
 type VocabTab = 'all' | 'core' | 'contrast' | 'senses' | 'nouns';
 
@@ -30,7 +31,7 @@ interface VocabularyPageProps {
 }
 
 export function VocabularyPage({ topics, onOpenUnit }: VocabularyPageProps) {
-  const { snapshot, markMastery, toggleSaved, isSaved, upsertNote, showToast } = useLearner();
+  const { snapshot, toggleSaved, isSaved, upsertNote, showToast } = useLearner();
   const [tab, setTab] = useState<VocabTab>('all');
   const [query, setQuery] = useState('');
   const [topicFilter, setTopicFilter] = useState('ALL');
@@ -262,30 +263,51 @@ export function VocabularyPage({ topics, onOpenUnit }: VocabularyPageProps) {
                 const rec = snapshot.mastery[occ.id];
                 const saved = isSaved('vocabulary', occ.id);
                 return (
-                  <div className="card stack-md">
+                  <div className="card surface-writing stack-md">
                     <div className="row-between">
                       <span className="eyebrow">Vocabulary / {occ.topic}</span>
-                      <button
-                        type="button"
-                        className="ghost"
-                        style={{ padding: 5 }}
-                        onClick={() =>
-                          toggleSaved({
-                            type: 'vocabulary',
-                            id: occ.id,
-                            title: occ.target,
-                            subtitle: occ.meaning,
-                            topicId: tid,
-                            unitId: occ.unit_id,
-                          })
-                        }
-                      >
-                        <Bookmark size={16} fill={saved ? 'currentColor' : 'none'} />
-                      </button>
+                      <div className="row" style={{ gap: 4 }}>
+                        <SpeakButton text={occ.target} title="Listen to pronunciation" />
+                        <button
+                          type="button"
+                          className="ghost"
+                          style={{ padding: 5 }}
+                          onClick={() =>
+                            toggleSaved({
+                              type: 'vocabulary',
+                              id: occ.id,
+                              title: occ.target,
+                              subtitle: occ.meaning,
+                              topicId: tid,
+                              unitId: occ.unit_id,
+                            })
+                          }
+                          title="Save to Collection"
+                        >
+                          <Bookmark size={16} fill={saved ? 'currentColor' : 'none'} />
+                        </button>
+                        <button
+                          type="button"
+                          className="ghost"
+                          style={{ padding: 5 }}
+                          onClick={() => setSelectedContext(null)}
+                          title="Close card"
+                          aria-label="Close card"
+                        >
+                          <X size={16} />
+                        </button>
+                      </div>
                     </div>
 
                     <div>
-                      <h2 style={{ fontSize: 22 }}>{occ.target}</h2>
+                      <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                        <h2 style={{ fontSize: 22 }}>{occ.target}</h2>
+                        {rec && (
+                          <span className={`mastery-dot stage-${rec.stage}`} title={MASTERY_LABELS[rec.stage].title}>
+                            0{rec.stage}
+                          </span>
+                        )}
+                      </div>
                       <div className="muted" style={{ fontSize: 13, marginTop: 3 }}>
                         {occ.register_normalized || occ.register}
                       </div>
@@ -299,10 +321,11 @@ export function VocabularyPage({ topics, onOpenUnit }: VocabularyPageProps) {
                     <div>
                       <div className="eyebrow">Contextual example</div>
                       <div
-                        className="card-flat"
-                        style={{ marginTop: 5, background: 'var(--ivory)', fontSize: 14.5 }}
+                        className="card-flat row-between"
+                        style={{ marginTop: 5, background: 'var(--ivory)', fontSize: 14.5, gap: 8 }}
                       >
-                        {occ.example}
+                        <span>{occ.example}</span>
+                        <SpeakButton text={occ.example} title="Listen to example" />
                       </div>
                     </div>
 
@@ -314,36 +337,6 @@ export function VocabularyPage({ topics, onOpenUnit }: VocabularyPageProps) {
                         </p>
                       </div>
                     )}
-
-                    {/* 5-Stage Mastery Control */}
-                    <div>
-                      <div className="eyebrow" style={{ marginBottom: 6 }}>
-                        Mastery stage (this context only)
-                      </div>
-                      <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
-                        {([1, 2, 3, 4, 5] as MasteryStage[]).map((st) => (
-                          <button
-                            key={st}
-                            type="button"
-                            className={rec?.stage === st ? 'primary' : ''}
-                            style={{ padding: '5px 10px', fontSize: 12 }}
-                            title={MASTERY_LABELS[st].desc}
-                            onClick={() =>
-                              markMastery({
-                                contextId: occ.id,
-                                topicId: tid,
-                                unitId: occ.unit_id,
-                                target: occ.target,
-                                meaning: occ.meaning,
-                                exactStage: st,
-                              })
-                            }
-                          >
-                            0{st} {MASTERY_LABELS[st].title.split(' ')[0]}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
 
                     {/* Cross-topic occurrences */}
                     <div>
@@ -371,14 +364,13 @@ export function VocabularyPage({ topics, onOpenUnit }: VocabularyPageProps) {
                     {/* Personal Notes */}
                     <div className="stack-sm">
                       <div className="eyebrow">My notes</div>
-                      <textarea
+                      <NoteEditor
                         rows={3}
                         value={noteDraft}
-                        onChange={(e) => setNoteDraft(e.target.value)}
+                        onChange={setNoteDraft}
                         placeholder="Add your own example or observation..."
-                        style={{ width: '100%', fontSize: 13.5 }}
                       />
-                      <button type="button" onClick={handleSaveNote} style={{ justifySelf: 'start' }}>
+                      <button type="button" onClick={handleSaveNote} style={{ justifySelf: 'end' }}>
                         <Save size={14} />
                         Save note
                       </button>

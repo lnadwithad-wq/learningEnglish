@@ -1,0 +1,1891 @@
+{
+  "card_id": "sp2_card18_foreign_country_usa",
+  "card_number": 18,
+  "part": "Speaking Part 2",
+  "category": "Places",
+  "prompt": "Describe a foreign country where you would like to stay or work for a short period",
+  "subject": "The United States",
+  "cue_points": [
+    "Which country you would choose",
+    "What you would like to do there",
+    "What attracts you to its culture and geography",
+    "And explain why you want to live or work there temporarily"
+  ],
+  "source_question_bank_id": "C023",
+  "word_count": 295,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 23,
+    "core_sentences": 11,
+    "gap_fill_items_total": 33,
+    "pass1_total_blanks": 51,
+    "pass2_total_blanks": 100,
+    "pass3_total_blanks": 185,
+    "reconstruction_items": 11,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Career Goals and English Immersion",
+      "summary": "Explain why the United States ranks first for you, linking it to your career in English education and native-level fluency.",
+      "sentence_ids": [
+        "S1",
+        "S2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural English phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p1_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "at the top of my list",
+              "meaning": "ranked as the very first priority or choice"
+            },
+            {
+              "id": "p1_m2",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "come down to",
+              "meaning": "to depend ultimately on one decisive factor"
+            },
+            {
+              "id": "p1_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "build a career in",
+              "meaning": "to develop long-term professional work within a field"
+            },
+            {
+              "id": "p1_m4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "ultimate dream",
+              "meaning": "a person's highest and most cherished long-term ambition"
+            },
+            {
+              "id": "p1_m5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "authentic accent",
+              "meaning": "a genuine, natural-sounding way of pronouncing a language"
+            },
+            {
+              "id": "p1_m6",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "pass for",
+              "meaning": "to be mistaken for or accepted as someone else"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words (prepositions, articles, pronouns, auxiliaries, and verb forms) to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p1_g1_1",
+              "sentence_id": "S1",
+              "prompt": "There are a bunch ___ reasons why the US is ___ the top ___ my list, but the biggest one comes ___ ___ my career goals and my love ___ the English language.",
+              "cues": [],
+              "answers": [
+                "of",
+                "at",
+                "of",
+                "down",
+                "to",
+                "for"
+              ],
+              "full_sentence": "There are a bunch of reasons why the US is at the top of my list, but the biggest one comes down to my career goals and my love for the English language."
+            },
+            {
+              "id": "p1_g1_2",
+              "sentence_id": "S2",
+              "prompt": "___ I'm planning to build a career ___ English education, my ultimate dream is ___ develop ___ authentic American accent and get so natural ___ the language that I could easily pass ___ a native speaker.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "in",
+                "to",
+                "an",
+                "with",
+                "for"
+              ],
+              "full_sentence": "Since I'm planning to build a career in English education, my ultimate dream is to develop an authentic American accent and get so natural with the language that I could easily pass for a native speaker."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammatical clues to rebuild the key collocations, phrases, and grammar forms.",
+          "items": [
+            {
+              "id": "p1_g2_1",
+              "sentence_id": "S1",
+              "prompt": "There are a ___ of ___ why the US is at the ___ of my ___, but the biggest one ___ ___ ___ my ___ ___ and my love for the English language.",
+              "cues": [
+                "noun: informal group",
+                "plural noun: explanations",
+                "noun: highest spot",
+                "noun: ranked options",
+                "verb: boils (phrasal)",
+                "adv: lower",
+                "prep: ending at",
+                "noun: profession",
+                "plural noun: targets / aims"
+              ],
+              "answers": [
+                "bunch",
+                "reasons",
+                "top",
+                "list",
+                "comes",
+                "down",
+                "to",
+                "career",
+                "goals"
+              ],
+              "full_sentence": "There are a bunch of reasons why the US is at the top of my list, but the biggest one comes down to my career goals and my love for the English language."
+            },
+            {
+              "id": "p1_g2_2",
+              "sentence_id": "S2",
+              "prompt": "Since I'm planning to ___ a ___ in English ___, my ___ ___ is to ___ an ___ American ___ and get so natural with the language that I could easily ___ ___ a ___ ___.",
+              "cues": [
+                "verb: construct / establish",
+                "noun: lifelong profession",
+                "noun: teaching field",
+                "adj: highest / final",
+                "noun: aspiration",
+                "verb: cultivate / form",
+                "adj: genuine / real",
+                "noun: spoken tone / way of talking",
+                "verb: be accepted as",
+                "prep: in place of",
+                "adj: born in a country",
+                "noun: person who talks"
+              ],
+              "answers": [
+                "build",
+                "career",
+                "education",
+                "ultimate",
+                "dream",
+                "develop",
+                "authentic",
+                "accent",
+                "pass",
+                "for",
+                "native",
+                "speaker"
+              ],
+              "full_sentence": "Since I'm planning to build a career in English education, my ultimate dream is to develop an authentic American accent and get so natural with the language that I could easily pass for a native speaker."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory without cues, focusing on exact phrasing, word forms, and natural spoken flow.",
+          "items": [
+            {
+              "id": "p1_g3_1",
+              "sentence_id": "S1",
+              "prompt": "There are a ___ ___ ___ ___ the US is ___ ___ ___ ___ ___ ___, but the ___ ___ ___ ___ ___ my ___ ___ and my ___ ___ the English language.",
+              "cues": [],
+              "answers": [
+                "bunch",
+                "of",
+                "reasons",
+                "why",
+                "at",
+                "the",
+                "top",
+                "of",
+                "my",
+                "list",
+                "biggest",
+                "one",
+                "comes",
+                "down",
+                "to",
+                "career",
+                "goals",
+                "love",
+                "for"
+              ],
+              "full_sentence": "There are a bunch of reasons why the US is at the top of my list, but the biggest one comes down to my career goals and my love for the English language."
+            },
+            {
+              "id": "p1_g3_2",
+              "sentence_id": "S2",
+              "prompt": "___ I'm ___ to ___ a ___ ___ English ___, my ___ ___ is to ___ an ___ American ___ and ___ ___ ___ ___ the language that I could ___ ___ ___ a ___ ___.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "planning",
+                "build",
+                "career",
+                "in",
+                "education",
+                "ultimate",
+                "dream",
+                "develop",
+                "authentic",
+                "accent",
+                "get",
+                "so",
+                "natural",
+                "with",
+                "easily",
+                "pass",
+                "for",
+                "native",
+                "speaker"
+              ],
+              "full_sentence": "Since I'm planning to build a career in English education, my ultimate dream is to develop an authentic American accent and get so natural with the language that I could easily pass for a native speaker."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the full spoken sentence using only the ordered content cues.",
+          "items": [
+            {
+              "id": "p1_rc_1",
+              "sentence_id": "S1",
+              "cues": [
+                "bunch of reasons",
+                "US / top of my list",
+                "comes down to",
+                "career goals / love for English"
+              ],
+              "answer": "There are a bunch of reasons why the US is at the top of my list, but the biggest one comes down to my career goals and my love for the English language."
+            },
+            {
+              "id": "p1_rc_2",
+              "sentence_id": "S2",
+              "cues": [
+                "build a career / English education",
+                "ultimate dream",
+                "authentic American accent",
+                "pass for a native speaker"
+              ],
+              "answer": "Since I'm planning to build a career in English education, my ultimate dream is to develop an authentic American accent and get so natural with the language that I could easily pass for a native speaker."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Real-Life Language Acquisition",
+      "summary": "Contrast textbook study with daily immersion to absorb slang, idioms, rhythm, and intonation naturally.",
+      "sentence_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural English phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p2_m1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "nothing beats",
+              "meaning": "no alternative is better or more effective than this"
+            },
+            {
+              "id": "p2_m2",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "soak up",
+              "meaning": "to absorb information or skills naturally and eagerly"
+            },
+            {
+              "id": "p2_m3",
+              "round": 1,
+              "type": "vocabulary",
+              "phrase": "casual slang",
+              "meaning": "informal everyday expressions used in relaxed speech"
+            },
+            {
+              "id": "p2_m4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "rhythm and intonation",
+              "meaning": "the musical timing and pitch patterns of natural speech"
+            },
+            {
+              "id": "p2_m5",
+              "round": 2,
+              "type": "participle",
+              "phrase": "immersed in",
+              "meaning": "deeply surrounded by and involved in an environment"
+            },
+            {
+              "id": "p2_m6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "way closer to my goal",
+              "meaning": "much nearer to achieving what I am aiming for"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words (prepositions, articles, pronouns, auxiliaries, and verb forms) to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p2_g1_1",
+              "sentence_id": "S3",
+              "prompt": "You can study grammar, vocabulary, and pronunciation ___ textbooks ___ years, ___ nothing beats actually living ___ the country.",
+              "cues": [],
+              "answers": [
+                "from",
+                "for",
+                "but",
+                "in"
+              ],
+              "full_sentence": "You can study grammar, vocabulary, and pronunciation from textbooks for years, but nothing beats actually living in the country."
+            },
+            {
+              "id": "p2_g1_2",
+              "sentence_id": "S4",
+              "prompt": "___ surrounded ___ native speakers every day lets you soak ___ how people actually talk ___ real life, ___ their casual slang and idioms ___ their natural rhythm and intonation.",
+              "cues": [],
+              "answers": [
+                "Being",
+                "by",
+                "up",
+                "in",
+                "from",
+                "to"
+              ],
+              "full_sentence": "Being surrounded by native speakers every day lets you soak up how people actually talk in real life, from their casual slang and idioms to their natural rhythm and intonation."
+            },
+            {
+              "id": "p2_g1_3",
+              "sentence_id": "S5",
+              "prompt": "___ a few months immersed ___ that environment ___ get me way closer ___ my goal.",
+              "cues": [],
+              "answers": [
+                "Spending",
+                "in",
+                "would",
+                "to"
+              ],
+              "full_sentence": "Spending a few months immersed in that environment would get me way closer to my goal."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammatical clues to rebuild the key collocations, phrases, and grammar forms.",
+          "items": [
+            {
+              "id": "p2_g2_1",
+              "sentence_id": "S3",
+              "prompt": "You can study ___, ___, and ___ from ___ for years, but ___ ___ ___ living in the ___.",
+              "cues": [
+                "noun: sentence rules",
+                "noun: stock of words",
+                "noun: how sounds are said",
+                "plural noun: course books",
+                "pron: zero things",
+                "verb: outperforms / tops",
+                "adv: genuinely / really",
+                "noun: nation"
+              ],
+              "answers": [
+                "grammar",
+                "vocabulary",
+                "pronunciation",
+                "textbooks",
+                "nothing",
+                "beats",
+                "actually",
+                "country"
+              ],
+              "full_sentence": "You can study grammar, vocabulary, and pronunciation from textbooks for years, but nothing beats actually living in the country."
+            },
+            {
+              "id": "p2_g2_2",
+              "sentence_id": "S4",
+              "prompt": "Being ___ by ___ ___ every day lets you ___ ___ how people actually talk in real life, from their ___ ___ and ___ to their ___ ___ and ___.",
+              "cues": [
+                "participle: encircled / enclosed",
+                "adj: local / first-language",
+                "plural noun: talkers",
+                "verb: absorb (phrasal)",
+                "adv: completely",
+                "adj: informal / relaxed",
+                "noun: street expressions",
+                "plural noun: figurative phrases",
+                "adj: effortless / genuine",
+                "noun: speech beat / timing",
+                "noun: rise and fall of pitch"
+              ],
+              "answers": [
+                "surrounded",
+                "native",
+                "speakers",
+                "soak",
+                "up",
+                "casual",
+                "slang",
+                "idioms",
+                "natural",
+                "rhythm",
+                "intonation"
+              ],
+              "full_sentence": "Being surrounded by native speakers every day lets you soak up how people actually talk in real life, from their casual slang and idioms to their natural rhythm and intonation."
+            },
+            {
+              "id": "p2_g2_3",
+              "sentence_id": "S5",
+              "prompt": "___ a few ___ ___ in that ___ would ___ me ___ ___ to my ___.",
+              "cues": [
+                "gerund: passing time",
+                "plural noun: 30-day periods",
+                "participle: deeply surrounded",
+                "noun: setting / surroundings",
+                "verb: bring / move",
+                "adv: far / much (casual)",
+                "comparative: nearer",
+                "noun: aim / target"
+              ],
+              "answers": [
+                "Spending",
+                "months",
+                "immersed",
+                "environment",
+                "get",
+                "way",
+                "closer",
+                "goal"
+              ],
+              "full_sentence": "Spending a few months immersed in that environment would get me way closer to my goal."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory without cues, focusing on exact phrasing, word forms, and natural spoken flow.",
+          "items": [
+            {
+              "id": "p2_g3_1",
+              "sentence_id": "S3",
+              "prompt": "You can ___ ___, ___, and ___ ___ ___ ___ ___, ___ ___ ___ ___ ___ ___ the ___.",
+              "cues": [],
+              "answers": [
+                "study",
+                "grammar",
+                "vocabulary",
+                "pronunciation",
+                "from",
+                "textbooks",
+                "for",
+                "years",
+                "but",
+                "nothing",
+                "beats",
+                "actually",
+                "living",
+                "in",
+                "country"
+              ],
+              "full_sentence": "You can study grammar, vocabulary, and pronunciation from textbooks for years, but nothing beats actually living in the country."
+            },
+            {
+              "id": "p2_g3_2",
+              "sentence_id": "S4",
+              "prompt": "___ ___ ___ ___ ___ every day ___ you ___ ___ ___ people ___ ___ in ___ ___, ___ their ___ ___ and ___ to their ___ ___ and ___.",
+              "cues": [],
+              "answers": [
+                "Being",
+                "surrounded",
+                "by",
+                "native",
+                "speakers",
+                "lets",
+                "soak",
+                "up",
+                "how",
+                "actually",
+                "talk",
+                "real",
+                "life",
+                "from",
+                "casual",
+                "slang",
+                "idioms",
+                "natural",
+                "rhythm",
+                "intonation"
+              ],
+              "full_sentence": "Being surrounded by native speakers every day lets you soak up how people actually talk in real life, from their casual slang and idioms to their natural rhythm and intonation."
+            },
+            {
+              "id": "p2_g3_3",
+              "sentence_id": "S5",
+              "prompt": "___ a ___ ___ ___ ___ that ___ ___ ___ me ___ ___ ___ my ___.",
+              "cues": [],
+              "answers": [
+                "Spending",
+                "few",
+                "months",
+                "immersed",
+                "in",
+                "environment",
+                "would",
+                "get",
+                "way",
+                "closer",
+                "to",
+                "goal"
+              ],
+              "full_sentence": "Spending a few months immersed in that environment would get me way closer to my goal."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the full spoken sentence using only the ordered content cues.",
+          "items": [
+            {
+              "id": "p2_rc_1",
+              "sentence_id": "S3",
+              "cues": [
+                "study grammar / vocab / pronunciation",
+                "textbooks for years",
+                "nothing beats",
+                "actually living in the country"
+              ],
+              "answer": "You can study grammar, vocabulary, and pronunciation from textbooks for years, but nothing beats actually living in the country."
+            },
+            {
+              "id": "p2_rc_2",
+              "sentence_id": "S4",
+              "cues": [
+                "surrounded by native speakers",
+                "soak up / real life",
+                "casual slang and idioms",
+                "natural rhythm and intonation"
+              ],
+              "answer": "Being surrounded by native speakers every day lets you soak up how people actually talk in real life, from their casual slang and idioms to their natural rhythm and intonation."
+            },
+            {
+              "id": "p2_rc_3",
+              "sentence_id": "S5",
+              "cues": [
+                "spending a few months",
+                "immersed in environment",
+                "get me way closer",
+                "my goal"
+              ],
+              "answer": "Spending a few months immersed in that environment would get me way closer to my goal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Geographic Scale and Diversity",
+      "summary": "Highlight the sheer size of the US with contrasting snapshots from New York City to California and Alaska.",
+      "sentence_ids": [
+        "S6",
+        "S7"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural English phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p3_m1",
+              "round": 1,
+              "type": "discourse_marker",
+              "phrase": "beyond the language side of things",
+              "meaning": "looking past linguistic benefits to other advantages"
+            },
+            {
+              "id": "p3_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "sheer size and variety",
+              "meaning": "the truly enormous scale and wide range of options"
+            },
+            {
+              "id": "p3_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "wildly different landscapes",
+              "meaning": "dramatically contrasting natural scenery across regions"
+            },
+            {
+              "id": "p3_m4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "buzzing streets",
+              "meaning": "lively, energetic roads full of movement and activity"
+            },
+            {
+              "id": "p3_m5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "untamed wilderness",
+              "meaning": "raw, wild natural areas largely untouched by cities"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words (prepositions, articles, pronouns, auxiliaries, and verb forms) to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p3_g1_1",
+              "sentence_id": "S6",
+              "prompt": "___ the language side ___ things, the sheer size ___ variety ___ the US really excites me.",
+              "cues": [],
+              "answers": [
+                "Beyond",
+                "of",
+                "and",
+                "of"
+              ],
+              "full_sentence": "Beyond the language side of things, the sheer size and variety of the US really excites me."
+            },
+            {
+              "id": "p3_g1_2",
+              "sentence_id": "S7",
+              "prompt": "___ just one trip, you can experience wildly different landscapes ___ climates, ___ the massive skyscrapers and buzzing streets ___ New York City ___ sunny California beaches or even the untamed wilderness ___ Alaska.",
+              "cues": [],
+              "answers": [
+                "In",
+                "and",
+                "from",
+                "of",
+                "to",
+                "of"
+              ],
+              "full_sentence": "In just one trip, you can experience wildly different landscapes and climates, from the massive skyscrapers and buzzing streets of New York City to sunny California beaches or even the untamed wilderness of Alaska."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammatical clues to rebuild the key collocations, phrases, and grammar forms.",
+          "items": [
+            {
+              "id": "p3_g2_1",
+              "sentence_id": "S6",
+              "prompt": "___ the ___ ___ of things, the ___ ___ and ___ of the US really ___ me.",
+              "cues": [
+                "prep: outside / past",
+                "noun: tongue / speech",
+                "noun: aspect / angle",
+                "adj: absolute / pure",
+                "noun: scale / extent",
+                "noun: diversity / range",
+                "verb: thrills / energizes"
+              ],
+              "answers": [
+                "Beyond",
+                "language",
+                "side",
+                "sheer",
+                "size",
+                "variety",
+                "excites"
+              ],
+              "full_sentence": "Beyond the language side of things, the sheer size and variety of the US really excites me."
+            },
+            {
+              "id": "p3_g2_2",
+              "sentence_id": "S7",
+              "prompt": "In just one ___, you can experience ___ different ___ and ___, from the ___ ___ and ___ ___ of New York City to ___ California beaches or even the ___ ___ of Alaska.",
+              "cues": [
+                "noun: journey / visit",
+                "adv: dramatically / hugely",
+                "plural noun: scenery types",
+                "plural noun: weather patterns",
+                "adj: gigantic",
+                "plural noun: very tall towers",
+                "adj: lively / humming",
+                "plural noun: city roads",
+                "adj: bright with daylight",
+                "adj: wild / unspoiled",
+                "noun: raw nature"
+              ],
+              "answers": [
+                "trip",
+                "wildly",
+                "landscapes",
+                "climates",
+                "massive",
+                "skyscrapers",
+                "buzzing",
+                "streets",
+                "sunny",
+                "untamed",
+                "wilderness"
+              ],
+              "full_sentence": "In just one trip, you can experience wildly different landscapes and climates, from the massive skyscrapers and buzzing streets of New York City to sunny California beaches or even the untamed wilderness of Alaska."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory without cues, focusing on exact phrasing, word forms, and natural spoken flow.",
+          "items": [
+            {
+              "id": "p3_g3_1",
+              "sentence_id": "S6",
+              "prompt": "___ the ___ ___ ___ ___, the ___ ___ ___ ___ ___ the US ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Beyond",
+                "language",
+                "side",
+                "of",
+                "things",
+                "sheer",
+                "size",
+                "and",
+                "variety",
+                "of",
+                "really",
+                "excites",
+                "me"
+              ],
+              "full_sentence": "Beyond the language side of things, the sheer size and variety of the US really excites me."
+            },
+            {
+              "id": "p3_g3_2",
+              "sentence_id": "S7",
+              "prompt": "___ ___ ___ ___, you can ___ ___ ___ ___ and ___, ___ the ___ ___ and ___ ___ of New York City ___ ___ California ___ or even the ___ ___ of Alaska.",
+              "cues": [],
+              "answers": [
+                "In",
+                "just",
+                "one",
+                "trip",
+                "experience",
+                "wildly",
+                "different",
+                "landscapes",
+                "climates",
+                "from",
+                "massive",
+                "skyscrapers",
+                "buzzing",
+                "streets",
+                "to",
+                "sunny",
+                "beaches",
+                "untamed",
+                "wilderness"
+              ],
+              "full_sentence": "In just one trip, you can experience wildly different landscapes and climates, from the massive skyscrapers and buzzing streets of New York City to sunny California beaches or even the untamed wilderness of Alaska."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the full spoken sentence using only the ordered content cues.",
+          "items": [
+            {
+              "id": "p3_rc_1",
+              "sentence_id": "S6",
+              "cues": [
+                "beyond / language side",
+                "sheer size and variety",
+                "the US",
+                "really excites me"
+              ],
+              "answer": "Beyond the language side of things, the sheer size and variety of the US really excites me."
+            },
+            {
+              "id": "p3_rc_2",
+              "sentence_id": "S7",
+              "cues": [
+                "in just one trip",
+                "wildly different landscapes / climates",
+                "massive skyscrapers / buzzing streets NYC",
+                "sunny California beaches / untamed wilderness Alaska"
+              ],
+              "answer": "In just one trip, you can experience wildly different landscapes and climates, from the massive skyscrapers and buzzing streets of New York City to sunny California beaches or even the untamed wilderness of Alaska."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Culture, Food, and Bucket List Appeal",
+      "summary": "Push back against stereotypes about American culture, mention comfort food and malls, and wrap up with your bucket list.",
+      "sentence_ids": [
+        "S8",
+        "S9",
+        "S10",
+        "S11"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural English phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p4_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "culturally diverse",
+              "meaning": "including people from many different backgrounds and traditions"
+            },
+            {
+              "id": "p4_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "regional food",
+              "meaning": "dishes typical of specific local areas inside a country"
+            },
+            {
+              "id": "p4_m3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "on a more casual note",
+              "meaning": "shifting to a lighter, less serious point"
+            },
+            {
+              "id": "p4_m4",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "be dying to",
+              "meaning": "to be extremely eager or excited to do something"
+            },
+            {
+              "id": "p4_m5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "comfort food",
+              "meaning": "hearty, familiar dishes that feel warm and nostalgic"
+            },
+            {
+              "id": "p4_m6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "personal bucket list",
+              "meaning": "a list of life experiences you hope to achieve someday"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words (prepositions, articles, pronouns, auxiliaries, and verb forms) to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p4_g1_1",
+              "sentence_id": "S8",
+              "prompt": "I also love ___ culturally diverse ___ country is.",
+              "cues": [],
+              "answers": [
+                "how",
+                "the"
+              ],
+              "full_sentence": "I also love how culturally diverse the country is."
+            },
+            {
+              "id": "p4_g1_2",
+              "sentence_id": "S9",
+              "prompt": "People ___ all over the world ___ made the US their home, and ___ the stereotype ___ America doesn't have its own culture, there's so much regional food, music, and entertainment ___ explore.",
+              "cues": [],
+              "answers": [
+                "from",
+                "have",
+                "despite",
+                "that",
+                "to"
+              ],
+              "full_sentence": "People from all over the world have made the US their home, and despite the stereotype that America doesn't have its own culture, there's so much regional food, music, and entertainment to explore."
+            },
+            {
+              "id": "p4_g1_3",
+              "sentence_id": "S10",
+              "prompt": "Plus, ___ a more casual note, I'm dying ___ try real American comfort food and check ___ those massive suburban shopping malls ___ always seen online.",
+              "cues": [],
+              "answers": [
+                "on",
+                "to",
+                "out",
+                "I've"
+              ],
+              "full_sentence": "Plus, on a more casual note, I'm dying to try real American comfort food and check out those massive suburban shopping malls I've always seen online."
+            },
+            {
+              "id": "p4_g1_4",
+              "sentence_id": "S11",
+              "prompt": "Overall, ___ there ___ a few months would be ___ unforgettable experience, ___ for my career and for my personal bucket list.",
+              "cues": [],
+              "answers": [
+                "living",
+                "for",
+                "an",
+                "both"
+              ],
+              "full_sentence": "Overall, living there for a few months would be an unforgettable experience, both for my career and for my personal bucket list."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammatical clues to rebuild the key collocations, phrases, and grammar forms.",
+          "items": [
+            {
+              "id": "p4_g2_1",
+              "sentence_id": "S8",
+              "prompt": "I also ___ how ___ ___ the ___ is.",
+              "cues": [
+                "verb: admire / enjoy deeply",
+                "adv: regarding traditions",
+                "adj: varied / mixed",
+                "noun: nation"
+              ],
+              "answers": [
+                "love",
+                "culturally",
+                "diverse",
+                "country"
+              ],
+              "full_sentence": "I also love how culturally diverse the country is."
+            },
+            {
+              "id": "p4_g2_2",
+              "sentence_id": "S9",
+              "prompt": "People from all ___ the world have ___ the US their ___, and ___ the ___ that America doesn't have its ___ ___, there's so much ___ food, music, and ___ to ___.",
+              "cues": [
+                "prep: across",
+                "participle: turned into",
+                "noun: dwelling / residence",
+                "prep: even though / in spite of",
+                "noun: fixed cliché idea",
+                "adj: belonging uniquely",
+                "noun: arts and customs",
+                "adj: local to an area",
+                "noun: shows and media",
+                "verb: discover / investigate"
+              ],
+              "answers": [
+                "over",
+                "made",
+                "home",
+                "despite",
+                "stereotype",
+                "own",
+                "culture",
+                "regional",
+                "entertainment",
+                "explore"
+              ],
+              "full_sentence": "People from all over the world have made the US their home, and despite the stereotype that America doesn't have its own culture, there's so much regional food, music, and entertainment to explore."
+            },
+            {
+              "id": "p4_g2_3",
+              "sentence_id": "S10",
+              "prompt": "Plus, on a more ___ ___, I'm ___ to try real American ___ ___ and ___ ___ those massive ___ ___ ___ I've always seen ___.",
+              "cues": [
+                "adj: light / informal",
+                "noun: remark / tone",
+                "participle: extremely eager",
+                "noun: cozy reassurance",
+                "noun: meals / dishes",
+                "verb: visit / inspect",
+                "adv: thoroughly",
+                "adj: outside city center",
+                "noun: buying goods",
+                "plural noun: big retail centers",
+                "adv: on the internet"
+              ],
+              "answers": [
+                "casual",
+                "note",
+                "dying",
+                "comfort",
+                "food",
+                "check",
+                "out",
+                "suburban",
+                "shopping",
+                "malls",
+                "online"
+              ],
+              "full_sentence": "Plus, on a more casual note, I'm dying to try real American comfort food and check out those massive suburban shopping malls I've always seen online."
+            },
+            {
+              "id": "p4_g2_4",
+              "sentence_id": "S11",
+              "prompt": "___, living there for a few ___ would be an ___ ___, ___ for my ___ and for my ___ ___ ___.",
+              "cues": [
+                "adv: all in all",
+                "plural noun: 30-day spans",
+                "adj: impossible to erase from mind",
+                "noun: memorable event",
+                "det: pairing two items",
+                "noun: profession",
+                "adj: private / own",
+                "noun: pail (idiom)",
+                "noun: written items"
+              ],
+              "answers": [
+                "Overall",
+                "months",
+                "unforgettable",
+                "experience",
+                "both",
+                "career",
+                "personal",
+                "bucket",
+                "list"
+              ],
+              "full_sentence": "Overall, living there for a few months would be an unforgettable experience, both for my career and for my personal bucket list."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory without cues, focusing on exact phrasing, word forms, and natural spoken flow.",
+          "items": [
+            {
+              "id": "p4_g3_1",
+              "sentence_id": "S8",
+              "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "also",
+                "love",
+                "how",
+                "culturally",
+                "diverse",
+                "the",
+                "country",
+                "is"
+              ],
+              "full_sentence": "I also love how culturally diverse the country is."
+            },
+            {
+              "id": "p4_g3_2",
+              "sentence_id": "S9",
+              "prompt": "People ___ ___ ___ the world ___ ___ the US ___ ___, and ___ the ___ ___ America ___ ___ its ___ ___, there's ___ ___ ___ ___, ___, and ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "from",
+                "all",
+                "over",
+                "have",
+                "made",
+                "their",
+                "home",
+                "despite",
+                "stereotype",
+                "that",
+                "doesn't",
+                "have",
+                "own",
+                "culture",
+                "so",
+                "much",
+                "regional",
+                "food",
+                "music",
+                "entertainment",
+                "to",
+                "explore"
+              ],
+              "full_sentence": "People from all over the world have made the US their home, and despite the stereotype that America doesn't have its own culture, there's so much regional food, music, and entertainment to explore."
+            },
+            {
+              "id": "p4_g3_3",
+              "sentence_id": "S10",
+              "prompt": "___, ___ a ___ ___ ___, I'm ___ ___ ___ real American ___ ___ and ___ ___ those ___ ___ ___ ___ I've ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Plus",
+                "on",
+                "more",
+                "casual",
+                "note",
+                "dying",
+                "to",
+                "try",
+                "comfort",
+                "food",
+                "check",
+                "out",
+                "massive",
+                "suburban",
+                "shopping",
+                "malls",
+                "always",
+                "seen",
+                "online"
+              ],
+              "full_sentence": "Plus, on a more casual note, I'm dying to try real American comfort food and check out those massive suburban shopping malls I've always seen online."
+            },
+            {
+              "id": "p4_g3_4",
+              "sentence_id": "S11",
+              "prompt": "___, ___ ___ ___ a ___ ___ ___ ___ ___ ___ ___, ___ ___ my ___ and ___ my ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Overall",
+                "living",
+                "there",
+                "for",
+                "few",
+                "months",
+                "would",
+                "be",
+                "an",
+                "unforgettable",
+                "experience",
+                "both",
+                "for",
+                "career",
+                "for",
+                "personal",
+                "bucket",
+                "list"
+              ],
+              "full_sentence": "Overall, living there for a few months would be an unforgettable experience, both for my career and for my personal bucket list."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the full spoken sentence using only the ordered content cues.",
+          "items": [
+            {
+              "id": "p4_rc_1",
+              "sentence_id": "S8",
+              "cues": [
+                "also love",
+                "how culturally diverse",
+                "country is"
+              ],
+              "answer": "I also love how culturally diverse the country is."
+            },
+            {
+              "id": "p4_rc_2",
+              "sentence_id": "S9",
+              "cues": [
+                "people from all over / made US home",
+                "despite the stereotype",
+                "own culture",
+                "regional food / music / entertainment"
+              ],
+              "answer": "People from all over the world have made the US their home, and despite the stereotype that America doesn't have its own culture, there's so much regional food, music, and entertainment to explore."
+            },
+            {
+              "id": "p4_rc_3",
+              "sentence_id": "S10",
+              "cues": [
+                "plus / casual note",
+                "dying to try / comfort food",
+                "check out / massive suburban malls",
+                "always seen online"
+              ],
+              "answer": "Plus, on a more casual note, I'm dying to try real American comfort food and check out those massive suburban shopping malls I've always seen online."
+            },
+            {
+              "id": "p4_rc_4",
+              "sentence_id": "S11",
+              "cues": [
+                "overall / living there",
+                "unforgettable experience",
+                "both for my career",
+                "personal bucket list"
+              ],
+              "answer": "Overall, living there for a few months would be an unforgettable experience, both for my career and for my personal bucket list."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify and fix the clear grammatical error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "There are a bunch of reason why the US is on the top of my list.",
+          "corrected": "There are a bunch of reasons why the US is at the top of my list.",
+          "focus": "Plural noun after quantifier (a bunch of reasons) and fixed preposition (at the top of)"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "The biggest reason come down to my career goals and love to English.",
+          "corrected": "The biggest reason comes down to my career goals and my love for the English language.",
+          "focus": "Third-person singular verb (comes) and preposition collocation (love for)"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 1",
+          "flawed": "My ultimate dream is develop a authentic American accent.",
+          "corrected": "My ultimate dream is to develop an authentic American accent.",
+          "focus": "To-infinitive complement (is to develop) and indefinite article before vowel sound (an)"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 1",
+          "flawed": "I could easily pass as native speaker if I practiced daily.",
+          "corrected": "I could easily pass for a native speaker if I practiced daily.",
+          "focus": "Fixed phrasal verb (pass for) and singular countable article (a native speaker)"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "Nothing beat actually live in the country for a few months.",
+          "corrected": "Nothing beats actually living in the country for a few months.",
+          "focus": "Singular agreement with nothing (beats) and gerund (living)"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 2",
+          "flawed": "Surrounded by native speakers every day let you soak up natural rhythm.",
+          "corrected": "Being surrounded by native speakers every day lets you soak up natural rhythm.",
+          "focus": "Gerund subject (Being surrounded) and third-person singular agreement (lets)"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 2",
+          "flawed": "Spending a few months immerse in that environment would get me closer to my goal.",
+          "corrected": "Spending a few months immersed in that environment would get me way closer to my goal.",
+          "focus": "Passive past participle (immersed in) rather than base verb"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "Beyond the language side of things, the sheer size and variety of the US really exciting me.",
+          "corrected": "Beyond the language side of things, the sheer size and variety of the US really excites me.",
+          "focus": "Finite main verb (excites) required instead of bare -ing participle (exciting)"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 3",
+          "flawed": "You can experience wild different landscape and climates in one trip.",
+          "corrected": "You can experience wildly different landscapes and climates in just one trip.",
+          "focus": "Adverb modifying adjective (wildly different) and plural noun (landscapes)"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 4",
+          "flawed": "I also love how cultural diverse the country are.",
+          "corrected": "I also love how culturally diverse the country is.",
+          "focus": "Adverb modifying adjective (culturally diverse) and singular verb (is)"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 4",
+          "flawed": "Despite of the stereotype that America don't have its own culture, there's much regional food.",
+          "corrected": "Despite the stereotype that America doesn't have its own culture, there's so much regional food.",
+          "focus": "No 'of' after despite, third-person singular (doesn't), and intensifier (so much)"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 4",
+          "flawed": "I'm dying for try real American comfort food and checking out suburban malls.",
+          "corrected": "I'm dying to try real American comfort food and check out those massive suburban shopping malls.",
+          "focus": "Parallel infinitives after 'be dying to' (to try ... and check out)"
+        },
+        {
+          "id": "ec_13",
+          "part_ref": "Part 4",
+          "flawed": "Overall, live there would be a unforgettable experience for my bucket list.",
+          "corrected": "Overall, living there would be an unforgettable experience for my personal bucket list.",
+          "focus": "Gerund subject (living) and article 'an' before vowel sound (unforgettable)"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Reuse each target frame across three real IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "comes down to my ... goals and ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 3",
+              "source_id": "P3_0032",
+              "ielts_question": "Do you think language learning is important? Why?",
+              "context": "Why learning languages matters",
+              "prompt": "Explain the core motivation behind language study.",
+              "sample_response": "For most people, language learning comes down to career goals and opening doors to new cultures."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Choosing a study partner",
+              "prompt": "Say why you want to collaborate with someone specific.",
+              "sample_response": "My choice really comes down to our shared academic goals and how naturally we communicate."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0013",
+              "ielts_question": "What kind of building would you like to live in?",
+              "context": "Ideal home choice",
+              "prompt": "Connect your housing preference to lifestyle priorities.",
+              "sample_response": "Honestly, what kind of home I want comes down to my work goals and needing quiet space to focus."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 1",
+          "target_frame": "pass for a native speaker",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C023",
+              "ielts_question": "Describe a person who is good at learning languages",
+              "context": "A talented language learner",
+              "prompt": "Praise someone's high level of spoken fluency.",
+              "sample_response": "Her pronunciation is so smooth and natural that she could easily pass for a native speaker on the phone."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0049",
+              "ielts_question": "At what age should children start learning a foreign language?",
+              "context": "Starting languages young",
+              "prompt": "Give an advantage of early childhood language exposure.",
+              "sample_response": "Children who start early pick up sound systems effortlessly and often grow up able to pass for a native speaker."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0044",
+              "ielts_question": "Does a person still need to learn other languages, if he or she is good at English?",
+              "context": "Learning beyond English",
+              "prompt": "Discuss aiming for natural fluency in a second foreign language.",
+              "sample_response": "Even if you can pass for a native speaker in English, learning another language widens your perspective completely."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 2",
+          "target_frame": "nothing beats actually ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 3",
+              "source_id": "P3_0046",
+              "ielts_question": "Do you think the way people learn English today is the same as in the past?",
+              "context": "Modern vs past learning methods",
+              "prompt": "Compare apps with real-world speaking practice.",
+              "sample_response": "Apps make reviewing vocabulary easier than before, yet nothing beats actually holding conversations with real people."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C023",
+              "ielts_question": "Describe a person who is good at learning languages",
+              "context": "How a skilled learner improved",
+              "prompt": "Share the top tip used by a strong language learner.",
+              "sample_response": "He reads plenty of novels, though he always insists nothing beats actually shadowing native audio every morning."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0024",
+              "ielts_question": "Do you live in a house or an apartment?",
+              "context": "Housing experience",
+              "prompt": "Talk about the practical benefit of living somewhere personally.",
+              "sample_response": "Apartments look nice online, but nothing beats actually visiting the neighborhood during rush hour."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "soak up how people actually ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Learning workplace communication",
+              "prompt": "Explain how someone mastered business skills quickly.",
+              "sample_response": "Working beside her mentor let her soak up how experienced founders actually negotiate with clients."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0046",
+              "ielts_question": "Do you think the way people learn English today is the same as in the past?",
+              "context": "Learning English via media today",
+              "prompt": "Show how podcasts and videos help modern learners.",
+              "sample_response": "Today's learners watch vlogs and podcasts to soak up how people actually speak outside stiff textbooks."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "ielts_question": "Describe a popular or famous person in your country/area",
+              "context": "Observing a public figure",
+              "prompt": "Describe how a famous person inspires fans.",
+              "sample_response": "Watching his interviews lets young viewers soak up how calm leaders actually handle tough questions."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 2",
+          "target_frame": "immersed in that environment would get me way closer to ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 3",
+              "source_id": "P3_0032",
+              "ielts_question": "Do you think language learning is important? Why?",
+              "context": "Value of study abroad",
+              "prompt": "Explain why immersion accelerates language progress.",
+              "sample_response": "Being immersed in that environment daily gets learners way closer to confident, real-world communication."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Collaborating with motivated peers",
+              "prompt": "Describe the benefit of joining a strong team.",
+              "sample_response": "Staying immersed in that supportive environment would get me way closer to finishing my research smoothly."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Apprenticeship in business",
+              "prompt": "Highlight how exposure builds entrepreneurial skill.",
+              "sample_response": "Working immersed in a fast-moving startup environment gets young graduates way closer to running a company."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "the sheer size and variety of ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0016",
+              "ielts_question": "Is the city where you live crowded?",
+              "context": "Scale of a big city",
+              "prompt": "Describe why your city feels lively or crowded.",
+              "sample_response": "Yes, it gets packed, mostly because of the sheer size and variety of jobs and universities here."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0001",
+              "ielts_question": "Are there many tall buildings where you live?",
+              "context": "Modern urban skyline",
+              "prompt": "Comment on the rapid spread of high-rises.",
+              "sample_response": "Yes, the sheer size and variety of tall buildings downtown has changed the skyline completely over the last decade."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0046",
+              "ielts_question": "Do you think the way people learn English today is the same as in the past?",
+              "context": "Abundance of online resources",
+              "prompt": "Show how digital tools differ from older textbooks.",
+              "sample_response": "The sheer size and variety of free online materials makes self-study far more flexible than in the past."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 3",
+          "target_frame": "wildly different ... from ... to ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0013",
+              "ielts_question": "What kind of building would you like to live in?",
+              "context": "Contrast in housing styles",
+              "prompt": "Highlight architectural diversity in one city.",
+              "sample_response": "My city has wildly different homes, from quiet courtyard houses to towering glass apartment complexes."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0044",
+              "ielts_question": "Does a person still need to learn other languages, if he or she is good at English?",
+              "context": "Unique traits of languages",
+              "prompt": "Argue why English alone cannot capture everything.",
+              "sample_response": "Every language carries wildly different perspectives, from Japanese politeness levels to European idioms."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "ielts_question": "Describe a popular or famous person in your country/area",
+              "context": "Range of a famous person's fans",
+              "prompt": "Show how broadly a celebrity appeals.",
+              "sample_response": "She reaches wildly different audiences, from teenagers on social media to older classical music fans."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 4",
+          "target_frame": "despite the stereotype that ..., there's so much ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0016",
+              "ielts_question": "Is the city where you live crowded?",
+              "context": "Balancing crowdedness with charm",
+              "prompt": "Push back against a simplistic view of a busy city.",
+              "sample_response": "Despite the stereotype that crowded cities feel stressful, there's so much warmth and community spirit in local alleys."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0049",
+              "ielts_question": "At what age should children start learning a foreign language?",
+              "context": "Kids learning languages",
+              "prompt": "Counter a common worry about early bilingualism.",
+              "sample_response": "Despite the stereotype that learning two languages confuses kids, there's so much evidence that it boosts flexibility."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Traits of a successful businessperson",
+              "prompt": "Refute a cliché about business leaders.",
+              "sample_response": "Despite the stereotype that entrepreneurs only care about profit, there's so much generosity in how he supports his staff."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 4",
+          "target_frame": "on a more casual note, I'm dying to ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0024",
+              "ielts_question": "Do you live in a house or an apartment?",
+              "context": "Adding a personal wish about home",
+              "prompt": "Add a lighthearted detail to your housing answer.",
+              "sample_response": "I live in a house right now. On a more casual note, I'm dying to try a tiny studio with a balcony garden someday."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "ielts_question": "Describe a popular or famous person in your country/area",
+              "context": "Fun fan goal",
+              "prompt": "Close a celebrity story with a relaxed personal remark.",
+              "sample_response": "On a more casual note, I'm dying to attend one of his live concerts before the year ends."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0044",
+              "ielts_question": "Does a person still need to learn other languages, if he or she is good at English?",
+              "context": "Personal language curiosity",
+              "prompt": "Add a relatable personal example to a Part 3 answer.",
+              "sample_response": "On a more casual note, I'm dying to pick up conversational Korean just to enjoy dramas without subtitles."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 4",
+          "target_frame": "both for my ... and for my personal bucket list",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 3",
+              "source_id": "P3_0032",
+              "ielts_question": "Do you think language learning is important? Why?",
+              "context": "Practical and personal payoffs",
+              "prompt": "Summarize why studying abroad or learning a language pays off.",
+              "sample_response": "Mastering another language is worthwhile both for your career prospects and for your personal bucket list."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Teaming up on a dream project",
+              "prompt": "Explain the double reward of collaborating with someone inspiring.",
+              "sample_response": "Working together on a major conference would be huge both for my career and for my personal bucket list."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C023",
+              "ielts_question": "Describe a person who is good at learning languages",
+              "context": "Setting an inspiring personal goal",
+              "prompt": "Wrap up why someone's language skill inspires you.",
+              "sample_response": "Hearing her switch languages effortlessly motivates me both for my teaching career and for my personal bucket list."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Prepare for 1 minute using the 4-part outline, then speak for 2 minutes before comparing with the full model answer.",
+      "items": [
+        {
+          "id": "sp_card18",
+          "question": "Describe a foreign country where you would like to stay or work for a short period",
+          "cue_points": [
+            "Which country you would choose",
+            "What you would like to do there",
+            "What attracts you to its culture and geography",
+            "And explain why you want to live or work there temporarily"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Career Goals and English Immersion",
+              "goal": "Rank the US first and connect it directly to English education and developing a natural accent.",
+              "keywords": [
+                "top of my list",
+                "comes down to",
+                "build a career",
+                "authentic accent",
+                "pass for a native speaker"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Real-Life Language Acquisition",
+              "goal": "Contrast textbook learning with living among native speakers to soak up slang, rhythm, and intonation.",
+              "keywords": [
+                "nothing beats",
+                "soak up",
+                "casual slang",
+                "rhythm and intonation",
+                "immersed in"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Geographic Scale and Diversity",
+              "goal": "Illustrate the sheer variety of US landscapes from NYC skyscrapers to California beaches and Alaska.",
+              "keywords": [
+                "beyond the language",
+                "sheer size and variety",
+                "wildly different",
+                "buzzing streets",
+                "untamed wilderness"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Culture, Food, and Bucket List Appeal",
+              "goal": "Highlight cultural diversity, counter stereotypes, mention comfort food and malls, and close with your bucket list.",
+              "keywords": [
+                "culturally diverse",
+                "despite the stereotype",
+                "regional food",
+                "dying to try",
+                "personal bucket list"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0001",
+              "text": "Are there many tall buildings where you live?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0013",
+              "text": "What kind of building would you like to live in?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0016",
+              "text": "Is the city where you live crowded?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0024",
+              "text": "Do you live in a house or an apartment?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C023",
+              "text": "Describe a person who is good at learning languages"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "text": "Describe a person you met whom you want to work or study with"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "text": "Describe a person who runs or works in a successful business"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "text": "Describe a popular or famous person in your country/area"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0032",
+              "text": "Do you think language learning is important? Why?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0044",
+              "text": "Does a person still need to learn other languages, if he or she is good at English?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0046",
+              "text": "Do you think the way people learn English today is the same as in the past?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0049",
+              "text": "At what age should children start learning a foreign language?"
+            }
+          ],
+          "target_phrases": [
+            "at the top of my list",
+            "comes down to",
+            "build a career in",
+            "authentic American accent",
+            "pass for a native speaker",
+            "nothing beats",
+            "soak up",
+            "rhythm and intonation",
+            "immersed in that environment",
+            "sheer size and variety",
+            "wildly different landscapes",
+            "untamed wilderness",
+            "culturally diverse",
+            "despite the stereotype",
+            "on a more casual note",
+            "dying to try",
+            "personal bucket list"
+          ],
+          "model_answer": "If I got the chance to live and work abroad for a few months, I'd definitely pick the United States. There are a bunch of reasons why the US is at the top of my list, but the biggest one comes down to my career goals and my love for the English language.\n\nSince I'm planning to build a career in English education, my ultimate dream is to develop an authentic American accent and get so natural with the language that I could easily pass for a native speaker. You can study grammar, vocabulary, and pronunciation from textbooks for years, but nothing beats actually living in the country. Being surrounded by native speakers every day lets you soak up how people actually talk in real life, from their casual slang and idioms to their natural rhythm and intonation. Spending a few months immersed in that environment would get me way closer to my goal.\n\nBeyond the language side of things, the sheer size and variety of the US really excites me. In just one trip, you can experience wildly different landscapes and climates, from the massive skyscrapers and buzzing streets of New York City to sunny California beaches or even the untamed wilderness of Alaska.\n\nI also love how culturally diverse the country is. People from all over the world have made the US their home, and despite the stereotype that America doesn't have its own culture, there's so much regional food, music, and entertainment to explore. Plus, on a more casual note, I'm dying to try real American comfort food and check out those massive suburban shopping malls I've always seen online. Overall, living there for a few months would be an unforgettable experience, both for my career and for my personal bucket list."
+        }
+      ]
+    }
+  ]
+}

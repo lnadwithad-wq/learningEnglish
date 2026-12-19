@@ -1,0 +1,1292 @@
+{
+  "topic_id": 33,
+  "topic": "Travel and Vacations",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 22,
+    "matching_rounds": 2,
+    "core_sentences": 11,
+    "gap_fill_items_total": 33,
+    "pass1_total_blanks": 35,
+    "pass2_total_blanks": 75,
+    "pass3_total_blanks": 118,
+    "context_transfer_prompts": 24,
+    "error_correction_items": 10,
+    "reconstruction_items": 11,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "no question",
+          "meaning": "without a doubt; used to show a very strong, clear preference"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "rush from one place to another",
+          "meaning": "move hurriedly between stops with little time to relax"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "take things at [my] own pace",
+          "meaning": "do activities calmly according to your own comfortable speed"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "feel like [doing something]",
+          "meaning": "want or be in the mood to do a particular activity"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "with some [work] woven in",
+          "meaning": "having a secondary activity smoothly integrated into the whole"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "grind for months",
+          "meaning": "work very hard and continuously for a long stretch of time"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "go right back to [the same routine]",
+          "meaning": "return immediately to a previous habit or schedule"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "can't afford [it]",
+          "meaning": "do not have enough money to pay for something"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a seasoned traveler",
+          "meaning": "someone with extensive experience visiting different places"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "at the top of [my] list",
+          "meaning": "ranked as the highest priority or strongest preference"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "regional cultures",
+          "meaning": "local traditions, food, and lifestyles specific to different areas"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "cultural and geographic diversity",
+          "meaning": "a wide variety of human traditions and natural landscapes"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "try authentic [local food]",
+          "meaning": "taste traditional dishes prepared genuinely as in their place of origin"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "in person",
+          "meaning": "physically present to witness something directly rather than on a screen"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "structure",
+          "phrase": "as long as [clause]",
+          "meaning": "on the condition that; provided that"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "complement the overall look",
+          "meaning": "match and enhance the general style or aesthetic of a space"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "carry real memories",
+          "meaning": "hold genuine personal meaning tied to past experiences"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "get tired of [it]",
+          "meaning": "lose interest in or become bored with something over time"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "structure",
+          "phrase": "that said",
+          "meaning": "however; introducing a contrast or counterpoint"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "structure",
+          "phrase": "if I had to choose",
+          "meaning": "used to introduce a reluctant or hypothetical preference between options"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "pick [A] over [B]",
+          "meaning": "select one option in preference to another"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "give a room more character",
+          "meaning": "add distinctive personality, warmth, and visual interest to a space"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "Is there anyone ___ actually wants ___ spend their vacation rushing ___ one place ___ another?",
+          "cues": [],
+          "answers": [
+            "who",
+            "to",
+            "from",
+            "to"
+          ],
+          "full_sentence": "Is there anyone who actually wants to spend their vacation rushing from one place to another?",
+          "note": "relative 'who' | spend + time + V-ing | from one place to another"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "I like taking things ___ my own pace and doing whatever I feel ___.",
+          "cues": [],
+          "answers": [
+            "at",
+            "like"
+          ],
+          "full_sentence": "I like taking things at my own pace and doing whatever I feel like.",
+          "note": "at my own pace | feel like (ellipsis: feel like doing)"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "But honestly, ___ I really want is ___ build a life ___ every day feels a little like a vacation, ___ some work woven ___.",
+          "cues": [],
+          "answers": [
+            "what",
+            "to",
+            "where",
+            "with",
+            "in"
+          ],
+          "full_sentence": "But honestly, what I really want is to build a life where every day feels a little like a vacation, with some work woven in.",
+          "note": "cleft 'what I really want is to' | a life where | with + noun + past participle (woven in)"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I don't love the idea ___ grinding ___ months just ___ escape for a week or two and then go right back ___ the same routine.",
+          "cues": [],
+          "answers": [
+            "of",
+            "for",
+            "to",
+            "to"
+          ],
+          "full_sentence": "I don't love the idea of grinding for months just to escape for a week or two and then go right back to the same routine.",
+          "note": "the idea of + V-ing | grind for months | go right back to"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "My family couldn't afford it, ___ I didn't get many chances ___ go anywhere.",
+          "cues": [],
+          "answers": [
+            "so",
+            "to"
+          ],
+          "full_sentence": "My family couldn't afford it, so I didn't get many chances to go anywhere.",
+          "note": "couldn't afford it | get chances to + base verb"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "The farthest I ever went was Da Nang, ___ visit a relative, so no, I wasn't exactly ___ seasoned traveler ___ a kid.",
+          "cues": [],
+          "answers": [
+            "to",
+            "a",
+            "as"
+          ],
+          "full_sentence": "The farthest I ever went was Da Nang, to visit a relative, so no, I wasn't exactly a seasoned traveler as a kid.",
+          "note": "the farthest + clause | a seasoned traveler | as a kid"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Quite a few, but China and ___ US are ___ the top ___ my list.",
+          "cues": [],
+          "answers": [
+            "the",
+            "at",
+            "of"
+          ],
+          "full_sentence": "Quite a few, but China and the US are at the top of my list.",
+          "note": "the US (article required) | at the top of my list"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "Both are enormous, ___ you can find completely different landscapes, climates, and regional cultures ___ one country.",
+          "cues": [],
+          "answers": [
+            "so",
+            "within"
+          ],
+          "full_sentence": "Both are enormous, so you can find completely different landscapes, climates, and regional cultures within one country.",
+          "note": "result conj. 'so' | within one country"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "___ for the US, I'd love ___ try authentic Texas barbecue and watch a rocket launch ___ person.",
+          "cues": [],
+          "answers": [
+            "As",
+            "to",
+            "in"
+          ],
+          "full_sentence": "As for the US, I'd love to try authentic Texas barbecue and watch a rocket launch in person.",
+          "note": "As for + topic | would love to + V | in person"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "Ideally, it'd be a photo I took myself somewhere I loved visiting, because it'd carry real memories and I could look ___ it ___ years ___ getting tired ___ it.",
+          "cues": [],
+          "answers": [
+            "at",
+            "for",
+            "without",
+            "of"
+          ],
+          "full_sentence": "Ideally, it'd be a photo I took myself somewhere I loved visiting, because it'd carry real memories and I could look at it for years without getting tired of it.",
+          "note": "look at | for years | without + V-ing | tired of"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "That said, ___ I had to choose, I'd pick a piece ___ art ___ a landscape photo because art gives a room more character.",
+          "cues": [],
+          "answers": [
+            "if",
+            "of",
+            "over"
+          ],
+          "full_sentence": "That said, if I had to choose, I'd pick a piece of art over a landscape photo because art gives a room more character.",
+          "note": "if I had to choose | a piece of art | pick A over B"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "Is there anyone ___ actually wants ___ ___ their vacation ___ ___ one place ___ another?",
+          "cues": [
+            "rel. pronoun",
+            "infinitive",
+            "pass/devote",
+            "hurrying",
+            "prep.",
+            "prep."
+          ],
+          "answers": [
+            "who",
+            "to",
+            "spend",
+            "rushing",
+            "from",
+            "to"
+          ],
+          "full_sentence": "Is there anyone who actually wants to spend their vacation rushing from one place to another?"
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "I like ___ things ___ my own ___ and doing whatever I ___ ___.",
+          "cues": [
+            "handling",
+            "prep.",
+            "tempo",
+            "sense/wish",
+            "prep."
+          ],
+          "answers": [
+            "taking",
+            "at",
+            "pace",
+            "feel",
+            "like"
+          ],
+          "full_sentence": "I like taking things at my own pace and doing whatever I feel like."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "But honestly, ___ I really want is ___ ___ a life ___ every day feels a little like a vacation, ___ some work ___ ___.",
+          "cues": [
+            "rel. pronoun",
+            "infinitive",
+            "construct",
+            "rel. adverb",
+            "prep.",
+            "blended",
+            "particle"
+          ],
+          "answers": [
+            "what",
+            "to",
+            "build",
+            "where",
+            "with",
+            "woven",
+            "in"
+          ],
+          "full_sentence": "But honestly, what I really want is to build a life where every day feels a little like a vacation, with some work woven in."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I don't love the idea ___ ___ ___ months just ___ ___ for a week or two and then ___ right ___ ___ the same ___.",
+          "cues": [
+            "prep.",
+            "toiling",
+            "prep.",
+            "infinitive",
+            "get away",
+            "return verb",
+            "particle",
+            "prep.",
+            "daily habit"
+          ],
+          "answers": [
+            "of",
+            "grinding",
+            "for",
+            "to",
+            "escape",
+            "go",
+            "back",
+            "to",
+            "routine"
+          ],
+          "full_sentence": "I don't love the idea of grinding for months just to escape for a week or two and then go right back to the same routine."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "My family couldn't ___ it, ___ I didn't get many ___ ___ go ___.",
+          "cues": [
+            "pay for",
+            "conj.",
+            "shots",
+            "infinitive",
+            "any place"
+          ],
+          "answers": [
+            "afford",
+            "so",
+            "chances",
+            "to",
+            "anywhere"
+          ],
+          "full_sentence": "My family couldn't afford it, so I didn't get many chances to go anywhere."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "The ___ I ever went was Da Nang, ___ ___ a relative, so no, I wasn't ___ ___ ___ traveler ___ a kid.",
+          "cues": [
+            "most distant",
+            "infinitive",
+            "see",
+            "precisely",
+            "article",
+            "veteran",
+            "prep."
+          ],
+          "answers": [
+            "farthest",
+            "to",
+            "visit",
+            "exactly",
+            "a",
+            "seasoned",
+            "as"
+          ],
+          "full_sentence": "The farthest I ever went was Da Nang, to visit a relative, so no, I wasn't exactly a seasoned traveler as a kid."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "___ a few, but China and ___ US are ___ the ___ ___ my ___.",
+          "cues": [
+            "fairly",
+            "article",
+            "prep.",
+            "peak",
+            "prep.",
+            "ranking"
+          ],
+          "answers": [
+            "Quite",
+            "the",
+            "at",
+            "top",
+            "of",
+            "list"
+          ],
+          "full_sentence": "Quite a few, but China and the US are at the top of my list."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "Both are ___, ___ you can find completely different ___, climates, and ___ cultures ___ one country.",
+          "cues": [
+            "vast",
+            "conj.",
+            "scenery",
+            "local",
+            "inside"
+          ],
+          "answers": [
+            "enormous",
+            "so",
+            "landscapes",
+            "regional",
+            "within"
+          ],
+          "full_sentence": "Both are enormous, so you can find completely different landscapes, climates, and regional cultures within one country."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "___ for the US, I'd love ___ ___ ___ Texas barbecue and watch a ___ ___ ___ person.",
+          "cues": [
+            "regarding",
+            "infinitive",
+            "sample",
+            "genuine",
+            "spacecraft",
+            "liftoff",
+            "prep."
+          ],
+          "answers": [
+            "As",
+            "to",
+            "try",
+            "authentic",
+            "rocket",
+            "launch",
+            "in"
+          ],
+          "full_sentence": "As for the US, I'd love to try authentic Texas barbecue and watch a rocket launch in person."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "Ideally, it'd be a photo I took ___ somewhere I loved ___, because it'd ___ real ___ and I could look ___ it ___ years ___ getting ___ ___ it.",
+          "cues": [
+            "reflexive",
+            "going to",
+            "hold",
+            "recollections",
+            "prep.",
+            "prep.",
+            "lacking",
+            "bored",
+            "prep."
+          ],
+          "answers": [
+            "myself",
+            "visiting",
+            "carry",
+            "memories",
+            "at",
+            "for",
+            "without",
+            "tired",
+            "of"
+          ],
+          "full_sentence": "Ideally, it'd be a photo I took myself somewhere I loved visiting, because it'd carry real memories and I could look at it for years without getting tired of it."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "That ___, ___ I had ___ ___, I'd ___ a ___ ___ art ___ a landscape photo because art gives a room more ___.",
+          "cues": [
+            "spoken",
+            "conj.",
+            "infinitive",
+            "decide",
+            "select",
+            "work/item",
+            "prep.",
+            "above",
+            "personality"
+          ],
+          "answers": [
+            "said",
+            "if",
+            "to",
+            "choose",
+            "pick",
+            "piece",
+            "of",
+            "over",
+            "character"
+          ],
+          "full_sentence": "That said, if I had to choose, I'd pick a piece of art over a landscape photo because art gives a room more character."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "Is there anyone ___ actually ___ ___ ___ their ___ ___ ___ one ___ ___ another?",
+          "cues": [],
+          "answers": [
+            "who",
+            "wants",
+            "to",
+            "spend",
+            "vacation",
+            "rushing",
+            "from",
+            "place",
+            "to"
+          ],
+          "full_sentence": "Is there anyone who actually wants to spend their vacation rushing from one place to another?"
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "I like ___ things ___ ___ ___ ___ and ___ ___ I ___ ___.",
+          "cues": [],
+          "answers": [
+            "taking",
+            "at",
+            "my",
+            "own",
+            "pace",
+            "doing",
+            "whatever",
+            "feel",
+            "like"
+          ],
+          "full_sentence": "I like taking things at my own pace and doing whatever I feel like."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "But honestly, ___ I really ___ is ___ ___ a life ___ every day ___ a little ___ a ___, ___ some work ___ ___.",
+          "cues": [],
+          "answers": [
+            "what",
+            "want",
+            "to",
+            "build",
+            "where",
+            "feels",
+            "like",
+            "vacation",
+            "with",
+            "woven",
+            "in"
+          ],
+          "full_sentence": "But honestly, what I really want is to build a life where every day feels a little like a vacation, with some work woven in."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I don't love the ___ ___ ___ ___ months just ___ ___ ___ a week ___ two and then ___ right ___ ___ the same ___.",
+          "cues": [],
+          "answers": [
+            "idea",
+            "of",
+            "grinding",
+            "for",
+            "to",
+            "escape",
+            "for",
+            "or",
+            "go",
+            "back",
+            "to",
+            "routine"
+          ],
+          "full_sentence": "I don't love the idea of grinding for months just to escape for a week or two and then go right back to the same routine."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "My family ___ ___ it, ___ I didn't ___ many ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "couldn't",
+            "afford",
+            "so",
+            "get",
+            "chances",
+            "to",
+            "go",
+            "anywhere"
+          ],
+          "full_sentence": "My family couldn't afford it, so I didn't get many chances to go anywhere."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "The ___ I ever ___ was Da Nang, ___ ___ a ___, so no, I wasn't ___ ___ ___ ___ ___ a kid.",
+          "cues": [],
+          "answers": [
+            "farthest",
+            "went",
+            "to",
+            "visit",
+            "relative",
+            "exactly",
+            "a",
+            "seasoned",
+            "traveler",
+            "as"
+          ],
+          "full_sentence": "The farthest I ever went was Da Nang, to visit a relative, so no, I wasn't exactly a seasoned traveler as a kid."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ ___ ___, but China and ___ US are ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Quite",
+            "a",
+            "few",
+            "the",
+            "at",
+            "the",
+            "top",
+            "of",
+            "my",
+            "list"
+          ],
+          "full_sentence": "Quite a few, but China and the US are at the top of my list."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "Both are ___, ___ you can ___ completely ___ ___, ___, and ___ ___ ___ one country.",
+          "cues": [],
+          "answers": [
+            "enormous",
+            "so",
+            "find",
+            "different",
+            "landscapes",
+            "climates",
+            "regional",
+            "cultures",
+            "within"
+          ],
+          "full_sentence": "Both are enormous, so you can find completely different landscapes, climates, and regional cultures within one country."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ ___ ___ US, I'd ___ ___ ___ ___ Texas barbecue and ___ a ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "As",
+            "for",
+            "the",
+            "love",
+            "to",
+            "try",
+            "authentic",
+            "watch",
+            "rocket",
+            "launch",
+            "in",
+            "person"
+          ],
+          "full_sentence": "As for the US, I'd love to try authentic Texas barbecue and watch a rocket launch in person."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "Ideally, it'd be a photo I ___ ___ somewhere I ___ ___, because it'd ___ ___ ___ and I could ___ ___ it ___ years ___ ___ ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "took",
+            "myself",
+            "loved",
+            "visiting",
+            "carry",
+            "real",
+            "memories",
+            "look",
+            "at",
+            "for",
+            "without",
+            "getting",
+            "tired",
+            "of"
+          ],
+          "full_sentence": "Ideally, it'd be a photo I took myself somewhere I loved visiting, because it'd carry real memories and I could look at it for years without getting tired of it."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "___ ___, ___ I ___ ___ ___, I'd ___ a ___ ___ art ___ a ___ photo because art ___ a room ___ ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "if",
+            "had",
+            "to",
+            "choose",
+            "pick",
+            "piece",
+            "of",
+            "over",
+            "landscape",
+            "gives",
+            "more",
+            "character"
+          ],
+          "full_sentence": "That said, if I had to choose, I'd pick a piece of art over a landscape photo because art gives a room more character."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "take things at [my] own pace",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning a new language",
+              "prompt": "Say you prefer studying steadily without rushing through textbooks.",
+              "answer": "I'm learning Spanish through apps right now because I can take things at my own pace instead of cramming for tests."
+            },
+            {
+              "label": "B",
+              "context": "Working out at the gym",
+              "prompt": "Say you focus on form rather than matching faster people.",
+              "answer": "At the gym, I ignore what everyone else is lifting and just take things at my own pace so I don't get injured."
+            },
+            {
+              "label": "C",
+              "context": "Sightseeing in a new city",
+              "prompt": "Say you prefer wandering quietly rather than joining strict tour groups.",
+              "answer": "I skip guided tours whenever I travel because I'd much rather take things at my own pace and linger in cafes."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "go right back to [the same routine]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "After a long weekend",
+              "prompt": "Say you immediately return to emails and early alarms on Monday.",
+              "answer": "Sunday night always hits hard because I know I have to go right back to the same routine first thing Monday."
+            },
+            {
+              "label": "B",
+              "context": "Finishing an exam period",
+              "prompt": "Say you rest for a day before resuming regular classes.",
+              "answer": "I slept in on Saturday after finals, and then I had to go right back to the same routine for the next semester."
+            },
+            {
+              "label": "C",
+              "context": "After a holiday break",
+              "prompt": "Say festive breaks feel short because work picks up quickly.",
+              "answer": "Two days after Tet, my inbox was full again and I felt like I had to go right back to the same routine."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "at the top of [my] list",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Next weekend's plans",
+              "prompt": "Say catching up on sleep is your number-one priority.",
+              "answer": "Getting a full eight hours of sleep is at the top of my list this weekend after a brutal week at work."
+            },
+            {
+              "label": "B",
+              "context": "Buying a new gadget",
+              "prompt": "Say upgrading your laptop matters most right now.",
+              "answer": "A lighter laptop with better battery life is at the top of my list for my next big purchase."
+            },
+            {
+              "label": "C",
+              "context": "Trying local restaurants",
+              "prompt": "Say visiting a famous ramen shop is your first stop.",
+              "answer": "There's a tiny ramen shop downtown that's been at the top of my list ever since my coworker recommended it."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "in person",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Attending a concert",
+              "prompt": "Say watching a live band beats streaming video.",
+              "answer": "I've seen dozens of clips on YouTube, but hearing that guitar solo in person gave me chills."
+            },
+            {
+              "label": "B",
+              "context": "Meeting a remote teammate",
+              "prompt": "Say talking face to face feels totally different from Zoom.",
+              "answer": "After working together over Zoom for a year, finally grabbing coffee in person made everything click."
+            },
+            {
+              "label": "C",
+              "context": "Handling a tricky conversation",
+              "prompt": "Say sensitive feedback shouldn't be sent over text.",
+              "answer": "I never resolve misunderstandings over chat because important conversations are way easier to read in person."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "as long as [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing a coffee shop",
+              "prompt": "Say you don't care about the decor if the Wi-Fi is fast.",
+              "answer": "I'll work from pretty much any cafe as long as the Wi-Fi is stable and there's an outlet near my table."
+            },
+            {
+              "label": "B",
+              "context": "Sharing an apartment",
+              "prompt": "Say you're happy with any roommate who respects quiet hours.",
+              "answer": "Living with roommates works great for me as long as everyone respects quiet hours on weeknights."
+            },
+            {
+              "label": "C",
+              "context": "Eating spicy food",
+              "prompt": "Say you enjoy heat if it doesn't overpower the flavor.",
+              "answer": "I love spicy noodles as long as the chili actually adds flavor instead of just burning my tongue."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "without getting tired of [it]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Rewatching a comfort show",
+              "prompt": "Say you can replay one sitcom for years.",
+              "answer": "I've rewatched that sitcom from start to finish four times without getting tired of it."
+            },
+            {
+              "label": "B",
+              "context": "Eating a favorite breakfast",
+              "prompt": "Say you eat the same meal almost every morning.",
+              "answer": "I could honestly eat eggs on sourdough toast every single morning without getting tired of it."
+            },
+            {
+              "label": "C",
+              "context": "Listening to an album",
+              "prompt": "Say one playlist stays on repeat during commutes.",
+              "answer": "That acoustic playlist has been my commute soundtrack for months without me getting tired of it."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "pick [A] over [B]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Books vs. movies",
+              "prompt": "Say you usually choose reading the novel first.",
+              "answer": "When an adaptation comes out, I'll almost always pick the book over the movie because you get more detail."
+            },
+            {
+              "label": "B",
+              "context": "Morning vs. night workouts",
+              "prompt": "Say you prefer exercising early before work.",
+              "answer": "I'm way more consistent when I pick a morning workout over going after a long day at the office."
+            },
+            {
+              "label": "C",
+              "context": "Cooking vs. takeout",
+              "prompt": "Say you'd rather make a simple dinner at home.",
+              "answer": "On weeknights, I usually pick a quick stir-fry at home over waiting forty minutes for delivery."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "give [a room] more character",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Decorating a small apartment",
+              "prompt": "Say vintage lamps add warmth to a plain rental.",
+              "answer": "Adding a couple of warm floor lamps and a woven rug can really give a boring rental apartment more character."
+            },
+            {
+              "label": "B",
+              "context": "Setting up a home office",
+              "prompt": "Say framed posters make a workspace feel personal.",
+              "answer": "I put up a few prints from local artists just to give my desk corner more character."
+            },
+            {
+              "label": "C",
+              "context": "Choosing a cafe",
+              "prompt": "Say mismatched wooden chairs make a spot feel cozy.",
+              "answer": "Places with brick walls and secondhand bookshelves always give a coffee shop way more character than sterile chains."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I prefer spend my vacation rushing from place to place.",
+          "corrected": "I prefer spending my vacation rushing from place to place.",
+          "focus": "prefer + V-ing (or 'prefer to spend'), not bare infinitive"
+        },
+        {
+          "id": "e2",
+          "flawed": "I like taking things on my own pace when I travel.",
+          "corrected": "I like taking things at my own pace when I travel.",
+          "focus": "fixed preposition: 'at my own pace' (not 'on')"
+        },
+        {
+          "id": "e3",
+          "flawed": "What I really want is build a relaxed daily life.",
+          "corrected": "What I really want is to build a relaxed daily life.",
+          "focus": "cleft sentence: 'What I want is to + base verb'"
+        },
+        {
+          "id": "e4",
+          "flawed": "I don't love the idea of grind for months just to escape.",
+          "corrected": "I don't love the idea of grinding for months just to escape.",
+          "focus": "preposition + gerund: 'the idea of grinding'"
+        },
+        {
+          "id": "e5",
+          "flawed": "China and US are both on the top of my travel list.",
+          "corrected": "China and the US are both at the top of my travel list.",
+          "focus": "article 'the US' + preposition 'at the top of'"
+        },
+        {
+          "id": "e6",
+          "flawed": "My family couldn't afford going on long trips when I was young.",
+          "corrected": "My family couldn't afford to go on long trips when I was young.",
+          "focus": "afford + to-infinitive (not V-ing)"
+        },
+        {
+          "id": "e7",
+          "flawed": "I would love to watch a rocket launch by person someday.",
+          "corrected": "I would love to watch a rocket launch in person someday.",
+          "focus": "fixed phrase: 'in person' (not 'by person')"
+        },
+        {
+          "id": "e8",
+          "flawed": "I could look at that photo for years without get tired of it.",
+          "corrected": "I could look at that photo for years without getting tired of it.",
+          "focus": "preposition + gerund: 'without getting tired of'"
+        },
+        {
+          "id": "e9",
+          "flawed": "As long as it will complement my home, I'd hang it up.",
+          "corrected": "As long as it complements my home, I'd hang it up.",
+          "focus": "present simple in 'as long as' condition clauses"
+        },
+        {
+          "id": "e10",
+          "flawed": "If I had to choose, I'd pick a painting than a landscape photo.",
+          "corrected": "If I had to choose, I'd pick a painting over a landscape photo.",
+          "focus": "fixed verb pattern: 'pick A over B' (not 'than')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "anyone who actually wants",
+            "spend their vacation",
+            "rushing from one place to another"
+          ],
+          "answer": "Is there anyone who actually wants to spend their vacation rushing from one place to another?"
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "taking things",
+            "at my own pace",
+            "doing whatever I feel like"
+          ],
+          "answer": "I like taking things at my own pace and doing whatever I feel like."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "what I really want",
+            "build a life where",
+            "every day feels like a vacation",
+            "with some work woven in"
+          ],
+          "answer": "But honestly, what I really want is to build a life where every day feels a little like a vacation, with some work woven in."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "don't love the idea of",
+            "grinding for months",
+            "escape for a week or two",
+            "go right back to the same routine"
+          ],
+          "answer": "I don't love the idea of grinding for months just to escape for a week or two and then go right back to the same routine."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "couldn't afford it",
+            "didn't get many chances",
+            "to go anywhere"
+          ],
+          "answer": "My family couldn't afford it, so I didn't get many chances to go anywhere."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "the farthest I ever went",
+            "to visit a relative",
+            "not exactly a seasoned traveler",
+            "as a kid"
+          ],
+          "answer": "The farthest I ever went was Da Nang, to visit a relative, so no, I wasn't exactly a seasoned traveler as a kid."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "quite a few",
+            "China and the US",
+            "at the top of my list"
+          ],
+          "answer": "Quite a few, but China and the US are at the top of my list."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "both are enormous",
+            "completely different landscapes and climates",
+            "regional cultures",
+            "within one country"
+          ],
+          "answer": "Both are enormous, so you can find completely different landscapes, climates, and regional cultures within one country."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "as for the US",
+            "try authentic Texas barbecue",
+            "watch a rocket launch",
+            "in person"
+          ],
+          "answer": "As for the US, I'd love to try authentic Texas barbecue and watch a rocket launch in person."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "a photo I took myself",
+            "somewhere I loved visiting",
+            "carry real memories",
+            "without getting tired of it"
+          ],
+          "answer": "Ideally, it'd be a photo I took myself somewhere I loved visiting, because it'd carry real memories and I could look at it for years without getting tired of it."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "that said",
+            "if I had to choose",
+            "pick a piece of art over a landscape photo",
+            "gives a room more character"
+          ],
+          "answer": "That said, if I had to choose, I'd pick a piece of art over a landscape photo because art gives a room more character."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you prefer a leisurely or a busy holiday?",
+          "target_phrases": [
+            "no question",
+            "rush from one place to another",
+            "take things at my own pace",
+            "with some work woven in",
+            "grind for months",
+            "go right back to the same routine"
+          ],
+          "model_answer": "A relaxed one, no question. Is there anyone who actually wants to spend their vacation rushing from one place to another? I like taking things at my own pace and doing whatever I feel like. But honestly, what I really want is to build a life where every day feels a little like a vacation, with some work woven in. I don't love the idea of grinding for months just to escape for a week or two and then go right back to the same routine. That cycle sounds kind of depressing.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Did you ever travel to a faraway place when you were a child?",
+          "target_phrases": [
+            "can't afford it",
+            "a seasoned traveler"
+          ],
+          "model_answer": "Not really. My family couldn't afford it, so I didn't get many chances to go anywhere. The farthest I ever went was Da Nang, to visit a relative, so no, I wasn't exactly a seasoned traveler as a kid.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Which country would you like to travel to in the future?",
+          "target_phrases": [
+            "at the top of my list",
+            "regional cultures",
+            "cultural and geographic diversity",
+            "try authentic Texas barbecue",
+            "in person"
+          ],
+          "model_answer": "Quite a few, but China and the US are at the top of my list. Both are enormous, so you can find completely different landscapes, climates, and regional cultures within one country. China especially fascinates me because of its cultural and geographic diversity. As for the US, I'd love to try authentic Texas barbecue and watch a rocket launch in person.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Would you like to have a beautiful picture of a view on the wall at home?",
+          "target_phrases": [
+            "as long as",
+            "complement the overall look",
+            "carry real memories",
+            "get tired of it",
+            "that said",
+            "if I had to choose",
+            "pick A over B",
+            "give a room more character"
+          ],
+          "model_answer": "Yes, as long as it complements the overall look of my home. Ideally, it'd be a photo I took myself somewhere I loved visiting, because it'd carry real memories and I could look at it for years without getting tired of it. That said, if I had to choose, I'd pick a piece of art over a landscape photo because art gives a room more character.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

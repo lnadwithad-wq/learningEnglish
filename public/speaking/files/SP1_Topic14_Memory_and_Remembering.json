@@ -1,0 +1,1820 @@
+{
+  "topic_id": 14,
+  "topic": "Memory & Remembering",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 40,
+    "matching_rounds": 4,
+    "core_sentences": 16,
+    "gap_fill_items_total": 48,
+    "pass1_total_blanks": 55,
+    "pass2_total_blanks": 105,
+    "pass3_total_blanks": 154,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 13,
+    "reconstruction_items": 16,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "go through a difficult period",
+          "meaning": "experience a stressful or demanding stretch of time"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a while back",
+          "meaning": "some time ago in the past"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "pile up at once",
+          "meaning": "accumulate rapidly all at the same time"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "structure",
+          "phrase": "on top of [going to school]",
+          "meaning": "in addition to another heavy commitment"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "juggle [nonstop group projects]",
+          "meaning": "try to manage several demanding responsibilities simultaneously"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "structure",
+          "phrase": "it wasn't just [X], either",
+          "meaning": "used to introduce an additional factor beyond the first one"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "completely worn out",
+          "meaning": "physically or mentally exhausted from overwork"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "all over the place",
+          "meaning": "irregular, chaotic, or lacking any steady routine"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "structure",
+          "phrase": "it's no surprise [that...]",
+          "meaning": "it is completely understandable or predictable"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "stay on top of [schedules and deadlines]",
+          "meaning": "keep control of and manage ongoing obligations well"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "move past that chapter",
+          "meaning": "leave a hard phase of life behind and move forward"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "keep track of [things]",
+          "meaning": "monitor and remember details, tasks, or progress accurately"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "lose track of [deadlines]",
+          "meaning": "fail to stay aware of or remember something important"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "memory is like a sieve",
+          "meaning": "a memory that lets information slip away almost immediately"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "structure",
+          "phrase": "when it comes to [names]",
+          "meaning": "regarding or in the specific area of something"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "structure",
+          "phrase": "weirdly enough",
+          "meaning": "strangely; used to introduce a surprising contrast"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "build a mental map",
+          "meaning": "create an organized picture of linked details in your mind"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "make a point of [writing down...]",
+          "meaning": "deliberately make sure to do something you consider important"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "write down [little details]",
+          "meaning": "record information on paper or a device so you do not forget it"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "jot [names] down",
+          "meaning": "note something down quickly and briefly"
+        },
+        {
+          "id": "m21",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "blank on [someone's name]",
+          "meaning": "suddenly fail to remember something you ought to know"
+        },
+        {
+          "id": "m22",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "draw a blank",
+          "meaning": "be completely unable to remember or think of an answer"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "retain [information]",
+          "meaning": "hold onto and keep facts or details in your memory"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "structure",
+          "phrase": "not particularly",
+          "meaning": "not especially; an understated way of saying no"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "structure",
+          "phrase": "oddly enough",
+          "meaning": "surprisingly or unexpectedly"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "off the top of my head",
+          "meaning": "straight from memory without checking any notes"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "structure",
+          "phrase": "it's not like [my memory is hopeless]",
+          "meaning": "used to push back against an extreme assumption"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be naturally blessed with [effortless recall]",
+          "meaning": "be born with a fortunate natural gift or ability"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "effortless recall",
+          "meaning": "the ability to remember things easily without strain"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "be wired to [retain information]",
+          "meaning": "be naturally built or predisposed to work a certain way"
+        },
+        {
+          "id": "m31",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "without even trying",
+          "meaning": "effortlessly, with zero deliberate practice"
+        },
+        {
+          "id": "m32",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "come down to [a mix of biology and habit]",
+          "meaning": "be ultimately explained or determined by a core factor"
+        },
+        {
+          "id": "m33",
+          "round": 4,
+          "type": "structure",
+          "phrase": "if we're talking [pure rote memorization]",
+          "meaning": "if we are referring specifically to a certain type of thing"
+        },
+        {
+          "id": "m34",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "rote memorization",
+          "meaning": "learning by mechanical repetition rather than understanding"
+        },
+        {
+          "id": "m35",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "memorize [things] word for word",
+          "meaning": "remember exact wording with total precision"
+        },
+        {
+          "id": "m36",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "not my strong suit",
+          "meaning": "not an area where I excel or have natural strength"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "structure",
+          "phrase": "what I am good at, though, is...",
+          "meaning": "a cleft structure used to pivot from a weakness to a strength"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "make associations",
+          "meaning": "link new information to familiar ideas to help remember it"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "mentally bookmark [information]",
+          "meaning": "flag a detail in your mind so you can retrieve it later"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "things stick for me",
+          "meaning": "information stays in my memory instead of fading"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "Yeah, I went ___ a really difficult period ___ while back when everything was piling ___ ___ once.",
+          "cues": [],
+          "answers": [
+            "through",
+            "a",
+            "up",
+            "at"
+          ],
+          "full_sentence": "Yeah, I went through a really difficult period a while back when everything was piling up at once.",
+          "note": "go through + noun | a while back | pile up | at once"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "I was working several part-time jobs, about six hours ___ day ___ top ___ ___ to school, and juggling nonstop group projects.",
+          "cues": [],
+          "answers": [
+            "a",
+            "on",
+            "of",
+            "going"
+          ],
+          "full_sentence": "I was working several part-time jobs, about six hours a day on top of going to school, and juggling nonstop group projects.",
+          "note": "six hours a day | on top of + V-ing"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "My body was completely worn ___, and my eating schedule was all ___ ___ place.",
+          "cues": [],
+          "answers": [
+            "out",
+            "over",
+            "the"
+          ],
+          "full_sentence": "My body was completely worn out, and my eating schedule was all over the place.",
+          "note": "worn out | all over the place"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "So it's really ___ surprise I couldn't stay ___ top ___ schedules and deadlines.",
+          "cues": [],
+          "answers": [
+            "no",
+            "on",
+            "of"
+          ],
+          "full_sentence": "So it's really no surprise I couldn't stay on top of schedules and deadlines.",
+          "note": "it's no surprise | stay on top of (no 'the')"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Thankfully, I've moved ___ that chapter now, so I can finally slow ___ and keep track ___ things properly.",
+          "cues": [],
+          "answers": [
+            "past",
+            "down",
+            "of"
+          ],
+          "full_sentence": "Thankfully, I've moved past that chapter now, so I can finally slow down and keep track of things properly.",
+          "note": "move past + noun | slow down | keep track of"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "My memory is ___ ___ sieve when it comes ___ names.",
+          "cues": [],
+          "answers": [
+            "like",
+            "a",
+            "to"
+          ],
+          "full_sentence": "My memory is like a sieve when it comes to names.",
+          "note": "like a sieve | when it comes to + noun"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Weirdly ___, I'll remember people's faces, their hobbies, and even ___ kind ___ music they listen ___, just not their actual names.",
+          "cues": [],
+          "answers": [
+            "enough",
+            "the",
+            "of",
+            "to"
+          ],
+          "full_sentence": "Weirdly enough, I'll remember people's faces, their hobbies, and even the kind of music they listen to, just not their actual names.",
+          "note": "weirdly enough | the kind of | listen to (keep trailing preposition)"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I try to build a mental map ___ people, or I'll make a point ___ ___ down their names and little details about them, because I'd feel pretty bad if I blanked ___ someone's name.",
+          "cues": [],
+          "answers": [
+            "of",
+            "of",
+            "writing",
+            "on"
+          ],
+          "full_sentence": "I try to build a mental map of people, or I'll make a point of writing down their names and little details about them, because I'd feel pretty bad if I blanked on someone's name.",
+          "note": "mental map of | make a point of + V-ing | blank on"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "It's honestly kind ___ strange ___ my brain retains everything ___ ___ one label you actually need.",
+          "cues": [],
+          "answers": [
+            "of",
+            "how",
+            "except",
+            "the"
+          ],
+          "full_sentence": "It's honestly kind of strange how my brain retains everything except the one label you actually need.",
+          "note": "kind of + adj | strange how + clause | except the one"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "Oddly ___, I can recite 30 digits of pi ___ ___ top of my head, so it's not ___ my memory is completely hopeless.",
+          "cues": [],
+          "answers": [
+            "enough",
+            "off",
+            "the",
+            "like"
+          ],
+          "full_sentence": "Oddly enough, I can recite 30 digits of pi off the top of my head, so it's not like my memory is completely hopeless.",
+          "note": "oddly enough | off the top of my head | it's not like + clause"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I just wasn't naturally blessed ___ effortless recall, so I basically have ___ train ___.",
+          "cues": [],
+          "answers": [
+            "with",
+            "to",
+            "it"
+          ],
+          "full_sentence": "I just wasn't naturally blessed with effortless recall, so I basically have to train it.",
+          "note": "blessed with (not 'by') | have to + base verb"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "Some people seem wired ___ retain information ___ even ___.",
+          "cues": [],
+          "answers": [
+            "to",
+            "without",
+            "trying"
+          ],
+          "full_sentence": "Some people seem wired to retain information without even trying.",
+          "note": "wired to + base verb | without + V-ing"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "I don't really know why, I guess it comes ___ ___ ___ mix ___ biology and habit.",
+          "cues": [],
+          "answers": [
+            "down",
+            "to",
+            "a",
+            "of"
+          ],
+          "full_sentence": "I don't really know why, I guess it comes down to a mix of biology and habit.",
+          "note": "come down to + noun | a mix of A and B"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "I can sing a song a thousand times and still blank ___ the lyrics, so memorizing things word ___ word is really ___ my strong suit.",
+          "cues": [],
+          "answers": [
+            "on",
+            "for",
+            "not"
+          ],
+          "full_sentence": "I can sing a song a thousand times and still blank on the lyrics, so memorizing things word for word is really not my strong suit.",
+          "note": "blank on + noun | word for word | not my strong suit"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "___ I am good ___, though, is making associations and building a mental map ___ I can mentally bookmark information.",
+          "cues": [],
+          "answers": [
+            "What",
+            "at",
+            "so"
+          ],
+          "full_sentence": "What I am good at, though, is making associations and building a mental map so I can mentally bookmark information.",
+          "note": "What I am good at is + V-ing | so + clause"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "That's pretty much ___ only way things stick ___ ___.",
+          "cues": [],
+          "answers": [
+            "the",
+            "for",
+            "me"
+          ],
+          "full_sentence": "That's pretty much the only way things stick for me.",
+          "note": "the only way | stick for + person"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "Yeah, I went ___ a really difficult ___ ___ while back when everything was ___ ___ ___ once.",
+          "cues": [
+            "prep.",
+            "stretch of time",
+            "article",
+            "accumulating",
+            "particle",
+            "prep."
+          ],
+          "answers": [
+            "through",
+            "period",
+            "a",
+            "piling",
+            "up",
+            "at"
+          ],
+          "full_sentence": "Yeah, I went through a really difficult period a while back when everything was piling up at once."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "I was working several part-time jobs, about six hours ___ day ___ top ___ ___ to school, and ___ nonstop group ___.",
+          "cues": [
+            "article",
+            "prep.",
+            "prep.",
+            "attending (V-ing)",
+            "balancing/managing",
+            "team assignments"
+          ],
+          "answers": [
+            "a",
+            "on",
+            "of",
+            "going",
+            "juggling",
+            "projects"
+          ],
+          "full_sentence": "I was working several part-time jobs, about six hours a day on top of going to school, and juggling nonstop group projects."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "My body was ___ ___ ___, and my eating ___ was all ___ ___ place.",
+          "cues": [
+            "totally",
+            "exhausted",
+            "particle",
+            "routine/timetable",
+            "prep.",
+            "article"
+          ],
+          "answers": [
+            "completely",
+            "worn",
+            "out",
+            "schedule",
+            "over",
+            "the"
+          ],
+          "full_sentence": "My body was completely worn out, and my eating schedule was all over the place."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "So it's really ___ ___ I couldn't ___ ___ top ___ schedules and ___.",
+          "cues": [
+            "negation",
+            "shock/wonder",
+            "keep/remain",
+            "prep.",
+            "prep.",
+            "due dates"
+          ],
+          "answers": [
+            "no",
+            "surprise",
+            "stay",
+            "on",
+            "of",
+            "deadlines"
+          ],
+          "full_sentence": "So it's really no surprise I couldn't stay on top of schedules and deadlines."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "Thankfully, I've ___ ___ that ___ now, so I can finally slow ___ and ___ ___ ___ things properly.",
+          "cues": [
+            "progressed",
+            "beyond",
+            "phase/stage",
+            "particle",
+            "maintain",
+            "record/monitor",
+            "prep."
+          ],
+          "answers": [
+            "moved",
+            "past",
+            "chapter",
+            "down",
+            "keep",
+            "track",
+            "of"
+          ],
+          "full_sentence": "Thankfully, I've moved past that chapter now, so I can finally slow down and keep track of things properly."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "My memory is ___ ___ ___ when it ___ ___ names.",
+          "cues": [
+            "prep.",
+            "article",
+            "strainer/mesh",
+            "arrives/relates",
+            "prep."
+          ],
+          "answers": [
+            "like",
+            "a",
+            "sieve",
+            "comes",
+            "to"
+          ],
+          "full_sentence": "My memory is like a sieve when it comes to names."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "___ ___, I'll remember people's faces, their hobbies, and even ___ kind ___ music they ___ ___, just not their ___ names.",
+          "cues": [
+            "strangely",
+            "adv.",
+            "article",
+            "prep.",
+            "hear/enjoy",
+            "prep.",
+            "real/exact"
+          ],
+          "answers": [
+            "Weirdly",
+            "enough",
+            "the",
+            "of",
+            "listen",
+            "to",
+            "actual"
+          ],
+          "full_sentence": "Weirdly enough, I'll remember people's faces, their hobbies, and even the kind of music they listen to, just not their actual names."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I try to build a ___ ___ ___ people, or I'll make a ___ ___ ___ down their names and little details about them, because I'd feel pretty bad if I ___ ___ someone's name.",
+          "cues": [
+            "cognitive",
+            "layout/chart",
+            "prep.",
+            "deliberate effort",
+            "prep.",
+            "recording (V-ing)",
+            "suddenly forgot",
+            "prep."
+          ],
+          "answers": [
+            "mental",
+            "map",
+            "of",
+            "point",
+            "of",
+            "writing",
+            "blanked",
+            "on"
+          ],
+          "full_sentence": "I try to build a mental map of people, or I'll make a point of writing down their names and little details about them, because I'd feel pretty bad if I blanked on someone's name."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "It's honestly kind ___ ___ ___ my brain ___ everything ___ ___ one ___ you actually need.",
+          "cues": [
+            "prep.",
+            "peculiar",
+            "conj.",
+            "holds onto",
+            "apart from",
+            "article",
+            "tag/identifier"
+          ],
+          "answers": [
+            "of",
+            "strange",
+            "how",
+            "retains",
+            "except",
+            "the",
+            "label"
+          ],
+          "full_sentence": "It's honestly kind of strange how my brain retains everything except the one label you actually need."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ ___, I can ___ 30 digits of pi ___ ___ top of my head, so it's not ___ my memory is completely ___.",
+          "cues": [
+            "surprisingly",
+            "adv.",
+            "say from memory",
+            "prep.",
+            "article",
+            "conj.",
+            "beyond saving"
+          ],
+          "answers": [
+            "Oddly",
+            "enough",
+            "recite",
+            "off",
+            "the",
+            "like",
+            "hopeless"
+          ],
+          "full_sentence": "Oddly enough, I can recite 30 digits of pi off the top of my head, so it's not like my memory is completely hopeless."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I just wasn't naturally ___ ___ ___ ___, so I basically have ___ ___ ___.",
+          "cues": [
+            "gifted",
+            "prep.",
+            "easy/smooth",
+            "retrieval",
+            "infinitive",
+            "practice/develop",
+            "pronoun"
+          ],
+          "answers": [
+            "blessed",
+            "with",
+            "effortless",
+            "recall",
+            "to",
+            "train",
+            "it"
+          ],
+          "full_sentence": "I just wasn't naturally blessed with effortless recall, so I basically have to train it."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "Some people seem ___ ___ ___ information ___ even ___.",
+          "cues": [
+            "built/programmed",
+            "infinitive",
+            "keep/store",
+            "prep.",
+            "making effort (V-ing)"
+          ],
+          "answers": [
+            "wired",
+            "to",
+            "retain",
+            "without",
+            "trying"
+          ],
+          "full_sentence": "Some people seem wired to retain information without even trying."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "I don't really know why, I guess it ___ ___ ___ ___ ___ ___ ___ and ___.",
+          "cues": [
+            "boils/narrows",
+            "particle",
+            "prep.",
+            "article",
+            "combination",
+            "prep.",
+            "genetics/nature",
+            "daily routine"
+          ],
+          "answers": [
+            "comes",
+            "down",
+            "to",
+            "a",
+            "mix",
+            "of",
+            "biology",
+            "habit"
+          ],
+          "full_sentence": "I don't really know why, I guess it comes down to a mix of biology and habit."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "I can sing a song a thousand times and still ___ ___ the ___, so memorizing things word ___ word is really ___ my ___ ___.",
+          "cues": [
+            "forget suddenly",
+            "prep.",
+            "song words",
+            "prep.",
+            "negation",
+            "best/main",
+            "strength/area"
+          ],
+          "answers": [
+            "blank",
+            "on",
+            "lyrics",
+            "for",
+            "not",
+            "strong",
+            "suit"
+          ],
+          "full_sentence": "I can sing a song a thousand times and still blank on the lyrics, so memorizing things word for word is really not my strong suit."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "___ I am good ___, though, is making ___ and building a ___ ___ ___ I can mentally ___ information.",
+          "cues": [
+            "cleft pronoun",
+            "prep.",
+            "mental links",
+            "cognitive",
+            "layout/chart",
+            "conj.",
+            "flag/save"
+          ],
+          "answers": [
+            "What",
+            "at",
+            "associations",
+            "mental",
+            "map",
+            "so",
+            "bookmark"
+          ],
+          "full_sentence": "What I am good at, though, is making associations and building a mental map so I can mentally bookmark information."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "That's ___ ___ ___ only way things ___ ___ ___.",
+          "cues": [
+            "almost",
+            "adv.",
+            "article",
+            "stay/remain",
+            "prep.",
+            "pronoun"
+          ],
+          "answers": [
+            "pretty",
+            "much",
+            "the",
+            "stick",
+            "for",
+            "me"
+          ],
+          "full_sentence": "That's pretty much the only way things stick for me."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "Yeah, I ___ ___ a really ___ ___ ___ ___ ___ when everything was ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "went",
+            "through",
+            "difficult",
+            "period",
+            "a",
+            "while",
+            "back",
+            "piling",
+            "up",
+            "at",
+            "once"
+          ],
+          "full_sentence": "Yeah, I went through a really difficult period a while back when everything was piling up at once."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "I was working several ___ jobs, about six hours ___ day ___ ___ ___ ___ to school, and ___ ___ group ___.",
+          "cues": [],
+          "answers": [
+            "part-time",
+            "a",
+            "on",
+            "top",
+            "of",
+            "going",
+            "juggling",
+            "nonstop",
+            "projects"
+          ],
+          "full_sentence": "I was working several part-time jobs, about six hours a day on top of going to school, and juggling nonstop group projects."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "My body was ___ ___ ___, and my ___ ___ was ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "completely",
+            "worn",
+            "out",
+            "eating",
+            "schedule",
+            "all",
+            "over",
+            "the",
+            "place"
+          ],
+          "full_sentence": "My body was completely worn out, and my eating schedule was all over the place."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "So it's really ___ ___ I couldn't ___ ___ ___ ___ ___ and ___.",
+          "cues": [],
+          "answers": [
+            "no",
+            "surprise",
+            "stay",
+            "on",
+            "top",
+            "of",
+            "schedules",
+            "deadlines"
+          ],
+          "full_sentence": "So it's really no surprise I couldn't stay on top of schedules and deadlines."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "Thankfully, I've ___ ___ that ___ now, so I can finally ___ ___ and ___ ___ ___ things ___.",
+          "cues": [],
+          "answers": [
+            "moved",
+            "past",
+            "chapter",
+            "slow",
+            "down",
+            "keep",
+            "track",
+            "of",
+            "properly"
+          ],
+          "full_sentence": "Thankfully, I've moved past that chapter now, so I can finally slow down and keep track of things properly."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "My ___ is ___ ___ ___ ___ it ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "memory",
+            "like",
+            "a",
+            "sieve",
+            "when",
+            "comes",
+            "to",
+            "names"
+          ],
+          "full_sentence": "My memory is like a sieve when it comes to names."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ ___, I'll remember people's ___, their ___, and even ___ ___ ___ music they ___ ___, just not their ___ ___.",
+          "cues": [],
+          "answers": [
+            "Weirdly",
+            "enough",
+            "faces",
+            "hobbies",
+            "the",
+            "kind",
+            "of",
+            "listen",
+            "to",
+            "actual",
+            "names"
+          ],
+          "full_sentence": "Weirdly enough, I'll remember people's faces, their hobbies, and even the kind of music they listen to, just not their actual names."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I try to ___ a ___ ___ ___ people, or I'll ___ a ___ ___ ___ ___ their names and little details about them, because I'd feel pretty bad if I ___ ___ someone's name.",
+          "cues": [],
+          "answers": [
+            "build",
+            "mental",
+            "map",
+            "of",
+            "make",
+            "point",
+            "of",
+            "writing",
+            "down",
+            "blanked",
+            "on"
+          ],
+          "full_sentence": "I try to build a mental map of people, or I'll make a point of writing down their names and little details about them, because I'd feel pretty bad if I blanked on someone's name."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "It's honestly ___ ___ ___ ___ my ___ ___ everything ___ ___ one ___ you actually ___.",
+          "cues": [],
+          "answers": [
+            "kind",
+            "of",
+            "strange",
+            "how",
+            "brain",
+            "retains",
+            "except",
+            "the",
+            "label",
+            "need"
+          ],
+          "full_sentence": "It's honestly kind of strange how my brain retains everything except the one label you actually need."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___, I can ___ 30 digits of pi ___ ___ ___ ___ my ___, so it's ___ ___ my memory is ___ ___.",
+          "cues": [],
+          "answers": [
+            "Oddly",
+            "enough",
+            "recite",
+            "off",
+            "the",
+            "top",
+            "of",
+            "head",
+            "not",
+            "like",
+            "completely",
+            "hopeless"
+          ],
+          "full_sentence": "Oddly enough, I can recite 30 digits of pi off the top of my head, so it's not like my memory is completely hopeless."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I just wasn't ___ ___ ___ ___ ___, so I basically ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "naturally",
+            "blessed",
+            "with",
+            "effortless",
+            "recall",
+            "have",
+            "to",
+            "train",
+            "it"
+          ],
+          "full_sentence": "I just wasn't naturally blessed with effortless recall, so I basically have to train it."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "Some people ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "seem",
+            "wired",
+            "to",
+            "retain",
+            "information",
+            "without",
+            "even",
+            "trying"
+          ],
+          "full_sentence": "Some people seem wired to retain information without even trying."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "I don't really know why, I ___ it ___ ___ ___ ___ ___ ___ ___ and ___.",
+          "cues": [],
+          "answers": [
+            "guess",
+            "comes",
+            "down",
+            "to",
+            "a",
+            "mix",
+            "of",
+            "biology",
+            "habit"
+          ],
+          "full_sentence": "I don't really know why, I guess it comes down to a mix of biology and habit."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "I can sing a song a thousand times and still ___ ___ the ___, so ___ things ___ ___ ___ is really ___ my ___ ___.",
+          "cues": [],
+          "answers": [
+            "blank",
+            "on",
+            "lyrics",
+            "memorizing",
+            "word",
+            "for",
+            "word",
+            "not",
+            "strong",
+            "suit"
+          ],
+          "full_sentence": "I can sing a song a thousand times and still blank on the lyrics, so memorizing things word for word is really not my strong suit."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "___ I am ___ ___, though, is ___ ___ and ___ a ___ ___ ___ I can ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "What",
+            "good",
+            "at",
+            "making",
+            "associations",
+            "building",
+            "mental",
+            "map",
+            "so",
+            "mentally",
+            "bookmark",
+            "information"
+          ],
+          "full_sentence": "What I am good at, though, is making associations and building a mental map so I can mentally bookmark information."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "That's ___ ___ ___ ___ ___ things ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "pretty",
+            "much",
+            "the",
+            "only",
+            "way",
+            "stick",
+            "for",
+            "me"
+          ],
+          "full_sentence": "That's pretty much the only way things stick for me."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "go through a rough/difficult period when everything [is/was] piling up at once",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Moving apartments",
+              "prompt": "Say you had a stressful month when apartment hunting, packing, and work collided.",
+              "answer": "I went through a really rough period last fall when apartment hunting, packing, and work deadlines were all piling up at once."
+            },
+            {
+              "label": "B",
+              "context": "Final exam season",
+              "prompt": "Say your last semester of college felt overwhelming because every paper was due together.",
+              "answer": "I went through a pretty difficult period during my final semester when essays, exams, and internship applications were piling up at once."
+            },
+            {
+              "label": "C",
+              "context": "Launching a side project",
+              "prompt": "Say building a new project got intense when bugs and client requests hit simultaneously.",
+              "answer": "We went through a rough period right before launch when bug fixes, design tweaks, and client requests were piling up at once."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "on top of [V-ing/noun], juggling [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning a language while working",
+              "prompt": "Say you are studying Japanese while working full time and handling freelance edits.",
+              "answer": "On top of working full time, I'm juggling evening Japanese classes and weekend freelance editing."
+            },
+            {
+              "label": "B",
+              "context": "Planning a family trip",
+              "prompt": "Say your sister planned a trip while caring for a toddler and remodeling her kitchen.",
+              "answer": "On top of looking after a toddler, she was juggling hotel bookings and a kitchen remodel."
+            },
+            {
+              "label": "C",
+              "context": "Training for a half-marathon",
+              "prompt": "Say you are training for a race while commuting an hour each way and cooking at home.",
+              "answer": "On top of a two-hour daily commute, I'm juggling half-marathon training and trying to cook actual meals."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "completely worn out + [noun] [is/was] all over the place",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "After a long-haul flight",
+              "prompt": "Say jet lag left you exhausted and ruined your sleep routine.",
+              "answer": "After that 14-hour flight, I was completely worn out, and my sleep schedule was all over the place for a week."
+            },
+            {
+              "label": "B",
+              "context": "Busy holiday season",
+              "prompt": "Say hosting relatives left you drained and threw off your focus.",
+              "answer": "By the end of the holiday week, I was completely worn out, and my focus was all over the place."
+            },
+            {
+              "label": "C",
+              "context": "A chaotic work sprint",
+              "prompt": "Say working late every night left you exhausted and made your energy levels unpredictable.",
+              "answer": "After two weeks of late nights, I was completely worn out, and my energy levels were all over the place."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "it's really no surprise [clause] + stay on top of [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "An overflowing inbox",
+              "prompt": "Say with hundreds of daily emails, it is understandable that people miss messages.",
+              "answer": "When you get a hundred emails a day, it's really no surprise it's hard to stay on top of your inbox."
+            },
+            {
+              "label": "B",
+              "context": "Household chores",
+              "prompt": "Say working six days a week explains why someone cannot keep up with laundry and cleaning.",
+              "answer": "If you're working six days a week, it's really no surprise you can't stay on top of laundry and groceries."
+            },
+            {
+              "label": "C",
+              "context": "Following industry news",
+              "prompt": "Say AI tools change so fast that nobody can keep up with every release.",
+              "answer": "With new tools dropping every week, it's really no surprise most people can't stay on top of every update."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "move past that chapter + slow down and keep track of [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Quitting a toxic job",
+              "prompt": "Say leaving a stressful job let you breathe again and take care of your health.",
+              "answer": "Thankfully, I've moved past that chapter now, so I can finally slow down and keep track of my health properly."
+            },
+            {
+              "label": "B",
+              "context": "Paying off debt",
+              "prompt": "Say getting out of a tight financial year let you budget calmly again.",
+              "answer": "I'm glad I've moved past that chapter, because now I can slow down and keep track of my spending without panicking."
+            },
+            {
+              "label": "C",
+              "context": "Finishing graduate school",
+              "prompt": "Say finishing your thesis let you catch up with friends and personal goals.",
+              "answer": "Now that I've moved past that chapter, I can finally slow down and keep track of personal projects I put on hold."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "my memory is like a sieve when it comes to [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Birthdays and anniversaries",
+              "prompt": "Say you always forget dates unless they are in your calendar.",
+              "answer": "My memory is like a sieve when it comes to birthdays, so everything goes straight into my calendar."
+            },
+            {
+              "label": "B",
+              "context": "Street names",
+              "prompt": "Say you recognize neighborhoods visually but never remember street names.",
+              "answer": "My memory is like a sieve when it comes to street names, even in neighborhoods I walk through every week."
+            },
+            {
+              "label": "C",
+              "context": "Movie titles",
+              "prompt": "Say you remember entire film plots but instantly forget the titles.",
+              "answer": "My memory is like a sieve when it comes to movie titles, even when I can describe the entire plot."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "make a point of [V-ing] because [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Backing up files",
+              "prompt": "Say you back up your laptop every Friday because you once lost a whole project.",
+              "answer": "I make a point of backing up my laptop every Friday because I lost an entire project once and never want to repeat that."
+            },
+            {
+              "label": "B",
+              "context": "Drinking water at your desk",
+              "prompt": "Say you keep a water bottle next to your screen because you otherwise forget to drink all afternoon.",
+              "answer": "I make a point of keeping a full bottle of water on my desk because I'll otherwise go six hours without a sip."
+            },
+            {
+              "label": "C",
+              "context": "Arriving early",
+              "prompt": "Say you leave ten minutes early for meetings because being rushed throws off your mood.",
+              "answer": "I make a point of leaving ten minutes early for appointments because walking in rushed completely throws off my head."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "off the top of my head + it's not like [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Recommending books",
+              "prompt": "Say you can name a few favorite novels right away, so you do read plenty.",
+              "answer": "I can name five favorite novels off the top of my head, so it's not like I never read fiction."
+            },
+            {
+              "label": "B",
+              "context": "Cooking without recipes",
+              "prompt": "Say you know several weeknight dinners by heart, so you are not helpless in the kitchen.",
+              "answer": "I can cook at least six solid dinners off the top of my head, so it's not like I'm completely helpless in the kitchen."
+            },
+            {
+              "label": "C",
+              "context": "Knowing local coffee shops",
+              "prompt": "Say you can list great quiet cafes right away, so you do explore the city.",
+              "answer": "I could give you four great quiet cafes off the top of my head, so it's not like I never leave my desk."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "be wired to [verb] without even trying + come down to a mix of [A] and [B]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Waking up early",
+              "prompt": "Say some people wake up at 6 a.m. naturally, and it is probably genetics and routine.",
+              "answer": "Some people seem wired to wake up at six without even trying, and I guess it comes down to a mix of genetics and routine."
+            },
+            {
+              "label": "B",
+              "context": "Small talk at parties",
+              "prompt": "Say some people charm strangers effortlessly, and it is temperament plus practice.",
+              "answer": "Some people seem wired to work a room without even trying, which probably comes down to a mix of temperament and practice."
+            },
+            {
+              "label": "C",
+              "context": "Picking up accents",
+              "prompt": "Say some learners mimic accents easily, and it is ear training plus exposure.",
+              "answer": "Some people seem wired to pick up accents without even trying, though I think it comes down to a mix of a good ear and constant exposure."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "[V-ing/noun] is really not my strong suit + what I am good at, though, is [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Networking vs. deep one-on-one chats",
+              "prompt": "Say working a crowded room is not your strength, but deep one-on-one conversations are.",
+              "answer": "Small talk in a crowded room is really not my strong suit. What I am good at, though, is having focused one-on-one conversations."
+            },
+            {
+              "label": "B",
+              "context": "Mental math vs. spotting patterns",
+              "prompt": "Say fast mental arithmetic is not your strength, but spotting patterns in data is.",
+              "answer": "Doing fast math in my head is really not my strong suit. What I am good at, though, is spotting patterns once the numbers are on a screen."
+            },
+            {
+              "label": "C",
+              "context": "Improvising speeches vs. writing structured talks",
+              "prompt": "Say speaking off the cuff is not your strength, but organizing clear arguments ahead of time is.",
+              "answer": "Improvising a speech on the spot is really not my strong suit. What I am good at, though, is structuring a clear argument in advance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Yeah, I went through really difficult period a while back when everything was piling on at once.",
+          "corrected": "Yeah, I went through a really difficult period a while back when everything was piling up at once.",
+          "focus": "article 'a' before singular countable 'period'; pile up (not 'pile on')"
+        },
+        {
+          "id": "e2",
+          "flawed": "I was working several part-time jobs on top of go to school and juggled nonstop group project.",
+          "corrected": "I was working several part-time jobs on top of going to school and juggling nonstop group projects.",
+          "focus": "on top of + V-ing; parallel -ing ('working ... and juggling'); plural 'projects'"
+        },
+        {
+          "id": "e3",
+          "flawed": "My body was completely wore out, and my eating schedule was all over places.",
+          "corrected": "My body was completely worn out, and my eating schedule was all over the place.",
+          "focus": "past participle 'worn out' (not 'wore'); fixed idiom 'all over the place'"
+        },
+        {
+          "id": "e4",
+          "flawed": "So it's really no surprise I couldn't stay on the top of schedules and keep a track of things.",
+          "corrected": "So it's really no surprise I couldn't stay on top of schedules and keep track of things.",
+          "focus": "stay on top of (no 'the'); keep track of (no 'a')"
+        },
+        {
+          "id": "e5",
+          "flawed": "My memory is like sieve when it comes to remember people's names.",
+          "corrected": "My memory is like a sieve when it comes to remembering people's names.",
+          "focus": "article 'a' in 'like a sieve'; when it comes to + V-ing (preposition 'to')"
+        },
+        {
+          "id": "e6",
+          "flawed": "I'll remember people's faces and the kind of music they listen, just not their actual name.",
+          "corrected": "I'll remember people's faces and the kind of music they listen to, just not their actual names.",
+          "focus": "keep trailing preposition in 'listen to'; plural 'names' to match 'people's'"
+        },
+        {
+          "id": "e7",
+          "flawed": "I make a point to writing down their names because I'd feel pretty bad if I blanked about someone's name.",
+          "corrected": "I make a point of writing down their names because I'd feel pretty bad if I blanked on someone's name.",
+          "focus": "make a point of + V-ing (not 'to V-ing'); blank on (not 'about')"
+        },
+        {
+          "id": "e8",
+          "flawed": "It's kind of strange how my brain retain everything except the one label you actually needs.",
+          "corrected": "It's kind of strange how my brain retains everything except the one label you actually need.",
+          "focus": "3rd-person singular 'brain retains'; base verb 'you need'"
+        },
+        {
+          "id": "e9",
+          "flawed": "I can recite 30 digits of pi on the top of my head, so it's not like my memory completely hopeless.",
+          "corrected": "I can recite 30 digits of pi off the top of my head, so it's not like my memory is completely hopeless.",
+          "focus": "off the top of my head (not 'on'); keep copula 'is' before adjective 'hopeless'"
+        },
+        {
+          "id": "e10",
+          "flawed": "I just wasn't naturally blessed by effortless recall, so I basically have to train them.",
+          "corrected": "I just wasn't naturally blessed with effortless recall, so I basically have to train it.",
+          "focus": "blessed with (not 'by'); singular pronoun 'it' referring back to uncountable 'recall'"
+        },
+        {
+          "id": "e11",
+          "flawed": "Some people seem wired for retaining information without even try.",
+          "corrected": "Some people seem wired to retain information without even trying.",
+          "focus": "wired to + base verb; without + V-ing ('without even trying')"
+        },
+        {
+          "id": "e12",
+          "flawed": "I don't really know why, I guess it comes down with a mix between biology and habit.",
+          "corrected": "I don't really know why, I guess it comes down to a mix of biology and habit.",
+          "focus": "come down to (not 'with'); a mix of A and B (not 'between')"
+        },
+        {
+          "id": "e13",
+          "flawed": "Memorizing things word by word is really not my strong suite, because associations are the only way things sticks for me.",
+          "corrected": "Memorizing things word for word is really not my strong suit, because associations are the only way things stick for me.",
+          "focus": "word for word; strong suit (not 'suite'); plural verb 'things stick'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "went through",
+            "difficult period",
+            "a while back",
+            "piling up",
+            "at once"
+          ],
+          "answer": "Yeah, I went through a really difficult period a while back when everything was piling up at once."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "several part-time jobs",
+            "six hours a day",
+            "on top of",
+            "going to school",
+            "juggling",
+            "nonstop group projects"
+          ],
+          "answer": "I was working several part-time jobs, about six hours a day on top of going to school, and juggling nonstop group projects."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "body",
+            "completely worn out",
+            "eating schedule",
+            "all over the place"
+          ],
+          "answer": "My body was completely worn out, and my eating schedule was all over the place."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "really no surprise",
+            "couldn't stay on top of",
+            "schedules and deadlines"
+          ],
+          "answer": "So it's really no surprise I couldn't stay on top of schedules and deadlines."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "thankfully",
+            "moved past that chapter",
+            "slow down",
+            "keep track of",
+            "properly"
+          ],
+          "answer": "Thankfully, I've moved past that chapter now, so I can finally slow down and keep track of things properly."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "memory",
+            "like a sieve",
+            "when it comes to",
+            "names"
+          ],
+          "answer": "My memory is like a sieve when it comes to names."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "weirdly enough",
+            "faces",
+            "hobbies",
+            "kind of music they listen to",
+            "actual names"
+          ],
+          "answer": "Weirdly enough, I'll remember people's faces, their hobbies, and even the kind of music they listen to, just not their actual names."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "build a mental map",
+            "make a point of",
+            "writing down",
+            "little details",
+            "blanked on"
+          ],
+          "answer": "I try to build a mental map of people, or I'll make a point of writing down their names and little details about them, because I'd feel pretty bad if I blanked on someone's name."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "honestly kind of strange",
+            "brain retains",
+            "except",
+            "one label you actually need"
+          ],
+          "answer": "It's honestly kind of strange how my brain retains everything except the one label you actually need."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "oddly enough",
+            "recite 30 digits of pi",
+            "off the top of my head",
+            "not like",
+            "completely hopeless"
+          ],
+          "answer": "Oddly enough, I can recite 30 digits of pi off the top of my head, so it's not like my memory is completely hopeless."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "wasn't naturally blessed with",
+            "effortless recall",
+            "basically have to train it"
+          ],
+          "answer": "I just wasn't naturally blessed with effortless recall, so I basically have to train it."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "some people",
+            "seem wired to",
+            "retain information",
+            "without even trying"
+          ],
+          "answer": "Some people seem wired to retain information without even trying."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "don't really know why",
+            "comes down to",
+            "mix of biology and habit"
+          ],
+          "answer": "I don't really know why, I guess it comes down to a mix of biology and habit."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "sing a song a thousand times",
+            "blank on the lyrics",
+            "word for word",
+            "not my strong suit"
+          ],
+          "answer": "I can sing a song a thousand times and still blank on the lyrics, so memorizing things word for word is really not my strong suit."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "what I am good at",
+            "making associations",
+            "building a mental map",
+            "mentally bookmark information"
+          ],
+          "answer": "What I am good at, though, is making associations and building a mental map so I can mentally bookmark information."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "pretty much",
+            "the only way",
+            "things stick for me"
+          ],
+          "answer": "That's pretty much the only way things stick for me."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Have you ever gone through a period when you kept forgetting things?",
+          "target_phrases": [
+            "went through a really difficult period",
+            "a while back",
+            "piling up at once",
+            "on top of going to school",
+            "juggling nonstop group projects",
+            "completely worn out",
+            "all over the place",
+            "no surprise",
+            "stay on top of schedules and deadlines",
+            "moved past that chapter",
+            "keep track of things properly"
+          ],
+          "model_answer": "Yeah, I went through a really difficult period a while back. Honestly, those were probably the worst years of my life. Everything was piling up at once. I was working several part-time jobs, about six hours a day on top of going to school, and juggling nonstop group projects. It wasn't just the financial stress, either. My body was completely worn out, and my eating schedule was all over the place. So it's really no surprise I couldn't stay on top of schedules and deadlines. Thankfully, I've moved past that chapter now, so I can finally slow down and keep track of things properly.",
+          "short_version_20_25s": "Yeah, I went through a really rough period juggling multiple part-time jobs, school, and endless group projects. Between the financial stress and my body being completely worn out, it's no surprise I kept losing track of deadlines. Thankfully, I'm past that chapter now and can actually stay organized.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "How good are you at remembering people's names?",
+          "target_phrases": [
+            "memory is like a sieve",
+            "when it comes to names",
+            "weirdly enough",
+            "build a mental map",
+            "make a point of writing down",
+            "blanked on someone's name",
+            "brain retains everything"
+          ],
+          "model_answer": "My memory is like a sieve when it comes to names. Weirdly enough, I'll remember people's faces, their hobbies, and even the kind of music they listen to, just not their actual names. I don't really know why, because I actually think names are pretty meaningful. I try to build a mental map of people, or I'll make a point of writing down their names and little details about them, because I'd feel pretty bad if I blanked on someone's name. It's honestly kind of strange how my brain retains everything except the one label you actually need.",
+          "short_version_20_25s": "Not great, honestly. My memory is like a sieve for names. Weirdly enough, I'll remember someone's face, their hobbies, and even their taste in music, just not what they're called. I make a point of jotting names down right away because I always feel awful when I draw a blank.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you think it's easy to remember things?",
+          "target_phrases": [
+            "not particularly",
+            "oddly enough",
+            "off the top of my head",
+            "it's not like my memory is completely hopeless",
+            "naturally blessed with effortless recall",
+            "wired to retain information without even trying",
+            "comes down to a mix of biology and habit"
+          ],
+          "model_answer": "Not particularly. I mean, oddly enough, I can recite 30 digits of pi off the top of my head, so it's not like my memory is completely hopeless. I just wasn't naturally blessed with effortless recall, so I basically have to train it. Some people seem wired to retain information without even trying. I don't really know why, I guess it comes down to a mix of biology and habit.",
+          "short_version_20_25s": "Not for me, no. Oddly enough, I can recite 30 digits of pi, so my memory isn't completely hopeless, I just wasn't blessed with effortless recall. Some people retain everything naturally, whereas I have to actively train my brain. I guess it comes down to a mix of biology and habit.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Are you good at memorizing things?",
+          "target_phrases": [
+            "if we're talking pure rote memorization",
+            "blank on the lyrics",
+            "word for word",
+            "not my strong suit",
+            "what I am good at, though, is",
+            "making associations",
+            "building a mental map",
+            "mentally bookmark information",
+            "pretty much the only way things stick for me"
+          ],
+          "model_answer": "If we're talking pure rote memorization, definitely not. I can sing a song a thousand times and still blank on the lyrics, so memorizing things word for word is really not my strong suit. What I am good at, though, is making associations and building a mental map so I can mentally bookmark information. That's pretty much the only way things stick for me.",
+          "short_version_20_25s": "Rote memorization? Definitely not. I can sing a song a thousand times and still forget the lyrics. What actually works for me is making associations and building a mental map so I can bookmark information in my head. That's pretty much the only way anything sticks.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

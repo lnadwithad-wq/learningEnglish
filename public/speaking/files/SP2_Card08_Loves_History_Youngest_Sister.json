@@ -1,0 +1,1901 @@
+{
+  "card_id": "sp2_card08_history_lover_sister",
+  "card_number": 8,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "Describe a person who learns history and loves history",
+  "subject": "Youngest sister",
+  "cue_points": [
+    "Who this person is",
+    "How he/she learns history",
+    "Why he/she loves history",
+    "And explain how you feel about him/her"
+  ],
+  "source_question_bank_id": "C016",
+  "word_count": 296,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 21,
+    "core_sentences": 15,
+    "gap_fill_items_total": 45,
+    "pass1_total_blanks": 44,
+    "pass2_total_blanks": 59,
+    "pass3_total_blanks": 76,
+    "reconstruction_items": 15,
+    "error_correction_items": 14,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 8
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Specialized High School Exam Context",
+      "summary": "Explains Vietnam's selective high school entrance exam system and how the youngest sister chose history.",
+      "sentence_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each target phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p1_m1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "get into a selective high school",
+              "meaning": "gain admission to a competitive, high-ranking school"
+            },
+            {
+              "id": "p1_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "challenging entrance exam",
+              "meaning": "a difficult test required to join a school"
+            },
+            {
+              "id": "p1_m3",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "chosen specialized subject",
+              "meaning": "the main academic field a student selects to focus on"
+            },
+            {
+              "id": "p1_m4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "specialize in history",
+              "meaning": "focus one's main academic study on past events"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar elements from memory to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p1_g1_1",
+              "sentence_id": "s1",
+              "prompt": "In Vietnam, students ___ want ___ get into a selective high school have to take a really challenging entrance exam ___ their chosen specialized subject.",
+              "cues": [],
+              "answers": [
+                "who",
+                "to",
+                "in"
+              ],
+              "full_sentence": "In Vietnam, students who want to get into a selective high school have to take a really challenging entrance exam in their chosen specialized subject."
+            },
+            {
+              "id": "p1_g1_2",
+              "sentence_id": "s2",
+              "prompt": "My brother ___ English, ___ now ___ my youngest sister's turn.",
+              "cues": [],
+              "answers": [
+                "chose",
+                "and",
+                "it's"
+              ],
+              "full_sentence": "My brother chose English, and now it's my youngest sister's turn."
+            },
+            {
+              "id": "p1_g1_3",
+              "sentence_id": "s3",
+              "prompt": "She decided ___ specialize ___ history.",
+              "cues": [],
+              "answers": [
+                "to",
+                "in"
+              ],
+              "full_sentence": "She decided to specialize in history."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations and structures.",
+          "items": [
+            {
+              "id": "p1_g2_1",
+              "sentence_id": "s1",
+              "prompt": "In Vietnam, students who want to ___ a ___ have to take a really ___ in their ___.",
+              "cues": [
+                "phrasal verb: gain admission to",
+                "NP: top-tier upper-secondary campus",
+                "NP: tough admission test",
+                "NP: picked focus field"
+              ],
+              "answers": [
+                "get into",
+                "selective high school",
+                "challenging entrance exam",
+                "chosen specialized subject"
+              ],
+              "full_sentence": "In Vietnam, students who want to get into a selective high school have to take a really challenging entrance exam in their chosen specialized subject."
+            },
+            {
+              "id": "p1_g2_2",
+              "sentence_id": "s2",
+              "prompt": "My brother ___ English, ___ it's my ___ ___.",
+              "cues": [
+                "past verb: picked earlier",
+                "conj + adv: currently then",
+                "possessive NP: baby female sibling",
+                "noun: opportunity or chance"
+              ],
+              "answers": [
+                "chose",
+                "and now",
+                "youngest sister's",
+                "turn"
+              ],
+              "full_sentence": "My brother chose English, and now it's my youngest sister's turn."
+            },
+            {
+              "id": "p1_g2_3",
+              "sentence_id": "s3",
+              "prompt": "She ___ ___ ___.",
+              "cues": [
+                "past verb + inf: made the choice",
+                "verb + prep: focus deeply on",
+                "noun: study of past events"
+              ],
+              "answers": [
+                "decided to",
+                "specialize in",
+                "history"
+              ],
+              "full_sentence": "She decided to specialize in history."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence without cues, recalling both lexical chunks and grammar accurately.",
+          "items": [
+            {
+              "id": "p1_g3_1",
+              "sentence_id": "s1",
+              "prompt": "In Vietnam, students who ___ ___ ___ a really ___ in their ___.",
+              "cues": [],
+              "answers": [
+                "want to get into",
+                "a selective high school",
+                "have to take",
+                "challenging entrance exam",
+                "chosen specialized subject"
+              ],
+              "full_sentence": "In Vietnam, students who want to get into a selective high school have to take a really challenging entrance exam in their chosen specialized subject."
+            },
+            {
+              "id": "p1_g3_2",
+              "sentence_id": "s2",
+              "prompt": "___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "My brother",
+                "chose English,",
+                "and now",
+                "it's my youngest sister's",
+                "turn"
+              ],
+              "full_sentence": "My brother chose English, and now it's my youngest sister's turn."
+            },
+            {
+              "id": "p1_g3_3",
+              "sentence_id": "s3",
+              "prompt": "___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "She",
+                "decided to",
+                "specialize in",
+                "history"
+              ],
+              "full_sentence": "She decided to specialize in history."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence from the cues while keeping the grammar and rhythm natural.",
+          "items": [
+            {
+              "id": "p1_r1",
+              "sentence_id": "s1",
+              "cues": [
+                "Vietnam selective schools",
+                "tough admission test",
+                "picked focus topic"
+              ],
+              "answer": "In Vietnam, students who want to get into a selective high school have to take a really challenging entrance exam in their chosen specialized subject."
+            },
+            {
+              "id": "p1_r2",
+              "sentence_id": "s2",
+              "cues": [
+                "brother picked English",
+                "now sister's chance"
+              ],
+              "answer": "My brother chose English, and now it's my youngest sister's turn."
+            },
+            {
+              "id": "p1_r3",
+              "sentence_id": "s3",
+              "cues": [
+                "chose to focus on",
+                "past events subject"
+              ],
+              "answer": "She decided to specialize in history."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Daily Study Routine & Immersion",
+      "summary": "Details her daily hours, reading habits, timeline mapping, documentaries, and history talks.",
+      "sentence_ids": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each target phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p2_m1",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "immerses herself in the subject",
+              "meaning": "becomes completely absorbed in studying a topic"
+            },
+            {
+              "id": "p2_m2",
+              "round": 1,
+              "type": "prep phrase",
+              "phrase": "on top of her regular schoolwork",
+              "meaning": "in addition to her normal daily classes and homework"
+            },
+            {
+              "id": "p2_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "devotes three to four hours",
+              "meaning": "dedicates a large block of time consistently"
+            },
+            {
+              "id": "p2_m4",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "mapping out how events unfolded",
+              "meaning": "organizing visually how occurrences happened over time"
+            },
+            {
+              "id": "p2_m5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "historical documentaries for fun",
+              "meaning": "non-fiction films about the past watched for enjoyment"
+            },
+            {
+              "id": "p2_m6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "history-related talks",
+              "meaning": "lectures or discussions connected to past events"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar elements from memory to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p2_g1_1",
+              "sentence_id": "s4",
+              "prompt": "Because ___ that, she immerses ___ ___ the subject every day.",
+              "cues": [],
+              "answers": [
+                "of",
+                "herself",
+                "in"
+              ],
+              "full_sentence": "Because of that, she immerses herself in the subject every day."
+            },
+            {
+              "id": "p2_g1_2",
+              "sentence_id": "s5",
+              "prompt": "On top ___ her regular schoolwork, she devotes three ___ four hours ___ day to history.",
+              "cues": [],
+              "answers": [
+                "of",
+                "to",
+                "a"
+              ],
+              "full_sentence": "On top of her regular schoolwork, she devotes three to four hours a day to history."
+            },
+            {
+              "id": "p2_g1_3",
+              "sentence_id": "s6",
+              "prompt": "She spends a lot of time ___ history books and ___ out how events unfolded, ___ in Vietnam and around the world.",
+              "cues": [],
+              "answers": [
+                "reading",
+                "mapping",
+                "both"
+              ],
+              "full_sentence": "She spends a lot of time reading history books and mapping out how events unfolded, both in Vietnam and around the world."
+            },
+            {
+              "id": "p2_g1_4",
+              "sentence_id": "s7",
+              "prompt": "Even ___ her spare time, she watches historical documentaries ___ fun ___ attends history-related talks.",
+              "cues": [],
+              "answers": [
+                "in",
+                "for",
+                "and"
+              ],
+              "full_sentence": "Even in her spare time, she watches historical documentaries for fun and attends history-related talks."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations and structures.",
+          "items": [
+            {
+              "id": "p2_g2_1",
+              "sentence_id": "s4",
+              "prompt": "___, she ___ ___ ___.",
+              "cues": [
+                "linker: for this reason",
+                "reflexive verb: dives deeply in",
+                "prep phrase: within this topic",
+                "time phrase: on a daily basis"
+              ],
+              "answers": [
+                "Because of that",
+                "immerses herself",
+                "in the subject",
+                "every day"
+              ],
+              "full_sentence": "Because of that, she immerses herself in the subject every day."
+            },
+            {
+              "id": "p2_g2_2",
+              "sentence_id": "s5",
+              "prompt": "___ her ___, she ___ three to four ___ to history.",
+              "cues": [
+                "prep phrase: besides, plus",
+                "NP: usual class assignments",
+                "verb: dedicates seriously",
+                "time phrase: daily block"
+              ],
+              "answers": [
+                "On top of",
+                "regular schoolwork",
+                "devotes",
+                "hours a day"
+              ],
+              "full_sentence": "On top of her regular schoolwork, she devotes three to four hours a day to history."
+            },
+            {
+              "id": "p2_g2_3",
+              "sentence_id": "s6",
+              "prompt": "She spends ___ ___ history books and ___ ___, both in Vietnam and around the world.",
+              "cues": [
+                "quantifier phrase: generous duration",
+                "gerund: going through texts",
+                "phrasal verb: charting visually",
+                "clause: way occurrences happened"
+              ],
+              "answers": [
+                "a lot of time",
+                "reading",
+                "mapping out",
+                "how events unfolded"
+              ],
+              "full_sentence": "She spends a lot of time reading history books and mapping out how events unfolded, both in Vietnam and around the world."
+            },
+            {
+              "id": "p2_g2_4",
+              "sentence_id": "s7",
+              "prompt": "Even ___, she watches ___ ___ and ___ history-related talks.",
+              "cues": [
+                "prep phrase: during free hours",
+                "NP: factual films on past",
+                "prep phrase: purely as a hobby",
+                "verb: goes to events"
+              ],
+              "answers": [
+                "in her spare time",
+                "historical documentaries",
+                "for fun",
+                "attends"
+              ],
+              "full_sentence": "Even in her spare time, she watches historical documentaries for fun and attends history-related talks."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence without cues, recalling both lexical chunks and grammar accurately.",
+          "items": [
+            {
+              "id": "p2_g3_1",
+              "sentence_id": "s4",
+              "prompt": "___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Because of that,",
+                "she immerses",
+                "herself in",
+                "the subject",
+                "every day"
+              ],
+              "full_sentence": "Because of that, she immerses herself in the subject every day."
+            },
+            {
+              "id": "p2_g3_2",
+              "sentence_id": "s5",
+              "prompt": "___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "On top of",
+                "her regular schoolwork,",
+                "she devotes",
+                "three to four",
+                "hours a day to history"
+              ],
+              "full_sentence": "On top of her regular schoolwork, she devotes three to four hours a day to history."
+            },
+            {
+              "id": "p2_g3_3",
+              "sentence_id": "s6",
+              "prompt": "She ___ ___ and ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "spends a lot of time",
+                "reading history books",
+                "mapping out",
+                "how events unfolded,",
+                "both in Vietnam",
+                "and around the world"
+              ],
+              "full_sentence": "She spends a lot of time reading history books and mapping out how events unfolded, both in Vietnam and around the world."
+            },
+            {
+              "id": "p2_g3_4",
+              "sentence_id": "s7",
+              "prompt": "___ ___ she ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Even in her",
+                "spare time,",
+                "watches historical documentaries",
+                "for fun",
+                "and attends history-related talks"
+              ],
+              "full_sentence": "Even in her spare time, she watches historical documentaries for fun and attends history-related talks."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence from the cues while keeping the grammar and rhythm natural.",
+          "items": [
+            {
+              "id": "p2_r1",
+              "sentence_id": "s4",
+              "cues": [
+                "as a result",
+                "absorbs herself daily"
+              ],
+              "answer": "Because of that, she immerses herself in the subject every day."
+            },
+            {
+              "id": "p2_r2",
+              "sentence_id": "s5",
+              "cues": [
+                "plus usual classes",
+                "gives 3-4 hrs daily"
+              ],
+              "answer": "On top of her regular schoolwork, she devotes three to four hours a day to history."
+            },
+            {
+              "id": "p2_r3",
+              "sentence_id": "s6",
+              "cues": [
+                "lots of reading",
+                "charting timelines globally"
+              ],
+              "answer": "She spends a lot of time reading history books and mapping out how events unfolded, both in Vietnam and around the world."
+            },
+            {
+              "id": "p2_r4",
+              "sentence_id": "s7",
+              "cues": [
+                "free time too",
+                "watches past-event films + lectures"
+              ],
+              "answer": "Even in her spare time, she watches historical documentaries for fun and attends history-related talks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Proactive Learning & Initiative",
+      "summary": "Shows her self-directed mindset: hunting resources, seeking advice, and not waiting to be spoon-fed.",
+      "sentence_ids": [
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each target phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p3_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "still figuring out who she is",
+              "meaning": "still discovering her identity and interests"
+            },
+            {
+              "id": "p3_m2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "proactive",
+              "meaning": "taking action early rather than waiting for direction"
+            },
+            {
+              "id": "p3_m3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "spoon-feed her information",
+              "meaning": "give ready-made answers so someone avoids effort"
+            },
+            {
+              "id": "p3_m4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "takes the initiative",
+              "meaning": "acts independently as the first step"
+            },
+            {
+              "id": "p3_m5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "hunt down study resources",
+              "meaning": "search actively to find useful learning materials"
+            },
+            {
+              "id": "p3_m6",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "do the legwork",
+              "meaning": "handle the routine research or hard prep work"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar elements from memory to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p3_g1_1",
+              "sentence_id": "s8",
+              "prompt": "Personality-wise, I think she's still ___ her teens ___ still figuring out ___ she is.",
+              "cues": [],
+              "answers": [
+                "in",
+                "and",
+                "who"
+              ],
+              "full_sentence": "Personality-wise, I think she's still in her teens and still figuring out who she is."
+            },
+            {
+              "id": "p3_g1_8b",
+              "sentence_id": "s8b",
+              "prompt": "History just happens ___ be the first subject she's really developed a passion ___.",
+              "cues": [],
+              "answers": [
+                "to",
+                "for"
+              ],
+              "full_sentence": "History just happens to be the first subject she's really developed a passion for."
+            },
+            {
+              "id": "p3_g1_2",
+              "sentence_id": "s9",
+              "prompt": "___ impresses me most ___ ___ proactive she is.",
+              "cues": [],
+              "answers": [
+                "What",
+                "is",
+                "how"
+              ],
+              "full_sentence": "What impresses me most is how proactive she is."
+            },
+            {
+              "id": "p3_g1_3",
+              "sentence_id": "s10",
+              "prompt": "Instead ___ ___ ___ her teachers ___ spoon-feed her information, she takes the initiative to hunt down study resources, look for relevant events, and reach out to older students for advice.",
+              "cues": [],
+              "answers": [
+                "of",
+                "waiting",
+                "for",
+                "to"
+              ],
+              "full_sentence": "Instead of waiting for her teachers to spoon-feed her information, she takes the initiative to hunt down study resources, look for relevant events, and reach out to older students for advice."
+            },
+            {
+              "id": "p3_g1_4",
+              "sentence_id": "s11",
+              "prompt": "She doesn't expect anyone ___ do the legwork ___ her, ___ is pretty remarkable for someone her age.",
+              "cues": [],
+              "answers": [
+                "to",
+                "for",
+                "which"
+              ],
+              "full_sentence": "She doesn't expect anyone to do the legwork for her, which is pretty remarkable for someone her age."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations and structures.",
+          "items": [
+            {
+              "id": "p3_g2_1",
+              "sentence_id": "s8",
+              "prompt": "___, I think she's still ___ and still ___ ___.",
+              "cues": [
+                "adv: regarding character",
+                "age phrase: aged 13-19",
+                "phrasal verb: working out slowly",
+                "clause: her true identity"
+              ],
+              "answers": [
+                "Personality-wise",
+                "in her teens",
+                "figuring out",
+                "who she is"
+              ],
+              "full_sentence": "Personality-wise, I think she's still in her teens and still figuring out who she is."
+            },
+            {
+              "id": "p3_g2_8b",
+              "sentence_id": "s8b",
+              "prompt": "History ___ to be the first subject she's really ___ a ___ for.",
+              "cues": [
+                "adverb + verb: turns out by chance",
+                "verb: built up gradually",
+                "noun: strong love"
+              ],
+              "answers": [
+                "just happens",
+                "developed",
+                "passion"
+              ],
+              "full_sentence": "History just happens to be the first subject she's really developed a passion for."
+            },
+            {
+              "id": "p3_g2_2",
+              "sentence_id": "s9",
+              "prompt": "___ ___ ___ ___ she is.",
+              "cues": [
+                "cleft opener: aspect that stands out",
+                "pron + superlative: to top degree",
+                "linking phrase: degree of",
+                "adj: self-starting, forward-moving"
+              ],
+              "answers": [
+                "What impresses",
+                "me most",
+                "is how",
+                "proactive"
+              ],
+              "full_sentence": "What impresses me most is how proactive she is."
+            },
+            {
+              "id": "p3_g2_3",
+              "sentence_id": "s10",
+              "prompt": "___ waiting for her teachers to ___ her information, she ___ to ___ study resources, look for relevant events, and ___ older students for advice.",
+              "cues": [
+                "prep phrase: rather than",
+                "verb: hand ready-made answers",
+                "collocation: steps up first",
+                "phrasal verb: track and find",
+                "phrasal verb: contact for help"
+              ],
+              "answers": [
+                "Instead of",
+                "spoon-feed",
+                "takes the initiative",
+                "hunt down",
+                "reach out to"
+              ],
+              "full_sentence": "Instead of waiting for her teachers to spoon-feed her information, she takes the initiative to hunt down study resources, look for relevant events, and reach out to older students for advice."
+            },
+            {
+              "id": "p3_g2_4",
+              "sentence_id": "s11",
+              "prompt": "She doesn't ___ to ___ for her, which is ___ for ___.",
+              "cues": [
+                "verb + pron: assume another will",
+                "idiom: handle prep tasks",
+                "adv + adj: quite extraordinary",
+                "NP: a peer that young"
+              ],
+              "answers": [
+                "expect anyone",
+                "do the legwork",
+                "pretty remarkable",
+                "someone her age"
+              ],
+              "full_sentence": "She doesn't expect anyone to do the legwork for her, which is pretty remarkable for someone her age."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence without cues, recalling both lexical chunks and grammar accurately.",
+          "items": [
+            {
+              "id": "p3_g3_1",
+              "sentence_id": "s8",
+              "prompt": "___ I think ___ ___ and ___ ___.",
+              "cues": [],
+              "answers": [
+                "Personality-wise,",
+                "she's still",
+                "in her teens",
+                "still figuring out",
+                "who she is"
+              ],
+              "full_sentence": "Personality-wise, I think she's still in her teens and still figuring out who she is."
+            },
+            {
+              "id": "p3_g3_8b",
+              "sentence_id": "s8b",
+              "prompt": "History ___ ___ ___ the first subject she's really ___ ___ ___ for.",
+              "cues": [],
+              "answers": [
+                "just",
+                "happens",
+                "to be",
+                "developed",
+                "a",
+                "passion"
+              ],
+              "full_sentence": "History just happens to be the first subject she's really developed a passion for."
+            },
+            {
+              "id": "p3_g3_2",
+              "sentence_id": "s9",
+              "prompt": "___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "What",
+                "impresses",
+                "me most",
+                "is how",
+                "proactive she is"
+              ],
+              "full_sentence": "What impresses me most is how proactive she is."
+            },
+            {
+              "id": "p3_g3_3",
+              "sentence_id": "s10",
+              "prompt": "___ for her teachers to ___ she ___ to ___ ___ and ___.",
+              "cues": [],
+              "answers": [
+                "Instead of waiting",
+                "spoon-feed her information,",
+                "takes the initiative",
+                "hunt down study resources,",
+                "look for relevant events,",
+                "reach out to older students for advice"
+              ],
+              "full_sentence": "Instead of waiting for her teachers to spoon-feed her information, she takes the initiative to hunt down study resources, look for relevant events, and reach out to older students for advice."
+            },
+            {
+              "id": "p3_g3_4",
+              "sentence_id": "s11",
+              "prompt": "She ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "doesn't expect anyone",
+                "to do the legwork",
+                "for her,",
+                "which is pretty remarkable",
+                "for someone her age"
+              ],
+              "full_sentence": "She doesn't expect anyone to do the legwork for her, which is pretty remarkable for someone her age."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence from the cues while keeping the grammar and rhythm natural.",
+          "items": [
+            {
+              "id": "p3_r1",
+              "sentence_id": "s8",
+              "cues": [
+                "character angle",
+                "teenager discovering identity"
+              ],
+              "answer": "Personality-wise, I think she's still in her teens and still figuring out who she is."
+            },
+            {
+              "id": "p3_r_8b",
+              "sentence_id": "s8b",
+              "cues": [
+                "turns out by chance",
+                "first topic",
+                "built strong love"
+              ],
+              "answer": "History just happens to be the first subject she's really developed a passion for."
+            },
+            {
+              "id": "p3_r2",
+              "sentence_id": "s9",
+              "cues": [
+                "most impressive trait",
+                "very self-directed"
+              ],
+              "answer": "What impresses me most is how proactive she is."
+            },
+            {
+              "id": "p3_r3",
+              "sentence_id": "s10",
+              "cues": [
+                "no passive waiting",
+                "finds materials/events/mentors herself"
+              ],
+              "answer": "Instead of waiting for her teachers to spoon-feed her information, she takes the initiative to hunt down study resources, look for relevant events, and reach out to older students for advice."
+            },
+            {
+              "id": "p3_r4",
+              "sentence_id": "s11",
+              "cues": [
+                "no one does prep for her",
+                "impressive for a teen"
+              ],
+              "answer": "She doesn't expect anyone to do the legwork for her, which is pretty remarkable for someone her age."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Empathy, Maturity & Closing Wish",
+      "summary": "Adds emotional depth by highlighting her diligence, empathy for their mom, and closing exam wish.",
+      "sentence_ids": [
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each target phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p4_m1",
+              "round": 1,
+              "type": "adjective pair",
+              "phrase": "diligent and conscientious",
+              "meaning": "hard-working, careful, and thorough in one's duties"
+            },
+            {
+              "id": "p4_m2",
+              "round": 1,
+              "type": "adjective pair",
+              "phrase": "empathetic and thoughtful",
+              "meaning": "sensitive to others' feelings and considerate"
+            },
+            {
+              "id": "p4_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "stay updated on everything",
+              "meaning": "keep informed about recent developments"
+            },
+            {
+              "id": "p4_m4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "mature for her age",
+              "meaning": "more sensible and emotionally grown-up than typical peers"
+            },
+            {
+              "id": "p4_m5",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "passes the exam with flying colors",
+              "meaning": "succeeds in a test with outstanding results"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar elements from memory to complete each sentence accurately.",
+          "items": [
+            {
+              "id": "p4_g1_1",
+              "sentence_id": "s12",
+              "prompt": "But beyond ___ diligent ___ conscientious, I think she's really empathetic and thoughtful ___.",
+              "cues": [],
+              "answers": [
+                "being",
+                "and",
+                "as well"
+              ],
+              "full_sentence": "But beyond being diligent and conscientious, I think she's really empathetic and thoughtful as well."
+            },
+            {
+              "id": "p4_g1_12b",
+              "sentence_id": "s12b",
+              "prompt": "She seems ___ understand how much our mom ___ been through.",
+              "cues": [],
+              "answers": [
+                "to",
+                "has"
+              ],
+              "full_sentence": "She seems to understand how much our mom has been through."
+            },
+            {
+              "id": "p4_g1_2",
+              "sentence_id": "s13",
+              "prompt": "___ I lived pretty far away ___ a long time, I didn't always get to see what was happening at home ___ stay updated on everything.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "for",
+                "or"
+              ],
+              "full_sentence": "Since I lived pretty far away for a long time, I didn't always get to see what was happening at home or stay updated on everything."
+            },
+            {
+              "id": "p4_g1_3",
+              "sentence_id": "s14",
+              "prompt": "But my sister is much more aware ___ the difficulties my mom faces, ___ she's really mature for her age ___ that way.",
+              "cues": [],
+              "answers": [
+                "of",
+                "and",
+                "in"
+              ],
+              "full_sentence": "But my sister is much more aware of the difficulties my mom faces, and she's really mature for her age in that way."
+            },
+            {
+              "id": "p4_g1_4",
+              "sentence_id": "s15",
+              "prompt": "I hope ___ passes the exam ___ flying colors.",
+              "cues": [],
+              "answers": [
+                "she",
+                "with"
+              ],
+              "full_sentence": "I hope she passes the exam with flying colors."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations and structures.",
+          "items": [
+            {
+              "id": "p4_g2_1",
+              "sentence_id": "s12",
+              "prompt": "But ___ ___ and ___, I think she's really ___ as well.",
+              "cues": [
+                "prep phrase: besides showing",
+                "adj: persistently hard-working",
+                "adj: careful and thorough",
+                "adj pair: caring and considerate"
+              ],
+              "answers": [
+                "beyond being",
+                "diligent",
+                "conscientious",
+                "empathetic and thoughtful"
+              ],
+              "full_sentence": "But beyond being diligent and conscientious, I think she's really empathetic and thoughtful as well."
+            },
+            {
+              "id": "p4_g2_12b",
+              "sentence_id": "s12b",
+              "prompt": "She ___ to ___ how much our mom ___ ___.",
+              "cues": [
+                "verb: appears",
+                "verb: grasps deeply",
+                "auxiliary verb: present perfect",
+                "phrasal verb: endured hardship"
+              ],
+              "answers": [
+                "seems",
+                "understand",
+                "has",
+                "been through"
+              ],
+              "full_sentence": "She seems to understand how much our mom has been through."
+            },
+            {
+              "id": "p4_g2_2",
+              "sentence_id": "s13",
+              "prompt": "Since I lived ___ ___, I didn't always ___ what was happening at home or ___ everything.",
+              "cues": [
+                "distance phrase: quite distant",
+                "duration phrase: many years/months",
+                "verb pattern: have the chance to view",
+                "collocation: keep informed about"
+              ],
+              "answers": [
+                "pretty far away",
+                "for a long time",
+                "get to see",
+                "stay updated on"
+              ],
+              "full_sentence": "Since I lived pretty far away for a long time, I didn't always get to see what was happening at home or stay updated on everything."
+            },
+            {
+              "id": "p4_g2_3",
+              "sentence_id": "s14",
+              "prompt": "But my sister is ___ the ___ my mom faces, and she's really ___ ___.",
+              "cues": [
+                "comp phrase: far better tuned to",
+                "noun: hardships, struggles",
+                "adj phrase: older-acting than peers",
+                "prep phrase: in such a respect"
+              ],
+              "answers": [
+                "much more aware of",
+                "difficulties",
+                "mature for her age",
+                "in that way"
+              ],
+              "full_sentence": "But my sister is much more aware of the difficulties my mom faces, and she's really mature for her age in that way."
+            },
+            {
+              "id": "p4_g2_4",
+              "sentence_id": "s15",
+              "prompt": "___ she ___ ___.",
+              "cues": [
+                "opener: my wish is",
+                "verb + NP: clears the test",
+                "idiom: brilliantly, top marks"
+              ],
+              "answers": [
+                "I hope",
+                "passes the exam",
+                "with flying colors"
+              ],
+              "full_sentence": "I hope she passes the exam with flying colors."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence without cues, recalling both lexical chunks and grammar accurately.",
+          "items": [
+            {
+              "id": "p4_g3_1",
+              "sentence_id": "s12",
+              "prompt": "___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "But beyond being",
+                "diligent and conscientious,",
+                "I think she's",
+                "really empathetic",
+                "and thoughtful as well"
+              ],
+              "full_sentence": "But beyond being diligent and conscientious, I think she's really empathetic and thoughtful as well."
+            },
+            {
+              "id": "p4_g3_12b",
+              "sentence_id": "s12b",
+              "prompt": "She ___ ___ ___ ___ ___ our mom ___ ___.",
+              "cues": [],
+              "answers": [
+                "seems",
+                "to",
+                "understand",
+                "how",
+                "much",
+                "has",
+                "been through"
+              ],
+              "full_sentence": "She seems to understand how much our mom has been through."
+            },
+            {
+              "id": "p4_g3_2",
+              "sentence_id": "s13",
+              "prompt": "___ ___ ___ I ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Since I lived",
+                "pretty far away",
+                "for a long time,",
+                "didn't always get to see",
+                "what was happening at home",
+                "or stay updated on everything"
+              ],
+              "full_sentence": "Since I lived pretty far away for a long time, I didn't always get to see what was happening at home or stay updated on everything."
+            },
+            {
+              "id": "p4_g3_3",
+              "sentence_id": "s14",
+              "prompt": "But my sister ___ ___ ___ and she's ___ ___.",
+              "cues": [],
+              "answers": [
+                "is much more",
+                "aware of",
+                "the difficulties my mom faces,",
+                "really mature for her age",
+                "in that way"
+              ],
+              "full_sentence": "But my sister is much more aware of the difficulties my mom faces, and she's really mature for her age in that way."
+            },
+            {
+              "id": "p4_g3_4",
+              "sentence_id": "s15",
+              "prompt": "___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "I hope",
+                "she passes",
+                "the exam",
+                "with flying colors"
+              ],
+              "full_sentence": "I hope she passes the exam with flying colors."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence from the cues while keeping the grammar and rhythm natural.",
+          "items": [
+            {
+              "id": "p4_r1",
+              "sentence_id": "s12",
+              "cues": [
+                "more than hard-working",
+                "also caring and considerate"
+              ],
+              "answer": "But beyond being diligent and conscientious, I think she's really empathetic and thoughtful as well."
+            },
+            {
+              "id": "p4_r_12b",
+              "sentence_id": "s12b",
+              "cues": [
+                "appears to grasp",
+                "mother's hardships",
+                "endured over time"
+              ],
+              "answer": "She seems to understand how much our mom has been through."
+            },
+            {
+              "id": "p4_r2",
+              "sentence_id": "s13",
+              "cues": [
+                "lived far away",
+                "missed home news"
+              ],
+              "answer": "Since I lived pretty far away for a long time, I didn't always get to see what was happening at home or stay updated on everything."
+            },
+            {
+              "id": "p4_r3",
+              "sentence_id": "s14",
+              "cues": [
+                "notices mom's struggles",
+                "sensible beyond her years"
+              ],
+              "answer": "But my sister is much more aware of the difficulties my mom faces, and she's really mature for her age in that way."
+            },
+            {
+              "id": "p4_r4",
+              "sentence_id": "s15",
+              "cues": [
+                "wish her",
+                "outstanding exam success"
+              ],
+              "answer": "I hope she passes the exam with flying colors."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify and fix the single grammar, collocation, or verb-pattern error in each sentence.",
+      "items": [
+        {
+          "id": "ec1",
+          "part_ref": "Part 1",
+          "flawed": "Students who want getting into a selective high school take a tough exam.",
+          "corrected": "Students who want to get into a selective high school take a tough exam.",
+          "focus": "'want' takes an infinitive ('to get into'), not a gerund"
+        },
+        {
+          "id": "ec2",
+          "part_ref": "Part 1",
+          "flawed": "She decided to specialize on history for the entrance exam.",
+          "corrected": "She decided to specialize in history for the entrance exam.",
+          "focus": "Wrong preposition: 'specialize in', not 'specialize on'"
+        },
+        {
+          "id": "ec3",
+          "part_ref": "Part 2",
+          "flawed": "Because of that, she immerses her in the subject every day.",
+          "corrected": "Because of that, she immerses herself in the subject every day.",
+          "focus": "Reflexive pronoun required: 'immerses herself'"
+        },
+        {
+          "id": "ec4",
+          "part_ref": "Part 2",
+          "flawed": "On top of her regular schoolwork, she devotes four hours a day for history.",
+          "corrected": "On top of her regular schoolwork, she devotes four hours a day to history.",
+          "focus": "Collocation preposition: 'devote time to', not 'for'"
+        },
+        {
+          "id": "ec5",
+          "part_ref": "Part 2",
+          "flawed": "She spends a lot of time read history books and mapping out events.",
+          "corrected": "She spends a lot of time reading history books and mapping out events.",
+          "focus": "'spend time' requires a gerund ('reading'), not bare infinitive"
+        },
+        {
+          "id": "ec6",
+          "part_ref": "Part 2",
+          "flawed": "Even in her spare time, she watches historical documentaries by fun.",
+          "corrected": "Even in her spare time, she watches historical documentaries for fun.",
+          "focus": "Fixed phrase: 'for fun', not 'by fun'"
+        },
+        {
+          "id": "ec7",
+          "part_ref": "Part 3",
+          "flawed": "What impresses me most are how proactive she is.",
+          "corrected": "What impresses me most is how proactive she is.",
+          "focus": "Singular verb required after cleft 'What' clause"
+        },
+        {
+          "id": "ec8",
+          "part_ref": "Part 3",
+          "flawed": "Instead of wait for teachers to spoon-feed her, she finds resources alone.",
+          "corrected": "Instead of waiting for teachers to spoon-feed her, she finds resources alone.",
+          "focus": "Gerund required after preposition 'instead of'"
+        },
+        {
+          "id": "ec9",
+          "part_ref": "Part 3",
+          "flawed": "She reaches out older students whenever she needs study advice.",
+          "corrected": "She reaches out to older students whenever she needs study advice.",
+          "focus": "Missing preposition in phrasal verb 'reach out to'"
+        },
+        {
+          "id": "ec10",
+          "part_ref": "Part 3",
+          "flawed": "She doesn't expect anyone doing the legwork for her.",
+          "corrected": "She doesn't expect anyone to do the legwork for her.",
+          "focus": "Pattern is 'expect someone to do', not gerund"
+        },
+        {
+          "id": "ec11",
+          "part_ref": "Part 4",
+          "flawed": "Beyond be diligent and conscientious, she is really empathetic.",
+          "corrected": "Beyond being diligent and conscientious, she is really empathetic.",
+          "focus": "Gerund required after preposition 'beyond'"
+        },
+        {
+          "id": "ec12",
+          "part_ref": "Part 4",
+          "flawed": "I didn't always stay updated in everything happening at home.",
+          "corrected": "I didn't always stay updated on everything happening at home.",
+          "focus": "Collocation preposition: 'stay updated on', not 'in'"
+        },
+        {
+          "id": "ec13",
+          "part_ref": "Part 4",
+          "flawed": "She is much more aware about the difficulties my mom faces.",
+          "corrected": "She is much more aware of the difficulties my mom faces.",
+          "focus": "Fixed adjective preposition: 'aware of', not 'about'"
+        },
+        {
+          "id": "ec14",
+          "part_ref": "Part 4",
+          "flawed": "I hope she passes the exam with flying color.",
+          "corrected": "I hope she passes the exam with flying colors.",
+          "focus": "Fixed plural idiom: 'with flying colors'"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each target frame from Card 08 across three verified IELTS questions from Parts 1, 2, and 3.",
+      "items": [
+        {
+          "id": "ct1",
+          "part_ref": "Part 1",
+          "target_frame": "have to take a really challenging [exam/step] in [area]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0064",
+              "ielts_question": "Did you learn about the history of your hometown at school?",
+              "context": "School history tests",
+              "prompt": "Describe whether local history was assessed seriously.",
+              "sample_response": "In middle school we didn't have to take a really challenging exam in local history, so we mostly learned through short stories."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0046",
+              "ielts_question": "Do you think the way people learn English today is the same as in the past?",
+              "context": "Changing learning styles",
+              "prompt": "Contrast old exam-heavy English study with today.",
+              "sample_response": "Years ago, students had to take a really challenging exam in grammar, whereas today speaking practice is far more common."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C034",
+              "ielts_question": "Describe the first day you went to school that you remember",
+              "context": "First school day",
+              "prompt": "Set the scene of early school pressure or change.",
+              "sample_response": "Later on, older students have to take a really challenging entrance exam, but my first day at primary school felt surprisingly gentle."
+            }
+          ]
+        },
+        {
+          "id": "ct2",
+          "part_ref": "Part 1",
+          "target_frame": "decided to specialize in [field/topic]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0100",
+              "ielts_question": "Have you ever studied geography at school?",
+              "context": "Geography interest",
+              "prompt": "Explain choosing a related humanities subject.",
+              "sample_response": "I enjoyed maps early on, though I never decided to specialize in geography at high school."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Admired study partner",
+              "prompt": "Introduce a classmate's academic focus.",
+              "sample_response": "I'd love to study with my friend Lan because she decided to specialize in environmental history and stays super organized."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0086",
+              "ielts_question": "Why do some children not like learning science at school?",
+              "context": "Science engagement",
+              "prompt": "Contrast compulsory subjects with chosen focus.",
+              "sample_response": "Many kids lose interest until they can choose freely; very few feel ready to decide to specialize in science too early."
+            }
+          ]
+        },
+        {
+          "id": "ct3",
+          "part_ref": "Part 2",
+          "target_frame": "immerse [oneself] in [subject/activity] every day",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C016",
+              "ielts_question": "Describe a person who likes to read a lot",
+              "context": "Avid reader",
+              "prompt": "Describe someone who reads constantly.",
+              "sample_response": "My cousin immerses herself in historical biographies every day, even while commuting on the bus."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C041",
+              "ielts_question": "Describe something that helps you concentrate on work/study",
+              "context": "Concentration habit",
+              "prompt": "Explain how a habit locks in focus.",
+              "sample_response": "Listening to instrumental music helps me immerse myself in reading every day without checking my phone."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0046",
+              "ielts_question": "Do you think the way people learn English today is the same as in the past?",
+              "context": "Modern English study",
+              "prompt": "Highlight daily immersion via media today.",
+              "sample_response": "Unlike past learners, students today can immerse themselves in English podcasts and videos every day."
+            }
+          ]
+        },
+        {
+          "id": "ct4",
+          "part_ref": "Part 2",
+          "target_frame": "On top of [regular obligation], [subject] devotes [time] to [activity]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C016",
+              "ielts_question": "Describe a person who likes to read a lot",
+              "context": "Reading commitment",
+              "prompt": "Quantify a heavy reader's daily schedule.",
+              "sample_response": "On top of her regular schoolwork, she devotes two hours every night to reading classic novels."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C040",
+              "ielts_question": "Describe something important you learned outside school/college",
+              "context": "Outside-school learning",
+              "prompt": "Show effort invested in a self-taught skill.",
+              "sample_response": "On top of my full-time job, I devote an hour each morning to learning basic coding outside school."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0068",
+              "ielts_question": "What kinds of people would still go to the library to read and study?",
+              "context": "Dedicated library users",
+              "prompt": "Describe people preparing for tough exams.",
+              "sample_response": "On top of regular lectures, medical students devote whole afternoons at the library to reviewing notes."
+            }
+          ]
+        },
+        {
+          "id": "ct5",
+          "part_ref": "Part 2",
+          "target_frame": "mapping out how [events/ideas] unfolded",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0113",
+              "ielts_question": "What historical event do you find most interesting?",
+              "context": "Favorite historical event",
+              "prompt": "Explain how you remember key turning points.",
+              "sample_response": "I enjoy mapping out how the Industrial Revolution unfolded step by step across different countries."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0112",
+              "ielts_question": "Do you have any place that you want to learn about its history?",
+              "context": "Place to explore",
+              "prompt": "Describe wanting to trace a city's timeline.",
+              "sample_response": "I'd love to visit Kyoto and spend time mapping out how its old temples and traditions unfolded over centuries."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C041",
+              "ielts_question": "Describe something that helps you concentrate on work/study",
+              "context": "Study focus technique",
+              "prompt": "Show a visual technique that keeps attention sharp.",
+              "sample_response": "Drawing timelines and mapping out how events unfolded keeps me much more focused than passively rereading."
+            }
+          ]
+        },
+        {
+          "id": "ct6",
+          "part_ref": "Part 2",
+          "target_frame": "Even in [poss] spare time, [subject] [watches/reads] [content] for fun",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0112",
+              "ielts_question": "Do you have any place that you want to learn about its history?",
+              "context": "Curiosity about a place",
+              "prompt": "Show genuine interest beyond school.",
+              "sample_response": "Even in my spare time, I watch travel documentaries about Rome for fun because its history fascinates me."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0100",
+              "ielts_question": "Have you ever studied geography at school?",
+              "context": "Enjoying geography",
+              "prompt": "Connect classroom learning to leisure.",
+              "sample_response": "Even in my spare time, I browse interactive world maps for fun to see where major rivers begin."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0025",
+              "ielts_question": "Do you think reading stories needs more imagination or watching cartoons?",
+              "context": "Stories vs cartoons",
+              "prompt": "Mention voluntary reading habits.",
+              "sample_response": "People who love stories read novels even in their spare time for fun, which keeps their imagination active."
+            }
+          ]
+        },
+        {
+          "id": "ct7",
+          "part_ref": "Part 3",
+          "target_frame": "What impresses me most is how proactive [person] is",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Desired collaborator",
+              "prompt": "Highlight initiative in a study partner.",
+              "sample_response": "What impresses me most is how proactive she is whenever our group project hits a roadblock."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C040",
+              "ielts_question": "Describe something important you learned outside school/college",
+              "context": "Self-directed learning",
+              "prompt": "Describe a peer who learned independently.",
+              "sample_response": "What impresses me most is how proactive my mentor is about hunting down free courses outside college."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0068",
+              "ielts_question": "What kinds of people would still go to the library to read and study?",
+              "context": "Library visitors",
+              "prompt": "Explain why certain learners seek quiet spaces.",
+              "sample_response": "What impresses me most about independent learners is how proactive they are about using public libraries."
+            }
+          ]
+        },
+        {
+          "id": "ct8",
+          "part_ref": "Part 3",
+          "target_frame": "Instead of waiting for [others] to spoon-feed [obj], [subject] takes the initiative to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C040",
+              "ielts_question": "Describe something important you learned outside school/college",
+              "context": "Learning outside school",
+              "prompt": "Contrast passive classes with active learning.",
+              "sample_response": "Instead of waiting for instructors to spoon-feed me tips, I took the initiative to practice daily with real projects."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0046",
+              "ielts_question": "Do you think the way people learn English today is the same as in the past?",
+              "context": "Self-study today",
+              "prompt": "Explain how apps empower learners.",
+              "sample_response": "Instead of waiting for teachers to spoon-feed vocabulary, learners today take the initiative to study through podcasts and apps."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0086",
+              "ielts_question": "Why do some children not like learning science at school?",
+              "context": "Improving science study",
+              "prompt": "Suggest a remedy for bored students.",
+              "sample_response": "Instead of waiting for textbooks to spoon-feed facts, kids enjoy science more when they take the initiative to run small experiments."
+            }
+          ]
+        },
+        {
+          "id": "ct9",
+          "part_ref": "Part 3",
+          "target_frame": "doesn't expect anyone to do the legwork for [him/her], which is pretty remarkable",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Reliable teammate",
+              "prompt": "Praise a partner's work ethic.",
+              "sample_response": "She doesn't expect anyone to do the legwork for her, which is pretty remarkable on tight team deadlines."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C016",
+              "ielts_question": "Describe a person who likes to read a lot",
+              "context": "Independent reader",
+              "prompt": "Show depth of research habit.",
+              "sample_response": "He tracks down primary sources and doesn't expect anyone to do the legwork for him, which is pretty remarkable."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0068",
+              "ielts_question": "What kinds of people would still go to the library to read and study?",
+              "context": "Serious researchers",
+              "prompt": "Describe dedicated library regulars.",
+              "sample_response": "Academic researchers rarely expect anyone to do the legwork for them, which explains why they still value library archives."
+            }
+          ]
+        },
+        {
+          "id": "ct10",
+          "part_ref": "Part 4",
+          "target_frame": "beyond being [adj1] and [adj2], [subject] is really [adj3] and [adj4] as well",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Balanced evaluation",
+              "prompt": "Combine academic and personal strengths.",
+              "sample_response": "Beyond being diligent and organized, he is really patient and encouraging to work with as well."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C034",
+              "ielts_question": "Describe the first day you went to school that you remember",
+              "context": "Memorable teacher/helper",
+              "prompt": "Describe someone who supported you on day one.",
+              "sample_response": "Beyond being calm and clear, my first teacher was really empathetic and welcoming as well."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0025",
+              "ielts_question": "Do you think reading stories needs more imagination or watching cartoons?",
+              "context": "Value of reading",
+              "prompt": "Add emotional depth to cognitive benefits.",
+              "sample_response": "Beyond being informative and imaginative, reading stories makes kids more empathetic and thoughtful as well."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a natural 2-minute response using the part outline and target phrases, then compare with the model answer.",
+      "items": [
+        {
+          "id": "sp1",
+          "question": "Describe a person who learns history and loves history",
+          "cue_points": [
+            "Who this person is",
+            "How he/she learns history",
+            "Why he/she loves history",
+            "And explain how you feel about him/her"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Specialized High School Exam Context",
+              "goal": "Introduce your youngest sister through Vietnam's selective high school entrance exam.",
+              "keywords": [
+                "selective high school",
+                "challenging entrance exam",
+                "specialized subject",
+                "specialize in history"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Daily Study Routine & Immersion",
+              "goal": "Show concrete daily dedication: hours, books, timelines, documentaries, and talks.",
+              "keywords": [
+                "immerses herself",
+                "on top of",
+                "devotes three to four hours",
+                "mapping out",
+                "historical documentaries"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Proactive Learning & Initiative",
+              "goal": "Highlight her self-directed approach instead of passive studying.",
+              "keywords": [
+                "figuring out who she is",
+                "proactive",
+                "spoon-feed",
+                "takes the initiative",
+                "hunt down",
+                "legwork"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Empathy, Maturity & Closing Wish",
+              "goal": "Broaden into her character, awareness of your mom, and a warm closing wish.",
+              "keywords": [
+                "diligent and conscientious",
+                "empathetic and thoughtful",
+                "stay updated on",
+                "mature for her age",
+                "flying colors"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 2",
+              "source_id": "C016",
+              "text": "Describe a person who likes to read a lot"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "text": "Describe a person you met whom you want to work or study with"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C040",
+              "text": "Describe something important you learned outside school/college"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C041",
+              "text": "Describe something that helps you concentrate on work/study"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0064",
+              "text": "Did you learn about the history of your hometown at school?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0112",
+              "text": "Do you have any place that you want to learn about its history?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0113",
+              "text": "What historical event do you find most interesting?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0068",
+              "text": "What kinds of people would still go to the library to read and study?"
+            }
+          ],
+          "target_phrases": [
+            "selective high school",
+            "specialize in history",
+            "immerses herself in the subject",
+            "on top of her regular schoolwork",
+            "mapping out how events unfolded",
+            "still figuring out who she is",
+            "takes the initiative",
+            "spoon-feed her information",
+            "hunt down study resources",
+            "do the legwork",
+            "diligent and conscientious",
+            "mature for her age",
+            "with flying colors"
+          ],
+          "model_answer": "If there's one person I know who genuinely loves history, it's my youngest sister.\n\nIn Vietnam, students who want to get into a selective high school have to take a really challenging entrance exam in their chosen specialized subject. In my case, I chose math. My brother chose English, and now it's my youngest sister's turn. She decided to specialize in history.\n\nBecause of that, she immerses herself in the subject every day. On top of her regular schoolwork, she devotes three to four hours a day to history. She spends a lot of time reading history books and mapping out how events unfolded, both in Vietnam and around the world. Even in her spare time, she watches historical documentaries for fun and attends history-related talks.\n\nPersonality-wise, I think she's still in her teens and still figuring out who she is. History just happens to be the first subject she's really developed a passion for. What impresses me most is how proactive she is. Instead of waiting for her teachers to spoon-feed her information, she takes the initiative to hunt down study resources, look for relevant events, and reach out to older students for advice. She doesn't expect anyone to do the legwork for her, which is pretty remarkable for someone her age.\n\nBut beyond being diligent and conscientious, I think she's really empathetic and thoughtful as well. She seems to understand how much our mom has been through. Since I lived pretty far away for a long time, I didn't always get to see what was happening at home or stay updated on everything. But my sister is much more aware of the difficulties my mom faces. She's really mature for her age in that way. I hope she passes the exam with flying colors."
+        }
+      ]
+    }
+  ]
+}

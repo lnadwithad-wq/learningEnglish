@@ -1,0 +1,2034 @@
+{
+  "card_id": "sp2_card28_old_person_grandpa",
+  "card_number": 28,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "An old person with an interesting life",
+  "subject": "Grandpa",
+  "cue_points": [
+    "Who this person is",
+    "How you know him/her",
+    "What he/she has done in his/her life",
+    "And explain why you think his/her life is interesting"
+  ],
+  "source_question_bank_id": "C010",
+  "word_count": 300,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 24,
+    "core_sentences": 15,
+    "gap_fill_items_total": 45,
+    "pass1_total_blanks": 53,
+    "pass2_total_blanks": 85,
+    "pass3_total_blanks": 212,
+    "reconstruction_items": 15,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 11
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Passing, Legacy, and Historical Context",
+      "summary": "Reflect peacefully on his passing and introduce the historic era he lived through.",
+      "sentence_ids": [
+        "c28_s01",
+        "c28_s02"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "c28_m01",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "passed away",
+              "meaning": "died (used in a polite, gentle way)"
+            },
+            {
+              "id": "c28_m02",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "surrounded by family",
+              "meaning": "with loved ones close by at an important moment"
+            },
+            {
+              "id": "c28_m03",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "genuinely full, happy life",
+              "meaning": "a truly rich, meaningful, and joyful lifetime"
+            },
+            {
+              "id": "c28_m04",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "lived through",
+              "meaning": "experienced and survived a difficult or historic period"
+            },
+            {
+              "id": "c28_m05",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "a chapter of Vietnamese history",
+              "meaning": "a major distinct era in the nation's past"
+            },
+            {
+              "id": "c28_m06",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "encounter in fragments",
+              "meaning": "learn about only in small, incomplete pieces"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words without hints to restore each sentence accurately.",
+          "items": [
+            {
+              "id": "part_1_p1_01",
+              "sentence_id": "c28_s01",
+              "prompt": "He actually passed ___ earlier this summer, very peacefully and surrounded ___ family, ___ gives me a lot of comfort because he lived ___ genuinely full, happy life.",
+              "cues": [],
+              "answers": [
+                "away",
+                "by",
+                "which",
+                "a"
+              ],
+              "full_sentence": "He actually passed away earlier this summer, very peacefully and surrounded by family, which gives me a lot of comfort because he lived a genuinely full, happy life."
+            },
+            {
+              "id": "part_1_p1_02",
+              "sentence_id": "c28_s02",
+              "prompt": "Looking back, he lived ___ a chapter ___ Vietnamese history ___ most people my age only ever encounter ___ fragments.",
+              "cues": [],
+              "answers": [
+                "through",
+                "of",
+                "that",
+                "in"
+              ],
+              "full_sentence": "Looking back, he lived through a chapter of Vietnamese history that most people my age only ever encounter in fragments."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill in both key vocabulary and grammar structures.",
+          "items": [
+            {
+              "id": "part_1_p2_01",
+              "sentence_id": "c28_s01",
+              "prompt": "He actually ___ ___ earlier this summer, very ___ and ___ by family, which gives me a lot of ___ because he ___ a ___ full, happy life.",
+              "cues": [
+                "past verb: departed",
+                "adv particle: gone",
+                "adv: calmly",
+                "adj: encircled",
+                "noun: solace",
+                "past verb: led",
+                "adv: truly"
+              ],
+              "answers": [
+                "passed",
+                "away",
+                "peacefully",
+                "surrounded",
+                "comfort",
+                "lived",
+                "genuinely"
+              ],
+              "full_sentence": "He actually passed away earlier this summer, very peacefully and surrounded by family, which gives me a lot of comfort because he lived a genuinely full, happy life."
+            },
+            {
+              "id": "part_1_p2_02",
+              "sentence_id": "c28_s02",
+              "prompt": "___ back, he ___ through a ___ of Vietnamese history that most people my age only ever ___ in ___.",
+              "cues": [
+                "gerund: reflecting",
+                "past verb: endured",
+                "noun: era segment",
+                "verb: come across",
+                "noun: scattered pieces"
+              ],
+              "answers": [
+                "Looking",
+                "lived",
+                "chapter",
+                "encounter",
+                "fragments"
+              ],
+              "full_sentence": "Looking back, he lived through a chapter of Vietnamese history that most people my age only ever encounter in fragments."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues provided.",
+          "items": [
+            {
+              "id": "part_1_p3_01",
+              "sentence_id": "c28_s01",
+              "prompt": "He ___ ___ ___ ___ this summer, ___ ___ and ___ ___ ___, ___ ___ me a ___ of ___ ___ he ___ a ___ ___, ___ life.",
+              "cues": [],
+              "answers": [
+                "actually",
+                "passed",
+                "away",
+                "earlier",
+                "very",
+                "peacefully",
+                "surrounded",
+                "by",
+                "family",
+                "which",
+                "gives",
+                "lot",
+                "comfort",
+                "because",
+                "lived",
+                "genuinely",
+                "full",
+                "happy"
+              ],
+              "full_sentence": "He actually passed away earlier this summer, very peacefully and surrounded by family, which gives me a lot of comfort because he lived a genuinely full, happy life."
+            },
+            {
+              "id": "part_1_p3_02",
+              "sentence_id": "c28_s02",
+              "prompt": "___ ___, he ___ ___ a ___ ___ Vietnamese history ___ ___ ___ my age ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Looking",
+                "back",
+                "lived",
+                "through",
+                "chapter",
+                "of",
+                "that",
+                "most",
+                "people",
+                "only",
+                "ever",
+                "encounter",
+                "in",
+                "fragments"
+              ],
+              "full_sentence": "Looking back, he lived through a chapter of Vietnamese history that most people my age only ever encounter in fragments."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence aloud or in writing using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "part_1_rc_01",
+              "sentence_id": "c28_s01",
+              "cues": [
+                "passed away earlier this summer",
+                "peacefully surrounded by family",
+                "gives me comfort",
+                "genuinely full happy life"
+              ],
+              "answer": "He actually passed away earlier this summer, very peacefully and surrounded by family, which gives me a lot of comfort because he lived a genuinely full, happy life."
+            },
+            {
+              "id": "part_1_rc_02",
+              "sentence_id": "c28_s02",
+              "cues": [
+                "Looking back",
+                "lived through a chapter",
+                "Vietnamese history",
+                "most people my age",
+                "encounter in fragments"
+              ],
+              "answer": "Looking back, he lived through a chapter of Vietnamese history that most people my age only ever encounter in fragments."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "A Sensitive Era and Ordinary Families",
+      "summary": "Frame his background sensitively and focus on the human impact of historical shifts.",
+      "sentence_ids": [
+        "c28_s03",
+        "c28_s04",
+        "c28_s05"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "c28_m07",
+              "round": 1,
+              "type": "passive_phrase",
+              "phrase": "was divided into",
+              "meaning": "was split into separate regions or sides"
+            },
+            {
+              "id": "c28_m08",
+              "round": 1,
+              "type": "adj_phrase",
+              "phrase": "politically sensitive",
+              "meaning": "requiring care because it relates to delicate historical or political topics"
+            },
+            {
+              "id": "c28_m09",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "political labels",
+              "meaning": "simple categories used to judge people by politics"
+            },
+            {
+              "id": "c28_m10",
+              "round": 2,
+              "type": "verb_phrase",
+              "phrase": "more struck by",
+              "meaning": "more deeply impressed or affected by"
+            },
+            {
+              "id": "c28_m11",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "historical shifts",
+              "meaning": "major changes in a country's history"
+            },
+            {
+              "id": "c28_m12",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "an ordinary family",
+              "meaning": "an everyday household without fame or privilege"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words without hints to restore each sentence accurately.",
+          "items": [
+            {
+              "id": "part_2_p1_01",
+              "sentence_id": "c28_s03",
+              "prompt": "Back when Vietnam ___ divided ___ North and South, he worked ___ the local government ___ the South.",
+              "cues": [],
+              "answers": [
+                "was",
+                "into",
+                "in",
+                "in"
+              ],
+              "full_sentence": "Back when Vietnam was divided into North and South, he worked in the local government in the South."
+            },
+            {
+              "id": "part_2_p1_02",
+              "sentence_id": "c28_s04",
+              "prompt": "I know ___ era is still politically sensitive, so I'm always careful ___ I talk ___ it.",
+              "cues": [],
+              "answers": [
+                "that",
+                "when",
+                "about"
+              ],
+              "full_sentence": "I know that era is still politically sensitive, so I'm always careful when I talk about it."
+            },
+            {
+              "id": "part_2_p1_03",
+              "sentence_id": "c28_s05",
+              "prompt": "When I think ___ his story, though, I'm less interested ___ political labels and more struck ___ what those historical shifts meant ___ an ordinary family.",
+              "cues": [],
+              "answers": [
+                "about",
+                "in",
+                "by",
+                "for"
+              ],
+              "full_sentence": "When I think about his story, though, I'm less interested in political labels and more struck by what those historical shifts meant for an ordinary family."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill in both key vocabulary and grammar structures.",
+          "items": [
+            {
+              "id": "part_2_p2_01",
+              "sentence_id": "c28_s03",
+              "prompt": "___ when Vietnam was ___ into North and South, he ___ in the ___ ___ in the South.",
+              "cues": [
+                "adv: earlier",
+                "past participle: split",
+                "past verb: served",
+                "adj: regional",
+                "noun: administration"
+              ],
+              "answers": [
+                "Back",
+                "divided",
+                "worked",
+                "local",
+                "government"
+              ],
+              "full_sentence": "Back when Vietnam was divided into North and South, he worked in the local government in the South."
+            },
+            {
+              "id": "part_2_p2_02",
+              "sentence_id": "c28_s04",
+              "prompt": "I know that ___ is still ___ ___, so I'm always ___ when I ___ about it.",
+              "cues": [
+                "noun: period",
+                "adv: in civic affairs",
+                "adj: delicate",
+                "adj: cautious",
+                "verb: speak"
+              ],
+              "answers": [
+                "era",
+                "politically",
+                "sensitive",
+                "careful",
+                "talk"
+              ],
+              "full_sentence": "I know that era is still politically sensitive, so I'm always careful when I talk about it."
+            },
+            {
+              "id": "part_2_p2_03",
+              "sentence_id": "c28_s05",
+              "prompt": "When I think about his story, ___, I'm less interested in political ___ and more ___ by what those ___ ___ ___ for an ___ family.",
+              "cues": [
+                "adv: however",
+                "noun: tags",
+                "past participle: moved",
+                "adj: of past eras",
+                "noun: turns",
+                "past verb: signified",
+                "adj: everyday"
+              ],
+              "answers": [
+                "though",
+                "labels",
+                "struck",
+                "historical",
+                "shifts",
+                "meant",
+                "ordinary"
+              ],
+              "full_sentence": "When I think about his story, though, I'm less interested in political labels and more struck by what those historical shifts meant for an ordinary family."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues provided.",
+          "items": [
+            {
+              "id": "part_2_p3_01",
+              "sentence_id": "c28_s03",
+              "prompt": "___ ___ Vietnam ___ ___ ___ North ___ South, he ___ ___ ___ ___ ___ ___ ___ South.",
+              "cues": [],
+              "answers": [
+                "Back",
+                "when",
+                "was",
+                "divided",
+                "into",
+                "and",
+                "worked",
+                "in",
+                "the",
+                "local",
+                "government",
+                "in",
+                "the"
+              ],
+              "full_sentence": "Back when Vietnam was divided into North and South, he worked in the local government in the South."
+            },
+            {
+              "id": "part_2_p3_02",
+              "sentence_id": "c28_s04",
+              "prompt": "I ___ ___ ___ ___ ___ ___ ___, so ___ ___ ___ ___ I ___ ___ it.",
+              "cues": [],
+              "answers": [
+                "know",
+                "that",
+                "era",
+                "is",
+                "still",
+                "politically",
+                "sensitive",
+                "I'm",
+                "always",
+                "careful",
+                "when",
+                "talk",
+                "about"
+              ],
+              "full_sentence": "I know that era is still politically sensitive, so I'm always careful when I talk about it."
+            },
+            {
+              "id": "part_2_p3_03",
+              "sentence_id": "c28_s05",
+              "prompt": "___ I ___ ___ his story, ___, I'm ___ ___ ___ ___ ___ and ___ ___ ___ ___ those ___ ___ ___ ___ ___ ___ family.",
+              "cues": [],
+              "answers": [
+                "When",
+                "think",
+                "about",
+                "though",
+                "less",
+                "interested",
+                "in",
+                "political",
+                "labels",
+                "more",
+                "struck",
+                "by",
+                "what",
+                "historical",
+                "shifts",
+                "meant",
+                "for",
+                "an",
+                "ordinary"
+              ],
+              "full_sentence": "When I think about his story, though, I'm less interested in political labels and more struck by what those historical shifts meant for an ordinary family."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence aloud or in writing using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "part_2_rc_01",
+              "sentence_id": "c28_s03",
+              "cues": [
+                "Back when Vietnam",
+                "divided into North and South",
+                "worked in local government"
+              ],
+              "answer": "Back when Vietnam was divided into North and South, he worked in the local government in the South."
+            },
+            {
+              "id": "part_2_rc_02",
+              "sentence_id": "c28_s04",
+              "cues": [
+                "era still politically sensitive",
+                "always careful",
+                "when I talk about it"
+              ],
+              "answer": "I know that era is still politically sensitive, so I'm always careful when I talk about it."
+            },
+            {
+              "id": "part_2_rc_03",
+              "sentence_id": "c28_s05",
+              "cues": [
+                "think about his story though",
+                "less interested in political labels",
+                "more struck by",
+                "historical shifts",
+                "ordinary family"
+              ],
+              "answer": "When I think about his story, though, I'm less interested in political labels and more struck by what those historical shifts meant for an ordinary family."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Hardship, Resilience, and Quiet Dignity",
+      "summary": "Show how he worked relentlessly through poverty without losing warmth or dignity.",
+      "sentence_ids": [
+        "c28_s06",
+        "c28_s07",
+        "c28_s08",
+        "c28_s09",
+        "c28_s10"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "c28_m13",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "brutally difficult",
+              "meaning": "extremely harsh and painful to endure"
+            },
+            {
+              "id": "c28_m14",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "stayed behind",
+              "meaning": "chose to remain instead of leaving"
+            },
+            {
+              "id": "c28_m15",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "threw himself into",
+              "meaning": "put all his energy and effort into a task"
+            },
+            {
+              "id": "c28_m16",
+              "round": 2,
+              "type": "adv",
+              "phrase": "relentlessly",
+              "meaning": "continuously without stopping or giving up"
+            },
+            {
+              "id": "c28_m17",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "full of laughter",
+              "meaning": "filled with joy and happy family moments"
+            },
+            {
+              "id": "c28_m18",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "carried himself like",
+              "meaning": "behaved and presented himself with a certain attitude"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words without hints to restore each sentence accurately.",
+          "items": [
+            {
+              "id": "part_3_p1_01",
+              "sentence_id": "c28_s06",
+              "prompt": "After reunification, life became brutally difficult ___ him and his family ___ of his background.",
+              "cues": [],
+              "answers": [
+                "for",
+                "because"
+              ],
+              "full_sentence": "After reunification, life became brutally difficult for him and his family because of his background."
+            },
+            {
+              "id": "part_3_p1_02",
+              "sentence_id": "c28_s07",
+              "prompt": "___ one point, he even tried ___ leave the country, ___ he ultimately stayed behind ___ his children.",
+              "cues": [],
+              "answers": [
+                "At",
+                "to",
+                "though",
+                "for"
+              ],
+              "full_sentence": "At one point, he even tried to leave the country, though he ultimately stayed behind for his children."
+            },
+            {
+              "id": "part_3_p1_03",
+              "sentence_id": "c28_s08",
+              "prompt": "He threw himself ___ providing ___ his family and worked relentlessly, even ___ they had almost nothing ___ work ___.",
+              "cues": [],
+              "answers": [
+                "into",
+                "for",
+                "when",
+                "to",
+                "with"
+              ],
+              "full_sentence": "He threw himself into providing for his family and worked relentlessly, even when they had almost nothing to work with."
+            },
+            {
+              "id": "part_3_p1_04",
+              "sentence_id": "c28_s09",
+              "prompt": "My dad ___ told me they ___ really poor growing ___, yet their house was still warm and full ___ laughter.",
+              "cues": [],
+              "answers": [
+                "has",
+                "were",
+                "up",
+                "of"
+              ],
+              "full_sentence": "My dad has told me they were really poor growing up, yet their house was still warm and full of laughter."
+            },
+            {
+              "id": "part_3_p1_05",
+              "sentence_id": "c28_s10",
+              "prompt": "My grandpa didn't have much materially, ___ he never carried himself ___ someone ___ been defeated.",
+              "cues": [],
+              "answers": [
+                "but",
+                "like",
+                "who'd"
+              ],
+              "full_sentence": "My grandpa didn't have much materially, but he never carried himself like someone who'd been defeated."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill in both key vocabulary and grammar structures.",
+          "items": [
+            {
+              "id": "part_3_p2_01",
+              "sentence_id": "c28_s06",
+              "prompt": "After ___, life ___ ___ ___ for him and his family because of his ___.",
+              "cues": [
+                "noun: joining again",
+                "past verb: grew",
+                "adv: harshly",
+                "adj: hard",
+                "noun: past history"
+              ],
+              "answers": [
+                "reunification",
+                "became",
+                "brutally",
+                "difficult",
+                "background"
+              ],
+              "full_sentence": "After reunification, life became brutally difficult for him and his family because of his background."
+            },
+            {
+              "id": "part_3_p2_02",
+              "sentence_id": "c28_s07",
+              "prompt": "At one ___, he even tried to ___ the country, though he ___ ___ ___ for his children.",
+              "cues": [
+                "noun: moment",
+                "verb: depart",
+                "adv: eventually",
+                "past verb: remained",
+                "adv: back"
+              ],
+              "answers": [
+                "point",
+                "leave",
+                "ultimately",
+                "stayed",
+                "behind"
+              ],
+              "full_sentence": "At one point, he even tried to leave the country, though he ultimately stayed behind for his children."
+            },
+            {
+              "id": "part_3_p2_03",
+              "sentence_id": "c28_s08",
+              "prompt": "He ___ himself ___ ___ for his family and ___ ___, even when they had ___ ___ to work with.",
+              "cues": [
+                "past verb: plunged",
+                "prep: inside",
+                "gerund: supplying",
+                "past verb: labored",
+                "adv: without stopping",
+                "adv: nearly",
+                "pronoun: zero"
+              ],
+              "answers": [
+                "threw",
+                "into",
+                "providing",
+                "worked",
+                "relentlessly",
+                "almost",
+                "nothing"
+              ],
+              "full_sentence": "He threw himself into providing for his family and worked relentlessly, even when they had almost nothing to work with."
+            },
+            {
+              "id": "part_3_p2_04",
+              "sentence_id": "c28_s09",
+              "prompt": "My dad has ___ me they were really ___ ___ up, ___ their house was still ___ and ___ of ___.",
+              "cues": [
+                "past participle: recounted",
+                "adj: impoverished",
+                "verb-ing: maturing",
+                "conj: however",
+                "adj: cozy",
+                "adj: brimming",
+                "noun: chuckles"
+              ],
+              "answers": [
+                "told",
+                "poor",
+                "growing",
+                "yet",
+                "warm",
+                "full",
+                "laughter"
+              ],
+              "full_sentence": "My dad has told me they were really poor growing up, yet their house was still warm and full of laughter."
+            },
+            {
+              "id": "part_3_p2_05",
+              "sentence_id": "c28_s10",
+              "prompt": "My grandpa didn't have much ___, but he never ___ ___ like someone who'd been ___.",
+              "cues": [
+                "adv: financially",
+                "past verb: held",
+                "pronoun: his own person",
+                "past participle: beaten"
+              ],
+              "answers": [
+                "materially",
+                "carried",
+                "himself",
+                "defeated"
+              ],
+              "full_sentence": "My grandpa didn't have much materially, but he never carried himself like someone who'd been defeated."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues provided.",
+          "items": [
+            {
+              "id": "part_3_p3_01",
+              "sentence_id": "c28_s06",
+              "prompt": "___ ___, life ___ ___ ___ ___ him ___ his family ___ ___ his ___.",
+              "cues": [],
+              "answers": [
+                "After",
+                "reunification",
+                "became",
+                "brutally",
+                "difficult",
+                "for",
+                "and",
+                "because",
+                "of",
+                "background"
+              ],
+              "full_sentence": "After reunification, life became brutally difficult for him and his family because of his background."
+            },
+            {
+              "id": "part_3_p3_02",
+              "sentence_id": "c28_s07",
+              "prompt": "___ ___ ___, he even ___ ___ ___ ___ country, ___ he ___ ___ ___ ___ his ___.",
+              "cues": [],
+              "answers": [
+                "At",
+                "one",
+                "point",
+                "tried",
+                "to",
+                "leave",
+                "the",
+                "though",
+                "ultimately",
+                "stayed",
+                "behind",
+                "for",
+                "children"
+              ],
+              "full_sentence": "At one point, he even tried to leave the country, though he ultimately stayed behind for his children."
+            },
+            {
+              "id": "part_3_p3_03",
+              "sentence_id": "c28_s08",
+              "prompt": "He ___ ___ ___ ___ ___ his family and ___ ___, ___ ___ they ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "threw",
+                "himself",
+                "into",
+                "providing",
+                "for",
+                "worked",
+                "relentlessly",
+                "even",
+                "when",
+                "had",
+                "almost",
+                "nothing",
+                "to",
+                "work",
+                "with"
+              ],
+              "full_sentence": "He threw himself into providing for his family and worked relentlessly, even when they had almost nothing to work with."
+            },
+            {
+              "id": "part_3_p3_04",
+              "sentence_id": "c28_s09",
+              "prompt": "My dad ___ ___ me they ___ ___ ___ ___ ___, ___ their ___ ___ ___ ___ and ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "has",
+                "told",
+                "were",
+                "really",
+                "poor",
+                "growing",
+                "up",
+                "yet",
+                "house",
+                "was",
+                "still",
+                "warm",
+                "full",
+                "of",
+                "laughter"
+              ],
+              "full_sentence": "My dad has told me they were really poor growing up, yet their house was still warm and full of laughter."
+            },
+            {
+              "id": "part_3_p3_05",
+              "sentence_id": "c28_s10",
+              "prompt": "My grandpa ___ ___ ___ ___, ___ he ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "didn't",
+                "have",
+                "much",
+                "materially",
+                "but",
+                "never",
+                "carried",
+                "himself",
+                "like",
+                "someone",
+                "who'd",
+                "been",
+                "defeated"
+              ],
+              "full_sentence": "My grandpa didn't have much materially, but he never carried himself like someone who'd been defeated."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence aloud or in writing using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "part_3_rc_01",
+              "sentence_id": "c28_s06",
+              "cues": [
+                "After reunification",
+                "life became brutally difficult",
+                "because of his background"
+              ],
+              "answer": "After reunification, life became brutally difficult for him and his family because of his background."
+            },
+            {
+              "id": "part_3_rc_02",
+              "sentence_id": "c28_s07",
+              "cues": [
+                "At one point",
+                "tried to leave the country",
+                "ultimately stayed behind",
+                "for his children"
+              ],
+              "answer": "At one point, he even tried to leave the country, though he ultimately stayed behind for his children."
+            },
+            {
+              "id": "part_3_rc_03",
+              "sentence_id": "c28_s08",
+              "cues": [
+                "threw himself into providing",
+                "worked relentlessly",
+                "almost nothing to work with"
+              ],
+              "answer": "He threw himself into providing for his family and worked relentlessly, even when they had almost nothing to work with."
+            },
+            {
+              "id": "part_3_rc_04",
+              "sentence_id": "c28_s09",
+              "cues": [
+                "dad has told me",
+                "really poor growing up",
+                "yet house was still warm",
+                "full of laughter"
+              ],
+              "answer": "My dad has told me they were really poor growing up, yet their house was still warm and full of laughter."
+            },
+            {
+              "id": "part_3_rc_05",
+              "sentence_id": "c28_s10",
+              "cues": [
+                "didn't have much materially",
+                "never carried himself",
+                "like someone who'd been defeated"
+              ],
+              "answer": "My grandpa didn't have much materially, but he never carried himself like someone who'd been defeated."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Respect, Character, and Unconditional Support",
+      "summary": "Highlight the community's respect and how accepted and loved he made you feel.",
+      "sentence_ids": [
+        "c28_s11",
+        "c28_s12",
+        "c28_s13",
+        "c28_s14",
+        "c28_s15"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "c28_m19",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "deeply respected",
+              "meaning": "held in very high regard and admiration"
+            },
+            {
+              "id": "c28_m20",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "endlessly supportive",
+              "meaning": "always encouraging and ready to help"
+            },
+            {
+              "id": "c28_m21",
+              "round": 1,
+              "type": "phrase",
+              "phrase": "right up until the end",
+              "meaning": "continuously until the final moments of life"
+            },
+            {
+              "id": "c28_m22",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "fit the traditional mold",
+              "meaning": "match conventional expectations of a role"
+            },
+            {
+              "id": "c28_m23",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "unconditional support",
+              "meaning": "backing and care given with no strings attached"
+            },
+            {
+              "id": "c28_m24",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "carry with me for life",
+              "meaning": "remember and treasure forever"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words without hints to restore each sentence accurately.",
+          "items": [
+            {
+              "id": "part_4_p1_01",
+              "sentence_id": "c28_s11",
+              "prompt": "Decades later, people ___ our community deeply respected him ___ the character he showed, not ___ any title he once held.",
+              "cues": [],
+              "answers": [
+                "in",
+                "for",
+                "for"
+              ],
+              "full_sentence": "Decades later, people in our community deeply respected him for the character he showed, not for any title he once held."
+            },
+            {
+              "id": "part_4_p1_02",
+              "sentence_id": "c28_s12",
+              "prompt": "He was thoughtful, sharp, ___ endlessly supportive right ___ ___ the end.",
+              "cues": [],
+              "answers": [
+                "and",
+                "up",
+                "until"
+              ],
+              "full_sentence": "He was thoughtful, sharp, and endlessly supportive right up until the end."
+            },
+            {
+              "id": "part_4_p1_03",
+              "sentence_id": "c28_s13",
+              "prompt": "___ meant the most ___ me was ___ accepted he made me feel.",
+              "cues": [],
+              "answers": [
+                "What",
+                "to",
+                "how"
+              ],
+              "full_sentence": "What meant the most to me was how accepted he made me feel."
+            },
+            {
+              "id": "part_4_p1_04",
+              "sentence_id": "c28_s14",
+              "prompt": "I don't always fit the traditional mold ___ what a grandchild ___ supposed ___ be, yet he never made me feel loved ___ less.",
+              "cues": [],
+              "answers": [
+                "of",
+                "is",
+                "to",
+                "any"
+              ],
+              "full_sentence": "I don't always fit the traditional mold of what a grandchild is supposed to be, yet he never made me feel loved any less."
+            },
+            {
+              "id": "part_4_p1_05",
+              "sentence_id": "c28_s15",
+              "prompt": "That kind ___ unconditional support is something I'll carry ___ me ___ life.",
+              "cues": [],
+              "answers": [
+                "of",
+                "with",
+                "for"
+              ],
+              "full_sentence": "That kind of unconditional support is something I'll carry with me for life."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill in both key vocabulary and grammar structures.",
+          "items": [
+            {
+              "id": "part_4_p2_01",
+              "sentence_id": "c28_s11",
+              "prompt": "___ later, people in our ___ ___ ___ him for the ___ he showed, not for any ___ he once ___.",
+              "cues": [
+                "noun: ten-year spans",
+                "noun: neighborhood",
+                "adv: profoundly",
+                "past verb: admired",
+                "noun: integrity",
+                "noun: rank",
+                "past verb: occupied"
+              ],
+              "answers": [
+                "Decades",
+                "community",
+                "deeply",
+                "respected",
+                "character",
+                "title",
+                "held"
+              ],
+              "full_sentence": "Decades later, people in our community deeply respected him for the character he showed, not for any title he once held."
+            },
+            {
+              "id": "part_4_p2_02",
+              "sentence_id": "c28_s12",
+              "prompt": "He was ___, ___, and ___ ___ right up ___ the end.",
+              "cues": [
+                "adj: considerate",
+                "adj: quick-witted",
+                "adv: without limit",
+                "adj: encouraging",
+                "prep: till"
+              ],
+              "answers": [
+                "thoughtful",
+                "sharp",
+                "endlessly",
+                "supportive",
+                "until"
+              ],
+              "full_sentence": "He was thoughtful, sharp, and endlessly supportive right up until the end."
+            },
+            {
+              "id": "part_4_p2_03",
+              "sentence_id": "c28_s13",
+              "prompt": "What ___ the ___ to me was how ___ he ___ me ___.",
+              "cues": [
+                "past verb: mattered",
+                "adv: above all",
+                "adj: welcomed",
+                "past verb: caused",
+                "verb: sense"
+              ],
+              "answers": [
+                "meant",
+                "most",
+                "accepted",
+                "made",
+                "feel"
+              ],
+              "full_sentence": "What meant the most to me was how accepted he made me feel."
+            },
+            {
+              "id": "part_4_p2_04",
+              "sentence_id": "c28_s14",
+              "prompt": "I don't always ___ the traditional ___ of what a grandchild is ___ to be, ___ he never made me feel ___ any ___.",
+              "cues": [
+                "verb: match",
+                "noun: pattern",
+                "adj: expected",
+                "conj: nevertheless",
+                "past participle: cherished",
+                "adv: fewer"
+              ],
+              "answers": [
+                "fit",
+                "mold",
+                "supposed",
+                "yet",
+                "loved",
+                "less"
+              ],
+              "full_sentence": "I don't always fit the traditional mold of what a grandchild is supposed to be, yet he never made me feel loved any less."
+            },
+            {
+              "id": "part_4_p2_05",
+              "sentence_id": "c28_s15",
+              "prompt": "That ___ of ___ ___ is something I'll ___ with me for ___.",
+              "cues": [
+                "noun: type",
+                "adj: absolute",
+                "noun: backing",
+                "verb: hold",
+                "noun: whole existence"
+              ],
+              "answers": [
+                "kind",
+                "unconditional",
+                "support",
+                "carry",
+                "life"
+              ],
+              "full_sentence": "That kind of unconditional support is something I'll carry with me for life."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues provided.",
+          "items": [
+            {
+              "id": "part_4_p3_01",
+              "sentence_id": "c28_s11",
+              "prompt": "___ ___, ___ ___ our ___ ___ ___ him ___ the ___ he ___, ___ ___ ___ ___ he ___ ___.",
+              "cues": [],
+              "answers": [
+                "Decades",
+                "later",
+                "people",
+                "in",
+                "community",
+                "deeply",
+                "respected",
+                "for",
+                "character",
+                "showed",
+                "not",
+                "for",
+                "any",
+                "title",
+                "once",
+                "held"
+              ],
+              "full_sentence": "Decades later, people in our community deeply respected him for the character he showed, not for any title he once held."
+            },
+            {
+              "id": "part_4_p3_02",
+              "sentence_id": "c28_s12",
+              "prompt": "He ___ ___, ___, ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "was",
+                "thoughtful",
+                "sharp",
+                "and",
+                "endlessly",
+                "supportive",
+                "right",
+                "up",
+                "until",
+                "the",
+                "end"
+              ],
+              "full_sentence": "He was thoughtful, sharp, and endlessly supportive right up until the end."
+            },
+            {
+              "id": "part_4_p3_03",
+              "sentence_id": "c28_s13",
+              "prompt": "___ ___ ___ ___ ___ me ___ ___ ___ he ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "What",
+                "meant",
+                "the",
+                "most",
+                "to",
+                "was",
+                "how",
+                "accepted",
+                "made",
+                "me",
+                "feel"
+              ],
+              "full_sentence": "What meant the most to me was how accepted he made me feel."
+            },
+            {
+              "id": "part_4_p3_04",
+              "sentence_id": "c28_s14",
+              "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ a grandchild ___ ___ ___ ___, ___ he ___ ___ me ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "don't",
+                "always",
+                "fit",
+                "the",
+                "traditional",
+                "mold",
+                "of",
+                "what",
+                "is",
+                "supposed",
+                "to",
+                "be",
+                "yet",
+                "never",
+                "made",
+                "feel",
+                "loved",
+                "any",
+                "less"
+              ],
+              "full_sentence": "I don't always fit the traditional mold of what a grandchild is supposed to be, yet he never made me feel loved any less."
+            },
+            {
+              "id": "part_4_p3_05",
+              "sentence_id": "c28_s15",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ ___ me ___ ___.",
+              "cues": [],
+              "answers": [
+                "That",
+                "kind",
+                "of",
+                "unconditional",
+                "support",
+                "is",
+                "something",
+                "I'll",
+                "carry",
+                "with",
+                "for",
+                "life"
+              ],
+              "full_sentence": "That kind of unconditional support is something I'll carry with me for life."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence aloud or in writing using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "part_4_rc_01",
+              "sentence_id": "c28_s11",
+              "cues": [
+                "Decades later",
+                "community deeply respected him",
+                "character he showed",
+                "not for any title"
+              ],
+              "answer": "Decades later, people in our community deeply respected him for the character he showed, not for any title he once held."
+            },
+            {
+              "id": "part_4_rc_02",
+              "sentence_id": "c28_s12",
+              "cues": [
+                "thoughtful sharp",
+                "endlessly supportive",
+                "right up until the end"
+              ],
+              "answer": "He was thoughtful, sharp, and endlessly supportive right up until the end."
+            },
+            {
+              "id": "part_4_rc_03",
+              "sentence_id": "c28_s13",
+              "cues": [
+                "What meant the most to me",
+                "how accepted",
+                "he made me feel"
+              ],
+              "answer": "What meant the most to me was how accepted he made me feel."
+            },
+            {
+              "id": "part_4_rc_04",
+              "sentence_id": "c28_s14",
+              "cues": [
+                "don't always fit traditional mold",
+                "grandchild supposed to be",
+                "never made me feel loved any less"
+              ],
+              "answer": "I don't always fit the traditional mold of what a grandchild is supposed to be, yet he never made me feel loved any less."
+            },
+            {
+              "id": "part_4_rc_05",
+              "sentence_id": "c28_s15",
+              "cues": [
+                "kind of unconditional support",
+                "something I'll carry",
+                "with me for life"
+              ],
+              "answer": "That kind of unconditional support is something I'll carry with me for life."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "c28_ec01",
+          "part_ref": "part_1",
+          "flawed": "He passed away very peacefully, surrounded with family.",
+          "corrected": "He passed away very peacefully, surrounded by family.",
+          "focus": "Passive preposition: surrounded by"
+        },
+        {
+          "id": "c28_ec02",
+          "part_ref": "part_1",
+          "flawed": "He lived through a chapter of Vietnamese history that most people encounter with fragments.",
+          "corrected": "He lived through a chapter of Vietnamese history that most people encounter in fragments.",
+          "focus": "Fixed prepositional phrase: in fragments"
+        },
+        {
+          "id": "c28_ec03",
+          "part_ref": "part_2",
+          "flawed": "Back when Vietnam divided into North and South, he worked in the local government.",
+          "corrected": "Back when Vietnam was divided into North and South, he worked in the local government.",
+          "focus": "Passive voice: was divided into"
+        },
+        {
+          "id": "c28_ec04",
+          "part_ref": "part_2",
+          "flawed": "I'm less interesting in political labels and more struck by ordinary family life.",
+          "corrected": "I'm less interested in political labels and more struck by ordinary family life.",
+          "focus": "Adjective form: interested (feeling)"
+        },
+        {
+          "id": "c28_ec05",
+          "part_ref": "part_2",
+          "flawed": "I'm more struck with what those historical shifts meant for an ordinary family.",
+          "corrected": "I'm more struck by what those historical shifts meant for an ordinary family.",
+          "focus": "Preposition after struck: struck by"
+        },
+        {
+          "id": "c28_ec06",
+          "part_ref": "part_3",
+          "flawed": "After reunification, life became brutally difficult because his background.",
+          "corrected": "After reunification, life became brutally difficult because of his background.",
+          "focus": "Prepositional phrase: because of + noun"
+        },
+        {
+          "id": "c28_ec07",
+          "part_ref": "part_3",
+          "flawed": "He threw himself into provide for his family and worked relentlessly.",
+          "corrected": "He threw himself into providing for his family and worked relentlessly.",
+          "focus": "Gerund after preposition into"
+        },
+        {
+          "id": "c28_ec08",
+          "part_ref": "part_3",
+          "flawed": "My dad has told me their house was warm and full with laughter.",
+          "corrected": "My dad has told me their house was warm and full of laughter.",
+          "focus": "Adjective preposition: full of"
+        },
+        {
+          "id": "c28_ec09",
+          "part_ref": "part_3",
+          "flawed": "He never carried himself like someone who has been defeat.",
+          "corrected": "He never carried himself like someone who'd been defeated.",
+          "focus": "Past participle in passive: been defeated"
+        },
+        {
+          "id": "c28_ec10",
+          "part_ref": "part_4",
+          "flawed": "People deeply respected him for the character he showed, not for any title he once hold.",
+          "corrected": "People deeply respected him for the character he showed, not for any title he once held.",
+          "focus": "Past simple of hold: held"
+        },
+        {
+          "id": "c28_ec11",
+          "part_ref": "part_4",
+          "flawed": "What meant the most to me was how accepted he made me to feel.",
+          "corrected": "What meant the most to me was how accepted he made me feel.",
+          "focus": "Bare infinitive after make: made me feel"
+        },
+        {
+          "id": "c28_ec12",
+          "part_ref": "part_4",
+          "flawed": "That kind of unconditional support is something I will carry with me in life.",
+          "corrected": "That kind of unconditional support is something I'll carry with me for life.",
+          "focus": "Fixed duration phrase: for life"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Practice reusing each high-value sentence frame across three different IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "c28_ct01",
+          "part_ref": "part_1",
+          "target_frame": "lived through a chapter of [history/time] that most people my age only ever encounter in fragments",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0008",
+              "ielts_question": "Have you ever seen some old buildings in the city?",
+              "context": "Connect historic architecture to older generations.",
+              "prompt": "Describe old buildings as physical links to a chapter of history.",
+              "sample_response": "Yes, a few colonial villas downtown feel like reminders of a chapter of history that most people my age only ever encounter in fragments."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0014",
+              "ielts_question": "Do you think it's important to look after old buildings? (Why/Why not?)",
+              "context": "Give a thoughtful reason for heritage preservation.",
+              "prompt": "Use the frame to argue why historic sites matter.",
+              "sample_response": "Definitely, because they preserve a chapter of local history that younger people would otherwise only ever encounter in fragments."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C010",
+              "ielts_question": "Describe an interesting older person you met or admire",
+              "context": "Frame an older person's life against major historical change.",
+              "prompt": "Introduce someone you admire with this historical frame.",
+              "sample_response": "My grandmother lived through a chapter of Vietnamese history that most people my age only ever encounter in fragments."
+            }
+          ]
+        },
+        {
+          "id": "c28_ct02",
+          "part_ref": "part_2",
+          "target_frame": "I'm less interested in [surface label] and more struck by [human impact]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0010",
+              "ielts_question": "Have you ever visited any important old buildings? (Why/Why not?)",
+              "context": "Explain what fascinates you most about a historic site.",
+              "prompt": "Use 'less interested in ... and more struck by ...' for old architecture.",
+              "sample_response": "Yes, when I visit old temples, I'm less interested in memorizing dates and more struck by how ordinary people used them centuries ago."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C019",
+              "ielts_question": "Describe an interesting neighbour",
+              "context": "Focus on a neighbor's character rather than status.",
+              "prompt": "Contrast titles or stereotypes with genuine human impact.",
+              "sample_response": "I'm less interested in his old job title and more struck by how warmly he greets everyone on our street."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0051",
+              "ielts_question": "In what industries do you think communication is a necessary skill?",
+              "context": "Reframe workplace success around human understanding.",
+              "prompt": "Apply the contrast frame to explain why empathy matters at work.",
+              "sample_response": "In healthcare, I'm less interested in technical jargon and more struck by how clearly doctors communicate comfort to worried families."
+            }
+          ]
+        },
+        {
+          "id": "c28_ct03",
+          "part_ref": "part_2",
+          "target_frame": "I know that [topic] is still sensitive, so I'm always careful when I talk about it",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C010",
+              "ielts_question": "Describe an interesting older person you met or admire",
+              "context": "Handle a complex family history diplomatically.",
+              "prompt": "Use the frame to introduce a delicate topic respectfully.",
+              "sample_response": "I know that postwar period is still sensitive, so I'm always careful when I talk about my uncle's early career."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0014",
+              "ielts_question": "Do you think it's important to look after old buildings? (Why/Why not?)",
+              "context": "Acknowledge redevelopment debates tactfully.",
+              "prompt": "Use the frame to introduce the tension between history and modern growth.",
+              "sample_response": "I know urban redevelopment is still sensitive, so I'm careful when I talk about it, but I still favor protecting historic facades."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0051",
+              "ielts_question": "In what industries do you think communication is a necessary skill?",
+              "context": "Show awareness of diplomatic phrasing in business or media.",
+              "prompt": "Adapt the frame to explain why tact matters in communication.",
+              "sample_response": "In journalism and diplomacy, some topics are still sensitive, so professionals are always careful when they talk about them."
+            }
+          ]
+        },
+        {
+          "id": "c28_ct04",
+          "part_ref": "part_3",
+          "target_frame": "At one point, [he/she] even tried to ..., though [he/she] ultimately stayed behind for...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C019",
+              "ielts_question": "Describe an interesting neighbour",
+              "context": "Share a turning point in a neighbor's life.",
+              "prompt": "Use 'At one point ... though ... ultimately ...' to add narrative depth.",
+              "sample_response": "At one point, my neighbor even tried to relocate abroad for work, though he ultimately stayed behind for his aging parents."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C020",
+              "ielts_question": "Describe an old friend you lost touch with and reconnected with",
+              "context": "Explain a major decision in a friend's timeline.",
+              "prompt": "Mention a fork in the road your friend faced.",
+              "sample_response": "At one point, she even tried to switch majors completely, though she ultimately stayed behind to finish her degree with our class."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C007",
+              "ielts_question": "Describe a person who inspired you to do something interesting",
+              "context": "Show sacrifice or persistence in a role model's story.",
+              "prompt": "Describe a difficult choice your role model made.",
+              "sample_response": "At one point, my mentor even tried to retire early, though he ultimately stayed behind to guide one last cohort of students."
+            }
+          ]
+        },
+        {
+          "id": "c28_ct05",
+          "part_ref": "part_3",
+          "target_frame": "threw [himself/herself] into [gerund] and worked relentlessly, even when...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C007",
+              "ielts_question": "Describe a person who inspired you to do something interesting",
+              "context": "Show the work ethic that made someone inspiring.",
+              "prompt": "Describe their dedication using 'threw ... into ... and worked relentlessly'.",
+              "sample_response": "She threw herself into learning coding and worked relentlessly, even when she had almost no formal resources."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "ielts_question": "Describe a useful skill you learned from an older person or as a child",
+              "context": "Describe someone's mastery of a practical skill.",
+              "prompt": "Use the frame to show how intensely you or they practiced.",
+              "sample_response": "I threw myself into practicing carpentry with my uncle and worked relentlessly, even when my first few projects came out crooked."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0063",
+              "ielts_question": "Do you think people are born with time management skills or they can develop them?",
+              "context": "Argue that discipline comes from sustained effort.",
+              "prompt": "Give an example using 'worked relentlessly, even when...'.",
+              "sample_response": "You can definitely develop them; people who throw themselves into daily routines improve steadily, even when they start out disorganized."
+            }
+          ]
+        },
+        {
+          "id": "c28_ct06",
+          "part_ref": "part_3",
+          "target_frame": "didn't have much materially, but [he/she] never carried [himself/herself] like someone who'd been defeated",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C010",
+              "ielts_question": "Describe an interesting older person you met or admire",
+              "context": "Capture quiet dignity despite hardship.",
+              "prompt": "Contrast limited resources with proud resilience.",
+              "sample_response": "My aunt didn't have much materially, but she never carried herself like someone who'd been defeated by tough times."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C019",
+              "ielts_question": "Describe an interesting neighbour",
+              "context": "Highlight a neighbor's positive bearing.",
+              "prompt": "Adapt the frame to describe their dignified attitude.",
+              "sample_response": "He lives very simply, but he never carries himself like someone who's been defeated; he's always optimistic."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C007",
+              "ielts_question": "Describe a person who inspired you to do something interesting",
+              "context": "Explain why someone's resilience motivates you.",
+              "prompt": "Use the frame to describe their calm confidence.",
+              "sample_response": "Even during hard years, my coach never carried himself like someone who'd been defeated, which inspired all of us."
+            }
+          ]
+        },
+        {
+          "id": "c28_ct07",
+          "part_ref": "part_4",
+          "target_frame": "deeply respected [him/her] for the character [he/she] showed, not for any title [he/she] once held",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C019",
+              "ielts_question": "Describe an interesting neighbour",
+              "context": "Explain why the neighborhood admires someone.",
+              "prompt": "Use 'character ... showed, not for any title ... once held'.",
+              "sample_response": "Everyone on our block deeply respected her for the character she showed, not for any title she once held."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C007",
+              "ielts_question": "Describe a person who inspired you to do something interesting",
+              "context": "Highlight moral authority over formal rank.",
+              "prompt": "Show why you admire your mentor's character.",
+              "sample_response": "What stands out is that students deeply respected him for the character he showed, not for any title he once held."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0070",
+              "ielts_question": "How can children improve their social skills?",
+              "context": "Teach kids to value kindness and integrity.",
+              "prompt": "Adapt the frame to explain what earns real respect.",
+              "sample_response": "Children learn faster when parents model that people are respected for the character they show, not for status or titles."
+            }
+          ]
+        },
+        {
+          "id": "c28_ct08",
+          "part_ref": "part_4",
+          "target_frame": "thoughtful, sharp, and endlessly supportive right up until the end",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "ielts_question": "Describe a useful skill you learned from an older person or as a child",
+              "context": "Praise the patience of an older teacher.",
+              "prompt": "Describe an older mentor with three vivid adjectives.",
+              "sample_response": "My teacher was thoughtful, sharp, and endlessly supportive right up until our final workshop."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C010",
+              "ielts_question": "Describe an interesting older person you met or admire",
+              "context": "Summarize an older person's personality.",
+              "prompt": "Close a portrait of someone older using this rhythm.",
+              "sample_response": "What amazed everyone was how thoughtful, sharp, and endlessly supportive he remained right up until the end."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C020",
+              "ielts_question": "Describe an old friend you lost touch with and reconnected with",
+              "context": "Describe reconnecting with a dependable friend.",
+              "prompt": "Adapt the adjective trio to a loyal friend.",
+              "sample_response": "Even after years apart, she was just as thoughtful, sharp, and endlessly supportive when we caught up."
+            }
+          ]
+        },
+        {
+          "id": "c28_ct09",
+          "part_ref": "part_4",
+          "target_frame": "don't always fit the traditional mold of..., yet [he/she] never made me feel...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C020",
+              "ielts_question": "Describe an old friend you lost touch with and reconnected with",
+              "context": "Praise a friend's acceptance of who you are.",
+              "prompt": "Use 'fit the traditional mold' and 'never made me feel'.",
+              "sample_response": "I don't always fit the traditional mold of a social butterfly, yet she never made me feel awkward about needing quiet time."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0070",
+              "ielts_question": "How can children improve their social skills?",
+              "context": "Discuss inclusive environments for shy kids.",
+              "prompt": "Use the frame to show why acceptance builds confidence.",
+              "sample_response": "Some kids don't fit the traditional mold of an extrovert, and when teachers never make them feel out of place, their confidence grows."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C007",
+              "ielts_question": "Describe a person who inspired you to do something interesting",
+              "context": "Show how acceptance unlocked your courage.",
+              "prompt": "Describe how someone's openness helped you.",
+              "sample_response": "I didn't fit the traditional mold of a top debater, yet my mentor never made me feel like I didn't belong."
+            }
+          ]
+        },
+        {
+          "id": "c28_ct10",
+          "part_ref": "part_4",
+          "target_frame": "That kind of unconditional support is something I'll carry with me for life",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "ielts_question": "Describe a useful skill you learned from an older person or as a child",
+              "context": "Close your talk with lasting gratitude.",
+              "prompt": "End with 'something I'll carry with me for life'.",
+              "sample_response": "Beyond the cooking technique itself, that kind of unconditional support is something I'll carry with me for life."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C020",
+              "ielts_question": "Describe an old friend you lost touch with and reconnected with",
+              "context": "Reflect on the long-term value of a friendship.",
+              "prompt": "Close a friendship story with this sentence frame.",
+              "sample_response": "Knowing we can pick right back up shows a kind of unconditional support that I'll carry with me for life."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0063",
+              "ielts_question": "Do you think people are born with time management skills or they can develop them?",
+              "context": "Connect lasting habits learned from role models.",
+              "prompt": "Adapt the closing line to a lifelong habit.",
+              "sample_response": "Seeing that calm discipline every day gave me a sense of structure that I'll carry with me for life."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Plan your talk for 1 minute using the four-part outline, speak for 2 minutes, then compare your delivery with the full model answer.",
+      "items": [
+        {
+          "id": "c28_sp01",
+          "question": "An old person with an interesting life",
+          "cue_points": [
+            "Who this person is",
+            "How you know him/her",
+            "What he/she has done in his/her life",
+            "And explain why you think his/her life is interesting"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Passing, Legacy, and Historical Context",
+              "goal": "Introduce your grandpa warmly and link his life to Vietnamese history.",
+              "keywords": [
+                "passed away",
+                "surrounded by family",
+                "lived through",
+                "in fragments"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "A Sensitive Era and Ordinary Families",
+              "goal": "Mention his background tactfully while keeping the focus on human impact.",
+              "keywords": [
+                "divided into",
+                "politically sensitive",
+                "political labels",
+                "historical shifts"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Hardship, Resilience, and Quiet Dignity",
+              "goal": "Show his sacrifice, relentless work ethic, and proud bearing in hard times.",
+              "keywords": [
+                "brutally difficult",
+                "stayed behind",
+                "worked relentlessly",
+                "carried himself"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Respect, Character, and Unconditional Support",
+              "goal": "Conclude with community respect and how accepted he made you feel.",
+              "keywords": [
+                "deeply respected",
+                "endlessly supportive",
+                "traditional mold",
+                "unconditional support"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0008",
+              "text": "Have you ever seen some old buildings in the city?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0010",
+              "text": "Have you ever visited any important old buildings? (Why/Why not?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0014",
+              "text": "Do you think it's important to look after old buildings? (Why/Why not?)"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C010",
+              "text": "Describe an interesting older person you met or admire"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C007",
+              "text": "Describe a person who inspired you to do something interesting"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C019",
+              "text": "Describe an interesting neighbour"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C020",
+              "text": "Describe an old friend you lost touch with and reconnected with"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C038",
+              "text": "Describe a useful skill you learned from an older person or as a child"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0051",
+              "text": "In what industries do you think communication is a necessary skill?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0063",
+              "text": "Do you think people are born with time management skills or they can develop them?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0070",
+              "text": "How can children improve their social skills?"
+            }
+          ],
+          "target_phrases": [
+            "passed away peacefully",
+            "surrounded by family",
+            "genuinely full, happy life",
+            "lived through a chapter of history",
+            "encounter in fragments",
+            "politically sensitive",
+            "more struck by",
+            "brutally difficult",
+            "stayed behind for his children",
+            "threw himself into",
+            "worked relentlessly",
+            "carried himself like",
+            "deeply respected",
+            "endlessly supportive",
+            "fit the traditional mold",
+            "unconditional support"
+          ],
+          "model_answer": "If I had to talk about an older person with a fascinating life, I'd definitely pick my grandpa. He actually passed away earlier this summer, very peacefully and surrounded by family, which gives me a lot of comfort because he lived a genuinely full, happy life. Looking back, he lived through a chapter of Vietnamese history that most people my age only ever encounter in fragments.\n\nBack when Vietnam was divided into North and South, he worked in the local government in the South. I know that era is still politically sensitive, so I'm always careful when I talk about it. When I think about his story, though, I'm less interested in political labels and more struck by what those historical shifts meant for an ordinary family.\n\nAfter reunification, life became brutally difficult for him and his family because of his background. At one point, he even tried to leave the country, though he ultimately stayed behind for his children. He threw himself into providing for his family and worked relentlessly, even when they had almost nothing to work with. My dad has told me they were really poor growing up, yet their house was still warm and full of laughter. My grandpa didn't have much materially, but he never carried himself like someone who'd been defeated.\n\nDecades later, people in our community deeply respected him for the character he showed, not for any title he once held. He was thoughtful, sharp, and endlessly supportive right up until the end.\n\nWhat meant the most to me was how accepted he made me feel. I don't always fit the traditional mold of what a grandchild is supposed to be, yet he never made me feel loved any less. That kind of unconditional support is something I'll carry with me for life."
+        }
+      ]
+    }
+  ]
+}

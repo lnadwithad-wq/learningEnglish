@@ -484,7 +484,7 @@ export function UnitWorkspace({
       : null;
 
   return (
-    <div className="unit-shell">
+    <div className="unit-shell writing-theme">
       {/* Top Topic Bar (clean — study timer lives in the bottom-left sidebar footer) */}
       <header className="unit-topbar">
         <div className="row">

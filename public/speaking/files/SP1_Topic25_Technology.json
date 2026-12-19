@@ -1,0 +1,2134 @@
+{
+  "topic_id": 25,
+  "topic": "Technology",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 48,
+    "matching_rounds": 4,
+    "core_sentences": 18,
+    "gap_fill_items_total": 54,
+    "pass1_total_blanks": 66,
+    "pass2_total_blanks": 127,
+    "pass3_total_blanks": 213,
+    "context_transfer_prompts": 33,
+    "error_correction_items": 14,
+    "reconstruction_items": 18,
+    "speaking_questions": 6
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "have the biggest issue with [something]",
+          "meaning": "find a particular thing to be your main source of frustration or concern"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "a love-hate relationship",
+          "meaning": "mixed feelings where you strongly appreciate and strongly dislike the same thing"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "structure",
+          "phrase": "on one hand ... on the other hand",
+          "meaning": "a balanced framing used to weigh two contrasting sides of an issue"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "genuinely improve [my experience]",
+          "meaning": "make how you use or enjoy something noticeably better in a real way"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "surface content [I care about]",
+          "meaning": "automatically bring relevant posts or material to your attention"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "my go-to [app]",
+          "meaning": "the option you reliably turn to first by default"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "share similar ideas",
+          "meaning": "hold comparable views, interests, or ways of thinking"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "a double-edged sword",
+          "meaning": "something that brings clear benefits while also causing serious downsides"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "shallow and polarized",
+          "meaning": "lacking depth and split sharply into opposing extremes"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "keep feeding [you] opinions",
+          "meaning": "repeatedly serve up viewpoints one after another in a continuous stream"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "mirror what you already think",
+          "meaning": "reflect and reinforce your existing beliefs instead of challenging them"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "encounter opposing viewpoints",
+          "meaning": "come across perspectives that disagree with your own"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "the standard setup",
+          "meaning": "the normal, expected combination of tools or equipment most people use"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "get [your real work] done",
+          "meaning": "complete substantial or focused tasks effectively"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "at this point",
+          "meaning": "by now; given how things currently stand"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "can't live without [either one]",
+          "meaning": "depend on something so heavily that daily life feels impossible without it"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "structure",
+          "phrase": "keep [losing them]",
+          "meaning": "accidentally repeat an unwanted habit again and again"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "drive [me] crazy",
+          "meaning": "annoy or frustrate someone intensely"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "grab a solid pair",
+          "meaning": "casually buy a dependable, good-quality set of two matching items"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "last a long time",
+          "meaning": "stay functional and durable for an extended period"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "structure",
+          "phrase": "hate to admit it, but...",
+          "meaning": "a candid spoken opener before confessing an embarrassing truth"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "buy a replacement",
+          "meaning": "purchase a new item to take the place of one that was lost or broken"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "teach myself [cinematography]",
+          "meaning": "learn a complex skill independently without formal instruction"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be eager to [practice]",
+          "meaning": "feel excited and keen to start doing something soon"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a flagship phone",
+          "meaning": "a brand's top-tier, highest-spec smartphone model"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "prohibitively expensive",
+          "meaning": "so costly that the price prevents you from buying it"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a dedicated [camera]",
+          "meaning": "a standalone device built specifically for one main purpose"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "value for [my] money",
+          "meaning": "how much quality or usefulness you get relative to the price you pay"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "won't really cut it",
+          "meaning": "will not meet the standard needed to do the job well"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "in the long run",
+          "meaning": "over an extended period of time rather than just immediately"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "save up",
+          "meaning": "gradually set money aside for a specific future purchase"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "in the meantime",
+          "meaning": "during the period of time before something else happens"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "make the most of [what I have]",
+          "meaning": "use your current resources as effectively as possible"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "hands down",
+          "meaning": "without any doubt; clearly the top choice by a wide margin"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "pour money [into a field]",
+          "meaning": "invest huge amounts of funding rapidly into an area"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "develop rapidly",
+          "meaning": "advance and evolve at a very fast pace"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "fascinating and unsettling at the same time",
+          "meaning": "simultaneously intriguing and slightly alarming"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "land [your first job]",
+          "meaning": "successfully secure a role after applying or interviewing"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "entry-level roles",
+          "meaning": "junior positions designed for people starting out in a career"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "be automated",
+          "meaning": "be taken over and performed by software or machines instead of people"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "structure",
+          "phrase": "compare that to [when I was growing up]",
+          "meaning": "a transition frame contrasting the current situation with an earlier era"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "faster than humans can even comprehend",
+          "meaning": "at a speed beyond what people can fully grasp or process"
+        },
+        {
+          "id": "m43",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "at the push of a button",
+          "meaning": "instantly and effortlessly with a single simple action"
+        },
+        {
+          "id": "m44",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "arguably hurt [face-to-face conversations]",
+          "meaning": "plausibly damaged or weakened in-person communication"
+        },
+        {
+          "id": "m45",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "have access to [the entire internet]",
+          "meaning": "be able to reach and use a vast resource whenever you need it"
+        },
+        {
+          "id": "m46",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "handle monotonous tasks",
+          "meaning": "take care of repetitive, dull work reliably"
+        },
+        {
+          "id": "m47",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "massively boost productivity",
+          "meaning": "dramatically increase how much output gets accomplished"
+        },
+        {
+          "id": "m48",
+          "round": 4,
+          "type": "structure",
+          "phrase": "sit here all day [listing the benefits]",
+          "meaning": "a light hyperbole showing that a list of examples could go on endlessly"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "The technology I have ___ biggest issue ___ ___ social media algorithms.",
+          "cues": [],
+          "answers": [
+            "the",
+            "with",
+            "is"
+          ],
+          "full_sentence": "The technology I have the biggest issue with is social media algorithms.",
+          "note": "the biggest issue with (superlative + trailing 'with') | singular 'is' agrees with 'The technology'"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "___ one hand, the algorithm genuinely improves my experience ___ surfacing content I care ___.",
+          "cues": [],
+          "answers": [
+            "On",
+            "by",
+            "about"
+          ],
+          "full_sentence": "On one hand, the algorithm genuinely improves my experience by surfacing content I care about.",
+          "note": "On one hand | by + V-ing | care about"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "That's honestly ___ TikTok is my go-to app, because I learn a lot ___ there, ___ teaching tips ___ finding people ___ share similar ideas.",
+          "cues": [],
+          "answers": [
+            "why",
+            "on",
+            "from",
+            "to",
+            "who"
+          ],
+          "full_sentence": "That's honestly why TikTok is my go-to app, because I learn a lot on there, from teaching tips to finding people who share similar ideas.",
+          "note": "That's why | on there | from A to B (parallel V-ing) | people who share"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "The algorithm keeps feeding you opinions ___ mirror ___ you already think, so you lose that healthy space ___ you encounter opposing viewpoints and have real discussions.",
+          "cues": [],
+          "answers": [
+            "that",
+            "what",
+            "where"
+          ],
+          "full_sentence": "The algorithm keeps feeding you opinions that mirror what you already think, so you lose that healthy space where you encounter opposing viewpoints and have real discussions.",
+          "note": "opinions that mirror | mirror what you think | space where"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Having a laptop and a phone ___ pretty much ___ standard setup these days, ___ ___?",
+          "cues": [],
+          "answers": [
+            "is",
+            "the",
+            "isn't",
+            "it"
+          ],
+          "full_sentence": "Having a laptop and a phone is pretty much the standard setup these days, isn't it?",
+          "note": "gerund subject 'Having A and B' takes singular 'is' | tag question 'isn't it?'"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "You get your real work ___ ___ your laptop, and you call people, text, and take photos ___ your phone.",
+          "cues": [],
+          "answers": [
+            "done",
+            "on",
+            "on"
+          ],
+          "full_sentence": "You get your real work done on your laptop, and you call people, text, and take photos on your phone.",
+          "note": "get + object + past participle ('get your work done') | on your laptop / on your phone"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "___ latest device I bought ___ a pair ___ wireless earbuds.",
+          "cues": [],
+          "answers": [
+            "The",
+            "was",
+            "of"
+          ],
+          "full_sentence": "The latest device I bought was a pair of wireless earbuds.",
+          "note": "The latest (superlative) | was (past) | a pair of"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "You can grab a solid pair ___ around $10 ___ Vietnam, and they actually last a long time ___ you don't misplace ___.",
+          "cues": [],
+          "answers": [
+            "for",
+            "in",
+            "if",
+            "them"
+          ],
+          "full_sentence": "You can grab a solid pair for around $10 in Vietnam, and they actually last a long time if you don't misplace them.",
+          "note": "for around $10 (price) | in Vietnam | if + present simple | plural 'them'"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Hate ___ admit ___, ___ I just lost another pair and immediately bought ___ replacement.",
+          "cues": [],
+          "answers": [
+            "to",
+            "it",
+            "but",
+            "a"
+          ],
+          "full_sentence": "Hate to admit it, but I just lost another pair and immediately bought a replacement.",
+          "note": "Hate to admit it | a replacement (countable singular)"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "I've been teaching ___ cinematography, color grading, and editing just ___ studying ads and videos online, so I'm eager ___ practice ___ my own gear.",
+          "cues": [],
+          "answers": [
+            "myself",
+            "by",
+            "to",
+            "with"
+          ],
+          "full_sentence": "I've been teaching myself cinematography, color grading, and editing just by studying ads and videos online, so I'm eager to practice with my own gear.",
+          "note": "teach myself + noun | by + V-ing | eager to + V | practice with"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "It could be a flagship phone like the iPhone 17 Pro, ___ that's prohibitively expensive, or a dedicated camera, ___ gives me more value ___ my money.",
+          "cues": [],
+          "answers": [
+            "though",
+            "whichever",
+            "for"
+          ],
+          "full_sentence": "It could be a flagship phone like the iPhone 17 Pro, though that's prohibitively expensive, or a dedicated camera, whichever gives me more value for my money.",
+          "note": "though + clause | whichever + singular verb 'gives' | value for my money"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I know a cheap setup won't really cut ___ ___ the long run, so I'm saving ___, and in the meantime I'll make the most ___ what I have.",
+          "cues": [],
+          "answers": [
+            "it",
+            "in",
+            "up",
+            "of"
+          ],
+          "full_sentence": "I know a cheap setup won't really cut it in the long run, so I'm saving up, and in the meantime I'll make the most of what I have.",
+          "note": "cut it | in the long run | save up | make the most of"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "That's ___ everyone is pouring money right now, and they're developing ___ rapidly ___ even the people ___ built them don't fully understand everything that's happening.",
+          "cues": [],
+          "answers": [
+            "where",
+            "so",
+            "that",
+            "who"
+          ],
+          "full_sentence": "That's where everyone is pouring money right now, and they're developing so rapidly that even the people who built them don't fully understand everything that's happening.",
+          "note": "That's where | so + adv + that | people who built"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "Personally, AI makes landing your first job ___ noticeably harder, because so many entry-level roles are ___ automated instead ___ going ___ humans.",
+          "cues": [],
+          "answers": [
+            "feel",
+            "being",
+            "of",
+            "to"
+          ],
+          "full_sentence": "Personally, AI makes landing your first job feel noticeably harder, because so many entry-level roles are being automated instead of going to humans.",
+          "note": "make + object + bare infinitive ('feel') | are being automated | instead of + V-ing | go to"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "Compare that ___ ___ I was growing ___, when the biggest trends ___ social media and cool smartphone features, like phones with pop-up cameras.",
+          "cues": [],
+          "answers": [
+            "to",
+            "when",
+            "up",
+            "were"
+          ],
+          "full_sentence": "Compare that to when I was growing up, when the biggest trends were social media and cool smartphone features, like phones with pop-up cameras.",
+          "note": "compare A to B | grow up | plural 'trends were'"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "You can reach anyone ___ the planet ___ ___ push ___ a button.",
+          "cues": [],
+          "answers": [
+            "on",
+            "at",
+            "the",
+            "of"
+          ],
+          "full_sentence": "You can reach anyone on the planet at the push of a button.",
+          "note": "on the planet | at the push of a button"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "Now, sure, it's arguably hurt face-to-face conversations a bit, but having access ___ the entire internet and ___ able ___ talk ___ anyone anywhere is still huge.",
+          "cues": [],
+          "answers": [
+            "to",
+            "being",
+            "to",
+            "to"
+          ],
+          "full_sentence": "Now, sure, it's arguably hurt face-to-face conversations a bit, but having access to the entire internet and being able to talk to anyone anywhere is still huge.",
+          "note": "access to | parallel gerund 'being able to' | talk to"
+        },
+        {
+          "id": "g18",
+          "sentence_id": "s18",
+          "prompt": "Second, tools like AI are great ___ handling monotonous tasks like translating and sorting information, and they're remarkably good ___ ___.",
+          "cues": [],
+          "answers": [
+            "for",
+            "at",
+            "it"
+          ],
+          "full_sentence": "Second, tools like AI are great for handling monotonous tasks like translating and sorting information, and they're remarkably good at it.",
+          "note": "great for + V-ing | good at it"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "The technology I have ___ biggest ___ ___ ___ social media ___.",
+          "cues": [
+            "article",
+            "problem/complaint",
+            "prep.",
+            "verb",
+            "ranking feeds"
+          ],
+          "answers": [
+            "the",
+            "issue",
+            "with",
+            "is",
+            "algorithms"
+          ],
+          "full_sentence": "The technology I have the biggest issue with is social media algorithms."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "___ one ___, the algorithm ___ ___ my experience ___ ___ content I care ___.",
+          "cues": [
+            "prep.",
+            "contrast side",
+            "truly",
+            "enhances",
+            "prep.",
+            "bringing up",
+            "prep."
+          ],
+          "answers": [
+            "On",
+            "hand",
+            "genuinely",
+            "improves",
+            "by",
+            "surfacing",
+            "about"
+          ],
+          "full_sentence": "On one hand, the algorithm genuinely improves my experience by surfacing content I care about."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "That's honestly ___ TikTok is my ___ app, because I learn a lot ___ there, ___ teaching tips ___ finding people ___ ___ similar ideas.",
+          "cues": [
+            "reason conj.",
+            "default favorite",
+            "prep.",
+            "prep.",
+            "prep.",
+            "rel. pronoun",
+            "hold in common"
+          ],
+          "answers": [
+            "why",
+            "go-to",
+            "on",
+            "from",
+            "to",
+            "who",
+            "share"
+          ],
+          "full_sentence": "That's honestly why TikTok is my go-to app, because I learn a lot on there, from teaching tips to finding people who share similar ideas."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "The algorithm keeps ___ you opinions ___ ___ ___ you already think, so you lose that healthy space ___ you ___ ___ viewpoints and have real discussions.",
+          "cues": [
+            "serving continuously",
+            "rel. pronoun",
+            "reflect back",
+            "pronoun",
+            "rel. adverb",
+            "come across",
+            "conflicting"
+          ],
+          "answers": [
+            "feeding",
+            "that",
+            "mirror",
+            "what",
+            "where",
+            "encounter",
+            "opposing"
+          ],
+          "full_sentence": "The algorithm keeps feeding you opinions that mirror what you already think, so you lose that healthy space where you encounter opposing viewpoints and have real discussions."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "Having a laptop and a phone ___ pretty much ___ ___ ___ these days, ___ ___?",
+          "cues": [
+            "verb",
+            "article",
+            "normal/default",
+            "arrangement",
+            "neg. tag verb",
+            "tag pronoun"
+          ],
+          "answers": [
+            "is",
+            "the",
+            "standard",
+            "setup",
+            "isn't",
+            "it"
+          ],
+          "full_sentence": "Having a laptop and a phone is pretty much the standard setup these days, isn't it?"
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "You ___ your real work ___ ___ your laptop, and you call people, ___, and take photos ___ your phone.",
+          "cues": [
+            "causative verb",
+            "finished",
+            "prep.",
+            "send SMS",
+            "prep."
+          ],
+          "answers": [
+            "get",
+            "done",
+            "on",
+            "text",
+            "on"
+          ],
+          "full_sentence": "You get your real work done on your laptop, and you call people, text, and take photos on your phone."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "___ ___ device I bought ___ a pair ___ ___ ___.",
+          "cues": [
+            "article",
+            "most recent",
+            "past verb",
+            "prep.",
+            "cord-free",
+            "in-ear audio"
+          ],
+          "answers": [
+            "The",
+            "latest",
+            "was",
+            "of",
+            "wireless",
+            "earbuds"
+          ],
+          "full_sentence": "The latest device I bought was a pair of wireless earbuds."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "You can ___ a ___ pair ___ around $10 ___ Vietnam, and they actually ___ a long time ___ you don't ___ ___.",
+          "cues": [
+            "casually pick up",
+            "dependable",
+            "prep.",
+            "prep.",
+            "stay durable",
+            "cond. conj.",
+            "lose track of",
+            "pronoun"
+          ],
+          "answers": [
+            "grab",
+            "solid",
+            "for",
+            "in",
+            "last",
+            "if",
+            "misplace",
+            "them"
+          ],
+          "full_sentence": "You can grab a solid pair for around $10 in Vietnam, and they actually last a long time if you don't misplace them."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Hate ___ ___ ___, ___ I just lost another pair and ___ bought ___ ___.",
+          "cues": [
+            "infinitive",
+            "confess",
+            "pronoun",
+            "contrast conj.",
+            "right away",
+            "article",
+            "new substitute"
+          ],
+          "answers": [
+            "to",
+            "admit",
+            "it",
+            "but",
+            "immediately",
+            "a",
+            "replacement"
+          ],
+          "full_sentence": "Hate to admit it, but I just lost another pair and immediately bought a replacement."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "I've been ___ ___ cinematography, color ___, and editing just ___ studying ads and videos online, so I'm ___ ___ practice ___ my own ___.",
+          "cues": [
+            "instructing",
+            "reflexive",
+            "tone balancing",
+            "prep.",
+            "keen/excited",
+            "infinitive",
+            "prep.",
+            "equipment"
+          ],
+          "answers": [
+            "teaching",
+            "myself",
+            "grading",
+            "by",
+            "eager",
+            "to",
+            "with",
+            "gear"
+          ],
+          "full_sentence": "I've been teaching myself cinematography, color grading, and editing just by studying ads and videos online, so I'm eager to practice with my own gear."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "It could be a ___ phone like the iPhone 17 Pro, ___ that's ___ expensive, or a ___ camera, ___ gives me more ___ ___ my money.",
+          "cues": [
+            "top-tier model",
+            "concession conj.",
+            "way too",
+            "purpose-built",
+            "either option",
+            "worth/return",
+            "prep."
+          ],
+          "answers": [
+            "flagship",
+            "though",
+            "prohibitively",
+            "dedicated",
+            "whichever",
+            "value",
+            "for"
+          ],
+          "full_sentence": "It could be a flagship phone like the iPhone 17 Pro, though that's prohibitively expensive, or a dedicated camera, whichever gives me more value for my money."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I know a cheap setup won't really ___ ___ ___ the long ___, so I'm ___ ___, and in the ___ I'll make the most ___ what I have.",
+          "cues": [
+            "meet the bar",
+            "pronoun",
+            "prep.",
+            "extended stretch",
+            "putting cash aside",
+            "particle",
+            "interim period",
+            "prep."
+          ],
+          "answers": [
+            "cut",
+            "it",
+            "in",
+            "run",
+            "saving",
+            "up",
+            "meantime",
+            "of"
+          ],
+          "full_sentence": "I know a cheap setup won't really cut it in the long run, so I'm saving up, and in the meantime I'll make the most of what I have."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "That's ___ everyone is ___ money right now, and they're ___ ___ ___ ___ even the people ___ built them don't fully understand everything that's happening.",
+          "cues": [
+            "rel. adverb",
+            "investing heavily",
+            "advancing",
+            "degree adv.",
+            "very fast",
+            "result conj.",
+            "rel. pronoun"
+          ],
+          "answers": [
+            "where",
+            "pouring",
+            "developing",
+            "so",
+            "rapidly",
+            "that",
+            "who"
+          ],
+          "full_sentence": "That's where everyone is pouring money right now, and they're developing so rapidly that even the people who built them don't fully understand everything that's happening."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "Personally, AI makes ___ your first job ___ ___ harder, because so many ___ roles are ___ ___ instead ___ going ___ humans.",
+          "cues": [
+            "securing",
+            "bare verb",
+            "visibly",
+            "junior/starter",
+            "passive aux.",
+            "run by machines",
+            "prep.",
+            "prep."
+          ],
+          "answers": [
+            "landing",
+            "feel",
+            "noticeably",
+            "entry-level",
+            "being",
+            "automated",
+            "of",
+            "to"
+          ],
+          "full_sentence": "Personally, AI makes landing your first job feel noticeably harder, because so many entry-level roles are being automated instead of going to humans."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "___ that ___ ___ I was ___ ___, when the biggest ___ ___ social media and cool smartphone ___, like phones with pop-up cameras.",
+          "cues": [
+            "contrast verb",
+            "prep.",
+            "time conj.",
+            "maturing",
+            "particle",
+            "waves/fads",
+            "past verb",
+            "built-in traits"
+          ],
+          "answers": [
+            "Compare",
+            "to",
+            "when",
+            "growing",
+            "up",
+            "trends",
+            "were",
+            "features"
+          ],
+          "full_sentence": "Compare that to when I was growing up, when the biggest trends were social media and cool smartphone features, like phones with pop-up cameras."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "You can ___ anyone ___ the ___ ___ ___ ___ ___ a ___.",
+          "cues": [
+            "contact",
+            "prep.",
+            "globe/world",
+            "prep.",
+            "article",
+            "single press",
+            "prep.",
+            "switch/key"
+          ],
+          "answers": [
+            "reach",
+            "on",
+            "planet",
+            "at",
+            "the",
+            "push",
+            "of",
+            "button"
+          ],
+          "full_sentence": "You can reach anyone on the planet at the push of a button."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "Now, sure, it's ___ ___ ___ conversations a bit, but having ___ ___ the entire internet and ___ able ___ talk ___ anyone anywhere is still huge.",
+          "cues": [
+            "plausibly",
+            "damaged",
+            "in-person",
+            "entry/reach",
+            "prep.",
+            "gerund aux.",
+            "infinitive",
+            "prep."
+          ],
+          "answers": [
+            "arguably",
+            "hurt",
+            "face-to-face",
+            "access",
+            "to",
+            "being",
+            "to",
+            "to"
+          ],
+          "full_sentence": "Now, sure, it's arguably hurt face-to-face conversations a bit, but having access to the entire internet and being able to talk to anyone anywhere is still huge."
+        },
+        {
+          "id": "c18",
+          "sentence_id": "s18",
+          "prompt": "Second, tools like AI are great ___ ___ ___ tasks like translating and ___ information, and they're ___ good ___ ___.",
+          "cues": [
+            "prep.",
+            "managing",
+            "dull/repetitive",
+            "organizing",
+            "notably",
+            "prep.",
+            "pronoun"
+          ],
+          "answers": [
+            "for",
+            "handling",
+            "monotonous",
+            "sorting",
+            "remarkably",
+            "at",
+            "it"
+          ],
+          "full_sentence": "Second, tools like AI are great for handling monotonous tasks like translating and sorting information, and they're remarkably good at it."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "The technology I ___ ___ ___ ___ ___ ___ ___ media ___.",
+          "cues": [],
+          "answers": [
+            "have",
+            "the",
+            "biggest",
+            "issue",
+            "with",
+            "is",
+            "social",
+            "algorithms"
+          ],
+          "full_sentence": "The technology I have the biggest issue with is social media algorithms."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ ___ ___, the algorithm ___ ___ my ___ ___ ___ ___ I ___ ___.",
+          "cues": [],
+          "answers": [
+            "On",
+            "one",
+            "hand",
+            "genuinely",
+            "improves",
+            "experience",
+            "by",
+            "surfacing",
+            "content",
+            "care",
+            "about"
+          ],
+          "full_sentence": "On one hand, the algorithm genuinely improves my experience by surfacing content I care about."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "That's ___ ___ TikTok is my ___ ___, because I learn a lot ___ there, ___ teaching tips ___ ___ people ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "honestly",
+            "why",
+            "go-to",
+            "app",
+            "on",
+            "from",
+            "to",
+            "finding",
+            "who",
+            "share",
+            "similar",
+            "ideas"
+          ],
+          "full_sentence": "That's honestly why TikTok is my go-to app, because I learn a lot on there, from teaching tips to finding people who share similar ideas."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "The algorithm ___ ___ you ___ ___ ___ ___ you already think, so you ___ that ___ ___ ___ you ___ ___ ___ and have real discussions.",
+          "cues": [],
+          "answers": [
+            "keeps",
+            "feeding",
+            "opinions",
+            "that",
+            "mirror",
+            "what",
+            "lose",
+            "healthy",
+            "space",
+            "where",
+            "encounter",
+            "opposing",
+            "viewpoints"
+          ],
+          "full_sentence": "The algorithm keeps feeding you opinions that mirror what you already think, so you lose that healthy space where you encounter opposing viewpoints and have real discussions."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ a laptop and a phone ___ ___ ___ ___ ___ ___ ___ ___, ___ ___?",
+          "cues": [],
+          "answers": [
+            "Having",
+            "is",
+            "pretty",
+            "much",
+            "the",
+            "standard",
+            "setup",
+            "these",
+            "days",
+            "isn't",
+            "it"
+          ],
+          "full_sentence": "Having a laptop and a phone is pretty much the standard setup these days, isn't it?"
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "You ___ your ___ ___ ___ ___ your laptop, and you ___ people, ___, and ___ ___ ___ your phone.",
+          "cues": [],
+          "answers": [
+            "get",
+            "real",
+            "work",
+            "done",
+            "on",
+            "call",
+            "text",
+            "take",
+            "photos",
+            "on"
+          ],
+          "full_sentence": "You get your real work done on your laptop, and you call people, text, and take photos on your phone."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ ___ ___ I ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "The",
+            "latest",
+            "device",
+            "bought",
+            "was",
+            "a",
+            "pair",
+            "of",
+            "wireless",
+            "earbuds"
+          ],
+          "full_sentence": "The latest device I bought was a pair of wireless earbuds."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "You can ___ a ___ ___ ___ ___ $10 ___ Vietnam, and they actually ___ ___ ___ ___ ___ you don't ___ ___.",
+          "cues": [],
+          "answers": [
+            "grab",
+            "solid",
+            "pair",
+            "for",
+            "around",
+            "in",
+            "last",
+            "a",
+            "long",
+            "time",
+            "if",
+            "misplace",
+            "them"
+          ],
+          "full_sentence": "You can grab a solid pair for around $10 in Vietnam, and they actually last a long time if you don't misplace them."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ ___ ___ ___, ___ I just ___ ___ ___ and ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Hate",
+            "to",
+            "admit",
+            "it",
+            "but",
+            "lost",
+            "another",
+            "pair",
+            "immediately",
+            "bought",
+            "a",
+            "replacement"
+          ],
+          "full_sentence": "Hate to admit it, but I just lost another pair and immediately bought a replacement."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "I've been ___ ___ ___, color ___, and ___ just ___ ___ ads and videos online, so I'm ___ ___ ___ ___ my own ___.",
+          "cues": [],
+          "answers": [
+            "teaching",
+            "myself",
+            "cinematography",
+            "grading",
+            "editing",
+            "by",
+            "studying",
+            "eager",
+            "to",
+            "practice",
+            "with",
+            "gear"
+          ],
+          "full_sentence": "I've been teaching myself cinematography, color grading, and editing just by studying ads and videos online, so I'm eager to practice with my own gear."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "It could be a ___ ___ like the iPhone 17 Pro, ___ that's ___ ___, or a ___ ___, ___ ___ me more ___ ___ my ___.",
+          "cues": [],
+          "answers": [
+            "flagship",
+            "phone",
+            "though",
+            "prohibitively",
+            "expensive",
+            "dedicated",
+            "camera",
+            "whichever",
+            "gives",
+            "value",
+            "for",
+            "money"
+          ],
+          "full_sentence": "It could be a flagship phone like the iPhone 17 Pro, though that's prohibitively expensive, or a dedicated camera, whichever gives me more value for my money."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "I know a cheap ___ won't really ___ ___ ___ ___ ___ ___, so I'm ___ ___, and ___ ___ ___ I'll ___ ___ ___ ___ what I have.",
+          "cues": [],
+          "answers": [
+            "setup",
+            "cut",
+            "it",
+            "in",
+            "the",
+            "long",
+            "run",
+            "saving",
+            "up",
+            "in",
+            "the",
+            "meantime",
+            "make",
+            "the",
+            "most",
+            "of"
+          ],
+          "full_sentence": "I know a cheap setup won't really cut it in the long run, so I'm saving up, and in the meantime I'll make the most of what I have."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "That's ___ everyone is ___ ___ right now, and they're ___ ___ ___ ___ even the people ___ ___ them don't ___ ___ everything that's happening.",
+          "cues": [],
+          "answers": [
+            "where",
+            "pouring",
+            "money",
+            "developing",
+            "so",
+            "rapidly",
+            "that",
+            "who",
+            "built",
+            "fully",
+            "understand"
+          ],
+          "full_sentence": "That's where everyone is pouring money right now, and they're developing so rapidly that even the people who built them don't fully understand everything that's happening."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "Personally, AI ___ ___ your first job ___ ___ ___, because so many ___ ___ are ___ ___ ___ ___ ___ ___ humans.",
+          "cues": [],
+          "answers": [
+            "makes",
+            "landing",
+            "feel",
+            "noticeably",
+            "harder",
+            "entry-level",
+            "roles",
+            "being",
+            "automated",
+            "instead",
+            "of",
+            "going",
+            "to"
+          ],
+          "full_sentence": "Personally, AI makes landing your first job feel noticeably harder, because so many entry-level roles are being automated instead of going to humans."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "___ ___ ___ ___ I was ___ ___, when the ___ ___ ___ social media and cool smartphone ___, like phones ___ ___ cameras.",
+          "cues": [],
+          "answers": [
+            "Compare",
+            "that",
+            "to",
+            "when",
+            "growing",
+            "up",
+            "biggest",
+            "trends",
+            "were",
+            "features",
+            "with",
+            "pop-up"
+          ],
+          "full_sentence": "Compare that to when I was growing up, when the biggest trends were social media and cool smartphone features, like phones with pop-up cameras."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "You can ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "reach",
+            "anyone",
+            "on",
+            "the",
+            "planet",
+            "at",
+            "the",
+            "push",
+            "of",
+            "a",
+            "button"
+          ],
+          "full_sentence": "You can reach anyone on the planet at the push of a button."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "Now, sure, it's ___ ___ ___ ___ a bit, but ___ ___ ___ the ___ internet and ___ ___ ___ ___ ___ anyone anywhere is still ___.",
+          "cues": [],
+          "answers": [
+            "arguably",
+            "hurt",
+            "face-to-face",
+            "conversations",
+            "having",
+            "access",
+            "to",
+            "entire",
+            "being",
+            "able",
+            "to",
+            "talk",
+            "to",
+            "huge"
+          ],
+          "full_sentence": "Now, sure, it's arguably hurt face-to-face conversations a bit, but having access to the entire internet and being able to talk to anyone anywhere is still huge."
+        },
+        {
+          "id": "x18",
+          "sentence_id": "s18",
+          "prompt": "Second, tools like AI are ___ ___ ___ ___ ___ like ___ and ___ ___, and they're ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "great",
+            "for",
+            "handling",
+            "monotonous",
+            "tasks",
+            "translating",
+            "sorting",
+            "information",
+            "remarkably",
+            "good",
+            "at",
+            "it"
+          ],
+          "full_sentence": "Second, tools like AI are great for handling monotonous tasks like translating and sorting information, and they're remarkably good at it."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "a love-hate relationship + on one hand ... on the other hand, it's a double-edged sword",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Working from home",
+              "prompt": "Say remote work has both strong perks and a clear downside.",
+              "answer": "I have a love-hate relationship with remote work. On one hand, it saves me an hour of commuting every day. On the other hand, it's a double-edged sword because work starts bleeding into your personal time."
+            },
+            {
+              "label": "B",
+              "context": "Living in a big city",
+              "prompt": "Say Hanoi gives you endless options but also drains your energy.",
+              "answer": "Living in a big city is honestly a love-hate relationship. On one hand, everything you need is five minutes away. On the other hand, it's a double-edged sword because the noise and traffic wear you down."
+            },
+            {
+              "label": "C",
+              "context": "Caffeine",
+              "prompt": "Say coffee sharpens your focus but messes with your sleep.",
+              "answer": "Coffee and I have a bit of a love-hate relationship. On one hand, it gets my brain running in the morning. On the other hand, it's a double-edged sword if I drink it past two and can't fall asleep."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "my go-to [noun] because I [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A neighborhood cafe",
+              "prompt": "Say a particular coffee shop is your default spot whenever you need to write.",
+              "answer": "That quiet place down the street is my go-to cafe because I can actually focus there without loud music."
+            },
+            {
+              "label": "B",
+              "context": "A weeknight meal",
+              "prompt": "Say stir-fried noodles are your default dinner when you're tired.",
+              "answer": "Garlic noodles are my go-to weeknight dinner because I can throw them together in ten minutes."
+            },
+            {
+              "label": "C",
+              "context": "A podcast for commuting",
+              "prompt": "Say a science podcast is your default listen on long rides.",
+              "answer": "That show is my go-to podcast for long rides because I always walk away learning something weird and useful."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "keep [V-ing], which drives me crazy",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Losing lip balm",
+              "prompt": "Say you constantly misplace your lip balm and it frustrates you.",
+              "answer": "I keep misplacing my lip balm in random tote bags, which drives me crazy."
+            },
+            {
+              "label": "B",
+              "context": "Forgetting reusable bags",
+              "prompt": "Say you always leave your tote bag at home before grocery runs.",
+              "answer": "I keep forgetting my reusable bag right before I head to the supermarket, which drives me crazy."
+            },
+            {
+              "label": "C",
+              "context": "Too many browser tabs",
+              "prompt": "Say you leave dozens of tabs open until your laptop slows down.",
+              "answer": "I keep leaving fifty browser tabs open until my laptop starts lagging, which drives me crazy."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "hate to admit it, but [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Late-night scrolling",
+              "prompt": "Confess that you still scroll on your phone in bed despite knowing better.",
+              "answer": "Hate to admit it, but I still spend half an hour scrolling in bed almost every night."
+            },
+            {
+              "label": "B",
+              "context": "Impulse book buying",
+              "prompt": "Confess that you bought three new books even though you have unread ones at home.",
+              "answer": "Hate to admit it, but I just ordered three more books when I haven't finished the stack on my desk."
+            },
+            {
+              "label": "C",
+              "context": "Judging movies by trailers",
+              "prompt": "Confess that you sometimes skip great films just because the poster looks dull.",
+              "answer": "Hate to admit it, but I've definitely skipped good movies just because the trailer felt flat."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "be eager to [verb] with [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Watercolor painting",
+              "prompt": "Say you are excited to try painting with a new set of brushes.",
+              "answer": "I've been watching tutorials all week, so I'm eager to start painting with my new brush set."
+            },
+            {
+              "label": "B",
+              "context": "Home baking",
+              "prompt": "Say you are keen to test out sourdough recipes with your new oven.",
+              "answer": "I've been reading up on fermentation, so I'm eager to experiment with a proper oven."
+            },
+            {
+              "label": "C",
+              "context": "Language teaching",
+              "prompt": "Say you are looking forward to testing a new speaking drill with your students.",
+              "answer": "I just finished redesigning the worksheet, so I'm eager to try it out with my evening class."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "whichever gives me more value for my money",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing a laptop",
+              "prompt": "Say you are deciding between two laptops based on which one offers better long-term value.",
+              "answer": "I'm choosing between a refurbished MacBook and a new Windows ultrabook, whichever gives me more value for my money."
+            },
+            {
+              "label": "B",
+              "context": "Booking a hotel vs. apartment",
+              "prompt": "Say you will pick either a boutique hotel or a serviced studio depending on the better deal.",
+              "answer": "For a week-long trip, I'll book either a hotel or a small studio, whichever gives me more value for my money."
+            },
+            {
+              "label": "C",
+              "context": "Buying winter outerwear",
+              "prompt": "Say you are comparing a wool coat and a down jacket based on durability and price.",
+              "answer": "I'll probably go with either a tailored wool coat or a lightweight puffer, whichever gives me more value for my money."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "won't really cut it in the long run, so [clause], and in the meantime [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "An office chair",
+              "prompt": "Say a cheap desk chair won't last, so you're saving for an ergonomic one while using a cushion for now.",
+              "answer": "A flimsy desk chair won't really cut it in the long run, so I'm saving for a proper ergonomic one, and in the meantime I'm just using a lumbar cushion."
+            },
+            {
+              "label": "B",
+              "context": "A budget suitcase",
+              "prompt": "Say a thin plastic suitcase won't survive many flights, so you plan to upgrade while borrowing your sister's for now.",
+              "answer": "A cheap carry-on won't really cut it in the long run, so I'm waiting for a good sale, and in the meantime I'm borrowing my sister's."
+            },
+            {
+              "label": "C",
+              "context": "Basic study notes",
+              "prompt": "Say messy paper notes won't scale, so you're building a digital system while sticking to notebooks for now.",
+              "answer": "Loose sticky notes won't really cut it in the long run, so I'm setting up a clean Notion database, and in the meantime I'm keeping everything in one notebook."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "make the most of [noun / what I have]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A short weekend trip",
+              "prompt": "Say you plan an early start so you can get full enjoyment out of a two-day getaway.",
+              "answer": "Two days isn't much, so I'm taking the early train to make the most of the weekend."
+            },
+            {
+              "label": "B",
+              "context": "Cool autumn weather",
+              "prompt": "Say you walk everywhere in October because Hanoi's crisp weather doesn't last long.",
+              "answer": "Hanoi's cool autumn weather disappears fast, so I try to walk outside every evening to make the most of it."
+            },
+            {
+              "label": "C",
+              "context": "A small apartment",
+              "prompt": "Say you use smart shelving to get full use out of a compact room.",
+              "answer": "My room isn't huge, so I added vertical shelves to make the most of the space I have."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "developing so rapidly that [clause] + fascinating and unsettling at the same time",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Voice cloning tools",
+              "prompt": "Say AI voice synthesis is advancing so fast that you can't tell real recordings from fake ones.",
+              "answer": "Voice cloning is developing so rapidly that it's getting hard to tell a real recording from a synthetic one. It's fascinating and unsettling at the same time."
+            },
+            {
+              "label": "B",
+              "context": "Self-driving cars",
+              "prompt": "Say autonomous driving is advancing so quickly that traffic laws can barely keep pace.",
+              "answer": "Autonomous vehicles are developing so rapidly that local regulations can barely keep up. Honestly, it's fascinating and unsettling at the same time."
+            },
+            {
+              "label": "C",
+              "context": "Genetic medicine",
+              "prompt": "Say gene-editing research is moving so fast that what sounded like sci-fi ten years ago is now real.",
+              "answer": "Gene editing is developing so rapidly that treatments we used to call science fiction are already in clinical trials. It's fascinating and unsettling at the same time."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "at the push of a button",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Food delivery apps",
+              "prompt": "Say you can get almost any dish delivered to your door effortlessly.",
+              "answer": "In the city, you can have almost any meal delivered to your door at the push of a button."
+            },
+            {
+              "label": "B",
+              "context": "Digital banking",
+              "prompt": "Say paying bills or splitting dinner now takes seconds on your phone.",
+              "answer": "Mobile banking lets you pay utilities or transfer money to a friend at the push of a button."
+            },
+            {
+              "label": "C",
+              "context": "Smart home lighting",
+              "prompt": "Say you can dim all the lights in your apartment from your phone.",
+              "answer": "With smart bulbs, you can switch the whole room from bright work light to warm evening light at the push of a button."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "be great for handling monotonous tasks like [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Spreadsheet formulas",
+              "prompt": "Say automation scripts are super helpful for repetitive work like formatting invoices and checking totals.",
+              "answer": "Simple Python scripts are great for handling monotonous tasks like formatting spreadsheets and cross-checking totals."
+            },
+            {
+              "label": "B",
+              "context": "Email filters",
+              "prompt": "Say Gmail rules are useful for dull chores like labeling receipts and archiving newsletters.",
+              "answer": "Inbox filters are great for handling monotonous tasks like tagging receipts and archiving promo emails."
+            },
+            {
+              "label": "C",
+              "context": "Smart home appliances",
+              "prompt": "Say a robot vacuum is great for taking care of repetitive daily sweeping.",
+              "answer": "A robot vacuum is great for handling monotonous tasks like sweeping dust and pet hair off the floor every day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "The technology I have the biggest issue is social media algorithms.",
+          "corrected": "The technology I have the biggest issue with is social media algorithms.",
+          "focus": "missing required preposition 'with' in 'have an issue with something'"
+        },
+        {
+          "id": "e2",
+          "flawed": "On one hand, the algorithm genuinely improves my experience by surface content I care about.",
+          "corrected": "On one hand, the algorithm genuinely improves my experience by surfacing content I care about.",
+          "focus": "preposition 'by' requires a gerund ('surfacing'), not a base verb"
+        },
+        {
+          "id": "e3",
+          "flawed": "The algorithm keeps feed you opinions that mirror what you already think.",
+          "corrected": "The algorithm keeps feeding you opinions that mirror what you already think.",
+          "focus": "'keep' (meaning continue repeatedly) requires V-ing ('keeps feeding')"
+        },
+        {
+          "id": "e4",
+          "flawed": "Having a laptop and a phone are pretty much the standard setup these days, isn't it?",
+          "corrected": "Having a laptop and a phone is pretty much the standard setup these days, isn't it?",
+          "focus": "a single gerund-phrase subject ('Having A and B') takes singular verb 'is'"
+        },
+        {
+          "id": "e5",
+          "flawed": "You get your real work do on your laptop, and you call people on your phone.",
+          "corrected": "You get your real work done on your laptop, and you call people on your phone.",
+          "focus": "causative 'get + object + past participle' requires 'done', not base 'do'"
+        },
+        {
+          "id": "e6",
+          "flawed": "You can grab a solid pair for around $10 in Vietnam, and they actually last long time if you don't misplace them.",
+          "corrected": "You can grab a solid pair for around $10 in Vietnam, and they actually last a long time if you don't misplace them.",
+          "focus": "missing indefinite article in fixed phrase 'a long time'"
+        },
+        {
+          "id": "e7",
+          "flawed": "I've been teaching myself cinematography, so I'm eager practicing with my own gear.",
+          "corrected": "I've been teaching myself cinematography, so I'm eager to practice with my own gear.",
+          "focus": "'eager' takes the infinitive ('eager to practice'), not a gerund"
+        },
+        {
+          "id": "e8",
+          "flawed": "It could be a flagship phone or a dedicated camera, whichever give me more value for my money.",
+          "corrected": "It could be a flagship phone or a dedicated camera, whichever gives me more value for my money.",
+          "focus": "'whichever' as a singular subject takes third-person singular 'gives'"
+        },
+        {
+          "id": "e9",
+          "flawed": "I know a cheap setup won't really cut it in long run, so I'm saving up.",
+          "corrected": "I know a cheap setup won't really cut it in the long run, so I'm saving up.",
+          "focus": "fixed idiom requires definite article 'the' ('in the long run')"
+        },
+        {
+          "id": "e10",
+          "flawed": "They're developing such rapidly that even the people who built them don't fully understand everything.",
+          "corrected": "They're developing so rapidly that even the people who built them don't fully understand everything.",
+          "focus": "use 'so + adverb + that' ('so rapidly'), not 'such' (which modifies noun phrases)"
+        },
+        {
+          "id": "e11",
+          "flawed": "Personally, AI makes landing your first job to feel noticeably harder.",
+          "corrected": "Personally, AI makes landing your first job feel noticeably harder.",
+          "focus": "active causative 'make + object + bare infinitive' drops 'to' ('makes ... feel')"
+        },
+        {
+          "id": "e12",
+          "flawed": "So many entry-level roles are being automate instead of going to humans.",
+          "corrected": "So many entry-level roles are being automated instead of going to humans.",
+          "focus": "present continuous passive requires past participle ('are being automated')"
+        },
+        {
+          "id": "e13",
+          "flawed": "Having access of the entire internet and being able to talk to anyone anywhere is still huge.",
+          "corrected": "Having access to the entire internet and being able to talk to anyone anywhere is still huge.",
+          "focus": "noun 'access' collocates with 'to' ('access to'), never 'of'"
+        },
+        {
+          "id": "e14",
+          "flawed": "Tools like AI are great for handle monotonous tasks, and they're remarkably good at it.",
+          "corrected": "Tools like AI are great for handling monotonous tasks, and they're remarkably good at it.",
+          "focus": "preposition 'for' requires a gerund ('for handling'), not a base verb"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "technology",
+            "biggest issue with",
+            "social media algorithms"
+          ],
+          "answer": "The technology I have the biggest issue with is social media algorithms."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "on one hand",
+            "genuinely improves",
+            "by surfacing content",
+            "care about"
+          ],
+          "answer": "On one hand, the algorithm genuinely improves my experience by surfacing content I care about."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "honestly why",
+            "go-to app",
+            "learn a lot on there",
+            "from teaching tips to",
+            "share similar ideas"
+          ],
+          "answer": "That's honestly why TikTok is my go-to app, because I learn a lot on there, from teaching tips to finding people who share similar ideas."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "keeps feeding you opinions",
+            "mirror what you already think",
+            "healthy space",
+            "encounter opposing viewpoints",
+            "real discussions"
+          ],
+          "answer": "The algorithm keeps feeding you opinions that mirror what you already think, so you lose that healthy space where you encounter opposing viewpoints and have real discussions."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "having a laptop and a phone",
+            "pretty much",
+            "standard setup",
+            "these days, isn't it?"
+          ],
+          "answer": "Having a laptop and a phone is pretty much the standard setup these days, isn't it?"
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "get your real work done",
+            "on your laptop",
+            "call, text, take photos",
+            "on your phone"
+          ],
+          "answer": "You get your real work done on your laptop, and you call people, text, and take photos on your phone."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "latest device I bought",
+            "pair of wireless earbuds"
+          ],
+          "answer": "The latest device I bought was a pair of wireless earbuds."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "grab a solid pair",
+            "around $10 in Vietnam",
+            "last a long time",
+            "don't misplace them"
+          ],
+          "answer": "You can grab a solid pair for around $10 in Vietnam, and they actually last a long time if you don't misplace them."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "hate to admit it",
+            "lost another pair",
+            "immediately bought",
+            "replacement"
+          ],
+          "answer": "Hate to admit it, but I just lost another pair and immediately bought a replacement."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "teaching myself",
+            "cinematography, color grading, editing",
+            "studying ads and videos online",
+            "eager to practice",
+            "my own gear"
+          ],
+          "answer": "I've been teaching myself cinematography, color grading, and editing just by studying ads and videos online, so I'm eager to practice with my own gear."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "flagship phone",
+            "iPhone 17 Pro",
+            "prohibitively expensive",
+            "dedicated camera",
+            "whichever gives",
+            "value for my money"
+          ],
+          "answer": "It could be a flagship phone like the iPhone 17 Pro, though that's prohibitively expensive, or a dedicated camera, whichever gives me more value for my money."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "cheap setup",
+            "won't really cut it",
+            "in the long run",
+            "saving up",
+            "in the meantime",
+            "make the most of"
+          ],
+          "answer": "I know a cheap setup won't really cut it in the long run, so I'm saving up, and in the meantime I'll make the most of what I have."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "pouring money right now",
+            "developing so rapidly that",
+            "people who built them",
+            "don't fully understand"
+          ],
+          "answer": "That's where everyone is pouring money right now, and they're developing so rapidly that even the people who built them don't fully understand everything that's happening."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "AI makes landing your first job",
+            "feel noticeably harder",
+            "entry-level roles",
+            "being automated",
+            "instead of going to humans"
+          ],
+          "answer": "Personally, AI makes landing your first job feel noticeably harder, because so many entry-level roles are being automated instead of going to humans."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "compare that to",
+            "when I was growing up",
+            "biggest trends",
+            "social media",
+            "cool smartphone features",
+            "pop-up cameras"
+          ],
+          "answer": "Compare that to when I was growing up, when the biggest trends were social media and cool smartphone features, like phones with pop-up cameras."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "reach anyone",
+            "on the planet",
+            "at the push of a button"
+          ],
+          "answer": "You can reach anyone on the planet at the push of a button."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "arguably hurt",
+            "face-to-face conversations",
+            "having access to",
+            "entire internet",
+            "talk to anyone anywhere",
+            "still huge"
+          ],
+          "answer": "Now, sure, it's arguably hurt face-to-face conversations a bit, but having access to the entire internet and being able to talk to anyone anywhere is still huge."
+        },
+        {
+          "id": "r18",
+          "sentence_id": "s18",
+          "cues": [
+            "tools like AI",
+            "great for handling",
+            "monotonous tasks",
+            "translating and sorting information",
+            "remarkably good at it"
+          ],
+          "answer": "Second, tools like AI are great for handling monotonous tasks like translating and sorting information, and they're remarkably good at it."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Is there any technology you don't like?",
+          "target_phrases": [
+            "have the biggest issue with",
+            "a love-hate relationship",
+            "on one hand ... on the other hand",
+            "surfacing content I care about",
+            "my go-to app",
+            "a double-edged sword",
+            "shallow and polarized",
+            "mirror what you already think",
+            "encounter opposing viewpoints"
+          ],
+          "model_answer": "Let me see. The technology I have the biggest issue with is social media algorithms. Actually, it's more of a love-hate relationship. On one hand, the algorithm genuinely improves my experience by surfacing content I care about. That's honestly why TikTok is my go-to app, because I learn a lot on there, from teaching tips to finding people who share similar ideas. On the other hand, it's a double-edged sword. A lot of online narratives are pretty shallow and polarized, especially in places like the United States with its two-party system. The algorithm keeps feeding you opinions that mirror what you already think, so you lose that healthy space where you encounter opposing viewpoints and have real discussions.",
+          "short_version_20_25s": "I'd say social media algorithms, though it's really a love-hate relationship. On one hand, TikTok's algorithm surfaces great content and helps me learn a lot. On the other hand, it's a double-edged sword that traps you in an echo chamber of shallow, polarized opinions instead of exposing you to opposing views.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "What technology do you often use, computers or cell phones?",
+          "target_phrases": [
+            "the standard setup",
+            "get your real work done",
+            "at this point",
+            "can't live without either one"
+          ],
+          "model_answer": "Both, actually. Having a laptop and a phone is pretty much the standard setup these days, isn't it? You get your real work done on your laptop, and you call people, text, and take photos on your phone. At this point, we really can't live without either one.",
+          "short_version_20_25s": "Both, actually. Having a laptop and a phone is pretty much the standard setup nowadays, isn't it? I do all my work on my laptop, and I use my phone for calls, texting, and taking photos. At this point, I couldn't live without either one.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "What electronic devices have you bought lately?",
+          "target_phrases": [
+            "keep losing them",
+            "drives me crazy",
+            "grab a solid pair",
+            "last a long time",
+            "hate to admit it, but",
+            "bought a replacement"
+          ],
+          "model_answer": "The latest device I bought was a pair of wireless earbuds. I keep losing them, which drives me crazy. They're just so convenient, though, and honestly pretty affordable here. You can grab a solid pair for around $10 in Vietnam, and they actually last a long time if you don't misplace them. Hate to admit it, but I just lost another pair and immediately bought a replacement.",
+          "short_version_20_25s": "The latest thing I bought was a pair of wireless earbuds. I keep losing them and it drives me crazy. They're super convenient and pretty cheap here, around $10 in Vietnam, so hate to admit it, I just lost another pair and immediately bought a replacement.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Is there any technology you want to buy?",
+          "target_phrases": [
+            "teaching myself cinematography",
+            "eager to practice with my own gear",
+            "a flagship phone",
+            "prohibitively expensive",
+            "a dedicated camera",
+            "value for my money",
+            "won't really cut it in the long run",
+            "saving up",
+            "in the meantime",
+            "make the most of what I have"
+          ],
+          "model_answer": "I'd love to buy a solid camera and a good mic so I can film videos and post them on social media. I've been teaching myself cinematography, color grading, and editing just by studying ads and videos online, so I'm eager to practice with my own gear. It could be a flagship phone like the iPhone 17 Pro, though that's prohibitively expensive, or a dedicated camera, whichever gives me more value for my money. I know a cheap setup won't really cut it in the long run, so I'm saving up, and in the meantime I'll make the most of what I have.",
+          "short_version_20_25s": "I'd love to buy a solid camera and mic so I can start filming videos for social media. I've been teaching myself color grading and cinematography just by studying ads online. I'm torn between a flagship phone and a dedicated camera, whichever gives me more value for my money.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "What do you think are the trends in technology today compared to when you were young?",
+          "target_phrases": [
+            "hands down",
+            "pouring money right now",
+            "developing so rapidly that",
+            "fascinating and unsettling at the same time",
+            "landing your first job",
+            "entry-level roles are being automated",
+            "compare that to when I was growing up",
+            "faster than humans can even comprehend"
+          ],
+          "model_answer": "AI and robotics, hands down. That's where everyone is pouring money right now, and they're developing so rapidly that even the people who built them don't fully understand everything that's happening. It's fascinating and unsettling at the same time. Personally, AI makes landing your first job feel noticeably harder, because so many entry-level roles are being automated instead of going to humans. Compare that to when I was growing up, when the biggest trends were social media and cool smartphone features, like phones with pop-up cameras. Nowadays, AI is moving faster than humans can even comprehend.",
+          "short_version_20_25s": "AI and robotics, hands down. They're evolving so fast that even their developers can barely keep up, which is both fascinating and unsettling, especially as AI takes over entry-level jobs. Back when I was growing up, the big hype was just social media and fun phone gimmicks like pop-up cameras.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "What are the benefits of technology?",
+          "target_phrases": [
+            "at the push of a button",
+            "arguably hurt face-to-face conversations",
+            "having access to the entire internet",
+            "handling monotonous tasks",
+            "remarkably good at it",
+            "massively boosted productivity",
+            "sit here all day listing the benefits"
+          ],
+          "model_answer": "There are tons, honestly. First off, communication. You can reach anyone on the planet at the push of a button. Now, sure, it's arguably hurt face-to-face conversations a bit, but having access to the entire internet and being able to talk to anyone anywhere is still huge. Second, tools like AI are great for handling monotonous tasks like translating and sorting information, and they're remarkably good at it. Beyond that, automation has massively boosted productivity. Honestly, if you let me, I could sit here all day listing the benefits.",
+          "short_version_20_25s": "First off, communication, since you can reach anyone anywhere at the push of a button, even if it's hurt face-to-face chats a bit. Second, tools like AI are great for handling tedious tasks like translating. Honestly, between that and automation, I could sit here all day listing the perks.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

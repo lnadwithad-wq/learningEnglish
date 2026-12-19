@@ -1,0 +1,1333 @@
+{
+  "topic_id": 4,
+  "topic": "Colors and aesthetics",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 32,
+    "matching_rounds": 3,
+    "core_sentences": 10,
+    "gap_fill_items_total": 30,
+    "pass1_total_blanks": 39,
+    "pass2_total_blanks": 74,
+    "pass3_total_blanks": 114,
+    "context_transfer_prompts": 24,
+    "error_correction_items": 12,
+    "reconstruction_items": 10,
+    "speaking_questions": 3
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "inherently dislike [something]",
+          "meaning": "dislike something because of its basic nature rather than context"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "structure",
+          "phrase": "tend to [work within a palette]",
+          "meaning": "usually or habitually do something as a general pattern"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "work within a color palette",
+          "meaning": "stick to a coordinated set of colors when choosing or designing things"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "for pretty much everything",
+          "meaning": "for almost every area, item, or situation"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "be decorated in [soft tones]",
+          "meaning": "be styled or furnished using a particular set of colors or materials"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "soft, muted, earthy tones",
+          "meaning": "gentle, understated natural shades like beige, olive, and warm brown"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "overly bright or saturated",
+          "meaning": "too vivid, intense, or loud in color"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "throw off [the color scheme]",
+          "meaning": "disrupt or ruin the visual balance of a coordinated set of colors"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "the color scheme",
+          "meaning": "the planned combination of colors used in a room or design"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "fall outside [the palette]",
+          "meaning": "not fit within an established range, set, or category"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "look completely out of place",
+          "meaning": "appear noticeably mismatched or unsuited to its surroundings"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be quite into [color theory]",
+          "meaning": "be genuinely interested in or enthusiastic about a subject"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "color theory",
+          "meaning": "the principles explaining how colors interact, contrast, and harmonize"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "structure",
+          "phrase": "I mean, ...",
+          "meaning": "a casual spoken opener used to clarify, qualify, or give an example"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "hot pink",
+          "meaning": "a very bright, vivid shade of magenta-pink"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "structure",
+          "phrase": "like [a color] on me",
+          "meaning": "think a particular shade or item looks good when you wear it"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a soft autumn",
+          "meaning": "a seasonal color-analysis type suited to warm, muted, low-contrast shades"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "structure",
+          "phrase": "when it comes to [clothes and makeup]",
+          "meaning": "regarding or speaking specifically about a certain area"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "gravitate toward [muted colors]",
+          "meaning": "be naturally drawn to or repeatedly choose something"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "muted colors",
+          "meaning": "softened, desaturated shades that are not bright or harsh"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "warm, muted olive undertones",
+          "meaning": "subtle yellowish-green, low-contrast hues beneath the skin's surface"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be flattering on [someone]",
+          "meaning": "enhance someone's appearance and suit them well"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "structure",
+          "phrase": "just as [A is ...], I feel like [B ...]",
+          "meaning": "a comparison frame linking one familiar pattern to a parallel observation"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be associated with [an aesthetic]",
+          "meaning": "be widely linked in people's minds with a particular style or trait"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "that whole [gray-everything] aesthetic",
+          "meaning": "a recognizable, widespread visual trend described informally"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "have a thing for [something]",
+          "meaning": "have a noticeable fondness or strong preference for something"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "chocolate browns and creamy neutrals",
+          "meaning": "rich dark browns paired with soft off-white and beige tones"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "obviously a generalization",
+          "meaning": "clearly a broad statement that does not apply to every individual"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "structure",
+          "phrase": "[statement], though",
+          "meaning": "a sentence-final softener used to qualify or pull back a previous claim"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "structure",
+          "phrase": "between all [my friends]",
+          "meaning": "combining the tastes, efforts, or traits of everyone in a group"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "put together [an entire color wheel]",
+          "meaning": "assemble or combine separate elements into a complete whole"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "an entire color wheel",
+          "meaning": "the full spectrum of colors, used to show wide variety"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I don't inherently dislike ___ particular color, but I tend ___ work ___ a color palette ___ pretty much everything.",
+          "cues": [],
+          "answers": [
+            "any",
+            "to",
+            "within",
+            "for"
+          ],
+          "full_sentence": "I don't inherently dislike any particular color, but I tend to work within a color palette for pretty much everything.",
+          "note": "any + singular noun in negatives | tend to + V | work within | for pretty much everything"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "___ room ___ mostly decorated ___ soft, muted, earthy tones.",
+          "cues": [],
+          "answers": [
+            "My",
+            "is",
+            "in"
+          ],
+          "full_sentence": "My room is mostly decorated in soft, muted, earthy tones.",
+          "note": "be decorated in + colors/tones (not 'by' or 'with' for a color palette)"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "So anything overly bright or saturated ___ completely threw ___ ___ color scheme ___ make me uncomfortable.",
+          "cues": [],
+          "answers": [
+            "that",
+            "off",
+            "the",
+            "would"
+          ],
+          "full_sentence": "So anything overly bright or saturated that completely threw off the color scheme would make me uncomfortable.",
+          "note": "relative 'that' | throw off (past 'threw off') + would (second conditional)"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "Anything ___ falls ___ the palette and looks completely ___ ___ place would probably bother me.",
+          "cues": [],
+          "answers": [
+            "that",
+            "outside",
+            "out",
+            "of"
+          ],
+          "full_sentence": "Anything that falls outside the palette and looks completely out of place would probably bother me.",
+          "note": "fall outside + noun (no 'of') | out of place"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I don't really have ___ ___ I'm quite ___ color theory.",
+          "cues": [],
+          "answers": [
+            "one",
+            "because",
+            "into"
+          ],
+          "full_sentence": "I don't really have one because I'm quite into color theory.",
+          "note": "have one (pronoun substitution) | be quite into + noun"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "I mean, I love hot pink, ___ ___ I like ___ ___ me? No.",
+          "cues": [],
+          "answers": [
+            "but",
+            "do",
+            "it",
+            "on"
+          ],
+          "full_sentence": "I mean, I love hot pink, but do I like it on me? No.",
+          "note": "rhetorical inversion 'do I like' | like it on me (preposition 'on' for wearing)"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "I'm ___ soft autumn, so when ___ comes ___ clothes and makeup, I tend ___ gravitate ___ beige, soft browns and other muted colors.",
+          "cues": [],
+          "answers": [
+            "a",
+            "it",
+            "to",
+            "to",
+            "toward"
+          ],
+          "full_sentence": "I'm a soft autumn, so when it comes to clothes and makeup, I tend to gravitate toward beige, soft browns and other muted colors.",
+          "note": "a soft autumn | when it comes to | tend to + V | gravitate toward"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I have warm, muted olive undertones, so ___ colors tend ___ ___ a lot more flattering ___ me.",
+          "cues": [],
+          "answers": [
+            "those",
+            "to",
+            "be",
+            "on"
+          ],
+          "full_sentence": "I have warm, muted olive undertones, so those colors tend to be a lot more flattering on me.",
+          "note": "those + plural noun | tend to be | flattering on me"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "I don't really know, but just ___ millennials are associated ___ that whole gray-everything aesthetic, I feel ___ Gen Z has a thing ___ chocolate browns and creamy neutrals.",
+          "cues": [],
+          "answers": [
+            "as",
+            "with",
+            "like",
+            "for"
+          ],
+          "full_sentence": "I don't really know, but just as millennials are associated with that whole gray-everything aesthetic, I feel like Gen Z has a thing for chocolate browns and creamy neutrals.",
+          "note": "just as + clause | be associated with | feel like + clause | have a thing for"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "That's obviously ___ generalization, ___. ___ all my friends, we could probably put ___ an entire color wheel.",
+          "cues": [],
+          "answers": [
+            "a",
+            "though",
+            "Between",
+            "together"
+          ],
+          "full_sentence": "That's obviously a generalization, though. Between all my friends, we could probably put together an entire color wheel.",
+          "note": "a generalization | sentence-final 'though' | Between all my friends | put together"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I don't ___ ___ ___ particular color, but I ___ ___ work ___ a color ___ ___ pretty much everything.",
+          "cues": [
+            "by nature",
+            "not like",
+            "det.",
+            "usually",
+            "infinitive",
+            "prep.",
+            "set of shades",
+            "prep."
+          ],
+          "answers": [
+            "inherently",
+            "dislike",
+            "any",
+            "tend",
+            "to",
+            "within",
+            "palette",
+            "for"
+          ],
+          "full_sentence": "I don't inherently dislike any particular color, but I tend to work within a color palette for pretty much everything."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "My room ___ mostly ___ ___ ___, ___, earthy ___.",
+          "cues": [
+            "verb",
+            "styled/furnished",
+            "prep.",
+            "gentle",
+            "understated",
+            "shades"
+          ],
+          "answers": [
+            "is",
+            "decorated",
+            "in",
+            "soft",
+            "muted",
+            "tones"
+          ],
+          "full_sentence": "My room is mostly decorated in soft, muted, earthy tones."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "So anything ___ bright or ___ ___ completely ___ ___ the color ___ ___ make me uncomfortable.",
+          "cues": [
+            "too/excessively",
+            "intense in color",
+            "rel. pronoun",
+            "disrupted (past)",
+            "particle",
+            "planned set",
+            "modal"
+          ],
+          "answers": [
+            "overly",
+            "saturated",
+            "that",
+            "threw",
+            "off",
+            "scheme",
+            "would"
+          ],
+          "full_sentence": "So anything overly bright or saturated that completely threw off the color scheme would make me uncomfortable."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "Anything ___ ___ ___ the ___ and looks completely ___ ___ ___ would probably ___ me.",
+          "cues": [
+            "rel. pronoun",
+            "sits/lands",
+            "prep.",
+            "color set",
+            "prep.",
+            "prep.",
+            "mismatched",
+            "annoy"
+          ],
+          "answers": [
+            "that",
+            "falls",
+            "outside",
+            "palette",
+            "out",
+            "of",
+            "place",
+            "bother"
+          ],
+          "full_sentence": "Anything that falls outside the palette and looks completely out of place would probably bother me."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I don't ___ have ___ ___ I'm ___ ___ color ___.",
+          "cues": [
+            "truly",
+            "pronoun",
+            "conj.",
+            "fairly",
+            "prep.",
+            "system of principles"
+          ],
+          "answers": [
+            "really",
+            "one",
+            "because",
+            "quite",
+            "into",
+            "theory"
+          ],
+          "full_sentence": "I don't really have one because I'm quite into color theory."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "I ___, I ___ ___ pink, ___ ___ I like ___ ___ me? No.",
+          "cues": [
+            "clarifier verb",
+            "adore",
+            "vivid/bright",
+            "contrast conj.",
+            "aux. verb",
+            "pronoun",
+            "prep."
+          ],
+          "answers": [
+            "mean",
+            "love",
+            "hot",
+            "but",
+            "do",
+            "it",
+            "on"
+          ],
+          "full_sentence": "I mean, I love hot pink, but do I like it on me? No."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "I'm ___ soft ___, so when ___ ___ ___ clothes and makeup, I tend ___ ___ ___ beige, soft browns and other ___ colors.",
+          "cues": [
+            "article",
+            "color season",
+            "pronoun",
+            "idiom verb",
+            "prep.",
+            "infinitive",
+            "be drawn",
+            "prep.",
+            "softened"
+          ],
+          "answers": [
+            "a",
+            "autumn",
+            "it",
+            "comes",
+            "to",
+            "to",
+            "gravitate",
+            "toward",
+            "muted"
+          ],
+          "full_sentence": "I'm a soft autumn, so when it comes to clothes and makeup, I tend to gravitate toward beige, soft browns and other muted colors."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I have ___, muted olive ___, so ___ colors tend ___ ___ a lot more ___ ___ me.",
+          "cues": [
+            "golden/cozy",
+            "skin base hues",
+            "det.",
+            "infinitive",
+            "verb",
+            "suiting/enhancing",
+            "prep."
+          ],
+          "answers": [
+            "warm",
+            "undertones",
+            "those",
+            "to",
+            "be",
+            "flattering",
+            "on"
+          ],
+          "full_sentence": "I have warm, muted olive undertones, so those colors tend to be a lot more flattering on me."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "I don't really know, but just ___ millennials are ___ ___ that whole gray-everything ___, I feel ___ Gen Z has a ___ ___ chocolate browns and ___ neutrals.",
+          "cues": [
+            "conj.",
+            "linked",
+            "prep.",
+            "visual style",
+            "prep.",
+            "fondness",
+            "prep.",
+            "soft off-white"
+          ],
+          "answers": [
+            "as",
+            "associated",
+            "with",
+            "aesthetic",
+            "like",
+            "thing",
+            "for",
+            "creamy"
+          ],
+          "full_sentence": "I don't really know, but just as millennials are associated with that whole gray-everything aesthetic, I feel like Gen Z has a thing for chocolate browns and creamy neutrals."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "That's ___ ___ ___, ___. ___ all my friends, we could probably ___ ___ an entire color ___.",
+          "cues": [
+            "clearly",
+            "article",
+            "broad claim",
+            "softener",
+            "prep.",
+            "assemble",
+            "particle",
+            "spectrum circle"
+          ],
+          "answers": [
+            "obviously",
+            "a",
+            "generalization",
+            "though",
+            "Between",
+            "put",
+            "together",
+            "wheel"
+          ],
+          "full_sentence": "That's obviously a generalization, though. Between all my friends, we could probably put together an entire color wheel."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I don't ___ ___ ___ ___ color, but I ___ ___ ___ ___ a ___ ___ ___ pretty ___ everything.",
+          "cues": [],
+          "answers": [
+            "inherently",
+            "dislike",
+            "any",
+            "particular",
+            "tend",
+            "to",
+            "work",
+            "within",
+            "color",
+            "palette",
+            "for",
+            "much"
+          ],
+          "full_sentence": "I don't inherently dislike any particular color, but I tend to work within a color palette for pretty much everything."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ room ___ ___ ___ ___ ___, ___, ___ ___.",
+          "cues": [],
+          "answers": [
+            "My",
+            "is",
+            "mostly",
+            "decorated",
+            "in",
+            "soft",
+            "muted",
+            "earthy",
+            "tones"
+          ],
+          "full_sentence": "My room is mostly decorated in soft, muted, earthy tones."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "So anything ___ ___ or ___ ___ ___ ___ ___ ___ ___ ___ ___ make me ___.",
+          "cues": [],
+          "answers": [
+            "overly",
+            "bright",
+            "saturated",
+            "that",
+            "completely",
+            "threw",
+            "off",
+            "the",
+            "color",
+            "scheme",
+            "would",
+            "uncomfortable"
+          ],
+          "full_sentence": "So anything overly bright or saturated that completely threw off the color scheme would make me uncomfortable."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "Anything ___ ___ ___ ___ ___ and ___ ___ ___ ___ ___ would ___ ___ me.",
+          "cues": [],
+          "answers": [
+            "that",
+            "falls",
+            "outside",
+            "the",
+            "palette",
+            "looks",
+            "completely",
+            "out",
+            "of",
+            "place",
+            "probably",
+            "bother"
+          ],
+          "full_sentence": "Anything that falls outside the palette and looks completely out of place would probably bother me."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I ___ ___ ___ ___ ___ I'm ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "don't",
+            "really",
+            "have",
+            "one",
+            "because",
+            "quite",
+            "into",
+            "color",
+            "theory"
+          ],
+          "full_sentence": "I don't really have one because I'm quite into color theory."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "I ___, I ___ ___ ___, ___ ___ I ___ ___ ___ me? No.",
+          "cues": [],
+          "answers": [
+            "mean",
+            "love",
+            "hot",
+            "pink",
+            "but",
+            "do",
+            "like",
+            "it",
+            "on"
+          ],
+          "full_sentence": "I mean, I love hot pink, but do I like it on me? No."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "I'm ___ ___ ___, so ___ ___ ___ ___ clothes and makeup, I ___ ___ ___ ___ beige, soft browns and other ___ ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "soft",
+            "autumn",
+            "when",
+            "it",
+            "comes",
+            "to",
+            "tend",
+            "to",
+            "gravitate",
+            "toward",
+            "muted",
+            "colors"
+          ],
+          "full_sentence": "I'm a soft autumn, so when it comes to clothes and makeup, I tend to gravitate toward beige, soft browns and other muted colors."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I have ___, ___ ___ ___, so ___ colors ___ ___ ___ a lot ___ ___ ___ me.",
+          "cues": [],
+          "answers": [
+            "warm",
+            "muted",
+            "olive",
+            "undertones",
+            "those",
+            "tend",
+            "to",
+            "be",
+            "more",
+            "flattering",
+            "on"
+          ],
+          "full_sentence": "I have warm, muted olive undertones, so those colors tend to be a lot more flattering on me."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "I don't really know, but ___ ___ millennials ___ ___ ___ that whole gray-everything ___, I ___ ___ Gen Z ___ ___ ___ ___ ___ browns and ___ ___.",
+          "cues": [],
+          "answers": [
+            "just",
+            "as",
+            "are",
+            "associated",
+            "with",
+            "aesthetic",
+            "feel",
+            "like",
+            "has",
+            "a",
+            "thing",
+            "for",
+            "chocolate",
+            "creamy",
+            "neutrals"
+          ],
+          "full_sentence": "I don't really know, but just as millennials are associated with that whole gray-everything aesthetic, I feel like Gen Z has a thing for chocolate browns and creamy neutrals."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "That's ___ ___ ___, ___. ___ ___ my friends, we could ___ ___ ___ an ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "obviously",
+            "a",
+            "generalization",
+            "though",
+            "Between",
+            "all",
+            "probably",
+            "put",
+            "together",
+            "entire",
+            "color",
+            "wheel"
+          ],
+          "full_sentence": "That's obviously a generalization, though. Between all my friends, we could probably put together an entire color wheel."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "don't inherently dislike [noun], but I tend to work within [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cooking ingredients",
+              "prompt": "Say you have nothing against spicy food, but you usually stick to mild flavors when cooking at home.",
+              "answer": "I don't inherently dislike spicy food, but I tend to work within a milder flavor profile when I cook at home."
+            },
+            {
+              "label": "B",
+              "context": "Slide deck design",
+              "prompt": "Say you don't hate bold fonts, but you stick to a strict typography system for your presentations.",
+              "answer": "I don't inherently dislike bold fonts, but I tend to work within a pretty strict typography system for my slides."
+            },
+            {
+              "label": "C",
+              "context": "Daily scheduling",
+              "prompt": "Say you don't mind spontaneous plans, but you generally stick to a structured weekly routine.",
+              "answer": "I don't inherently dislike spontaneous plans, but I tend to work within a set weekly routine for pretty much everything."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "anything overly [adj] that completely threw off [noun] would make me uncomfortable",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cafe background music",
+              "prompt": "Say loud bass-heavy music that ruins a quiet cafe's mood would put you off.",
+              "answer": "Anything overly loud or bass-heavy that completely threw off the atmosphere of a quiet cafe would make me uncomfortable."
+            },
+            {
+              "label": "B",
+              "context": "Perfume in a small office",
+              "prompt": "Say a heavy scent that disrupts a clean workspace would bother you.",
+              "answer": "Anything overly sweet or heavy that completely threw off the air in a small workspace would make me uncomfortable."
+            },
+            {
+              "label": "C",
+              "context": "Website animations",
+              "prompt": "Say flashy animations that ruin a clean page layout would put you off.",
+              "answer": "Anything overly flashy or cluttered that completely threw off the visual flow of a site would make me uncomfortable."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "fall outside [noun] and look completely out of place",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A modern building in an old quarter",
+              "prompt": "Say a glass tower doesn't match a historic neighborhood and sticks out awkwardly.",
+              "answer": "A giant glass office tower would fall outside the neighborhood's character and look completely out of place."
+            },
+            {
+              "label": "B",
+              "context": "Wardrobe shopping",
+              "prompt": "Say you skip trendy neon pieces because they don't match the rest of your closet.",
+              "answer": "I usually skip neon jackets because they fall outside my wardrobe and look completely out of place with everything else I own."
+            },
+            {
+              "label": "C",
+              "context": "A formal dinner dress code",
+              "prompt": "Say wearing gym sneakers to a wedding would not fit the dress code at all.",
+              "answer": "Bright running shoes would fall outside the dress code and look completely out of place at an evening wedding."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "be quite into [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Coffee brewing",
+              "prompt": "Say you have gotten really interested in pour-over coffee lately.",
+              "answer": "I'm quite into pour-over coffee right now, especially testing different roast levels."
+            },
+            {
+              "label": "B",
+              "context": "Film cinematography",
+              "prompt": "Say you pay close attention to movies because you are genuinely interested in lighting and framing.",
+              "answer": "I'm quite into cinematography, so I usually notice the lighting before I even pay attention to the plot."
+            },
+            {
+              "label": "C",
+              "context": "Skincare formulation",
+              "prompt": "Say you read ingredient lists carefully because you are interested in skincare science.",
+              "answer": "I'm quite into ingredient lists, so I rarely buy a skincare product without checking the formula first."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "when it comes to [noun], I tend to gravitate toward [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Reading habits",
+              "prompt": "Say that with books, you naturally pick essays and narrative nonfiction.",
+              "answer": "When it comes to reading, I tend to gravitate toward essays and sharp narrative nonfiction."
+            },
+            {
+              "label": "B",
+              "context": "Choosing cafes",
+              "prompt": "Say that for coffee shops, you usually pick quiet, sunlit spots with wooden tables.",
+              "answer": "When it comes to cafes, I tend to gravitate toward quiet, sunlit places with plenty of desk space."
+            },
+            {
+              "label": "C",
+              "context": "Buying gifts",
+              "prompt": "Say that for gifts, you usually choose practical items people will actually use every day.",
+              "answer": "When it comes to gifts, I tend to gravitate toward practical, well-made things people will actually use."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "tend to be a lot more flattering on [someone]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Eyeglass frames",
+              "prompt": "Say thin metal frames suit your face shape better than chunky plastic ones.",
+              "answer": "Thin metal frames tend to be a lot more flattering on me than heavy, oversized plastic ones."
+            },
+            {
+              "label": "B",
+              "context": "Lighting in photos",
+              "prompt": "Say soft afternoon window light makes everyone look better than harsh overhead bulbs.",
+              "answer": "Soft natural window light tends to be a lot more flattering on people than harsh overhead lighting."
+            },
+            {
+              "label": "C",
+              "context": "Clothing silhouettes",
+              "prompt": "Say tailored, structured jackets suit you much better than shapeless oversized ones.",
+              "answer": "Structured, tailored jackets tend to be a lot more flattering on me than super baggy silhouettes."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "just as [group A] are associated with [noun], I feel like [group B] has a thing for [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Drink preferences",
+              "prompt": "Compare older generations' link with classic drip coffee to younger people's obsession with matcha lattes.",
+              "answer": "Just as older generations are associated with classic black coffee, I feel like younger crowds have a thing for iced matcha lattes."
+            },
+            {
+              "label": "B",
+              "context": "Photography formats",
+              "prompt": "Compare 2010s travelers' link with DSLR cameras to Gen Z's fondness for vintage digital cameras.",
+              "answer": "Just as millennials are associated with heavy DSLR cameras, I feel like Gen Z has a thing for grainy early-2000s digicams."
+            },
+            {
+              "label": "C",
+              "context": "Interior design trends",
+              "prompt": "Compare minimalist startups' link with all-white offices to newer studios' fondness for warm wood and plants.",
+              "answer": "Just as tech offices are associated with that sterile all-white look, I feel like newer studios have a thing for warm wood and indoor greenery."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "that's obviously a generalization, though + between all [group], we could probably put together [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Friends' music tastes",
+              "prompt": "Soften a claim about your friends' playlists and say together you cover every genre.",
+              "answer": "That's obviously a generalization, though. Between all my friends, we could probably put together a playlist covering every genre on earth."
+            },
+            {
+              "label": "B",
+              "context": "Coworkers' snack habits",
+              "prompt": "Soften a claim about your team's food preferences and say together you could stock a mini supermarket.",
+              "answer": "That's obviously a generalization, though. Between all my coworkers, we could probably put together an entire convenience store aisle."
+            },
+            {
+              "label": "C",
+              "context": "Family travel styles",
+              "prompt": "Soften a claim about how your relatives travel and say together you represent every vacation style.",
+              "answer": "That's obviously a generalization, though. Between all my relatives, we could probably put together a guidebook for every type of traveler."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I don't inherently dislike any particular colors, but I tend working within a color palette.",
+          "corrected": "I don't inherently dislike any particular color, but I tend to work within a color palette.",
+          "focus": "any particular + singular countable noun; tend to + base verb (not V-ing)"
+        },
+        {
+          "id": "e2",
+          "flawed": "My room is mostly decorated with soft, muted, earthy tone.",
+          "corrected": "My room is mostly decorated in soft, muted, earthy tones.",
+          "focus": "be decorated in + color tones; plural 'tones' for a range of shades"
+        },
+        {
+          "id": "e3",
+          "flawed": "Anything overly bright that completely throw off the color scheme will make me uncomfortable.",
+          "corrected": "Anything overly bright that completely threw off the color scheme would make me uncomfortable.",
+          "focus": "second conditional harmony: past 'threw off' pairs with 'would make'"
+        },
+        {
+          "id": "e4",
+          "flawed": "Anything that falls outside of palette and looks completely out of the place would bother me.",
+          "corrected": "Anything that falls outside the palette and looks completely out of place would bother me.",
+          "focus": "fall outside the palette (needs 'the', no 'of'); fixed idiom 'out of place' (no 'the')"
+        },
+        {
+          "id": "e5",
+          "flawed": "I don't really have one because I'm quite into the color theories.",
+          "corrected": "I don't really have one because I'm quite into color theory.",
+          "focus": "uncountable field name 'color theory' takes zero article and singular form"
+        },
+        {
+          "id": "e6",
+          "flawed": "I love hot pink, but do I like it in me? No.",
+          "corrected": "I love hot pink, but do I like it on me? No.",
+          "focus": "preposition 'on' (not 'in') when talking about how a color looks when worn"
+        },
+        {
+          "id": "e7",
+          "flawed": "When it comes to dress and makeup, I tend to gravitate into beige and soft browns.",
+          "corrected": "When it comes to clothes and makeup, I tend to gravitate toward beige and soft browns.",
+          "focus": "gravitate toward (not 'into'); 'clothes' for general wardrobe items"
+        },
+        {
+          "id": "e8",
+          "flawed": "I have warm, muted olive undertone, so those colors tend to be much more flattering for me.",
+          "corrected": "I have warm, muted olive undertones, so those colors tend to be a lot more flattering on me.",
+          "focus": "plural 'undertones' in skin-tone collocation; flattering on someone (not 'for')"
+        },
+        {
+          "id": "e9",
+          "flawed": "Just like millennials are associated to that whole gray-everything aesthetic, Gen Z loves warm neutrals.",
+          "corrected": "Just as millennials are associated with that whole gray-everything aesthetic, Gen Z loves warm neutrals.",
+          "focus": "just as + full clause (not 'just like' in polished speech); associated with (not 'to')"
+        },
+        {
+          "id": "e10",
+          "flawed": "I feel like Gen Z has a thing about chocolate browns and creamy neutral.",
+          "corrected": "I feel like Gen Z has a thing for chocolate browns and creamy neutrals.",
+          "focus": "have a thing for (fondness) vs. have a thing about (annoyance/obsession); plural 'neutrals'"
+        },
+        {
+          "id": "e11",
+          "flawed": "That's obviously generalization, although.",
+          "corrected": "That's obviously a generalization, though.",
+          "focus": "countable 'a generalization' needs 'a'; sentence-final softener is 'though' (never 'although')"
+        },
+        {
+          "id": "e12",
+          "flawed": "Between all my friend, we could probably put up an entire color wheel.",
+          "corrected": "Between all my friends, we could probably put together an entire color wheel.",
+          "focus": "all my friends (plural); put together (assemble) vs. put up (host/erect)"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "inherently dislike",
+            "particular color",
+            "tend to work within",
+            "color palette",
+            "pretty much everything"
+          ],
+          "answer": "I don't inherently dislike any particular color, but I tend to work within a color palette for pretty much everything."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "room",
+            "mostly decorated in",
+            "soft, muted, earthy tones"
+          ],
+          "answer": "My room is mostly decorated in soft, muted, earthy tones."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "overly bright or saturated",
+            "completely threw off",
+            "color scheme",
+            "make me uncomfortable"
+          ],
+          "answer": "So anything overly bright or saturated that completely threw off the color scheme would make me uncomfortable."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "falls outside",
+            "palette",
+            "looks completely out of place",
+            "probably bother me"
+          ],
+          "answer": "Anything that falls outside the palette and looks completely out of place would probably bother me."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "don't really have one",
+            "quite into",
+            "color theory"
+          ],
+          "answer": "I don't really have one because I'm quite into color theory."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "I mean",
+            "love hot pink",
+            "do I like it on me?",
+            "No."
+          ],
+          "answer": "I mean, I love hot pink, but do I like it on me? No."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "soft autumn",
+            "when it comes to",
+            "clothes and makeup",
+            "gravitate toward",
+            "beige, soft browns",
+            "muted colors"
+          ],
+          "answer": "I'm a soft autumn, so when it comes to clothes and makeup, I tend to gravitate toward beige, soft browns and other muted colors."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "warm, muted olive undertones",
+            "tend to be",
+            "a lot more flattering on me"
+          ],
+          "answer": "I have warm, muted olive undertones, so those colors tend to be a lot more flattering on me."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "just as",
+            "millennials",
+            "associated with",
+            "gray-everything aesthetic",
+            "Gen Z",
+            "has a thing for",
+            "chocolate browns and creamy neutrals"
+          ],
+          "answer": "I don't really know, but just as millennials are associated with that whole gray-everything aesthetic, I feel like Gen Z has a thing for chocolate browns and creamy neutrals."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "obviously a generalization, though",
+            "between all my friends",
+            "put together",
+            "entire color wheel"
+          ],
+          "answer": "That's obviously a generalization, though. Between all my friends, we could probably put together an entire color wheel."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "What color makes you uncomfortable in your room?",
+          "target_phrases": [
+            "inherently dislike",
+            "work within a color palette",
+            "for pretty much everything",
+            "decorated in soft, muted, earthy tones",
+            "overly bright or saturated",
+            "threw off the color scheme",
+            "falls outside the palette",
+            "looks completely out of place"
+          ],
+          "model_answer": "I don't inherently dislike any particular color, but I tend to work within a color palette for pretty much everything. My room is mostly decorated in soft, muted, earthy tones. So anything overly bright or saturated that completely threw off the color scheme would make me uncomfortable.",
+          "additional_sentences": [
+            "Anything that falls outside the palette and looks completely out of place would probably bother me."
+          ]
+        },
+        {
+          "id": "q2",
+          "question": "What's your favorite color?",
+          "target_phrases": [
+            "quite into color theory",
+            "like it on me",
+            "a soft autumn",
+            "when it comes to clothes and makeup",
+            "gravitate toward",
+            "muted colors",
+            "warm, muted olive undertones",
+            "a lot more flattering on me"
+          ],
+          "model_answer": "I don't really have one because I'm quite into color theory. I mean, I love hot pink, but do I like it on me? No. I'm a soft autumn, so when it comes to clothes and makeup, I tend to gravitate toward beige, soft browns and other muted colors.",
+          "additional_sentences": [
+            "I have warm, muted olive undertones, so those colors tend to be a lot more flattering on me."
+          ]
+        },
+        {
+          "id": "q3",
+          "question": "What colors do your friends like most?",
+          "target_phrases": [
+            "just as millennials are associated with",
+            "that whole gray-everything aesthetic",
+            "has a thing for",
+            "chocolate browns and creamy neutrals",
+            "obviously a generalization, though",
+            "between all my friends",
+            "put together an entire color wheel"
+          ],
+          "model_answer": "I don't really know, but just as millennials are associated with that whole gray-everything aesthetic, I feel like Gen Z has a thing for chocolate browns and creamy neutrals. That's obviously a generalization, though. Between all my friends, we could probably put together an entire color wheel.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

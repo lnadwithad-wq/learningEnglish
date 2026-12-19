@@ -1,0 +1,1151 @@
+{
+  "topic_id": 52,
+  "topic": "Food and Meals",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 18,
+    "matching_rounds": 2,
+    "core_sentences": 10,
+    "gap_fill_items_total": 30,
+    "pass1_total_blanks": 30,
+    "pass2_total_blanks": 63,
+    "pass3_total_blanks": 93,
+    "context_transfer_prompts": 24,
+    "error_correction_items": 10,
+    "reconstruction_items": 10,
+    "speaking_questions": 3
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "picky eater",
+          "meaning": "someone who dislikes many foods and is hard to please at meals"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "pretty much anything",
+          "meaning": "almost every option with very few exceptions"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "flat-out refuse",
+          "meaning": "reject something directly and completely without hesitation"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "easygoing about [food]",
+          "meaning": "relaxed, flexible, and not fussy about a topic"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "big on [soups]",
+          "meaning": "especially fond of or enthusiastic about something"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "cuts of pork",
+          "meaning": "specific portions or parts of meat from a pig"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "slimy texture",
+          "meaning": "a slippery, thick, or gooey feel in your mouth"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "become more adventurous",
+          "meaning": "grow more willing to try new and unfamiliar things"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "grow up [eating]",
+          "meaning": "experience or do something regularly throughout childhood"
+        },
+        {
+          "id": "m10",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "wouldn't have touched",
+          "meaning": "would have strongly refused to eat or try in the past"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a huge part of [Vietnamese culture]",
+          "meaning": "a central, defining element of a community or lifestyle"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "gather around [meals]",
+          "meaning": "come together as a group to share food and company"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "ancestral offerings",
+          "meaning": "food or gifts respectfully presented to honor deceased relatives"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "put a lot of effort into [making sure]",
+          "meaning": "invest significant time, care, and energy in achieving something"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "show affection",
+          "meaning": "express warmth, care, and fondness toward someone"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "love language",
+          "meaning": "a natural way a person expresses and receives care and closeness"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "well fed",
+          "meaning": "given plenty of good, satisfying food to eat"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a simple gesture",
+          "meaning": "a small, modest action that still conveys sincere care"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I'm not ___ picky eater, ___ I eat pretty much anything.",
+          "cues": [],
+          "answers": [
+            "a",
+            "so"
+          ],
+          "full_sentence": "I'm not a picky eater, so I eat pretty much anything.",
+          "note": "countable noun 'a picky eater' | so"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "I can't think ___ anything I flat-out refuse ___ eat.",
+          "cues": [],
+          "answers": [
+            "of",
+            "to"
+          ],
+          "full_sentence": "I can't think of anything I flat-out refuse to eat.",
+          "note": "think of | refuse to + base verb"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "There might ___ things I don't enjoy much, ___ I'm pretty easygoing ___ food.",
+          "cues": [],
+          "answers": [
+            "be",
+            "but",
+            "about"
+          ],
+          "full_sentence": "There might be things I don't enjoy much, but I'm pretty easygoing about food.",
+          "note": "might be | easygoing about"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I was, and still ___, big ___ soups and certain cuts ___ pork, especially pork hock.",
+          "cues": [],
+          "answers": [
+            "am",
+            "on",
+            "of"
+          ],
+          "full_sentence": "I was, and still am, big on soups and certain cuts of pork, especially pork hock.",
+          "note": "big on | cuts of pork"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I hated vine spinach ___ ___ the slimy texture, and now I actually love ___.",
+          "cues": [],
+          "answers": [
+            "because",
+            "of",
+            "it"
+          ],
+          "full_sentence": "I hated vine spinach because of the slimy texture, and now I actually love it.",
+          "note": "because of + noun phrase | pronoun 'it'"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "I still like ___ I grew ___ eating, but I've learned ___ enjoy things I wouldn't have touched ___ a kid.",
+          "cues": [],
+          "answers": [
+            "what",
+            "up",
+            "to",
+            "as"
+          ],
+          "full_sentence": "I still like what I grew up eating, but I've learned to enjoy things I wouldn't have touched as a kid.",
+          "note": "grow up + V-ing | learn to | as a kid"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Sharing food and eating together ___ ___ huge part ___ Vietnamese culture.",
+          "cues": [],
+          "answers": [
+            "is",
+            "a",
+            "of"
+          ],
+          "full_sentence": "Sharing food and eating together is a huge part of Vietnamese culture.",
+          "note": "paired gerund idea as singular 'is' | a huge part of"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "Families and communities usually gather ___ meals ___ celebrations, traditional ceremonies, and ancestral offerings, and people put a lot of effort ___ making sure everyone has something ___ enjoy.",
+          "cues": [],
+          "answers": [
+            "around",
+            "for",
+            "into",
+            "to"
+          ],
+          "full_sentence": "Families and communities usually gather around meals for celebrations, traditional ceremonies, and ancestral offerings, and people put a lot of effort into making sure everyone has something to enjoy.",
+          "note": "gather around | effort into + V-ing | something to enjoy"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Food is basically ___ ___ our love languages.",
+          "cues": [],
+          "answers": [
+            "one",
+            "of"
+          ],
+          "full_sentence": "Food is basically one of our love languages.",
+          "note": "one of + plural noun 'languages'"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "We cook ___ someone and make sure they're well fed. It's ___ simple gesture, ___ it means ___ lot.",
+          "cues": [],
+          "answers": [
+            "for",
+            "a",
+            "but",
+            "a"
+          ],
+          "full_sentence": "We cook for someone and make sure they're well fed. It's a simple gesture, but it means a lot.",
+          "note": "cook for | a simple gesture | a lot"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I'm not ___ ___ ___, ___ I eat ___ ___ ___.",
+          "cues": [
+            "article",
+            "fussy",
+            "diner",
+            "conj.",
+            "fairly",
+            "largely",
+            "whatever"
+          ],
+          "answers": [
+            "a",
+            "picky",
+            "eater",
+            "so",
+            "pretty",
+            "much",
+            "anything"
+          ],
+          "full_sentence": "I'm not a picky eater, so I eat pretty much anything."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "I can't think ___ anything I ___ ___ ___ eat.",
+          "cues": [
+            "prep.",
+            "bluntly",
+            "decline",
+            "infinitive"
+          ],
+          "answers": [
+            "of",
+            "flat-out",
+            "refuse",
+            "to"
+          ],
+          "full_sentence": "I can't think of anything I flat-out refuse to eat."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "There might ___ things I don't ___ much, ___ I'm pretty ___ ___ food.",
+          "cues": [
+            "aux.",
+            "like",
+            "contrast conj.",
+            "relaxed",
+            "prep."
+          ],
+          "answers": [
+            "be",
+            "enjoy",
+            "but",
+            "easygoing",
+            "about"
+          ],
+          "full_sentence": "There might be things I don't enjoy much, but I'm pretty easygoing about food."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I was, and still ___, ___ ___ soups and certain ___ ___ pork, especially pork hock.",
+          "cues": [
+            "aux.",
+            "keen",
+            "prep.",
+            "portions",
+            "prep."
+          ],
+          "answers": [
+            "am",
+            "big",
+            "on",
+            "cuts",
+            "of"
+          ],
+          "full_sentence": "I was, and still am, big on soups and certain cuts of pork, especially pork hock."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I hated vine spinach ___ ___ the ___ ___, and now I actually love ___.",
+          "cues": [
+            "conj.",
+            "prep.",
+            "gooey",
+            "mouthfeel",
+            "pronoun"
+          ],
+          "answers": [
+            "because",
+            "of",
+            "slimy",
+            "texture",
+            "it"
+          ],
+          "full_sentence": "I hated vine spinach because of the slimy texture, and now I actually love it."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "I still like ___ I ___ ___ ___, but I've learned ___ enjoy things I wouldn't have ___ ___ a kid.",
+          "cues": [
+            "pronoun",
+            "matured",
+            "particle",
+            "having meals",
+            "infinitive",
+            "tried",
+            "prep."
+          ],
+          "answers": [
+            "what",
+            "grew",
+            "up",
+            "eating",
+            "to",
+            "touched",
+            "as"
+          ],
+          "full_sentence": "I still like what I grew up eating, but I've learned to enjoy things I wouldn't have touched as a kid."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "___ food and eating together ___ ___ ___ ___ ___ Vietnamese culture.",
+          "cues": [
+            "gerund",
+            "aux.",
+            "article",
+            "major",
+            "element",
+            "prep."
+          ],
+          "answers": [
+            "Sharing",
+            "is",
+            "a",
+            "huge",
+            "part",
+            "of"
+          ],
+          "full_sentence": "Sharing food and eating together is a huge part of Vietnamese culture."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "Families and communities usually ___ ___ meals ___ ___, traditional ___, and ___ ___, and people put a lot of ___ ___ making sure everyone has something ___ enjoy.",
+          "cues": [
+            "assemble",
+            "prep.",
+            "prep.",
+            "festivities",
+            "rituals",
+            "heritage",
+            "gifts",
+            "energy",
+            "prep.",
+            "infinitive"
+          ],
+          "answers": [
+            "gather",
+            "around",
+            "for",
+            "celebrations",
+            "ceremonies",
+            "ancestral",
+            "offerings",
+            "effort",
+            "into",
+            "to"
+          ],
+          "full_sentence": "Families and communities usually gather around meals for celebrations, traditional ceremonies, and ancestral offerings, and people put a lot of effort into making sure everyone has something to enjoy."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Food is ___ ___ ___ our ___ ___.",
+          "cues": [
+            "simply put",
+            "number",
+            "prep.",
+            "affection",
+            "tongues/codes"
+          ],
+          "answers": [
+            "basically",
+            "one",
+            "of",
+            "love",
+            "languages"
+          ],
+          "full_sentence": "Food is basically one of our love languages."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "We cook ___ someone and make sure they're ___ ___. It's ___ ___ ___, ___ it means ___ ___.",
+          "cues": [
+            "prep.",
+            "amply",
+            "nourished",
+            "article",
+            "modest",
+            "act",
+            "contrast conj.",
+            "article",
+            "great deal"
+          ],
+          "answers": [
+            "for",
+            "well",
+            "fed",
+            "a",
+            "simple",
+            "gesture",
+            "but",
+            "a",
+            "lot"
+          ],
+          "full_sentence": "We cook for someone and make sure they're well fed. It's a simple gesture, but it means a lot."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I'm ___ ___ ___ ___, ___ I ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "not",
+            "a",
+            "picky",
+            "eater",
+            "so",
+            "eat",
+            "pretty",
+            "much",
+            "anything"
+          ],
+          "full_sentence": "I'm not a picky eater, so I eat pretty much anything."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "I can't ___ ___ ___ I ___ ___ ___ eat.",
+          "cues": [],
+          "answers": [
+            "think",
+            "of",
+            "anything",
+            "flat-out",
+            "refuse",
+            "to"
+          ],
+          "full_sentence": "I can't think of anything I flat-out refuse to eat."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "There ___ ___ things I don't ___ ___, ___ I'm ___ ___ ___ food.",
+          "cues": [],
+          "answers": [
+            "might",
+            "be",
+            "enjoy",
+            "much",
+            "but",
+            "pretty",
+            "easygoing",
+            "about"
+          ],
+          "full_sentence": "There might be things I don't enjoy much, but I'm pretty easygoing about food."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I was, and ___ ___, ___ ___ soups and ___ ___ ___ pork, ___ pork hock.",
+          "cues": [],
+          "answers": [
+            "still",
+            "am",
+            "big",
+            "on",
+            "certain",
+            "cuts",
+            "of",
+            "especially"
+          ],
+          "full_sentence": "I was, and still am, big on soups and certain cuts of pork, especially pork hock."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I ___ vine spinach ___ ___ the ___ ___, and now I ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "hated",
+            "because",
+            "of",
+            "slimy",
+            "texture",
+            "actually",
+            "love",
+            "it"
+          ],
+          "full_sentence": "I hated vine spinach because of the slimy texture, and now I actually love it."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "I still ___ ___ I ___ ___ ___, but I've ___ ___ ___ things I ___ ___ ___ ___ a kid.",
+          "cues": [],
+          "answers": [
+            "like",
+            "what",
+            "grew",
+            "up",
+            "eating",
+            "learned",
+            "to",
+            "enjoy",
+            "wouldn't",
+            "have",
+            "touched",
+            "as"
+          ],
+          "full_sentence": "I still like what I grew up eating, but I've learned to enjoy things I wouldn't have touched as a kid."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ food and ___ ___ ___ ___ ___ ___ ___ Vietnamese culture.",
+          "cues": [],
+          "answers": [
+            "Sharing",
+            "eating",
+            "together",
+            "is",
+            "a",
+            "huge",
+            "part",
+            "of"
+          ],
+          "full_sentence": "Sharing food and eating together is a huge part of Vietnamese culture."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "Families and communities usually ___ ___ meals ___ ___, ___ ___, and ___ ___, and people ___ a lot of ___ ___ ___ ___ everyone has ___ ___ enjoy.",
+          "cues": [],
+          "answers": [
+            "gather",
+            "around",
+            "for",
+            "celebrations",
+            "traditional",
+            "ceremonies",
+            "ancestral",
+            "offerings",
+            "put",
+            "effort",
+            "into",
+            "making",
+            "sure",
+            "something",
+            "to"
+          ],
+          "full_sentence": "Families and communities usually gather around meals for celebrations, traditional ceremonies, and ancestral offerings, and people put a lot of effort into making sure everyone has something to enjoy."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "Food is ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "basically",
+            "one",
+            "of",
+            "our",
+            "love",
+            "languages"
+          ],
+          "full_sentence": "Food is basically one of our love languages."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "We ___ ___ someone and ___ ___ they're ___ ___. It's ___ ___ ___, ___ it ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "cook",
+            "for",
+            "make",
+            "sure",
+            "well",
+            "fed",
+            "a",
+            "simple",
+            "gesture",
+            "but",
+            "means",
+            "a",
+            "lot"
+          ],
+          "full_sentence": "We cook for someone and make sure they're well fed. It's a simple gesture, but it means a lot."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "not a picky eater, so [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Traveling abroad",
+              "prompt": "Say you happily try local street food anywhere.",
+              "answer": "I'm not a picky eater, so I'm happy to try street food stalls wherever I travel."
+            },
+            {
+              "label": "B",
+              "context": "Dinner invitations",
+              "prompt": "Say friends never have to cook separately for you.",
+              "answer": "I'm not a picky eater, so hosts never need to worry about making a special dish for me."
+            },
+            {
+              "label": "C",
+              "context": "Office lunches",
+              "prompt": "Say you are fine with whichever restaurant the team chooses.",
+              "answer": "I'm not a picky eater, so I always let my coworkers pick the lunch spot."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "flat-out refuse to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Technology",
+              "prompt": "Say you refuse to answer work emails after midnight.",
+              "answer": "I flat-out refuse to reply to non-urgent work emails after ten at night."
+            },
+            {
+              "label": "B",
+              "context": "Food",
+              "prompt": "Say a friend refuses to eat cilantro.",
+              "answer": "My sister is easygoing about food, except she flat-out refuses to eat cilantro."
+            },
+            {
+              "label": "C",
+              "context": "Travel",
+              "prompt": "Say you refuse to take red-eye flights unless necessary.",
+              "answer": "Unless it's an emergency, I flat-out refuse to book five a.m. flights."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "pretty easygoing about [topic]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Weekend plans",
+              "prompt": "Say you are relaxed about what your friends schedule.",
+              "answer": "I'm pretty easygoing about weekend plans, so just tell me when and where to meet."
+            },
+            {
+              "label": "B",
+              "context": "Roommates",
+              "prompt": "Say you don't mind minor differences in daily routines.",
+              "answer": "I'm pretty easygoing about living habits as long as shared spaces stay clean."
+            },
+            {
+              "label": "C",
+              "context": "Movies",
+              "prompt": "Say you are open to almost any genre on movie night.",
+              "answer": "I'm pretty easygoing about movies; comedies, thrillers, documentaries, I'm down for anything."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "was, and still am, big on [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Morning drinks",
+              "prompt": "Say you have always loved iced coffee.",
+              "answer": "I was, and still am, big on iced coffee, even on chilly winter mornings."
+            },
+            {
+              "label": "B",
+              "context": "Reading",
+              "prompt": "Say you have loved mystery novels since high school.",
+              "answer": "I was, and still am, big on detective stories and slow-burn mysteries."
+            },
+            {
+              "label": "C",
+              "context": "Hobbies",
+              "prompt": "Say you have always enjoyed board games with friends.",
+              "answer": "I was, and still am, big on long strategy board games on rainy Sundays."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "things I wouldn't have touched as a kid",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Vegetables",
+              "prompt": "Say you now enjoy bitter greens you avoided when young.",
+              "answer": "These days I actually order bitter melon soup, which I wouldn't have touched as a kid."
+            },
+            {
+              "label": "B",
+              "context": "Black coffee",
+              "prompt": "Say you drink unsweetened coffee now despite hating it before.",
+              "answer": "I drink black coffee every morning now, something I wouldn't have touched as a kid."
+            },
+            {
+              "label": "C",
+              "context": "Documentaries",
+              "prompt": "Say you now enjoy history shows you used to skip.",
+              "answer": "My watchlist is full of history documentaries I wouldn't have touched as a kid."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "gather around [noun] for [occasion]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Holiday dinners",
+              "prompt": "Say relatives come together around hotpot every Lunar New Year.",
+              "answer": "My whole family gathers around a steaming pot of hotpot for Lunar New Year Eve."
+            },
+            {
+              "label": "B",
+              "context": "Sports nights",
+              "prompt": "Say friends crowd around a TV for major tournament finals.",
+              "answer": "Neighbors often gather around a big screen for major football finals."
+            },
+            {
+              "label": "C",
+              "context": "Birthdays",
+              "prompt": "Say coworkers meet in the kitchen to share birthday cake.",
+              "answer": "On birthdays, the whole team gathers around the pantry table for coffee and cake."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "put a lot of effort into making sure [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Hosting",
+              "prompt": "Say hosts work hard so every guest feels comfortable.",
+              "answer": "My parents put a lot of effort into making sure guests never leave hungry."
+            },
+            {
+              "label": "B",
+              "context": "Teaching",
+              "prompt": "Say a teacher works hard so quiet students participate.",
+              "answer": "Good teachers put a lot of effort into making sure quieter students feel heard."
+            },
+            {
+              "label": "C",
+              "context": "Event planning",
+              "prompt": "Say organizers work hard so the schedule runs smoothly.",
+              "answer": "The volunteers put a lot of effort into making sure the event started right on time."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "a simple gesture, but it means a lot",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Bringing snacks",
+              "prompt": "Say buying tea for a tired coworker is small yet thoughtful.",
+              "answer": "Dropping an iced tea on a stressed friend's desk is a simple gesture, but it means a lot."
+            },
+            {
+              "label": "B",
+              "context": "Checking in",
+              "prompt": "Say texting after an interview shows real care.",
+              "answer": "Sending a quick text after someone's big interview is a simple gesture, but it means a lot."
+            },
+            {
+              "label": "C",
+              "context": "Remembering preferences",
+              "prompt": "Say remembering how someone takes coffee feels warm.",
+              "answer": "Remembering how a colleague takes their coffee is a simple gesture, but it means a lot."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I'm not picky eater, so I eat pretty much anything.",
+          "corrected": "I'm not a picky eater, so I eat pretty much anything.",
+          "focus": "indefinite article: 'a picky eater' (singular countable noun)"
+        },
+        {
+          "id": "e2",
+          "flawed": "I can't think of anything I flat-out refuse eating.",
+          "corrected": "I can't think of anything I flat-out refuse to eat.",
+          "focus": "verb pattern: 'refuse to + verb' (not 'refuse + V-ing')"
+        },
+        {
+          "id": "e3",
+          "flawed": "I'm pretty easygoing in food.",
+          "corrected": "I'm pretty easygoing about food.",
+          "focus": "adjective preposition: 'easygoing about' (not 'easygoing in')"
+        },
+        {
+          "id": "e4",
+          "flawed": "I was, and still am, big in soups and certain cuts of pork.",
+          "corrected": "I was, and still am, big on soups and certain cuts of pork.",
+          "focus": "phrasal idiom: 'big on' (not 'big in')"
+        },
+        {
+          "id": "e5",
+          "flawed": "I hated vine spinach because the slimy texture.",
+          "corrected": "I hated vine spinach because of the slimy texture.",
+          "focus": "prepositional phrase: 'because of + noun phrase'"
+        },
+        {
+          "id": "e6",
+          "flawed": "I still like what I grew up to eat.",
+          "corrected": "I still like what I grew up eating.",
+          "focus": "phrasal verb pattern: 'grow up + V-ing'"
+        },
+        {
+          "id": "e7",
+          "flawed": "Sharing food and eating together are a huge part of Vietnamese culture.",
+          "corrected": "Sharing food and eating together is a huge part of Vietnamese culture.",
+          "focus": "singular agreement for a single combined concept: 'is a huge part'"
+        },
+        {
+          "id": "e8",
+          "flawed": "People put a lot of effort to make sure everyone has something to enjoy.",
+          "corrected": "People put a lot of effort into making sure everyone has something to enjoy.",
+          "focus": "collocation preposition: 'put effort into + V-ing'"
+        },
+        {
+          "id": "e9",
+          "flawed": "Food is basically one of our love language.",
+          "corrected": "Food is basically one of our love languages.",
+          "focus": "plural noun after 'one of': 'one of our love languages'"
+        },
+        {
+          "id": "e10",
+          "flawed": "It's a simple gesture, but it mean a lot.",
+          "corrected": "It's a simple gesture, but it means a lot.",
+          "focus": "third-person singular agreement: 'it means'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "not a picky eater",
+            "pretty much anything"
+          ],
+          "answer": "I'm not a picky eater, so I eat pretty much anything."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "can't think of anything",
+            "flat-out refuse to eat"
+          ],
+          "answer": "I can't think of anything I flat-out refuse to eat."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "things I don't enjoy much",
+            "pretty easygoing about food"
+          ],
+          "answer": "There might be things I don't enjoy much, but I'm pretty easygoing about food."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "was and still am",
+            "big on soups",
+            "cuts of pork",
+            "pork hock"
+          ],
+          "answer": "I was, and still am, big on soups and certain cuts of pork, especially pork hock."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "hated vine spinach",
+            "slimy texture",
+            "now actually love it"
+          ],
+          "answer": "I hated vine spinach because of the slimy texture, and now I actually love it."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "grew up eating",
+            "learned to enjoy",
+            "wouldn't have touched as a kid"
+          ],
+          "answer": "I still like what I grew up eating, but I've learned to enjoy things I wouldn't have touched as a kid."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "sharing food",
+            "eating together",
+            "huge part of Vietnamese culture"
+          ],
+          "answer": "Sharing food and eating together is a huge part of Vietnamese culture."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "gather around meals",
+            "traditional ceremonies",
+            "ancestral offerings",
+            "put a lot of effort into"
+          ],
+          "answer": "Families and communities usually gather around meals for celebrations, traditional ceremonies, and ancestral offerings, and people put a lot of effort into making sure everyone has something to enjoy."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "food is basically",
+            "one of our love languages"
+          ],
+          "answer": "Food is basically one of our love languages."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "cook for someone",
+            "make sure they're well fed",
+            "simple gesture",
+            "means a lot"
+          ],
+          "answer": "We cook for someone and make sure they're well fed. It's a simple gesture, but it means a lot."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Are there any fruits or vegetables you don't like?",
+          "target_phrases": [
+            "picky eater",
+            "pretty much anything",
+            "flat-out refuse",
+            "easygoing about food"
+          ],
+          "model_answer": "Not really. I'm not a picky eater, so I eat pretty much anything. It's honestly easier to name what I love: guava, kimchi, cabbage, all kinds of vegetables. I can't think of anything I flat-out refuse to eat. There might be things I don't enjoy much, but I'm pretty easygoing about food.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "What kind of food did you like when you were younger?",
+          "target_phrases": [
+            "big on soups",
+            "cuts of pork",
+            "slimy texture",
+            "become more adventurous",
+            "grow up eating",
+            "wouldn't have touched"
+          ],
+          "model_answer": "Not much has changed, honestly. I was, and still am, big on soups and certain cuts of pork, especially pork hock. I've always loved the texture. I was a much pickier kid, though. I hated vine spinach because of the slimy texture, and now I actually love it. So I guess my taste has become more adventurous. I still like what I grew up eating, but I've learned to enjoy things I wouldn't have touched as a kid.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "In your country, is it important to eat with other people?",
+          "target_phrases": [
+            "a huge part of Vietnamese culture",
+            "gather around meals",
+            "ancestral offerings",
+            "put a lot of effort into making sure",
+            "show affection",
+            "love language",
+            "well fed",
+            "a simple gesture"
+          ],
+          "model_answer": "Definitely. Sharing food and eating together is a huge part of Vietnamese culture. Families and communities usually gather around meals for celebrations, traditional ceremonies, and ancestral offerings, and people put a lot of effort into making sure everyone has something to enjoy. It's also how we show affection. Food is basically one of our love languages. We cook for someone and make sure they're well fed. It's a simple gesture, but it means a lot.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

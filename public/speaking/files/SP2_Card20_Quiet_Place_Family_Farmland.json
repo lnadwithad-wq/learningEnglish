@@ -1,0 +1,1926 @@
+{
+  "card_id": "sp2_card20_quiet_place_family_farmland",
+  "card_number": 20,
+  "part": "Speaking Part 2",
+  "category": "Places",
+  "prompt": "Describe a quiet place you would love to go to",
+  "subject": "Family farmland",
+  "cue_points": [
+    "Where this place is",
+    "What it looks like and what is around it",
+    "What you would like to do there",
+    "And explain why you find this place so peaceful"
+  ],
+  "source_question_bank_id": "C064",
+  "word_count": 289,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 24,
+    "core_sentences": 14,
+    "gap_fill_items_total": 42,
+    "pass1_total_blanks": 62,
+    "pass2_total_blanks": 89,
+    "pass3_total_blanks": 145,
+    "reconstruction_items": 14,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 6
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Introducing the Family Farmland",
+      "summary": "Introduce the quiet patch of family farmland, explain its link to village life, and describe the neighboring water reservoir.",
+      "sentence_ids": [
+        "c20_s1",
+        "c20_s2",
+        "c20_s3"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this section with its accurate meaning in context.",
+          "items": [
+            {
+              "id": "c20_m1",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "peaceful patch of farmland",
+              "meaning": "a calm, small-to-medium area of land used for growing crops"
+            },
+            {
+              "id": "c20_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "make a living",
+              "meaning": "earn enough money to support yourself and your family"
+            },
+            {
+              "id": "c20_m3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "no exception",
+              "meaning": "not different from the general pattern or rule"
+            },
+            {
+              "id": "c20_m4",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "water reservoir",
+              "meaning": "a large natural or artificial lake used to store water"
+            },
+            {
+              "id": "c20_m5",
+              "round": 2,
+              "type": "verb",
+              "phrase": "irrigates",
+              "meaning": "supplies land or crops with water through channels or pipes"
+            },
+            {
+              "id": "c20_m6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "keep seasonal flooding under control",
+              "meaning": "prevent heavy annual water levels from causing damage"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by supplying the missing grammar items (prepositions, articles, auxiliaries, connectors, and verb forms).",
+          "items": [
+            {
+              "id": "c20_s1_p1",
+              "sentence_id": "c20_s1",
+              "prompt": "A quiet place I'd love to spend more time ___ ___ a peaceful patch ___ farmland ___ my family owns back in my hometown.",
+              "cues": [],
+              "answers": [
+                "at",
+                "is",
+                "of",
+                "that"
+              ],
+              "full_sentence": "A quiet place I'd love to spend more time at is a peaceful patch of farmland that my family owns back in my hometown."
+            },
+            {
+              "id": "c20_s2_p1",
+              "sentence_id": "c20_s2",
+              "prompt": "Farming ___ ___ most families ___ my village make a living, and mine is no exception.",
+              "cues": [],
+              "answers": [
+                "is",
+                "how",
+                "in"
+              ],
+              "full_sentence": "Farming is how most families in my village make a living, and mine is no exception."
+            },
+            {
+              "id": "c20_s3_p1",
+              "sentence_id": "c20_s3",
+              "prompt": "Our land sits right next ___ ___ large water reservoir ___ irrigates ___ surrounding rice paddies ___ helps keep seasonal flooding ___ control.",
+              "cues": [],
+              "answers": [
+                "to",
+                "a",
+                "that",
+                "the",
+                "and",
+                "under"
+              ],
+              "full_sentence": "Our land sits right next to a large water reservoir that irrigates the surrounding rice paddies and helps keep seasonal flooding under control."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed cue for each blank. Focus on exact collocations, phrasal verbs, and grammar.",
+          "items": [
+            {
+              "id": "c20_s1_p2",
+              "sentence_id": "c20_s1",
+              "prompt": "A quiet place I'd love to ___ is a ___ of ___ that my family ___ ___ my ___.",
+              "cues": [
+                "devote additional hours to",
+                "calm small section",
+                "agricultural ground",
+                "possesses verb",
+                "returning to location",
+                "native town/village"
+              ],
+              "answers": [
+                "spend more time at",
+                "peaceful patch",
+                "farmland",
+                "owns",
+                "back in",
+                "hometown"
+              ],
+              "full_sentence": "A quiet place I'd love to spend more time at is a peaceful patch of farmland that my family owns back in my hometown."
+            },
+            {
+              "id": "c20_s2_p2",
+              "sentence_id": "c20_s2",
+              "prompt": "___ is how ___ in my ___ ___, and ___ is ___.",
+              "cues": [
+                "agriculture noun",
+                "majority of households",
+                "rural settlement",
+                "earn income idiom",
+                "my family pronoun",
+                "follows same rule"
+              ],
+              "answers": [
+                "Farming",
+                "most families",
+                "village",
+                "make a living",
+                "mine",
+                "no exception"
+              ],
+              "full_sentence": "Farming is how most families in my village make a living, and mine is no exception."
+            },
+            {
+              "id": "c20_s3_p2",
+              "sentence_id": "c20_s3",
+              "prompt": "Our land ___ a large ___ that ___ the ___ ___ and helps keep ___ ___.",
+              "cues": [
+                "lies directly beside",
+                "artificial lake / storage basin",
+                "supplies moisture to",
+                "nearby / encircling",
+                "wet grain fields",
+                "annual overflow",
+                "managed / contained"
+              ],
+              "answers": [
+                "sits right next to",
+                "water reservoir",
+                "irrigates",
+                "surrounding",
+                "rice paddies",
+                "seasonal flooding",
+                "under control"
+              ],
+              "full_sentence": "Our land sits right next to a large water reservoir that irrigates the surrounding rice paddies and helps keep seasonal flooding under control."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentence structure, idioms, content words, and grammar from memory without cues.",
+          "items": [
+            {
+              "id": "c20_s1_p3",
+              "sentence_id": "c20_s1",
+              "prompt": "A ___ ___ ___ ___ a ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "quiet place",
+                "I'd love to",
+                "spend more time",
+                "at is",
+                "peaceful",
+                "patch of",
+                "farmland",
+                "that",
+                "my family",
+                "owns",
+                "back in",
+                "my hometown"
+              ],
+              "full_sentence": "A quiet place I'd love to spend more time at is a peaceful patch of farmland that my family owns back in my hometown."
+            },
+            {
+              "id": "c20_s2_p3",
+              "sentence_id": "c20_s2",
+              "prompt": "___ ___ ___ ___ ___ ___, ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Farming",
+                "is how",
+                "most families",
+                "in my",
+                "village",
+                "make a living",
+                "and",
+                "mine",
+                "is",
+                "no exception"
+              ],
+              "full_sentence": "Farming is how most families in my village make a living, and mine is no exception."
+            },
+            {
+              "id": "c20_s3_p3",
+              "sentence_id": "c20_s3",
+              "prompt": "___ ___ ___ a ___ ___ that ___ the ___ ___ and ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Our land",
+                "sits",
+                "right next to",
+                "large",
+                "water reservoir",
+                "irrigates",
+                "surrounding",
+                "rice paddies",
+                "helps keep",
+                "seasonal",
+                "flooding",
+                "under control"
+              ],
+              "full_sentence": "Our land sits right next to a large water reservoir that irrigates the surrounding rice paddies and helps keep seasonal flooding under control."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the content cues to reconstruct each full sentence accurately and naturally.",
+          "items": [
+            {
+              "id": "c20_s1_rc",
+              "sentence_id": "c20_s1",
+              "cues": [
+                "quiet place",
+                "spend more time",
+                "calm piece of farm",
+                "owned by family",
+                "hometown"
+              ],
+              "answer": "A quiet place I'd love to spend more time at is a peaceful patch of farmland that my family owns back in my hometown."
+            },
+            {
+              "id": "c20_s2_rc",
+              "sentence_id": "c20_s2",
+              "cues": [
+                "agriculture",
+                "how villagers earn income",
+                "same for my family"
+              ],
+              "answer": "Farming is how most families in my village make a living, and mine is no exception."
+            },
+            {
+              "id": "c20_s3_rc",
+              "sentence_id": "c20_s3",
+              "cues": [
+                "directly beside",
+                "large water basin",
+                "waters rice fields",
+                "controls yearly floods"
+              ],
+              "answer": "Our land sits right next to a large water reservoir that irrigates the surrounding rice paddies and helps keep seasonal flooding under control."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Describing the Crops, Pond, and Wildlife",
+      "summary": "List the variety of crops, mention the sedge and stocked fish pond, and explain why it feels like a wildlife oasis.",
+      "sentence_ids": [
+        "c20_s4",
+        "c20_s5",
+        "c20_s6"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this section with its accurate meaning in context.",
+          "items": [
+            {
+              "id": "c20_m7",
+              "round": 1,
+              "type": "expression",
+              "phrase": "a little bit of everything",
+              "meaning": "a small amount of many different things"
+            },
+            {
+              "id": "c20_m8",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "weave into traditional handicrafts",
+              "meaning": "interlace fibers by hand to make classic local items"
+            },
+            {
+              "id": "c20_m9",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "stocked with",
+              "meaning": "filled or supplied with a large amount of something"
+            },
+            {
+              "id": "c20_m10",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "tucked away",
+              "meaning": "hidden or quietly located away from busy areas"
+            },
+            {
+              "id": "c20_m11",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "wildlife oasis",
+              "meaning": "a peaceful haven filled with animals and nature"
+            },
+            {
+              "id": "c20_m12",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "dropping by",
+              "meaning": "visiting casually for a short time"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by supplying the missing grammar items (prepositions, articles, auxiliaries, connectors, and verb forms).",
+          "items": [
+            {
+              "id": "c20_s4_p1",
+              "sentence_id": "c20_s4",
+              "prompt": "___ our plot, my parents grow a little bit ___ everything, ___ rice, cassava, and sweet pota___es to cucumbers, green onions, and sesame.",
+              "cues": [],
+              "answers": [
+                "On",
+                "of",
+                "from",
+                "to"
+              ],
+              "full_sentence": "On our plot, my parents grow a little bit of everything, from rice, cassava, and sweet potatoes to cucumbers, green onions, and sesame."
+            },
+            {
+              "id": "c20_s5_p1",
+              "sentence_id": "c20_s5",
+              "prompt": "We ___lso grow sedge, a tall grass-like plant ___ locals weave ___ traditional h___icr___fts, and we keep a small pond stocked ___ different kinds ___ freshwater fish.",
+              "cues": [],
+              "answers": [
+                "a",
+                "that",
+                "into",
+                "and",
+                "a",
+                "with",
+                "of"
+              ],
+              "full_sentence": "We also grow sedge, a tall grass-like plant that locals weave into traditional handicrafts, and we keep a small pond stocked with different kinds of freshwater fish."
+            },
+            {
+              "id": "c20_s6_p1",
+              "sentence_id": "c20_s6",
+              "prompt": "___ the property ___ tucked away ___ open fields, greenery, and plenty of water, it feels ___ our own little wildlife oasis, ___ wild birds and small critters constantly dropping by.",
+              "cues": [],
+              "answers": [
+                "Because",
+                "is",
+                "among",
+                "like",
+                "with"
+              ],
+              "full_sentence": "Because the property is tucked away among open fields, greenery, and plenty of water, it feels like our own little wildlife oasis, with wild birds and small critters constantly dropping by."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed cue for each blank. Focus on exact collocations, phrasal verbs, and grammar.",
+          "items": [
+            {
+              "id": "c20_s4_p2",
+              "sentence_id": "c20_s4",
+              "prompt": "On our ___, my parents grow ___, from rice, ___, and ___ to ___, ___, and ___.",
+              "cues": [
+                "small piece of land",
+                "wide variety idiom",
+                "starchy tropical root",
+                "orange/purple tubers",
+                "crisp salad veg",
+                "scallions",
+                "tiny oil-rich seeds"
+              ],
+              "answers": [
+                "plot",
+                "a little bit of everything",
+                "cassava",
+                "sweet potatoes",
+                "cucumbers",
+                "green onions",
+                "sesame"
+              ],
+              "full_sentence": "On our plot, my parents grow a little bit of everything, from rice, cassava, and sweet potatoes to cucumbers, green onions, and sesame."
+            },
+            {
+              "id": "c20_s5_p2",
+              "sentence_id": "c20_s5",
+              "prompt": "We also grow ___, a tall ___ plant that ___ ___ ___, and we keep a small ___ ___ different kinds of ___.",
+              "cues": [
+                "wetland fiber reed",
+                "resembling lawn blades",
+                "area residents",
+                "interlace by hand",
+                "classic handmade goods",
+                "small body of water",
+                "supplied / filled with",
+                "non-marine aquatic creatures"
+              ],
+              "answers": [
+                "sedge",
+                "grass-like",
+                "locals",
+                "weave into",
+                "traditional handicrafts",
+                "pond",
+                "stocked with",
+                "freshwater fish"
+              ],
+              "full_sentence": "We also grow sedge, a tall grass-like plant that locals weave into traditional handicrafts, and we keep a small pond stocked with different kinds of freshwater fish."
+            },
+            {
+              "id": "c20_s6_p2",
+              "sentence_id": "c20_s6",
+              "prompt": "Because the ___ is ___ among ___, ___, and plenty of water, it feels like our own little ___, with wild birds and small ___ ___ ___.",
+              "cues": [
+                "land owned",
+                "quietly hidden",
+                "wide unbuilt meadows",
+                "lush foliage",
+                "nature sanctuary phrase",
+                "small wild creatures",
+                "all the time adv",
+                "visiting briefly (phrasal)"
+              ],
+              "answers": [
+                "property",
+                "tucked away",
+                "open fields",
+                "greenery",
+                "wildlife oasis",
+                "critters",
+                "constantly",
+                "dropping by"
+              ],
+              "full_sentence": "Because the property is tucked away among open fields, greenery, and plenty of water, it feels like our own little wildlife oasis, with wild birds and small critters constantly dropping by."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentence structure, idioms, content words, and grammar from memory without cues.",
+          "items": [
+            {
+              "id": "c20_s4_p3",
+              "sentence_id": "c20_s4",
+              "prompt": "___, ___ ___ ___ ___, ___, ___, and ___ ___, ___, and ___.",
+              "cues": [],
+              "answers": [
+                "On our plot",
+                "my parents",
+                "grow",
+                "a little bit",
+                "of everything",
+                "from rice",
+                "cassava",
+                "sweet potatoes",
+                "to cucumbers",
+                "green onions",
+                "sesame"
+              ],
+              "full_sentence": "On our plot, my parents grow a little bit of everything, from rice, cassava, and sweet potatoes to cucumbers, green onions, and sesame."
+            },
+            {
+              "id": "c20_s5_p3",
+              "sentence_id": "c20_s5",
+              "prompt": "___ ___, a ___ ___ ___ that ___ ___ ___ ___, and we ___ a ___ ___ different kinds of ___.",
+              "cues": [],
+              "answers": [
+                "We also",
+                "grow sedge",
+                "tall",
+                "grass-like",
+                "plant",
+                "locals",
+                "weave into",
+                "traditional",
+                "handicrafts",
+                "keep",
+                "small pond",
+                "stocked with",
+                "freshwater fish"
+              ],
+              "full_sentence": "We also grow sedge, a tall grass-like plant that locals weave into traditional handicrafts, and we keep a small pond stocked with different kinds of freshwater fish."
+            },
+            {
+              "id": "c20_s6_p3",
+              "sentence_id": "c20_s6",
+              "prompt": "___ ___ is ___ ___ ___, ___, and ___, it ___ our own little ___, with ___ and ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Because",
+                "the property",
+                "tucked away",
+                "among",
+                "open fields",
+                "greenery",
+                "plenty of water",
+                "feels like",
+                "wildlife oasis",
+                "wild birds",
+                "small critters",
+                "constantly",
+                "dropping by"
+              ],
+              "full_sentence": "Because the property is tucked away among open fields, greenery, and plenty of water, it feels like our own little wildlife oasis, with wild birds and small critters constantly dropping by."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the content cues to reconstruct each full sentence accurately and naturally.",
+          "items": [
+            {
+              "id": "c20_s4_rc",
+              "sentence_id": "c20_s4",
+              "cues": [
+                "on family plot",
+                "grow wide variety",
+                "rice, cassava, sweet potatoes",
+                "cucumbers, scallions, sesame"
+              ],
+              "answer": "On our plot, my parents grow a little bit of everything, from rice, cassava, and sweet potatoes to cucumbers, green onions, and sesame."
+            },
+            {
+              "id": "c20_s5_rc",
+              "sentence_id": "c20_s5",
+              "cues": [
+                "tall reed plant",
+                "woven into crafts",
+                "small pond",
+                "full of river/lake fish"
+              ],
+              "answer": "We also grow sedge, a tall grass-like plant that locals weave into traditional handicrafts, and we keep a small pond stocked with different kinds of freshwater fish."
+            },
+            {
+              "id": "c20_s6_rc",
+              "sentence_id": "c20_s6",
+              "cues": [
+                "hidden among fields & water",
+                "lush greenery",
+                "mini nature haven",
+                "birds & tiny animals visit"
+              ],
+              "answer": "Because the property is tucked away among open fields, greenery, and plenty of water, it feels like our own little wildlife oasis, with wild birds and small critters constantly dropping by."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Describing the Quiet Atmosphere",
+      "summary": "Highlight the contrast with city noise, list natural sounds, and summarize the relief it brings from routine stress.",
+      "sentence_ids": [
+        "c20_s7",
+        "c20_s8",
+        "c20_s9",
+        "c20_s10"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this section with its accurate meaning in context.",
+          "items": [
+            {
+              "id": "c20_m13",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "cut off from",
+              "meaning": "completely separated or isolated from"
+            },
+            {
+              "id": "c20_m14",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "rustling through the leaves",
+              "meaning": "making a soft dry sound while moving across foliage"
+            },
+            {
+              "id": "c20_m15",
+              "round": 2,
+              "type": "verb",
+              "phrase": "chirping",
+              "meaning": "making short, high-pitched bird sounds"
+            },
+            {
+              "id": "c20_m16",
+              "round": 2,
+              "type": "verb",
+              "phrase": "croaking",
+              "meaning": "making deep, hoarse frog sounds"
+            },
+            {
+              "id": "c20_m17",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "daily grind",
+              "meaning": "the tiring, repetitive routine of everyday work and life"
+            },
+            {
+              "id": "c20_m18",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "ultimate escape",
+              "meaning": "the very best way to get away from stress or routine"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by supplying the missing grammar items (prepositions, articles, auxiliaries, connectors, and verb forms).",
+          "items": [
+            {
+              "id": "c20_s7_p1",
+              "sentence_id": "c20_s7",
+              "prompt": "___ I love most ___ going out there ___ how unbelievably quiet it is.",
+              "cues": [],
+              "answers": [
+                "What",
+                "about",
+                "is"
+              ],
+              "full_sentence": "What I love most about going out there is how unbelievably quiet it is."
+            },
+            {
+              "id": "c20_s8_p1",
+              "sentence_id": "c20_s8",
+              "prompt": "You're completely cut ___ ___ city traffic and noisy crowds.",
+              "cues": [],
+              "answers": [
+                "off",
+                "from"
+              ],
+              "full_sentence": "You're completely cut off from city traffic and noisy crowds."
+            },
+            {
+              "id": "c20_s9_p1",
+              "sentence_id": "c20_s9",
+              "prompt": "___ only things you really hear ___ the wind rustling ___ the leaves, birds chirping, ___ frogs croaking ___ the edge ___ the pond.",
+              "cues": [],
+              "answers": [
+                "The",
+                "are",
+                "through",
+                "and",
+                "around",
+                "of"
+              ],
+              "full_sentence": "The only things you really hear are the wind rustling through the leaves, birds chirping, and frogs croaking around the edge of the pond."
+            },
+            {
+              "id": "c20_s10_p1",
+              "sentence_id": "c20_s10",
+              "prompt": "___ ___ ultimate escape ___ the daily grind.",
+              "cues": [],
+              "answers": [
+                "It's",
+                "the",
+                "from"
+              ],
+              "full_sentence": "It's the ultimate escape from the daily grind."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed cue for each blank. Focus on exact collocations, phrasal verbs, and grammar.",
+          "items": [
+            {
+              "id": "c20_s7_p2",
+              "sentence_id": "c20_s7",
+              "prompt": "What I ___ about ___ is how ___ ___ ___.",
+              "cues": [
+                "prefer above all",
+                "heading to that spot",
+                "extraordinarily adv",
+                "silent / peaceful adj",
+                "subject-verb ending"
+              ],
+              "answers": [
+                "love most",
+                "going out there",
+                "unbelievably",
+                "quiet",
+                "it is"
+              ],
+              "full_sentence": "What I love most about going out there is how unbelievably quiet it is."
+            },
+            {
+              "id": "c20_s8_p2",
+              "sentence_id": "c20_s8",
+              "prompt": "You're ___ ___ ___ and ___.",
+              "cues": [
+                "totally adv",
+                "isolated / separated from",
+                "urban vehicles",
+                "loud gatherings of people"
+              ],
+              "answers": [
+                "completely",
+                "cut off from",
+                "city traffic",
+                "noisy crowds"
+              ],
+              "full_sentence": "You're completely cut off from city traffic and noisy crowds."
+            },
+            {
+              "id": "c20_s9_p2",
+              "sentence_id": "c20_s9",
+              "prompt": "The ___ you really hear are the ___ ___ through the ___, birds ___, and ___ ___ around the ___.",
+              "cues": [
+                "sole items phrase",
+                "moving air",
+                "soft dry sound",
+                "tree foliage",
+                "high bird calls",
+                "amphibians noun",
+                "deep hoarse calls",
+                "waterside border"
+              ],
+              "answers": [
+                "only things",
+                "wind",
+                "rustling",
+                "leaves",
+                "chirping",
+                "frogs",
+                "croaking",
+                "edge of the pond"
+              ],
+              "full_sentence": "The only things you really hear are the wind rustling through the leaves, birds chirping, and frogs croaking around the edge of the pond."
+            },
+            {
+              "id": "c20_s10_p2",
+              "sentence_id": "c20_s10",
+              "prompt": "It's the ___ ___ ___ the ___.",
+              "cues": [
+                "greatest / best adj",
+                "getaway noun",
+                "source prep",
+                "tiring routine idiom"
+              ],
+              "answers": [
+                "ultimate",
+                "escape",
+                "from",
+                "daily grind"
+              ],
+              "full_sentence": "It's the ultimate escape from the daily grind."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentence structure, idioms, content words, and grammar from memory without cues.",
+          "items": [
+            {
+              "id": "c20_s7_p3",
+              "sentence_id": "c20_s7",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "What I",
+                "love most",
+                "about",
+                "going out there",
+                "is how",
+                "unbelievably",
+                "quiet",
+                "it is"
+              ],
+              "full_sentence": "What I love most about going out there is how unbelievably quiet it is."
+            },
+            {
+              "id": "c20_s8_p3",
+              "sentence_id": "c20_s8",
+              "prompt": "___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "You're",
+                "completely",
+                "cut off from",
+                "city traffic",
+                "and",
+                "noisy crowds"
+              ],
+              "full_sentence": "You're completely cut off from city traffic and noisy crowds."
+            },
+            {
+              "id": "c20_s9_p3",
+              "sentence_id": "c20_s9",
+              "prompt": "___ you ___ ___ ___ ___, ___ ___, and ___ ___ ___ the ___ ___.",
+              "cues": [],
+              "answers": [
+                "The only things",
+                "really hear",
+                "are the wind",
+                "rustling",
+                "through the leaves",
+                "birds",
+                "chirping",
+                "frogs",
+                "croaking",
+                "around",
+                "edge of",
+                "the pond"
+              ],
+              "full_sentence": "The only things you really hear are the wind rustling through the leaves, birds chirping, and frogs croaking around the edge of the pond."
+            },
+            {
+              "id": "c20_s10_p3",
+              "sentence_id": "c20_s10",
+              "prompt": "___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "It's",
+                "the",
+                "ultimate",
+                "escape",
+                "from the",
+                "daily grind"
+              ],
+              "full_sentence": "It's the ultimate escape from the daily grind."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the content cues to reconstruct each full sentence accurately and naturally.",
+          "items": [
+            {
+              "id": "c20_s7_rc",
+              "sentence_id": "c20_s7",
+              "cues": [
+                "favorite thing",
+                "visiting out there",
+                "incredibly silent"
+              ],
+              "answer": "What I love most about going out there is how unbelievably quiet it is."
+            },
+            {
+              "id": "c20_s8_rc",
+              "sentence_id": "c20_s8",
+              "cues": [
+                "totally isolated",
+                "no urban traffic",
+                "no loud people"
+              ],
+              "answer": "You're completely cut off from city traffic and noisy crowds."
+            },
+            {
+              "id": "c20_s9_rc",
+              "sentence_id": "c20_s9",
+              "cues": [
+                "only sounds",
+                "wind in foliage",
+                "bird songs",
+                "frogs by water edge"
+              ],
+              "answer": "The only things you really hear are the wind rustling through the leaves, birds chirping, and frogs croaking around the edge of the pond."
+            },
+            {
+              "id": "c20_s10_rc",
+              "sentence_id": "c20_s10",
+              "cues": [
+                "best getaway",
+                "away from tiring routine"
+              ],
+              "answer": "It's the ultimate escape from the daily grind."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Activities and Why It Feels Peaceful",
+      "summary": "Describe helping with chores, relaxing by the pond, and explain the mental reset the land offers.",
+      "sentence_ids": [
+        "c20_s11",
+        "c20_s12",
+        "c20_s13",
+        "c20_s14"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each key phrase or collocation from this section with its accurate meaning in context.",
+          "items": [
+            {
+              "id": "c20_m19",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "roll up my sleeves",
+              "meaning": "prepare to do hard or practical physical work"
+            },
+            {
+              "id": "c20_m20",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "therapeutic",
+              "meaning": "having a calming, healing effect on the mind or body"
+            },
+            {
+              "id": "c20_m21",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "without a single worry on my mind",
+              "meaning": "feeling completely free from stress or anxiety"
+            },
+            {
+              "id": "c20_m22",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "slow down",
+              "meaning": "take life at a calmer, less rushed pace"
+            },
+            {
+              "id": "c20_m23",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "clear my head",
+              "meaning": "stop feeling stressed or confused and think calmly again"
+            },
+            {
+              "id": "c20_m24",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "reconnect with nature",
+              "meaning": "feel close to the natural world again"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by supplying the missing grammar items (prepositions, articles, auxiliaries, connectors, and verb forms).",
+          "items": [
+            {
+              "id": "c20_s11_p1",
+              "sentence_id": "c20_s11",
+              "prompt": "Whenever I get ___ chance ___ visit, I love heading ___ there ___ my parents.",
+              "cues": [],
+              "answers": [
+                "the",
+                "to",
+                "out",
+                "with"
+              ],
+              "full_sentence": "Whenever I get the chance to visit, I love heading out there with my parents."
+            },
+            {
+              "id": "c20_s12_p1",
+              "sentence_id": "c20_s12",
+              "prompt": "Sometimes I roll ___ my sleeves ___ help them ___ ___ the farm chores, ___ I actually find surprisingly therapeutic.",
+              "cues": [],
+              "answers": [
+                "up",
+                "and",
+                "out",
+                "with",
+                "which"
+              ],
+              "full_sentence": "Sometimes I roll up my sleeves and help them out with the farm chores, which I actually find surprisingly therapeutic."
+            },
+            {
+              "id": "c20_s13_p1",
+              "sentence_id": "c20_s13",
+              "prompt": "Other times, I just wander ___ the edge ___ the pond, watch the birds, and breathe ___ the fresh country air ___ a single worry on my mind.",
+              "cues": [],
+              "answers": [
+                "around",
+                "of",
+                "in",
+                "without"
+              ],
+              "full_sentence": "Other times, I just wander around the edge of the pond, watch the birds, and breathe in the fresh country air without a single worry on my mind."
+            },
+            {
+              "id": "c20_s14_p1",
+              "sentence_id": "c20_s14",
+              "prompt": "___ nothing fancy ___ all, just a simple, quiet piece ___ family land ___ lets me slow down, clear my head, ___ genuinely reconnect ___ nature.",
+              "cues": [],
+              "answers": [
+                "It's",
+                "at",
+                "of",
+                "that",
+                "and",
+                "with"
+              ],
+              "full_sentence": "It's nothing fancy at all, just a simple, quiet piece of family land that lets me slow down, clear my head, and genuinely reconnect with nature."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed cue for each blank. Focus on exact collocations, phrasal verbs, and grammar.",
+          "items": [
+            {
+              "id": "c20_s11_p2",
+              "sentence_id": "c20_s11",
+              "prompt": "___ I ___ to ___, I love ___ there ___.",
+              "cues": [
+                "every time conj",
+                "have the opportunity",
+                "go see verb",
+                "setting off (phrasal)",
+                "alongside mom & dad"
+              ],
+              "answers": [
+                "Whenever",
+                "get the chance",
+                "visit",
+                "heading out",
+                "with my parents"
+              ],
+              "full_sentence": "Whenever I get the chance to visit, I love heading out there with my parents."
+            },
+            {
+              "id": "c20_s12_p2",
+              "sentence_id": "c20_s12",
+              "prompt": "Sometimes I ___ and ___ with the ___, which I ___ find ___ ___.",
+              "cues": [
+                "prepare to work idiom",
+                "assist (phrasal)",
+                "rural tasks",
+                "in fact adv",
+                "unexpectedly adv",
+                "healing / calming adj"
+              ],
+              "answers": [
+                "roll up my sleeves",
+                "help them out",
+                "farm chores",
+                "actually",
+                "surprisingly",
+                "therapeutic"
+              ],
+              "full_sentence": "Sometimes I roll up my sleeves and help them out with the farm chores, which I actually find surprisingly therapeutic."
+            },
+            {
+              "id": "c20_s13_p2",
+              "sentence_id": "c20_s13",
+              "prompt": "___, I just ___ the ___, watch the birds, and ___ the ___ without a ___ ___.",
+              "cues": [
+                "alternatively phrase",
+                "stroll casually",
+                "waterside border",
+                "inhale (phrasal)",
+                "clean rural breeze",
+                "even one concern",
+                "occupying my thoughts"
+              ],
+              "answers": [
+                "Other times",
+                "wander around",
+                "edge of the pond",
+                "breathe in",
+                "fresh country air",
+                "single worry",
+                "on my mind"
+              ],
+              "full_sentence": "Other times, I just wander around the edge of the pond, watch the birds, and breathe in the fresh country air without a single worry on my mind."
+            },
+            {
+              "id": "c20_s14_p2",
+              "sentence_id": "c20_s14",
+              "prompt": "It's ___ ___, just a ___ piece of family land that ___ ___, ___, and ___ ___.",
+              "cues": [
+                "not luxurious phrase",
+                "emphatic tag",
+                "modest and calm",
+                "allows me",
+                "reduce pace",
+                "refresh my thoughts",
+                "truly adv",
+                "bond with the outdoors"
+              ],
+              "answers": [
+                "nothing fancy",
+                "at all",
+                "simple, quiet",
+                "lets me",
+                "slow down",
+                "clear my head",
+                "genuinely",
+                "reconnect with nature"
+              ],
+              "full_sentence": "It's nothing fancy at all, just a simple, quiet piece of family land that lets me slow down, clear my head, and genuinely reconnect with nature."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentence structure, idioms, content words, and grammar from memory without cues.",
+          "items": [
+            {
+              "id": "c20_s11_p3",
+              "sentence_id": "c20_s11",
+              "prompt": "___ I ___ ___, I ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Whenever",
+                "get the chance",
+                "to visit",
+                "love",
+                "heading out",
+                "there",
+                "with",
+                "my parents"
+              ],
+              "full_sentence": "Whenever I get the chance to visit, I love heading out there with my parents."
+            },
+            {
+              "id": "c20_s12_p3",
+              "sentence_id": "c20_s12",
+              "prompt": "___ I ___ ___ and ___ ___ ___, ___ I ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Sometimes",
+                "roll up",
+                "my sleeves",
+                "help them out",
+                "with the",
+                "farm chores",
+                "which",
+                "actually find",
+                "surprisingly",
+                "therapeutic"
+              ],
+              "full_sentence": "Sometimes I roll up my sleeves and help them out with the farm chores, which I actually find surprisingly therapeutic."
+            },
+            {
+              "id": "c20_s13_p3",
+              "sentence_id": "c20_s13",
+              "prompt": "___, I ___ ___ the ___ ___, ___, and ___ the ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Other times",
+                "just",
+                "wander around",
+                "edge of",
+                "the pond",
+                "watch the birds",
+                "breathe in",
+                "fresh country air",
+                "without a",
+                "single worry",
+                "on my mind"
+              ],
+              "full_sentence": "Other times, I just wander around the edge of the pond, watch the birds, and breathe in the fresh country air without a single worry on my mind."
+            },
+            {
+              "id": "c20_s14_p3",
+              "sentence_id": "c20_s14",
+              "prompt": "___ ___ ___, ___ ___ ___ ___ that ___ ___, ___, and ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "It's",
+                "nothing fancy",
+                "at all",
+                "just a",
+                "simple, quiet",
+                "piece of",
+                "family land",
+                "lets me",
+                "slow down",
+                "clear my head",
+                "genuinely",
+                "reconnect with",
+                "nature"
+              ],
+              "full_sentence": "It's nothing fancy at all, just a simple, quiet piece of family land that lets me slow down, clear my head, and genuinely reconnect with nature."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the content cues to reconstruct each full sentence accurately and naturally.",
+          "items": [
+            {
+              "id": "c20_s11_rc",
+              "sentence_id": "c20_s11",
+              "cues": [
+                "each opportunity",
+                "go out there",
+                "with mom and dad"
+              ],
+              "answer": "Whenever I get the chance to visit, I love heading out there with my parents."
+            },
+            {
+              "id": "c20_s12_rc",
+              "sentence_id": "c20_s12",
+              "cues": [
+                "get ready to work",
+                "assist parents",
+                "rural tasks",
+                "unexpectedly calming"
+              ],
+              "answer": "Sometimes I roll up my sleeves and help them out with the farm chores, which I actually find surprisingly therapeutic."
+            },
+            {
+              "id": "c20_s13_rc",
+              "sentence_id": "c20_s13",
+              "cues": [
+                "alternatively",
+                "stroll by pond",
+                "watch birds",
+                "inhale clean rural air",
+                "stress-free"
+              ],
+              "answer": "Other times, I just wander around the edge of the pond, watch the birds, and breathe in the fresh country air without a single worry on my mind."
+            },
+            {
+              "id": "c20_s14_rc",
+              "sentence_id": "c20_s14",
+              "cues": [
+                "not fancy",
+                "modest family land",
+                "reduce pace",
+                "refresh mind",
+                "bond with outdoors"
+              ],
+              "answer": "It's nothing fancy at all, just a simple, quiet piece of family land that lets me slow down, clear my head, and genuinely reconnect with nature."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify the grammatical error in each sentence and write the corrected version.",
+      "items": [
+        {
+          "id": "c20_ec1",
+          "part_ref": "Part 1",
+          "flawed": "A quiet place I'd love to spend more time at are a peaceful patch of farmland.",
+          "corrected": "A quiet place I'd love to spend more time at is a peaceful patch of farmland.",
+          "focus": "Subject-verb agreement ('A quiet place ... is')"
+        },
+        {
+          "id": "c20_ec2",
+          "part_ref": "Part 1",
+          "flawed": "Farming is how most family in my village makes a living.",
+          "corrected": "Farming is how most families in my village make a living.",
+          "focus": "Plural noun + verb agreement ('most families ... make')"
+        },
+        {
+          "id": "c20_ec3",
+          "part_ref": "Part 1",
+          "flawed": "Our land sit right next to a large water reservoir that irrigate the surrounding rice paddies.",
+          "corrected": "Our land sits right next to a large water reservoir that irrigates the surrounding rice paddies.",
+          "focus": "Third-person singular verbs ('sits', 'irrigates')"
+        },
+        {
+          "id": "c20_ec4",
+          "part_ref": "Part 2",
+          "flawed": "We also grow sedge that locals weaves into traditional handicraft.",
+          "corrected": "We also grow sedge that locals weave into traditional handicrafts.",
+          "focus": "Plural subject verb + plural noun ('locals weave ... handicrafts')"
+        },
+        {
+          "id": "c20_ec5",
+          "part_ref": "Part 2",
+          "flawed": "We keep a small pond stock with different kinds of freshwater fish.",
+          "corrected": "We keep a small pond stocked with different kinds of freshwater fish.",
+          "focus": "Past participle modifier ('stocked with')"
+        },
+        {
+          "id": "c20_ec6",
+          "part_ref": "Part 2",
+          "flawed": "Because the property is tuck away among open fields, it feels like a wildlife oasis.",
+          "corrected": "Because the property is tucked away among open fields, it feels like a wildlife oasis.",
+          "focus": "Passive/past participle ('is tucked away')"
+        },
+        {
+          "id": "c20_ec7",
+          "part_ref": "Part 3",
+          "flawed": "What I love most about going out there is how unbelievable quiet it is.",
+          "corrected": "What I love most about going out there is how unbelievably quiet it is.",
+          "focus": "Adverb modifying adjective ('unbelievably quiet')"
+        },
+        {
+          "id": "c20_ec8",
+          "part_ref": "Part 3",
+          "flawed": "You're completely cut off of city traffic and noisy crowds.",
+          "corrected": "You're completely cut off from city traffic and noisy crowds.",
+          "focus": "Preposition collocation ('cut off from')"
+        },
+        {
+          "id": "c20_ec9",
+          "part_ref": "Part 3",
+          "flawed": "The only things you hear is the wind rustling through the leaves and birds chirping.",
+          "corrected": "The only things you hear are the wind rustling through the leaves and birds chirping.",
+          "focus": "Plural subject-verb agreement ('things ... are')"
+        },
+        {
+          "id": "c20_ec10",
+          "part_ref": "Part 4",
+          "flawed": "Sometimes I roll up my sleeve and help them out with the farm chores, which I find therapeutic.",
+          "corrected": "Sometimes I roll up my sleeves and help them out with the farm chores, which I find surprisingly therapeutic.",
+          "focus": "Fixed idiom plural ('roll up my sleeves')"
+        },
+        {
+          "id": "c20_ec11",
+          "part_ref": "Part 4",
+          "flawed": "I wander around the edge of the pond and breath in the fresh country air.",
+          "corrected": "I wander around the edge of the pond and breathe in the fresh country air.",
+          "focus": "Verb vs noun spelling ('breathe', not 'breath')"
+        },
+        {
+          "id": "c20_ec12",
+          "part_ref": "Part 4",
+          "flawed": "It's a quiet piece of family land that lets me to slow down and clear my head.",
+          "corrected": "It's a quiet piece of family land that lets me slow down and clear my head.",
+          "focus": "Bare infinitive after 'let' ('lets me slow down')"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each target frame from this card to answer three different verified IELTS Speaking questions across Parts 1, 2, and 3.",
+      "items": [
+        {
+          "id": "c20_ct1",
+          "part_ref": "Part 1",
+          "target_frame": "a peaceful patch of [land / space] back in my hometown",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0084",
+              "ielts_question": "Are there many quiet places in your city?",
+              "context": "Contrasting city vs hometown",
+              "prompt": "Contrast busy urban areas with a quiet hometown spot.",
+              "sample_response": "Not many in the center, so I often miss a peaceful patch of farmland back in my hometown whenever I need silence."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C064",
+              "ielts_question": "Describe a quiet place you like to go to",
+              "context": "Card 20 anchor",
+              "prompt": "Open with your favorite quiet spot.",
+              "sample_response": "A quiet place I love visiting is a peaceful patch of farmland back in my hometown."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0832",
+              "ielts_question": "Is it easy to find quiet places in your country? Why?",
+              "context": "Regional access",
+              "prompt": "Explain where quiet places remain easiest to find.",
+              "sample_response": "In big cities it is difficult, whereas it is much easier if you own a peaceful patch of land back in your hometown."
+            }
+          ]
+        },
+        {
+          "id": "c20_ct2",
+          "part_ref": "Part 1",
+          "target_frame": "make a living, and mine is no exception",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0087",
+              "ielts_question": "Which do you think makes louder noise, in cities or in the countryside?",
+              "context": "Rural livelihood",
+              "prompt": "Connect rural livelihoods to quieter environments.",
+              "sample_response": "Cities are much louder, whereas most families in my village farm to make a living, and mine is no exception."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C068",
+              "ielts_question": "Describe a place in the countryside or a village that you visited",
+              "context": "Village background",
+              "prompt": "Summarize how locals earn their income.",
+              "sample_response": "Growing crops is how most households in the village make a living, and my relatives are no exception."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0830",
+              "ielts_question": "Do you think it is possible that all of the population move to cities?",
+              "context": "Agricultural necessity",
+              "prompt": "Argue why some people remain in rural areas.",
+              "sample_response": "Not everyone can move because farming is how millions of families make a living, and societies still need food production."
+            }
+          ]
+        },
+        {
+          "id": "c20_ct3",
+          "part_ref": "Part 2",
+          "target_frame": "tucked away among open fields, greenery, and plenty of water",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0084",
+              "ielts_question": "Are there many quiet places in your city?",
+              "context": "Hidden park",
+              "prompt": "Describe where quiet spots still exist.",
+              "sample_response": "Only a few, mostly small gardens tucked away among greenery and calm ponds outside the main roads."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C219",
+              "ielts_question": "Describe a place you enjoyed visiting that was very quiet",
+              "context": "Setting the scene",
+              "prompt": "Paint a vivid picture of the landscape.",
+              "sample_response": "What made it so special was being tucked away among open fields, greenery, and plenty of water."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0832",
+              "ielts_question": "Is it easy to find quiet places in your country? Why?",
+              "context": "Rural vs urban contrast",
+              "prompt": "Show where true silence is located.",
+              "sample_response": "You usually have to travel outside urban centers to spots tucked away among open fields, greenery, and plenty of water."
+            }
+          ]
+        },
+        {
+          "id": "c20_ct4",
+          "part_ref": "Part 2",
+          "target_frame": "feels like our own little wildlife oasis",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0088",
+              "ielts_question": "Do you like to stay in a place with a lot of noise?",
+              "context": "Ideal setting",
+              "prompt": "Contrast noisy places with a natural sanctuary.",
+              "sample_response": "No, I prefer quiet corners full of trees that feel like a little wildlife oasis away from traffic."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C077",
+              "ielts_question": "Describe a person who encourages others to protect the environment/nature",
+              "context": "Conservation result",
+              "prompt": "Describe what their effort protected.",
+              "sample_response": "Thanks to her gardening club, that small corner of our neighborhood now feels like our own little wildlife oasis."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0832",
+              "ielts_question": "Is it easy to find quiet places in your country? Why?",
+              "context": "Value of green pockets",
+              "prompt": "Highlight how rare calm ecosystems feel.",
+              "sample_response": "Even a modest park with ponds and trees can feel like a little wildlife oasis inside a dense city."
+            }
+          ]
+        },
+        {
+          "id": "c20_ct5",
+          "part_ref": "Part 3",
+          "target_frame": "completely cut off from city traffic and noisy crowds",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0083",
+              "ielts_question": "What noise do we have in cities?",
+              "context": "Urban noise",
+              "prompt": "Name typical urban sounds you escape from.",
+              "sample_response": "Mostly constant honking, construction, and chatter, so I love places that are completely cut off from city traffic and noisy crowds."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C051",
+              "ielts_question": "Describe your favorite place in your house where you can relax",
+              "context": "Quiet home corner",
+              "prompt": "Describe how quiet your room feels.",
+              "sample_response": "When I close my bedroom door, I feel completely cut off from city traffic and noisy crowds."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0845",
+              "ielts_question": "People behave differently in crowded places, why do you think this happens?",
+              "context": "Stress reduction",
+              "prompt": "Link privacy and calm to behavior.",
+              "sample_response": "People often become tense in rush hour, whereas being completely cut off from city traffic and noisy crowds helps them relax."
+            }
+          ]
+        },
+        {
+          "id": "c20_ct6",
+          "part_ref": "Part 3",
+          "target_frame": "the wind rustling through the leaves, birds chirping, and frogs croaking",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0087",
+              "ielts_question": "Which do you think makes louder noise, in cities or in the countryside?",
+              "context": "Natural vs man-made sound",
+              "prompt": "Give vivid examples of gentle country sounds.",
+              "sample_response": "Cities are far louder; in the countryside you mainly hear the wind rustling through the leaves, birds chirping, and frogs croaking."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C068",
+              "ielts_question": "Describe a place in the countryside or a village that you visited",
+              "context": "Soundscape detail",
+              "prompt": "Bring the village setting to life through sound.",
+              "sample_response": "At dusk the only sounds were the wind rustling through the leaves, birds chirping, and frogs croaking near the fields."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0832",
+              "ielts_question": "Is it easy to find quiet places in your country? Why?",
+              "context": "Definition of quiet",
+              "prompt": "Explain what real quiet sounds like.",
+              "sample_response": "People seek places where mechanical noise disappears and you only notice the wind rustling through the leaves, birds chirping, and frogs croaking."
+            }
+          ]
+        },
+        {
+          "id": "c20_ct7",
+          "part_ref": "Part 3",
+          "target_frame": "the ultimate escape from the daily grind",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0085",
+              "ielts_question": "Does this noise affect you in any way?",
+              "context": "Mental fatigue",
+              "prompt": "Explain why you need relief from city stress.",
+              "sample_response": "Yes, constant noise drains my focus, so a quiet weekend trip feels like the ultimate escape from the daily grind."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C219",
+              "ielts_question": "Describe a place you enjoyed visiting that was very quiet",
+              "context": "Closing reflection",
+              "prompt": "Summarize the emotional value of the visit.",
+              "sample_response": "Overall, that quiet valley felt like the ultimate escape from the daily grind."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0830",
+              "ielts_question": "Do you think it is possible that all of the population move to cities?",
+              "context": "Counter-urbanization",
+              "prompt": "Explain why some people leave cities.",
+              "sample_response": "Some remote workers even choose villages because rural life offers the ultimate escape from the daily grind."
+            }
+          ]
+        },
+        {
+          "id": "c20_ct8",
+          "part_ref": "Part 4",
+          "target_frame": "roll up my sleeves and help out, which I find surprisingly therapeutic",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0088",
+              "ielts_question": "Do you like to stay in a place with a lot of noise?",
+              "context": "Calm hands-on activity",
+              "prompt": "Describe a peaceful alternative to noisy spots.",
+              "sample_response": "No, I prefer quiet gardens where I can roll up my sleeves and help out, which I find surprisingly therapeutic."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C077",
+              "ielts_question": "Describe a person who encourages others to protect the environment/nature",
+              "context": "Participating in eco-work",
+              "prompt": "Explain how helping them felt.",
+              "sample_response": "She inspired me to roll up my sleeves and help plant trees, which I actually found surprisingly therapeutic."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0831",
+              "ielts_question": "Do you think people in the countryside are friendlier than people in the city?",
+              "context": "Community cooperation",
+              "prompt": "Connect pitching in to closer community ties.",
+              "sample_response": "In villages, neighbors often roll up their sleeves and help out during harvest season, which builds warm relationships."
+            }
+          ]
+        },
+        {
+          "id": "c20_ct9",
+          "part_ref": "Part 4",
+          "target_frame": "breathe in the fresh country air without a single worry on my mind",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0085",
+              "ielts_question": "Does this noise affect you in any way?",
+              "context": "Contrast with calm",
+              "prompt": "Compare stressful noise with clean calm air.",
+              "sample_response": "City noise makes me irritable, so I love getting out to breathe in the fresh country air without a single worry on my mind."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C064",
+              "ielts_question": "Describe a quiet place you like to go to",
+              "context": "Sensory relaxation",
+              "prompt": "Describe how relaxing feels physically.",
+              "sample_response": "I just stroll along the pond and breathe in the fresh country air without a single worry on my mind."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0831",
+              "ielts_question": "Do you think people in the countryside are friendlier than people in the city?",
+              "context": "Slower rural mood",
+              "prompt": "Explain why villagers seem less stressed.",
+              "sample_response": "A slower pace makes a difference when people can breathe in the fresh country air without rushing everywhere."
+            }
+          ]
+        },
+        {
+          "id": "c20_ct10",
+          "part_ref": "Part 4",
+          "target_frame": "slow down, clear my head, and genuinely reconnect with nature",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0083",
+              "ielts_question": "What noise do we have in cities?",
+              "context": "Need to unwind",
+              "prompt": "Contrast urban noise with a natural reset.",
+              "sample_response": "Traffic and sirens never stop downtown, so I leave town whenever I need to slow down, clear my head, and genuinely reconnect with nature."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C051",
+              "ielts_question": "Describe your favorite place in your house where you can relax",
+              "context": "Closing benefit",
+              "prompt": "Sum up why your favorite corner matters.",
+              "sample_response": "My balcony is simple, just a quiet corner filled with plants that lets me slow down, clear my head, and genuinely reconnect with nature."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0845",
+              "ielts_question": "People behave differently in crowded places, why do you think this happens?",
+              "context": "Psychological reset",
+              "prompt": "Contrast crowd pressure with quiet reflection.",
+              "sample_response": "Crowds make people impatient and rushed, whereas quiet open spaces help them slow down, clear their heads, and genuinely reconnect with nature."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Speak for 2 minutes covering all cue points using the outline and target phrases, then compare with the model answer.",
+      "items": [
+        {
+          "id": "c20_sp1",
+          "question": "Describe a quiet place you would love to go to",
+          "cue_points": [
+            "Where this place is",
+            "What it looks like and what is around it",
+            "What you would like to do there",
+            "And explain why you find this place so peaceful"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Introducing the Family Farmland",
+              "goal": "State the location, family livelihood, and nearby reservoir.",
+              "keywords": [
+                "peaceful patch of farmland",
+                "make a living",
+                "no exception",
+                "water reservoir",
+                "irrigates"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Describing the Crops, Pond, and Wildlife",
+              "goal": "Detail crops, sedge, fish pond, and wildlife oasis feel.",
+              "keywords": [
+                "a little bit of everything",
+                "weave into traditional handicrafts",
+                "stocked with",
+                "tucked away",
+                "wildlife oasis"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Describing the Quiet Atmosphere",
+              "goal": "Contrast city noise with natural sounds and relief from daily grind.",
+              "keywords": [
+                "cut off from",
+                "rustling",
+                "chirping",
+                "croaking",
+                "daily grind"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Activities and Why It Feels Peaceful",
+              "goal": "Describe chores, pond walks, and mental clarity.",
+              "keywords": [
+                "roll up my sleeves",
+                "therapeutic",
+                "fresh country air",
+                "slow down",
+                "clear my head",
+                "reconnect with nature"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0084",
+              "text": "Are there many quiet places in your city?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0087",
+              "text": "Which do you think makes louder noise, in cities or in the countryside?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C064",
+              "text": "Describe a quiet place you like to go to"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C068",
+              "text": "Describe a place in the countryside or a village that you visited"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0832",
+              "text": "Is it easy to find quiet places in your country? Why?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0831",
+              "text": "Do you think people in the countryside are friendlier than people in the city?"
+            }
+          ],
+          "target_phrases": [
+            "peaceful patch of farmland",
+            "make a living",
+            "water reservoir",
+            "a little bit of everything",
+            "stocked with",
+            "tucked away",
+            "wildlife oasis",
+            "cut off from",
+            "rustling through the leaves",
+            "ultimate escape from the daily grind",
+            "roll up my sleeves",
+            "surprisingly therapeutic",
+            "clear my head",
+            "reconnect with nature"
+          ],
+          "model_answer": "A quiet place I'd love to spend more time at is a peaceful patch of farmland that my family owns back in my hometown. Farming is how most families in my village make a living, and mine is no exception. Our land sits right next to a large water reservoir that irrigates the surrounding rice paddies and helps keep seasonal flooding under control.\n\nOn our plot, my parents grow a little bit of everything, from rice, cassava, and sweet potatoes to cucumbers, green onions, and sesame. We also grow sedge, a tall grass-like plant that locals weave into traditional handicrafts, and we keep a small pond stocked with different kinds of freshwater fish. Because the property is tucked away among open fields, greenery, and plenty of water, it feels like our own little wildlife oasis, with wild birds and small critters constantly dropping by.\n\nWhat I love most about going out there is how unbelievably quiet it is. You're completely cut off from city traffic and noisy crowds. The only things you really hear are the wind rustling through the leaves, birds chirping, and frogs croaking around the edge of the pond. It's the ultimate escape from the daily grind.\n\nWhenever I get the chance to visit, I love heading out there with my parents. Sometimes I roll up my sleeves and help them out with the farm chores, which I actually find surprisingly therapeutic. Other times, I just wander around the edge of the pond, watch the birds, and breathe in the fresh country air without a single worry on my mind. It's nothing fancy at all, just a simple, quiet piece of family land that lets me slow down, clear my head, and genuinely reconnect with nature."
+        }
+      ]
+    }
+  ]
+}

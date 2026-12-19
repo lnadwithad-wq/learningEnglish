@@ -1,0 +1,1614 @@
+{
+  "topic_id": 8,
+  "topic": "History",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 33,
+    "matching_rounds": 3,
+    "core_sentences": 13,
+    "gap_fill_items_total": 39,
+    "pass1_total_blanks": 47,
+    "pass2_total_blanks": 101,
+    "pass3_total_blanks": 146,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 12,
+    "reconstruction_items": 13,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "structure",
+          "phrase": "not the way [it was taught]",
+          "meaning": "not in the manner or style in which something was done"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "be quite something",
+          "meaning": "be unusually memorable, striking, or hard to describe (often ironic)"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "end up [reading on my own]",
+          "meaning": "eventually reach a result or do something without originally planning to"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "on my own",
+          "meaning": "independently, without help or supervision from others"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "structure",
+          "phrase": "would much rather [do A] than [do B]",
+          "meaning": "strongly prefer one option over another"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "form my own opinions",
+          "meaning": "develop independent views through your own thinking and research"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "have [information] spoon-fed to me",
+          "meaning": "be given information passively in an oversimplified way without thinking for yourself"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "blatantly biased",
+          "meaning": "obviously and shamelessly one-sided or prejudiced"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "pinpoint an exact time",
+          "meaning": "identify a specific moment accurately"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "historical content",
+          "meaning": "articles, videos, or posts about past events and eras"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "pop up on [my feed]",
+          "meaning": "appear unexpectedly or regularly on a social media timeline"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "pretty much every day",
+          "meaning": "almost daily; nearly every single day"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "go down a rabbit hole",
+          "meaning": "get deeply absorbed in exploring a topic, following one detail after another"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a while back",
+          "meaning": "some time ago, not very recently"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "an hour-long video essay",
+          "meaning": "a 60-minute analytical video exploring a topic in depth"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "delve into [a topic]",
+          "meaning": "examine or investigate a subject thoroughly"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "the geopolitics of [a region]",
+          "meaning": "how geography, politics, and international power interact in an area"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be deeply intertwined with [something]",
+          "meaning": "be closely and inseparably connected to something"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be particularly fascinated by [something]",
+          "meaning": "be especially captivated by or deeply interested in something"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "broader historical trends",
+          "meaning": "large-scale patterns and long-term shifts across history"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "social movements",
+          "meaning": "organized collective efforts by groups of people to create social or political change"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "structure",
+          "phrase": "tell us so much about [human nature]",
+          "meaning": "reveal a great deal of insight regarding a subject"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "human nature",
+          "meaning": "the shared psychological traits, instincts, and behaviors of people"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "the darker chapters of history",
+          "meaning": "tragic, violent, or troubling periods in the human past"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "offer insights into [something]",
+          "meaning": "provide a clearer, deeper understanding of a complex issue"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "play out",
+          "meaning": "unfold, develop, or happen over time in a particular way"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "structure",
+          "phrase": "the way [things] did",
+          "meaning": "in the particular manner that past events actually happened"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "[the exact name] escapes me",
+          "meaning": "I cannot recall the exact name at this moment"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "structure",
+          "phrase": "get to [see something]",
+          "meaning": "have the opportunity or privilege to experience something"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "my memory's like a sieve",
+          "meaning": "I forget details very easily, as if they slip straight through"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "structure",
+          "phrase": "when it comes to [dates and figures]",
+          "meaning": "regarding or with respect to a specific topic"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "dates and figures",
+          "meaning": "specific historical years, timelines, and numerical statistics"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "historical facts",
+          "meaning": "verified, objective details about past events"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "Not ___ way it ___ taught ___ school, no, and my history teachers ___, oh boy, quite something.",
+          "cues": [],
+          "answers": [
+            "the",
+            "was",
+            "in",
+            "were"
+          ],
+          "full_sentence": "Not the way it was taught in school, no, and my history teachers were, oh boy, quite something.",
+          "note": "the way + clause | passive 'was taught' | in school | plural 'teachers were'"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "But I've always ___ curious, so I ended ___ reading ___ my own.",
+          "cues": [],
+          "answers": [
+            "been",
+            "up",
+            "on"
+          ],
+          "full_sentence": "But I've always been curious, so I ended up reading on my own.",
+          "note": "present perfect 'I've always been' | end up + V-ing | on my own (not 'by my own')"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "I'd much rather form my own opinions ___ have information spoon-fed ___ me, especially ___ it's blatantly biased.",
+          "cues": [],
+          "answers": [
+            "than",
+            "to",
+            "if"
+          ],
+          "full_sentence": "I'd much rather form my own opinions than have information spoon-fed to me, especially if it's blatantly biased.",
+          "note": "would rather A than B | spoon-fed to someone | especially if + clause"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I can't really pinpoint ___ exact time ___ historical content pops ___ ___ my feed pretty much every day.",
+          "cues": [],
+          "answers": [
+            "an",
+            "because",
+            "up",
+            "on"
+          ],
+          "full_sentence": "I can't really pinpoint an exact time because historical content pops up on my feed pretty much every day.",
+          "note": "an exact time | pop up on + platform/feed"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "But ___ last time I went ___ ___ real rabbit hole ___ a while back.",
+          "cues": [],
+          "answers": [
+            "the",
+            "down",
+            "a",
+            "was"
+          ],
+          "full_sentence": "But the last time I went down a real rabbit hole was a while back.",
+          "note": "the last time + past simple | go down a rabbit hole | was a while back"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "I watched ___ hour-long video essay delving ___ ___ geopolitics ___ the Persian Gulf.",
+          "cues": [],
+          "answers": [
+            "an",
+            "into",
+            "the",
+            "of"
+          ],
+          "full_sentence": "I watched an hour-long video essay delving into the geopolitics of the Persian Gulf.",
+          "note": "an hour-long (silent 'h') | delve into | the geopolitics of"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "I mean, history ___ so deeply intertwined ___ ___ identity, right?",
+          "cues": [],
+          "answers": [
+            "is",
+            "with",
+            "our"
+          ],
+          "full_sentence": "I mean, history is so deeply intertwined with our identity, right?",
+          "note": "history is (uncountable) | intertwined with (not 'to')"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I'm particularly fascinated ___ broader historical trends and social movements ___ they tell ___ so much ___ human nature.",
+          "cues": [],
+          "answers": [
+            "by",
+            "because",
+            "us",
+            "about"
+          ],
+          "full_sentence": "I'm particularly fascinated by broader historical trends and social movements because they tell us so much about human nature.",
+          "note": "fascinated by | tell us about"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Even the darker chapters ___ history offer insights ___ why things played ___ the way they ___.",
+          "cues": [],
+          "answers": [
+            "of",
+            "into",
+            "out",
+            "did"
+          ],
+          "full_sentence": "Even the darker chapters of history offer insights into why things played out the way they did.",
+          "note": "chapters of history | insights into | play out | pro-verb 'did'"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "Yeah, there's one ___ Huế, ___ ___ exact name escapes ___ right now.",
+          "cues": [],
+          "answers": [
+            "in",
+            "although",
+            "the",
+            "me"
+          ],
+          "full_sentence": "Yeah, there's one in Huế, although the exact name escapes me right now.",
+          "note": "in + city | although + clause | escapes me (transitive, no 'from')"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I got ___ see tanks and aircraft used ___ ___ Vietnam War.",
+          "cues": [],
+          "answers": [
+            "to",
+            "during",
+            "the"
+          ],
+          "full_sentence": "I got to see tanks and aircraft used during the Vietnam War.",
+          "note": "get to + base verb | during the Vietnam War (needs 'the')"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "My memory's ___ ___ sieve when it comes ___ dates and figures, ___.",
+          "cues": [],
+          "answers": [
+            "like",
+            "a",
+            "to",
+            "though"
+          ],
+          "full_sentence": "My memory's like a sieve when it comes to dates and figures, though.",
+          "note": "like a sieve | when it comes to + noun | trailing 'though'"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "I remember ___ I felt ___ there more ___ the historical facts.",
+          "cues": [],
+          "answers": [
+            "how",
+            "being",
+            "than"
+          ],
+          "full_sentence": "I remember how I felt being there more than the historical facts.",
+          "note": "how I felt | participle 'being there' | more than"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "Not ___ way it ___ ___ ___ school, no, and my history teachers ___, oh boy, ___ ___.",
+          "cues": [
+            "article",
+            "aux.",
+            "instructed",
+            "prep.",
+            "verb",
+            "rather",
+            "memorable/unusual"
+          ],
+          "answers": [
+            "the",
+            "was",
+            "taught",
+            "in",
+            "were",
+            "quite",
+            "something"
+          ],
+          "full_sentence": "Not the way it was taught in school, no, and my history teachers were, oh boy, quite something."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "But I've always ___ ___, so I ___ ___ ___ ___ my ___.",
+          "cues": [
+            "past part.",
+            "eager to learn",
+            "eventually did",
+            "particle",
+            "V-ing",
+            "prep.",
+            "independent"
+          ],
+          "answers": [
+            "been",
+            "curious",
+            "ended",
+            "up",
+            "reading",
+            "on",
+            "own"
+          ],
+          "full_sentence": "But I've always been curious, so I ended up reading on my own."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "I'd much ___ ___ my own ___ ___ have information ___ ___ me, especially ___ it's ___ ___.",
+          "cues": [
+            "prefer",
+            "develop",
+            "views",
+            "conj.",
+            "handed passively",
+            "prep.",
+            "conj.",
+            "obviously",
+            "one-sided"
+          ],
+          "answers": [
+            "rather",
+            "form",
+            "opinions",
+            "than",
+            "spoon-fed",
+            "to",
+            "if",
+            "blatantly",
+            "biased"
+          ],
+          "full_sentence": "I'd much rather form my own opinions than have information spoon-fed to me, especially if it's blatantly biased."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I can't really ___ ___ exact time ___ historical ___ ___ ___ ___ my ___ pretty much every day.",
+          "cues": [
+            "identify precisely",
+            "article",
+            "conj.",
+            "material/posts",
+            "appears",
+            "particle",
+            "prep.",
+            "timeline"
+          ],
+          "answers": [
+            "pinpoint",
+            "an",
+            "because",
+            "content",
+            "pops",
+            "up",
+            "on",
+            "feed"
+          ],
+          "full_sentence": "I can't really pinpoint an exact time because historical content pops up on my feed pretty much every day."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "But ___ last time I ___ ___ ___ real ___ ___ ___ a ___ ___.",
+          "cues": [
+            "article",
+            "entered",
+            "particle",
+            "article",
+            "deep dive (1)",
+            "deep dive (2)",
+            "verb",
+            "period of time",
+            "ago"
+          ],
+          "answers": [
+            "the",
+            "went",
+            "down",
+            "a",
+            "rabbit",
+            "hole",
+            "was",
+            "while",
+            "back"
+          ],
+          "full_sentence": "But the last time I went down a real rabbit hole was a while back."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "I watched ___ ___ video ___ ___ ___ ___ ___ ___ the Persian Gulf.",
+          "cues": [
+            "article",
+            "60-minute",
+            "analytical piece",
+            "digging deeply",
+            "prep.",
+            "article",
+            "global power dynamics",
+            "prep."
+          ],
+          "answers": [
+            "an",
+            "hour-long",
+            "essay",
+            "delving",
+            "into",
+            "the",
+            "geopolitics",
+            "of"
+          ],
+          "full_sentence": "I watched an hour-long video essay delving into the geopolitics of the Persian Gulf."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "I mean, history ___ so ___ ___ ___ ___ ___, right?",
+          "cues": [
+            "verb",
+            "profoundly",
+            "woven together",
+            "prep.",
+            "possessive",
+            "who we are"
+          ],
+          "answers": [
+            "is",
+            "deeply",
+            "intertwined",
+            "with",
+            "our",
+            "identity"
+          ],
+          "full_sentence": "I mean, history is so deeply intertwined with our identity, right?"
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I'm ___ ___ ___ ___ historical ___ and social ___ ___ they tell ___ so much ___ human ___.",
+          "cues": [
+            "especially",
+            "captivated",
+            "prep.",
+            "wider/larger",
+            "patterns",
+            "organized efforts",
+            "conj.",
+            "pronoun",
+            "prep.",
+            "psychology/traits"
+          ],
+          "answers": [
+            "particularly",
+            "fascinated",
+            "by",
+            "broader",
+            "trends",
+            "movements",
+            "because",
+            "us",
+            "about",
+            "nature"
+          ],
+          "full_sentence": "I'm particularly fascinated by broader historical trends and social movements because they tell us so much about human nature."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Even the ___ ___ ___ history ___ ___ ___ why things ___ ___ the way they ___.",
+          "cues": [
+            "bleaker/troubling",
+            "periods",
+            "prep.",
+            "provide",
+            "deep understanding",
+            "prep.",
+            "unfolded",
+            "particle",
+            "pro-verb"
+          ],
+          "answers": [
+            "darker",
+            "chapters",
+            "of",
+            "offer",
+            "insights",
+            "into",
+            "played",
+            "out",
+            "did"
+          ],
+          "full_sentence": "Even the darker chapters of history offer insights into why things played out the way they did."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "Yeah, there's one ___ Huế, ___ ___ ___ name ___ ___ right now.",
+          "cues": [
+            "prep.",
+            "conj.",
+            "article",
+            "precise",
+            "slips my mind",
+            "pronoun"
+          ],
+          "answers": [
+            "in",
+            "although",
+            "the",
+            "exact",
+            "escapes",
+            "me"
+          ],
+          "full_sentence": "Yeah, there's one in Huế, although the exact name escapes me right now."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I ___ ___ see ___ and ___ ___ ___ ___ Vietnam War.",
+          "cues": [
+            "had the chance",
+            "infinitive",
+            "armored vehicles",
+            "planes (invariable)",
+            "deployed",
+            "prep.",
+            "article"
+          ],
+          "answers": [
+            "got",
+            "to",
+            "tanks",
+            "aircraft",
+            "used",
+            "during",
+            "the"
+          ],
+          "full_sentence": "I got to see tanks and aircraft used during the Vietnam War."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "My memory's ___ ___ ___ when it ___ ___ ___ and ___, ___.",
+          "cues": [
+            "prep.",
+            "article",
+            "strainer/colander",
+            "relates/concerns",
+            "prep.",
+            "years",
+            "numbers/stats",
+            "contrast adv."
+          ],
+          "answers": [
+            "like",
+            "a",
+            "sieve",
+            "comes",
+            "to",
+            "dates",
+            "figures",
+            "though"
+          ],
+          "full_sentence": "My memory's like a sieve when it comes to dates and figures, though."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "I ___ ___ I ___ ___ there more ___ the ___ ___.",
+          "cues": [
+            "recall",
+            "conj.",
+            "experienced emotionally",
+            "participle",
+            "conj.",
+            "past-related",
+            "verified details"
+          ],
+          "answers": [
+            "remember",
+            "how",
+            "felt",
+            "being",
+            "than",
+            "historical",
+            "facts"
+          ],
+          "full_sentence": "I remember how I felt being there more than the historical facts."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___ ___ ___ it ___ ___ ___ ___, no, and my history teachers ___, oh boy, ___ ___.",
+          "cues": [],
+          "answers": [
+            "Not",
+            "the",
+            "way",
+            "was",
+            "taught",
+            "in",
+            "school",
+            "were",
+            "quite",
+            "something"
+          ],
+          "full_sentence": "Not the way it was taught in school, no, and my history teachers were, oh boy, quite something."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "But I've ___ ___ ___, so I ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "always",
+            "been",
+            "curious",
+            "ended",
+            "up",
+            "reading",
+            "on",
+            "my",
+            "own"
+          ],
+          "full_sentence": "But I've always been curious, so I ended up reading on my own."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "I'd ___ ___ ___ ___ ___ ___ ___ ___ information ___ ___ ___, especially ___ it's ___ ___.",
+          "cues": [],
+          "answers": [
+            "much",
+            "rather",
+            "form",
+            "my",
+            "own",
+            "opinions",
+            "than",
+            "have",
+            "spoon-fed",
+            "to",
+            "me",
+            "if",
+            "blatantly",
+            "biased"
+          ],
+          "full_sentence": "I'd much rather form my own opinions than have information spoon-fed to me, especially if it's blatantly biased."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I can't really ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ my ___ ___ ___ every day.",
+          "cues": [],
+          "answers": [
+            "pinpoint",
+            "an",
+            "exact",
+            "time",
+            "because",
+            "historical",
+            "content",
+            "pops",
+            "up",
+            "on",
+            "feed",
+            "pretty",
+            "much"
+          ],
+          "full_sentence": "I can't really pinpoint an exact time because historical content pops up on my feed pretty much every day."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "But ___ ___ ___ I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "the",
+            "last",
+            "time",
+            "went",
+            "down",
+            "a",
+            "real",
+            "rabbit",
+            "hole",
+            "was",
+            "a",
+            "while",
+            "back"
+          ],
+          "full_sentence": "But the last time I went down a real rabbit hole was a while back."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ the Persian Gulf.",
+          "cues": [],
+          "answers": [
+            "watched",
+            "an",
+            "hour-long",
+            "video",
+            "essay",
+            "delving",
+            "into",
+            "the",
+            "geopolitics",
+            "of"
+          ],
+          "full_sentence": "I watched an hour-long video essay delving into the geopolitics of the Persian Gulf."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "I mean, history ___ ___ ___ ___ ___ ___ ___, ___?",
+          "cues": [],
+          "answers": [
+            "is",
+            "so",
+            "deeply",
+            "intertwined",
+            "with",
+            "our",
+            "identity",
+            "right"
+          ],
+          "full_sentence": "I mean, history is so deeply intertwined with our identity, right?"
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I'm ___ ___ ___ ___ ___ ___ and ___ ___ ___ they ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "particularly",
+            "fascinated",
+            "by",
+            "broader",
+            "historical",
+            "trends",
+            "social",
+            "movements",
+            "because",
+            "tell",
+            "us",
+            "so",
+            "much",
+            "about",
+            "human",
+            "nature"
+          ],
+          "full_sentence": "I'm particularly fascinated by broader historical trends and social movements because they tell us so much about human nature."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ the ___ ___ ___ ___ ___ ___ ___ ___ things ___ ___ ___ ___ they ___.",
+          "cues": [],
+          "answers": [
+            "Even",
+            "darker",
+            "chapters",
+            "of",
+            "history",
+            "offer",
+            "insights",
+            "into",
+            "why",
+            "played",
+            "out",
+            "the",
+            "way",
+            "did"
+          ],
+          "full_sentence": "Even the darker chapters of history offer insights into why things played out the way they did."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "Yeah, ___ one ___ Huế, ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "there's",
+            "in",
+            "although",
+            "the",
+            "exact",
+            "name",
+            "escapes",
+            "me",
+            "right",
+            "now"
+          ],
+          "full_sentence": "Yeah, there's one in Huế, although the exact name escapes me right now."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I ___ ___ ___ ___ and ___ ___ ___ ___ Vietnam War.",
+          "cues": [],
+          "answers": [
+            "got",
+            "to",
+            "see",
+            "tanks",
+            "aircraft",
+            "used",
+            "during",
+            "the"
+          ],
+          "full_sentence": "I got to see tanks and aircraft used during the Vietnam War."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "My ___ ___ ___ ___ ___ ___ ___ ___ ___ and ___, ___.",
+          "cues": [],
+          "answers": [
+            "memory's",
+            "like",
+            "a",
+            "sieve",
+            "when",
+            "it",
+            "comes",
+            "to",
+            "dates",
+            "figures",
+            "though"
+          ],
+          "full_sentence": "My memory's like a sieve when it comes to dates and figures, though."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "I ___ ___ I ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "remember",
+            "how",
+            "felt",
+            "being",
+            "there",
+            "more",
+            "than",
+            "the",
+            "historical",
+            "facts"
+          ],
+          "full_sentence": "I remember how I felt being there more than the historical facts."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "end up [V-ing] on my own",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning a language",
+              "prompt": "Say your class moved too slowly, so you eventually studied independently.",
+              "answer": "The class moved way too slowly for me, so I ended up studying grammar and reading on my own."
+            },
+            {
+              "label": "B",
+              "context": "Solo travel",
+              "prompt": "Say your friends canceled a trip, so you still went and explored the city solo.",
+              "answer": "Everyone's schedules fell through at the last minute, so I ended up exploring the city on my own."
+            },
+            {
+              "label": "C",
+              "context": "Fixing a laptop issue",
+              "prompt": "Say tech support was unhelpful, so you troubleshooted the problem yourself.",
+              "answer": "Customer support just kept reading from a script, so I ended up figuring out the fix on my own."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "would much rather [base V] than have [noun] spoon-fed to me",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Following the news",
+              "prompt": "Say you prefer reading primary sources over letting short clips tell you what to think.",
+              "answer": "I'd much rather read a few different reports and connect the dots myself than have hot takes spoon-fed to me."
+            },
+            {
+              "label": "B",
+              "context": "Watching films",
+              "prompt": "Say you like subtle movies where you interpret the ending instead of having the message spelled out.",
+              "answer": "I'd much rather sit with an ambiguous ending than have the moral of the story spoon-fed to me."
+            },
+            {
+              "label": "C",
+              "context": "Workplace training",
+              "prompt": "Say you prefer testing a tool hands-on over sitting through overly simplified slides.",
+              "answer": "I'd much rather click around and figure out a new system myself than have every basic step spoon-fed to me."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "can't really pinpoint an exact [noun] because [clause] pretty much every day",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Listening to podcasts",
+              "prompt": "Say you can't name the last time you listened to a podcast because you play them almost daily.",
+              "answer": "I can't really pinpoint an exact episode because I have a podcast playing in the background pretty much every day."
+            },
+            {
+              "label": "B",
+              "context": "Drinking coffee",
+              "prompt": "Say you can't recall a specific memorable cup because it's part of your daily routine.",
+              "answer": "I can't really pinpoint an exact time because I grab a cup of iced coffee pretty much every day."
+            },
+            {
+              "label": "C",
+              "context": "Seeing design inspiration",
+              "prompt": "Say you don't remember when you last saved a design reference because good visuals appear daily.",
+              "answer": "I can't really pinpoint an exact moment because great visual references pop up on my feed pretty much every day."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "the last time I went down a real rabbit hole was a while back",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Researching mechanical keyboards",
+              "prompt": "Say you got obsessed with keyboard switches a few months ago.",
+              "answer": "The last time I went down a real rabbit hole was a while back, when I spent an entire weekend comparing keyboard switches."
+            },
+            {
+              "label": "B",
+              "context": "Reading about urban architecture",
+              "prompt": "Say you fell into a deep dive on brutalist buildings some time ago.",
+              "answer": "The last time I went down a real rabbit hole was a while back, reading thread after thread about postwar urban design."
+            },
+            {
+              "label": "C",
+              "context": "Tracing a song sample",
+              "prompt": "Say you spent hours tracking down where a 90s track sampled its beat.",
+              "answer": "The last time I went down a real rabbit hole was a while back, tracing the original jazz sample behind a song I liked."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "delve into [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A book recommendation",
+              "prompt": "Describe a nonfiction book that thoroughly examines how memory works.",
+              "answer": "I just started a great book delving into how human memory distorts ordinary events over time."
+            },
+            {
+              "label": "B",
+              "context": "A documentary",
+              "prompt": "Describe a documentary that investigates the economics of fast fashion.",
+              "answer": "Last night I watched a sharp documentary delving into the supply chains behind fast fashion."
+            },
+            {
+              "label": "C",
+              "context": "A late-night conversation",
+              "prompt": "Say you and a friend got into a deep discussion about career choices.",
+              "answer": "We started out chatting casually, and then we ended up delving into why people stay in jobs they've outgrown."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "be deeply intertwined with [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Food and culture",
+              "prompt": "Say local cuisine is closely tied to a region's climate and trade routes.",
+              "answer": "Traditional Vietnamese food is deeply intertwined with local geography, climate and trade history."
+            },
+            {
+              "label": "B",
+              "context": "Language and thinking",
+              "prompt": "Say the language you speak shapes how you frame emotions.",
+              "answer": "The language you grow up speaking is so deeply intertwined with how you process and express emotions."
+            },
+            {
+              "label": "C",
+              "context": "Music and nostalgia",
+              "prompt": "Say certain songs are inseparably linked to specific phases of your life.",
+              "answer": "For me, certain albums are deeply intertwined with the exact cities and seasons where I first heard them."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "be particularly fascinated by [noun] because [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Behavioral psychology",
+              "prompt": "Say you find cognitive biases interesting because they explain everyday irrational choices.",
+              "answer": "I'm particularly fascinated by cognitive biases because they explain why smart people still make completely irrational choices."
+            },
+            {
+              "label": "B",
+              "context": "Etymology",
+              "prompt": "Say you love word origins because they show how cultures borrowed from each other.",
+              "answer": "I'm particularly fascinated by etymology because a single everyday word can trace centuries of cultural exchange."
+            },
+            {
+              "label": "C",
+              "context": "Film scoring",
+              "prompt": "Say you're drawn to movie soundtracks because subtle music changes how a scene feels.",
+              "answer": "I'm particularly fascinated by film scores because a tiny shift in instrumentation can completely rewrite the mood of a scene."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "offer insights into why things played out the way they did",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A failed tech startup",
+              "prompt": "Say honest post-mortems help explain why promising companies collapse.",
+              "answer": "Honest post-mortems from failed startups offer insights into why things played out the way they did."
+            },
+            {
+              "label": "B",
+              "context": "Reading old journals",
+              "prompt": "Say looking back at past diary entries clarifies why an old friendship drifted.",
+              "answer": "Rereading old journal entries can offer real insights into why certain relationships played out the way they did."
+            },
+            {
+              "label": "C",
+              "context": "Sports documentaries",
+              "prompt": "Say behind-the-scenes footage explains why a famous match turned around.",
+              "answer": "Locker-room interviews often offer insights into why a tight championship match played out the way it did."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "although the exact name escapes me right now",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Recommending a restaurant",
+              "prompt": "Mention a great noodle spot in the Old Quarter whose name you can't recall.",
+              "answer": "There's a tiny bun cha spot tucked down an alley near Hoan Kiem, although the exact name escapes me right now."
+            },
+            {
+              "label": "B",
+              "context": "Citing an author",
+              "prompt": "Mention an essayist you enjoyed reading, though you forgot their name.",
+              "answer": "I read a brilliant essay on attention spans last month, although the exact name of the writer escapes me right now."
+            },
+            {
+              "label": "C",
+              "context": "Talking about a movie",
+              "prompt": "Mention a quiet Korean film you saw last year without remembering the title.",
+              "answer": "There's a really understated Korean film about two siblings that stuck with me, although the exact name escapes me right now."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "my memory's like a sieve when it comes to [noun/V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Remembering names",
+              "prompt": "Say you immediately forget people's names at parties.",
+              "answer": "I'm great with faces, but my memory's like a sieve when it comes to people's names."
+            },
+            {
+              "label": "B",
+              "context": "Movie plots",
+              "prompt": "Say you forget exact plot twists a week after watching a film.",
+              "answer": "My memory's like a sieve when it comes to plot details, so I can practically rewatch a movie a year later and be surprised all over again."
+            },
+            {
+              "label": "C",
+              "context": "Street names",
+              "prompt": "Say you navigate by landmarks because you can never remember street names.",
+              "answer": "My memory's like a sieve when it comes to street names, so I navigate almost entirely by coffee shops and intersections."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I've always been curious, so I ended up to read by my own.",
+          "corrected": "I've always been curious, so I ended up reading on my own.",
+          "focus": "end up + V-ing (not to + V); on my own (not 'by my own')"
+        },
+        {
+          "id": "e2",
+          "flawed": "I'd much rather to form my own opinions than having information spoon-feed to me.",
+          "corrected": "I'd much rather form my own opinions than have information spoon-fed to me.",
+          "focus": "would rather + bare verb ... than + bare verb; passive causative 'have + object + past participle'"
+        },
+        {
+          "id": "e3",
+          "flawed": "I don't like reading history articles if they're blatant biased.",
+          "corrected": "I don't like reading history articles if they're blatantly biased.",
+          "focus": "adverb 'blatantly' modifying adjective 'biased'"
+        },
+        {
+          "id": "e4",
+          "flawed": "Historical content pops up in my feed pretty much everyday.",
+          "corrected": "Historical content pops up on my feed pretty much every day.",
+          "focus": "on my feed (not 'in'); two-word 'every day' as an adverb of frequency"
+        },
+        {
+          "id": "e5",
+          "flawed": "The last time I went down into a real rabbit hole was a while ago back.",
+          "corrected": "The last time I went down a real rabbit hole was a while back.",
+          "focus": "go down a rabbit hole (no extra 'into'); 'a while back' (not 'a while ago back')"
+        },
+        {
+          "id": "e6",
+          "flawed": "I watched a hour-long video essay delving to the geopolitics of the Persian Gulf.",
+          "corrected": "I watched an hour-long video essay delving into the geopolitics of the Persian Gulf.",
+          "focus": "an hour-long (silent 'h'); delve into (not 'delve to')"
+        },
+        {
+          "id": "e7",
+          "flawed": "History is so deeply intertwined to our identity, right?",
+          "corrected": "History is so deeply intertwined with our identity, right?",
+          "focus": "intertwined with (not 'to')"
+        },
+        {
+          "id": "e8",
+          "flawed": "I'm particularly fascinated about broader historical trend and social movement.",
+          "corrected": "I'm particularly fascinated by broader historical trends and social movements.",
+          "focus": "fascinated by; plural nouns 'trends' and 'movements' for general categories"
+        },
+        {
+          "id": "e9",
+          "flawed": "Even the darker chapters of history offer insights about why things played off the way they did.",
+          "corrected": "Even the darker chapters of history offer insights into why things played out the way they did.",
+          "focus": "insights into (not 'about'); play out (unfold), not 'play off'"
+        },
+        {
+          "id": "e10",
+          "flawed": "There's a museum in Huế, although the exact name escapes from me right now.",
+          "corrected": "There's a museum in Huế, although the exact name escapes me right now.",
+          "focus": "escapes me (transitive verb, no 'from')"
+        },
+        {
+          "id": "e11",
+          "flawed": "I got to seeing tanks and aircrafts used during Vietnam War.",
+          "corrected": "I got to see tanks and aircraft used during the Vietnam War.",
+          "focus": "get to + base verb; invariable plural 'aircraft' (no -s); 'the Vietnam War'"
+        },
+        {
+          "id": "e12",
+          "flawed": "My memory's like a sieve when it comes to remember dates and figure.",
+          "corrected": "My memory's like a sieve when it comes to remembering dates and figures.",
+          "focus": "when it comes to + V-ing (preposition 'to'); plural 'figures'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "not the way",
+            "taught in school",
+            "history teachers",
+            "oh boy",
+            "quite something"
+          ],
+          "answer": "Not the way it was taught in school, no, and my history teachers were, oh boy, quite something."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "always been curious",
+            "ended up",
+            "reading",
+            "on my own"
+          ],
+          "answer": "But I've always been curious, so I ended up reading on my own."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "much rather",
+            "form my own opinions",
+            "than have information",
+            "spoon-fed to me",
+            "blatantly biased"
+          ],
+          "answer": "I'd much rather form my own opinions than have information spoon-fed to me, especially if it's blatantly biased."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "can't really pinpoint",
+            "exact time",
+            "historical content",
+            "pops up on my feed",
+            "pretty much every day"
+          ],
+          "answer": "I can't really pinpoint an exact time because historical content pops up on my feed pretty much every day."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "last time",
+            "went down",
+            "real rabbit hole",
+            "a while back"
+          ],
+          "answer": "But the last time I went down a real rabbit hole was a while back."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "watched",
+            "hour-long video essay",
+            "delving into",
+            "geopolitics",
+            "Persian Gulf"
+          ],
+          "answer": "I watched an hour-long video essay delving into the geopolitics of the Persian Gulf."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "I mean",
+            "history",
+            "deeply intertwined with",
+            "our identity",
+            "right?"
+          ],
+          "answer": "I mean, history is so deeply intertwined with our identity, right?"
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "particularly fascinated by",
+            "broader historical trends",
+            "social movements",
+            "tell us so much about",
+            "human nature"
+          ],
+          "answer": "I'm particularly fascinated by broader historical trends and social movements because they tell us so much about human nature."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "darker chapters of history",
+            "offer insights into",
+            "why things played out",
+            "the way they did"
+          ],
+          "answer": "Even the darker chapters of history offer insights into why things played out the way they did."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "one in Huế",
+            "although",
+            "exact name",
+            "escapes me",
+            "right now"
+          ],
+          "answer": "Yeah, there's one in Huế, although the exact name escapes me right now."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "got to see",
+            "tanks and aircraft",
+            "used during",
+            "Vietnam War"
+          ],
+          "answer": "I got to see tanks and aircraft used during the Vietnam War."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "memory's like a sieve",
+            "when it comes to",
+            "dates and figures",
+            "though"
+          ],
+          "answer": "My memory's like a sieve when it comes to dates and figures, though."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "remember",
+            "how I felt",
+            "being there",
+            "more than",
+            "historical facts"
+          ],
+          "answer": "I remember how I felt being there more than the historical facts."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Did you like history when you were young?",
+          "target_phrases": [
+            "not the way it was taught in school",
+            "quite something",
+            "ended up reading on my own",
+            "would much rather form my own opinions",
+            "have information spoon-fed to me",
+            "blatantly biased"
+          ],
+          "model_answer": "Not the way it was taught in school, no. My history teachers were, oh boy, quite something. But I've always been curious, so I ended up reading on my own. I'd much rather form my own opinions than have information spoon-fed to me, especially if it's blatantly biased.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "When was the last time you read about history?",
+          "target_phrases": [
+            "pinpoint an exact time",
+            "historical content pops up on my feed",
+            "pretty much every day",
+            "went down a real rabbit hole",
+            "a while back",
+            "an hour-long video essay",
+            "delving into the geopolitics of"
+          ],
+          "model_answer": "I can't really pinpoint an exact time because historical content pops up on my feed pretty much every day. But the last time I went down a real rabbit hole was a while back. I watched an hour-long video essay delving into the geopolitics of the Persian Gulf.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you like history?",
+          "target_phrases": [
+            "deeply intertwined with our identity",
+            "particularly fascinated by",
+            "broader historical trends and social movements",
+            "tell us so much about human nature",
+            "the darker chapters of history",
+            "offer insights into",
+            "played out the way they did"
+          ],
+          "model_answer": "Absolutely. I mean, history is so deeply intertwined with our identity, right? I'm particularly fascinated by broader historical trends and social movements because they tell us so much about human nature. Even the darker chapters of history offer insights into why things played out the way they did.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Have you ever been to historical museums?",
+          "target_phrases": [
+            "the exact name escapes me right now",
+            "got to see",
+            "tanks and aircraft",
+            "my memory's like a sieve",
+            "when it comes to dates and figures",
+            "historical facts"
+          ],
+          "model_answer": "Yeah, there's one in Huế, although the exact name escapes me right now. I got to see tanks and aircraft used during the Vietnam War. My memory's like a sieve when it comes to dates and figures, though. I remember how I felt being there more than the historical facts.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

@@ -9,11 +9,12 @@ import { playCorrect } from '../utils/soundEngine';
 const SCOPE_LABELS: Record<'all' | NoteScope, string> = {
   all: 'All',
   general: 'General',
+  speaking: 'Speaking',
   unit: 'Unit',
   vocabulary: 'Vocabulary',
   reading: 'Reading',
   construct: 'Constructs',
-  learned: 'Learned today',
+  learned: 'Learned',
 };
 
 export function NotebookPage() {
@@ -57,7 +58,7 @@ export function NotebookPage() {
           <h1>Notebook</h1>
         </div>
         <div className="segmented">
-          {(['all', 'general', 'unit', 'vocabulary', 'reading', 'construct', 'learned'] as const).map(
+          {(['all', 'speaking', 'unit', 'vocabulary', 'reading', 'construct', 'general'] as const).map(
             (s) => (
               <button
                 key={s}
@@ -115,8 +116,22 @@ export function NotebookPage() {
             <p className="muted">No notes in this section yet.</p>
           </div>
         ) : (
-          visibleNotes.map((n) => (
-            <article key={n.id} className="card stack-sm" style={{ padding: '16px 20px' }}>
+          visibleNotes.map((n) => {
+            const surfaceCls =
+              n.scope === 'speaking'
+                ? 'surface-speaking'
+                : n.scope === 'unit' ||
+                  n.scope === 'vocabulary' ||
+                  n.scope === 'reading' ||
+                  n.scope === 'construct'
+                ? 'surface-writing'
+                : '';
+            return (
+              <article
+                key={n.id}
+                className={`card ${surfaceCls} stack-sm`}
+                style={{ padding: '16px 20px' }}
+              >
               <div className="row-between">
                 <div>
                   <span className="eyebrow">{SCOPE_LABELS[n.scope] || n.scope}</span>
@@ -150,7 +165,8 @@ export function NotebookPage() {
               </div>
               <p style={{ whiteSpace: 'pre-wrap', fontSize: 14.5, lineHeight: 1.65 }}>{n.content}</p>
             </article>
-          ))
+            );
+          })
         )}
       </div>
     </div>

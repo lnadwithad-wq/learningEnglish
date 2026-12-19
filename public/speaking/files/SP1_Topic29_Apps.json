@@ -1,0 +1,1741 @@
+{
+  "topic_id": 29,
+  "topic": "Apps",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 36,
+    "matching_rounds": 3,
+    "core_sentences": 14,
+    "gap_fill_items_total": 42,
+    "pass1_total_blanks": 52,
+    "pass2_total_blanks": 113,
+    "pass3_total_blanks": 182,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 13,
+    "reconstruction_items": 14,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "structure",
+          "phrase": "the shorter list is [what I don't use]",
+          "meaning": "a dry way to say you use or do far too many things to list"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "day to day",
+          "meaning": "in ordinary daily routine; on a regular basis"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "along with [several apps]",
+          "meaning": "in addition to; together with"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "structure",
+          "phrase": "thanks to [AI and modern tech]",
+          "meaning": "because of the help or advantage provided by something"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "custom tools tailored to [your exact preferences]",
+          "meaning": "personalized tools designed specifically for what you want"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "structure",
+          "phrase": "as for [apps I've stopped using]",
+          "meaning": "a smooth transition to introduce the second part of an answer"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "spend way too much time on [something]",
+          "meaning": "devote an excessive amount of time to an activity"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "drop [an app / a habit]",
+          "meaning": "quit or stop using something completely"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "barely touch [something]",
+          "meaning": "almost never open, use, or interact with something"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "hold [my] interest",
+          "meaning": "keep someone engaged and paying attention over time"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "feed [me] really weird stuff",
+          "meaning": "push strange or unwanted algorithm-recommended content to a user"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "structure",
+          "phrase": "only [open it] when I actually have to",
+          "meaning": "use something strictly out of necessity rather than choice"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "tend to view [X] as [Y]",
+          "meaning": "generally think of or categorize something in a particular way"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "practical tools that address daily needs",
+          "meaning": "useful utilities built to solve everyday tasks"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "structure",
+          "phrase": "rather than [things I necessarily like]",
+          "meaning": "instead of; contrasting two ways of looking at something"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "clean design",
+          "meaning": "a simple, uncluttered, well-organized visual interface"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "off the top of my head",
+          "meaning": "immediately from memory without stopping to check or plan"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "drive [me] up the wall",
+          "meaning": "irritate or frustrate someone intensely"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "not remember for sure",
+          "meaning": "be uncertain about an exact memory or detail"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "pretty much anything",
+          "meaning": "almost any example without strict limits"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "count as [an app]",
+          "meaning": "qualify as or be considered part of a category"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "built-in [games]",
+          "meaning": "pre-installed as a standard part of a device from the factory"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "structure",
+          "phrase": "back when [those phones were everywhere]",
+          "meaning": "during an earlier era when a certain situation was common"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "be everywhere",
+          "meaning": "be extremely widespread and seen almost everywhere"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "learning and productivity apps",
+          "meaning": "software designed for studying, organizing, and getting work done"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be genuinely helpful for [something]",
+          "meaning": "provide real, practical value for a specific goal"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "cancel [my] subscription",
+          "meaning": "end a recurring paid membership or service"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a while ago",
+          "meaning": "some time in the past; not recently"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "structure",
+          "phrase": "not nearly as much anymore",
+          "meaning": "far less frequently now than in the past"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "on a student plan",
+          "meaning": "subscribed under a discounted pricing tier for students"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "be a steal",
+          "meaning": "be an unusually great bargain for the price"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "get [value] out of [something]",
+          "meaning": "gain real benefit or usefulness from something you use"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "structure",
+          "phrase": "not mind [paying for something]",
+          "meaning": "be completely willing to do something without annoyance"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "rely on [an app]",
+          "meaning": "depend on something regularly to get things done"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "structure",
+          "phrase": "be no different from [paying a bill]",
+          "meaning": "be essentially the same as another familiar situation"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "pick and choose",
+          "meaning": "selectively decide exactly which options you want to keep"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "Day ___ day, I'm mostly ___ social media apps like Messenger, Facebook, and TikTok, along ___ several language-learning apps.",
+          "cues": [],
+          "answers": [
+            "to",
+            "on",
+            "with"
+          ],
+          "full_sentence": "Day to day, I'm mostly on social media apps like Messenger, Facebook, and TikTok, along with several language-learning apps.",
+          "note": "Day to day | be on + apps | along with"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "Thanks ___ AI and modern tech, creating custom tools tailored ___ your exact preferences ___ that hard anymore.",
+          "cues": [],
+          "answers": [
+            "to",
+            "to",
+            "isn't"
+          ],
+          "full_sentence": "Thanks to AI and modern tech, creating custom tools tailored to your exact preferences isn't that hard anymore.",
+          "note": "Thanks to | tailored to | gerund subject takes singular 'isn't'"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "___ ___ apps I've stopped ___, I don't play mobile games anymore.",
+          "cues": [],
+          "answers": [
+            "As",
+            "for",
+            "using"
+          ],
+          "full_sentence": "As for apps I've stopped using, I don't play mobile games anymore.",
+          "note": "As for + noun | stop + V-ing (quit a habit)"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I used ___ spend way too ___ time ___ Block Blast and Sudoku, so I dropped those.",
+          "cues": [],
+          "answers": [
+            "to",
+            "much",
+            "on"
+          ],
+          "full_sentence": "I used to spend way too much time on Block Blast and Sudoku, so I dropped those.",
+          "note": "used to + base verb | much + uncountable time | spend time on"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I barely touch Instagram ___, because it doesn't hold my interest and occasionally ___ me really weird stuff, so I only open it ___ I actually have ___.",
+          "cues": [],
+          "answers": [
+            "either",
+            "feeds",
+            "when",
+            "to"
+          ],
+          "full_sentence": "I barely touch Instagram either, because it doesn't hold my interest and occasionally feeds me really weird stuff, so I only open it when I actually have to.",
+          "note": "negative + either | 3rd-person singular 'feeds' | have to"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "I tend ___ view apps ___ practical tools ___ address daily needs rather ___ things I necessarily like, though I definitely appreciate clean design and real usefulness.",
+          "cues": [],
+          "answers": [
+            "to",
+            "as",
+            "that",
+            "than"
+          ],
+          "full_sentence": "I tend to view apps as practical tools that address daily needs rather than things I necessarily like, though I definitely appreciate clean design and real usefulness.",
+          "note": "tend to + V | view X as Y | rather than"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "___ the top ___ my head, I really like NotebookLM ___ studying, and Shopee ___ shopping.",
+          "cues": [],
+          "answers": [
+            "Off",
+            "of",
+            "for",
+            "for"
+          ],
+          "full_sentence": "Off the top of my head, I really like NotebookLM for studying, and Shopee for shopping.",
+          "note": "Off the top of my head | like X for + V-ing"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "Oh, and Duolingo, even ___ it's driving me ___ ___ wall right now.",
+          "cues": [],
+          "answers": [
+            "though",
+            "up",
+            "the"
+          ],
+          "full_sentence": "Oh, and Duolingo, even though it's driving me up the wall right now.",
+          "note": "even though | drive someone up the wall"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "I don't remember ___ sure, but since pretty much anything on a phone ___ ___ an app, it was probably one ___ those built-in games on my parents' old Nokia back ___ those phones were everywhere.",
+          "cues": [],
+          "answers": [
+            "for",
+            "counts",
+            "as",
+            "of",
+            "when"
+          ],
+          "full_sentence": "I don't remember for sure, but since pretty much anything on a phone counts as an app, it was probably one of those built-in games on my parents' old Nokia back when those phones were everywhere.",
+          "note": "for sure | anything counts as | one of those + plural | back when"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "I'm studying Chinese right now, so I pay ___ a few apps ___ ___ genuinely helpful ___ that.",
+          "cues": [],
+          "answers": [
+            "for",
+            "that",
+            "are",
+            "for"
+          ],
+          "full_sentence": "I'm studying Chinese right now, so I pay for a few apps that are genuinely helpful for that.",
+          "note": "pay for | apps that are | helpful for"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I used to pay ___ Spotify too, though I canceled my subscription ___ while ago since I don't listen ___ music nearly ___ much anymore.",
+          "cues": [],
+          "answers": [
+            "for",
+            "a",
+            "to",
+            "as"
+          ],
+          "full_sentence": "I used to pay for Spotify too, though I canceled my subscription a while ago since I don't listen to music nearly as much anymore.",
+          "note": "pay for | a while ago | listen to | nearly as much"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I also pay for Gemini ___ a student plan, ___ is a steal compared ___ how much value I get ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "on",
+            "which",
+            "to",
+            "out",
+            "of"
+          ],
+          "full_sentence": "I also pay for Gemini on a student plan, which is a steal compared to how much value I get out of it.",
+          "note": "on a student plan | non-defining 'which' | compared to | get X out of Y"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "Honestly, I don't mind ___ ___ apps I actually rely ___.",
+          "cues": [],
+          "answers": [
+            "paying",
+            "for",
+            "on"
+          ],
+          "full_sentence": "Honestly, I don't mind paying for apps I actually rely on.",
+          "note": "don't mind + V-ing | pay for | rely on"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "It's no different ___ ___ your electricity bill, except you get ___ pick and choose the exact services ___ make your life easier.",
+          "cues": [],
+          "answers": [
+            "from",
+            "paying",
+            "to",
+            "that"
+          ],
+          "full_sentence": "It's no different from paying your electricity bill, except you get to pick and choose the exact services that make your life easier.",
+          "note": "no different from + V-ing | get to + base verb | services that make"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "Day ___ day, I'm ___ ___ social media apps like Messenger, Facebook, and TikTok, ___ ___ ___ language-learning apps.",
+          "cues": [
+            "prep.",
+            "chiefly",
+            "prep.",
+            "together",
+            "prep.",
+            "a few"
+          ],
+          "answers": [
+            "to",
+            "mostly",
+            "on",
+            "along",
+            "with",
+            "several"
+          ],
+          "full_sentence": "Day to day, I'm mostly on social media apps like Messenger, Facebook, and TikTok, along with several language-learning apps."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "___ ___ AI and modern tech, creating ___ tools ___ ___ your ___ ___ ___ that hard anymore.",
+          "cues": [
+            "crediting",
+            "prep.",
+            "bespoke",
+            "fitted/adapted",
+            "prep.",
+            "precise",
+            "personal tastes",
+            "neg. singular verb"
+          ],
+          "answers": [
+            "Thanks",
+            "to",
+            "custom",
+            "tailored",
+            "to",
+            "exact",
+            "preferences",
+            "isn't"
+          ],
+          "full_sentence": "Thanks to AI and modern tech, creating custom tools tailored to your exact preferences isn't that hard anymore."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "___ ___ apps I've ___ ___, I don't ___ mobile games ___.",
+          "cues": [
+            "transition word",
+            "prep.",
+            "quit",
+            "opening (V-ing)",
+            "engage in",
+            "no longer"
+          ],
+          "answers": [
+            "As",
+            "for",
+            "stopped",
+            "using",
+            "play",
+            "anymore"
+          ],
+          "full_sentence": "As for apps I've stopped using, I don't play mobile games anymore."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I ___ ___ ___ way too ___ time ___ Block Blast and Sudoku, so I ___ those.",
+          "cues": [
+            "past habit",
+            "infinitive",
+            "pass/devote",
+            "uncountable qty",
+            "prep.",
+            "quit/ditched"
+          ],
+          "answers": [
+            "used",
+            "to",
+            "spend",
+            "much",
+            "on",
+            "dropped"
+          ],
+          "full_sentence": "I used to spend way too much time on Block Blast and Sudoku, so I dropped those."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I ___ ___ Instagram ___, because it doesn't ___ my ___ and ___ ___ me really weird stuff, so I only open it ___ I actually have ___.",
+          "cues": [
+            "hardly",
+            "tap/use",
+            "neg. too",
+            "keep/maintain",
+            "curiosity",
+            "now and then",
+            "serves/pushes",
+            "conj.",
+            "infinitive"
+          ],
+          "answers": [
+            "barely",
+            "touch",
+            "either",
+            "hold",
+            "interest",
+            "occasionally",
+            "feeds",
+            "when",
+            "to"
+          ],
+          "full_sentence": "I barely touch Instagram either, because it doesn't hold my interest and occasionally feeds me really weird stuff, so I only open it when I actually have to."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "I ___ ___ ___ apps ___ ___ tools ___ ___ daily needs ___ ___ things I necessarily like, though I definitely ___ ___ design and real ___.",
+          "cues": [
+            "incline",
+            "infinitive",
+            "regard",
+            "prep.",
+            "functional",
+            "rel. pronoun",
+            "handle/solve",
+            "instead",
+            "comp. conj.",
+            "value",
+            "uncluttered",
+            "utility"
+          ],
+          "answers": [
+            "tend",
+            "to",
+            "view",
+            "as",
+            "practical",
+            "that",
+            "address",
+            "rather",
+            "than",
+            "appreciate",
+            "clean",
+            "usefulness"
+          ],
+          "full_sentence": "I tend to view apps as practical tools that address daily needs rather than things I necessarily like, though I definitely appreciate clean design and real usefulness."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "___ the ___ ___ my ___, I really like NotebookLM ___ ___, and Shopee ___ ___.",
+          "cues": [
+            "prep.",
+            "upper part",
+            "prep.",
+            "mind/skull",
+            "prep.",
+            "learning (V-ing)",
+            "prep.",
+            "buying goods (V-ing)"
+          ],
+          "answers": [
+            "Off",
+            "top",
+            "of",
+            "head",
+            "for",
+            "studying",
+            "for",
+            "shopping"
+          ],
+          "full_sentence": "Off the top of my head, I really like NotebookLM for studying, and Shopee for shopping."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "Oh, and Duolingo, ___ ___ it's ___ me ___ ___ ___ right now.",
+          "cues": [
+            "concession 1",
+            "concession 2",
+            "pushing (V-ing)",
+            "particle",
+            "article",
+            "barrier"
+          ],
+          "answers": [
+            "even",
+            "though",
+            "driving",
+            "up",
+            "the",
+            "wall"
+          ],
+          "full_sentence": "Oh, and Duolingo, even though it's driving me up the wall right now."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "I don't remember ___ ___, but since ___ much anything on a phone ___ ___ an app, it was probably one ___ those ___ games on my parents' old Nokia ___ ___ those phones were ___.",
+          "cues": [
+            "prep.",
+            "certain",
+            "almost/fairly",
+            "qualifies",
+            "prep.",
+            "prep.",
+            "pre-installed",
+            "ago/earlier",
+            "conj.",
+            "widespread"
+          ],
+          "answers": [
+            "for",
+            "sure",
+            "pretty",
+            "counts",
+            "as",
+            "of",
+            "built-in",
+            "back",
+            "when",
+            "everywhere"
+          ],
+          "full_sentence": "I don't remember for sure, but since pretty much anything on a phone counts as an app, it was probably one of those built-in games on my parents' old Nokia back when those phones were everywhere."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "I'm studying Chinese right now, so I ___ ___ a few apps ___ ___ ___ ___ ___ that.",
+          "cues": [
+            "spend money",
+            "prep.",
+            "rel. pronoun",
+            "plural verb",
+            "truly",
+            "useful",
+            "prep."
+          ],
+          "answers": [
+            "pay",
+            "for",
+            "that",
+            "are",
+            "genuinely",
+            "helpful",
+            "for"
+          ],
+          "full_sentence": "I'm studying Chinese right now, so I pay for a few apps that are genuinely helpful for that."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I used to pay ___ Spotify too, though I ___ my ___ ___ ___ ago since I don't listen ___ music ___ ___ ___ anymore.",
+          "cues": [
+            "prep.",
+            "ended",
+            "paid plan",
+            "article",
+            "stretch of time",
+            "prep.",
+            "almost",
+            "comp. conj.",
+            "uncountable qty"
+          ],
+          "answers": [
+            "for",
+            "canceled",
+            "subscription",
+            "a",
+            "while",
+            "to",
+            "nearly",
+            "as",
+            "much"
+          ],
+          "full_sentence": "I used to pay for Spotify too, though I canceled my subscription a while ago since I don't listen to music nearly as much anymore."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I also pay for Gemini ___ a ___ ___, ___ is a ___ ___ ___ how much ___ I get ___ ___ it.",
+          "cues": [
+            "prep.",
+            "academic",
+            "pricing tier",
+            "rel. pronoun",
+            "great bargain",
+            "measured against",
+            "prep.",
+            "worth/benefit",
+            "particle",
+            "prep."
+          ],
+          "answers": [
+            "on",
+            "student",
+            "plan",
+            "which",
+            "steal",
+            "compared",
+            "to",
+            "value",
+            "out",
+            "of"
+          ],
+          "full_sentence": "I also pay for Gemini on a student plan, which is a steal compared to how much value I get out of it."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "___, I don't ___ ___ ___ apps I actually ___ ___.",
+          "cues": [
+            "candidly",
+            "object to",
+            "spending (V-ing)",
+            "prep.",
+            "depend",
+            "prep."
+          ],
+          "answers": [
+            "Honestly",
+            "mind",
+            "paying",
+            "for",
+            "rely",
+            "on"
+          ],
+          "full_sentence": "Honestly, I don't mind paying for apps I actually rely on."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "It's no ___ ___ ___ your electricity bill, ___ you ___ ___ ___ and ___ the ___ services ___ make your life easier.",
+          "cues": [
+            "unlike",
+            "prep.",
+            "settling (V-ing)",
+            "only/apart from",
+            "have the chance",
+            "infinitive",
+            "select 1",
+            "select 2",
+            "specific",
+            "rel. pronoun"
+          ],
+          "answers": [
+            "different",
+            "from",
+            "paying",
+            "except",
+            "get",
+            "to",
+            "pick",
+            "choose",
+            "exact",
+            "that"
+          ],
+          "full_sentence": "It's no different from paying your electricity bill, except you get to pick and choose the exact services that make your life easier."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___ ___ ___, I'm ___ ___ ___ ___ apps like Messenger, Facebook, and TikTok, ___ ___ ___ ___ apps.",
+          "cues": [],
+          "answers": [
+            "Day",
+            "to",
+            "day",
+            "mostly",
+            "on",
+            "social",
+            "media",
+            "along",
+            "with",
+            "several",
+            "language-learning"
+          ],
+          "full_sentence": "Day to day, I'm mostly on social media apps like Messenger, Facebook, and TikTok, along with several language-learning apps."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ ___ AI and modern tech, ___ ___ ___ ___ ___ your ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Thanks",
+            "to",
+            "creating",
+            "custom",
+            "tools",
+            "tailored",
+            "to",
+            "exact",
+            "preferences",
+            "isn't",
+            "that",
+            "hard",
+            "anymore"
+          ],
+          "full_sentence": "Thanks to AI and modern tech, creating custom tools tailored to your exact preferences isn't that hard anymore."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___ ___ apps I've ___ ___, I ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "As",
+            "for",
+            "stopped",
+            "using",
+            "don't",
+            "play",
+            "mobile",
+            "games",
+            "anymore"
+          ],
+          "full_sentence": "As for apps I've stopped using, I don't play mobile games anymore."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ Block Blast and Sudoku, so I ___ ___.",
+          "cues": [],
+          "answers": [
+            "used",
+            "to",
+            "spend",
+            "way",
+            "too",
+            "much",
+            "time",
+            "on",
+            "dropped",
+            "those"
+          ],
+          "full_sentence": "I used to spend way too much time on Block Blast and Sudoku, so I dropped those."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I ___ ___ Instagram ___, because it doesn't ___ ___ ___ and ___ ___ me really ___ ___, so I ___ ___ it ___ I ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "barely",
+            "touch",
+            "either",
+            "hold",
+            "my",
+            "interest",
+            "occasionally",
+            "feeds",
+            "weird",
+            "stuff",
+            "only",
+            "open",
+            "when",
+            "actually",
+            "have",
+            "to"
+          ],
+          "full_sentence": "I barely touch Instagram either, because it doesn't hold my interest and occasionally feeds me really weird stuff, so I only open it when I actually have to."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "I ___ ___ ___ apps ___ ___ ___ ___ ___ ___ ___ ___ ___ things I ___ like, though I ___ ___ ___ ___ and ___ ___.",
+          "cues": [],
+          "answers": [
+            "tend",
+            "to",
+            "view",
+            "as",
+            "practical",
+            "tools",
+            "that",
+            "address",
+            "daily",
+            "needs",
+            "rather",
+            "than",
+            "necessarily",
+            "definitely",
+            "appreciate",
+            "clean",
+            "design",
+            "real",
+            "usefulness"
+          ],
+          "full_sentence": "I tend to view apps as practical tools that address daily needs rather than things I necessarily like, though I definitely appreciate clean design and real usefulness."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ ___ ___ ___ ___ ___, I ___ ___ NotebookLM ___ ___, and Shopee ___ ___.",
+          "cues": [],
+          "answers": [
+            "Off",
+            "the",
+            "top",
+            "of",
+            "my",
+            "head",
+            "really",
+            "like",
+            "for",
+            "studying",
+            "for",
+            "shopping"
+          ],
+          "full_sentence": "Off the top of my head, I really like NotebookLM for studying, and Shopee for shopping."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "Oh, and Duolingo, ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "even",
+            "though",
+            "it's",
+            "driving",
+            "me",
+            "up",
+            "the",
+            "wall",
+            "right",
+            "now"
+          ],
+          "full_sentence": "Oh, and Duolingo, even though it's driving me up the wall right now."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "I don't ___ ___ ___, but ___ ___ ___ anything on a phone ___ ___ an app, it was probably ___ ___ those ___ ___ on my parents' old Nokia ___ ___ those phones ___ ___.",
+          "cues": [],
+          "answers": [
+            "remember",
+            "for",
+            "sure",
+            "since",
+            "pretty",
+            "much",
+            "counts",
+            "as",
+            "one",
+            "of",
+            "built-in",
+            "games",
+            "back",
+            "when",
+            "were",
+            "everywhere"
+          ],
+          "full_sentence": "I don't remember for sure, but since pretty much anything on a phone counts as an app, it was probably one of those built-in games on my parents' old Nokia back when those phones were everywhere."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "I'm ___ Chinese right now, so I ___ ___ ___ ___ apps ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "studying",
+            "pay",
+            "for",
+            "a",
+            "few",
+            "that",
+            "are",
+            "genuinely",
+            "helpful",
+            "for",
+            "that"
+          ],
+          "full_sentence": "I'm studying Chinese right now, so I pay for a few apps that are genuinely helpful for that."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I ___ ___ ___ ___ Spotify too, though I ___ my ___ ___ ___ ___ since I don't ___ ___ music ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "used",
+            "to",
+            "pay",
+            "for",
+            "canceled",
+            "subscription",
+            "a",
+            "while",
+            "ago",
+            "listen",
+            "to",
+            "nearly",
+            "as",
+            "much",
+            "anymore"
+          ],
+          "full_sentence": "I used to pay for Spotify too, though I canceled my subscription a while ago since I don't listen to music nearly as much anymore."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "I also ___ ___ Gemini ___ ___ ___ ___, ___ is ___ ___ ___ ___ ___ ___ ___ I ___ ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "pay",
+            "for",
+            "on",
+            "a",
+            "student",
+            "plan",
+            "which",
+            "a",
+            "steal",
+            "compared",
+            "to",
+            "how",
+            "much",
+            "value",
+            "get",
+            "out",
+            "of"
+          ],
+          "full_sentence": "I also pay for Gemini on a student plan, which is a steal compared to how much value I get out of it."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "___, I ___ ___ ___ ___ apps I ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Honestly",
+            "don't",
+            "mind",
+            "paying",
+            "for",
+            "actually",
+            "rely",
+            "on"
+          ],
+          "full_sentence": "Honestly, I don't mind paying for apps I actually rely on."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "It's ___ ___ ___ ___ your electricity bill, ___ you ___ ___ ___ ___ ___ the ___ ___ ___ ___ your life ___.",
+          "cues": [],
+          "answers": [
+            "no",
+            "different",
+            "from",
+            "paying",
+            "except",
+            "get",
+            "to",
+            "pick",
+            "and",
+            "choose",
+            "exact",
+            "services",
+            "that",
+            "make",
+            "easier"
+          ],
+          "full_sentence": "It's no different from paying your electricity bill, except you get to pick and choose the exact services that make your life easier."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "tailored to [your exact preferences]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cooking at home",
+              "prompt": "Say cooking at home lets you make meals matched to your own taste.",
+              "answer": "What I like about cooking at home is that you can make every dish tailored to your exact preferences."
+            },
+            {
+              "label": "B",
+              "context": "Solo travel",
+              "prompt": "Say traveling solo lets you build an itinerary around what you want.",
+              "answer": "Traveling solo is great because the whole itinerary is tailored to your exact preferences."
+            },
+            {
+              "label": "C",
+              "context": "A workout plan",
+              "prompt": "Say a customized gym routine beats generic online plans.",
+              "answer": "A workout schedule tailored to your exact preferences is way easier to stick with than a generic template."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "barely touch [noun] because it doesn't hold my interest",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Traditional TV",
+              "prompt": "Say you almost never turn on cable TV because it bores you.",
+              "answer": "I barely touch regular cable TV anymore because it just doesn't hold my interest."
+            },
+            {
+              "label": "B",
+              "context": "A gaming console",
+              "prompt": "Say you rarely use your console because modern releases don't hook you.",
+              "answer": "I barely touch my old console these days because most new releases don't hold my interest."
+            },
+            {
+              "label": "C",
+              "context": "Short-form news clips",
+              "prompt": "Say you rarely watch sensational news reels because they feel shallow.",
+              "answer": "I barely touch clickbait news reels because that kind of surface-level coverage doesn't hold my interest."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "tend to view [X] as [Y] rather than [Z]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Clothing",
+              "prompt": "Say you see clothes as everyday comfort rather than status symbols.",
+              "answer": "I tend to view clothes as everyday comfort rather than status symbols, though I still care about fit."
+            },
+            {
+              "label": "B",
+              "context": "Exercise",
+              "prompt": "Say you see working out as basic maintenance rather than a hobby.",
+              "answer": "I tend to view exercise as basic mental and physical maintenance rather than a fun hobby."
+            },
+            {
+              "label": "C",
+              "context": "Coffee",
+              "prompt": "Say you see morning coffee as a small daily ritual rather than just caffeine.",
+              "answer": "I tend to view my morning coffee as a quiet ritual rather than just a way to wake up."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "off the top of my head, I really like [X] for [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Neighborhood spots",
+              "prompt": "Name two cafes quickly from memory for reading and catching up with friends.",
+              "answer": "Off the top of my head, I really like that quiet corner cafe for reading, and the rooftop spot downtown for catching up with friends."
+            },
+            {
+              "label": "B",
+              "context": "YouTube channels",
+              "prompt": "Name a channel quickly from memory for cooking tutorials.",
+              "answer": "Off the top of my head, I really like a couple of Japanese home-cooking channels for learning quick weeknight meals."
+            },
+            {
+              "label": "C",
+              "context": "Podcasts",
+              "prompt": "Name a podcast genre quickly from memory for long walks.",
+              "answer": "Off the top of my head, I really like history and science podcasts for walking around the city."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "even though it's driving me up the wall right now",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning Chinese tones",
+              "prompt": "Say you enjoy studying Chinese even though tones are frustrating you lately.",
+              "answer": "I'm really enjoying Chinese overall, even though one stubborn grammar point is driving me up the wall right now."
+            },
+            {
+              "label": "B",
+              "context": "A home renovation next door",
+              "prompt": "Say you love your apartment even though nearby construction is annoying you.",
+              "answer": "I still love my apartment, even though the construction noise downstairs is driving me up the wall right now."
+            },
+            {
+              "label": "C",
+              "context": "Debugging a script",
+              "prompt": "Say you enjoy coding small projects even though one bug is irritating you.",
+              "answer": "I love building little tools on my own, even though one tiny layout bug is driving me up the wall right now."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "count as [noun] + back when [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Old MP3 players",
+              "prompt": "Say if an MP3 player counts as a gadget, that was your first one back when everyone carried them.",
+              "answer": "If an MP3 player counts as a personal gadget, that was definitely my first one back when everyone carried them to school."
+            },
+            {
+              "label": "B",
+              "context": "DVD rental shops",
+              "prompt": "Say going to DVD shops felt like a weekend outing back when streaming didn't exist.",
+              "answer": "Browsing a DVD rental shop practically counted as a Friday night outing back when streaming platforms didn't exist."
+            },
+            {
+              "label": "C",
+              "context": "Internet cafes",
+              "prompt": "Say internet cafes counted as hangouts back when home Wi-Fi was rare.",
+              "answer": "Neighborhood internet cafes used to count as social hangouts back when fast home Wi-Fi wasn't everywhere."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "canceled my [noun] a while ago since I don't [verb] nearly as much anymore",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A streaming service",
+              "prompt": "Say you canceled Netflix because you barely watch TV shows anymore.",
+              "answer": "I canceled my Netflix subscription a while ago since I don't watch TV series nearly as much anymore."
+            },
+            {
+              "label": "B",
+              "context": "A gym membership",
+              "prompt": "Say you canceled your gym pass because you mostly work out at home now.",
+              "answer": "I canceled my gym membership a while ago since I don't go in person nearly as much anymore."
+            },
+            {
+              "label": "C",
+              "context": "A magazine subscription",
+              "prompt": "Say you ended a print magazine subscription because you read articles online now.",
+              "answer": "I canceled my print magazine subscription a while ago since I don't flip through paper issues nearly as much anymore."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "be a steal compared to how much value I get out of it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A library card",
+              "prompt": "Say an annual library membership is an incredible bargain for how much you read.",
+              "answer": "My annual library card is a steal compared to how much value I get out of it every single month."
+            },
+            {
+              "label": "B",
+              "context": "A good desk chair",
+              "prompt": "Say a solid ergonomic chair felt cheap once you realized how many hours you sit in it.",
+              "answer": "Buying a decent chair on sale was a steal compared to how much value I get out of it every workday."
+            },
+            {
+              "label": "C",
+              "context": "A transit pass",
+              "prompt": "Say a monthly metro pass is a bargain for how often you ride.",
+              "answer": "The monthly transit pass is a steal compared to how much value I get out of it commuting across town."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "don't mind [V-ing] for [noun] I actually rely on",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Quality kitchen knives",
+              "prompt": "Say you don't mind spending more on cookware you use every day.",
+              "answer": "Honestly, I don't mind spending a bit more on a good chef's knife and pan that I actually rely on every day."
+            },
+            {
+              "label": "B",
+              "context": "Cloud storage",
+              "prompt": "Say you don't mind paying for cloud backups you depend on.",
+              "answer": "I don't mind paying a small monthly fee for cloud backup that I actually rely on to keep my files safe."
+            },
+            {
+              "label": "C",
+              "context": "Comfortable walking shoes",
+              "prompt": "Say you don't mind paying full price for sneakers you walk in daily.",
+              "answer": "I don't mind paying full price for supportive walking shoes that I actually rely on all week."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "be no different from [V-ing], except you get to pick and choose [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Online courses vs. college",
+              "prompt": "Compare self-study courses to tuition, except you choose the exact topics.",
+              "answer": "Paying for online courses is no different from paying tuition, except you get to pick and choose the exact subjects you care about."
+            },
+            {
+              "label": "B",
+              "context": "Streaming vs. cable TV",
+              "prompt": "Compare streaming plans to cable bills, except you choose what to keep.",
+              "answer": "Paying for a couple of streaming apps is no different from paying a cable bill, except you get to pick and choose the exact channels you watch."
+            },
+            {
+              "label": "C",
+              "context": "Meal-prep groceries vs. dining out",
+              "prompt": "Compare buying quality ingredients to restaurant bills, except you control the menu.",
+              "answer": "Spending on good groceries is no different from paying a restaurant tab, except you get to pick and choose the exact ingredients that go into your food."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Creating custom tools tailoring for your exact preferences aren't that hard anymore.",
+          "corrected": "Creating custom tools tailored to your exact preferences isn't that hard anymore.",
+          "focus": "passive participle 'tailored to'; gerund subject 'Creating...' takes singular 'isn't'"
+        },
+        {
+          "id": "e2",
+          "flawed": "I used to spending way too many time on mobile games, so I dropped them.",
+          "corrected": "I used to spend way too much time on mobile games, so I dropped them.",
+          "focus": "used to + base verb (past habit); 'much' with uncountable 'time'"
+        },
+        {
+          "id": "e3",
+          "flawed": "I barely touch Instagram either, because it doesn't holds my interest and occasionally feed me really weird stuff.",
+          "corrected": "I barely touch Instagram either, because it doesn't hold my interest and occasionally feeds me really weird stuff.",
+          "focus": "doesn't + base verb 'hold'; 3rd-person singular 'feeds' parallel with 'doesn't hold'"
+        },
+        {
+          "id": "e4",
+          "flawed": "I tend to viewing apps like practical tools that addressing daily needs.",
+          "corrected": "I tend to view apps as practical tools that address daily needs.",
+          "focus": "tend to + base verb; view X as Y; finite verb 'address' in relative clause"
+        },
+        {
+          "id": "e5",
+          "flawed": "Off the top in my head, I really like NotebookLM to studying and Shopee for shop.",
+          "corrected": "Off the top of my head, I really like NotebookLM for studying and Shopee for shopping.",
+          "focus": "fixed idiom 'off the top of my head'; 'for + V-ing' for purpose"
+        },
+        {
+          "id": "e6",
+          "flawed": "I still use Duolingo, even though it driving me on the wall right now.",
+          "corrected": "I still use Duolingo, even though it's driving me up the wall right now.",
+          "focus": "missing auxiliary 'is' before 'driving'; idiom 'drive someone up the wall'"
+        },
+        {
+          "id": "e7",
+          "flawed": "Since pretty much anything on a phone count as an app, it was probably one of those built-in game.",
+          "corrected": "Since pretty much anything on a phone counts as an app, it was probably one of those built-in games.",
+          "focus": "'anything' takes singular 'counts'; 'one of those' requires plural 'games'"
+        },
+        {
+          "id": "e8",
+          "flawed": "It was on my parent old Nokia back when those phone was everywhere.",
+          "corrected": "It was on my parents' old Nokia back when those phones were everywhere.",
+          "focus": "possessive plural 'parents''; plural subject 'those phones' takes 'were'"
+        },
+        {
+          "id": "e9",
+          "flawed": "I canceled my subscription a while ago since I don't listen music nearly as much anymore.",
+          "corrected": "I canceled my subscription a while ago since I don't listen to music nearly as much anymore.",
+          "focus": "intransitive 'listen' requires 'to' before its object"
+        },
+        {
+          "id": "e10",
+          "flawed": "I pay for Gemini on a student plan, that is a steal compared to how many value I get out of it.",
+          "corrected": "I pay for Gemini on a student plan, which is a steal compared to how much value I get out of it.",
+          "focus": "non-defining clause requires 'which' (not 'that'); 'how much' with uncountable 'value'"
+        },
+        {
+          "id": "e11",
+          "flawed": "Honestly, I don't mind to pay for apps I actually rely.",
+          "corrected": "Honestly, I don't mind paying for apps I actually rely on.",
+          "focus": "don't mind + V-ing; 'rely on' needs trailing preposition 'on'"
+        },
+        {
+          "id": "e12",
+          "flawed": "It's no different from pay your electricity bill, except you get to picking and choosing the exact services.",
+          "corrected": "It's no different from paying your electricity bill, except you get to pick and choose the exact services.",
+          "focus": "preposition 'from' + V-ing; 'get to' + base verbs 'pick and choose'"
+        },
+        {
+          "id": "e13",
+          "flawed": "As for apps I've stopped to use, I don't play mobile games no more.",
+          "corrected": "As for apps I've stopped using, I don't play mobile games anymore.",
+          "focus": "stop + V-ing (quit a habit); avoid double negative 'don't ... no more'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "Day to day",
+            "mostly on",
+            "social media apps",
+            "along with",
+            "language-learning apps"
+          ],
+          "answer": "Day to day, I'm mostly on social media apps like Messenger, Facebook, and TikTok, along with several language-learning apps."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "Thanks to AI",
+            "creating custom tools",
+            "tailored to",
+            "exact preferences",
+            "isn't that hard anymore"
+          ],
+          "answer": "Thanks to AI and modern tech, creating custom tools tailored to your exact preferences isn't that hard anymore."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "As for",
+            "stopped using",
+            "mobile games anymore"
+          ],
+          "answer": "As for apps I've stopped using, I don't play mobile games anymore."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "used to spend",
+            "way too much time on",
+            "dropped those"
+          ],
+          "answer": "I used to spend way too much time on Block Blast and Sudoku, so I dropped those."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "barely touch",
+            "doesn't hold my interest",
+            "occasionally feeds me",
+            "only open it when I actually have to"
+          ],
+          "answer": "I barely touch Instagram either, because it doesn't hold my interest and occasionally feeds me really weird stuff, so I only open it when I actually have to."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "tend to view apps as",
+            "practical tools that address daily needs",
+            "rather than",
+            "appreciate clean design and real usefulness"
+          ],
+          "answer": "I tend to view apps as practical tools that address daily needs rather than things I necessarily like, though I definitely appreciate clean design and real usefulness."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "Off the top of my head",
+            "NotebookLM for studying",
+            "Shopee for shopping"
+          ],
+          "answer": "Off the top of my head, I really like NotebookLM for studying, and Shopee for shopping."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "Duolingo",
+            "even though",
+            "driving me up the wall",
+            "right now"
+          ],
+          "answer": "Oh, and Duolingo, even though it's driving me up the wall right now."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "don't remember for sure",
+            "pretty much anything counts as an app",
+            "built-in games",
+            "parents' old Nokia",
+            "back when those phones were everywhere"
+          ],
+          "answer": "I don't remember for sure, but since pretty much anything on a phone counts as an app, it was probably one of those built-in games on my parents' old Nokia back when those phones were everywhere."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "studying Chinese right now",
+            "pay for a few apps",
+            "genuinely helpful for that"
+          ],
+          "answer": "I'm studying Chinese right now, so I pay for a few apps that are genuinely helpful for that."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "used to pay for Spotify",
+            "canceled my subscription a while ago",
+            "don't listen to music nearly as much anymore"
+          ],
+          "answer": "I used to pay for Spotify too, though I canceled my subscription a while ago since I don't listen to music nearly as much anymore."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "Gemini on a student plan",
+            "which is a steal",
+            "compared to",
+            "how much value I get out of it"
+          ],
+          "answer": "I also pay for Gemini on a student plan, which is a steal compared to how much value I get out of it."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "Honestly",
+            "don't mind paying for",
+            "actually rely on"
+          ],
+          "answer": "Honestly, I don't mind paying for apps I actually rely on."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "no different from paying your electricity bill",
+            "except you get to",
+            "pick and choose",
+            "exact services that make your life easier"
+          ],
+          "answer": "It's no different from paying your electricity bill, except you get to pick and choose the exact services that make your life easier."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "What apps do you still use, and which ones don't you use anymore?",
+          "target_phrases": [
+            "the shorter list is what apps I don't use",
+            "day to day",
+            "along with several language-learning apps",
+            "custom tools tailored to your exact preferences",
+            "as for apps I've stopped using",
+            "spend way too much time on",
+            "barely touch",
+            "doesn't hold my interest",
+            "only open it when I actually have to"
+          ],
+          "model_answer": "Honestly, the shorter list is what apps I don't use. Day to day, I'm mostly on social media apps like Messenger, Facebook, and TikTok, along with several language-learning apps. I've even started building my own little study apps, because thanks to AI and modern tech, creating custom tools tailored to your exact preferences isn't that hard anymore, and I love using them because I built them for myself. As for apps I've stopped using, I don't play mobile games anymore. I used to spend way too much time on Block Blast and Sudoku, so I dropped those. I barely touch Instagram either, because it doesn't hold my interest and occasionally feeds me really weird stuff, so I only open it when I actually have to.",
+          "short_version_20_25s": "Honestly, I use tons, mostly Messenger, Facebook, TikTok, and language apps, plus a few custom study apps I built myself using AI. As for ones I dropped, I quit mobile games like Block Blast and Sudoku, and I barely open Instagram anymore because it just doesn't hold my interest.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "What kinds of apps do you like?",
+          "target_phrases": [
+            "tend to view apps as practical tools",
+            "address daily needs",
+            "rather than things I necessarily like",
+            "clean design and real usefulness",
+            "off the top of my head",
+            "driving me up the wall right now"
+          ],
+          "model_answer": "I tend to view apps as practical tools that address daily needs rather than things I necessarily \"like,\" though I definitely appreciate clean design and real usefulness. Off the top of my head, I really like NotebookLM for studying, and Shopee for shopping. I also use a few Chinese apps like RedNote, Weibo, and CapCut. Oh, and Duolingo, even though it's driving me up the wall right now.",
+          "short_version_20_25s": "I mostly see apps as practical tools, though I appreciate clean design that genuinely makes life easier. Off the top of my head, I like NotebookLM for studying, Shopee for shopping, and Chinese apps like RedNote and CapCut. Oh, and Duolingo, even though it's driving me up the wall right now.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "What was the first app you used?",
+          "target_phrases": [
+            "don't remember for sure",
+            "pretty much anything counts as an app",
+            "built-in games",
+            "back when those phones were everywhere"
+          ],
+          "model_answer": "I don't remember for sure, but since pretty much anything on a phone counts as an app, it was probably one of those built-in games on my parents' old Nokia back when those phones were everywhere. I remember playing *Snake* and that classic ball game on it, so that was definitely my first app.",
+          "short_version_20_25s": "I don't remember for sure, but if built-in phone games count as apps, it was definitely *Snake* or that classic ball game on my parents' old Nokia back when those phones were everywhere.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "What kinds of apps do you spend money on?",
+          "target_phrases": [
+            "learning and productivity apps",
+            "genuinely helpful for that",
+            "canceled my subscription a while ago",
+            "not nearly as much anymore",
+            "on a student plan",
+            "a steal compared to how much value I get out of it",
+            "don't mind paying for apps I actually rely on",
+            "no different from paying your electricity bill",
+            "pick and choose the exact services"
+          ],
+          "model_answer": "Mostly learning and productivity apps. I'm studying Chinese right now, so I pay for a few apps that are genuinely helpful for that. I used to pay for Spotify too, though I canceled my subscription a while ago since I don't listen to music nearly as much anymore. I also pay for Gemini on a student plan, which is a steal compared to how much value I get out of it. Honestly, I don't mind paying for apps I actually rely on. It's no different from paying your electricity bill, except you get to pick and choose the exact services that make your life easier.",
+          "short_version_20_25s": "Mostly learning apps, especially for studying Chinese, plus a student plan for Gemini since it's a steal for how much value I get out of it. I used to pay for Spotify, though I canceled that. Honestly, I don't mind paying for useful apps, it's just like paying for any other service you rely on.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

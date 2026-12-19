@@ -1,0 +1,1579 @@
+{
+  "topic_id": 20,
+  "topic": "Recycling & the Environment",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 36,
+    "matching_rounds": 3,
+    "core_sentences": 13,
+    "gap_fill_items_total": 39,
+    "pass1_total_blanks": 47,
+    "pass2_total_blanks": 81,
+    "pass3_total_blanks": 123,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 13,
+    "reconstruction_items": 13,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "structure",
+          "phrase": "to be honest",
+          "meaning": "used to introduce a candid or slightly unflattering admission"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "environmentally responsible",
+          "meaning": "acting in a way that minimizes harm to the natural world"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "over the past few years",
+          "meaning": "during the last several years leading up to the present"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "structure",
+          "phrase": "more [plastic] than I should",
+          "meaning": "a larger amount of something than is wise or ideal"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "free time or mental bandwidth",
+          "meaning": "available hours and cognitive energy needed to handle something"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "structure",
+          "phrase": "that said",
+          "meaning": "however; used to introduce a balancing point after an admission"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "keep [my trash] down",
+          "meaning": "limit or restrict the amount of something you produce"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "cut down on [waste]",
+          "meaning": "reduce the quantity or frequency of something"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "reuse [grocery bags] as [trash bags]",
+          "meaning": "use an existing item again for a different practical purpose"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "make a point of [recycling more]",
+          "meaning": "deliberately make sure to do something you consider important"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "structure",
+          "phrase": "once life slows down a bit",
+          "meaning": "as soon as daily routines become less hectic"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "get better about [it]",
+          "meaning": "gradually improve one's habits or consistency in an area"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "go through a phase",
+          "meaning": "experience a temporary period of intense interest or behavior"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be completely obsessed with [something]",
+          "meaning": "be intensely focused on or enthusiastic about something"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "zero-waste lifestyle",
+          "meaning": "a way of living aimed at generating as little trash as possible"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "turn [plastic bottles] into [crafts]",
+          "meaning": "transform one object or material into something new"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "decorative little crafts",
+          "meaning": "small handmade items meant to look nice around a room"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "DIY pots for plants",
+          "meaning": "do-it-yourself containers made at home to hold greenery"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "a ton of [free time]",
+          "meaning": "a very large amount of something (informal)"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "short on time",
+          "meaning": "having very little spare time available"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "make a habit of [it]",
+          "meaning": "turn an action into a regular, automatic routine"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "structure",
+          "phrase": "at the same time",
+          "meaning": "simultaneously; used to introduce a second, balancing view"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "structure",
+          "phrase": "avoid needing to [recycle]",
+          "meaning": "prevent a situation where a certain action becomes necessary"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "in the first place",
+          "meaning": "from the very beginning; before an issue even arises"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "reduce [my waste] overall",
+          "meaning": "lower the total amount of something across the board"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "to begin with",
+          "meaning": "initially; from the very start"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "structure",
+          "phrase": "if I were to [get back into it]",
+          "meaning": "a hypothetical conditional imagining a possible future choice"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "get back into [something]",
+          "meaning": "resume an activity or habit you used to do"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "hold onto [sturdier plastics]",
+          "meaning": "keep something rather than throwing it away"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "repurpose [them] into [storage boxes]",
+          "meaning": "adapt an existing object for a new practical use"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "not particularly crafty",
+          "meaning": "not especially skilled at or drawn to making handmade things"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "look up [ideas] online",
+          "meaning": "search the internet for information or inspiration"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "make [flowers] out of [plastic]",
+          "meaning": "craft or construct an item using a specific material"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "just not practical",
+          "meaning": "not realistic or genuinely useful in everyday life"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "look kind of tacky",
+          "meaning": "appear slightly cheap, tasteless, or overly gaudy"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "the better solution",
+          "meaning": "the smarter, more effective way to address a problem"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I ___ been particularly environmentally responsible ___ ___ past few years.",
+          "cues": [],
+          "answers": [
+            "haven't",
+            "over",
+            "the"
+          ],
+          "full_sentence": "I haven't been particularly environmentally responsible over the past few years.",
+          "note": "present perfect negative | over the past few years"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "I use more plastic ___ I should, and I just don't feel ___ I have the free time or mental bandwidth ___ sort and recycle properly.",
+          "cues": [],
+          "answers": [
+            "than",
+            "like",
+            "to"
+          ],
+          "full_sentence": "I use more plastic than I should, and I just don't feel like I have the free time or mental bandwidth to sort and recycle properly.",
+          "note": "more X than I should | feel like + clause | bandwidth to + base verb"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "That ___, I do try to keep my trash ___, like ___ grocery bags ___ trash bags.",
+          "cues": [],
+          "answers": [
+            "said",
+            "down",
+            "reusing",
+            "as"
+          ],
+          "full_sentence": "That said, I do try to keep my trash down, like reusing grocery bags as trash bags.",
+          "note": "That said | keep X down | like + V-ing | reuse X as Y"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I'll definitely make a point ___ ___ more ___ life slows ___ a bit.",
+          "cues": [],
+          "answers": [
+            "of",
+            "recycling",
+            "once",
+            "down"
+          ],
+          "full_sentence": "I'll definitely make a point of recycling more once life slows down a bit.",
+          "note": "make a point of + V-ing | once + present simple | slow down"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I went ___ a phase ___ I was completely obsessed ___ recycling and the whole zero-waste lifestyle.",
+          "cues": [],
+          "answers": [
+            "through",
+            "where",
+            "with"
+          ],
+          "full_sentence": "I went through a phase where I was completely obsessed with recycling and the whole zero-waste lifestyle.",
+          "note": "go through a phase | phase where | obsessed with"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "I used ___ turn plastic bottles and bags ___ decorative little crafts and DIY pots ___ plants.",
+          "cues": [],
+          "answers": [
+            "to",
+            "into",
+            "for"
+          ],
+          "full_sentence": "I used to turn plastic bottles and bags into decorative little crafts and DIY pots for plants.",
+          "note": "used to + base verb | turn X into Y | pots for plants"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Definitely, even ___ I probably won't have ___ ton ___ free time ___ it.",
+          "cues": [],
+          "answers": [
+            "though",
+            "a",
+            "of",
+            "for"
+          ],
+          "full_sentence": "Definitely, even though I probably won't have a ton of free time for it.",
+          "note": "even though | a ton of | time for it"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I'll make a point of recycling more, sure, though ___ the same time, I'd rather avoid ___ to recycle ___ the first place ___ simply reducing my waste overall.",
+          "cues": [],
+          "answers": [
+            "at",
+            "needing",
+            "in",
+            "by"
+          ],
+          "full_sentence": "I'll make a point of recycling more, sure, though at the same time, I'd rather avoid needing to recycle in the first place by simply reducing my waste overall.",
+          "note": "at the same time | avoid + V-ing | in the first place | by + V-ing"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "I don't really recycle much right now, but if I ___ ___ get back ___ it, I'd probably hold ___ sturdier plastics and repurpose them ___ storage boxes.",
+          "cues": [],
+          "answers": [
+            "were",
+            "to",
+            "into",
+            "onto",
+            "into"
+          ],
+          "full_sentence": "I don't really recycle much right now, but if I were to get back into it, I'd probably hold onto sturdier plastics and repurpose them into storage boxes.",
+          "note": "if I were to + base verb | get back into | hold onto | repurpose X into Y"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "I'm ___ particularly crafty, ___, so I'd probably look ___ ideas online.",
+          "cues": [],
+          "answers": [
+            "not",
+            "though",
+            "up"
+          ],
+          "full_sentence": "I'm not particularly crafty, though, so I'd probably look up ideas online.",
+          "note": "not particularly + adj | trailing 'though' | look up"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I've seen tutorials ___ ___ flowers ___ ___ plastic and things like that, and to be honest, it's just not practical.",
+          "cues": [],
+          "answers": [
+            "for",
+            "making",
+            "out",
+            "of"
+          ],
+          "full_sentence": "I've seen tutorials for making flowers out of plastic and things like that, and to be honest, it's just not practical.",
+          "note": "tutorials for + V-ing | make X out of Y"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "It might look cute when you're a kid, but ___ ___ adult it starts ___ kind ___ tacky.",
+          "cues": [],
+          "answers": [
+            "as",
+            "an",
+            "looking",
+            "of"
+          ],
+          "full_sentence": "It might look cute when you're a kid, but as an adult it starts looking kind of tacky.",
+          "note": "as an adult | start + V-ing | kind of + adj"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "So really, ___ waste ___ ___ better solution.",
+          "cues": [],
+          "answers": [
+            "reducing",
+            "is",
+            "the"
+          ],
+          "full_sentence": "So really, reducing waste is the better solution.",
+          "note": "gerund subject 'reducing waste' + singular 'is' | the better solution"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I ___ been ___ ___ ___ ___ ___ past few years.",
+          "cues": [
+            "aux. neg.",
+            "especially",
+            "eco-adv.",
+            "conscientious",
+            "prep.",
+            "article"
+          ],
+          "answers": [
+            "haven't",
+            "particularly",
+            "environmentally",
+            "responsible",
+            "over",
+            "the"
+          ],
+          "full_sentence": "I haven't been particularly environmentally responsible over the past few years."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "I use more plastic ___ I should, and I just don't feel ___ I have the free time or mental ___ ___ ___ and recycle ___.",
+          "cues": [
+            "conj.",
+            "prep.",
+            "capacity",
+            "infinitive",
+            "separate",
+            "correctly"
+          ],
+          "answers": [
+            "than",
+            "like",
+            "bandwidth",
+            "to",
+            "sort",
+            "properly"
+          ],
+          "full_sentence": "I use more plastic than I should, and I just don't feel like I have the free time or mental bandwidth to sort and recycle properly."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "That ___, I do try to ___ my ___ ___, like ___ grocery bags ___ trash bags.",
+          "cues": [
+            "past part.",
+            "limit/hold",
+            "garbage",
+            "particle",
+            "giving a second life (V-ing)",
+            "prep."
+          ],
+          "answers": [
+            "said",
+            "keep",
+            "trash",
+            "down",
+            "reusing",
+            "as"
+          ],
+          "full_sentence": "That said, I do try to keep my trash down, like reusing grocery bags as trash bags."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I'll definitely make a ___ ___ ___ more ___ life ___ ___ a bit.",
+          "cues": [
+            "deliberate effort",
+            "prep.",
+            "sorting waste (V-ing)",
+            "conj.",
+            "eases/calms",
+            "particle"
+          ],
+          "answers": [
+            "point",
+            "of",
+            "recycling",
+            "once",
+            "slows",
+            "down"
+          ],
+          "full_sentence": "I'll definitely make a point of recycling more once life slows down a bit."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I went ___ a ___ ___ I was completely ___ ___ recycling and the whole ___ ___.",
+          "cues": [
+            "prep.",
+            "stage",
+            "rel. adv.",
+            "fixated",
+            "prep.",
+            "no-trash",
+            "way of living"
+          ],
+          "answers": [
+            "through",
+            "phase",
+            "where",
+            "obsessed",
+            "with",
+            "zero-waste",
+            "lifestyle"
+          ],
+          "full_sentence": "I went through a phase where I was completely obsessed with recycling and the whole zero-waste lifestyle."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "I used ___ ___ plastic bottles and bags ___ ___ little ___ and DIY pots ___ plants.",
+          "cues": [
+            "infinitive",
+            "transform",
+            "prep.",
+            "ornamental",
+            "handmade items",
+            "prep."
+          ],
+          "answers": [
+            "to",
+            "turn",
+            "into",
+            "decorative",
+            "crafts",
+            "for"
+          ],
+          "full_sentence": "I used to turn plastic bottles and bags into decorative little crafts and DIY pots for plants."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "Definitely, even ___ I probably won't have ___ ___ ___ ___ time ___ it.",
+          "cues": [
+            "conj.",
+            "article",
+            "huge load",
+            "prep.",
+            "spare",
+            "prep."
+          ],
+          "answers": [
+            "though",
+            "a",
+            "ton",
+            "of",
+            "free",
+            "for"
+          ],
+          "full_sentence": "Definitely, even though I probably won't have a ton of free time for it."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I'll make a point of recycling more, sure, though ___ the same time, I'd rather ___ ___ to recycle ___ the first place ___ simply ___ my waste ___.",
+          "cues": [
+            "prep.",
+            "steer clear of",
+            "having to (V-ing)",
+            "prep.",
+            "prep.",
+            "cutting down (V-ing)",
+            "in total"
+          ],
+          "answers": [
+            "at",
+            "avoid",
+            "needing",
+            "in",
+            "by",
+            "reducing",
+            "overall"
+          ],
+          "full_sentence": "I'll make a point of recycling more, sure, though at the same time, I'd rather avoid needing to recycle in the first place by simply reducing my waste overall."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "I don't really recycle much right now, but if I ___ ___ get back ___ it, I'd probably ___ ___ ___ plastics and ___ them ___ ___ boxes.",
+          "cues": [
+            "subjunctive",
+            "infinitive",
+            "prep.",
+            "keep/save",
+            "prep.",
+            "tougher",
+            "adapt/convert",
+            "prep.",
+            "holding/keeping"
+          ],
+          "answers": [
+            "were",
+            "to",
+            "into",
+            "hold",
+            "onto",
+            "sturdier",
+            "repurpose",
+            "into",
+            "storage"
+          ],
+          "full_sentence": "I don't really recycle much right now, but if I were to get back into it, I'd probably hold onto sturdier plastics and repurpose them into storage boxes."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "I'm ___ ___ ___, ___, so I'd probably ___ ___ ideas online.",
+          "cues": [
+            "negation",
+            "especially",
+            "handy/artsy",
+            "contrast adv.",
+            "search",
+            "particle"
+          ],
+          "answers": [
+            "not",
+            "particularly",
+            "crafty",
+            "though",
+            "look",
+            "up"
+          ],
+          "full_sentence": "I'm not particularly crafty, though, so I'd probably look up ideas online."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I've seen ___ ___ ___ flowers ___ ___ plastic and things like that, and to be honest, it's just not ___.",
+          "cues": [
+            "how-to guides",
+            "prep.",
+            "crafting (V-ing)",
+            "particle",
+            "prep.",
+            "useful/realistic"
+          ],
+          "answers": [
+            "tutorials",
+            "for",
+            "making",
+            "out",
+            "of",
+            "practical"
+          ],
+          "full_sentence": "I've seen tutorials for making flowers out of plastic and things like that, and to be honest, it's just not practical."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "It might look cute when you're a kid, but ___ ___ adult it starts ___ kind ___ ___.",
+          "cues": [
+            "prep.",
+            "article",
+            "appearing (V-ing)",
+            "prep.",
+            "cheap/gaudy"
+          ],
+          "answers": [
+            "as",
+            "an",
+            "looking",
+            "of",
+            "tacky"
+          ],
+          "full_sentence": "It might look cute when you're a kid, but as an adult it starts looking kind of tacky."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "So really, ___ ___ ___ ___ ___ solution.",
+          "cues": [
+            "cutting (V-ing)",
+            "garbage",
+            "verb",
+            "article",
+            "smarter"
+          ],
+          "answers": [
+            "reducing",
+            "waste",
+            "is",
+            "the",
+            "better"
+          ],
+          "full_sentence": "So really, reducing waste is the better solution."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ few years.",
+          "cues": [],
+          "answers": [
+            "haven't",
+            "been",
+            "particularly",
+            "environmentally",
+            "responsible",
+            "over",
+            "the",
+            "past"
+          ],
+          "full_sentence": "I haven't been particularly environmentally responsible over the past few years."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "I use more plastic ___ I ___, and I just don't ___ ___ I have the ___ time or ___ ___ ___ ___ and ___ ___.",
+          "cues": [],
+          "answers": [
+            "than",
+            "should",
+            "feel",
+            "like",
+            "free",
+            "mental",
+            "bandwidth",
+            "to",
+            "sort",
+            "recycle",
+            "properly"
+          ],
+          "full_sentence": "I use more plastic than I should, and I just don't feel like I have the free time or mental bandwidth to sort and recycle properly."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___ ___, I do try to ___ my ___ ___, ___ ___ grocery bags ___ trash bags.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "keep",
+            "trash",
+            "down",
+            "like",
+            "reusing",
+            "as"
+          ],
+          "full_sentence": "That said, I do try to keep my trash down, like reusing grocery bags as trash bags."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I'll definitely ___ a ___ ___ ___ more ___ life ___ ___ a ___.",
+          "cues": [],
+          "answers": [
+            "make",
+            "point",
+            "of",
+            "recycling",
+            "once",
+            "slows",
+            "down",
+            "bit"
+          ],
+          "full_sentence": "I'll definitely make a point of recycling more once life slows down a bit."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I ___ ___ a ___ ___ I was ___ ___ ___ ___ and the whole ___ ___.",
+          "cues": [],
+          "answers": [
+            "went",
+            "through",
+            "phase",
+            "where",
+            "completely",
+            "obsessed",
+            "with",
+            "recycling",
+            "zero-waste",
+            "lifestyle"
+          ],
+          "full_sentence": "I went through a phase where I was completely obsessed with recycling and the whole zero-waste lifestyle."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "I ___ ___ ___ plastic bottles and bags ___ ___ little ___ and DIY ___ ___ plants.",
+          "cues": [],
+          "answers": [
+            "used",
+            "to",
+            "turn",
+            "into",
+            "decorative",
+            "crafts",
+            "pots",
+            "for"
+          ],
+          "full_sentence": "I used to turn plastic bottles and bags into decorative little crafts and DIY pots for plants."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "Definitely, ___ ___ I probably won't have ___ ___ ___ ___ ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "even",
+            "though",
+            "a",
+            "ton",
+            "of",
+            "free",
+            "time",
+            "for"
+          ],
+          "full_sentence": "Definitely, even though I probably won't have a ton of free time for it."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I'll make a point of recycling more, sure, though ___ the ___ ___, I'd ___ ___ ___ to recycle ___ the ___ ___ ___ simply ___ my ___ ___.",
+          "cues": [],
+          "answers": [
+            "at",
+            "same",
+            "time",
+            "rather",
+            "avoid",
+            "needing",
+            "in",
+            "first",
+            "place",
+            "by",
+            "reducing",
+            "waste",
+            "overall"
+          ],
+          "full_sentence": "I'll make a point of recycling more, sure, though at the same time, I'd rather avoid needing to recycle in the first place by simply reducing my waste overall."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "I don't really recycle much right now, but ___ I ___ ___ ___ ___ ___ it, I'd probably ___ ___ ___ plastics and ___ them ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "if",
+            "were",
+            "to",
+            "get",
+            "back",
+            "into",
+            "hold",
+            "onto",
+            "sturdier",
+            "repurpose",
+            "into",
+            "storage",
+            "boxes"
+          ],
+          "full_sentence": "I don't really recycle much right now, but if I were to get back into it, I'd probably hold onto sturdier plastics and repurpose them into storage boxes."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "I'm ___ ___ ___, ___, so I'd probably ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "not",
+            "particularly",
+            "crafty",
+            "though",
+            "look",
+            "up",
+            "ideas",
+            "online"
+          ],
+          "full_sentence": "I'm not particularly crafty, though, so I'd probably look up ideas online."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I've seen ___ ___ ___ flowers ___ ___ plastic and things like that, and ___ ___ ___, it's ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "tutorials",
+            "for",
+            "making",
+            "out",
+            "of",
+            "to",
+            "be",
+            "honest",
+            "just",
+            "not",
+            "practical"
+          ],
+          "full_sentence": "I've seen tutorials for making flowers out of plastic and things like that, and to be honest, it's just not practical."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "It might ___ ___ when you're a kid, but ___ ___ ___ it ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "look",
+            "cute",
+            "as",
+            "an",
+            "adult",
+            "starts",
+            "looking",
+            "kind",
+            "of",
+            "tacky"
+          ],
+          "full_sentence": "It might look cute when you're a kid, but as an adult it starts looking kind of tacky."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "So ___, ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "really",
+            "reducing",
+            "waste",
+            "is",
+            "the",
+            "better",
+            "solution"
+          ],
+          "full_sentence": "So really, reducing waste is the better solution."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "haven't been particularly [adjective] over the past few years",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Staying active",
+              "prompt": "Admit you have not been very consistent with exercise lately.",
+              "answer": "To be honest, I haven't been particularly consistent with working out over the past few years."
+            },
+            {
+              "label": "B",
+              "context": "Socializing",
+              "prompt": "Admit you have not been very outgoing since moving to a new city.",
+              "answer": "I haven't been particularly outgoing over the past few years, mostly because I've been wrapped up in work."
+            },
+            {
+              "label": "C",
+              "context": "Following pop culture",
+              "prompt": "Admit you have not stayed up to date with mainstream TV shows.",
+              "answer": "I haven't been particularly plugged into mainstream TV over the past few years."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "don't feel like I have the free time or mental bandwidth to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Hosting dinner parties",
+              "prompt": "Say cooking for a big group feels like too much right now.",
+              "answer": "Right now I just don't feel like I have the free time or mental bandwidth to host a proper dinner party."
+            },
+            {
+              "label": "B",
+              "context": "Starting a newsletter",
+              "prompt": "Say running a weekly newsletter takes more energy than you currently have.",
+              "answer": "I'd love to write a weekly newsletter, I just don't feel like I have the free time or mental bandwidth to keep it going."
+            },
+            {
+              "label": "C",
+              "context": "Learning a third language",
+              "prompt": "Say adding another language is unrealistic while your schedule is packed.",
+              "answer": "I'm curious about French, but I don't feel like I have the free time or mental bandwidth to start from scratch right now."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "that said, I do try to keep [noun] down",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Screen time",
+              "prompt": "Say you work on a laptop all day, though you still try to limit evening phone scrolling.",
+              "answer": "I spend all day on a laptop anyway. That said, I do try to keep my late-night screen time down."
+            },
+            {
+              "label": "B",
+              "context": "Coffee spending",
+              "prompt": "Say you love cafes, though you still try to limit how much you spend on drinks.",
+              "answer": "I love working from cafes. That said, I do try to keep my coffee spending down by brewing at home most mornings."
+            },
+            {
+              "label": "C",
+              "context": "Kitchen clutter",
+              "prompt": "Say you enjoy cooking, though you still try to limit how many gadgets you own.",
+              "answer": "I cook almost every day. That said, I do try to keep kitchen clutter down and skip single-use gadgets."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "make a point of [V-ing] once [clause] slows down a bit",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Reading for pleasure",
+              "prompt": "Say you plan to read more novels as soon as your current project wraps up.",
+              "answer": "I'll definitely make a point of reading more fiction once this quarter slows down a bit."
+            },
+            {
+              "label": "B",
+              "context": "Calling family",
+              "prompt": "Say you want to call your grandparents more often once work eases up.",
+              "answer": "I'll make a point of calling my grandparents every Sunday once work slows down a bit."
+            },
+            {
+              "label": "C",
+              "context": "Organizing digital photos",
+              "prompt": "Say you intend to sort your photo library once your schedule opens up.",
+              "answer": "I'm going to make a point of backing up and sorting my photos once life slows down a bit."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "go through a phase where I was completely obsessed with [noun/V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Pour-over coffee",
+              "prompt": "Say you spent a year weighing coffee beans and watching brewing videos.",
+              "answer": "I went through a phase where I was completely obsessed with pour-over coffee and weighing every gram of beans."
+            },
+            {
+              "label": "B",
+              "context": "Minimalist desk setups",
+              "prompt": "Say you once spent weeks reorganizing cables and hunting for the cleanest desk accessories.",
+              "answer": "I went through a phase where I was completely obsessed with minimalist desk setups and hiding every single cable."
+            },
+            {
+              "label": "C",
+              "context": "Baking sourdough",
+              "prompt": "Say you got really into baking bread from scratch for a few months.",
+              "answer": "I went through a phase where I was completely obsessed with baking sourdough and babying a starter in my fridge."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "I'd rather avoid [V-ing] in the first place by simply [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Decluttering a closet",
+              "prompt": "Say you prefer not buying impulse clothes instead of having to donate bags of them later.",
+              "answer": "I'd rather avoid having to declutter my closet in the first place by simply buying fewer impulse pieces."
+            },
+            {
+              "label": "B",
+              "context": "Apologizing for being late",
+              "prompt": "Say you prefer leaving early instead of rushing and texting excuses.",
+              "answer": "I'd rather avoid scrambling and apologizing in the first place by simply leaving fifteen minutes early."
+            },
+            {
+              "label": "C",
+              "context": "Fixing messy spreadsheets",
+              "prompt": "Say you prefer setting up clean templates from day one instead of cleaning up broken data later.",
+              "answer": "I'd rather avoid untangling messy spreadsheets in the first place by simply setting up clean columns from day one."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "if I were to get back into [noun/it], I'd probably [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Playing piano",
+              "prompt": "Say if you resumed piano, you would focus on film soundtracks instead of scales.",
+              "answer": "If I were to get back into playing piano, I'd probably just learn film soundtracks for fun."
+            },
+            {
+              "label": "B",
+              "context": "Running",
+              "prompt": "Say if you started running again, you would stick to short morning jogs.",
+              "answer": "If I were to get back into running, I'd probably stick to easy twenty-minute jogs instead of chasing race times."
+            },
+            {
+              "label": "C",
+              "context": "Film photography",
+              "prompt": "Say if you shot film again, you would carry a compact point-and-shoot.",
+              "answer": "If I were to get back into film photography, I'd probably pick up a tiny point-and-shoot I could actually fit in a pocket."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "hold onto [noun] and repurpose [them/it] into [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Glass jam jars",
+              "prompt": "Say you keep sturdy glass jars to store pantry staples.",
+              "answer": "I like to hold onto sturdy glass jars and repurpose them into pantry containers for oats and spices."
+            },
+            {
+              "label": "B",
+              "context": "Old cotton T-shirts",
+              "prompt": "Say you keep worn-out cotton shirts to use as cleaning rags.",
+              "answer": "Instead of tossing worn-out cotton T-shirts, I hold onto them and repurpose them into cleaning cloths."
+            },
+            {
+              "label": "C",
+              "context": "Heavy cardboard boxes",
+              "prompt": "Say you save rigid delivery boxes to organize drawers.",
+              "answer": "I'll sometimes hold onto rigid phone boxes and repurpose them into drawer dividers for cables and chargers."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "I'm not particularly [adjective], though, so I'd probably look up [noun] online",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Home repairs",
+              "prompt": "Say you are not very handy, so you would watch repair guides before touching a leaky sink.",
+              "answer": "I'm not particularly handy, though, so I'd probably look up a step-by-step repair video online before touching anything."
+            },
+            {
+              "label": "B",
+              "context": "Interior styling",
+              "prompt": "Say you are not especially design-minded, so you would search room layouts online.",
+              "answer": "I'm not particularly design-minded, though, so I'd probably look up small-apartment layouts online first."
+            },
+            {
+              "label": "C",
+              "context": "Gardening",
+              "prompt": "Say you do not have a green thumb, so you would check plant care guides before buying anything.",
+              "answer": "I'm not particularly good with plants, though, so I'd probably look up low-maintenance care guides online."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "it might look [adj] when [context A], but as [context B] it starts looking kind of [adj]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Dorm room posters",
+              "prompt": "Contrast unframed posters taped to a college wall versus in an adult apartment.",
+              "answer": "Unframed posters might look charming when you're in a dorm, but as an adult they start looking kind of sloppy."
+            },
+            {
+              "label": "B",
+              "context": "Bright neon slides",
+              "prompt": "Contrast flashy slide animations in a high school project versus a client presentation.",
+              "answer": "Flashy slide animations might look fun when you're in high school, but in a client meeting they start looking kind of amateurish."
+            },
+            {
+              "label": "C",
+              "context": "Oversized logo hoodies",
+              "prompt": "Contrast loud brand logos as a teenager versus in your late twenties.",
+              "answer": "Giant logos might look cool when you're a teenager, but as you get older they start looking kind of dated."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I haven't been particularly environmental responsible over the past few year.",
+          "corrected": "I haven't been particularly environmentally responsible over the past few years.",
+          "focus": "adverb 'environmentally' before adjective 'responsible'; plural 'years' after 'few'"
+        },
+        {
+          "id": "e2",
+          "flawed": "I just don't have the free time or mental bandwidth for sort and recycle properly.",
+          "corrected": "I just don't have the free time or mental bandwidth to sort and recycle properly.",
+          "focus": "bandwidth to + base verb (not 'for + base verb')"
+        },
+        {
+          "id": "e3",
+          "flawed": "That said, I do try to keep my trash down, like reuse grocery bags as trash bag.",
+          "corrected": "That said, I do try to keep my trash down, like reusing grocery bags as trash bags.",
+          "focus": "gerund 'reusing' after preposition 'like'; plural 'trash bags' matching 'grocery bags'"
+        },
+        {
+          "id": "e4",
+          "flawed": "I'll definitely make a point of recycle more once life will slow down a bit.",
+          "corrected": "I'll definitely make a point of recycling more once life slows down a bit.",
+          "focus": "make a point of + V-ing; present simple 'slows' in 'once' time clause (no 'will')"
+        },
+        {
+          "id": "e5",
+          "flawed": "I went through a phase which I was completely obsessed about recycling.",
+          "corrected": "I went through a phase where I was completely obsessed with recycling.",
+          "focus": "phase where (not bare 'which'); obsessed with (not 'about')"
+        },
+        {
+          "id": "e6",
+          "flawed": "I used to turning plastic bottles and bags into decorative little craft.",
+          "corrected": "I used to turn plastic bottles and bags into decorative little crafts.",
+          "focus": "used to + base verb for past habits; plural 'crafts'"
+        },
+        {
+          "id": "e7",
+          "flawed": "Even though I probably won't have ton of free time for it, I'll still try.",
+          "corrected": "Even though I probably won't have a ton of free time for it, I'll still try.",
+          "focus": "indefinite article 'a' required in 'a ton of'"
+        },
+        {
+          "id": "e8",
+          "flawed": "I'd rather to avoid to need to recycle in the first place.",
+          "corrected": "I'd rather avoid needing to recycle in the first place.",
+          "focus": "would rather + bare infinitive (no 'to'); avoid + V-ing"
+        },
+        {
+          "id": "e9",
+          "flawed": "You can cut down waste by simply reduce what you buy overall.",
+          "corrected": "You can cut down on waste by simply reducing what you buy overall.",
+          "focus": "cut down on + noun; by + V-ing ('by simply reducing')"
+        },
+        {
+          "id": "e10",
+          "flawed": "If I were to getting back into it, I'd probably hold onto sturdier plastics.",
+          "corrected": "If I were to get back into it, I'd probably hold onto sturdier plastics.",
+          "focus": "if I were to + base verb (not 'to + V-ing')"
+        },
+        {
+          "id": "e11",
+          "flawed": "I'd hold onto sturdier plastics and repurpose them to storage box.",
+          "corrected": "I'd hold onto sturdier plastics and repurpose them into storage boxes.",
+          "focus": "repurpose X into Y; plural 'storage boxes' to match 'them'"
+        },
+        {
+          "id": "e12",
+          "flawed": "I've seen tutorials for make flowers out of plastic, and it's just not practical.",
+          "corrected": "I've seen tutorials for making flowers out of plastic, and it's just not practical.",
+          "focus": "preposition 'for' takes V-ing ('for making', not 'for make')"
+        },
+        {
+          "id": "e13",
+          "flawed": "As an adult it start looking kind of tacky, so reduce waste is the better solution.",
+          "corrected": "As an adult it starts looking kind of tacky, so reducing waste is the better solution.",
+          "focus": "3rd-person singular 'starts'; gerund subject 'reducing waste' before 'is'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "haven't been",
+            "particularly",
+            "environmentally responsible",
+            "over the past few years"
+          ],
+          "answer": "I haven't been particularly environmentally responsible over the past few years."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "more plastic than I should",
+            "don't feel like",
+            "free time or mental bandwidth",
+            "sort and recycle properly"
+          ],
+          "answer": "I use more plastic than I should, and I just don't feel like I have the free time or mental bandwidth to sort and recycle properly."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "that said",
+            "keep my trash down",
+            "reusing grocery bags",
+            "as trash bags"
+          ],
+          "answer": "That said, I do try to keep my trash down, like reusing grocery bags as trash bags."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "definitely",
+            "make a point of",
+            "recycling more",
+            "once life slows down a bit"
+          ],
+          "answer": "I'll definitely make a point of recycling more once life slows down a bit."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "went through a phase",
+            "completely obsessed with",
+            "recycling",
+            "whole zero-waste lifestyle"
+          ],
+          "answer": "I went through a phase where I was completely obsessed with recycling and the whole zero-waste lifestyle."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "used to turn",
+            "plastic bottles and bags",
+            "decorative little crafts",
+            "DIY pots for plants"
+          ],
+          "answer": "I used to turn plastic bottles and bags into decorative little crafts and DIY pots for plants."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "definitely",
+            "even though",
+            "won't have a ton of",
+            "free time for it"
+          ],
+          "answer": "Definitely, even though I probably won't have a ton of free time for it."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "make a point of",
+            "at the same time",
+            "rather avoid needing to",
+            "in the first place",
+            "reducing my waste overall"
+          ],
+          "answer": "I'll make a point of recycling more, sure, though at the same time, I'd rather avoid needing to recycle in the first place by simply reducing my waste overall."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "if I were to get back into it",
+            "hold onto sturdier plastics",
+            "repurpose them into",
+            "storage boxes"
+          ],
+          "answer": "I don't really recycle much right now, but if I were to get back into it, I'd probably hold onto sturdier plastics and repurpose them into storage boxes."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "not particularly crafty",
+            "though",
+            "probably look up",
+            "ideas online"
+          ],
+          "answer": "I'm not particularly crafty, though, so I'd probably look up ideas online."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "tutorials for making",
+            "flowers out of plastic",
+            "to be honest",
+            "just not practical"
+          ],
+          "answer": "I've seen tutorials for making flowers out of plastic and things like that, and to be honest, it's just not practical."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "might look cute",
+            "when you're a kid",
+            "as an adult",
+            "starts looking kind of tacky"
+          ],
+          "answer": "It might look cute when you're a kid, but as an adult it starts looking kind of tacky."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "so really",
+            "reducing waste",
+            "the better solution"
+          ],
+          "answer": "So really, reducing waste is the better solution."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you recycle now?",
+          "target_phrases": [
+            "to be honest",
+            "environmentally responsible",
+            "over the past few years",
+            "more plastic than I should",
+            "free time or mental bandwidth",
+            "that said",
+            "keep my trash down",
+            "reusing grocery bags as trash bags",
+            "make a point of recycling more",
+            "once life slows down a bit"
+          ],
+          "model_answer": "To be honest, no. I haven't been particularly environmentally responsible over the past few years. I use more plastic than I should, and I just don't feel like I have the free time or mental bandwidth to sort and recycle properly. That said, I do try to keep my trash down, like reusing grocery bags as trash bags. I'll definitely make a point of recycling more once life slows down a bit.",
+          "short_version_20_25s": "To be honest, no. I haven't been particularly eco-friendly lately because I use too much plastic and just don't have the time or mental bandwidth to sort everything. I do reuse grocery bags as trash bags to cut down on waste, though, and I plan to get better about it.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Did you recycle when you were a kid?",
+          "target_phrases": [
+            "went through a phase",
+            "completely obsessed with",
+            "zero-waste lifestyle",
+            "turn plastic bottles and bags into",
+            "decorative little crafts",
+            "DIY pots for plants"
+          ],
+          "model_answer": "Actually, yes. I went through a phase where I was completely obsessed with recycling and the whole zero-waste lifestyle. I used to turn plastic bottles and bags into decorative little crafts and DIY pots for plants.",
+          "short_version_20_25s": "Actually, yes. I went through a phase where I was completely obsessed with recycling and going zero-waste. I used to turn plastic bottles and bags into decorative crafts and DIY plant pots.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Would you recycle in the future?",
+          "target_phrases": [
+            "a ton of free time",
+            "make a point of recycling more",
+            "at the same time",
+            "avoid needing to recycle",
+            "in the first place",
+            "reducing my waste overall"
+          ],
+          "model_answer": "Definitely, even though I probably won't have a ton of free time for it. I'll make a point of recycling more, sure, though at the same time, I'd rather avoid needing to recycle in the first place by simply reducing my waste overall.",
+          "short_version_20_25s": "Definitely. Even though I'm short on time, I want to make a habit of it. That said, I'd rather focus on reducing my waste in the first place so there's less to recycle to begin with.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "What kinds of things do you recycle?",
+          "target_phrases": [
+            "if I were to get back into it",
+            "hold onto sturdier plastics",
+            "repurpose them into storage boxes",
+            "not particularly crafty",
+            "look up ideas online",
+            "making flowers out of plastic",
+            "just not practical",
+            "starts looking kind of tacky",
+            "the better solution"
+          ],
+          "model_answer": "I don't really recycle much right now, but if I were to get back into it, I'd probably hold onto sturdier plastics and repurpose them into storage boxes. I'm not particularly crafty, though, so I'd probably look up ideas online. I've seen tutorials for making flowers out of plastic and things like that, and to be honest, it's just not practical. It might look cute when you're a kid, but as an adult it starts looking kind of tacky. So really, reducing waste is the better solution.",
+          "short_version_20_25s": "If I were recycling more, I'd probably hold onto sturdy plastics and turn them into storage boxes. I'm not very crafty, though, and honestly, DIY plastic flowers look cute as a kid, but as an adult they look kind of tacky. Reducing waste is definitely the better move.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

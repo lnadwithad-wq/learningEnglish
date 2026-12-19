@@ -1,0 +1,2072 @@
+{
+  "card_id": "sp2_card26_place_visit_future_antarctica",
+  "card_number": 26,
+  "part": "Speaking Part 2",
+  "category": "Places",
+  "prompt": "Describe a place you would like to visit in the future",
+  "subject": "Antarctica",
+  "cue_points": [
+    "Where this place is and how you know about it",
+    "How you would travel there",
+    "What you would like to see and do there",
+    "And explain why you haven't visited it yet"
+  ],
+  "source_question_bank_id": "C050",
+  "word_count": 288,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 22,
+    "core_sentences": 15,
+    "gap_fill_items_total": 45,
+    "pass1_total_blanks": 55,
+    "pass2_total_blanks": 90,
+    "pass3_total_blanks": 247,
+    "reconstruction_items": 15,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Destination and Appeal",
+      "summary": "Introduce Antarctica as a dream trip, how travel vlogs sparked the obsession, and the balance of safety and wilderness.",
+      "sentence_ids": [
+        "c26_s01",
+        "c26_s02",
+        "c26_s03"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase, idiom, or collocation from this section with its accurate meaning.",
+          "items": [
+            {
+              "id": "c26_part_1_m_01",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "ultimate bucket-list trip",
+              "meaning": "the single top travel experience someone hopes to do in life"
+            },
+            {
+              "id": "c26_part_1_m_02",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "completely obsessed",
+              "meaning": "extremely fascinated and unable to stop thinking about something"
+            },
+            {
+              "id": "c26_part_1_m_03",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "once-in-a-lifetime adventure",
+              "meaning": "an extraordinary experience unlikely to ever happen again"
+            },
+            {
+              "id": "c26_part_1_m_04",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "massive expedition ship",
+              "meaning": "a huge specialized vessel designed for polar exploration"
+            },
+            {
+              "id": "c26_part_1_m_05",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "out there in the wild",
+              "meaning": "far away in remote, untamed natural surroundings"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar items (tenses, prepositions, connectors, articles, and auxiliaries) without hints.",
+          "items": [
+            {
+              "id": "c26_part_1_p1_01",
+              "sentence_id": "c26_s01",
+              "prompt": "___ I could travel anywhere ___ the world, my ultimate bucket-list trip ___ definitely be Antarctica.",
+              "cues": [],
+              "answers": [
+                "If",
+                "in",
+                "would"
+              ],
+              "full_sentence": "If I could travel anywhere in the world, my ultimate bucket-list trip would definitely be Antarctica."
+            },
+            {
+              "id": "c26_part_1_p1_02",
+              "sentence_id": "c26_s02",
+              "prompt": "___ ___ tons of travel vlogs ___ it, ___ become completely obsessed.",
+              "cues": [],
+              "answers": [
+                "After",
+                "watching",
+                "about",
+                "I've"
+              ],
+              "full_sentence": "After watching tons of travel vlogs about it, I've become completely obsessed."
+            },
+            {
+              "id": "c26_part_1_p1_03",
+              "sentence_id": "c26_s03",
+              "prompt": "It's a true once-in-a-lifetime adventure, and ___ you go down there ___ a massive expedition ship, it feels pretty safe ___ still ___ totally out there ___ the wild.",
+              "cues": [],
+              "answers": [
+                "since",
+                "on",
+                "while",
+                "being",
+                "in"
+              ],
+              "full_sentence": "It's a true once-in-a-lifetime adventure, and since you go down there on a massive expedition ship, it feels pretty safe while still being totally out there in the wild."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill every blank using the semantic or grammatical cues provided. Pay close attention to collocations and exact word forms.",
+          "items": [
+            {
+              "id": "c26_part_1_p2_01",
+              "sentence_id": "c26_s01",
+              "prompt": "If I could ___ ___ in the world, my ___ ___ trip would ___ be Antarctica.",
+              "cues": [
+                "verb: journey abroad",
+                "adv: to any location",
+                "adj: greatest/final",
+                "hyphenated: dream-goal checklist",
+                "adverb: certainly/undoubtedly"
+              ],
+              "answers": [
+                "travel",
+                "anywhere",
+                "ultimate",
+                "bucket-list",
+                "definitely"
+              ],
+              "full_sentence": "If I could travel anywhere in the world, my ultimate bucket-list trip would definitely be Antarctica."
+            },
+            {
+              "id": "c26_part_1_p2_02",
+              "sentence_id": "c26_s02",
+              "prompt": "After watching ___ of travel ___ about it, I've ___ ___ ___.",
+              "cues": [
+                "informal quantifier: heaps",
+                "video blogs online",
+                "past participle: turned into",
+                "adverb: totally",
+                "adj: deeply fixated"
+              ],
+              "answers": [
+                "tons",
+                "vlogs",
+                "become",
+                "completely",
+                "obsessed"
+              ],
+              "full_sentence": "After watching tons of travel vlogs about it, I've become completely obsessed."
+            },
+            {
+              "id": "c26_part_1_p2_03",
+              "sentence_id": "c26_s03",
+              "prompt": "It's a ___ ___ ___, and since you go down there on a ___ ___ ___, it feels pretty ___ while still being totally out there in the ___.",
+              "cues": [
+                "adj: genuine/real",
+                "hyphenated: rare, singular opportunity",
+                "exciting risky journey",
+                "adj: enormous",
+                "voyage for exploration",
+                "large sea vessel",
+                "adj: secure/protected",
+                "untamed natural terrain"
+              ],
+              "answers": [
+                "true",
+                "once-in-a-lifetime",
+                "adventure",
+                "massive",
+                "expedition",
+                "ship",
+                "safe",
+                "wild"
+              ],
+              "full_sentence": "It's a true once-in-a-lifetime adventure, and since you go down there on a massive expedition ship, it feels pretty safe while still being totally out there in the wild."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Reconstruct the key lexical and grammatical chunks from memory with no cues.",
+          "items": [
+            {
+              "id": "c26_part_1_p3_01",
+              "sentence_id": "c26_s01",
+              "prompt": "___ I ___ ___ ___ ___ ___ ___, my ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "If",
+                "could",
+                "travel",
+                "anywhere",
+                "in",
+                "the",
+                "world",
+                "ultimate",
+                "bucket-list",
+                "trip",
+                "would",
+                "definitely",
+                "be",
+                "Antarctica"
+              ],
+              "full_sentence": "If I could travel anywhere in the world, my ultimate bucket-list trip would definitely be Antarctica."
+            },
+            {
+              "id": "c26_part_1_p3_02",
+              "sentence_id": "c26_s02",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___, ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "After",
+                "watching",
+                "tons",
+                "of",
+                "travel",
+                "vlogs",
+                "about",
+                "it",
+                "I've",
+                "become",
+                "completely",
+                "obsessed"
+              ],
+              "full_sentence": "After watching tons of travel vlogs about it, I've become completely obsessed."
+            },
+            {
+              "id": "c26_part_1_p3_03",
+              "sentence_id": "c26_s03",
+              "prompt": "It's a ___ ___ ___, and ___ you ___ ___ ___ ___ a ___ ___ ___, it ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "true",
+                "once-in-a-lifetime",
+                "adventure",
+                "since",
+                "go",
+                "down",
+                "there",
+                "on",
+                "massive",
+                "expedition",
+                "ship",
+                "feels",
+                "pretty",
+                "safe",
+                "while",
+                "still",
+                "being",
+                "totally",
+                "out",
+                "there",
+                "in",
+                "the",
+                "wild"
+              ],
+              "full_sentence": "It's a true once-in-a-lifetime adventure, and since you go down there on a massive expedition ship, it feels pretty safe while still being totally out there in the wild."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete, natural sentence accurately.",
+          "items": [
+            {
+              "id": "c26_part_1_rc_01",
+              "sentence_id": "c26_s01",
+              "cues": [
+                "if / travel anywhere / world",
+                "ultimate bucket-list trip",
+                "definitely be Antarctica"
+              ],
+              "answer": "If I could travel anywhere in the world, my ultimate bucket-list trip would definitely be Antarctica."
+            },
+            {
+              "id": "c26_part_1_rc_02",
+              "sentence_id": "c26_s02",
+              "cues": [
+                "after watching / tons of travel vlogs",
+                "I've become completely obsessed"
+              ],
+              "answer": "After watching tons of travel vlogs about it, I've become completely obsessed."
+            },
+            {
+              "id": "c26_part_1_rc_03",
+              "sentence_id": "c26_s03",
+              "cues": [
+                "true once-in-a-lifetime adventure",
+                "since / massive expedition ship",
+                "feels pretty safe",
+                "while still being / out there in the wild"
+              ],
+              "answer": "It's a true once-in-a-lifetime adventure, and since you go down there on a massive expedition ship, it feels pretty safe while still being totally out there in the wild."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Journey and the Drake Passage",
+      "summary": "Trace the flight to southern Argentina and the notoriously rough boat crossing across the Drake Passage.",
+      "sentence_ids": [
+        "c26_s04",
+        "c26_s05"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase, idiom, or collocation from this section with its accurate meaning.",
+          "items": [
+            {
+              "id": "c26_part_2_m_01",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "southern tip",
+              "meaning": "the southernmost point or edge of a country or landmass"
+            },
+            {
+              "id": "c26_part_2_m_02",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "hop on a cruise ship",
+              "meaning": "casually board a large passenger voyage vessel"
+            },
+            {
+              "id": "c26_part_2_m_03",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "infamous for",
+              "meaning": "well known in a negative or frightening way"
+            },
+            {
+              "id": "c26_part_2_m_04",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "crazy currents and rough weather",
+              "meaning": "strong, chaotic ocean flows and stormy sea conditions"
+            },
+            {
+              "id": "c26_part_2_m_05",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "super bumpy ride",
+              "meaning": "a very shaky, turbulent journey over rough waves"
+            },
+            {
+              "id": "c26_part_2_m_06",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "calm down",
+              "meaning": "become gentler, quieter, and more peaceful"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar items (tenses, prepositions, connectors, articles, and auxiliaries) without hints.",
+          "items": [
+            {
+              "id": "c26_part_2_p1_01",
+              "sentence_id": "c26_s04",
+              "prompt": "___ get there, ___ have to fly down ___ the southern tip ___ Argentina and hop ___ a cruise ship to cross the Drake Passage.",
+              "cues": [],
+              "answers": [
+                "To",
+                "I'd",
+                "to",
+                "of",
+                "on"
+              ],
+              "full_sentence": "To get there, I'd have to fly down to the southern tip of Argentina and hop on a cruise ship to cross the Drake Passage."
+            },
+            {
+              "id": "c26_part_2_p1_02",
+              "sentence_id": "c26_s05",
+              "prompt": "That stretch ___ ocean is infamous ___ crazy currents and rough weather ___ two oceans collide, ___ you just have to survive a super bumpy ride ___ a couple of days before the waters calm down and you actually reach the continent.",
+              "cues": [],
+              "answers": [
+                "of",
+                "for",
+                "where",
+                "so",
+                "for"
+              ],
+              "full_sentence": "That stretch of ocean is infamous for crazy currents and rough weather where two oceans collide, so you just have to survive a super bumpy ride for a couple of days before the waters calm down and you actually reach the continent."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill every blank using the semantic or grammatical cues provided. Pay close attention to collocations and exact word forms.",
+          "items": [
+            {
+              "id": "c26_part_2_p2_01",
+              "sentence_id": "c26_s04",
+              "prompt": "To get there, I'd have to ___ down to the ___ ___ of Argentina and ___ on a ___ ship to ___ the Drake Passage.",
+              "cues": [
+                "verb: travel by plane",
+                "adj: polar compass direction",
+                "pointed end/edge",
+                "phrasal verb: board casually",
+                "passenger leisure vessel",
+                "verb: traverse by sea"
+              ],
+              "answers": [
+                "fly",
+                "southern",
+                "tip",
+                "hop",
+                "cruise",
+                "cross"
+              ],
+              "full_sentence": "To get there, I'd have to fly down to the southern tip of Argentina and hop on a cruise ship to cross the Drake Passage."
+            },
+            {
+              "id": "c26_part_2_p2_02",
+              "sentence_id": "c26_s05",
+              "prompt": "That ___ of ocean is ___ for crazy ___ and ___ weather where two oceans ___, so you just have to ___ a super ___ ride for a couple of days before the waters ___ ___ and you actually ___ the ___.",
+              "cues": [
+                "expanse/section of sea",
+                "adj: notorious/well-known negatively",
+                "strong water flows",
+                "adj: stormy/turbulent",
+                "verb: crash together",
+                "verb: endure/make it through",
+                "adj: shaky/unsteady",
+                "phrasal verb: settle peacefully",
+                "adv particle: decrease",
+                "verb: arrive at",
+                "large landmass"
+              ],
+              "answers": [
+                "stretch",
+                "infamous",
+                "currents",
+                "rough",
+                "collide",
+                "survive",
+                "bumpy",
+                "calm",
+                "down",
+                "reach",
+                "continent"
+              ],
+              "full_sentence": "That stretch of ocean is infamous for crazy currents and rough weather where two oceans collide, so you just have to survive a super bumpy ride for a couple of days before the waters calm down and you actually reach the continent."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Reconstruct the key lexical and grammatical chunks from memory with no cues.",
+          "items": [
+            {
+              "id": "c26_part_2_p3_01",
+              "sentence_id": "c26_s04",
+              "prompt": "___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ and ___ ___ a ___ ___ ___ ___ ___ Drake Passage.",
+              "cues": [],
+              "answers": [
+                "To",
+                "get",
+                "there",
+                "I'd",
+                "have",
+                "to",
+                "fly",
+                "down",
+                "to",
+                "the",
+                "southern",
+                "tip",
+                "of",
+                "Argentina",
+                "hop",
+                "on",
+                "cruise",
+                "ship",
+                "to",
+                "cross",
+                "the"
+              ],
+              "full_sentence": "To get there, I'd have to fly down to the southern tip of Argentina and hop on a cruise ship to cross the Drake Passage."
+            },
+            {
+              "id": "c26_part_2_p3_02",
+              "sentence_id": "c26_s05",
+              "prompt": "That ___ ___ ___ is ___ ___ ___ ___ and ___ ___ ___ two ___ ___, so you just ___ ___ ___ a super ___ ___ ___ a ___ ___ ___ before ___ ___ ___ ___ and you ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "stretch",
+                "of",
+                "ocean",
+                "infamous",
+                "for",
+                "crazy",
+                "currents",
+                "rough",
+                "weather",
+                "where",
+                "oceans",
+                "collide",
+                "have",
+                "to",
+                "survive",
+                "bumpy",
+                "ride",
+                "for",
+                "couple",
+                "of",
+                "days",
+                "the",
+                "waters",
+                "calm",
+                "down",
+                "actually",
+                "reach",
+                "the",
+                "continent"
+              ],
+              "full_sentence": "That stretch of ocean is infamous for crazy currents and rough weather where two oceans collide, so you just have to survive a super bumpy ride for a couple of days before the waters calm down and you actually reach the continent."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete, natural sentence accurately.",
+          "items": [
+            {
+              "id": "c26_part_2_rc_01",
+              "sentence_id": "c26_s04",
+              "cues": [
+                "to get there / fly down",
+                "southern tip of Argentina",
+                "hop on / cruise ship",
+                "cross the Drake Passage"
+              ],
+              "answer": "To get there, I'd have to fly down to the southern tip of Argentina and hop on a cruise ship to cross the Drake Passage."
+            },
+            {
+              "id": "c26_part_2_rc_02",
+              "sentence_id": "c26_s05",
+              "cues": [
+                "stretch of ocean / infamous for",
+                "crazy currents / rough weather / two oceans collide",
+                "survive / super bumpy ride / couple of days",
+                "before / waters calm down / reach the continent"
+              ],
+              "answer": "That stretch of ocean is infamous for crazy currents and rough weather where two oceans collide, so you just have to survive a super bumpy ride for a couple of days before the waters calm down and you actually reach the continent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Wildlife and Activities",
+      "summary": "Describe penguin colonies, inquisitive wild orcas, whale sightings, and the slightly intimidating kayaking option.",
+      "sentence_ids": [
+        "c26_s06",
+        "c26_s07",
+        "c26_s08",
+        "c26_s09",
+        "c26_s10",
+        "c26_s11"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase, idiom, or collocation from this section with its accurate meaning.",
+          "items": [
+            {
+              "id": "c26_part_3_m_01",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "the biggest draw",
+              "meaning": "the main attraction or most appealing feature"
+            },
+            {
+              "id": "c26_part_3_m_02",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "massive colonies of penguins",
+              "meaning": "enormous groups of penguins gathered together"
+            },
+            {
+              "id": "c26_part_3_m_03",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "check me out",
+              "meaning": "look closely at someone out of curiosity"
+            },
+            {
+              "id": "c26_part_3_m_04",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "spotting blue whales",
+              "meaning": "catching sight of giant blue whales in the wild"
+            },
+            {
+              "id": "c26_part_3_m_05",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "kayaking with whales",
+              "meaning": "paddling a small narrow boat near whales in the ocean"
+            },
+            {
+              "id": "c26_part_3_m_06",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "a little intimidating",
+              "meaning": "slightly frightening, overwhelming, or daunting"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar items (tenses, prepositions, connectors, articles, and auxiliaries) without hints.",
+          "items": [
+            {
+              "id": "c26_part_3_p1_01",
+              "sentence_id": "c26_s06",
+              "prompt": "Honestly, ___ biggest draw ___ me ___ the wildlife.",
+              "cues": [],
+              "answers": [
+                "the",
+                "for",
+                "is"
+              ],
+              "full_sentence": "Honestly, the biggest draw for me is the wildlife."
+            },
+            {
+              "id": "c26_part_3_p1_02",
+              "sentence_id": "c26_s07",
+              "prompt": "___ love ___ see massive colonies ___ penguins waddling around ___ a line.",
+              "cues": [],
+              "answers": [
+                "I'd",
+                "to",
+                "of",
+                "in"
+              ],
+              "full_sentence": "I'd love to see massive colonies of penguins waddling around in a line."
+            },
+            {
+              "id": "c26_part_3_p1_03",
+              "sentence_id": "c26_s08",
+              "prompt": "I'm also obsessed ___ orcas.",
+              "cues": [],
+              "answers": [
+                "with"
+              ],
+              "full_sentence": "I'm also obsessed with orcas."
+            },
+            {
+              "id": "c26_part_3_p1_04",
+              "sentence_id": "c26_s09",
+              "prompt": "___ wild orcas ___ actually attack humans, I'd love to stand ___ the ice ___ a pod swims up to check me out, probably wondering ___ I'm a seal, and just watch them talk to each other.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "don't",
+                "on",
+                "while",
+                "if"
+              ],
+              "full_sentence": "Since wild orcas don't actually attack humans, I'd love to stand on the ice while a pod swims up to check me out, probably wondering if I'm a seal, and just watch them talk to each other."
+            },
+            {
+              "id": "c26_part_3_p1_05",
+              "sentence_id": "c26_s10",
+              "prompt": "___ blue whales or sperm whales ___ right near the boat ___ be incredible too.",
+              "cues": [],
+              "answers": [
+                "Spotting",
+                "feeding",
+                "would"
+              ],
+              "full_sentence": "Spotting blue whales or sperm whales feeding right near the boat would be incredible too."
+            },
+            {
+              "id": "c26_part_3_p1_06",
+              "sentence_id": "c26_s11",
+              "prompt": "Some cruises even offer kayaking ___ whales, ___ I'd definitely try, even ___ that freezing water ___ a little intimidating.",
+              "cues": [],
+              "answers": [
+                "with",
+                "which",
+                "if",
+                "is"
+              ],
+              "full_sentence": "Some cruises even offer kayaking with whales, which I'd definitely try, even if that freezing water is a little intimidating."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill every blank using the semantic or grammatical cues provided. Pay close attention to collocations and exact word forms.",
+          "items": [
+            {
+              "id": "c26_part_3_p2_01",
+              "sentence_id": "c26_s06",
+              "prompt": "___, the ___ ___ for me is the ___.",
+              "cues": [
+                "adverb: frankly",
+                "superlative: largest",
+                "noun: attraction/pull",
+                "untamed creatures collectively"
+              ],
+              "answers": [
+                "Honestly",
+                "biggest",
+                "draw",
+                "wildlife"
+              ],
+              "full_sentence": "Honestly, the biggest draw for me is the wildlife."
+            },
+            {
+              "id": "c26_part_3_p2_02",
+              "sentence_id": "c26_s07",
+              "prompt": "I'd love to see ___ ___ of ___ ___ ___ in a line.",
+              "cues": [
+                "adj: huge",
+                "large breeding groups",
+                "flightless Antarctic birds",
+                "gerund: walking with short swaying steps",
+                "adv: here and there"
+              ],
+              "answers": [
+                "massive",
+                "colonies",
+                "penguins",
+                "waddling",
+                "around"
+              ],
+              "full_sentence": "I'd love to see massive colonies of penguins waddling around in a line."
+            },
+            {
+              "id": "c26_part_3_p2_03",
+              "sentence_id": "c26_s08",
+              "prompt": "I'm ___ ___ with ___.",
+              "cues": [
+                "adverb: additionally",
+                "adj: fascinated/fixated",
+                "killer whales"
+              ],
+              "answers": [
+                "also",
+                "obsessed",
+                "orcas"
+              ],
+              "full_sentence": "I'm also obsessed with orcas."
+            },
+            {
+              "id": "c26_part_3_p2_04",
+              "sentence_id": "c26_s09",
+              "prompt": "Since wild orcas don't actually ___ ___, I'd love to stand on the ice while a ___ ___ ___ to ___ me ___, probably ___ if I'm a ___, and just watch them talk to each other.",
+              "cues": [
+                "verb: strike aggressively",
+                "people",
+                "group of whales",
+                "verb: moves through water",
+                "adv: closer/approaching",
+                "phrasal verb: inspect curiously",
+                "adv particle: examine",
+                "gerund: asking mentally",
+                "marine mammal prey"
+              ],
+              "answers": [
+                "attack",
+                "humans",
+                "pod",
+                "swims",
+                "up",
+                "check",
+                "out",
+                "wondering",
+                "seal"
+              ],
+              "full_sentence": "Since wild orcas don't actually attack humans, I'd love to stand on the ice while a pod swims up to check me out, probably wondering if I'm a seal, and just watch them talk to each other."
+            },
+            {
+              "id": "c26_part_3_p2_05",
+              "sentence_id": "c26_s10",
+              "prompt": "___ ___ ___ or ___ ___ ___ right ___ the boat would be ___ too.",
+              "cues": [
+                "gerund: catching sight of",
+                "color: largest species on earth",
+                "giant marine mammals",
+                "deep-diving toothed species",
+                "plural giant cetaceans",
+                "gerund: eating/foraging",
+                "prep: close to",
+                "adj: extraordinary/amazing"
+              ],
+              "answers": [
+                "Spotting",
+                "blue",
+                "whales",
+                "sperm",
+                "whales",
+                "feeding",
+                "near",
+                "incredible"
+              ],
+              "full_sentence": "Spotting blue whales or sperm whales feeding right near the boat would be incredible too."
+            },
+            {
+              "id": "c26_part_3_p2_06",
+              "sentence_id": "c26_s11",
+              "prompt": "Some ___ even ___ ___ with whales, which I'd ___ try, even if that ___ water is a little ___.",
+              "cues": [
+                "organized sea voyages",
+                "verb: provide as an option",
+                "paddling a small narrow boat",
+                "adverb: certainly",
+                "adj: icy cold",
+                "adj: slightly frightening/daunting"
+              ],
+              "answers": [
+                "cruises",
+                "offer",
+                "kayaking",
+                "definitely",
+                "freezing",
+                "intimidating"
+              ],
+              "full_sentence": "Some cruises even offer kayaking with whales, which I'd definitely try, even if that freezing water is a little intimidating."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Reconstruct the key lexical and grammatical chunks from memory with no cues.",
+          "items": [
+            {
+              "id": "c26_part_3_p3_01",
+              "sentence_id": "c26_s06",
+              "prompt": "___, ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Honestly",
+                "the",
+                "biggest",
+                "draw",
+                "for",
+                "me",
+                "is",
+                "the",
+                "wildlife"
+              ],
+              "full_sentence": "Honestly, the biggest draw for me is the wildlife."
+            },
+            {
+              "id": "c26_part_3_p3_02",
+              "sentence_id": "c26_s07",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "I'd",
+                "love",
+                "to",
+                "see",
+                "massive",
+                "colonies",
+                "of",
+                "penguins",
+                "waddling",
+                "around",
+                "in",
+                "a",
+                "line"
+              ],
+              "full_sentence": "I'd love to see massive colonies of penguins waddling around in a line."
+            },
+            {
+              "id": "c26_part_3_p3_03",
+              "sentence_id": "c26_s08",
+              "prompt": "___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "I'm",
+                "also",
+                "obsessed",
+                "with",
+                "orcas"
+              ],
+              "full_sentence": "I'm also obsessed with orcas."
+            },
+            {
+              "id": "c26_part_3_p3_04",
+              "sentence_id": "c26_s09",
+              "prompt": "___ ___ ___ ___ ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ while a ___ ___ ___ ___ ___ ___ ___, ___ ___ if ___ ___ ___, and ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "wild",
+                "orcas",
+                "don't",
+                "actually",
+                "attack",
+                "humans",
+                "I'd",
+                "love",
+                "to",
+                "stand",
+                "on",
+                "the",
+                "ice",
+                "pod",
+                "swims",
+                "up",
+                "to",
+                "check",
+                "me",
+                "out",
+                "probably",
+                "wondering",
+                "I'm",
+                "a",
+                "seal",
+                "just",
+                "watch",
+                "them",
+                "talk",
+                "to",
+                "each",
+                "other"
+              ],
+              "full_sentence": "Since wild orcas don't actually attack humans, I'd love to stand on the ice while a pod swims up to check me out, probably wondering if I'm a seal, and just watch them talk to each other."
+            },
+            {
+              "id": "c26_part_3_p3_05",
+              "sentence_id": "c26_s10",
+              "prompt": "___ ___ ___ or ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Spotting",
+                "blue",
+                "whales",
+                "sperm",
+                "whales",
+                "feeding",
+                "right",
+                "near",
+                "the",
+                "boat",
+                "would",
+                "be",
+                "incredible",
+                "too"
+              ],
+              "full_sentence": "Spotting blue whales or sperm whales feeding right near the boat would be incredible too."
+            },
+            {
+              "id": "c26_part_3_p3_06",
+              "sentence_id": "c26_s11",
+              "prompt": "Some ___ ___ ___ ___ ___ ___, ___ ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "cruises",
+                "even",
+                "offer",
+                "kayaking",
+                "with",
+                "whales",
+                "which",
+                "I'd",
+                "definitely",
+                "try",
+                "even",
+                "if",
+                "that",
+                "freezing",
+                "water",
+                "is",
+                "a",
+                "little",
+                "intimidating"
+              ],
+              "full_sentence": "Some cruises even offer kayaking with whales, which I'd definitely try, even if that freezing water is a little intimidating."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete, natural sentence accurately.",
+          "items": [
+            {
+              "id": "c26_part_3_rc_01",
+              "sentence_id": "c26_s06",
+              "cues": [
+                "honestly",
+                "biggest draw for me",
+                "wildlife"
+              ],
+              "answer": "Honestly, the biggest draw for me is the wildlife."
+            },
+            {
+              "id": "c26_part_3_rc_02",
+              "sentence_id": "c26_s07",
+              "cues": [
+                "love to see",
+                "massive colonies of penguins",
+                "waddling around in a line"
+              ],
+              "answer": "I'd love to see massive colonies of penguins waddling around in a line."
+            },
+            {
+              "id": "c26_part_3_rc_03",
+              "sentence_id": "c26_s08",
+              "cues": [
+                "also obsessed with",
+                "orcas"
+              ],
+              "answer": "I'm also obsessed with orcas."
+            },
+            {
+              "id": "c26_part_3_rc_04",
+              "sentence_id": "c26_s09",
+              "cues": [
+                "since / wild orcas / don't attack humans",
+                "stand on the ice / pod swims up",
+                "check me out / wondering if I'm a seal",
+                "watch them talk to each other"
+              ],
+              "answer": "Since wild orcas don't actually attack humans, I'd love to stand on the ice while a pod swims up to check me out, probably wondering if I'm a seal, and just watch them talk to each other."
+            },
+            {
+              "id": "c26_part_3_rc_05",
+              "sentence_id": "c26_s10",
+              "cues": [
+                "spotting / blue whales or sperm whales",
+                "feeding right near the boat",
+                "would be incredible too"
+              ],
+              "answer": "Spotting blue whales or sperm whales feeding right near the boat would be incredible too."
+            },
+            {
+              "id": "c26_part_3_rc_06",
+              "sentence_id": "c26_s11",
+              "cues": [
+                "some cruises / offer kayaking with whales",
+                "which I'd definitely try",
+                "even if / freezing water / little intimidating"
+              ],
+              "answer": "Some cruises even offer kayaking with whales, which I'd definitely try, even if that freezing water is a little intimidating."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Cost, Priorities, and Future Goal",
+      "summary": "Explain the steep cost barrier, family-first priorities, and the long-term dream of feeling fulfilled.",
+      "sentence_ids": [
+        "c26_s12",
+        "c26_s13",
+        "c26_s14",
+        "c26_s15"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase, idiom, or collocation from this section with its accurate meaning.",
+          "items": [
+            {
+              "id": "c26_part_4_m_01",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "the only catch",
+              "meaning": "the single hidden drawback or problem in an otherwise great plan"
+            },
+            {
+              "id": "c26_part_4_m_02",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "price tag",
+              "meaning": "the total monetary cost of something"
+            },
+            {
+              "id": "c26_part_4_m_03",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "runs at least",
+              "meaning": "costs a minimum of a stated amount"
+            },
+            {
+              "id": "c26_part_4_m_04",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "go toward giving",
+              "meaning": "be spent or directed to help provide something for someone"
+            },
+            {
+              "id": "c26_part_4_m_05",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "feel completely fulfilled",
+              "meaning": "experience a deep sense of satisfaction and accomplishment"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar items (tenses, prepositions, connectors, articles, and auxiliaries) without hints.",
+          "items": [
+            {
+              "id": "c26_part_4_p1_01",
+              "sentence_id": "c26_s12",
+              "prompt": "___ only catch ___ the price tag.",
+              "cues": [],
+              "answers": [
+                "The",
+                "is"
+              ],
+              "full_sentence": "The only catch is the price tag."
+            },
+            {
+              "id": "c26_part_4_p1_02",
+              "sentence_id": "c26_s13",
+              "prompt": "Right now, a trip ___ that runs ___ least fifteen ___ sixteen thousand dollars.",
+              "cues": [],
+              "answers": [
+                "like",
+                "at",
+                "to"
+              ],
+              "full_sentence": "Right now, a trip like that runs at least fifteen to sixteen thousand dollars."
+            },
+            {
+              "id": "c26_part_4_p1_03",
+              "sentence_id": "c26_s14",
+              "prompt": "___ feel way too guilty ___ that much ___ it could go ___ giving my parents and siblings a much better life.",
+              "cues": [],
+              "answers": [
+                "I'd",
+                "spending",
+                "when",
+                "toward"
+              ],
+              "full_sentence": "I'd feel way too guilty spending that much when it could go toward giving my parents and siblings a much better life."
+            },
+            {
+              "id": "c26_part_4_p1_04",
+              "sentence_id": "c26_s15",
+              "prompt": "Still, ___ I ever become a millionaire, Antarctica ___ the very first place ___ going, and I know ___ feel completely fulfilled.",
+              "cues": [],
+              "answers": [
+                "if",
+                "is",
+                "I'm",
+                "I'd"
+              ],
+              "full_sentence": "Still, if I ever become a millionaire, Antarctica is the very first place I'm going, and I know I'd feel completely fulfilled."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill every blank using the semantic or grammatical cues provided. Pay close attention to collocations and exact word forms.",
+          "items": [
+            {
+              "id": "c26_part_4_p2_01",
+              "sentence_id": "c26_s12",
+              "prompt": "The ___ ___ is the ___ ___.",
+              "cues": [
+                "adj: sole/single",
+                "noun: hidden drawback/problem",
+                "cost amount",
+                "label showing expense"
+              ],
+              "answers": [
+                "only",
+                "catch",
+                "price",
+                "tag"
+              ],
+              "full_sentence": "The only catch is the price tag."
+            },
+            {
+              "id": "c26_part_4_p2_02",
+              "sentence_id": "c26_s13",
+              "prompt": "___ ___, a trip like that ___ at least ___ to ___ thousand dollars.",
+              "cues": [
+                "adv: currently",
+                "adv: this moment",
+                "verb: costs/comes to",
+                "number 15",
+                "number 16"
+              ],
+              "answers": [
+                "Right",
+                "now",
+                "runs",
+                "fifteen",
+                "sixteen"
+              ],
+              "full_sentence": "Right now, a trip like that runs at least fifteen to sixteen thousand dollars."
+            },
+            {
+              "id": "c26_part_4_p2_03",
+              "sentence_id": "c26_s14",
+              "prompt": "I'd feel ___ too ___ spending that much when it could go toward ___ my ___ and ___ a much ___ life.",
+              "cues": [
+                "intensifier: far/much",
+                "adj: remorseful/bad inside",
+                "gerund: providing",
+                "mother and father",
+                "brothers and sisters",
+                "comparative: improved"
+              ],
+              "answers": [
+                "way",
+                "guilty",
+                "giving",
+                "parents",
+                "siblings",
+                "better"
+              ],
+              "full_sentence": "I'd feel way too guilty spending that much when it could go toward giving my parents and siblings a much better life."
+            },
+            {
+              "id": "c26_part_4_p2_04",
+              "sentence_id": "c26_s15",
+              "prompt": "___, if I ever become a ___, Antarctica is the very first ___ I'm going, and I know I'd feel ___ ___.",
+              "cues": [
+                "adverb: nevertheless",
+                "very wealthy person",
+                "destination/spot",
+                "adverb: totally",
+                "adj: deeply satisfied"
+              ],
+              "answers": [
+                "Still",
+                "millionaire",
+                "place",
+                "completely",
+                "fulfilled"
+              ],
+              "full_sentence": "Still, if I ever become a millionaire, Antarctica is the very first place I'm going, and I know I'd feel completely fulfilled."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Reconstruct the key lexical and grammatical chunks from memory with no cues.",
+          "items": [
+            {
+              "id": "c26_part_4_p3_01",
+              "sentence_id": "c26_s12",
+              "prompt": "___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "The",
+                "only",
+                "catch",
+                "is",
+                "the",
+                "price",
+                "tag"
+              ],
+              "full_sentence": "The only catch is the price tag."
+            },
+            {
+              "id": "c26_part_4_p3_02",
+              "sentence_id": "c26_s13",
+              "prompt": "___ ___, a ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Right",
+                "now",
+                "trip",
+                "like",
+                "that",
+                "runs",
+                "at",
+                "least",
+                "fifteen",
+                "to",
+                "sixteen",
+                "thousand",
+                "dollars"
+              ],
+              "full_sentence": "Right now, a trip like that runs at least fifteen to sixteen thousand dollars."
+            },
+            {
+              "id": "c26_part_4_p3_03",
+              "sentence_id": "c26_s14",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ it ___ ___ ___ ___ my ___ and ___ a ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "I'd",
+                "feel",
+                "way",
+                "too",
+                "guilty",
+                "spending",
+                "that",
+                "much",
+                "when",
+                "could",
+                "go",
+                "toward",
+                "giving",
+                "parents",
+                "siblings",
+                "much",
+                "better",
+                "life"
+              ],
+              "full_sentence": "I'd feel way too guilty spending that much when it could go toward giving my parents and siblings a much better life."
+            },
+            {
+              "id": "c26_part_4_p3_04",
+              "sentence_id": "c26_s15",
+              "prompt": "___, ___ I ___ ___ a ___, ___ is ___ ___ ___ ___ ___ ___, and I ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Still",
+                "if",
+                "ever",
+                "become",
+                "millionaire",
+                "Antarctica",
+                "the",
+                "very",
+                "first",
+                "place",
+                "I'm",
+                "going",
+                "know",
+                "I'd",
+                "feel",
+                "completely",
+                "fulfilled"
+              ],
+              "full_sentence": "Still, if I ever become a millionaire, Antarctica is the very first place I'm going, and I know I'd feel completely fulfilled."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete, natural sentence accurately.",
+          "items": [
+            {
+              "id": "c26_part_4_rc_01",
+              "sentence_id": "c26_s12",
+              "cues": [
+                "the only catch",
+                "the price tag"
+              ],
+              "answer": "The only catch is the price tag."
+            },
+            {
+              "id": "c26_part_4_rc_02",
+              "sentence_id": "c26_s13",
+              "cues": [
+                "right now / trip like that",
+                "runs at least",
+                "fifteen to sixteen thousand dollars"
+              ],
+              "answer": "Right now, a trip like that runs at least fifteen to sixteen thousand dollars."
+            },
+            {
+              "id": "c26_part_4_rc_03",
+              "sentence_id": "c26_s14",
+              "cues": [
+                "feel way too guilty / spending that much",
+                "when it could go toward",
+                "giving my parents and siblings / much better life"
+              ],
+              "answer": "I'd feel way too guilty spending that much when it could go toward giving my parents and siblings a much better life."
+            },
+            {
+              "id": "c26_part_4_rc_04",
+              "sentence_id": "c26_s15",
+              "cues": [
+                "still / if / ever become a millionaire",
+                "Antarctica / very first place I'm going",
+                "know / feel completely fulfilled"
+              ],
+              "answer": "Still, if I ever become a millionaire, Antarctica is the very first place I'm going, and I know I'd feel completely fulfilled."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify and fix the single grammar, preposition, or clause-structure error in each sentence.",
+      "items": [
+        {
+          "id": "c26_ec_01",
+          "part_ref": "part_1",
+          "flawed": "If I can travel anywhere in the world, my ultimate trip would be Antarctica.",
+          "corrected": "If I could travel anywhere in the world, my ultimate trip would be Antarctica.",
+          "focus": "Second conditional verb tense ('If I could ... would')"
+        },
+        {
+          "id": "c26_ec_02",
+          "part_ref": "part_1",
+          "flawed": "After watch tons of travel vlogs about it, I became obsessed.",
+          "corrected": "After watching tons of travel vlogs about it, I've become completely obsessed.",
+          "focus": "Gerund after preposition ('after watching')"
+        },
+        {
+          "id": "c26_ec_03",
+          "part_ref": "part_1",
+          "flawed": "It feels pretty safe while still be totally out there in the wild.",
+          "corrected": "It feels pretty safe while still being totally out there in the wild.",
+          "focus": "Gerund/participle after 'while' ('while still being')"
+        },
+        {
+          "id": "c26_ec_04",
+          "part_ref": "part_2",
+          "flawed": "To get there, I'd have to fly down to southern tip of Argentina.",
+          "corrected": "To get there, I'd have to fly down to the southern tip of Argentina.",
+          "focus": "Missing definite article ('the southern tip of')"
+        },
+        {
+          "id": "c26_ec_05",
+          "part_ref": "part_2",
+          "flawed": "That stretch of ocean is infamous of crazy currents and rough weather.",
+          "corrected": "That stretch of ocean is infamous for crazy currents and rough weather.",
+          "focus": "Adjective preposition collocation ('infamous for')"
+        },
+        {
+          "id": "c26_ec_06",
+          "part_ref": "part_2",
+          "flawed": "You have to survive a bumpy ride before the waters will calm down.",
+          "corrected": "You have to survive a bumpy ride before the waters calm down.",
+          "focus": "Present tense in future time clause ('before the waters calm down')"
+        },
+        {
+          "id": "c26_ec_07",
+          "part_ref": "part_3",
+          "flawed": "I'm also obsessed about orcas since I was a kid.",
+          "corrected": "I'm also obsessed with orcas.",
+          "focus": "Adjective preposition collocation ('obsessed with')"
+        },
+        {
+          "id": "c26_ec_08",
+          "part_ref": "part_3",
+          "flawed": "I'd love to see massive colonies of penguins waddling around on a line.",
+          "corrected": "I'd love to see massive colonies of penguins waddling around in a line.",
+          "focus": "Fixed preposition ('in a line', not 'on a line')"
+        },
+        {
+          "id": "c26_ec_09",
+          "part_ref": "part_3",
+          "flawed": "Spotting blue whales feeding right near the boat would be incredible too, isn't it?",
+          "corrected": "Spotting blue whales feeding right near the boat would be incredible too.",
+          "focus": "Remove mismatched tag question after 'would be'"
+        },
+        {
+          "id": "c26_ec_10",
+          "part_ref": "part_3",
+          "flawed": "Some cruises offer kayaking with whales, that I'd definitely try.",
+          "corrected": "Some cruises even offer kayaking with whales, which I'd definitely try.",
+          "focus": "Non-defining relative pronoun ('which', not 'that', after comma)"
+        },
+        {
+          "id": "c26_ec_11",
+          "part_ref": "part_4",
+          "flawed": "Right now, a trip like that run at least fifteen thousand dollars.",
+          "corrected": "Right now, a trip like that runs at least fifteen to sixteen thousand dollars.",
+          "focus": "Third-person singular verb agreement ('a trip ... runs')"
+        },
+        {
+          "id": "c26_ec_12",
+          "part_ref": "part_4",
+          "flawed": "I'd feel way too guilty to spend that much when it could go toward give my parents a better life.",
+          "corrected": "I'd feel way too guilty spending that much when it could go toward giving my parents and siblings a much better life.",
+          "focus": "Gerund after 'go toward' ('go toward giving')"
+        },
+        {
+          "id": "c26_ec_13",
+          "part_ref": "part_4",
+          "flawed": "If I ever became a millionaire, Antarctica is the very first place I'm going.",
+          "corrected": "Still, if I ever become a millionaire, Antarctica is the very first place I'm going.",
+          "focus": "Consistent first conditional ('if I ever become ... I'm going')"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each target speaking frame to three different verified IELTS Part 1, Part 2, or Part 3 questions.",
+      "items": [
+        {
+          "id": "c26_ct_01",
+          "part_ref": "part_1",
+          "target_frame": "If I could travel anywhere in the world, my ultimate bucket-list trip would definitely be [destination].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0105",
+              "ielts_question": "Would you visit a country because of its geographical location?",
+              "context": "Geography interest",
+              "prompt": "Name a destination chosen for geography.",
+              "sample_response": "If I could travel anywhere in the world, my ultimate bucket-list trip would definitely be Antarctica because of its extreme polar geography."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0011",
+              "ielts_question": "Is there a building that you would like to visit?",
+              "context": "Iconic place",
+              "prompt": "Adapt the frame to a dream destination.",
+              "sample_response": "If I could visit any landmark in the world, my ultimate bucket-list spot would definitely be a historic library in Europe."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0041",
+              "ielts_question": "Would you like to stay at home a lot in the future?",
+              "context": "Home vs. travel",
+              "prompt": "Contrast staying home with big travel goals.",
+              "sample_response": "Not really. If I could travel anywhere in the world, my ultimate bucket-list trip would definitely be Antarctica rather than staying home."
+            }
+          ]
+        },
+        {
+          "id": "c26_ct_02",
+          "part_ref": "part_1",
+          "target_frame": "After watching tons of [content] about it, I've become completely obsessed.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C042",
+              "ielts_question": "Describe something you would like to learn in the future",
+              "context": "Learning passion",
+              "prompt": "Explain how online videos sparked a learning goal.",
+              "sample_response": "After watching tons of tutorials about marine science, I've become completely obsessed with learning how ocean currents work."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C044",
+              "ielts_question": "Describe a science subject you are interested in",
+              "context": "Science subject",
+              "prompt": "Introduce a science interest.",
+              "sample_response": "After watching tons of documentaries about wildlife biology, I've become completely obsessed with studying polar ecosystems."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0080",
+              "ielts_question": "How do you get to know about scientific news?",
+              "context": "Science news",
+              "prompt": "Describe discovering science through video.",
+              "sample_response": "Mostly online. After watching tons of short science vlogs, I became completely obsessed with following polar research updates."
+            }
+          ]
+        },
+        {
+          "id": "c26_ct_03",
+          "part_ref": "part_1",
+          "target_frame": "It feels pretty safe while still being totally [exciting quality].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C050",
+              "ielts_question": "Describe an unusual or interesting building you would like to visit",
+              "context": "Unusual building",
+              "prompt": "Balance safety and uniqueness.",
+              "sample_response": "A glass skywalk feels pretty safe while still being totally thrilling to walk across."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C057",
+              "ielts_question": "Describe an interesting building you saw during a trip",
+              "context": "Building seen on a trip",
+              "prompt": "Describe a bold structure.",
+              "sample_response": "That cliffside museum felt pretty safe while still being totally wild in its design."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0105",
+              "ielts_question": "Would you visit a country because of its geographical location?",
+              "context": "Extreme locations",
+              "prompt": "Explain organized expedition travel.",
+              "sample_response": "On an expedition ship, visiting Antarctica feels pretty safe while still being totally out there in the wild."
+            }
+          ]
+        },
+        {
+          "id": "c26_ct_04",
+          "part_ref": "part_2",
+          "target_frame": "To get there, I'd have to [step 1] and hop on [transport] to [step 2].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0003",
+              "ielts_question": "Is there an old building you'd like to visit in the future? (Why/Why not?)",
+              "context": "Future trip",
+              "prompt": "Outline the journey to a distant site.",
+              "sample_response": "To get there, I'd have to fly to the coast and hop on a ferry to reach the island fortress."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C050",
+              "ielts_question": "Describe an unusual or interesting building you would like to visit",
+              "context": "Remote landmark",
+              "prompt": "Map out getting to an unusual building.",
+              "sample_response": "To get there, I'd have to take a train up the mountain and hop on a cable car to cross the valley."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C057",
+              "ielts_question": "Describe an interesting building you saw during a trip",
+              "context": "Past travel",
+              "prompt": "Recall a multi-leg trip.",
+              "sample_response": "To get there, we had to fly into the capital and hop on a small boat to reach the old harbor building."
+            }
+          ]
+        },
+        {
+          "id": "c26_ct_05",
+          "part_ref": "part_2",
+          "target_frame": "[Place/Subject] is infamous for [tough aspect], so you just have to survive [challenge] before [reward].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0105",
+              "ielts_question": "Would you visit a country because of its geographical location?",
+              "context": "Challenging geography",
+              "prompt": "Describe harsh geography.",
+              "sample_response": "The Drake Passage is infamous for rough weather, so you just have to survive a bumpy ride before you reach the ice."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C044",
+              "ielts_question": "Describe a science subject you are interested in",
+              "context": "Difficult science topic",
+              "prompt": "Talk about a tough subject payoff.",
+              "sample_response": "Organic chemistry is infamous for dense formulas, so you just have to survive the basics before everything clicks."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0086",
+              "ielts_question": "Why do some children not like learning science at school?",
+              "context": "Disliking science",
+              "prompt": "Explain why kids struggle early on.",
+              "sample_response": "Some science classes are infamous for heavy memorization, so students feel they have to survive boring chapters before doing real experiments."
+            }
+          ]
+        },
+        {
+          "id": "c26_ct_06",
+          "part_ref": "part_3",
+          "target_frame": "Honestly, the biggest draw for me is [main highlight].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0011",
+              "ielts_question": "Is there a building that you would like to visit?",
+              "context": "Building appeal",
+              "prompt": "Name the #1 reason to visit.",
+              "sample_response": "Honestly, the biggest draw for me is the architecture and the quiet atmosphere inside."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C044",
+              "ielts_question": "Describe a science subject you are interested in",
+              "context": "Favorite science",
+              "prompt": "Highlight biology's appeal.",
+              "sample_response": "Honestly, the biggest draw for me is learning how wild animals communicate with each other."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0087",
+              "ielts_question": "Which science subject is the most important for children to learn?",
+              "context": "Important science",
+              "prompt": "State what attracts learners.",
+              "sample_response": "Honestly, the biggest draw of biology for kids is seeing how it connects directly to their own bodies and nature."
+            }
+          ]
+        },
+        {
+          "id": "c26_ct_07",
+          "part_ref": "part_3",
+          "target_frame": "[Activity A] would be incredible too. Some [options] even offer [activity B], which I'd definitely try.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C042",
+              "ielts_question": "Describe something you would like to learn in the future",
+              "context": "Future skill",
+              "prompt": "Add a bonus activity.",
+              "sample_response": "Taking a beginner diving class would be incredible too. Some schools even offer marine photography trips, which I'd definitely try."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C050",
+              "ielts_question": "Describe an unusual or interesting building you would like to visit",
+              "context": "Landmark visit",
+              "prompt": "Mention an extra tour option.",
+              "sample_response": "Seeing the building at sunset would be incredible too. Some tours even offer rooftop access, which I'd definitely try."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0003",
+              "ielts_question": "Is there an old building you'd like to visit in the future? (Why/Why not?)",
+              "context": "Historic building",
+              "prompt": "Describe an interactive experience.",
+              "sample_response": "Walking through the old courtyard would be incredible too. Some historic sites even offer night lantern tours, which I'd definitely try."
+            }
+          ]
+        },
+        {
+          "id": "c26_ct_08",
+          "part_ref": "part_3",
+          "target_frame": "Even if [challenge] is a little intimidating, [positive outcome/reason].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C042",
+              "ielts_question": "Describe something you would like to learn in the future",
+              "context": "Hard new skill",
+              "prompt": "Accept a slight fear.",
+              "sample_response": "Even if learning a new science skill is a little intimidating, the payoff is totally worth it."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0086",
+              "ielts_question": "Why do some children not like learning science at school?",
+              "context": "Kids and science",
+              "prompt": "Acknowledge classroom anxiety.",
+              "sample_response": "Even if physics formulas look a little intimidating at first, hands-on demos make them fun."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0083",
+              "ielts_question": "Do you think studying biology at school makes students healthier?",
+              "context": "Health literacy",
+              "prompt": "Frame biology positively.",
+              "sample_response": "Even if medical terms sound a little intimidating, studying biology helps students make smarter health choices."
+            }
+          ]
+        },
+        {
+          "id": "c26_ct_09",
+          "part_ref": "part_4",
+          "target_frame": "The only catch is the price tag. Right now, [thing] runs at least [cost].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0003",
+              "ielts_question": "Is there an old building you'd like to visit in the future? (Why/Why not?)",
+              "context": "Travel cost",
+              "prompt": "Explain a budget barrier.",
+              "sample_response": "The only catch is the price tag. Right now, flying across the world to visit historic castles runs at least several thousand dollars."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C050",
+              "ielts_question": "Describe an unusual or interesting building you would like to visit",
+              "context": "Bucket-list visit",
+              "prompt": "Cite the high ticket cost.",
+              "sample_response": "The only catch is the price tag. Right now, a guided trip there runs at least a couple of months' salary."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C042",
+              "ielts_question": "Describe something you would like to learn in the future",
+              "context": "Course fee",
+              "prompt": "Note why a class is delayed.",
+              "sample_response": "The only catch is the price tag. Right now, a specialized robotics course runs at least a few thousand dollars."
+            }
+          ]
+        },
+        {
+          "id": "c26_ct_10",
+          "part_ref": "part_4",
+          "target_frame": "Still, if I ever [milestone], [goal] is the very first place I'm going, and I know I'd feel completely fulfilled.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0011",
+              "ielts_question": "Is there a building that you would like to visit?",
+              "context": "Long-term dream",
+              "prompt": "Close with future determination.",
+              "sample_response": "Still, if I ever save enough, that famous museum is the very first place I'm going, and I know I'd feel completely fulfilled."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C042",
+              "ielts_question": "Describe something you would like to learn in the future",
+              "context": "Future learning",
+              "prompt": "Express excitement for a future goal.",
+              "sample_response": "Still, if I ever get the chance, taking that course is the very first thing I'm doing, and I know I'd feel completely fulfilled."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0087",
+              "ielts_question": "Which science subject is the most important for children to learn?",
+              "context": "Biology value",
+              "prompt": "Link learning to lifelong reward.",
+              "sample_response": "In the end, understanding how our world works helps people live more intentionally and feel genuinely fulfilled."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Use the outline and target phrases to deliver a full 2-minute response before comparing against the canonical model answer.",
+      "items": [
+        {
+          "id": "c26_sp_01",
+          "question": "Describe a place you would like to visit in the future",
+          "cue_points": [
+            "Where this place is and how you know about it",
+            "How you would travel there",
+            "What you would like to see and do there",
+            "And explain why you haven't visited it yet"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Destination and Appeal",
+              "goal": "Introduce Antarctica, how travel vlogs sparked your interest, and why it feels safe yet wild.",
+              "keywords": [
+                "ultimate bucket-list trip",
+                "travel vlogs",
+                "once-in-a-lifetime adventure",
+                "massive expedition ship",
+                "out there in the wild"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Journey and the Drake Passage",
+              "goal": "Explain the route through southern Argentina and the infamous ocean crossing.",
+              "keywords": [
+                "southern tip",
+                "hop on a cruise ship",
+                "Drake Passage",
+                "crazy currents",
+                "super bumpy ride"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Wildlife and Activities",
+              "goal": "Highlight penguins, curious orcas, whale sightings, and kayaking in icy water.",
+              "keywords": [
+                "biggest draw",
+                "massive colonies of penguins",
+                "pod swims up",
+                "blue whales",
+                "kayaking with whales"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Cost, Priorities, and Future Goal",
+              "goal": "Explain the price barrier, family priorities, and future sense of fulfillment.",
+              "keywords": [
+                "only catch",
+                "price tag",
+                "runs at least",
+                "parents and siblings",
+                "completely fulfilled"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0003",
+              "text": "Is there an old building you'd like to visit in the future? (Why/Why not?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0011",
+              "text": "Is there a building that you would like to visit?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0105",
+              "text": "Would you visit a country because of its geographical location?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0041",
+              "text": "Would you like to stay at home a lot in the future?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C050",
+              "text": "Describe an unusual or interesting building you would like to visit"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C042",
+              "text": "Describe something you would like to learn in the future"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C044",
+              "text": "Describe a science subject you are interested in"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C057",
+              "text": "Describe an interesting building you saw during a trip"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0080",
+              "text": "How do you get to know about scientific news?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0083",
+              "text": "Do you think studying biology at school makes students healthier?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0086",
+              "text": "Why do some children not like learning science at school?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0087",
+              "text": "Which science subject is the most important for children to learn?"
+            }
+          ],
+          "target_phrases": [
+            "ultimate bucket-list trip",
+            "completely obsessed",
+            "once-in-a-lifetime adventure",
+            "out there in the wild",
+            "southern tip",
+            "infamous for",
+            "super bumpy ride",
+            "the biggest draw",
+            "check me out",
+            "a little intimidating",
+            "the only catch",
+            "feel completely fulfilled"
+          ],
+          "model_answer": "If I could travel anywhere in the world, my ultimate bucket-list trip would definitely be Antarctica. After watching tons of travel vlogs about it, I've become completely obsessed. It's a true once-in-a-lifetime adventure, and since you go down there on a massive expedition ship, it feels pretty safe while still being totally out there in the wild.\n\nTo get there, I'd have to fly down to the southern tip of Argentina and hop on a cruise ship to cross the Drake Passage. That stretch of ocean is infamous for crazy currents and rough weather where two oceans collide, so you just have to survive a super bumpy ride for a couple of days before the waters calm down and you actually reach the continent.\n\nHonestly, the biggest draw for me is the wildlife. I'd love to see massive colonies of penguins waddling around in a line. I'm also obsessed with orcas. Since wild orcas don't actually attack humans, I'd love to stand on the ice while a pod swims up to check me out, probably wondering if I'm a seal, and just watch them talk to each other. Spotting blue whales or sperm whales feeding right near the boat would be incredible too. Some cruises even offer kayaking with whales, which I'd definitely try, even if that freezing water is a little intimidating.\n\nThe only catch is the price tag. Right now, a trip like that runs at least fifteen to sixteen thousand dollars. I'd feel way too guilty spending that much when it could go toward giving my parents and siblings a much better life. Still, if I ever become a millionaire, Antarctica is the very first place I'm going, and I know I'd feel completely fulfilled."
+        }
+      ]
+    }
+  ]
+}

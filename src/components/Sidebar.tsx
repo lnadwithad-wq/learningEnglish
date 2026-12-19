@@ -2,14 +2,14 @@ import React from 'react';
 import {
   BarChart3,
   BookMarked,
-  BookOpen,
   Compass,
   FolderOpen,
   Home,
   Layers,
+  MessageCircle,
   Mic,
   NotebookPen,
-  PenLine,
+  Radio,
   RotateCcw,
   Sparkles,
   type LucideIcon,
@@ -21,12 +21,12 @@ export { formatDuration };
 export type NavTab =
   | 'today'
   | 'progress'
+  | 'speaking_p1'
+  | 'speaking_p2'
+  | 'everyday_spoken'
+  | 'speaking_inventory'
   | 'topics'
-  | 'vocabulary'
-  | 'grammar'
-  | 'reading'
-  | 'writing'
-  | 'speaking'
+  | 'writing_inventory'
   | 'review'
   | 'collection'
   | 'notebook'
@@ -54,8 +54,7 @@ export function Sidebar({ active, onNavigate, reviewDueCount }: SidebarProps) {
   return (
     <aside className="sidebar" aria-label="Primary navigation">
       <div className="brand-header">
-        <div className="brand-title">Mandy's Class</div>
-        <div className="brand-sub">She is learning how to write.</div>
+        <div className="brand-title">Mandy is learning English</div>
       </div>
 
       <div className="sidebar-scroll">
@@ -63,13 +62,15 @@ export function Sidebar({ active, onNavigate, reviewDueCount }: SidebarProps) {
         {renderBtn('today', 'Today', Home)}
         {renderBtn('progress', 'Progress', BarChart3)}
 
-        <div className="nav-section-label">Study</div>
+        <div className="nav-section-label">Speaking</div>
+        {renderBtn('speaking_p1', 'Speaking Part 1', Mic)}
+        {renderBtn('speaking_p2', 'Speaking Part 2', Radio)}
+        {renderBtn('everyday_spoken', 'Everyday Spoken', MessageCircle)}
+        {renderBtn('speaking_inventory', 'Inventory', Sparkles)}
+
+        <div className="nav-section-label">Writing</div>
         {renderBtn('topics', 'Topics', Compass)}
-        {renderBtn('vocabulary', 'Vocabulary', Layers)}
-        {renderBtn('grammar', 'Grammar & Craft', Sparkles)}
-        {renderBtn('reading', 'Reading', BookOpen)}
-        {renderBtn('writing', 'Writing', PenLine)}
-        {renderBtn('speaking', 'Speaking', Mic)}
+        {renderBtn('writing_inventory', 'Inventory', Layers)}
 
         <div className="nav-section-label">Personal Space</div>
         {renderBtn('review', 'Review', RotateCcw, reviewDueCount)}

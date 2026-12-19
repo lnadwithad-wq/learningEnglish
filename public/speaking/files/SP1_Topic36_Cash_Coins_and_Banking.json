@@ -1,0 +1,1944 @@
+{
+  "topic_id": 36,
+  "topic": "Cash, Coins, and Banking",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 33,
+    "matching_rounds": 3,
+    "core_sentences": 16,
+    "gap_fill_items_total": 48,
+    "pass1_total_blanks": 65,
+    "pass2_total_blanks": 150,
+    "pass3_total_blanks": 190,
+    "context_transfer_prompts": 33,
+    "error_correction_items": 14,
+    "reconstruction_items": 16,
+    "speaking_questions": 7
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a school-issued bank account",
+          "meaning": "an account opened or provided officially through a school or university"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a personal bank account",
+          "meaning": "a regular account owned by an individual for everyday money management"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "for pretty much everything",
+          "meaning": "for almost all situations, tasks, or purchases"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "hands down",
+          "meaning": "without any doubt; easily the clear winner"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "barely carry cash",
+          "meaning": "almost never keep physical bills or coins on you"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "QR-code payments",
+          "meaning": "cashless transactions made by scanning a square barcode with a phone"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "not see the point",
+          "meaning": "think there is no good reason or value in doing something"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "everyday transactions",
+          "meaning": "ordinary daily purchases and payments"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "come across [coins]",
+          "meaning": "encounter or find something by chance in daily life"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "the exact amount",
+          "meaning": "the precise sum of money owed, with no change needed"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "small bills",
+          "meaning": "low-value paper banknotes"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "develop an interest in [coins]",
+          "meaning": "gradually start finding a hobby or topic engaging"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "think of [coins] as [valuable]",
+          "meaning": "view or judge something in a particular way"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "structure",
+          "phrase": "get why [people collect them]",
+          "meaning": "understand the reason behind someone's habit or opinion"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "the standard way to pay",
+          "meaning": "the normal, most widely used method of payment"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "take over",
+          "meaning": "replace something else and become the dominant option"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "become pretty irrelevant",
+          "meaning": "stop being useful or important in modern life"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "lug [coins] around",
+          "meaning": "carry something heavy, bulky, or annoying wherever you go"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "keep track of [denominations]",
+          "meaning": "stay aware of and remember details accurately"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "be a pain",
+          "meaning": "be frustrating, annoying, or inconvenient to deal with"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "transfer money through [a banking app]",
+          "meaning": "send funds electronically using a mobile bank application"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "go cashless",
+          "meaning": "pay electronically instead of using physical bills or coins"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "structure",
+          "phrase": "there are two layers to [it]",
+          "meaning": "a topic can be understood at two distinct levels of depth"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "structure",
+          "phrase": "on a personal level",
+          "meaning": "looking at how something affects an individual directly"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a savings account",
+          "meaning": "a bank account designed to store money and earn interest"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "foreign currency exchange",
+          "meaning": "the service of converting one country's money into another's"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "pay in installments",
+          "meaning": "spread a large purchase into smaller scheduled payments over time"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "the interest rate",
+          "meaning": "the percentage charged on a loan or paid on savings"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "the bigger picture",
+          "meaning": "the wider, long-term view of a situation beyond small details"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "financial intermediaries",
+          "meaning": "institutions that channel funds between savers and borrowers"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "need capital",
+          "meaning": "require money to start, operate, or expand a business"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "earn interest on [savings]",
+          "meaning": "receive extra money paid by a bank for keeping deposits there"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "keep money circulating through the economy",
+          "meaning": "ensure funds keep moving actively among savers, firms, and buyers"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I just have ___ regular personal bank account, and I've always used it ___ pretty much everything.",
+          "cues": [],
+          "answers": [
+            "a",
+            "for"
+          ],
+          "full_sentence": "I just have a regular personal bank account, and I've always used it for pretty much everything.",
+          "note": "use X for Y | pretty much everything"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "QR-code payments are everywhere ___ Vietnam, ___ most of ___ time all I need is my phone ___ groceries, food orders, sending money ___ someone, you name it.",
+          "cues": [],
+          "answers": [
+            "in",
+            "so",
+            "the",
+            "for",
+            "to"
+          ],
+          "full_sentence": "QR-code payments are everywhere in Vietnam, so most of the time all I need is my phone for groceries, food orders, sending money to someone, you name it.",
+          "note": "most of the time | send money to someone | you name it"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "___ a place demands cash, I don't see ___ point.",
+          "cues": [],
+          "answers": [
+            "Unless",
+            "the"
+          ],
+          "full_sentence": "Unless a place demands cash, I don't see the point.",
+          "note": "Unless + clause | don't see the point"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "Nobody really uses coins ___ everyday transactions ___ Vietnam anymore, ___ I almost never come ___ them.",
+          "cues": [],
+          "answers": [
+            "in",
+            "in",
+            "so",
+            "across"
+          ],
+          "full_sentence": "Nobody really uses coins in everyday transactions in Vietnam anymore, so I almost never come across them.",
+          "note": "everyday transactions | come across"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I only carry cash ___ I need it ___ something like ___ bus or parking, and even then, finding ___ exact amount is ___ hassle because people don't always have change.",
+          "cues": [],
+          "answers": [
+            "when",
+            "for",
+            "the",
+            "the",
+            "a"
+          ],
+          "full_sentence": "I only carry cash when I need it for something like the bus or parking, and even then, finding the exact amount is a hassle because people don't always have change.",
+          "note": "finding the exact amount | is a hassle | have change"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Honestly, ___ I can just pay electronically, coins and small bills feel ___ inconvenient.",
+          "cues": [],
+          "answers": [
+            "when",
+            "pretty"
+          ],
+          "full_sentence": "Honestly, when I can just pay electronically, coins and small bills feel pretty inconvenient.",
+          "note": "pay electronically | small bills | feel + adjective"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Coins aren't really part ___ everyday life ___ Vietnam anymore, ___ I never developed ___ interest ___ them.",
+          "cues": [],
+          "answers": [
+            "of",
+            "in",
+            "so",
+            "an",
+            "in"
+          ],
+          "full_sentence": "Coins aren't really part of everyday life in Vietnam anymore, so I never developed an interest in them.",
+          "note": "part of everyday life | develop an interest in"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I ___ get ___ people ___ other countries collect them, though, especially coins ___ different periods ___ places.",
+          "cues": [],
+          "answers": [
+            "do",
+            "why",
+            "in",
+            "from",
+            "or"
+          ],
+          "full_sentence": "I do get why people in other countries collect them, though, especially coins from different periods or places.",
+          "note": "emphatic 'I do get why' | from different periods or places"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "A long, long time ___, coins were most likely ___ standard way ___ pay ___ small things, and then paper money took ___.",
+          "cues": [],
+          "answers": [
+            "ago",
+            "the",
+            "to",
+            "for",
+            "over"
+          ],
+          "full_sentence": "A long, long time ago, coins were most likely the standard way to pay for small things, and then paper money took over.",
+          "note": "the standard way to pay for | take over"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "Nowadays people just pay ___ their phones, ___ both cash and coins have become pretty irrelevant ___ ___ lot ___ places.",
+          "cues": [],
+          "answers": [
+            "with",
+            "so",
+            "in",
+            "a",
+            "of"
+          ],
+          "full_sentence": "Nowadays people just pay with their phones, so both cash and coins have become pretty irrelevant in a lot of places.",
+          "note": "pay with their phones | both A and B | in a lot of places"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "They're tiny, ___ they're easy ___ lose, and lugging ___ bunch ___ them around is annoying.",
+          "cues": [],
+          "answers": [
+            "so",
+            "to",
+            "a",
+            "of"
+          ],
+          "full_sentence": "They're tiny, so they're easy to lose, and lugging a bunch of them around is annoying.",
+          "note": "easy to lose | lug a bunch of them around"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "You also have ___ keep track ___ all ___ denominations, ___ is ___ pain.",
+          "cues": [],
+          "answers": [
+            "to",
+            "of",
+            "the",
+            "which",
+            "a"
+          ],
+          "full_sentence": "You also have to keep track of all the denominations, which is a pain.",
+          "note": "keep track of | non-defining 'which' | be a pain"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "I'd much rather scan ___ QR code ___ transfer money ___ my banking app, ___ no exact change ___ worry about.",
+          "cues": [],
+          "answers": [
+            "a",
+            "or",
+            "through",
+            "with",
+            "to"
+          ],
+          "full_sentence": "I'd much rather scan a QR code or transfer money through my banking app, with no exact change to worry about.",
+          "note": "would much rather + bare V | transfer through | with no X to worry about"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "Some even let you pay ___ installments, ___ can be handy depending ___ ___ interest rate.",
+          "cues": [],
+          "answers": [
+            "in",
+            "which",
+            "on",
+            "the"
+          ],
+          "full_sentence": "Some even let you pay in installments, which can be handy depending on the interest rate.",
+          "note": "let + object + bare V | pay in installments | depending on"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "They connect people ___ have money ___ save ___ those who need capital, ___ businesses can expand and invest while depositors earn interest ___ their savings.",
+          "cues": [],
+          "answers": [
+            "who",
+            "to",
+            "with",
+            "so",
+            "on"
+          ],
+          "full_sentence": "They connect people who have money to save with those who need capital, so businesses can expand and invest while depositors earn interest on their savings.",
+          "note": "connect A with B | earn interest on + savings"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "Basically, banks keep money circulating ___ ___ economy.",
+          "cues": [],
+          "answers": [
+            "through",
+            "the"
+          ],
+          "full_sentence": "Basically, banks keep money circulating through the economy.",
+          "note": "keep + object + V-ing | through the economy"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I just have ___ ___ ___ bank account, and I've always ___ it ___ ___ ___ everything.",
+          "cues": [
+            "article",
+            "standard/ordinary",
+            "private",
+            "relied on",
+            "prep.",
+            "almost",
+            "nearly"
+          ],
+          "answers": [
+            "a",
+            "regular",
+            "personal",
+            "used",
+            "for",
+            "pretty",
+            "much"
+          ],
+          "full_sentence": "I just have a regular personal bank account, and I've always used it for pretty much everything."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "QR-code payments are ___ ___ Vietnam, ___ most of ___ time all I need is my phone ___ groceries, food ___, ___ money ___ someone, ___ ___ ___.",
+          "cues": [
+            "all over",
+            "prep.",
+            "conj.",
+            "article",
+            "prep.",
+            "deliveries",
+            "transferring",
+            "prep.",
+            "pronoun",
+            "mention",
+            "pronoun"
+          ],
+          "answers": [
+            "everywhere",
+            "in",
+            "so",
+            "the",
+            "for",
+            "orders",
+            "sending",
+            "to",
+            "you",
+            "name",
+            "it"
+          ],
+          "full_sentence": "QR-code payments are everywhere in Vietnam, so most of the time all I need is my phone for groceries, food orders, sending money to someone, you name it."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "___ a place ___ ___, I don't ___ ___ ___.",
+          "cues": [
+            "except if",
+            "insists on",
+            "bills/paper",
+            "notice/get",
+            "article",
+            "reason/purpose"
+          ],
+          "answers": [
+            "Unless",
+            "demands",
+            "cash",
+            "see",
+            "the",
+            "point"
+          ],
+          "full_sentence": "Unless a place demands cash, I don't see the point."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "Nobody really uses coins ___ ___ ___ ___ Vietnam anymore, ___ I almost never ___ ___ them.",
+          "cues": [
+            "prep.",
+            "daily",
+            "deals/payments",
+            "prep.",
+            "conj.",
+            "bump",
+            "prep."
+          ],
+          "answers": [
+            "in",
+            "everyday",
+            "transactions",
+            "in",
+            "so",
+            "come",
+            "across"
+          ],
+          "full_sentence": "Nobody really uses coins in everyday transactions in Vietnam anymore, so I almost never come across them."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I only ___ cash ___ I need it ___ something like ___ bus or parking, and ___ ___, finding ___ ___ ___ is ___ ___ because people don't always have ___.",
+          "cues": [
+            "bring",
+            "conj.",
+            "prep.",
+            "article",
+            "still",
+            "at that point",
+            "article",
+            "precise",
+            "sum",
+            "article",
+            "nuisance",
+            "loose coins"
+          ],
+          "answers": [
+            "carry",
+            "when",
+            "for",
+            "the",
+            "even",
+            "then",
+            "the",
+            "exact",
+            "amount",
+            "a",
+            "hassle",
+            "change"
+          ],
+          "full_sentence": "I only carry cash when I need it for something like the bus or parking, and even then, finding the exact amount is a hassle because people don't always have change."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Honestly, ___ I can just ___ ___, coins and ___ ___ feel ___ ___.",
+          "cues": [
+            "conj.",
+            "settle",
+            "digitally",
+            "tiny/low",
+            "notes",
+            "quite/fairly",
+            "awkward"
+          ],
+          "answers": [
+            "when",
+            "pay",
+            "electronically",
+            "small",
+            "bills",
+            "pretty",
+            "inconvenient"
+          ],
+          "full_sentence": "Honestly, when I can just pay electronically, coins and small bills feel pretty inconvenient."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "Coins aren't really ___ ___ ___ life ___ Vietnam anymore, ___ I never ___ ___ ___ ___ them.",
+          "cues": [
+            "piece",
+            "prep.",
+            "daily",
+            "prep.",
+            "conj.",
+            "formed/grew",
+            "article",
+            "curiosity",
+            "prep."
+          ],
+          "answers": [
+            "part",
+            "of",
+            "everyday",
+            "in",
+            "so",
+            "developed",
+            "an",
+            "interest",
+            "in"
+          ],
+          "full_sentence": "Coins aren't really part of everyday life in Vietnam anymore, so I never developed an interest in them."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I ___ ___ ___ people ___ other countries ___ them, though, ___ coins ___ ___ ___ ___ places.",
+          "cues": [
+            "aux.",
+            "grasp",
+            "conj.",
+            "prep.",
+            "gather",
+            "notably",
+            "prep.",
+            "varied",
+            "eras",
+            "conj."
+          ],
+          "answers": [
+            "do",
+            "get",
+            "why",
+            "in",
+            "collect",
+            "especially",
+            "from",
+            "different",
+            "periods",
+            "or"
+          ],
+          "full_sentence": "I do get why people in other countries collect them, though, especially coins from different periods or places."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "A long, long time ___, coins were ___ likely ___ ___ ___ ___ ___ ___ small things, and then ___ ___ ___ ___.",
+          "cues": [
+            "past marker",
+            "superlative",
+            "article",
+            "default",
+            "method",
+            "infinitive",
+            "settle",
+            "prep.",
+            "sheet/bill",
+            "cash",
+            "assumed",
+            "particle"
+          ],
+          "answers": [
+            "ago",
+            "most",
+            "the",
+            "standard",
+            "way",
+            "to",
+            "pay",
+            "for",
+            "paper",
+            "money",
+            "took",
+            "over"
+          ],
+          "full_sentence": "A long, long time ago, coins were most likely the standard way to pay for small things, and then paper money took over."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ people just pay ___ their phones, ___ ___ cash and coins ___ ___ pretty ___ ___ ___ ___ ___ places.",
+          "cues": [
+            "currently",
+            "prep.",
+            "conj.",
+            "pair word",
+            "aux.",
+            "grown",
+            "outdated",
+            "prep.",
+            "article",
+            "bunch",
+            "prep."
+          ],
+          "answers": [
+            "Nowadays",
+            "with",
+            "so",
+            "both",
+            "have",
+            "become",
+            "irrelevant",
+            "in",
+            "a",
+            "lot",
+            "of"
+          ],
+          "full_sentence": "Nowadays people just pay with their phones, so both cash and coins have become pretty irrelevant in a lot of places."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "They're ___, ___ they're easy ___ ___, and ___ ___ ___ ___ them ___ is ___.",
+          "cues": [
+            "miniature",
+            "conj.",
+            "infinitive",
+            "misplace",
+            "hauling",
+            "article",
+            "pile/ton",
+            "prep.",
+            "particle",
+            "bothersome"
+          ],
+          "answers": [
+            "tiny",
+            "so",
+            "to",
+            "lose",
+            "lugging",
+            "a",
+            "bunch",
+            "of",
+            "around",
+            "annoying"
+          ],
+          "full_sentence": "They're tiny, so they're easy to lose, and lugging a bunch of them around is annoying."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "You also have ___ ___ ___ ___ all ___ ___, ___ is ___ ___.",
+          "cues": [
+            "infinitive",
+            "hold",
+            "count/tab",
+            "prep.",
+            "article",
+            "value tiers",
+            "rel. pronoun",
+            "article",
+            "headache"
+          ],
+          "answers": [
+            "to",
+            "keep",
+            "track",
+            "of",
+            "the",
+            "denominations",
+            "which",
+            "a",
+            "pain"
+          ],
+          "full_sentence": "You also have to keep track of all the denominations, which is a pain."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "I'd much ___ ___ ___ QR code ___ ___ money ___ my banking app, ___ no ___ ___ ___ ___ about.",
+          "cues": [
+            "prefer",
+            "read digitally",
+            "article",
+            "conj.",
+            "wire/send",
+            "via",
+            "prep.",
+            "precise",
+            "loose coins",
+            "infinitive",
+            "fret"
+          ],
+          "answers": [
+            "rather",
+            "scan",
+            "a",
+            "or",
+            "transfer",
+            "through",
+            "with",
+            "exact",
+            "change",
+            "to",
+            "worry"
+          ],
+          "full_sentence": "I'd much rather scan a QR code or transfer money through my banking app, with no exact change to worry about."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "Some even ___ you pay ___ ___, ___ can be ___ ___ ___ ___ ___ ___.",
+          "cues": [
+            "allow",
+            "prep.",
+            "monthly slices",
+            "rel. pronoun",
+            "useful",
+            "based",
+            "prep.",
+            "article",
+            "borrowing fee",
+            "percentage"
+          ],
+          "answers": [
+            "let",
+            "in",
+            "installments",
+            "which",
+            "handy",
+            "depending",
+            "on",
+            "the",
+            "interest",
+            "rate"
+          ],
+          "full_sentence": "Some even let you pay in installments, which can be handy depending on the interest rate."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "They ___ people ___ have money ___ save ___ those who need ___, ___ businesses can ___ and invest while ___ ___ ___ ___ their ___.",
+          "cues": [
+            "link",
+            "rel. pronoun",
+            "infinitive",
+            "prep.",
+            "funding",
+            "conj.",
+            "grow",
+            "savers",
+            "gain",
+            "yield/return",
+            "prep.",
+            "stored funds"
+          ],
+          "answers": [
+            "connect",
+            "who",
+            "to",
+            "with",
+            "capital",
+            "so",
+            "expand",
+            "depositors",
+            "earn",
+            "interest",
+            "on",
+            "savings"
+          ],
+          "full_sentence": "They connect people who have money to save with those who need capital, so businesses can expand and invest while depositors earn interest on their savings."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "___, banks ___ money ___ ___ ___ ___.",
+          "cues": [
+            "in short",
+            "maintain",
+            "flowing",
+            "via",
+            "article",
+            "market system"
+          ],
+          "answers": [
+            "Basically",
+            "keep",
+            "circulating",
+            "through",
+            "the",
+            "economy"
+          ],
+          "full_sentence": "Basically, banks keep money circulating through the economy."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I just have ___ ___ ___ ___ ___, and I've always ___ it ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "regular",
+            "personal",
+            "bank",
+            "account",
+            "used",
+            "for",
+            "pretty",
+            "much",
+            "everything"
+          ],
+          "full_sentence": "I just have a regular personal bank account, and I've always used it for pretty much everything."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "QR-code ___ are ___ ___ Vietnam, ___ ___ ___ ___ time all I ___ is my phone ___ ___, food ___, ___ money ___ someone, ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "payments",
+            "everywhere",
+            "in",
+            "so",
+            "most",
+            "of",
+            "the",
+            "need",
+            "for",
+            "groceries",
+            "orders",
+            "sending",
+            "to",
+            "you",
+            "name",
+            "it"
+          ],
+          "full_sentence": "QR-code payments are everywhere in Vietnam, so most of the time all I need is my phone for groceries, food orders, sending money to someone, you name it."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___ ___ ___ ___ ___, I don't ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Unless",
+            "a",
+            "place",
+            "demands",
+            "cash",
+            "see",
+            "the",
+            "point"
+          ],
+          "full_sentence": "Unless a place demands cash, I don't see the point."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "Nobody really ___ ___ ___ ___ ___ ___ Vietnam ___, ___ I almost never ___ ___ them.",
+          "cues": [],
+          "answers": [
+            "uses",
+            "coins",
+            "in",
+            "everyday",
+            "transactions",
+            "in",
+            "anymore",
+            "so",
+            "come",
+            "across"
+          ],
+          "full_sentence": "Nobody really uses coins in everyday transactions in Vietnam anymore, so I almost never come across them."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I only ___ ___ ___ I need it ___ something like ___ bus or parking, and ___ ___, ___ ___ ___ ___ is ___ ___ because people don't always ___ ___.",
+          "cues": [],
+          "answers": [
+            "carry",
+            "cash",
+            "when",
+            "for",
+            "the",
+            "even",
+            "then",
+            "finding",
+            "the",
+            "exact",
+            "amount",
+            "a",
+            "hassle",
+            "have",
+            "change"
+          ],
+          "full_sentence": "I only carry cash when I need it for something like the bus or parking, and even then, finding the exact amount is a hassle because people don't always have change."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___, ___ I can just ___ ___, ___ and ___ ___ feel ___ ___.",
+          "cues": [],
+          "answers": [
+            "Honestly",
+            "when",
+            "pay",
+            "electronically",
+            "coins",
+            "small",
+            "bills",
+            "pretty",
+            "inconvenient"
+          ],
+          "full_sentence": "Honestly, when I can just pay electronically, coins and small bills feel pretty inconvenient."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "Coins aren't really ___ ___ ___ ___ ___ Vietnam ___, ___ I never ___ ___ ___ ___ them.",
+          "cues": [],
+          "answers": [
+            "part",
+            "of",
+            "everyday",
+            "life",
+            "in",
+            "anymore",
+            "so",
+            "developed",
+            "an",
+            "interest",
+            "in"
+          ],
+          "full_sentence": "Coins aren't really part of everyday life in Vietnam anymore, so I never developed an interest in them."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I ___ ___ ___ people ___ other countries ___ them, ___, ___ coins ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "do",
+            "get",
+            "why",
+            "in",
+            "collect",
+            "though",
+            "especially",
+            "from",
+            "different",
+            "periods",
+            "or",
+            "places"
+          ],
+          "full_sentence": "I do get why people in other countries collect them, though, especially coins from different periods or places."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "A long, long time ___, ___ were ___ ___ ___ ___ ___ ___ ___ ___ small things, and then ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "ago",
+            "coins",
+            "most",
+            "likely",
+            "the",
+            "standard",
+            "way",
+            "to",
+            "pay",
+            "for",
+            "paper",
+            "money",
+            "took",
+            "over"
+          ],
+          "full_sentence": "A long, long time ago, coins were most likely the standard way to pay for small things, and then paper money took over."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ people just ___ ___ their ___, ___ ___ ___ and ___ ___ ___ ___ ___ ___ ___ ___ ___ places.",
+          "cues": [],
+          "answers": [
+            "Nowadays",
+            "pay",
+            "with",
+            "phones",
+            "so",
+            "both",
+            "cash",
+            "coins",
+            "have",
+            "become",
+            "pretty",
+            "irrelevant",
+            "in",
+            "a",
+            "lot",
+            "of"
+          ],
+          "full_sentence": "Nowadays people just pay with their phones, so both cash and coins have become pretty irrelevant in a lot of places."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "They're ___, ___ they're ___ ___ ___, and ___ ___ ___ ___ them ___ is ___.",
+          "cues": [],
+          "answers": [
+            "tiny",
+            "so",
+            "easy",
+            "to",
+            "lose",
+            "lugging",
+            "a",
+            "bunch",
+            "of",
+            "around",
+            "annoying"
+          ],
+          "full_sentence": "They're tiny, so they're easy to lose, and lugging a bunch of them around is annoying."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "You also ___ ___ ___ ___ ___ ___ ___ ___, ___ is ___ ___.",
+          "cues": [],
+          "answers": [
+            "have",
+            "to",
+            "keep",
+            "track",
+            "of",
+            "all",
+            "the",
+            "denominations",
+            "which",
+            "a",
+            "pain"
+          ],
+          "full_sentence": "You also have to keep track of all the denominations, which is a pain."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "I'd much ___ ___ ___ QR code ___ ___ ___ ___ my ___ app, ___ no ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "rather",
+            "scan",
+            "a",
+            "or",
+            "transfer",
+            "money",
+            "through",
+            "banking",
+            "with",
+            "exact",
+            "change",
+            "to",
+            "worry",
+            "about"
+          ],
+          "full_sentence": "I'd much rather scan a QR code or transfer money through my banking app, with no exact change to worry about."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "Some even ___ you ___ ___ ___, ___ can be ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "let",
+            "pay",
+            "in",
+            "installments",
+            "which",
+            "handy",
+            "depending",
+            "on",
+            "the",
+            "interest",
+            "rate"
+          ],
+          "full_sentence": "Some even let you pay in installments, which can be handy depending on the interest rate."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "They ___ people ___ have money ___ ___ ___ those who need ___, ___ businesses can ___ and ___ while ___ ___ ___ ___ their ___.",
+          "cues": [],
+          "answers": [
+            "connect",
+            "who",
+            "to",
+            "save",
+            "with",
+            "capital",
+            "so",
+            "expand",
+            "invest",
+            "depositors",
+            "earn",
+            "interest",
+            "on",
+            "savings"
+          ],
+          "full_sentence": "They connect people who have money to save with those who need capital, so businesses can expand and invest while depositors earn interest on their savings."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "___, ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Basically",
+            "banks",
+            "keep",
+            "money",
+            "circulating",
+            "through",
+            "the",
+            "economy"
+          ],
+          "full_sentence": "Basically, banks keep money circulating through the economy."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "[option], hands down",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing between cooking and ordering in",
+              "prompt": "Say eating home-cooked food is clearly the better choice.",
+              "answer": "Home-cooked food, hands down. It's cheaper, healthier, and tastes better than takeout."
+            },
+            {
+              "label": "B",
+              "context": "Picking a seat on a plane",
+              "prompt": "Say the window seat wins easily every time.",
+              "answer": "Window seat, hands down. I love leaning against the wall and falling asleep."
+            },
+            {
+              "label": "C",
+              "context": "Comparing morning and night workouts",
+              "prompt": "Say evening gym sessions are obviously your favorite.",
+              "answer": "Evening workouts, hands down. I have way more energy after class than at six in the morning."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "don't see the point (of [V-ing])",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Printing boarding passes",
+              "prompt": "Say you see no reason to print a ticket when it is on your phone.",
+              "answer": "When the QR code is already on my phone, I don't see the point of printing a paper boarding pass."
+            },
+            {
+              "label": "B",
+              "context": "Buying designer water bottles",
+              "prompt": "Say spending huge money on a trendy bottle seems pointless.",
+              "answer": "If a regular bottle keeps water cold all day, I don't see the point of paying triple for a logo."
+            },
+            {
+              "label": "C",
+              "context": "Waiting in line for a hyped cafe",
+              "prompt": "Say standing outside for an hour just for coffee makes no sense.",
+              "answer": "There are great cafes on every corner, so I don't see the point of waiting an hour for one drink."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "almost never come across [plural noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Using public payphones",
+              "prompt": "Say you hardly ever see a street payphone anymore.",
+              "answer": "Everyone has a smartphone now, so you almost never come across public payphones on the street."
+            },
+            {
+              "label": "B",
+              "context": "Reading printed maps",
+              "prompt": "Say paper road maps are practically gone from daily life.",
+              "answer": "With GPS apps everywhere, I almost never come across paper maps outside of tourist booths."
+            },
+            {
+              "label": "C",
+              "context": "Buying physical CDs",
+              "prompt": "Say music CDs are rare to see in shops these days.",
+              "answer": "Since most people stream music, I almost never come across CD stores anymore."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "develop an interest in [noun/V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Trying a new hobby",
+              "prompt": "Say you slowly started enjoying home cooking during college.",
+              "answer": "After moving out for college, I gradually developed an interest in cooking simple meals at home."
+            },
+            {
+              "label": "B",
+              "context": "Following a sport",
+              "prompt": "Say watching matches with friends made you like badminton.",
+              "answer": "I used to skip PE, but I developed an interest in badminton once my roommates started playing every Friday."
+            },
+            {
+              "label": "C",
+              "context": "Learning about history",
+              "prompt": "Say a podcast got you hooked on local history.",
+              "answer": "Listening to a storytelling podcast helped me develop an interest in modern Vietnamese history."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "I do get why [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "People who camp outdoors",
+              "prompt": "Say you understand the appeal even though you prefer hotels.",
+              "answer": "I'm a hotel person myself, but I do get why people love waking up in a tent by the lake."
+            },
+            {
+              "label": "B",
+              "context": "Friends who love early mornings",
+              "prompt": "Say you see why waking up at five feels peaceful to them.",
+              "answer": "I'm definitely a night owl, yet I do get why people enjoy having quiet hours before everyone else wakes up."
+            },
+            {
+              "label": "C",
+              "context": "Paying extra for express shipping",
+              "prompt": "Say you understand paying more when you need something fast.",
+              "answer": "Usually I wait for standard delivery, though I do get why people pay extra for same-day shipping."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "lug [plural noun] around",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Carrying heavy textbooks",
+              "prompt": "Say students hate dragging thick books across campus.",
+              "answer": "Now that we have PDFs on tablets, nobody wants to lug five heavy textbooks around all day."
+            },
+            {
+              "label": "B",
+              "context": "Bringing camera gear on vacation",
+              "prompt": "Say hauling a big tripod gets tiring on a walking tour.",
+              "answer": "The photos look amazing, but lugging a bulky camera and tripod around in the heat wears you out."
+            },
+            {
+              "label": "C",
+              "context": "Taking extra jackets while traveling",
+              "prompt": "Say carrying winter coats through an airport is annoying.",
+              "answer": "Lugging two thick coats around an airport just because the weather might drop is such a hassle."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "keep track of [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Managing monthly spending",
+              "prompt": "Say you use an app to monitor every small expense.",
+              "answer": "I log every coffee and bus ride in a budget app to keep track of my monthly spending."
+            },
+            {
+              "label": "B",
+              "context": "Following group projects",
+              "prompt": "Say a shared checklist helps everyone remember deadlines.",
+              "answer": "We put all our tasks on a shared board so it's easy to keep track of who's doing what."
+            },
+            {
+              "label": "C",
+              "context": "Remembering passwords",
+              "prompt": "Say you rely on a manager because you have too many logins.",
+              "answer": "I have dozens of accounts now, so a password manager helps me keep track of them safely."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "[gerund/noun] is a pain",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Commuting in heavy rain",
+              "prompt": "Say wearing a wet raincoat on a motorbike is miserable.",
+              "answer": "Putting on a soggy raincoat and fighting rush-hour traffic is a pain."
+            },
+            {
+              "label": "B",
+              "context": "Canceling an online subscription",
+              "prompt": "Say calling customer service just to cancel is frustrating.",
+              "answer": "Apps that let you join in one tap but make you call to cancel are such a pain."
+            },
+            {
+              "label": "C",
+              "context": "Packing liquids for a flight",
+              "prompt": "Say measuring tiny bottles for airport security is annoying.",
+              "answer": "Sorting every shampoo and lotion into tiny travel bottles is a pain."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "on a personal level",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Talking about remote work",
+              "prompt": "Say individually you save time by not commuting.",
+              "answer": "On a personal level, working from home gives me an extra hour every morning to rest and exercise."
+            },
+            {
+              "label": "B",
+              "context": "Discussing recycling rules",
+              "prompt": "Say sorting trash helps you feel more mindful.",
+              "answer": "On a personal level, sorting plastics and paper makes me way more aware of how much waste I produce."
+            },
+            {
+              "label": "C",
+              "context": "Evaluating a new transit line",
+              "prompt": "Say for you personally the metro cuts stress.",
+              "answer": "On a personal level, the new metro line means I can read on my commute instead of dodging traffic."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "pay in installments",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Buying a laptop for university",
+              "prompt": "Say you split the laptop cost across twelve months.",
+              "answer": "Instead of draining my savings at once, I chose to pay in installments over twelve months with zero interest."
+            },
+            {
+              "label": "B",
+              "context": "Furnishing a new apartment",
+              "prompt": "Say splitting a sofa purchase makes budgeting easier.",
+              "answer": "When you're moving into a new place, being able to pay in installments for furniture takes the pressure off."
+            },
+            {
+              "label": "C",
+              "context": "Enrolling in a long course",
+              "prompt": "Say monthly tuition payments feel more manageable.",
+              "answer": "The language center lets students pay in installments, which makes the yearly fee much easier to handle."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "earn interest on [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Keeping an emergency fund",
+              "prompt": "Say parking spare cash in savings gives a small return.",
+              "answer": "I keep my emergency fund in an online savings account so it can quietly earn interest on the balance."
+            },
+            {
+              "label": "B",
+              "context": "Teaching teenagers about money",
+              "prompt": "Say saving early shows how money grows over time.",
+              "answer": "Opening a basic account lets students watch how they earn interest on what they set aside each month."
+            },
+            {
+              "label": "C",
+              "context": "Comparing checking and savings",
+              "prompt": "Say you move idle money out of checking.",
+              "answer": "My regular checking account pays nothing, so I transfer leftover cash right away to earn interest on it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I barely carry cash anymore, and I don't see the point to carry coins.",
+          "corrected": "I barely carry cash anymore, and I don't see the point of carrying coins.",
+          "focus": "the point of + gerund: 'the point of carrying' (not 'the point to carry')"
+        },
+        {
+          "id": "e2",
+          "flawed": "Nobody uses coins in Vietnam anymore, so I almost never come across with them.",
+          "corrected": "Nobody uses coins in Vietnam anymore, so I almost never come across them.",
+          "focus": "transitive phrasal verb without extra preposition: 'come across them' (not 'come across with')"
+        },
+        {
+          "id": "e3",
+          "flawed": "Finding the exact amount is a hassle because people don't always have changes.",
+          "corrected": "Finding the exact amount is a hassle because people don't always have change.",
+          "focus": "uncountable noun 'change' (money returned): never plural 'changes'"
+        },
+        {
+          "id": "e4",
+          "flawed": "I never developed an interest on collecting coins.",
+          "corrected": "I never developed an interest in collecting coins.",
+          "focus": "fixed preposition: 'interest in' (not 'interest on')"
+        },
+        {
+          "id": "e5",
+          "flawed": "Coins were the standard way for pay small things in the past.",
+          "corrected": "Coins were the standard way to pay for small things in the past.",
+          "focus": "way to + base verb and 'pay for': 'way to pay for' (not 'way for pay')"
+        },
+        {
+          "id": "e6",
+          "flawed": "Paper money took over, and now coins have become pretty irrelevantly.",
+          "corrected": "Paper money took over, and now coins have become pretty irrelevant.",
+          "focus": "linking verb 'become' takes adjective: 'irrelevant' (not adverb 'irrelevantly')"
+        },
+        {
+          "id": "e7",
+          "flawed": "They're tiny, so they're easy to losing in your pocket.",
+          "corrected": "They're tiny, so they're easy to lose in your pocket.",
+          "focus": "adjective + to-infinitive: 'easy to lose' (not 'easy to losing')"
+        },
+        {
+          "id": "e8",
+          "flawed": "Lugging a bunch of coins around are really annoying.",
+          "corrected": "Lugging a bunch of coins around is really annoying.",
+          "focus": "gerund subject takes singular verb: 'Lugging ... is' (not 'are')"
+        },
+        {
+          "id": "e9",
+          "flawed": "You have to keep track on all the different denominations.",
+          "corrected": "You have to keep track of all the different denominations.",
+          "focus": "fixed preposition: 'keep track of' (not 'keep track on')"
+        },
+        {
+          "id": "e10",
+          "flawed": "I'd much rather scanning a QR code than carry loose change.",
+          "corrected": "I'd much rather scan a QR code than carry loose change.",
+          "focus": "would rather + bare infinitive: 'scan' (not 'scanning')"
+        },
+        {
+          "id": "e11",
+          "flawed": "Some banks let you to pay in installments over twelve months.",
+          "corrected": "Some banks let you pay in installments over twelve months.",
+          "focus": "causative 'let' + object + bare infinitive: 'let you pay' (not 'let you to pay')"
+        },
+        {
+          "id": "e12",
+          "flawed": "Whether installments are useful depends of the interest rate.",
+          "corrected": "Whether installments are useful depends on the interest rate.",
+          "focus": "fixed preposition: 'depends on' (not 'depends of')"
+        },
+        {
+          "id": "e13",
+          "flawed": "Banks connect people who have money to save to those who need a capital.",
+          "corrected": "Banks connect people who have money to save with those who need capital.",
+          "focus": "uncountable 'capital' (funding) without 'a', and 'connect A with B'"
+        },
+        {
+          "id": "e14",
+          "flawed": "Basically, banks keep money to circulate through the economy.",
+          "corrected": "Basically, banks keep money circulating through the economy.",
+          "focus": "keep + object + present participle: 'keep money circulating' (not 'to circulate')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "regular personal bank account",
+            "always used it",
+            "pretty much everything"
+          ],
+          "answer": "I just have a regular personal bank account, and I've always used it for pretty much everything."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "QR-code payments everywhere",
+            "most of the time / all I need is my phone",
+            "groceries / food orders / sending money",
+            "you name it"
+          ],
+          "answer": "QR-code payments are everywhere in Vietnam, so most of the time all I need is my phone for groceries, food orders, sending money to someone, you name it."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "unless a place demands cash",
+            "don't see the point"
+          ],
+          "answer": "Unless a place demands cash, I don't see the point."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "nobody really uses coins",
+            "everyday transactions anymore",
+            "almost never come across them"
+          ],
+          "answer": "Nobody really uses coins in everyday transactions in Vietnam anymore, so I almost never come across them."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "only carry cash for bus or parking",
+            "finding the exact amount is a hassle",
+            "don't always have change"
+          ],
+          "answer": "I only carry cash when I need it for something like the bus or parking, and even then, finding the exact amount is a hassle because people don't always have change."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "honestly / pay electronically",
+            "coins and small bills",
+            "pretty inconvenient"
+          ],
+          "answer": "Honestly, when I can just pay electronically, coins and small bills feel pretty inconvenient."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "not part of everyday life anymore",
+            "never developed an interest in them"
+          ],
+          "answer": "Coins aren't really part of everyday life in Vietnam anymore, so I never developed an interest in them."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "do get why",
+            "other countries collect them",
+            "different periods or places"
+          ],
+          "answer": "I do get why people in other countries collect them, though, especially coins from different periods or places."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "long, long time ago",
+            "standard way to pay for small things",
+            "paper money took over"
+          ],
+          "answer": "A long, long time ago, coins were most likely the standard way to pay for small things, and then paper money took over."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "nowadays / pay with their phones",
+            "both cash and coins",
+            "pretty irrelevant"
+          ],
+          "answer": "Nowadays people just pay with their phones, so both cash and coins have become pretty irrelevant in a lot of places."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "tiny / easy to lose",
+            "lugging a bunch of them around",
+            "annoying"
+          ],
+          "answer": "They're tiny, so they're easy to lose, and lugging a bunch of them around is annoying."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "keep track of all the denominations",
+            "which is a pain"
+          ],
+          "answer": "You also have to keep track of all the denominations, which is a pain."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "much rather scan a QR code",
+            "transfer money through my banking app",
+            "no exact change to worry about"
+          ],
+          "answer": "I'd much rather scan a QR code or transfer money through my banking app, with no exact change to worry about."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "let you pay in installments",
+            "handy",
+            "depending on the interest rate"
+          ],
+          "answer": "Some even let you pay in installments, which can be handy depending on the interest rate."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "connect savers with those who need capital",
+            "businesses expand and invest",
+            "depositors earn interest on savings"
+          ],
+          "answer": "They connect people who have money to save with those who need capital, so businesses can expand and invest while depositors earn interest on their savings."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "basically",
+            "keep money circulating through the economy"
+          ],
+          "answer": "Basically, banks keep money circulating through the economy."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you have a school bank account?",
+          "target_phrases": [
+            "a school-issued bank account",
+            "a personal bank account",
+            "for pretty much everything"
+          ],
+          "model_answer": "No, I don't. We don't really have school-issued bank accounts in Vietnam, at least not the way I think this question means. I just have a regular personal bank account, and I've always used it for pretty much everything.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you prefer to use cash or bank services?",
+          "target_phrases": [
+            "hands down",
+            "barely carry cash",
+            "QR-code payments",
+            "you name it",
+            "not see the point"
+          ],
+          "model_answer": "Digital, hands down. I barely carry cash anymore. QR-code payments are everywhere in Vietnam, so most of the time all I need is my phone for groceries, food orders, sending money to someone, you name it. Unless a place demands cash, I don't see the point.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you often carry coins with you?",
+          "target_phrases": [
+            "everyday transactions",
+            "come across coins",
+            "the exact amount",
+            "small bills",
+            "is a hassle"
+          ],
+          "model_answer": "Not at all. Nobody really uses coins in everyday transactions in Vietnam anymore, so I almost never come across them. I only carry cash when I need it for something like the bus or parking, and even then, finding the exact amount is a hassle because people don't always have change. Honestly, when I can just pay electronically, coins and small bills feel pretty inconvenient.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Have you ever collected coins?",
+          "target_phrases": [
+            "part of everyday life",
+            "develop an interest in coins",
+            "think of coins as valuable",
+            "get why people collect them"
+          ],
+          "model_answer": "No, never. Coins aren't really part of everyday life in Vietnam anymore, so I never developed an interest in them. I've never thought of them as particularly interesting or valuable. I do get why people in other countries collect them, though, especially coins from different periods or places.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Do you think people used coins more in the past?",
+          "target_phrases": [
+            "the standard way to pay",
+            "take over",
+            "become pretty irrelevant"
+          ],
+          "model_answer": "Probably, yeah. A long, long time ago, coins were most likely the standard way to pay for small things, and then paper money took over. And now digital banking is everywhere. Nowadays people just pay with their phones, so both cash and coins have become pretty irrelevant in a lot of places.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "Do you think it's convenient to use coins?",
+          "target_phrases": [
+            "lug coins around",
+            "keep track of denominations",
+            "be a pain",
+            "transfer money through a banking app",
+            "go cashless"
+          ],
+          "model_answer": "Not really. They're tiny, so they're easy to lose, and lugging a bunch of them around is annoying. You also have to keep track of all the denominations, which is a pain. I'd much rather scan a QR code or transfer money through my banking app, with no exact change to worry about. Cashless is just way more convenient.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q7",
+          "question": "Why do people use banks?",
+          "target_phrases": [
+            "there are two layers to it",
+            "on a personal level",
+            "a savings account",
+            "foreign currency exchange",
+            "pay in installments",
+            "the interest rate",
+            "the bigger picture",
+            "financial intermediaries",
+            "need capital",
+            "earn interest on savings",
+            "keep money circulating through the economy"
+          ],
+          "model_answer": "There are two layers to it. On a personal level, a bank is a relatively safe place to keep your money, and it gives you savings accounts, loans, credit cards, and foreign currency exchange. Some even let you pay in installments, which can be handy depending on the interest rate. But the bigger picture is that banks act as financial intermediaries. They connect people who have money to save with those who need capital, so businesses can expand and invest while depositors earn interest on their savings. Basically, banks keep money circulating through the economy.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

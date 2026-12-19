@@ -1,0 +1,1800 @@
+{
+  "card_id": "sp2_card21_place_with_trees_woodland",
+  "card_number": 21,
+  "part": "Speaking Part 2",
+  "category": "Places",
+  "prompt": "Describe a place with a lot of trees that you would like to visit",
+  "subject": "Woodland around reservoir in hometown",
+  "cue_points": [
+    "Where this place is and how you know about it",
+    "What kinds of trees and plants grow there",
+    "What you would like to do when you visit",
+    "And explain why you would like to visit this place"
+  ],
+  "source_question_bank_id": "C080",
+  "word_count": 295,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 22,
+    "core_sentences": 11,
+    "gap_fill_items_total": 33,
+    "pass1_total_blanks": 42,
+    "pass2_total_blanks": 82,
+    "pass3_total_blanks": 152,
+    "reconstruction_items": 11,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Location and Family Connection",
+      "summary": "Introduce the wooded area around the hometown reservoir and explain how your family farmland and fish pond connect you to it.",
+      "sentence_ids": [
+        "c21_s01",
+        "c21_s02"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "c21_p1_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "lush stretch of woodland",
+              "meaning": "a wide area thickly covered with healthy, green trees"
+            },
+            {
+              "id": "c21_p1_m2",
+              "round": 1,
+              "type": "verb_phrase",
+              "phrase": "wrapping around a water reservoir",
+              "meaning": "curving closely along the edge of a large stored lake"
+            },
+            {
+              "id": "c21_p1_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "small patch of farmland",
+              "meaning": "a modest plot of land used for growing crops"
+            },
+            {
+              "id": "c21_p1_m4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "for local weaving",
+              "meaning": "used by people in the community to make baskets or mats"
+            },
+            {
+              "id": "c21_p1_m5",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "tons of trees",
+              "meaning": "an informal way of saying a very large number of trees"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, articles, linkers, and verb forms).",
+          "items": [
+            {
+              "id": "c21_p1_g1_01",
+              "sentence_id": "c21_s01",
+              "prompt": "A place ___ tons of trees ___ I'd love to go back and visit is a lush stretch of woodland wrapping ___ a water reservoir ___ my hometown.",
+              "cues": [],
+              "answers": [
+                "with",
+                "that",
+                "around",
+                "in"
+              ],
+              "full_sentence": "A place with tons of trees that I'd love to go back and visit is a lush stretch of woodland wrapping around a water reservoir in my hometown."
+            },
+            {
+              "id": "c21_p1_g1_02",
+              "sentence_id": "c21_s02",
+              "prompt": "I actually know this spot pretty well ___ my family owns a small patch of farmland and a fish pond right nearby, ___ my parents grow rice and sedge ___ local weaving.",
+              "cues": [],
+              "answers": [
+                "because",
+                "where",
+                "for"
+              ],
+              "full_sentence": "I actually know this spot pretty well because my family owns a small patch of farmland and a fish pond right nearby, where my parents grow rice and sedge for local weaving."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed meaning or grammar cues to recall the exact collocations and structures.",
+          "items": [
+            {
+              "id": "c21_p1_g2_01",
+              "sentence_id": "c21_s01",
+              "prompt": "A place ___ tons of trees ___ I'd love to go ___ and visit is a ___ stretch of ___ wrapping ___ a water ___ in my hometown.",
+              "cues": [
+                "prep showing having",
+                "rel. clause marker",
+                "return adverb",
+                "thick and green adj.",
+                "forested area noun",
+                "curving closely prep",
+                "stored lake noun"
+              ],
+              "answers": [
+                "with",
+                "that",
+                "back",
+                "lush",
+                "woodland",
+                "around",
+                "reservoir"
+              ],
+              "full_sentence": "A place with tons of trees that I'd love to go back and visit is a lush stretch of woodland wrapping around a water reservoir in my hometown."
+            },
+            {
+              "id": "c21_p1_g2_02",
+              "sentence_id": "c21_s02",
+              "prompt": "I actually know this ___ pretty well ___ my family ___ a small ___ of farmland and a fish ___ right nearby, ___ my parents ___ rice and sedge ___ local ___.",
+              "cues": [
+                "location noun",
+                "reason conj.",
+                "possesses verb",
+                "small plot noun",
+                "water basin noun",
+                "rel. adverb of place",
+                "cultivate verb",
+                "purpose prep",
+                "craft noun"
+              ],
+              "answers": [
+                "spot",
+                "because",
+                "owns",
+                "patch",
+                "pond",
+                "where",
+                "grow",
+                "for",
+                "weaving"
+              ],
+              "full_sentence": "I actually know this spot pretty well because my family owns a small patch of farmland and a fish pond right nearby, where my parents grow rice and sedge for local weaving."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete the full sentence without cues, reconstructing both key vocabulary and grammatical structure from memory.",
+          "items": [
+            {
+              "id": "c21_p1_g3_01",
+              "sentence_id": "c21_s01",
+              "prompt": "A ___ with ___ of trees ___ I'd ___ to go ___ and visit is a ___ ___ of ___ ___ ___ a water ___ in my ___.",
+              "cues": [],
+              "answers": [
+                "place",
+                "tons",
+                "that",
+                "love",
+                "back",
+                "lush",
+                "stretch",
+                "woodland",
+                "wrapping",
+                "around",
+                "reservoir",
+                "hometown"
+              ],
+              "full_sentence": "A place with tons of trees that I'd love to go back and visit is a lush stretch of woodland wrapping around a water reservoir in my hometown."
+            },
+            {
+              "id": "c21_p1_g3_02",
+              "sentence_id": "c21_s02",
+              "prompt": "I ___ know this ___ pretty ___ ___ my ___ ___ a small ___ of ___ and a fish ___ ___ nearby, ___ my ___ ___ rice and ___ for local ___.",
+              "cues": [],
+              "answers": [
+                "actually",
+                "spot",
+                "well",
+                "because",
+                "family",
+                "owns",
+                "patch",
+                "farmland",
+                "pond",
+                "right",
+                "where",
+                "parents",
+                "grow",
+                "sedge",
+                "weaving"
+              ],
+              "full_sentence": "I actually know this spot pretty well because my family owns a small patch of farmland and a fish pond right nearby, where my parents grow rice and sedge for local weaving."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the complete natural spoken sentence from the keyword cues.",
+          "items": [
+            {
+              "id": "c21_p1_rc_01",
+              "sentence_id": "c21_s01",
+              "cues": [
+                "tons of trees",
+                "go back and visit",
+                "lush stretch of woodland",
+                "wrapping around",
+                "water reservoir",
+                "hometown"
+              ],
+              "answer": "A place with tons of trees that I'd love to go back and visit is a lush stretch of woodland wrapping around a water reservoir in my hometown."
+            },
+            {
+              "id": "c21_p1_rc_02",
+              "sentence_id": "c21_s02",
+              "cues": [
+                "know this spot",
+                "small patch of farmland",
+                "fish pond nearby",
+                "grow rice and sedge",
+                "local weaving"
+              ],
+              "answer": "I actually know this spot pretty well because my family owns a small patch of farmland and a fish pond right nearby, where my parents grow rice and sedge for local weaving."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Trees, Shrubs, and Wildflowers",
+      "summary": "Contrast the open village farmland with the dense wooded edge and highlight the melaleuca trees and blooming rose myrtle bushes.",
+      "sentence_ids": [
+        "c21_s03",
+        "c21_s04",
+        "c21_s05",
+        "c21_s06"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "c21_p2_m1",
+              "round": 1,
+              "type": "verb_phrase",
+              "phrase": "hugging the reservoir",
+              "meaning": "lying directly along and following the edge of the water"
+            },
+            {
+              "id": "c21_p2_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "thick, shady pocket of woods",
+              "meaning": "a dense, cool small cluster of trees"
+            },
+            {
+              "id": "c21_p2_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "tangled greenery",
+              "meaning": "wild leaves, vines, and plants twisted closely together"
+            },
+            {
+              "id": "c21_p2_m4",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "sticks in my mind",
+              "meaning": "remains clearly remembered over a long time"
+            },
+            {
+              "id": "c21_p2_m5",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "gorgeous pops of color",
+              "meaning": "striking small bursts of bright hue against a plainer scene"
+            },
+            {
+              "id": "c21_p2_m6",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "deep green backdrop",
+              "meaning": "a dark leafy background that makes other colors stand out"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, articles, linkers, and verb forms).",
+          "items": [
+            {
+              "id": "c21_p2_g1_01",
+              "sentence_id": "c21_s03",
+              "prompt": "___ most of our village is open farmland, the land hugging the reservoir turns ___ this thick, shady pocket ___ woods.",
+              "cues": [],
+              "answers": [
+                "While",
+                "into",
+                "of"
+              ],
+              "full_sentence": "While most of our village is open farmland, the land hugging the reservoir turns into this thick, shady pocket of woods."
+            },
+            {
+              "id": "c21_p2_g1_02",
+              "sentence_id": "c21_s04",
+              "prompt": "It's packed ___ tall, mature melaleuca trees, ___ people also call paperbark trees, along ___ all kinds ___ wild shrubs and tangled greenery.",
+              "cues": [],
+              "answers": [
+                "with",
+                "which",
+                "with",
+                "of"
+              ],
+              "full_sentence": "It's packed with tall, mature melaleuca trees, which people also call paperbark trees, along with all kinds of wild shrubs and tangled greenery."
+            },
+            {
+              "id": "c21_p2_g1_03",
+              "sentence_id": "c21_s05",
+              "prompt": "One detail ___ always sticks ___ my mind is the wild rose myrtle bushes growing ___ the trees.",
+              "cues": [],
+              "answers": [
+                "that",
+                "in",
+                "among"
+              ],
+              "full_sentence": "One detail that always sticks in my mind is the wild rose myrtle bushes growing among the trees."
+            },
+            {
+              "id": "c21_p2_g1_04",
+              "sentence_id": "c21_s06",
+              "prompt": "___ they bloom, their purple-pink flowers add these gorgeous pops ___ color ___ the deep green backdrop.",
+              "cues": [],
+              "answers": [
+                "When",
+                "of",
+                "against"
+              ],
+              "full_sentence": "When they bloom, their purple-pink flowers add these gorgeous pops of color against the deep green backdrop."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed meaning or grammar cues to recall the exact collocations and structures.",
+          "items": [
+            {
+              "id": "c21_p2_g2_01",
+              "sentence_id": "c21_s03",
+              "prompt": "___ most of our village is ___ farmland, the land ___ the reservoir ___ into this thick, ___ ___ of woods.",
+              "cues": [
+                "contrast conj.",
+                "unroofed/wide adj.",
+                "staying close -ing verb",
+                "changes verb",
+                "cool out of sun adj.",
+                "small cluster noun"
+              ],
+              "answers": [
+                "While",
+                "open",
+                "hugging",
+                "turns",
+                "shady",
+                "pocket"
+              ],
+              "full_sentence": "While most of our village is open farmland, the land hugging the reservoir turns into this thick, shady pocket of woods."
+            },
+            {
+              "id": "c21_p2_g2_02",
+              "sentence_id": "c21_s04",
+              "prompt": "It's ___ with tall, ___ melaleuca trees, ___ people also call paperbark trees, ___ with all ___ of wild ___ and ___ greenery.",
+              "cues": [
+                "filled tightly adj.",
+                "fully grown adj.",
+                "non-defining rel. pron.",
+                "in addition adv.",
+                "types plural noun",
+                "low woody plants noun",
+                "twisted adj."
+              ],
+              "answers": [
+                "packed",
+                "mature",
+                "which",
+                "along",
+                "kinds",
+                "shrubs",
+                "tangled"
+              ],
+              "full_sentence": "It's packed with tall, mature melaleuca trees, which people also call paperbark trees, along with all kinds of wild shrubs and tangled greenery."
+            },
+            {
+              "id": "c21_p2_g2_03",
+              "sentence_id": "c21_s05",
+              "prompt": "One ___ that always ___ in my ___ is the wild rose myrtle ___ ___ ___ the trees.",
+              "cues": [
+                "small feature noun",
+                "remains verb",
+                "memory noun",
+                "low plants plural noun",
+                "living/sprouting -ing",
+                "surrounded by prep"
+              ],
+              "answers": [
+                "detail",
+                "sticks",
+                "mind",
+                "bushes",
+                "growing",
+                "among"
+              ],
+              "full_sentence": "One detail that always sticks in my mind is the wild rose myrtle bushes growing among the trees."
+            },
+            {
+              "id": "c21_p2_g2_04",
+              "sentence_id": "c21_s06",
+              "prompt": "When they ___, their purple-pink flowers ___ these ___ ___ of color ___ the deep green ___.",
+              "cues": [
+                "open into flowers verb",
+                "give/bring verb",
+                "very lovely adj.",
+                "small bursts noun",
+                "in contrast to prep",
+                "rear scene noun"
+              ],
+              "answers": [
+                "bloom",
+                "add",
+                "gorgeous",
+                "pops",
+                "against",
+                "backdrop"
+              ],
+              "full_sentence": "When they bloom, their purple-pink flowers add these gorgeous pops of color against the deep green backdrop."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete the full sentence without cues, reconstructing both key vocabulary and grammatical structure from memory.",
+          "items": [
+            {
+              "id": "c21_p2_g3_01",
+              "sentence_id": "c21_s03",
+              "prompt": "___ most of our ___ is ___ ___, the land ___ the ___ ___ ___ this ___, ___ ___ of woods.",
+              "cues": [],
+              "answers": [
+                "While",
+                "village",
+                "open",
+                "farmland",
+                "hugging",
+                "reservoir",
+                "turns",
+                "into",
+                "thick",
+                "shady",
+                "pocket"
+              ],
+              "full_sentence": "While most of our village is open farmland, the land hugging the reservoir turns into this thick, shady pocket of woods."
+            },
+            {
+              "id": "c21_p2_g3_02",
+              "sentence_id": "c21_s04",
+              "prompt": "It's ___ ___ tall, ___ ___ trees, ___ people also ___ ___ trees, ___ ___ all ___ of wild ___ and ___ ___.",
+              "cues": [],
+              "answers": [
+                "packed",
+                "with",
+                "mature",
+                "melaleuca",
+                "which",
+                "call",
+                "paperbark",
+                "along",
+                "with",
+                "kinds",
+                "shrubs",
+                "tangled",
+                "greenery"
+              ],
+              "full_sentence": "It's packed with tall, mature melaleuca trees, which people also call paperbark trees, along with all kinds of wild shrubs and tangled greenery."
+            },
+            {
+              "id": "c21_p2_g3_03",
+              "sentence_id": "c21_s05",
+              "prompt": "One ___ ___ always ___ ___ my ___ is the ___ ___ ___ ___ ___ ___ the trees.",
+              "cues": [],
+              "answers": [
+                "detail",
+                "that",
+                "sticks",
+                "in",
+                "mind",
+                "wild",
+                "rose",
+                "myrtle",
+                "bushes",
+                "growing",
+                "among"
+              ],
+              "full_sentence": "One detail that always sticks in my mind is the wild rose myrtle bushes growing among the trees."
+            },
+            {
+              "id": "c21_p2_g3_04",
+              "sentence_id": "c21_s06",
+              "prompt": "___ they ___, their ___ flowers ___ these ___ ___ of ___ ___ the ___ green ___.",
+              "cues": [],
+              "answers": [
+                "When",
+                "bloom",
+                "purple-pink",
+                "add",
+                "gorgeous",
+                "pops",
+                "color",
+                "against",
+                "deep",
+                "backdrop"
+              ],
+              "full_sentence": "When they bloom, their purple-pink flowers add these gorgeous pops of color against the deep green backdrop."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the complete natural spoken sentence from the keyword cues.",
+          "items": [
+            {
+              "id": "c21_p2_rc_01",
+              "sentence_id": "c21_s03",
+              "cues": [
+                "open farmland",
+                "land hugging the reservoir",
+                "turns into",
+                "thick, shady pocket of woods"
+              ],
+              "answer": "While most of our village is open farmland, the land hugging the reservoir turns into this thick, shady pocket of woods."
+            },
+            {
+              "id": "c21_p2_rc_02",
+              "sentence_id": "c21_s04",
+              "cues": [
+                "packed with",
+                "mature melaleuca trees",
+                "paperbark trees",
+                "wild shrubs",
+                "tangled greenery"
+              ],
+              "answer": "It's packed with tall, mature melaleuca trees, which people also call paperbark trees, along with all kinds of wild shrubs and tangled greenery."
+            },
+            {
+              "id": "c21_p2_rc_03",
+              "sentence_id": "c21_s05",
+              "cues": [
+                "sticks in my mind",
+                "wild rose myrtle bushes",
+                "growing among the trees"
+              ],
+              "answer": "One detail that always sticks in my mind is the wild rose myrtle bushes growing among the trees."
+            },
+            {
+              "id": "c21_p2_rc_04",
+              "sentence_id": "c21_s06",
+              "cues": [
+                "bloom",
+                "purple-pink flowers",
+                "gorgeous pops of color",
+                "deep green backdrop"
+              ],
+              "answer": "When they bloom, their purple-pink flowers add these gorgeous pops of color against the deep green backdrop."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Rainy Season and Natural Habitat",
+      "summary": "Explain how wet-season soil turns the woods into a dense, cool canopy and a lively habitat for birds and small wildlife.",
+      "sentence_ids": [
+        "c21_s07",
+        "c21_s08"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "c21_p3_m1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "comes alive",
+              "meaning": "becomes vibrant, active, and full of energy"
+            },
+            {
+              "id": "c21_p3_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "miniature jungle",
+              "meaning": "a tiny, dense, wild-looking tropical area"
+            },
+            {
+              "id": "c21_p3_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "cool, shady canopy overhead",
+              "meaning": "a leafy ceiling of branches that blocks the sun"
+            },
+            {
+              "id": "c21_p3_m4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "natural habitat",
+              "meaning": "the native environment where wild creatures live and breed"
+            },
+            {
+              "id": "c21_p3_m5",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "flocks of wild birds",
+              "meaning": "large groups of untamed birds living or flying together"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, articles, linkers, and verb forms).",
+          "items": [
+            {
+              "id": "c21_p3_g1_01",
+              "sentence_id": "c21_s07",
+              "prompt": "Especially ___ the rainy season, the whole area comes ___ and looks almost ___ a miniature jungle.",
+              "cues": [],
+              "answers": [
+                "during",
+                "alive",
+                "like"
+              ],
+              "full_sentence": "Especially during the rainy season, the whole area comes alive and looks almost like a miniature jungle."
+            },
+            {
+              "id": "c21_p3_g1_02",
+              "sentence_id": "c21_s08",
+              "prompt": "___ the reservoir keeps the soil so rich and damp, the trees grow super dense, creating a cool, shady canopy overhead and a natural habitat ___ flocks ___ wild birds and other small animals right ___ the middle ___ the countryside.",
+              "cues": [],
+              "answers": [
+                "Because",
+                "for",
+                "of",
+                "in",
+                "of"
+              ],
+              "full_sentence": "Because the reservoir keeps the soil so rich and damp, the trees grow super dense, creating a cool, shady canopy overhead and a natural habitat for flocks of wild birds and other small animals right in the middle of the countryside."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed meaning or grammar cues to recall the exact collocations and structures.",
+          "items": [
+            {
+              "id": "c21_p3_g2_01",
+              "sentence_id": "c21_s07",
+              "prompt": "___ during the rainy ___, the whole ___ comes ___ and looks ___ like a ___ ___.",
+              "cues": [
+                "in particular adv.",
+                "time of year noun",
+                "region/zone noun",
+                "full of life adj.",
+                "nearly adv.",
+                "tiny adj.",
+                "dense forest noun"
+              ],
+              "answers": [
+                "Especially",
+                "season",
+                "area",
+                "alive",
+                "almost",
+                "miniature",
+                "jungle"
+              ],
+              "full_sentence": "Especially during the rainy season, the whole area comes alive and looks almost like a miniature jungle."
+            },
+            {
+              "id": "c21_p3_g2_02",
+              "sentence_id": "c21_s08",
+              "prompt": "Because the reservoir ___ the ___ so rich and ___, the trees grow super ___, ___ a cool, shady ___ ___ and a natural ___ for ___ of wild birds and other small animals right in the middle of the ___.",
+              "cues": [
+                "maintains verb",
+                "earth/dirt noun",
+                "slightly wet adj.",
+                "thickly packed adv.",
+                "forming -ing verb",
+                "leafy roof noun",
+                "above adv.",
+                "wildlife home noun",
+                "groups of birds noun",
+                "rural area noun"
+              ],
+              "answers": [
+                "keeps",
+                "soil",
+                "damp",
+                "dense",
+                "creating",
+                "canopy",
+                "overhead",
+                "habitat",
+                "flocks",
+                "countryside"
+              ],
+              "full_sentence": "Because the reservoir keeps the soil so rich and damp, the trees grow super dense, creating a cool, shady canopy overhead and a natural habitat for flocks of wild birds and other small animals right in the middle of the countryside."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete the full sentence without cues, reconstructing both key vocabulary and grammatical structure from memory.",
+          "items": [
+            {
+              "id": "c21_p3_g3_01",
+              "sentence_id": "c21_s07",
+              "prompt": "___ ___ the ___ ___, the ___ area ___ ___ and ___ ___ ___ a ___ ___.",
+              "cues": [],
+              "answers": [
+                "Especially",
+                "during",
+                "rainy",
+                "season",
+                "whole",
+                "comes",
+                "alive",
+                "looks",
+                "almost",
+                "like",
+                "miniature",
+                "jungle"
+              ],
+              "full_sentence": "Especially during the rainy season, the whole area comes alive and looks almost like a miniature jungle."
+            },
+            {
+              "id": "c21_p3_g3_02",
+              "sentence_id": "c21_s08",
+              "prompt": "___ the ___ keeps the ___ so ___ and ___, the trees ___ super ___, ___ a cool, ___ ___ ___ and a ___ ___ ___ ___ of wild ___ and other small ___ right ___ the middle of the ___.",
+              "cues": [],
+              "answers": [
+                "Because",
+                "reservoir",
+                "soil",
+                "rich",
+                "damp",
+                "grow",
+                "dense",
+                "creating",
+                "shady",
+                "canopy",
+                "overhead",
+                "natural",
+                "habitat",
+                "for",
+                "flocks",
+                "birds",
+                "animals",
+                "in",
+                "countryside"
+              ],
+              "full_sentence": "Because the reservoir keeps the soil so rich and damp, the trees grow super dense, creating a cool, shady canopy overhead and a natural habitat for flocks of wild birds and other small animals right in the middle of the countryside."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the complete natural spoken sentence from the keyword cues.",
+          "items": [
+            {
+              "id": "c21_p3_rc_01",
+              "sentence_id": "c21_s07",
+              "cues": [
+                "rainy season",
+                "comes alive",
+                "looks almost like",
+                "miniature jungle"
+              ],
+              "answer": "Especially during the rainy season, the whole area comes alive and looks almost like a miniature jungle."
+            },
+            {
+              "id": "c21_p3_rc_02",
+              "sentence_id": "c21_s08",
+              "cues": [
+                "soil so rich and damp",
+                "grow super dense",
+                "cool, shady canopy overhead",
+                "natural habitat",
+                "flocks of wild birds"
+              ],
+              "answer": "Because the reservoir keeps the soil so rich and damp, the trees grow super dense, creating a cool, shady canopy overhead and a natural habitat for flocks of wild birds and other small animals right in the middle of the countryside."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Planned Visit and Personal Meaning",
+      "summary": "Contrast city study life with a quiet afternoon wandering the dirt paths, taking photos, and reconnecting with childhood memories.",
+      "sentence_ids": [
+        "c21_s09",
+        "c21_s10",
+        "c21_s11"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "c21_p4_m1",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "cooped up indoors",
+              "meaning": "stuck inside a small or closed space for too long"
+            },
+            {
+              "id": "c21_p4_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "wandering down the dirt paths",
+              "meaning": "walking slowly along unpaved trails with no strict rush"
+            },
+            {
+              "id": "c21_p4_m3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "soaking in the atmosphere",
+              "meaning": "fully enjoying and absorbing the mood of a place"
+            },
+            {
+              "id": "c21_p4_m4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "snap some photos",
+              "meaning": "take quick, casual pictures with a camera or phone"
+            },
+            {
+              "id": "c21_p4_m5",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "take in the view",
+              "meaning": "pause quietly to look at and enjoy the scenery"
+            },
+            {
+              "id": "c21_p4_m6",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "change of scenery",
+              "meaning": "a refreshing break by going to a different environment"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, articles, linkers, and verb forms).",
+          "items": [
+            {
+              "id": "c21_p4_g1_01",
+              "sentence_id": "c21_s09",
+              "prompt": "___ I spend most of my days cooped ___ indoors staring ___ a screen and studying in the city, I'd love to spend an entire afternoon just wandering ___ the dirt paths ___ those trees and soaking ___ the atmosphere.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "up",
+                "at",
+                "down",
+                "through",
+                "in"
+              ],
+              "full_sentence": "Since I spend most of my days cooped up indoors staring at a screen and studying in the city, I'd love to spend an entire afternoon just wandering down the dirt paths through those trees and soaking in the atmosphere."
+            },
+            {
+              "id": "c21_p4_g1_02",
+              "sentence_id": "c21_s10",
+              "prompt": "I'd probably snap some photos ___ the paperbark trunks and wild rose myrtles, or just find a shady spot ___ the canopy to sit and take ___ the view.",
+              "cues": [],
+              "answers": [
+                "of",
+                "under",
+                "in"
+              ],
+              "full_sentence": "I'd probably snap some photos of the paperbark trunks and wild rose myrtles, or just find a shady spot under the canopy to sit and take in the view."
+            },
+            {
+              "id": "c21_p4_g1_03",
+              "sentence_id": "c21_s11",
+              "prompt": "___ being a great change ___ scenery, those woods always bring ___ warm memories ___ my childhood and my hometown, ___ makes visiting them feel really special to me.",
+              "cues": [],
+              "answers": [
+                "Beyond",
+                "of",
+                "back",
+                "of",
+                "which"
+              ],
+              "full_sentence": "Beyond being a great change of scenery, those woods always bring back warm memories of my childhood and my hometown, which makes visiting them feel really special to me."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed meaning or grammar cues to recall the exact collocations and structures.",
+          "items": [
+            {
+              "id": "c21_p4_g2_01",
+              "sentence_id": "c21_s09",
+              "prompt": "___ I spend most of my days ___ up ___ ___ at a screen and studying in the city, I'd love to spend an ___ afternoon just ___ down the ___ paths through those trees and ___ in the ___.",
+              "cues": [
+                "reason conj.",
+                "stuck/shut verb",
+                "inside adv.",
+                "looking intently -ing",
+                "whole/full adj.",
+                "strolling -ing",
+                "unpaved soil noun",
+                "absorbing -ing",
+                "mood/vibe noun"
+              ],
+              "answers": [
+                "Since",
+                "cooped",
+                "indoors",
+                "staring",
+                "entire",
+                "wandering",
+                "dirt",
+                "soaking",
+                "atmosphere"
+              ],
+              "full_sentence": "Since I spend most of my days cooped up indoors staring at a screen and studying in the city, I'd love to spend an entire afternoon just wandering down the dirt paths through those trees and soaking in the atmosphere."
+            },
+            {
+              "id": "c21_p4_g2_02",
+              "sentence_id": "c21_s10",
+              "prompt": "I'd ___ ___ some photos of the paperbark ___ and wild rose myrtles, or just find a shady spot under the ___ to sit and ___ in the ___.",
+              "cues": [
+                "likely adv.",
+                "take quickly verb",
+                "tree stems noun",
+                "leafy roof noun",
+                "absorb/enjoy verb",
+                "scenery noun"
+              ],
+              "answers": [
+                "probably",
+                "snap",
+                "trunks",
+                "canopy",
+                "take",
+                "view"
+              ],
+              "full_sentence": "I'd probably snap some photos of the paperbark trunks and wild rose myrtles, or just find a shady spot under the canopy to sit and take in the view."
+            },
+            {
+              "id": "c21_p4_g2_03",
+              "sentence_id": "c21_s11",
+              "prompt": "___ ___ a great ___ of ___, those woods always bring back ___ ___ of my ___ and my hometown, which makes ___ them feel really ___ to me.",
+              "cues": [
+                "more than prep",
+                "existing -ing",
+                "fresh shift noun",
+                "landscape noun",
+                "fond/affectionate adj.",
+                "recollections noun",
+                "early years noun",
+                "going to see -ing",
+                "unique/meaningful adj."
+              ],
+              "answers": [
+                "Beyond",
+                "being",
+                "change",
+                "scenery",
+                "warm",
+                "memories",
+                "childhood",
+                "visiting",
+                "special"
+              ],
+              "full_sentence": "Beyond being a great change of scenery, those woods always bring back warm memories of my childhood and my hometown, which makes visiting them feel really special to me."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete the full sentence without cues, reconstructing both key vocabulary and grammatical structure from memory.",
+          "items": [
+            {
+              "id": "c21_p4_g3_01",
+              "sentence_id": "c21_s09",
+              "prompt": "___ I ___ most of my days ___ ___ ___ staring ___ a ___ and ___ in the city, I'd love to spend an ___ ___ just ___ ___ the ___ paths ___ those trees and ___ ___ the ___.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "spend",
+                "cooped",
+                "up",
+                "indoors",
+                "at",
+                "screen",
+                "studying",
+                "entire",
+                "afternoon",
+                "wandering",
+                "down",
+                "dirt",
+                "through",
+                "soaking",
+                "in",
+                "atmosphere"
+              ],
+              "full_sentence": "Since I spend most of my days cooped up indoors staring at a screen and studying in the city, I'd love to spend an entire afternoon just wandering down the dirt paths through those trees and soaking in the atmosphere."
+            },
+            {
+              "id": "c21_p4_g3_02",
+              "sentence_id": "c21_s10",
+              "prompt": "I'd ___ ___ some ___ ___ the ___ ___ and wild rose ___, or just ___ a ___ ___ ___ the ___ to sit and ___ ___ the ___.",
+              "cues": [],
+              "answers": [
+                "probably",
+                "snap",
+                "photos",
+                "of",
+                "paperbark",
+                "trunks",
+                "myrtles",
+                "find",
+                "shady",
+                "spot",
+                "under",
+                "canopy",
+                "take",
+                "in",
+                "view"
+              ],
+              "full_sentence": "I'd probably snap some photos of the paperbark trunks and wild rose myrtles, or just find a shady spot under the canopy to sit and take in the view."
+            },
+            {
+              "id": "c21_p4_g3_03",
+              "sentence_id": "c21_s11",
+              "prompt": "___ ___ a great ___ ___ ___, those ___ always ___ ___ ___ ___ ___ my ___ and my ___, ___ ___ ___ them feel really ___ to me.",
+              "cues": [],
+              "answers": [
+                "Beyond",
+                "being",
+                "change",
+                "of",
+                "scenery",
+                "woods",
+                "bring",
+                "back",
+                "warm",
+                "memories",
+                "of",
+                "childhood",
+                "hometown",
+                "which",
+                "makes",
+                "visiting",
+                "special"
+              ],
+              "full_sentence": "Beyond being a great change of scenery, those woods always bring back warm memories of my childhood and my hometown, which makes visiting them feel really special to me."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the complete natural spoken sentence from the keyword cues.",
+          "items": [
+            {
+              "id": "c21_p4_rc_01",
+              "sentence_id": "c21_s09",
+              "cues": [
+                "cooped up indoors",
+                "staring at a screen",
+                "entire afternoon",
+                "wandering down the dirt paths",
+                "soaking in the atmosphere"
+              ],
+              "answer": "Since I spend most of my days cooped up indoors staring at a screen and studying in the city, I'd love to spend an entire afternoon just wandering down the dirt paths through those trees and soaking in the atmosphere."
+            },
+            {
+              "id": "c21_p4_rc_02",
+              "sentence_id": "c21_s10",
+              "cues": [
+                "snap some photos",
+                "paperbark trunks",
+                "shady spot under the canopy",
+                "take in the view"
+              ],
+              "answer": "I'd probably snap some photos of the paperbark trunks and wild rose myrtles, or just find a shady spot under the canopy to sit and take in the view."
+            },
+            {
+              "id": "c21_p4_rc_03",
+              "sentence_id": "c21_s11",
+              "cues": [
+                "change of scenery",
+                "bring back warm memories",
+                "childhood and hometown",
+                "makes visiting them feel special"
+              ],
+              "answer": "Beyond being a great change of scenery, those woods always bring back warm memories of my childhood and my hometown, which makes visiting them feel really special to me."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify and correct the grammatical error in each sentence so that it reads accurately and naturally.",
+      "items": [
+        {
+          "id": "c21_ec_01",
+          "part_ref": "part_1",
+          "flawed": "A place with tons of trees that I'd love to go back is a lush stretch of woodland.",
+          "corrected": "A place with tons of trees that I'd love to go back and visit is a lush stretch of woodland.",
+          "focus": "Missing infinitive verb in 'go back and visit'"
+        },
+        {
+          "id": "c21_ec_02",
+          "part_ref": "part_1",
+          "flawed": "My family own a small patch of farmland and a fish pond right nearby.",
+          "corrected": "My family owns a small patch of farmland and a fish pond right nearby.",
+          "focus": "Singular subject-verb agreement ('my family owns')"
+        },
+        {
+          "id": "c21_ec_03",
+          "part_ref": "part_1",
+          "flawed": "There is a fish pond nearby which my parents grow rice and sedge for local weaving.",
+          "corrected": "There is a fish pond nearby where my parents grow rice and sedge for local weaving.",
+          "focus": "Relative adverb 'where' instead of bare 'which'"
+        },
+        {
+          "id": "c21_ec_04",
+          "part_ref": "part_2",
+          "flawed": "The land hugging the reservoir turn into this thick, shady pocket of woods.",
+          "corrected": "The land hugging the reservoir turns into this thick, shady pocket of woods.",
+          "focus": "Third-person singular verb agreement ('turns')"
+        },
+        {
+          "id": "c21_ec_05",
+          "part_ref": "part_2",
+          "flawed": "It's packed of tall, mature melaleuca trees and wild shrubs.",
+          "corrected": "It's packed with tall, mature melaleuca trees and wild shrubs.",
+          "focus": "Preposition collocation ('packed with')"
+        },
+        {
+          "id": "c21_ec_06",
+          "part_ref": "part_2",
+          "flawed": "One detail that always stick in my mind is the wild rose myrtle bushes.",
+          "corrected": "One detail that always sticks in my mind is the wild rose myrtle bushes.",
+          "focus": "Singular subject-verb agreement ('detail ... sticks')"
+        },
+        {
+          "id": "c21_ec_07",
+          "part_ref": "part_2",
+          "flawed": "Their purple-pink flowers add gorgeous pops of color against deep green backdrop.",
+          "corrected": "Their purple-pink flowers add gorgeous pops of color against the deep green backdrop.",
+          "focus": "Missing definite article 'the' before singular countable noun"
+        },
+        {
+          "id": "c21_ec_08",
+          "part_ref": "part_3",
+          "flawed": "During the rainy season, the whole area come alive and looks like a miniature jungle.",
+          "corrected": "During the rainy season, the whole area comes alive and looks like a miniature jungle.",
+          "focus": "Singular subject-verb agreement ('area comes')"
+        },
+        {
+          "id": "c21_ec_09",
+          "part_ref": "part_3",
+          "flawed": "Because the reservoir keeps the soil so rich and damp, the trees grow dense, create a cool canopy overhead.",
+          "corrected": "Because the reservoir keeps the soil so rich and damp, the trees grow super dense, creating a cool canopy overhead.",
+          "focus": "Participle clause ('creating') instead of finite verb"
+        },
+        {
+          "id": "c21_ec_10",
+          "part_ref": "part_4",
+          "flawed": "I spend most of my days cooped up indoors staring a screen in the city.",
+          "corrected": "I spend most of my days cooped up indoors staring at a screen in the city.",
+          "focus": "Missing preposition 'at' after 'staring'"
+        },
+        {
+          "id": "c21_ec_11",
+          "part_ref": "part_4",
+          "flawed": "I'd love to spend an entire afternoon wandering down the dirt paths and soak in the atmosphere.",
+          "corrected": "I'd love to spend an entire afternoon wandering down the dirt paths and soaking in the atmosphere.",
+          "focus": "Parallel gerund structure ('wandering ... and soaking')"
+        },
+        {
+          "id": "c21_ec_12",
+          "part_ref": "part_4",
+          "flawed": "Beyond to be a great change of scenery, those woods bring back warm memories.",
+          "corrected": "Beyond being a great change of scenery, those woods bring back warm memories.",
+          "focus": "Gerund after preposition 'beyond'"
+        },
+        {
+          "id": "c21_ec_13",
+          "part_ref": "part_4",
+          "flawed": "Those woods remind me of my hometown, which make visiting them feel really special.",
+          "corrected": "Those woods remind me of my hometown, which makes visiting them feel really special.",
+          "focus": "Singular verb 'makes' referring to the whole preceding clause"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Reuse each sentence frame across three different verified IELTS Speaking questions to build flexible fluency.",
+      "items": [
+        {
+          "id": "c21_ct_01",
+          "part_ref": "part_1",
+          "target_frame": "A lush stretch of [place] wrapping around [landmark]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C080",
+              "ielts_question": "Describe a place with a lot of trees you would like to visit",
+              "context": "Wooded reservoir",
+              "prompt": "Describe the wooded area near the water.",
+              "sample_response": "It's a lush stretch of woodland wrapping around a quiet reservoir just outside my village."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C079",
+              "ielts_question": "Describe a park, garden, or natural place you enjoy visiting",
+              "context": "Botanical park",
+              "prompt": "Introduce a green park surrounding a lake.",
+              "sample_response": "My favorite spot is a lush stretch of park wrapping around the lake in the center of town."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C082",
+              "ielts_question": "Describe an important river or lake in your country",
+              "context": "Riverbank trees",
+              "prompt": "Describe the greenery along the river.",
+              "sample_response": "There's a lush stretch of bamboo and shade trees wrapping around the bend of the river."
+            }
+          ]
+        },
+        {
+          "id": "c21_ct_02",
+          "part_ref": "part_1",
+          "target_frame": "I actually know this spot pretty well because [personal connection]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0648",
+              "ielts_question": "Are there many parks near where you live?",
+              "context": "Local neighborhood",
+              "prompt": "Explain why you know a nearby park well.",
+              "sample_response": "I actually know the park down the road pretty well because I used to walk past it every morning for school."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C079",
+              "ielts_question": "Describe a park, garden, or natural place you enjoy visiting",
+              "context": "Family link",
+              "prompt": "Introduce your connection to a garden.",
+              "sample_response": "I actually know this spot pretty well because my aunt lives right across from the main entrance."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C082",
+              "ielts_question": "Describe an important river or lake in your country",
+              "context": "Hometown lake",
+              "prompt": "Explain your familiarity with the lake.",
+              "sample_response": "I actually know this lake pretty well because my family used to picnic by its shore every summer."
+            }
+          ]
+        },
+        {
+          "id": "c21_ct_03",
+          "part_ref": "part_2",
+          "target_frame": "While most of [area] is [contrast], [specific zone] turns into [description]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 3",
+              "source_id": "P3_0991",
+              "ielts_question": "What are the differences between traditional and modern agriculture?",
+              "context": "Landscape shift",
+              "prompt": "Contrast open farmland with a wooded edge.",
+              "sample_response": "While most of the valley is open modern farmland, the edge near the reservoir turns into wild woodland."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0648",
+              "ielts_question": "Are there many parks near where you live?",
+              "context": "City contrast",
+              "prompt": "Contrast dense buildings with a pocket park.",
+              "sample_response": "While most of my district is crowded apartment blocks, the corner near the river turns into a quiet pocket of green."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C080",
+              "ielts_question": "Describe a place with a lot of trees you would like to visit",
+              "context": "Terrain change",
+              "prompt": "Describe how the village opens into woods.",
+              "sample_response": "While most of our village is flat open farmland, the strip by the water turns into a thick, shady pocket of woods."
+            }
+          ]
+        },
+        {
+          "id": "c21_ct_04",
+          "part_ref": "part_2",
+          "target_frame": "It's packed with [feature 1], along with all kinds of [feature 2]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C079",
+              "ielts_question": "Describe a park, garden, or natural place you enjoy visiting",
+              "context": "Park greenery",
+              "prompt": "List the plants inside a park.",
+              "sample_response": "It's packed with mature shade trees, along with all kinds of flowering bushes and trimmed hedges."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0989",
+              "ielts_question": "Why do some people like planting flowers?",
+              "context": "Home garden",
+              "prompt": "Describe a lively backyard garden.",
+              "sample_response": "A good balcony garden is packed with colorful herbs, along with all kinds of seasonal pots and trailing vines."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C082",
+              "ielts_question": "Describe an important river or lake in your country",
+              "context": "Lakeside plants",
+              "prompt": "Describe vegetation around the water.",
+              "sample_response": "The shoreline is packed with tall reeds, along with all kinds of lotus plants and wildflowers."
+            }
+          ]
+        },
+        {
+          "id": "c21_ct_05",
+          "part_ref": "part_2",
+          "target_frame": "One detail that always sticks in my mind is [detail]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C080",
+              "ielts_question": "Describe a place with a lot of trees you would like to visit",
+              "context": "Rose myrtles",
+              "prompt": "Highlight a vivid plant detail.",
+              "sample_response": "One detail that always sticks in my mind is the purple-pink wild rose myrtles growing beneath the trees."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0989",
+              "ielts_question": "Why do some people like planting flowers?",
+              "context": "Visual memory",
+              "prompt": "Mention a striking floral detail.",
+              "sample_response": "One detail that always sticks in my mind is how bright flowers pop against a dark green hedge."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C082",
+              "ielts_question": "Describe an important river or lake in your country",
+              "context": "Evening reflection",
+              "prompt": "Describe a memorable view of the river.",
+              "sample_response": "One detail that always sticks in my mind is the orange sunset bouncing off the calm water."
+            }
+          ]
+        },
+        {
+          "id": "c21_ct_06",
+          "part_ref": "part_3",
+          "target_frame": "Especially during [season], the whole area comes alive and looks like [image]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C080",
+              "ielts_question": "Describe a place with a lot of trees you would like to visit",
+              "context": "Rainy season",
+              "prompt": "Describe the forest after rain.",
+              "sample_response": "Especially during the rainy season, the whole area comes alive and looks almost like a miniature jungle."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0660",
+              "ielts_question": "Do people enjoy walking in parks in your country?",
+              "context": "Cool mornings",
+              "prompt": "Describe when parks get busy.",
+              "sample_response": "Especially during cool autumn mornings, the whole park comes alive and feels like an outdoor community square."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0989",
+              "ielts_question": "Why do some people like planting flowers?",
+              "context": "Spring bloom",
+              "prompt": "Describe a garden in full bloom.",
+              "sample_response": "Especially during early spring, the whole garden comes alive and looks like a painted canvas."
+            }
+          ]
+        },
+        {
+          "id": "c21_ct_07",
+          "part_ref": "part_3",
+          "target_frame": "creating a cool, shady canopy overhead and a natural habitat for [wildlife]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C077",
+              "ielts_question": "Describe a person who encourages others to protect the environment/nature",
+              "context": "Tree-planting impact",
+              "prompt": "Explain why preserving trees matters.",
+              "sample_response": "Mature trees cool city streets, creating a shady canopy overhead and a natural habitat for urban birds."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C089",
+              "ielts_question": "Describe a law on environmental protection you would like to introduce",
+              "context": "Green buffer law",
+              "prompt": "Explain the goal of protecting forests.",
+              "sample_response": "Protecting green belts around reservoirs helps preserve a shady canopy overhead and a natural habitat for local wildlife."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0247",
+              "ielts_question": "What are the benefits of going to the park for young people and old people?",
+              "context": "Comfort and nature",
+              "prompt": "Describe what trees give park visitors.",
+              "sample_response": "Old trees offer relief from the heat, creating a shady canopy overhead and a natural habitat for birds people love watching."
+            }
+          ]
+        },
+        {
+          "id": "c21_ct_08",
+          "part_ref": "part_4",
+          "target_frame": "Since I spend most of my days cooped up indoors [activity], I'd love to [outdoor break]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0661",
+              "ielts_question": "Why do people like to walk in parks?",
+              "context": "Screen fatigue",
+              "prompt": "Explain why people crave outdoor walks.",
+              "sample_response": "Since most of us spend our days cooped up indoors staring at screens, it feels refreshing to walk under open trees."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0981",
+              "ielts_question": "Do young people like to go to parks?",
+              "context": "Students needing breaks",
+              "prompt": "Explain when young people visit parks.",
+              "sample_response": "Since students spend most of their week cooped up indoors studying, many of them love heading to a park on weekends."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C080",
+              "ielts_question": "Describe a place with a lot of trees you would like to visit",
+              "context": "Ideal afternoon",
+              "prompt": "Describe your ideal visit to the woods.",
+              "sample_response": "Since I spend most of my days cooped up indoors in the city, I'd love to spend an entire afternoon wandering those dirt paths."
+            }
+          ]
+        },
+        {
+          "id": "c21_ct_09",
+          "part_ref": "part_4",
+          "target_frame": "wandering down [path] and soaking in the atmosphere",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0660",
+              "ielts_question": "Do people enjoy walking in parks in your country?",
+              "context": "Evening strolls",
+              "prompt": "Describe what locals do in parks.",
+              "sample_response": "People really enjoy wandering down the shaded paths after dinner and soaking in the calm atmosphere."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0247",
+              "ielts_question": "What are the benefits of going to the park for young people and old people?",
+              "context": "Older adults",
+              "prompt": "Explain a gentle benefit for seniors.",
+              "sample_response": "Older residents benefit from wandering down flat garden paths and soaking in the fresh morning atmosphere."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C079",
+              "ielts_question": "Describe a park, garden, or natural place you enjoy visiting",
+              "context": "Unstructured visit",
+              "prompt": "Describe how you spend time there.",
+              "sample_response": "I don't bring a strict plan; I just enjoy wandering down the quiet trails and soaking in the atmosphere."
+            }
+          ]
+        },
+        {
+          "id": "c21_ct_10",
+          "part_ref": "part_4",
+          "target_frame": "Beyond being a great change of scenery, [place] always brings back warm memories of [past]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C080",
+              "ielts_question": "Describe a place with a lot of trees you would like to visit",
+              "context": "Childhood woods",
+              "prompt": "Conclude why the woodland feels special.",
+              "sample_response": "Beyond being a great change of scenery, those woods always bring back warm memories of my childhood."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C079",
+              "ielts_question": "Describe a park, garden, or natural place you enjoy visiting",
+              "context": "Nostalgic park",
+              "prompt": "Explain the emotional value of a park.",
+              "sample_response": "Beyond being a great change of scenery, that park always brings back warm memories of weekend family picnics."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0661",
+              "ielts_question": "Why do people like to walk in parks?",
+              "context": "Emotional reset",
+              "prompt": "Give a personal reason beyond exercise.",
+              "sample_response": "Beyond being a great change of scenery, familiar green spaces bring back warm memories that make people feel grounded."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Plan a 2-minute talk using the cue points and part outline, then compare your version with the model answer.",
+      "items": [
+        {
+          "id": "c21_sp_01",
+          "question": "Describe a place with a lot of trees that you would like to visit",
+          "cue_points": [
+            "Where this place is and how you know about it",
+            "What kinds of trees and plants grow there",
+            "What you would like to do when you visit",
+            "And explain why you would like to visit this place"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Location and Family Connection",
+              "goal": "Introduce the reservoir woodland and tie it to your family's farmland and fish pond.",
+              "keywords": [
+                "lush stretch of woodland",
+                "water reservoir",
+                "small patch of farmland",
+                "local weaving"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Trees, Shrubs, and Wildflowers",
+              "goal": "Contrast open fields with the shady woods and describe melaleuca trees and rose myrtle blooms.",
+              "keywords": [
+                "hugging the reservoir",
+                "paperbark trees",
+                "tangled greenery",
+                "pops of color"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Rainy Season and Natural Habitat",
+              "goal": "Describe how damp soil feeds a dense canopy and wildlife habitat.",
+              "keywords": [
+                "comes alive",
+                "miniature jungle",
+                "cool, shady canopy",
+                "flocks of wild birds"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Planned Visit and Personal Meaning",
+              "goal": "Contrast city screen time with wandering dirt paths and reconnecting with childhood memories.",
+              "keywords": [
+                "cooped up indoors",
+                "wandering down the dirt paths",
+                "snap some photos",
+                "change of scenery"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0648",
+              "text": "Are there many parks near where you live?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0660",
+              "text": "Do people enjoy walking in parks in your country?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0661",
+              "text": "Why do people like to walk in parks?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C080",
+              "text": "Describe a place with a lot of trees you would like to visit"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C079",
+              "text": "Describe a park, garden, or natural place you enjoy visiting"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C082",
+              "text": "Describe an important river or lake in your country"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C077",
+              "text": "Describe a person who encourages others to protect the environment/nature"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C089",
+              "text": "Describe a law on environmental protection you would like to introduce"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0247",
+              "text": "What are the benefits of going to the park for young people and old people?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0981",
+              "text": "Do young people like to go to parks?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0989",
+              "text": "Why do some people like planting flowers?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0991",
+              "text": "What are the differences between traditional and modern agriculture?"
+            }
+          ],
+          "target_phrases": [
+            "lush stretch of woodland",
+            "small patch of farmland",
+            "thick, shady pocket of woods",
+            "gorgeous pops of color",
+            "comes alive",
+            "natural habitat",
+            "cooped up indoors",
+            "soaking in the atmosphere",
+            "change of scenery"
+          ],
+          "model_answer": "A place with tons of trees that I'd love to go back and visit is a lush stretch of woodland wrapping around a water reservoir in my hometown. I actually know this spot pretty well because my family owns a small patch of farmland and a fish pond right nearby, where my parents grow rice and sedge for local weaving.\n\nWhile most of our village is open farmland, the land hugging the reservoir turns into this thick, shady pocket of woods. It's packed with tall, mature melaleuca trees, which people also call paperbark trees, along with all kinds of wild shrubs and tangled greenery. One detail that always sticks in my mind is the wild rose myrtle bushes growing among the trees. When they bloom, their purple-pink flowers add these gorgeous pops of color against the deep green backdrop.\n\nEspecially during the rainy season, the whole area comes alive and looks almost like a miniature jungle. Because the reservoir keeps the soil so rich and damp, the trees grow super dense, creating a cool, shady canopy overhead and a natural habitat for flocks of wild birds and other small animals right in the middle of the countryside.\n\nSince I spend most of my days cooped up indoors staring at a screen and studying in the city, I'd love to spend an entire afternoon just wandering down the dirt paths through those trees and soaking in the atmosphere. I'd probably snap some photos of the paperbark trunks and wild rose myrtles, or just find a shady spot under the canopy to sit and take in the view. Beyond being a great change of scenery, those woods always bring back warm memories of my childhood and my hometown, which makes visiting them feel really special to me."
+        }
+      ]
+    }
+  ]
+}

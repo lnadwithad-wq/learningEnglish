@@ -1,0 +1,2080 @@
+{
+  "card_id": "sp2_card48_late_for_meeting_part_time_job",
+  "card_number": 48,
+  "part": "Speaking Part 2",
+  "category": "Events & Experiences",
+  "prompt": "A time when you were late for an important meeting or event",
+  "subject": "Part-Time Job Team Meeting",
+  "cue_points": [
+    "When and where it happened",
+    "What the appointment was for",
+    "What happened when you missed it",
+    "And explain how you felt about this experience"
+  ],
+  "source_question_bank_id": "C137",
+  "word_count": 291,
+  "stats": {
+    "parts_count": 5,
+    "matching_phrases": 26,
+    "core_sentences": 14,
+    "gap_fill_items_total": 42,
+    "pass1_total_blanks": 46,
+    "pass2_total_blanks": 82,
+    "pass3_total_blanks": 215,
+    "reconstruction_items": 14,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "The So-Called Part-Time Job",
+      "summary": "Introduce the meeting you were late for and explain the heavy schedule behind your supposedly part-time college job.",
+      "sentence_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m1_1",
+              "round": 1,
+              "type": "adverbial collocation",
+              "phrase": "painfully late",
+              "meaning": "uncomfortably and embarrassingly behind schedule"
+            },
+            {
+              "id": "m1_2",
+              "round": 1,
+              "type": "adverb",
+              "phrase": "supposedly",
+              "meaning": "according to what is claimed, often with skepticism"
+            },
+            {
+              "id": "m1_3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "anything but",
+              "meaning": "not at all; the complete opposite of"
+            },
+            {
+              "id": "m1_4",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "clock hours",
+              "meaning": "work and record a certain number of hours"
+            },
+            {
+              "id": "m1_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "wrap up",
+              "meaning": "finish or bring a work shift or activity to an end"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s1_p1",
+              "sentence_id": "s1",
+              "prompt": "One time I was painfully late ___ a team meeting happened back ___ I was working what was supposedly a part-time job ___ my sophomore year.",
+              "cues": [],
+              "answers": [
+                "for",
+                "when",
+                "in"
+              ],
+              "full_sentence": "One time I was painfully late for a team meeting happened back when I was working what was supposedly a part-time job in my sophomore year."
+            },
+            {
+              "id": "s2_p1",
+              "sentence_id": "s2",
+              "prompt": "I say \"supposedly\" ___ the hours ___ anything ___ part-time.",
+              "cues": [],
+              "answers": [
+                "because",
+                "were",
+                "but"
+              ],
+              "full_sentence": "I say \"supposedly\" because the hours were anything but part-time."
+            },
+            {
+              "id": "s3_p1",
+              "sentence_id": "s3",
+              "prompt": "I was clocking six ___ seven hours a day, Monday ___ Sunday, usually starting ___ the afternoon and wrapping up late ___ night.",
+              "cues": [],
+              "answers": [
+                "or",
+                "through",
+                "in",
+                "at"
+              ],
+              "full_sentence": "I was clocking six or seven hours a day, Monday through Sunday, usually starting in the afternoon and wrapping up late at night."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s1_p2",
+              "sentence_id": "s1",
+              "prompt": "One time I was ___ ___ for a team meeting ___ back when I was ___ what was ___ a part-time job in my ___ year.",
+              "cues": [
+                "adv: embarrassingly",
+                "adj: behind schedule",
+                "verb: occurred (past)",
+                "v-ing: employed at",
+                "adv: allegedly",
+                "noun: second college year"
+              ],
+              "answers": [
+                "painfully",
+                "late",
+                "happened",
+                "working",
+                "supposedly",
+                "sophomore"
+              ],
+              "full_sentence": "One time I was painfully late for a team meeting happened back when I was working what was supposedly a part-time job in my sophomore year."
+            },
+            {
+              "id": "s2_p2",
+              "sentence_id": "s2",
+              "prompt": "I ___ \"supposedly\" because the ___ were ___ ___ part-time.",
+              "cues": [
+                "verb: state aloud",
+                "noun: shift lengths",
+                "pron: idiom starter",
+                "prep: except/far from"
+              ],
+              "answers": [
+                "say",
+                "hours",
+                "anything",
+                "but"
+              ],
+              "full_sentence": "I say \"supposedly\" because the hours were anything but part-time."
+            },
+            {
+              "id": "s3_p2",
+              "sentence_id": "s3",
+              "prompt": "I was ___ six or seven hours a day, Monday ___ Sunday, ___ ___ in the afternoon and ___ ___ late at night.",
+              "cues": [
+                "v-ing: logging shifts",
+                "prep: inclusive end",
+                "adv: normally",
+                "v-ing: beginning",
+                "v-ing: finishing",
+                "adv: completion marker"
+              ],
+              "answers": [
+                "clocking",
+                "through",
+                "usually",
+                "starting",
+                "wrapping",
+                "up"
+              ],
+              "full_sentence": "I was clocking six or seven hours a day, Monday through Sunday, usually starting in the afternoon and wrapping up late at night."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s1_p3",
+              "sentence_id": "s1",
+              "prompt": "___ ___ I was ___ ___ ___ a ___ ___ ___ ___ ___ I was ___ what was ___ a ___ ___ ___ my ___ ___.",
+              "cues": [],
+              "answers": [
+                "One",
+                "time",
+                "painfully",
+                "late",
+                "for",
+                "team",
+                "meeting",
+                "happened",
+                "back",
+                "when",
+                "working",
+                "supposedly",
+                "part-time",
+                "job",
+                "in",
+                "sophomore",
+                "year"
+              ],
+              "full_sentence": "One time I was painfully late for a team meeting happened back when I was working what was supposedly a part-time job in my sophomore year."
+            },
+            {
+              "id": "s2_p3",
+              "sentence_id": "s2",
+              "prompt": "I ___ \"supposedly\" ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "say",
+                "because",
+                "the",
+                "hours",
+                "were",
+                "anything",
+                "but",
+                "part-time"
+              ],
+              "full_sentence": "I say \"supposedly\" because the hours were anything but part-time."
+            },
+            {
+              "id": "s3_p3",
+              "sentence_id": "s3",
+              "prompt": "I was ___ ___ ___ ___ ___ a day, ___ ___ ___, ___ ___ ___ the ___ and ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "clocking",
+                "six",
+                "or",
+                "seven",
+                "hours",
+                "Monday",
+                "through",
+                "Sunday",
+                "usually",
+                "starting",
+                "in",
+                "afternoon",
+                "wrapping",
+                "up",
+                "late",
+                "at",
+                "night"
+              ],
+              "full_sentence": "I was clocking six or seven hours a day, Monday through Sunday, usually starting in the afternoon and wrapping up late at night."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s1_rc",
+              "sentence_id": "s1",
+              "cues": [
+                "One time I was painfully late",
+                "for a team meeting",
+                "supposedly a part-time job",
+                "in my sophomore year"
+              ],
+              "answer": "One time I was painfully late for a team meeting happened back when I was working what was supposedly a part-time job in my sophomore year."
+            },
+            {
+              "id": "s2_rc",
+              "sentence_id": "s2",
+              "cues": [
+                "I say \"supposedly\"",
+                "because the hours were",
+                "anything but part-time"
+              ],
+              "answer": "I say \"supposedly\" because the hours were anything but part-time."
+            },
+            {
+              "id": "s3_rc",
+              "sentence_id": "s3",
+              "cues": [
+                "clocking six or seven hours a day",
+                "Monday through Sunday",
+                "starting in the afternoon",
+                "wrapping up late at night"
+              ],
+              "answer": "I was clocking six or seven hours a day, Monday through Sunday, usually starting in the afternoon and wrapping up late at night."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "How Everything Went Wrong",
+      "summary": "Explain the chain of mistakes that caused the delay: overlapping schedules, a missed app alert, and gridlocked traffic.",
+      "sentence_ids": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m2_1",
+              "round": 1,
+              "type": "verb",
+              "phrase": "overlap",
+              "meaning": "happen partly at the same time as another event"
+            },
+            {
+              "id": "m2_2",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "space on something",
+              "meaning": "completely forget about an appointment or task"
+            },
+            {
+              "id": "m2_3",
+              "round": 1,
+              "type": "verb",
+              "phrase": "register",
+              "meaning": "show up, be noticed, or take effect mentally or on a device"
+            },
+            {
+              "id": "m2_4",
+              "round": 2,
+              "type": "discourse marker",
+              "phrase": "to make matters worse",
+              "meaning": "used to introduce an additional problem that makes things harder"
+            },
+            {
+              "id": "m2_5",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "gridlocked",
+              "meaning": "completely stuck with traffic unable to move"
+            },
+            {
+              "id": "m2_6",
+              "round": 2,
+              "type": "verb",
+              "phrase": "misjudge",
+              "meaning": "estimate a time, distance, or situation inaccurately"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s4_p1",
+              "sentence_id": "s4",
+              "prompt": "One day, my class schedule ___ work shift overlapped, and I somehow spaced completely ___ ___ scheduled team meeting.",
+              "cues": [],
+              "answers": [
+                "and",
+                "on",
+                "a"
+              ],
+              "full_sentence": "One day, my class schedule and work shift overlapped, and I somehow spaced completely on a scheduled team meeting."
+            },
+            {
+              "id": "s5_p1",
+              "sentence_id": "s5",
+              "prompt": "I remember I'd just switched ___ a new calendar app and hadn't set ___ my reminders properly, ___ the alert never even registered.",
+              "cues": [],
+              "answers": [
+                "to",
+                "up",
+                "so"
+              ],
+              "full_sentence": "I remember I'd just switched to a new calendar app and hadn't set up my reminders properly, so the alert never even registered."
+            },
+            {
+              "id": "s6_p1",
+              "sentence_id": "s6",
+              "prompt": "To make matters worse, traffic ___ gridlocked that afternoon, and I totally misjudged ___ long it'd take ___ get ___ the office.",
+              "cues": [],
+              "answers": [
+                "was",
+                "how",
+                "to",
+                "to"
+              ],
+              "full_sentence": "To make matters worse, traffic was gridlocked that afternoon, and I totally misjudged how long it'd take to get to the office."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s4_p2",
+              "sentence_id": "s4",
+              "prompt": "One day, my class ___ and work ___ ___, and I ___ ___ ___ on a ___ team meeting.",
+              "cues": [
+                "noun: timetable",
+                "noun: work block",
+                "verb: clashed in time",
+                "adv: inexplicably",
+                "verb: blanked/forgot",
+                "adv: totally",
+                "adj: pre-planned"
+              ],
+              "answers": [
+                "schedule",
+                "shift",
+                "overlapped",
+                "somehow",
+                "spaced",
+                "completely",
+                "scheduled"
+              ],
+              "full_sentence": "One day, my class schedule and work shift overlapped, and I somehow spaced completely on a scheduled team meeting."
+            },
+            {
+              "id": "s5_p2",
+              "sentence_id": "s5",
+              "prompt": "I remember I'd just ___ to a new calendar app and hadn't ___ up my ___ ___, so the ___ never even ___.",
+              "cues": [
+                "verb: changed over",
+                "v-pp: configured",
+                "noun: alert prompts",
+                "adv: correctly",
+                "noun: notification ping",
+                "verb: showed up/noticed"
+              ],
+              "answers": [
+                "switched",
+                "set",
+                "reminders",
+                "properly",
+                "alert",
+                "registered"
+              ],
+              "full_sentence": "I remember I'd just switched to a new calendar app and hadn't set up my reminders properly, so the alert never even registered."
+            },
+            {
+              "id": "s6_p2",
+              "sentence_id": "s6",
+              "prompt": "To make ___ ___, traffic was ___ that afternoon, and I ___ ___ how ___ it'd take to get to the office.",
+              "cues": [
+                "noun: things/situation",
+                "adj: comparative bad",
+                "adj: jammed solid",
+                "adv: completely",
+                "verb: miscalculated",
+                "adv: duration length"
+              ],
+              "answers": [
+                "matters",
+                "worse",
+                "gridlocked",
+                "totally",
+                "misjudged",
+                "long"
+              ],
+              "full_sentence": "To make matters worse, traffic was gridlocked that afternoon, and I totally misjudged how long it'd take to get to the office."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s4_p3",
+              "sentence_id": "s4",
+              "prompt": "___ ___, my ___ ___ and ___ ___ ___, and I ___ ___ ___ ___ a ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "One",
+                "day",
+                "class",
+                "schedule",
+                "work",
+                "shift",
+                "overlapped",
+                "somehow",
+                "spaced",
+                "completely",
+                "on",
+                "scheduled",
+                "team",
+                "meeting"
+              ],
+              "full_sentence": "One day, my class schedule and work shift overlapped, and I somehow spaced completely on a scheduled team meeting."
+            },
+            {
+              "id": "s5_p3",
+              "sentence_id": "s5",
+              "prompt": "I ___ ___ ___ ___ ___ a ___ ___ ___ and ___ ___ ___ my ___ ___, ___ the ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "remember",
+                "I'd",
+                "just",
+                "switched",
+                "to",
+                "new",
+                "calendar",
+                "app",
+                "hadn't",
+                "set",
+                "up",
+                "reminders",
+                "properly",
+                "so",
+                "alert",
+                "never",
+                "even",
+                "registered"
+              ],
+              "full_sentence": "I remember I'd just switched to a new calendar app and hadn't set up my reminders properly, so the alert never even registered."
+            },
+            {
+              "id": "s6_p3",
+              "sentence_id": "s6",
+              "prompt": "___ ___ ___ ___, ___ ___ ___ ___ ___, and I ___ ___ ___ ___ ___ ___ ___ ___ ___ the ___.",
+              "cues": [],
+              "answers": [
+                "To",
+                "make",
+                "matters",
+                "worse",
+                "traffic",
+                "was",
+                "gridlocked",
+                "that",
+                "afternoon",
+                "totally",
+                "misjudged",
+                "how",
+                "long",
+                "it'd",
+                "take",
+                "to",
+                "get",
+                "to",
+                "office"
+              ],
+              "full_sentence": "To make matters worse, traffic was gridlocked that afternoon, and I totally misjudged how long it'd take to get to the office."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s4_rc",
+              "sentence_id": "s4",
+              "cues": [
+                "class schedule and work shift overlapped",
+                "somehow spaced completely on",
+                "a scheduled team meeting"
+              ],
+              "answer": "One day, my class schedule and work shift overlapped, and I somehow spaced completely on a scheduled team meeting."
+            },
+            {
+              "id": "s5_rc",
+              "sentence_id": "s5",
+              "cues": [
+                "just switched to a new calendar app",
+                "hadn't set up my reminders properly",
+                "the alert never even registered"
+              ],
+              "answer": "I remember I'd just switched to a new calendar app and hadn't set up my reminders properly, so the alert never even registered."
+            },
+            {
+              "id": "s6_rc",
+              "sentence_id": "s6",
+              "cues": [
+                "To make matters worse",
+                "traffic was gridlocked that afternoon",
+                "totally misjudged how long it'd take",
+                "to get to the office"
+              ],
+              "answer": "To make matters worse, traffic was gridlocked that afternoon, and I totally misjudged how long it'd take to get to the office."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Walking In Late",
+      "summary": "Describe texting your lead as soon as you realized and how awkward it felt entering a meeting already in progress.",
+      "sentence_ids": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m3_1",
+              "round": 1,
+              "type": "time conjunction",
+              "phrase": "the second",
+              "meaning": "immediately at the exact moment something happens"
+            },
+            {
+              "id": "m3_2",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "hit someone",
+              "meaning": "suddenly become clear or realize something"
+            },
+            {
+              "id": "m3_3",
+              "round": 1,
+              "type": "time phrase",
+              "phrase": "by the time",
+              "meaning": "at or before the moment a particular event occurs"
+            },
+            {
+              "id": "m3_4",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "underway",
+              "meaning": "already started and currently happening"
+            },
+            {
+              "id": "m3_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "wait on someone",
+              "meaning": "delay starting or moving forward until a person arrives or finishes"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s7_p1",
+              "sentence_id": "s7",
+              "prompt": "The second it hit me ___ I was going ___ be late, I texted my team lead to let her know I was ___ my way.",
+              "cues": [],
+              "answers": [
+                "that",
+                "to",
+                "on"
+              ],
+              "full_sentence": "The second it hit me that I was going to be late, I texted my team lead to let her know I was on my way."
+            },
+            {
+              "id": "s8_p1",
+              "sentence_id": "s8",
+              "prompt": "Still, ___ the time I rushed ___ the door, the meeting ___ already underway.",
+              "cues": [],
+              "answers": [
+                "by",
+                "through",
+                "was"
+              ],
+              "full_sentence": "Still, by the time I rushed through the door, the meeting was already underway."
+            },
+            {
+              "id": "s9_p1",
+              "sentence_id": "s9",
+              "prompt": "It wasn't some massive corporate conference, just a small internal team meeting, ___ I felt awful walking ___ late when everyone was waiting ___ me ___ the monthly update.",
+              "cues": [],
+              "answers": [
+                "yet",
+                "in",
+                "on",
+                "for"
+              ],
+              "full_sentence": "It wasn't some massive corporate conference, just a small internal team meeting, yet I felt awful walking in late when everyone was waiting on me for the monthly update."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s7_p2",
+              "sentence_id": "s7",
+              "prompt": "The ___ it ___ me that I was going to be late, I ___ my team ___ to let her know I was on my ___.",
+              "cues": [
+                "noun: instant/moment",
+                "verb: dawned on",
+                "verb: messaged via phone",
+                "noun: group supervisor",
+                "noun: route/path"
+              ],
+              "answers": [
+                "second",
+                "hit",
+                "texted",
+                "lead",
+                "way"
+              ],
+              "full_sentence": "The second it hit me that I was going to be late, I texted my team lead to let her know I was on my way."
+            },
+            {
+              "id": "s8_p2",
+              "sentence_id": "s8",
+              "prompt": "___, by the time I ___ ___ the door, the meeting was ___ ___.",
+              "cues": [
+                "adv: nevertheless",
+                "verb: hurried quickly",
+                "prep: across doorway",
+                "adv: by that moment",
+                "adj: in progress"
+              ],
+              "answers": [
+                "Still",
+                "rushed",
+                "through",
+                "already",
+                "underway"
+              ],
+              "full_sentence": "Still, by the time I rushed through the door, the meeting was already underway."
+            },
+            {
+              "id": "s9_p2",
+              "sentence_id": "s9",
+              "prompt": "It wasn't some ___ ___ conference, just a small ___ team meeting, yet I felt ___ walking in late when everyone was ___ on me for the ___ ___.",
+              "cues": [
+                "adj: huge/giant",
+                "adj: big-company",
+                "adj: in-house",
+                "adj: terrible",
+                "v-ing: pausing expectantly",
+                "adj: every 30 days",
+                "noun: progress report"
+              ],
+              "answers": [
+                "massive",
+                "corporate",
+                "internal",
+                "awful",
+                "waiting",
+                "monthly",
+                "update"
+              ],
+              "full_sentence": "It wasn't some massive corporate conference, just a small internal team meeting, yet I felt awful walking in late when everyone was waiting on me for the monthly update."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s7_p3",
+              "sentence_id": "s7",
+              "prompt": "___ ___ it ___ ___ ___ I was ___ ___ ___ ___, I ___ my ___ ___ ___ ___ ___ ___ I was ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "The",
+                "second",
+                "hit",
+                "me",
+                "that",
+                "going",
+                "to",
+                "be",
+                "late",
+                "texted",
+                "team",
+                "lead",
+                "to",
+                "let",
+                "her",
+                "know",
+                "on",
+                "my",
+                "way"
+              ],
+              "full_sentence": "The second it hit me that I was going to be late, I texted my team lead to let her know I was on my way."
+            },
+            {
+              "id": "s8_p3",
+              "sentence_id": "s8",
+              "prompt": "___, ___ ___ ___ I ___ ___ the ___, the ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Still",
+                "by",
+                "the",
+                "time",
+                "rushed",
+                "through",
+                "door",
+                "meeting",
+                "was",
+                "already",
+                "underway"
+              ],
+              "full_sentence": "Still, by the time I rushed through the door, the meeting was already underway."
+            },
+            {
+              "id": "s9_p3",
+              "sentence_id": "s9",
+              "prompt": "It ___ some ___ ___ ___, ___ a ___ ___ team ___, ___ I ___ ___ ___ ___ ___ ___ ___ was ___ ___ me ___ the ___ ___.",
+              "cues": [],
+              "answers": [
+                "wasn't",
+                "massive",
+                "corporate",
+                "conference",
+                "just",
+                "small",
+                "internal",
+                "meeting",
+                "yet",
+                "felt",
+                "awful",
+                "walking",
+                "in",
+                "late",
+                "when",
+                "everyone",
+                "waiting",
+                "on",
+                "for",
+                "monthly",
+                "update"
+              ],
+              "full_sentence": "It wasn't some massive corporate conference, just a small internal team meeting, yet I felt awful walking in late when everyone was waiting on me for the monthly update."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s7_rc",
+              "sentence_id": "s7",
+              "cues": [
+                "The second it hit me",
+                "texted my team lead",
+                "let her know I was on my way"
+              ],
+              "answer": "The second it hit me that I was going to be late, I texted my team lead to let her know I was on my way."
+            },
+            {
+              "id": "s8_rc",
+              "sentence_id": "s8",
+              "cues": [
+                "Still, by the time",
+                "rushed through the door",
+                "meeting was already underway"
+              ],
+              "answer": "Still, by the time I rushed through the door, the meeting was already underway."
+            },
+            {
+              "id": "s9_rc",
+              "sentence_id": "s9",
+              "cues": [
+                "not some massive corporate conference",
+                "just a small internal team meeting",
+                "felt awful walking in late",
+                "everyone was waiting on me for the monthly update"
+              ],
+              "answer": "It wasn't some massive corporate conference, just a small internal team meeting, yet I felt awful walking in late when everyone was waiting on me for the monthly update."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Recovering During the Meeting",
+      "summary": "Highlight your team lead's calm response and how you pushed past initial nervousness to deliver your section smoothly.",
+      "sentence_ids": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m4_1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "catch your breath",
+              "meaning": "pause briefly to recover normal breathing and composure"
+            },
+            {
+              "id": "m4_2",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "jump into",
+              "meaning": "start doing or speaking about something immediately"
+            },
+            {
+              "id": "m4_3",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "stumble through",
+              "meaning": "speak awkwardly with hesitations or minor mistakes"
+            },
+            {
+              "id": "m4_4",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "flustered",
+              "meaning": "nervous, agitated, and slightly confused under pressure"
+            },
+            {
+              "id": "m4_5",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "fade",
+              "meaning": "gradually disappear or become weaker"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s10_p1",
+              "sentence_id": "s10",
+              "prompt": "Luckily, my team lead ___ super understanding.",
+              "cues": [],
+              "answers": [
+                "was"
+              ],
+              "full_sentence": "Luckily, my team lead was super understanding."
+            },
+            {
+              "id": "s11_p1",
+              "sentence_id": "s11",
+              "prompt": "She gave me a minute ___ catch my breath ___ jumping ___ my section.",
+              "cues": [],
+              "answers": [
+                "to",
+                "before",
+                "into"
+              ],
+              "full_sentence": "She gave me a minute to catch my breath before jumping into my section."
+            },
+            {
+              "id": "s12_p1",
+              "sentence_id": "s12",
+              "prompt": "I definitely stumbled ___ my first couple ___ sentences because I was flustered, ___ ___ I settled ___ the actual numbers, my nerves faded and the rest of the meeting went smoothly.",
+              "cues": [],
+              "answers": [
+                "through",
+                "of",
+                "though",
+                "once",
+                "into"
+              ],
+              "full_sentence": "I definitely stumbled through my first couple of sentences because I was flustered, though once I settled into the actual numbers, my nerves faded and the rest of the meeting went smoothly."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s10_p2",
+              "sentence_id": "s10",
+              "prompt": "___, my team lead was ___ ___.",
+              "cues": [
+                "adv: fortunately",
+                "adv: very (informal)",
+                "adj: empathetic/patient"
+              ],
+              "answers": [
+                "Luckily",
+                "super",
+                "understanding"
+              ],
+              "full_sentence": "Luckily, my team lead was super understanding."
+            },
+            {
+              "id": "s11_p2",
+              "sentence_id": "s11",
+              "prompt": "She gave me a ___ to ___ my ___ before ___ into my ___.",
+              "cues": [
+                "noun: brief moment",
+                "verb: regain",
+                "noun: air/composure",
+                "v-ing: diving",
+                "noun: assigned part"
+              ],
+              "answers": [
+                "minute",
+                "catch",
+                "breath",
+                "jumping",
+                "section"
+              ],
+              "full_sentence": "She gave me a minute to catch my breath before jumping into my section."
+            },
+            {
+              "id": "s12_p2",
+              "sentence_id": "s12",
+              "prompt": "I ___ ___ through my first ___ of sentences because I was ___, though once I ___ into the ___ numbers, my nerves ___ and the rest of the meeting went ___.",
+              "cues": [
+                "adv: certainly",
+                "verb: hesitated/tripped",
+                "noun: two or so",
+                "adj: rattled/shaken",
+                "verb: grew steady",
+                "adj: real/concrete",
+                "verb: dissolved away",
+                "adv: without trouble"
+              ],
+              "answers": [
+                "definitely",
+                "stumbled",
+                "couple",
+                "flustered",
+                "settled",
+                "actual",
+                "faded",
+                "smoothly"
+              ],
+              "full_sentence": "I definitely stumbled through my first couple of sentences because I was flustered, though once I settled into the actual numbers, my nerves faded and the rest of the meeting went smoothly."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s10_p3",
+              "sentence_id": "s10",
+              "prompt": "___, my ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Luckily",
+                "team",
+                "lead",
+                "was",
+                "super",
+                "understanding"
+              ],
+              "full_sentence": "Luckily, my team lead was super understanding."
+            },
+            {
+              "id": "s11_p3",
+              "sentence_id": "s11",
+              "prompt": "She ___ me a ___ ___ ___ ___ ___ ___ ___ ___ my ___.",
+              "cues": [],
+              "answers": [
+                "gave",
+                "minute",
+                "to",
+                "catch",
+                "my",
+                "breath",
+                "before",
+                "jumping",
+                "into",
+                "section"
+              ],
+              "full_sentence": "She gave me a minute to catch my breath before jumping into my section."
+            },
+            {
+              "id": "s12_p3",
+              "sentence_id": "s12",
+              "prompt": "I ___ ___ ___ my ___ ___ ___ ___ ___ I was ___, ___ ___ I ___ ___ the ___ ___, my ___ ___ and the ___ of the meeting ___ ___.",
+              "cues": [],
+              "answers": [
+                "definitely",
+                "stumbled",
+                "through",
+                "first",
+                "couple",
+                "of",
+                "sentences",
+                "because",
+                "flustered",
+                "though",
+                "once",
+                "settled",
+                "into",
+                "actual",
+                "numbers",
+                "nerves",
+                "faded",
+                "rest",
+                "went",
+                "smoothly"
+              ],
+              "full_sentence": "I definitely stumbled through my first couple of sentences because I was flustered, though once I settled into the actual numbers, my nerves faded and the rest of the meeting went smoothly."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s10_rc",
+              "sentence_id": "s10",
+              "cues": [
+                "Luckily",
+                "my team lead was super understanding"
+              ],
+              "answer": "Luckily, my team lead was super understanding."
+            },
+            {
+              "id": "s11_rc",
+              "sentence_id": "s11",
+              "cues": [
+                "gave me a minute",
+                "to catch my breath",
+                "before jumping into my section"
+              ],
+              "answer": "She gave me a minute to catch my breath before jumping into my section."
+            },
+            {
+              "id": "s12_rc",
+              "sentence_id": "s12",
+              "cues": [
+                "stumbled through my first couple of sentences",
+                "because I was flustered",
+                "settled into the actual numbers",
+                "nerves faded and the rest went smoothly"
+              ],
+              "answer": "I definitely stumbled through my first couple of sentences because I was flustered, though once I settled into the actual numbers, my nerves faded and the rest of the meeting went smoothly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "part_id": "part_5",
+      "title": "Lessons Learned and Moving On",
+      "summary": "Summarize the two practical habits this experience taught you and mention how your reliability improved once you achieved better balance.",
+      "sentence_ids": [
+        "s13",
+        "s14"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 5 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m5_1",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "rely purely on",
+              "meaning": "depend completely and only on one method or thing"
+            },
+            {
+              "id": "m5_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "juggle a packed schedule",
+              "meaning": "manage many competing tasks and commitments at once"
+            },
+            {
+              "id": "m5_3",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "mess up",
+              "meaning": "make a mistake or handle something poorly"
+            },
+            {
+              "id": "m5_4",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "work-life balance",
+              "meaning": "a healthy division of time between job duties and personal life"
+            },
+            {
+              "id": "m5_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "show up",
+              "meaning": "arrive at a planned meeting, event, or place"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 5 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s13_p1",
+              "sentence_id": "s13",
+              "prompt": "It taught me two things: never rely purely ___ memory ___ you're juggling a packed schedule, ___ ___ you do mess up, stay calm.",
+              "cues": [],
+              "answers": [
+                "on",
+                "when",
+                "and",
+                "if"
+              ],
+              "full_sentence": "It taught me two things: never rely purely on memory when you're juggling a packed schedule, and if you do mess up, stay calm."
+            },
+            {
+              "id": "s14_p1",
+              "sentence_id": "s14",
+              "prompt": "___ I quit that job and achieved somewhat ___ a work-life balance, I rarely miss a meeting ___ show up late anymore.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "of",
+                "or"
+              ],
+              "full_sentence": "Since I quit that job and achieved somewhat of a work-life balance, I rarely miss a meeting or show up late anymore."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 5 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s13_p2",
+              "sentence_id": "s13",
+              "prompt": "It ___ me two things: never ___ ___ on ___ when you're ___ a ___ schedule, and if you do ___ up, stay ___.",
+              "cues": [
+                "verb: instructed (past)",
+                "verb: depend",
+                "adv: solely/only",
+                "noun: mental recall",
+                "v-ing: balancing many tasks",
+                "adj: completely full",
+                "verb: slip/blunder",
+                "adj: composed"
+              ],
+              "answers": [
+                "taught",
+                "rely",
+                "purely",
+                "memory",
+                "juggling",
+                "packed",
+                "mess",
+                "calm"
+              ],
+              "full_sentence": "It taught me two things: never rely purely on memory when you're juggling a packed schedule, and if you do mess up, stay calm."
+            },
+            {
+              "id": "s14_p2",
+              "sentence_id": "s14",
+              "prompt": "Since I ___ that job and ___ ___ of a work-life ___, I ___ miss a meeting or show up late ___.",
+              "cues": [
+                "verb: resigned from",
+                "verb: reached/attained",
+                "adv: a degree of",
+                "noun: healthy equilibrium",
+                "adv: seldom",
+                "adv: any longer"
+              ],
+              "answers": [
+                "quit",
+                "achieved",
+                "somewhat",
+                "balance",
+                "rarely",
+                "anymore"
+              ],
+              "full_sentence": "Since I quit that job and achieved somewhat of a work-life balance, I rarely miss a meeting or show up late anymore."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 5 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s13_p3",
+              "sentence_id": "s13",
+              "prompt": "It ___ me ___ ___: ___ ___ ___ ___ ___ ___ you're ___ a ___ ___, ___ ___ you ___ ___ ___, ___ ___.",
+              "cues": [],
+              "answers": [
+                "taught",
+                "two",
+                "things",
+                "never",
+                "rely",
+                "purely",
+                "on",
+                "memory",
+                "when",
+                "juggling",
+                "packed",
+                "schedule",
+                "and",
+                "if",
+                "do",
+                "mess",
+                "up",
+                "stay",
+                "calm"
+              ],
+              "full_sentence": "It taught me two things: never rely purely on memory when you're juggling a packed schedule, and if you do mess up, stay calm."
+            },
+            {
+              "id": "s14_p3",
+              "sentence_id": "s14",
+              "prompt": "___ I ___ that ___ and ___ ___ ___ a ___ ___, I ___ ___ a ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "quit",
+                "job",
+                "achieved",
+                "somewhat",
+                "of",
+                "work-life",
+                "balance",
+                "rarely",
+                "miss",
+                "meeting",
+                "or",
+                "show",
+                "up",
+                "late",
+                "anymore"
+              ],
+              "full_sentence": "Since I quit that job and achieved somewhat of a work-life balance, I rarely miss a meeting or show up late anymore."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 5 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s13_rc",
+              "sentence_id": "s13",
+              "cues": [
+                "It taught me two things",
+                "never rely purely on memory",
+                "juggling a packed schedule",
+                "if you do mess up, stay calm"
+              ],
+              "answer": "It taught me two things: never rely purely on memory when you're juggling a packed schedule, and if you do mess up, stay calm."
+            },
+            {
+              "id": "s14_rc",
+              "sentence_id": "s14",
+              "cues": [
+                "Since I quit that job",
+                "achieved somewhat of a work-life balance",
+                "rarely miss a meeting or show up late anymore"
+              ],
+              "answer": "Since I quit that job and achieved somewhat of a work-life balance, I rarely miss a meeting or show up late anymore."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "One time I was painfully late at a team meeting that happened in my sophomore year.",
+          "corrected": "One time I was painfully late for a team meeting that happened in my sophomore year.",
+          "focus": "adjective preposition ('late for a meeting')"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "The hours were anything except part-time.",
+          "corrected": "The hours were anything but part-time.",
+          "focus": "fixed idiom ('anything but')"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 1",
+          "flawed": "I was usually starting in the afternoon and wrap up late at night.",
+          "corrected": "I was usually starting in the afternoon and wrapping up late at night.",
+          "focus": "parallel '-ing' verb forms ('starting ... and wrapping up')"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 2",
+          "flawed": "I somehow spaced completely about a scheduled team meeting.",
+          "corrected": "I somehow spaced completely on a scheduled team meeting.",
+          "focus": "phrasal verb preposition ('space on something')"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "I hadn't set up my reminders proper, so the alert never registered.",
+          "corrected": "I hadn't set up my reminders properly, so the alert never registered.",
+          "focus": "adverb modifies verb ('set up properly')"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 2",
+          "flawed": "To make matter worse, traffic was gridlocked that afternoon.",
+          "corrected": "To make matters worse, traffic was gridlocked that afternoon.",
+          "focus": "plural noun in fixed phrase ('make matters worse')"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 2",
+          "flawed": "I totally misjudged how long would it take to get to the office.",
+          "corrected": "I totally misjudged how long it'd take to get to the office.",
+          "focus": "embedded question word order (subject before verb)"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "The second it hit me I'm going to be late, I texted my team lead.",
+          "corrected": "The second it hit me that I was going to be late, I texted my team lead.",
+          "focus": "sequence of tenses in past narration ('was going to')"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 3",
+          "flawed": "I felt awful walking in late when everyone was waiting me for the update.",
+          "corrected": "I felt awful walking in late when everyone was waiting on me for the update.",
+          "focus": "dependent preposition ('waiting on me')"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 4",
+          "flawed": "She gave me a minute to catch my breath before jump into my section.",
+          "corrected": "She gave me a minute to catch my breath before jumping into my section.",
+          "focus": "gerund after preposition ('before jumping')"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 4",
+          "flawed": "I stumbled through my first couple of sentence because I was flustered.",
+          "corrected": "I stumbled through my first couple of sentences because I was flustered.",
+          "focus": "plural noun after quantifier ('couple of sentences')"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 5",
+          "flawed": "Never rely purely in memory when you're juggling a packed schedule.",
+          "corrected": "Never rely purely on memory when you're juggling a packed schedule.",
+          "focus": "dependent preposition ('rely on')"
+        },
+        {
+          "id": "ec_13",
+          "part_ref": "Part 5",
+          "flawed": "Since I quit that job, I rarely miss a meeting or showing up late anymore.",
+          "corrected": "Since I quit that job, I rarely miss a meeting or show up late anymore.",
+          "focus": "parallel base verbs ('miss ... or show up')"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each reusable sentence frame to answer related IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "It was supposedly [label], though in reality it was anything but [label].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0229",
+              "ielts_question": "Do you enjoy your work?",
+              "context": "Evaluating job workload",
+              "prompt": "Comment wryly on a job or role whose hours surprised you.",
+              "sample_response": "My college job was supposedly part-time, though in reality the schedule was anything but part-time."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C137",
+              "ielts_question": "Describe a time when you missed or were late for an important meeting/appointment",
+              "context": "Background to being late",
+              "prompt": "Introduce the demanding job that caused your scheduling slip.",
+              "sample_response": "I was working what was supposedly a light student job, though working seven days a week made it anything but light."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0551",
+              "ielts_question": "How do people balance work and life?",
+              "context": "Work-life balance challenges",
+              "prompt": "Explain how misleading job labels hurt balance.",
+              "sample_response": "Many young workers take roles that are supposedly flexible, though constant evening pings make them anything but flexible."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 2",
+          "target_frame": "My [schedule A] and [schedule B] overlapped, and I somehow spaced completely on [event].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0244",
+              "ielts_question": "Why are you busy?",
+              "context": "Why you are busy",
+              "prompt": "Give a real example of a hectic scheduling mix-up.",
+              "sample_response": "I get swamped when classes and work shifts overlap, and once I somehow spaced completely on a team check-in."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C137",
+              "ielts_question": "Describe a time when you missed or were late for an important meeting/appointment",
+              "context": "Explaining the root cause",
+              "prompt": "State clearly how you ended up forgetting the meeting.",
+              "sample_response": "That week my midterm schedule and evening shift overlapped, and I somehow spaced completely on our monthly review."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1403",
+              "ielts_question": "Why are people often late for meetings or appointments?",
+              "context": "Why people are late for meetings",
+              "prompt": "Give one common everyday reason people miss meetings.",
+              "sample_response": "People often arrive late when back-to-back commitments overlap and they somehow space completely on an afternoon reminder."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 2",
+          "target_frame": "I'd just switched to [new tool] and hadn't set up my reminders properly, so the alert never even registered.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0326",
+              "ielts_question": "What's the biggest difficulty you have when managing time?",
+              "context": "Biggest time management difficulty",
+              "prompt": "Describe a practical mistake people make with scheduling apps.",
+              "sample_response": "My biggest slip happened when I switched to a new calendar app and hadn't set up my reminders properly, so nothing registered."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C144",
+              "ielts_question": "Describe a time when you used a phone to do something important",
+              "context": "Using a phone for something important",
+              "prompt": "Contrast relying on a phone with configuring it carefully.",
+              "sample_response": "I'd just switched to a new planning app and hadn't set up notifications properly, so my deadline alert never even registered."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1387",
+              "ielts_question": "What do you think of people using calendars to remind themselves of thing?",
+              "context": "Using calendars as reminders",
+              "prompt": "Point out one limitation of digital calendar tools.",
+              "sample_response": "Calendar apps work great unless someone switches tools and forgets to set up reminders properly, so alerts never register."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "To make matters worse, traffic was gridlocked and I totally misjudged how long it'd take to get there.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0323",
+              "ielts_question": "Is it easy to manage time?",
+              "context": "Is it easy to manage time?",
+              "prompt": "Explain why commuting makes time management unpredictable.",
+              "sample_response": "It's tricky because even on a good day, gridlocked traffic makes it easy to misjudge how long a trip will take."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C073",
+              "ielts_question": "Describe a time when you were stuck in a traffic jam for a long time",
+              "context": "Stuck in a traffic jam",
+              "prompt": "Describe how bad traffic turned a tight schedule into a delay.",
+              "sample_response": "To make matters worse, rush-hour traffic was completely gridlocked and I totally misjudged how long it'd take to cross town."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1122",
+              "ielts_question": "How do you think people should deal with traffic congestion?",
+              "context": "Dealing with traffic congestion",
+              "prompt": "Explain why buffer time matters in congested cities.",
+              "sample_response": "Drivers have to pad their schedules, because when traffic is gridlocked it's easy to misjudge how long a short drive takes."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 3",
+          "target_frame": "The second it hit me that [problem], I [immediate action].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0325",
+              "ielts_question": "How do you plan your time in a day?",
+              "context": "How you manage your day",
+              "prompt": "Explain what you do immediately if your schedule slips.",
+              "sample_response": "The second it hits me that I'm running behind, I message the other person right away so nobody is left guessing."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C137",
+              "ielts_question": "Describe a time when you missed or were late for an important meeting/appointment",
+              "context": "Communicating while late",
+              "prompt": "Show how you responded responsibly once you realized.",
+              "sample_response": "The second it hit me that I wouldn't make it on time, I texted my lead to let her know I was headed in."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1384",
+              "ielts_question": "Is it important to be punctual in your country?",
+              "context": "Importance of punctuality",
+              "prompt": "Explain good etiquette when an unavoidable delay happens.",
+              "sample_response": "In a professional setting, the second it hits you that you'll be late, sending a quick heads-up shows basic respect."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "It wasn't some massive [big version], just a small [ordinary version], yet I felt awful [mistake].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0233",
+              "ielts_question": "Which is more important to you - the people you work with or the work you do? (Why?)",
+              "context": "People you work with vs the work",
+              "prompt": "Show why letting down a small team still feels serious.",
+              "sample_response": "It wasn't some massive client pitch, just a small team sync, yet I still felt awful keeping colleagues waiting."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C137",
+              "ielts_question": "Describe a time when you missed or were late for an important meeting/appointment",
+              "context": "Describing the scale of the meeting",
+              "prompt": "Keep the event realistic while highlighting your regret.",
+              "sample_response": "It wasn't some massive corporate summit, just a quiet internal update, yet walking in late still felt genuinely awful."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1363",
+              "ielts_question": "Are people in your country often late for meetings?",
+              "context": "Being late for meetings",
+              "prompt": "Explain why even small internal delays affect team trust.",
+              "sample_response": "Even if it's just a small internal meeting rather than a massive conference, showing up late signals carelessness."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 4",
+          "target_frame": "She gave me a minute to catch my breath before jumping into [task].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0233",
+              "ielts_question": "Which is more important to you - the people you work with or the work you do? (Why?)",
+              "context": "Supportive coworkers",
+              "prompt": "Give an example of why good colleagues make a difference.",
+              "sample_response": "A good manager gives you a minute to catch your breath before jumping straight into high-pressure numbers."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C035",
+              "ielts_question": "Describe an occasion when someone praised or gave positive feedback on your work",
+              "context": "Supportive feedback at work",
+              "prompt": "Describe how a leader helped you recover composure.",
+              "sample_response": "Instead of snapping at me, she gave me a minute to catch my breath before jumping into my section of the report."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0510",
+              "ielts_question": "What do you think are the characteristics of a good leader?",
+              "context": "Characteristics of a good leader",
+              "prompt": "Name a practical trait that defines calm leadership.",
+              "sample_response": "Good leaders stay steady under pressure and give flustered teammates a minute to catch their breath before jumping into work."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 4",
+          "target_frame": "Once I settled into [familiar content], my nerves faded and the rest went smoothly.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0227",
+              "ielts_question": "What do you find most interesting about your work? (Why?)",
+              "context": "What you find interesting about work",
+              "prompt": "Explain how focusing on concrete details calms you down.",
+              "sample_response": "I might start a bit tense, yet once I settle into the actual data, my nerves fade and the rest goes smoothly."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C048",
+              "ielts_question": "Describe something in your study or work that made you feel confident",
+              "context": "A moment that built confidence",
+              "prompt": "Describe moving past shaky first lines into confidence.",
+              "sample_response": "Once I settled into the numbers I knew cold, my nerves faded and the rest of the presentation went smoothly."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0524",
+              "ielts_question": "What are the differences between online and onsite meetings in a company?",
+              "context": "Online vs onsite meetings",
+              "prompt": "Mention how preparation steadies speakers in live meetings.",
+              "sample_response": "Even if someone is rattled walking into an onsite meeting, once they settle into solid facts their nerves usually fade."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 5",
+          "target_frame": "Never rely purely on memory when you're juggling a packed schedule.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0322",
+              "ielts_question": "Do you think it's useful to plan your time?",
+              "context": "Is it useful to plan your time?",
+              "prompt": "Give a crisp takeaway on why planning systems matter.",
+              "sample_response": "Definitely, because you should never rely purely on memory when you're juggling a packed schedule every week."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C040",
+              "ielts_question": "Describe something important you learned outside school/college",
+              "context": "An important lesson outside school",
+              "prompt": "State the practical habit you learned the hard way.",
+              "sample_response": "That job drilled one lesson into me: never rely purely on memory when you're juggling a packed schedule."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0063",
+              "ielts_question": "Do you think people are born with time management skills or they can develop them?",
+              "context": "Can time management be developed?",
+              "prompt": "Argue that good habits beat raw memory.",
+              "sample_response": "Time management is learnable, starting with one rule: never rely purely on memory when you're juggling a packed schedule."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 5",
+          "target_frame": "Since I [change] and achieved somewhat of a work-life balance, I rarely [old bad habit] anymore.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0241",
+              "ielts_question": "Are you often busy?",
+              "context": "Are you often busy?",
+              "prompt": "Contrast your hectic past with your steadier routine now.",
+              "sample_response": "Since I stepped back from overload and achieved somewhat of a work-life balance, I rarely scramble through deadlines anymore."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C137",
+              "ielts_question": "Describe a time when you missed or were late for an important meeting/appointment",
+              "context": "Closing reflection on punctuality",
+              "prompt": "Show how the experience permanently improved your habits.",
+              "sample_response": "Since I left that exhausting schedule and found better balance, I rarely miss a meeting or show up late anymore."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0552",
+              "ielts_question": "How do you balance life and work?",
+              "context": "How you balance life and work",
+              "prompt": "Connect healthy boundaries to better reliability.",
+              "sample_response": "Once you set clear limits and achieve somewhat of a work-life balance, you rarely burn out or drop important commitments anymore."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a full 2-minute answer using the outline and target phrases, then compare with the model script.",
+      "items": [
+        {
+          "id": "sp_48",
+          "question": "A time when you were late for an important meeting or event",
+          "cue_points": [
+            "When and where it happened",
+            "What the appointment was for",
+            "What happened when you missed it",
+            "And explain how you felt about this experience"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "The So-Called Part-Time Job",
+              "goal": "Set the context of your sophomore-year job and emphasize the heavy daily hours.",
+              "keywords": [
+                "painfully late",
+                "supposedly",
+                "anything but part-time",
+                "clocking six or seven hours",
+                "wrapping up late"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "How Everything Went Wrong",
+              "goal": "Explain the triple setback: overlapping schedules, a silent calendar app, and gridlocked traffic.",
+              "keywords": [
+                "overlapped",
+                "spaced completely on",
+                "set up my reminders",
+                "to make matters worse",
+                "gridlocked",
+                "misjudged"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Walking In Late",
+              "goal": "Describe texting immediately and feeling awful walking in while everyone waited.",
+              "keywords": [
+                "the second it hit me",
+                "texted my team lead",
+                "already underway",
+                "small internal team meeting",
+                "waiting on me"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Recovering During the Meeting",
+              "goal": "Note your lead's patience and how you steadied yourself once into the numbers.",
+              "keywords": [
+                "super understanding",
+                "catch my breath",
+                "stumbled through",
+                "flustered",
+                "nerves faded",
+                "went smoothly"
+              ]
+            },
+            {
+              "part_number": 5,
+              "title": "Lessons Learned and Moving On",
+              "goal": "Share the two rules you took away and your improved reliability after quitting.",
+              "keywords": [
+                "rely purely on memory",
+                "juggling a packed schedule",
+                "mess up, stay calm",
+                "work-life balance",
+                "rarely miss a meeting"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0241",
+              "text": "Are you often busy?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0322",
+              "text": "Do you think it's useful to plan your time?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0325",
+              "text": "How do you plan your time in a day?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0326",
+              "text": "What's the biggest difficulty you have when managing time?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C137",
+              "text": "Describe a time when you missed or were late for an important meeting/appointment"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C073",
+              "text": "Describe a time when you were stuck in a traffic jam for a long time"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C035",
+              "text": "Describe an occasion when someone praised or gave positive feedback on your work"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C048",
+              "text": "Describe something in your study or work that made you feel confident"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1403",
+              "text": "Why are people often late for meetings or appointments?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1384",
+              "text": "Is it important to be punctual in your country?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1387",
+              "text": "What do you think of people using calendars to remind themselves of thing?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0551",
+              "text": "How do people balance work and life?"
+            }
+          ],
+          "target_phrases": [
+            "painfully late for a team meeting",
+            "anything but part-time",
+            "clocking six or seven hours a day",
+            "spaced completely on",
+            "never even registered",
+            "to make matters worse",
+            "traffic was gridlocked",
+            "the second it hit me",
+            "already underway",
+            "catch my breath",
+            "stumbled through my first couple of sentences",
+            "never rely purely on memory",
+            "juggling a packed schedule",
+            "work-life balance"
+          ],
+          "model_answer": "One time I was painfully late for a team meeting happened back when I was working what was supposedly a part-time job in my sophomore year. I say \"supposedly\" because the hours were anything but part-time. I was clocking six or seven hours a day, Monday through Sunday, usually starting in the afternoon and wrapping up late at night.\n\nOne day, my class schedule and work shift overlapped, and I somehow spaced completely on a scheduled team meeting. I remember I'd just switched to a new calendar app and hadn't set up my reminders properly, so the alert never even registered. To make matters worse, traffic was gridlocked that afternoon, and I totally misjudged how long it'd take to get to the office.\n\nThe second it hit me that I was going to be late, I texted my team lead to let her know I was on my way. Still, by the time I rushed through the door, the meeting was already underway. It wasn't some massive corporate conference, just a small internal team meeting, yet I felt awful walking in late when everyone was waiting on me for the monthly update.\n\nLuckily, my team lead was super understanding. She gave me a minute to catch my breath before jumping into my section. I definitely stumbled through my first couple of sentences because I was flustered, though once I settled into the actual numbers, my nerves faded and the rest of the meeting went smoothly.\n\nIt taught me two things: never rely purely on memory when you're juggling a packed schedule, and if you do mess up, stay calm. Since I quit that job and achieved somewhat of a work-life balance, I rarely miss a meeting or show up late anymore."
+        }
+      ]
+    }
+  ]
+}

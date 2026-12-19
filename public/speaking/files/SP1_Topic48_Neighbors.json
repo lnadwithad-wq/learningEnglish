@@ -1,0 +1,1266 @@
+{
+  "topic_id": 48,
+  "topic": "Neighbors",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 20,
+    "matching_rounds": 2,
+    "core_sentences": 10,
+    "gap_fill_items_total": 30,
+    "pass1_total_blanks": 32,
+    "pass2_total_blanks": 83,
+    "pass3_total_blanks": 130,
+    "context_transfer_prompts": 24,
+    "error_correction_items": 12,
+    "reconstruction_items": 10,
+    "speaking_questions": 3
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "look out for [each other]",
+          "meaning": "pay attention to and take care of one another's well-being"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "pitch in",
+          "meaning": "contribute effort or help out when there is work to be done"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a family gathering",
+          "meaning": "an occasion when relatives come together to eat, celebrate, or catch up"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "make offerings to [our ancestors]",
+          "meaning": "present food, incense, or gifts respectfully to honor deceased relatives"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "send [food] over to [the neighbors]",
+          "meaning": "deliver a meal or dish to someone living nearby"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "keep [those] relationships strong",
+          "meaning": "maintain close, healthy connections with people over time"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "live right next to [these people]",
+          "meaning": "share a wall, fence, or immediate boundary with someone"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "get along",
+          "meaning": "have a friendly, harmonious relationship without conflict"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "make everyday life a lot more pleasant",
+          "meaning": "improve daily living so it feels noticeably nicer and easier"
+        },
+        {
+          "id": "m10",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "won't click",
+          "meaning": "do not naturally connect or feel comfortable with each other"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "set some boundaries",
+          "meaning": "establish clear personal limits on how close or involved others can be"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "stay polite but a bit more distant",
+          "meaning": "remain courteous and respectful while keeping some emotional space"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "there's no point [forcing a friendship]",
+          "meaning": "it is useless or unhelpful to push a certain action"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "small gestures",
+          "meaning": "minor, thoughtful actions that show kindness or respect"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "invite [them] over",
+          "meaning": "ask someone to visit your home"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "offer a hand",
+          "meaning": "volunteer practical help when someone needs assistance"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "keep the noise down",
+          "meaning": "avoid making loud sounds so you do not disturb others"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "respect their privacy",
+          "meaning": "avoid intruding on someone's personal space or private life"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "grand gestures",
+          "meaning": "big, dramatic, or expensive displays of kindness"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "goes a long way",
+          "meaning": "makes a surprisingly big positive difference"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "People know each other, look ___ ___ each other, and pitch ___ ___ needed.",
+          "cues": [],
+          "answers": [
+            "out",
+            "for",
+            "in",
+            "when"
+          ],
+          "full_sentence": "People know each other, look out for each other, and pitch in when needed.",
+          "note": "look out for | pitch in | when needed"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "Whenever we have ___ family gathering or make offerings ___ our ancestors, we send food ___ ___ ___ neighbors, even the ones ___ can't join us.",
+          "cues": [],
+          "answers": [
+            "a",
+            "to",
+            "over",
+            "to",
+            "the",
+            "who"
+          ],
+          "full_sentence": "Whenever we have a family gathering or make offerings to our ancestors, we send food over to the neighbors, even the ones who can't join us.",
+          "note": "a family gathering | offerings to | send food over to | the ones who"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "It's ___ lovely little tradition, and it keeps ___ relationships strong.",
+          "cues": [],
+          "answers": [
+            "a",
+            "those"
+          ],
+          "full_sentence": "It's a lovely little tradition, and it keeps those relationships strong.",
+          "note": "a lovely little tradition | keeps + noun + adjective"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "You live right next ___ these people, so getting ___ makes everyday life ___ lot more pleasant.",
+          "cues": [],
+          "answers": [
+            "to",
+            "along",
+            "a"
+          ],
+          "full_sentence": "You live right next to these people, so getting along makes everyday life a lot more pleasant.",
+          "note": "right next to | getting along | a lot more"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Some households just have very different personalities ___ lifestyles ___ won't click.",
+          "cues": [],
+          "answers": [
+            "or",
+            "and"
+          ],
+          "full_sentence": "Some households just have very different personalities or lifestyles and won't click.",
+          "note": "personalities or lifestyles | and won't click"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "In that case, I think it's perfectly fine ___ set some boundaries and stay polite ___ ___ bit more distant.",
+          "cues": [],
+          "answers": [
+            "to",
+            "but",
+            "a"
+          ],
+          "full_sentence": "In that case, I think it's perfectly fine to set some boundaries and stay polite but a bit more distant.",
+          "note": "perfectly fine to + V | stay polite but a bit more distant"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "There's no point forcing ___ friendship ___ isn't going ___ work.",
+          "cues": [],
+          "answers": [
+            "a",
+            "that",
+            "to"
+          ],
+          "full_sentence": "There's no point forcing a friendship that isn't going to work.",
+          "note": "no point + V-ing | a friendship that isn't going to work"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "Share some food, invite them ___, or offer ___ hand ___ they need something.",
+          "cues": [],
+          "answers": [
+            "over",
+            "a",
+            "when"
+          ],
+          "full_sentence": "Share some food, invite them over, or offer a hand when they need something.",
+          "note": "invite them over | offer a hand | when they need"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Just ___ important, remember you're sharing ___ neighborhood, so keep ___ noise ___ and respect their privacy.",
+          "cues": [],
+          "answers": [
+            "as",
+            "a",
+            "the",
+            "down"
+          ],
+          "full_sentence": "Just as important, remember you're sharing a neighborhood, so keep the noise down and respect their privacy.",
+          "note": "just as important | keep the noise down | respect their privacy"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "Being friendly and respectful day ___ day goes ___ long way.",
+          "cues": [],
+          "answers": [
+            "to",
+            "a"
+          ],
+          "full_sentence": "Being friendly and respectful day to day goes a long way.",
+          "note": "day to day | goes a long way"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "People know each other, ___ ___ ___ each other, and ___ ___ ___ ___.",
+          "cues": [
+            "watch",
+            "particle",
+            "prep.",
+            "help out",
+            "particle",
+            "conj.",
+            "required"
+          ],
+          "answers": [
+            "look",
+            "out",
+            "for",
+            "pitch",
+            "in",
+            "when",
+            "needed"
+          ],
+          "full_sentence": "People know each other, look out for each other, and pitch in when needed."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "Whenever we have ___ family ___ or ___ ___ ___ our ___, we send food ___ ___ ___ neighbors, even the ones ___ ___ join us.",
+          "cues": [
+            "article",
+            "get-together",
+            "prepare",
+            "tributes",
+            "prep.",
+            "forebears",
+            "particle",
+            "prep.",
+            "article",
+            "rel. pronoun",
+            "negation"
+          ],
+          "answers": [
+            "a",
+            "gathering",
+            "make",
+            "offerings",
+            "to",
+            "ancestors",
+            "over",
+            "to",
+            "the",
+            "who",
+            "can't"
+          ],
+          "full_sentence": "Whenever we have a family gathering or make offerings to our ancestors, we send food over to the neighbors, even the ones who can't join us."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "It's ___ ___ little ___, and it ___ ___ ___ ___.",
+          "cues": [
+            "article",
+            "charming/warm",
+            "custom",
+            "maintains",
+            "demonstrative",
+            "bonds/ties",
+            "solid/close"
+          ],
+          "answers": [
+            "a",
+            "lovely",
+            "tradition",
+            "keeps",
+            "those",
+            "relationships",
+            "strong"
+          ],
+          "full_sentence": "It's a lovely little tradition, and it keeps those relationships strong."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "You live ___ next ___ these people, so ___ ___ makes ___ ___ ___ lot more ___.",
+          "cues": [
+            "directly",
+            "prep.",
+            "living well",
+            "particle",
+            "daily",
+            "routine",
+            "article",
+            "enjoyable/nice"
+          ],
+          "answers": [
+            "right",
+            "to",
+            "getting",
+            "along",
+            "everyday",
+            "life",
+            "a",
+            "pleasant"
+          ],
+          "full_sentence": "You live right next to these people, so getting along makes everyday life a lot more pleasant."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "Some ___ just have very different ___ ___ ___ ___ ___ ___.",
+          "cues": [
+            "homes/families",
+            "temperaments",
+            "conj.",
+            "ways of living",
+            "conj.",
+            "negation",
+            "gel/bond"
+          ],
+          "answers": [
+            "households",
+            "personalities",
+            "or",
+            "lifestyles",
+            "and",
+            "won't",
+            "click"
+          ],
+          "full_sentence": "Some households just have very different personalities or lifestyles and won't click."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "In that ___, I think it's ___ fine ___ ___ some ___ and stay ___ ___ ___ bit more ___.",
+          "cues": [
+            "situation",
+            "completely",
+            "infinitive",
+            "establish",
+            "limits",
+            "courteous",
+            "conj.",
+            "article",
+            "reserved/far"
+          ],
+          "answers": [
+            "case",
+            "perfectly",
+            "to",
+            "set",
+            "boundaries",
+            "polite",
+            "but",
+            "a",
+            "distant"
+          ],
+          "full_sentence": "In that case, I think it's perfectly fine to set some boundaries and stay polite but a bit more distant."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "There's no ___ ___ ___ ___ ___ isn't going ___ ___.",
+          "cues": [
+            "purpose/use",
+            "pushing",
+            "article",
+            "close bond",
+            "rel. pronoun",
+            "infinitive",
+            "succeed/pan out"
+          ],
+          "answers": [
+            "point",
+            "forcing",
+            "a",
+            "friendship",
+            "that",
+            "to",
+            "work"
+          ],
+          "full_sentence": "There's no point forcing a friendship that isn't going to work."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "___ some food, ___ them ___, or ___ ___ ___ ___ they need something.",
+          "cues": [
+            "split/pass",
+            "ask to visit",
+            "particle",
+            "lend/extend",
+            "article",
+            "help",
+            "conj."
+          ],
+          "answers": [
+            "Share",
+            "invite",
+            "over",
+            "offer",
+            "a",
+            "hand",
+            "when"
+          ],
+          "full_sentence": "Share some food, invite them over, or offer a hand when they need something."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Just ___ ___, remember you're ___ ___ ___, so ___ ___ ___ ___ and ___ their ___.",
+          "cues": [
+            "conj.",
+            "vital/key",
+            "dividing/using",
+            "article",
+            "local area",
+            "hold/lower",
+            "article",
+            "sound/racket",
+            "particle",
+            "honor",
+            "personal space"
+          ],
+          "answers": [
+            "as",
+            "important",
+            "sharing",
+            "a",
+            "neighborhood",
+            "keep",
+            "the",
+            "noise",
+            "down",
+            "respect",
+            "privacy"
+          ],
+          "full_sentence": "Just as important, remember you're sharing a neighborhood, so keep the noise down and respect their privacy."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "Being ___ and ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [
+            "warm/kind",
+            "polite/courteous",
+            "each",
+            "prep.",
+            "24 hours",
+            "counts/helps",
+            "article",
+            "far",
+            "distance"
+          ],
+          "answers": [
+            "friendly",
+            "respectful",
+            "day",
+            "to",
+            "day",
+            "goes",
+            "a",
+            "long",
+            "way"
+          ],
+          "full_sentence": "Being friendly and respectful day to day goes a long way."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "People ___ ___ ___, ___ ___ ___ ___ ___, and ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "know",
+            "each",
+            "other",
+            "look",
+            "out",
+            "for",
+            "each",
+            "other",
+            "pitch",
+            "in",
+            "when",
+            "needed"
+          ],
+          "full_sentence": "People know each other, look out for each other, and pitch in when needed."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ we ___ ___ ___ ___ or ___ ___ ___ ___ ___, we ___ ___ ___ ___ ___ ___, even ___ ___ ___ ___ ___ us.",
+          "cues": [],
+          "answers": [
+            "Whenever",
+            "have",
+            "a",
+            "family",
+            "gathering",
+            "make",
+            "offerings",
+            "to",
+            "our",
+            "ancestors",
+            "send",
+            "food",
+            "over",
+            "to",
+            "the",
+            "neighbors",
+            "the",
+            "ones",
+            "who",
+            "can't",
+            "join"
+          ],
+          "full_sentence": "Whenever we have a family gathering or make offerings to our ancestors, we send food over to the neighbors, even the ones who can't join us."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "It's ___ ___ ___ ___, and it ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "lovely",
+            "little",
+            "tradition",
+            "keeps",
+            "those",
+            "relationships",
+            "strong"
+          ],
+          "full_sentence": "It's a lovely little tradition, and it keeps those relationships strong."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "You ___ ___ ___ ___ ___ people, so ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "live",
+            "right",
+            "next",
+            "to",
+            "these",
+            "getting",
+            "along",
+            "makes",
+            "everyday",
+            "life",
+            "a",
+            "lot",
+            "more",
+            "pleasant"
+          ],
+          "full_sentence": "You live right next to these people, so getting along makes everyday life a lot more pleasant."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "Some ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "households",
+            "just",
+            "have",
+            "very",
+            "different",
+            "personalities",
+            "or",
+            "lifestyles",
+            "and",
+            "won't",
+            "click"
+          ],
+          "full_sentence": "Some households just have very different personalities or lifestyles and won't click."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___ ___ ___, I think it's ___ ___ ___ ___ ___ ___ and ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "In",
+            "that",
+            "case",
+            "perfectly",
+            "fine",
+            "to",
+            "set",
+            "some",
+            "boundaries",
+            "stay",
+            "polite",
+            "but",
+            "a",
+            "bit",
+            "more",
+            "distant"
+          ],
+          "full_sentence": "In that case, I think it's perfectly fine to set some boundaries and stay polite but a bit more distant."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "There's ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "no",
+            "point",
+            "forcing",
+            "a",
+            "friendship",
+            "that",
+            "isn't",
+            "going",
+            "to",
+            "work"
+          ],
+          "full_sentence": "There's no point forcing a friendship that isn't going to work."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "___ ___ ___, ___ ___ ___, or ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Share",
+            "some",
+            "food",
+            "invite",
+            "them",
+            "over",
+            "offer",
+            "a",
+            "hand",
+            "when",
+            "they",
+            "need",
+            "something"
+          ],
+          "full_sentence": "Share some food, invite them over, or offer a hand when they need something."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ ___ ___, ___ you're ___ ___ ___, so ___ ___ ___ ___ and ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Just",
+            "as",
+            "important",
+            "remember",
+            "sharing",
+            "a",
+            "neighborhood",
+            "keep",
+            "the",
+            "noise",
+            "down",
+            "respect",
+            "their",
+            "privacy"
+          ],
+          "full_sentence": "Just as important, remember you're sharing a neighborhood, so keep the noise down and respect their privacy."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Being",
+            "friendly",
+            "and",
+            "respectful",
+            "day",
+            "to",
+            "day",
+            "goes",
+            "a",
+            "long",
+            "way"
+          ],
+          "full_sentence": "Being friendly and respectful day to day goes a long way."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "look out for [each other]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Coworkers",
+              "prompt": "Say teammates help watch out for mistakes during busy deadlines.",
+              "answer": "During product launches, my team really tries to look out for each other so nobody gets overwhelmed."
+            },
+            {
+              "label": "B",
+              "context": "Travel safety",
+              "prompt": "Say friends stay alert for one another in crowded areas.",
+              "answer": "When we travel in a group, we always look out for each other in busy train stations."
+            },
+            {
+              "label": "C",
+              "context": "Siblings",
+              "prompt": "Say brothers and sisters check in on each other regularly.",
+              "answer": "My sister and I live in different cities, yet we still look out for each other every week."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "pitch in [when needed]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Roommates",
+              "prompt": "Say everyone helps with chores when the apartment gets messy.",
+              "answer": "Nobody loves cleaning, but my roommates always pitch in when the kitchen gets messy."
+            },
+            {
+              "label": "B",
+              "context": "Community events",
+              "prompt": "Say locals volunteer to set up chairs for a street festival.",
+              "answer": "Half the block came out to pitch in when the neighborhood committee set up the festival."
+            },
+            {
+              "label": "C",
+              "context": "Group projects",
+              "prompt": "Say every student contributes fairly near the deadline.",
+              "answer": "Our presentation went smoothly because everyone was willing to pitch in when the deadline got tight."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "won't click",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "New friends",
+              "prompt": "Say you met someone nice, but your personalities did not match.",
+              "answer": "She was super polite, yet for some reason we just didn't click right away."
+            },
+            {
+              "label": "B",
+              "context": "Study partners",
+              "prompt": "Say two classmates have very different learning styles.",
+              "answer": "Sometimes two smart people just won't click as study partners because they work at different paces."
+            },
+            {
+              "label": "C",
+              "context": "Dating",
+              "prompt": "Say there is no spark even when someone seems great on paper.",
+              "answer": "You can share a few hobbies with someone and still realize you simply won't click."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "set some boundaries",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Work-life balance",
+              "prompt": "Say you stop checking work email after dinner.",
+              "answer": "Once I started a busy new job, I had to set some boundaries around answering emails at night."
+            },
+            {
+              "label": "B",
+              "context": "Sharing an apartment",
+              "prompt": "Say roommates agree on quiet hours on weeknights.",
+              "answer": "Living together works much better when you set some boundaries about quiet hours early on."
+            },
+            {
+              "label": "C",
+              "context": "Family advice",
+              "prompt": "Say you politely limit unsolicited advice about career choices.",
+              "answer": "I love my parents, though I sometimes have to set some boundaries about my career decisions."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "there's no point [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Traffic jams",
+              "prompt": "Say getting angry in rush-hour traffic accomplishes nothing.",
+              "answer": "There's no point getting frustrated in rush-hour traffic since honking won't move the cars faster."
+            },
+            {
+              "label": "B",
+              "context": "Arguing online",
+              "prompt": "Say debating strangers on social media wastes energy.",
+              "answer": "I learned pretty quickly that there's no point arguing with strangers in a comment section."
+            },
+            {
+              "label": "C",
+              "context": "Late flights",
+              "prompt": "Say stressing over weather delays does not help.",
+              "answer": "There's no point stressing about a delayed flight when the airline can't control the storm."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "offer a hand",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Moving day",
+              "prompt": "Say you volunteer to carry boxes for a friend moving apartments.",
+              "answer": "My coworker is moving this Saturday, so I told her I'd stop by and offer a hand."
+            },
+            {
+              "label": "B",
+              "context": "Heavy groceries",
+              "prompt": "Say you help an older neighbor carry bags up the stairs.",
+              "answer": "Whenever I see someone struggling with heavy bags, I try to step in and offer a hand."
+            },
+            {
+              "label": "C",
+              "context": "Tech trouble",
+              "prompt": "Say you help a relative fix their Wi-Fi router.",
+              "answer": "I'm not an IT expert, but I'm always happy to offer a hand when my uncle's Wi-Fi acts up."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "keep the noise down",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Studying at home",
+              "prompt": "Say you ask your family to lower the TV volume during an exam.",
+              "answer": "I asked everyone to keep the noise down for an hour while I took my online interview."
+            },
+            {
+              "label": "B",
+              "context": "Libraries",
+              "prompt": "Say visitors should speak softly so readers can focus.",
+              "answer": "People usually whisper in the reading room to keep the noise down for students studying."
+            },
+            {
+              "label": "C",
+              "context": "Late-night dinners",
+              "prompt": "Say guests chat more quietly after ten at night.",
+              "answer": "Whenever friends come over late, we try to keep the noise down out of respect for the apartment next door."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "[doing X] goes a long way",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Customer service",
+              "prompt": "Say a genuine smile makes a big difference in a busy shop.",
+              "answer": "A warm smile and a quick thank-you go a long way when you're helping tired customers."
+            },
+            {
+              "label": "B",
+              "context": "Workplace teamwork",
+              "prompt": "Say thanking coworkers for small tasks builds trust.",
+              "answer": "Taking a minute to say thank you for a small favor goes a long way in any office."
+            },
+            {
+              "label": "C",
+              "context": "Traveling abroad",
+              "prompt": "Say learning two polite local phrases makes locals happy.",
+              "answer": "Even learning how to say hello and thank you in the local language goes a long way when you travel."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "People in my hometown always look out to each other.",
+          "corrected": "People in my hometown always look out for each other.",
+          "focus": "phrasal verb preposition: 'look out for' (not 'look out to')"
+        },
+        {
+          "id": "e2",
+          "flawed": "Whenever we have a gathering, we make offerings at our ancestors.",
+          "corrected": "Whenever we have a gathering, we make offerings to our ancestors.",
+          "focus": "collocation preposition: 'make offerings to' (not 'at')"
+        },
+        {
+          "id": "e3",
+          "flawed": "We always send food over to the neighbors, even the ones which can't join us.",
+          "corrected": "We always send food over to the neighbors, even the ones who can't join us.",
+          "focus": "relative pronoun for people: 'who' (not 'which')"
+        },
+        {
+          "id": "e4",
+          "flawed": "It's a lovely tradition that keeps those relationships strongly.",
+          "corrected": "It's a lovely tradition that keeps those relationships strong.",
+          "focus": "adjective complement: 'keep something strong' (not adverb 'strongly')"
+        },
+        {
+          "id": "e5",
+          "flawed": "You live right next with these people, so getting along matters.",
+          "corrected": "You live right next to these people, so getting along matters.",
+          "focus": "preposition: 'right next to' (not 'right next with')"
+        },
+        {
+          "id": "e6",
+          "flawed": "Getting along makes everyday life a lot pleasant.",
+          "corrected": "Getting along makes everyday life a lot more pleasant.",
+          "focus": "comparative quantifier: 'a lot more pleasant' (not 'a lot pleasant')"
+        },
+        {
+          "id": "e7",
+          "flawed": "It's perfectly fine to put some boundaries with neighbors.",
+          "corrected": "It's perfectly fine to set some boundaries with neighbors.",
+          "focus": "collocation verb: 'set boundaries' (not 'put boundaries')"
+        },
+        {
+          "id": "e8",
+          "flawed": "There's no point to force a friendship that won't work.",
+          "corrected": "There's no point forcing a friendship that won't work.",
+          "focus": "gerund pattern: 'no point + V-ing' (not 'no point to + V')"
+        },
+        {
+          "id": "e9",
+          "flawed": "You can share food, invite over them, or offer a hand when needed.",
+          "corrected": "You can share food, invite them over, or offer a hand when needed.",
+          "focus": "separable phrasal verb pronoun placement: 'invite them over' (not 'invite over them')"
+        },
+        {
+          "id": "e10",
+          "flawed": "Just as important, remember you're share a neighborhood, so keep the noise down.",
+          "corrected": "Just as important, remember you're sharing a neighborhood, so keep the noise down.",
+          "focus": "present continuous form: 'you're sharing' (not base verb 'you're share')"
+        },
+        {
+          "id": "e11",
+          "flawed": "Good neighbors always respect about each other's privacy.",
+          "corrected": "Good neighbors always respect each other's privacy.",
+          "focus": "transitive verb: 'respect' takes a direct object (no 'about')"
+        },
+        {
+          "id": "e12",
+          "flawed": "Being friendly day to day go a long way.",
+          "corrected": "Being friendly day to day goes a long way.",
+          "focus": "subject-verb agreement: gerund subject 'Being friendly' takes singular 'goes'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "know each other",
+            "look out for each other",
+            "pitch in",
+            "when needed"
+          ],
+          "answer": "People know each other, look out for each other, and pitch in when needed."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "family gathering",
+            "make offerings to our ancestors",
+            "send food over",
+            "the ones who can't join us"
+          ],
+          "answer": "Whenever we have a family gathering or make offerings to our ancestors, we send food over to the neighbors, even the ones who can't join us."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "lovely little tradition",
+            "keeps",
+            "those relationships strong"
+          ],
+          "answer": "It's a lovely little tradition, and it keeps those relationships strong."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "right next to",
+            "getting along",
+            "makes everyday life",
+            "a lot more pleasant"
+          ],
+          "answer": "You live right next to these people, so getting along makes everyday life a lot more pleasant."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "some households",
+            "very different personalities or lifestyles",
+            "won't click"
+          ],
+          "answer": "Some households just have very different personalities or lifestyles and won't click."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "in that case",
+            "perfectly fine",
+            "set some boundaries",
+            "stay polite",
+            "a bit more distant"
+          ],
+          "answer": "In that case, I think it's perfectly fine to set some boundaries and stay polite but a bit more distant."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "no point",
+            "forcing a friendship",
+            "isn't going to work"
+          ],
+          "answer": "There's no point forcing a friendship that isn't going to work."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "share some food",
+            "invite them over",
+            "offer a hand",
+            "when they need something"
+          ],
+          "answer": "Share some food, invite them over, or offer a hand when they need something."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "just as important",
+            "sharing a neighborhood",
+            "keep the noise down",
+            "respect their privacy"
+          ],
+          "answer": "Just as important, remember you're sharing a neighborhood, so keep the noise down and respect their privacy."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "friendly and respectful",
+            "day to day",
+            "goes a long way"
+          ],
+          "answer": "Being friendly and respectful day to day goes a long way."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you know any of your neighbors?",
+          "target_phrases": [
+            "look out for each other",
+            "pitch in",
+            "a family gathering",
+            "make offerings to our ancestors",
+            "send food over to the neighbors",
+            "keep those relationships strong"
+          ],
+          "model_answer": "Oh, yes. Most of my neighbors are my relatives, plus some of my parents' close friends. That's pretty common in my hometown. People know each other, look out for each other, and pitch in when needed. Whenever we have a family gathering or make offerings to our ancestors, we send food over to the neighbors, even the ones who can't join us. It's a lovely little tradition, and it keeps those relationships strong.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you think it's important to have a good relationship with your neighbors?",
+          "target_phrases": [
+            "live right next to",
+            "get along",
+            "make everyday life a lot more pleasant",
+            "won't click",
+            "set some boundaries",
+            "stay polite but a bit more distant",
+            "there's no point forcing a friendship"
+          ],
+          "model_answer": "Generally, yes. You live right next to these people, so getting along makes everyday life a lot more pleasant. That said, you don't have to be close friends with everyone. Some households just have very different personalities or lifestyles and won't click. In that case, I think it's perfectly fine to set some boundaries and stay polite but a bit more distant. There's no point forcing a friendship that isn't going to work.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "How can we get along with our neighbors?",
+          "target_phrases": [
+            "small gestures",
+            "invite them over",
+            "offer a hand",
+            "keep the noise down",
+            "respect their privacy",
+            "grand gestures",
+            "goes a long way"
+          ],
+          "model_answer": "It's mostly small gestures and being considerate. Share some food, invite them over, or offer a hand when they need something. Just as important, remember you're sharing a neighborhood, so keep the noise down and respect their privacy. I think you don't need grand gestures. Being friendly and respectful day to day goes a long way.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

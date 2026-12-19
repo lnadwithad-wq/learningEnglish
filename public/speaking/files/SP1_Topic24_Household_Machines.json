@@ -1,0 +1,1782 @@
+{
+  "topic_id": 24,
+  "topic": "Household Machines",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 36,
+    "matching_rounds": 3,
+    "core_sentences": 14,
+    "gap_fill_items_total": 42,
+    "pass1_total_blanks": 58,
+    "pass2_total_blanks": 122,
+    "pass3_total_blanks": 180,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 14,
+    "reconstruction_items": 14,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "hands down",
+          "meaning": "without question; clearly the best by a wide margin"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "wash [everything] by hand",
+          "meaning": "clean clothes manually in water without using a machine"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "freezing cold",
+          "meaning": "bitterly cold; icy to the touch"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "downright miserable",
+          "meaning": "completely and unmistakably unpleasant"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "look on the bright side",
+          "meaning": "focus on the positive aspect of an inconvenient situation"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "gentler on the fabric",
+          "meaning": "less harsh or damaging to cloth fibers"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "an absolute lifesaver",
+          "meaning": "something that rescues you from major hassle or stress"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "save a ton of energy",
+          "meaning": "preserve a huge amount of physical or mental effort"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "come in handy",
+          "meaning": "turn out to be very useful when needed"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "when life gets hectic",
+          "meaning": "during very busy, rushed periods with lots going on"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "structure",
+          "phrase": "the last thing I want is [V-ing]",
+          "meaning": "the outcome you want to avoid more than anything else"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "piles of dirty laundry",
+          "meaning": "large heaps of unwashed clothes waiting to be cleaned"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "straightforward and intuitive",
+          "meaning": "simple to understand and easy to figure out naturally"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "get started",
+          "meaning": "begin using or doing something for the first time"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "mess around with [the settings]",
+          "meaning": "experiment casually with controls or options to see how they work"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "figure [things] out",
+          "meaning": "understand or solve something through trial and error"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "for optimal use",
+          "meaning": "in order to operate something in the best, most effective way"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "structure",
+          "phrase": "I'm the type of person who [verb]",
+          "meaning": "a natural way to describe a consistent personal habit or mindset"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "mentally spread the cost over [the years]",
+          "meaning": "divide a purchase price in your head across how long you will use it"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "get my money's worth",
+          "meaning": "receive full value in return for what you paid"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "structure",
+          "phrase": "Honestly, though, ...",
+          "meaning": "a spoken pivot introducing a candid qualification or twist"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "feel like rocket science",
+          "meaning": "seem unnecessarily complex and hard to grasp"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "mess up [part of the setup]",
+          "meaning": "make a mistake that ruins or botches a process"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "without realizing it",
+          "meaning": "accidentally, without noticing at the time"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "follow the manufacturer's recommendations",
+          "meaning": "stick to the official care or usage guidelines from the maker"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "noticeably extend [the battery life]",
+          "meaning": "make a device's power or lifespan last visibly longer"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "get more for your money",
+          "meaning": "stretch your spending further to gain extra value"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "skip the manual",
+          "meaning": "ignore the instruction booklet instead of reading it"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "end up [breaking it]",
+          "meaning": "finish in an unintended or unfortunate outcome"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "structure",
+          "phrase": "by [X], are we talking about [Y]?",
+          "meaning": "a natural spoken clarification check to confirm what a term means"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "cruise around [your home]",
+          "meaning": "move smoothly and casually from room to room on its own"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "handle a big chunk of [your chores]",
+          "meaning": "take care of a large portion of your routine tasks"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "structure",
+          "phrase": "without you having to [verb]",
+          "meaning": "happening automatically with no effort required on your part"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "pay much mind to [something]",
+          "meaning": "give much attention or thought to something"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "put [time] toward [your hobbies]",
+          "meaning": "redirect saved time or resources into an activity you care about"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "spend quality time with [friends and family]",
+          "meaning": "share meaningful, unhurried time with people close to you"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "___ I'm living right now, we don't actually have ___, so I have ___ wash everything ___ hand.",
+          "cues": [],
+          "answers": [
+            "Where",
+            "one",
+            "to",
+            "by"
+          ],
+          "full_sentence": "Where I'm living right now, we don't actually have one, so I have to wash everything by hand.",
+          "note": "Where I'm living | pronoun 'one' | have to + V | by hand"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "___ ___ winter, the water ___ freezing cold and it's downright miserable.",
+          "cues": [],
+          "answers": [
+            "In",
+            "the",
+            "is"
+          ],
+          "full_sentence": "In the winter, the water is freezing cold and it's downright miserable.",
+          "note": "In the winter | uncountable 'water' + singular 'is'"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "Doing housework and getting a little exercise ___ ___ same time ___ nice, and hand-washing is gentler ___ the fabric so my clothes last longer.",
+          "cues": [],
+          "answers": [
+            "at",
+            "the",
+            "is",
+            "on"
+          ],
+          "full_sentence": "Doing housework and getting a little exercise at the same time is nice, and hand-washing is gentler on the fabric so my clothes last longer.",
+          "note": "at the same time | paired activity + singular 'is' | gentler on"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "It saves a ton ___ energy and comes ___ handy when life gets hectic, because the last thing I want is ___ ___ piles of dirty laundry whenever I'm too busy ___ wash by hand.",
+          "cues": [],
+          "answers": [
+            "of",
+            "in",
+            "living",
+            "with",
+            "to"
+          ],
+          "full_sentence": "It saves a ton of energy and comes in handy when life gets hectic, because the last thing I want is living with piles of dirty laundry whenever I'm too busy to wash by hand.",
+          "note": "a ton of | come in handy | living with | too busy to + V"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Most appliances nowadays ___ pretty straightforward and intuitive, ___ you don't really need ___ manual just ___ get started.",
+          "cues": [],
+          "answers": [
+            "are",
+            "so",
+            "the",
+            "to"
+          ],
+          "full_sentence": "Most appliances nowadays are pretty straightforward and intuitive, so you don't really need the manual just to get started.",
+          "note": "plural 'appliances are' | so + result | just to + V"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "You can usually mess ___ ___ the settings ___ a bit and figure things ___.",
+          "cues": [],
+          "answers": [
+            "around",
+            "with",
+            "for",
+            "out"
+          ],
+          "full_sentence": "You can usually mess around with the settings for a bit and figure things out.",
+          "note": "mess around with | for a bit | figure things out"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "That said, I still read ___ instructions ___ optimal use ___ the machine actually ___.",
+          "cues": [],
+          "answers": [
+            "the",
+            "for",
+            "so",
+            "lasts"
+          ],
+          "full_sentence": "That said, I still read the instructions for optimal use so the machine actually lasts.",
+          "note": "for optimal use | so + clause | singular 'machine lasts'"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I'm the type ___ person ___ mentally spreads the cost of a purchase ___ the years I'll use it, so I really want ___ get my money's worth.",
+          "cues": [],
+          "answers": [
+            "of",
+            "who",
+            "over",
+            "to"
+          ],
+          "full_sentence": "I'm the type of person who mentally spreads the cost of a purchase over the years I'll use it, so I really want to get my money's worth.",
+          "note": "type of person who | spread X over Y | want to + V"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Honestly, though, reading instructions ___ way more ___ apps and software tools ___ days, ___ my coding apps and websites.",
+          "cues": [],
+          "answers": [
+            "is",
+            "about",
+            "these",
+            "like"
+          ],
+          "full_sentence": "Honestly, though, reading instructions is way more about apps and software tools these days, like my coding apps and websites.",
+          "note": "gerund subject 'reading' + singular 'is' | more about | these days"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "Yeah, I definitely think it's important, because it's easy ___ mess ___ part ___ the setup or use a machine incorrectly ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "to",
+            "up",
+            "of",
+            "without",
+            "realizing"
+          ],
+          "full_sentence": "Yeah, I definitely think it's important, because it's easy to mess up part of the setup or use a machine incorrectly without realizing it.",
+          "note": "easy to + V | mess up | part of | without + V-ing"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "___ instance, following the manufacturer's recommendations can noticeably extend the battery life ___ your phone or laptop, ___ helps you get more ___ your money.",
+          "cues": [],
+          "answers": [
+            "For",
+            "on",
+            "which",
+            "for"
+          ],
+          "full_sentence": "For instance, following the manufacturer's recommendations can noticeably extend the battery life on your phone or laptop, which helps you get more for your money.",
+          "note": "For instance | battery life on | non-defining 'which' | more for your money"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "Plus, ___ you skip the manual ___ a more complicated machine, you can easily end ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "if",
+            "on",
+            "up",
+            "breaking"
+          ],
+          "full_sentence": "Plus, if you skip the manual on a more complicated machine, you can easily end up breaking it.",
+          "note": "skip the manual on | end up + V-ing"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "Yes, I think both robot vacuums and washing machines are really important these days, especially good ones ___ handle a big chunk ___ your chores ___ you ___ to pay much mind ___ them.",
+          "cues": [],
+          "answers": [
+            "that",
+            "of",
+            "without",
+            "having",
+            "to"
+          ],
+          "full_sentence": "Yes, I think both robot vacuums and washing machines are really important these days, especially good ones that handle a big chunk of your chores without you having to pay much mind to them.",
+          "note": "ones that + V | a big chunk of | without you having to | pay mind to"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "They save a ton ___ time ___ you can put ___ your hobbies or spending quality time with friends and family instead ___ housework.",
+          "cues": [],
+          "answers": [
+            "of",
+            "that",
+            "toward",
+            "of"
+          ],
+          "full_sentence": "They save a ton of time that you can put toward your hobbies or spending quality time with friends and family instead of housework.",
+          "note": "a ton of | put X toward Y | instead of + noun"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "___ I'm living right now, we don't ___ have ___, so I have ___ ___ everything ___ ___.",
+          "cues": [
+            "place conj.",
+            "in fact",
+            "pronoun",
+            "infinitive",
+            "clean with water",
+            "prep.",
+            "manually (noun)"
+          ],
+          "answers": [
+            "Where",
+            "actually",
+            "one",
+            "to",
+            "wash",
+            "by",
+            "hand"
+          ],
+          "full_sentence": "Where I'm living right now, we don't actually have one, so I have to wash everything by hand."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "___ ___ winter, the water ___ ___ ___ and it's ___ ___.",
+          "cues": [
+            "prep.",
+            "article",
+            "verb",
+            "icy",
+            "chilly",
+            "utterly",
+            "awfully unpleasant"
+          ],
+          "answers": [
+            "In",
+            "the",
+            "is",
+            "freezing",
+            "cold",
+            "downright",
+            "miserable"
+          ],
+          "full_sentence": "In the winter, the water is freezing cold and it's downright miserable."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "Doing ___ and getting a little exercise ___ ___ same time ___ nice, and hand-washing is ___ ___ the ___ so my clothes ___ ___.",
+          "cues": [
+            "domestic chores",
+            "prep.",
+            "article",
+            "verb",
+            "softer/kinder",
+            "prep.",
+            "cloth material",
+            "hold up",
+            "more years"
+          ],
+          "answers": [
+            "housework",
+            "at",
+            "the",
+            "is",
+            "gentler",
+            "on",
+            "fabric",
+            "last",
+            "longer"
+          ],
+          "full_sentence": "Doing housework and getting a little exercise at the same time is nice, and hand-washing is gentler on the fabric so my clothes last longer."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "It saves a ___ ___ energy and ___ ___ ___ when life gets ___, because the last thing I want is ___ ___ ___ of dirty ___ whenever I'm too busy ___ wash by hand.",
+          "cues": [
+            "huge amount",
+            "prep.",
+            "turns out",
+            "prep.",
+            "useful",
+            "frantic/rushed",
+            "staying (V-ing)",
+            "prep.",
+            "big heaps",
+            "unwashed clothes",
+            "infinitive"
+          ],
+          "answers": [
+            "ton",
+            "of",
+            "comes",
+            "in",
+            "handy",
+            "hectic",
+            "living",
+            "with",
+            "piles",
+            "laundry",
+            "to"
+          ],
+          "full_sentence": "It saves a ton of energy and comes in handy when life gets hectic, because the last thing I want is living with piles of dirty laundry whenever I'm too busy to wash by hand."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "Most ___ nowadays ___ pretty ___ and ___, ___ you don't really need ___ ___ just ___ get ___.",
+          "cues": [
+            "home machines",
+            "verb",
+            "simple/clear",
+            "self-explanatory",
+            "result conj.",
+            "article",
+            "guidebook",
+            "infinitive",
+            "going/begun"
+          ],
+          "answers": [
+            "appliances",
+            "are",
+            "straightforward",
+            "intuitive",
+            "so",
+            "the",
+            "manual",
+            "to",
+            "started"
+          ],
+          "full_sentence": "Most appliances nowadays are pretty straightforward and intuitive, so you don't really need the manual just to get started."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "You can usually ___ ___ ___ the ___ ___ a bit and ___ things ___.",
+          "cues": [
+            "tinker casually",
+            "particle",
+            "prep.",
+            "controls/options",
+            "prep.",
+            "work/solve",
+            "particle"
+          ],
+          "answers": [
+            "mess",
+            "around",
+            "with",
+            "settings",
+            "for",
+            "figure",
+            "out"
+          ],
+          "full_sentence": "You can usually mess around with the settings for a bit and figure things out."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "That ___, I still read ___ ___ ___ ___ ___ ___ the machine actually ___.",
+          "cues": [
+            "spoken pivot",
+            "article",
+            "directions/guide",
+            "prep.",
+            "peak/best",
+            "operation",
+            "purpose conj.",
+            "endures/holds up"
+          ],
+          "answers": [
+            "said",
+            "the",
+            "instructions",
+            "for",
+            "optimal",
+            "use",
+            "so",
+            "lasts"
+          ],
+          "full_sentence": "That said, I still read the instructions for optimal use so the machine actually lasts."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I'm the ___ ___ person ___ ___ ___ the cost of a ___ ___ the years I'll use it, so I really want ___ get my ___ ___.",
+          "cues": [
+            "kind/sort",
+            "prep.",
+            "rel. pronoun",
+            "in my head",
+            "divides/distributes",
+            "bought item",
+            "prep.",
+            "infinitive",
+            "cash (poss.)",
+            "full value"
+          ],
+          "answers": [
+            "type",
+            "of",
+            "who",
+            "mentally",
+            "spreads",
+            "purchase",
+            "over",
+            "to",
+            "money's",
+            "worth"
+          ],
+          "full_sentence": "I'm the type of person who mentally spreads the cost of a purchase over the years I'll use it, so I really want to get my money's worth."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "___, though, reading instructions ___ ___ more ___ apps and ___ ___ ___ days, ___ my coding apps and websites.",
+          "cues": [
+            "frankly/candidly",
+            "verb",
+            "far/much",
+            "prep.",
+            "digital programs",
+            "utilities",
+            "demonstrative",
+            "such as"
+          ],
+          "answers": [
+            "Honestly",
+            "is",
+            "way",
+            "about",
+            "software",
+            "tools",
+            "these",
+            "like"
+          ],
+          "full_sentence": "Honestly, though, reading instructions is way more about apps and software tools these days, like my coding apps and websites."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "Yeah, I definitely think it's important, because it's easy ___ ___ ___ part ___ the ___ or use a machine ___ ___ ___ it.",
+          "cues": [
+            "infinitive",
+            "botch",
+            "particle",
+            "prep.",
+            "initial config",
+            "wrongly",
+            "prep.",
+            "noticing (V-ing)"
+          ],
+          "answers": [
+            "to",
+            "mess",
+            "up",
+            "of",
+            "setup",
+            "incorrectly",
+            "without",
+            "realizing"
+          ],
+          "full_sentence": "Yeah, I definitely think it's important, because it's easy to mess up part of the setup or use a machine incorrectly without realizing it."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "___ ___, following the ___ ___ can ___ ___ the ___ life ___ your phone or laptop, ___ helps you get more ___ your money.",
+          "cues": [
+            "prep.",
+            "example",
+            "producer (poss.)",
+            "official guidelines",
+            "visibly",
+            "stretch/prolong",
+            "power cell",
+            "prep.",
+            "rel. pronoun",
+            "prep."
+          ],
+          "answers": [
+            "For",
+            "instance",
+            "manufacturer's",
+            "recommendations",
+            "noticeably",
+            "extend",
+            "battery",
+            "on",
+            "which",
+            "for"
+          ],
+          "full_sentence": "For instance, following the manufacturer's recommendations can noticeably extend the battery life on your phone or laptop, which helps you get more for your money."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "Plus, ___ you ___ the ___ ___ a more ___ machine, you can easily ___ ___ ___ it.",
+          "cues": [
+            "conditional",
+            "ignore/bypass",
+            "guidebook",
+            "prep.",
+            "intricate",
+            "finish/wind",
+            "particle",
+            "damaging (V-ing)"
+          ],
+          "answers": [
+            "if",
+            "skip",
+            "manual",
+            "on",
+            "complicated",
+            "end",
+            "up",
+            "breaking"
+          ],
+          "full_sentence": "Plus, if you skip the manual on a more complicated machine, you can easily end up breaking it."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "Yes, I think both robot vacuums and washing machines are really important these days, especially good ones ___ ___ a big ___ ___ your ___ ___ you ___ to ___ much ___ ___ them.",
+          "cues": [
+            "rel. pronoun",
+            "manage/tackle",
+            "large portion",
+            "prep.",
+            "routine tasks",
+            "prep.",
+            "needing (V-ing)",
+            "give (verb)",
+            "attention/thought",
+            "prep."
+          ],
+          "answers": [
+            "that",
+            "handle",
+            "chunk",
+            "of",
+            "chores",
+            "without",
+            "having",
+            "pay",
+            "mind",
+            "to"
+          ],
+          "full_sentence": "Yes, I think both robot vacuums and washing machines are really important these days, especially good ones that handle a big chunk of your chores without you having to pay much mind to them."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "They ___ a ___ ___ time ___ you can ___ ___ your ___ or spending ___ time with friends and family ___ ___ housework.",
+          "cues": [
+            "preserve/free up",
+            "huge amount",
+            "prep.",
+            "rel. pronoun",
+            "direct/allocate",
+            "prep.",
+            "pastimes",
+            "meaningful",
+            "rather than (word 1)",
+            "prep."
+          ],
+          "answers": [
+            "save",
+            "ton",
+            "of",
+            "that",
+            "put",
+            "toward",
+            "hobbies",
+            "quality",
+            "instead",
+            "of"
+          ],
+          "full_sentence": "They save a ton of time that you can put toward your hobbies or spending quality time with friends and family instead of housework."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___ I'm ___ right now, we don't ___ ___ ___, so I ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Where",
+            "living",
+            "actually",
+            "have",
+            "one",
+            "have",
+            "to",
+            "wash",
+            "everything",
+            "by",
+            "hand"
+          ],
+          "full_sentence": "Where I'm living right now, we don't actually have one, so I have to wash everything by hand."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ ___ ___, the ___ ___ ___ ___ and it's ___ ___.",
+          "cues": [],
+          "answers": [
+            "In",
+            "the",
+            "winter",
+            "water",
+            "is",
+            "freezing",
+            "cold",
+            "downright",
+            "miserable"
+          ],
+          "full_sentence": "In the winter, the water is freezing cold and it's downright miserable."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "Doing ___ and getting a little ___ ___ ___ ___ ___ ___ nice, and ___ is ___ ___ the ___ so my ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "housework",
+            "exercise",
+            "at",
+            "the",
+            "same",
+            "time",
+            "is",
+            "hand-washing",
+            "gentler",
+            "on",
+            "fabric",
+            "clothes",
+            "last",
+            "longer"
+          ],
+          "full_sentence": "Doing housework and getting a little exercise at the same time is nice, and hand-washing is gentler on the fabric so my clothes last longer."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "It ___ a ___ ___ ___ and ___ ___ ___ when life ___ ___, because the ___ ___ I want is ___ ___ ___ ___ dirty ___ whenever I'm too ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "saves",
+            "ton",
+            "of",
+            "energy",
+            "comes",
+            "in",
+            "handy",
+            "gets",
+            "hectic",
+            "last",
+            "thing",
+            "living",
+            "with",
+            "piles",
+            "of",
+            "laundry",
+            "busy",
+            "to",
+            "wash",
+            "by",
+            "hand"
+          ],
+          "full_sentence": "It saves a ton of energy and comes in handy when life gets hectic, because the last thing I want is living with piles of dirty laundry whenever I'm too busy to wash by hand."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "Most ___ ___ ___ pretty ___ and ___, ___ you don't really ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "appliances",
+            "nowadays",
+            "are",
+            "straightforward",
+            "intuitive",
+            "so",
+            "need",
+            "the",
+            "manual",
+            "just",
+            "to",
+            "get",
+            "started"
+          ],
+          "full_sentence": "Most appliances nowadays are pretty straightforward and intuitive, so you don't really need the manual just to get started."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "You can ___ ___ ___ ___ the ___ ___ a ___ and ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "usually",
+            "mess",
+            "around",
+            "with",
+            "settings",
+            "for",
+            "bit",
+            "figure",
+            "things",
+            "out"
+          ],
+          "full_sentence": "You can usually mess around with the settings for a bit and figure things out."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ ___, I ___ ___ ___ ___ ___ ___ ___ ___ the machine ___ ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "still",
+            "read",
+            "the",
+            "instructions",
+            "for",
+            "optimal",
+            "use",
+            "so",
+            "actually",
+            "lasts"
+          ],
+          "full_sentence": "That said, I still read the instructions for optimal use so the machine actually lasts."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I'm the ___ ___ ___ ___ ___ ___ the ___ of a ___ ___ the years I'll use it, so I really want ___ ___ my ___ ___.",
+          "cues": [],
+          "answers": [
+            "type",
+            "of",
+            "person",
+            "who",
+            "mentally",
+            "spreads",
+            "cost",
+            "purchase",
+            "over",
+            "to",
+            "get",
+            "money's",
+            "worth"
+          ],
+          "full_sentence": "I'm the type of person who mentally spreads the cost of a purchase over the years I'll use it, so I really want to get my money's worth."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___, ___, ___ ___ ___ ___ ___ ___ apps and ___ ___ ___ ___, ___ my coding apps and websites.",
+          "cues": [],
+          "answers": [
+            "Honestly",
+            "though",
+            "reading",
+            "instructions",
+            "is",
+            "way",
+            "more",
+            "about",
+            "software",
+            "tools",
+            "these",
+            "days",
+            "like"
+          ],
+          "full_sentence": "Honestly, though, reading instructions is way more about apps and software tools these days, like my coding apps and websites."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "Yeah, I ___ think it's important, because it's ___ ___ ___ ___ ___ ___ the ___ or use a machine ___ ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "definitely",
+            "easy",
+            "to",
+            "mess",
+            "up",
+            "part",
+            "of",
+            "setup",
+            "incorrectly",
+            "without",
+            "realizing"
+          ],
+          "full_sentence": "Yeah, I definitely think it's important, because it's easy to mess up part of the setup or use a machine incorrectly without realizing it."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "___ ___, ___ the ___ ___ can ___ ___ the ___ ___ ___ your phone or laptop, ___ ___ you ___ ___ ___ your ___.",
+          "cues": [],
+          "answers": [
+            "For",
+            "instance",
+            "following",
+            "manufacturer's",
+            "recommendations",
+            "noticeably",
+            "extend",
+            "battery",
+            "life",
+            "on",
+            "which",
+            "helps",
+            "get",
+            "more",
+            "for",
+            "money"
+          ],
+          "full_sentence": "For instance, following the manufacturer's recommendations can noticeably extend the battery life on your phone or laptop, which helps you get more for your money."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "Plus, ___ you ___ ___ ___ ___ a more ___ machine, you can ___ ___ ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "if",
+            "skip",
+            "the",
+            "manual",
+            "on",
+            "complicated",
+            "easily",
+            "end",
+            "up",
+            "breaking"
+          ],
+          "full_sentence": "Plus, if you skip the manual on a more complicated machine, you can easily end up breaking it."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "Yes, I think both robot vacuums and washing machines are really important these days, especially good ones ___ ___ a ___ ___ ___ your ___ ___ you ___ ___ ___ ___ ___ ___ them.",
+          "cues": [],
+          "answers": [
+            "that",
+            "handle",
+            "big",
+            "chunk",
+            "of",
+            "chores",
+            "without",
+            "having",
+            "to",
+            "pay",
+            "much",
+            "mind",
+            "to"
+          ],
+          "full_sentence": "Yes, I think both robot vacuums and washing machines are really important these days, especially good ones that handle a big chunk of your chores without you having to pay much mind to them."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "They ___ a ___ ___ ___ ___ you can ___ ___ your ___ or ___ ___ ___ with friends and family ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "save",
+            "ton",
+            "of",
+            "time",
+            "that",
+            "put",
+            "toward",
+            "hobbies",
+            "spending",
+            "quality",
+            "time",
+            "instead",
+            "of",
+            "housework"
+          ],
+          "full_sentence": "They save a ton of time that you can put toward your hobbies or spending quality time with friends and family instead of housework."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "come in handy when life gets hectic",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Meal prepping on Sundays",
+              "prompt": "Say having cooked food in the fridge is super useful during busy workweeks.",
+              "answer": "Prepping a few basic meals on Sunday really comes in handy when life gets hectic midweek."
+            },
+            {
+              "label": "B",
+              "context": "A grocery delivery app",
+              "prompt": "Say delivery apps are great when you barely have time to shop.",
+              "answer": "I usually like picking out produce myself, but grocery delivery definitely comes in handy when life gets hectic."
+            },
+            {
+              "label": "C",
+              "context": "A simple calendar checklist",
+              "prompt": "Say keeping one running to-do list helps when everything piles up at once.",
+              "answer": "Keeping one master checklist on my phone really comes in handy when life gets hectic and deadlines overlap."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "the last thing I want is [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Coming home after a long commute",
+              "prompt": "Say after a tiring day, you really don't want to spend an hour cooking.",
+              "answer": "After a ten-hour day, the last thing I want is standing over a stove for an hour."
+            },
+            {
+              "label": "B",
+              "context": "Traveling on a tight schedule",
+              "prompt": "Say on vacation, you want to avoid dragging heavy suitcases around.",
+              "answer": "When I'm hopping between cities, the last thing I want is hauling a massive suitcase up train stairs."
+            },
+            {
+              "label": "C",
+              "context": "Sunday evenings",
+              "prompt": "Say on Sunday night, you really don't want to deal with work emails.",
+              "answer": "By Sunday night, the last thing I want is answering work messages while I'm trying to unwind."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "straightforward and intuitive, so you don't really need [noun] just to get started",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A note-taking app",
+              "prompt": "Say a clean notes app is easy to pick up without watching tutorials.",
+              "answer": "Good note-taking apps are straightforward and intuitive, so you don't really need a twenty-minute tutorial just to get started."
+            },
+            {
+              "label": "B",
+              "context": "A board game",
+              "prompt": "Say a casual card game is simple enough that you barely need the rulebook.",
+              "answer": "The rules are pretty straightforward and intuitive, so you don't really need to memorize the rulebook just to get started."
+            },
+            {
+              "label": "C",
+              "context": "A new coffee maker",
+              "prompt": "Say a basic drip brewer is easy enough to use without reading a guide.",
+              "answer": "A basic drip coffee maker is straightforward and intuitive, so you don't really need the booklet just to get started."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "mess around with [noun] for a bit and figure things out",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A new camera",
+              "prompt": "Say you learn camera controls by testing the dials yourself.",
+              "answer": "Whenever I pick up a new camera, I'd rather mess around with the manual dials for a bit and figure things out myself."
+            },
+            {
+              "label": "B",
+              "context": "Photo editing software",
+              "prompt": "Say you learned color sliders by experimenting rather than taking a class.",
+              "answer": "I never took an editing course; I just messed around with the color sliders for a bit and figured things out."
+            },
+            {
+              "label": "C",
+              "context": "A CSS layout",
+              "prompt": "Say when styling a webpage, you tweak the spacing until it clicks.",
+              "answer": "When a layout looks off, I usually just mess around with the spacing values for a bit and figure things out."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "I'm the type of person who [verb], so I really want to get my money's worth",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Buying a good pair of shoes",
+              "prompt": "Say you wear the same sneakers for years, so durability matters.",
+              "answer": "I'm the type of person who wears one pair of sneakers into the ground, so I really want to get my money's worth."
+            },
+            {
+              "label": "B",
+              "context": "Paying for a gym membership",
+              "prompt": "Say you track how often you go so the monthly fee feels justified.",
+              "answer": "I'm the type of person who calculates the cost per visit, so if I pay for a gym, I really want to get my money's worth."
+            },
+            {
+              "label": "C",
+              "context": "Subscribing to a software tool",
+              "prompt": "Say you check every feature before keeping a paid subscription.",
+              "answer": "I'm the type of person who actually explores every feature in a paid app, so I really want to get my money's worth."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "feel like rocket science",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Filing taxes online",
+              "prompt": "Say government tax portals are way more confusing than they should be.",
+              "answer": "Honestly, filing taxes online shouldn't be this hard, yet half the forms still feel like rocket science."
+            },
+            {
+              "label": "B",
+              "context": "Setting up a home router",
+              "prompt": "Say configuring network settings can seem overly technical.",
+              "answer": "Setting up basic Wi-Fi is fine, but digging into advanced router settings feels like rocket science to me."
+            },
+            {
+              "label": "C",
+              "context": "Baking sourdough bread",
+              "prompt": "Say all the hydration ratios and fermentation schedules sound overly complex.",
+              "answer": "Regular cooking is relaxed, whereas sourdough hydration math honestly feels like rocket science."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "it's easy to mess up [noun] without realizing it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Washing wool sweaters",
+              "prompt": "Say you can accidentally shrink wool if you pick the wrong cycle.",
+              "answer": "With wool sweaters, it's easy to mess up the wash temperature without realizing it until everything comes out child-sized."
+            },
+            {
+              "label": "B",
+              "context": "Formatting a spreadsheet",
+              "prompt": "Say one tiny typo can break a formula silently.",
+              "answer": "In a huge spreadsheet, it's easy to mess up a formula reference without realizing it."
+            },
+            {
+              "label": "C",
+              "context": "Brewing pour-over coffee",
+              "prompt": "Say slightly off grind size can ruin a cup without you noticing why.",
+              "answer": "If you're half asleep, it's easy to mess up the grind size without realizing it until the first sip tastes bitter."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "if you skip [noun], you can easily end up [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Warming up before a run",
+              "prompt": "Say skipping stretches can leave you injured.",
+              "answer": "If you skip a proper warm-up before a run, you can easily end up pulling a muscle."
+            },
+            {
+              "label": "B",
+              "context": "Backing up files",
+              "prompt": "Say skipping backups can make you lose weeks of work.",
+              "answer": "If you skip regular backups on a big project, you can easily end up losing weeks of work overnight."
+            },
+            {
+              "label": "C",
+              "context": "Reading a lease carefully",
+              "prompt": "Say skimming over fine print can cost you unexpected fees.",
+              "answer": "If you skip the fine print on a rental lease, you can easily end up paying surprise fees later."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "handle a big chunk of [noun] without you having to pay much mind to [it/them]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Automated bill payments",
+              "prompt": "Say autopay takes care of monthly utilities quietly in the background.",
+              "answer": "Setting up autopay handles a big chunk of my monthly bills without me having to pay much mind to them."
+            },
+            {
+              "label": "B",
+              "context": "A slow cooker",
+              "prompt": "Say a slow cooker takes care of dinner while you work.",
+              "answer": "A decent slow cooker handles a big chunk of weekday cooking without you having to pay much mind to it."
+            },
+            {
+              "label": "C",
+              "context": "Email filters",
+              "prompt": "Say inbox rules sort newsletters and receipts automatically.",
+              "answer": "A few smart email filters handle a big chunk of inbox clutter without you having to pay much mind to them."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "save a ton of time that you can put toward [noun/V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Working remotely",
+              "prompt": "Say skipping the commute frees up hours for reading or cooking.",
+              "answer": "Cutting out a daily commute saves a ton of time that you can put toward cooking proper meals or reading."
+            },
+            {
+              "label": "B",
+              "context": "Keyboard shortcuts",
+              "prompt": "Say automating repetitive tasks frees up time for creative work.",
+              "answer": "Learning a few shortcuts saves a ton of time that you can put toward the actual creative parts of a project."
+            },
+            {
+              "label": "C",
+              "context": "Using a dishwasher",
+              "prompt": "Say not scrubbing dishes by hand gives you your evenings back.",
+              "answer": "Having a dishwasher saves a ton of time that you can put toward relaxing with friends after dinner."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Where I'm living right now, we don't have one, so I have to wash everything with hand.",
+          "corrected": "Where I'm living right now, we don't have one, so I have to wash everything by hand.",
+          "focus": "by hand (not 'with hand') for manual methods"
+        },
+        {
+          "id": "e2",
+          "flawed": "Hand-washing is more gentler on the fabric so my clothes last longer.",
+          "corrected": "Hand-washing is gentler on the fabric so my clothes last longer.",
+          "focus": "avoid double comparative ('gentler', not 'more gentler')"
+        },
+        {
+          "id": "e3",
+          "flawed": "A washing machine comes on handy when life gets hectic.",
+          "corrected": "A washing machine comes in handy when life gets hectic.",
+          "focus": "come in handy (fixed idiom, not 'on handy')"
+        },
+        {
+          "id": "e4",
+          "flawed": "The last thing I want is to living with piles of dirty laundry.",
+          "corrected": "The last thing I want is living with piles of dirty laundry.",
+          "focus": "do not mix 'to' + V-ing (use bare gerund 'living' or 'to live')"
+        },
+        {
+          "id": "e5",
+          "flawed": "You don't really need the manual just for get started.",
+          "corrected": "You don't really need the manual just to get started.",
+          "focus": "purpose infinitive 'to get started' (not 'for get')"
+        },
+        {
+          "id": "e6",
+          "flawed": "You can usually mess around the settings for a bit and figure out them.",
+          "corrected": "You can usually mess around with the settings for a bit and figure them out.",
+          "focus": "mess around with (needs 'with'); pronoun object goes between 'figure' and 'out'"
+        },
+        {
+          "id": "e7",
+          "flawed": "I still read the instructions for optimal using so the machine actually last.",
+          "corrected": "I still read the instructions for optimal use so the machine actually lasts.",
+          "focus": "noun 'optimal use' (not 'using'); singular subject 'machine' takes 'lasts'"
+        },
+        {
+          "id": "e8",
+          "flawed": "I'm the type of person who mentally spread the cost of a purchase over the years.",
+          "corrected": "I'm the type of person who mentally spreads the cost of a purchase over the years.",
+          "focus": "singular relative antecedent 'person who' takes 3rd-person singular 'spreads'"
+        },
+        {
+          "id": "e9",
+          "flawed": "I really want to get my money worth from every appliance I buy.",
+          "corrected": "I really want to get my money's worth from every appliance I buy.",
+          "focus": "possessive 'money's worth' (not 'money worth')"
+        },
+        {
+          "id": "e10",
+          "flawed": "It's easy to mess up part of the setup without realize it.",
+          "corrected": "It's easy to mess up part of the setup without realizing it.",
+          "focus": "without + V-ing (gerund, not base verb)"
+        },
+        {
+          "id": "e11",
+          "flawed": "Following the manufacturer's recommendations can noticeably extending the battery life on your phone.",
+          "corrected": "Following the manufacturer's recommendations can noticeably extend the battery life on your phone.",
+          "focus": "modal 'can' + base verb 'extend' (not 'extending')"
+        },
+        {
+          "id": "e12",
+          "flawed": "If you skip the manual on a complicated machine, you can easily end up to break it.",
+          "corrected": "If you skip the manual on a complicated machine, you can easily end up breaking it.",
+          "focus": "end up + V-ing (not 'to + V')"
+        },
+        {
+          "id": "e13",
+          "flawed": "Good robot vacuums handle a big chunk of your chores without you have to pay much mind to them.",
+          "corrected": "Good robot vacuums handle a big chunk of your chores without you having to pay much mind to them.",
+          "focus": "without + subject + V-ing ('without you having to')"
+        },
+        {
+          "id": "e14",
+          "flawed": "They save a ton of time that you can put toward your hobbies instead do housework.",
+          "corrected": "They save a ton of time that you can put toward your hobbies instead of housework.",
+          "focus": "instead of + noun/V-ing (not 'instead + base verb')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "Where I'm living right now",
+            "don't actually have one",
+            "wash everything by hand"
+          ],
+          "answer": "Where I'm living right now, we don't actually have one, so I have to wash everything by hand."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "In the winter",
+            "freezing cold",
+            "downright miserable"
+          ],
+          "answer": "In the winter, the water is freezing cold and it's downright miserable."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "Doing housework",
+            "getting a little exercise",
+            "at the same time",
+            "gentler on the fabric",
+            "clothes last longer"
+          ],
+          "answer": "Doing housework and getting a little exercise at the same time is nice, and hand-washing is gentler on the fabric so my clothes last longer."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "saves a ton of energy",
+            "comes in handy",
+            "when life gets hectic",
+            "last thing I want",
+            "piles of dirty laundry",
+            "too busy to wash by hand"
+          ],
+          "answer": "It saves a ton of energy and comes in handy when life gets hectic, because the last thing I want is living with piles of dirty laundry whenever I'm too busy to wash by hand."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "Most appliances nowadays",
+            "straightforward and intuitive",
+            "don't really need the manual",
+            "just to get started"
+          ],
+          "answer": "Most appliances nowadays are pretty straightforward and intuitive, so you don't really need the manual just to get started."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "usually",
+            "mess around with the settings",
+            "for a bit",
+            "figure things out"
+          ],
+          "answer": "You can usually mess around with the settings for a bit and figure things out."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "That said",
+            "read the instructions",
+            "for optimal use",
+            "machine actually lasts"
+          ],
+          "answer": "That said, I still read the instructions for optimal use so the machine actually lasts."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "type of person who",
+            "mentally spreads the cost",
+            "over the years",
+            "get my money's worth"
+          ],
+          "answer": "I'm the type of person who mentally spreads the cost of a purchase over the years I'll use it, so I really want to get my money's worth."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "Honestly, though",
+            "reading instructions",
+            "way more about",
+            "apps and software tools",
+            "coding apps and websites"
+          ],
+          "answer": "Honestly, though, reading instructions is way more about apps and software tools these days, like my coding apps and websites."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "definitely think it's important",
+            "easy to mess up",
+            "part of the setup",
+            "incorrectly",
+            "without realizing it"
+          ],
+          "answer": "Yeah, I definitely think it's important, because it's easy to mess up part of the setup or use a machine incorrectly without realizing it."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "For instance",
+            "manufacturer's recommendations",
+            "noticeably extend the battery life",
+            "get more for your money"
+          ],
+          "answer": "For instance, following the manufacturer's recommendations can noticeably extend the battery life on your phone or laptop, which helps you get more for your money."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "Plus",
+            "skip the manual",
+            "more complicated machine",
+            "easily end up breaking it"
+          ],
+          "answer": "Plus, if you skip the manual on a more complicated machine, you can easily end up breaking it."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "robot vacuums and washing machines",
+            "especially good ones",
+            "handle a big chunk of your chores",
+            "without you having to",
+            "pay much mind to them"
+          ],
+          "answer": "Yes, I think both robot vacuums and washing machines are really important these days, especially good ones that handle a big chunk of your chores without you having to pay much mind to them."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "save a ton of time",
+            "put toward your hobbies",
+            "spending quality time",
+            "instead of housework"
+          ],
+          "answer": "They save a ton of time that you can put toward your hobbies or spending quality time with friends and family instead of housework."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "What is your favorite machine in your home?",
+          "target_phrases": [
+            "hands down",
+            "wash everything by hand",
+            "freezing cold",
+            "downright miserable",
+            "look on the bright side",
+            "gentler on the fabric",
+            "an absolute lifesaver",
+            "comes in handy when life gets hectic",
+            "the last thing I want is",
+            "piles of dirty laundry"
+          ],
+          "model_answer": "Hands down, the washing machine. Where I'm living right now, we don't actually have one, so I have to wash everything by hand. In the winter, the water is freezing cold and it's downright miserable. I mean, sure, I try to look on the bright side. Doing housework and getting a little exercise at the same time is nice, and hand-washing is gentler on the fabric so my clothes last longer. That said, a washing machine is an absolute lifesaver. It saves a ton of energy and comes in handy when life gets hectic, because the last thing I want is living with piles of dirty laundry whenever I'm too busy to wash by hand.",
+          "short_version_20_25s": "Hands down, the washing machine. I don't have one where I'm living right now, so I have to wash everything by hand, which is downright miserable in the winter. Sure, hand-washing keeps fabrics nicer, but a washing machine is a lifesaver when you're busy and don't want laundry piling up.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you read the instructions before using a machine?",
+          "target_phrases": [
+            "straightforward and intuitive",
+            "just to get started",
+            "mess around with the settings",
+            "figure things out",
+            "for optimal use",
+            "the type of person who",
+            "mentally spreads the cost",
+            "get my money's worth",
+            "feel like rocket science"
+          ],
+          "model_answer": "Most appliances nowadays are pretty straightforward and intuitive, so you don't really need the manual just to get started. You can usually mess around with the settings for a bit and figure things out. That said, I still read the instructions for optimal use so the machine actually lasts. I'm the type of person who mentally spreads the cost of a purchase over the years I'll use it, so I really want to get my money's worth. Honestly, though, reading instructions is way more about apps and software tools these days, like my coding apps and websites. Some of those feel like rocket science.",
+          "short_version_20_25s": "Most appliances are pretty intuitive nowadays, so you can usually mess around and figure them out. Still, I skim the manual to take proper care of the machine and get my money's worth. Honestly, though, the instructions I really struggle through these days are for coding apps, which feel like rocket science.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you think it's important to read the instructions?",
+          "target_phrases": [
+            "mess up part of the setup",
+            "without realizing it",
+            "manufacturer's recommendations",
+            "noticeably extend the battery life",
+            "get more for your money",
+            "skip the manual",
+            "end up breaking it"
+          ],
+          "model_answer": "Yeah, I definitely think it's important, because it's easy to mess up part of the setup or use a machine incorrectly without realizing it. For instance, following the manufacturer's recommendations can noticeably extend the battery life on your phone or laptop, which helps you get more for your money. Plus, if you skip the manual on a more complicated machine, you can easily end up breaking it.",
+          "short_version_20_25s": "Definitely, because it's easy to mess up the setup or use something incorrectly without realizing it. Following the tips can noticeably extend the battery life on your phone or laptop, which stretches your money further. Plus, on a complicated machine, skipping the manual is a quick way to break it.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Do you think washing machines and sweeping machines are important?",
+          "target_phrases": [
+            "are we talking about",
+            "cruise around your home",
+            "handle a big chunk of your chores",
+            "without you having to",
+            "pay much mind to them",
+            "save a ton of time",
+            "put toward your hobbies",
+            "spending quality time"
+          ],
+          "model_answer": "Wait, by sweeping machines, are we talking about those round robot vacuums that cruise around your home while you're out? They're not really sweeping, right? Let's just count those. Yes, I think both robot vacuums and washing machines are really important these days, especially good ones that handle a big chunk of your chores without you having to pay much mind to them. They save a ton of time that you can put toward your hobbies or spending quality time with friends and family instead of housework.",
+          "short_version_20_25s": "If by sweeping machines we mean robot vacuums, then yes, both are really important these days. Good ones handle a big chunk of your chores without you even thinking about it, freeing up time you can actually spend on hobbies or with friends and family instead of cleaning.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

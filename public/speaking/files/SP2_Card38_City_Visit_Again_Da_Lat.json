@@ -1,0 +1,1850 @@
+{
+  "card_id": "sp2_card38_city_visit_again_da_lat",
+  "card_number": 38,
+  "part": "Speaking Part 2",
+  "category": "Places",
+  "prompt": "A city you have visited and would like to visit again",
+  "subject": "Đà Lạt",
+  "cue_points": [
+    "Which city it is and when you visited it",
+    "What the weather and scenery are like there",
+    "What you would like to do there next time",
+    "And explain why you want to visit this city again"
+  ],
+  "source_question_bank_id": "C061",
+  "word_count": 262,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 24,
+    "core_sentences": 13,
+    "gap_fill_items_total": 39,
+    "pass1_total_blanks": 36,
+    "pass2_total_blanks": 73,
+    "pass3_total_blanks": 143,
+    "reconstruction_items": 13,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Cool Weather and First Impressions",
+      "summary": "Explain why one visit was enough to understand Da Lat's appeal and contrast its cool highland air with Hue and Ho Chi Minh City.",
+      "sentence_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m1_1",
+              "round": 1,
+              "type": "noun",
+              "phrase": "elevation",
+              "meaning": "height of a place above sea level"
+            },
+            {
+              "id": "m1_2",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "massive relief",
+              "meaning": "a huge feeling of comfort after something unpleasant"
+            },
+            {
+              "id": "m1_3",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "swing wildly",
+              "meaning": "change suddenly and dramatically from one extreme to another"
+            },
+            {
+              "id": "m1_4",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "out of nowhere",
+              "meaning": "suddenly and completely without warning"
+            },
+            {
+              "id": "m1_5",
+              "round": 2,
+              "type": "noun",
+              "phrase": "downpour",
+              "meaning": "a sudden, very heavy fall of rain"
+            },
+            {
+              "id": "m1_6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "crisp, cool air",
+              "meaning": "fresh, dry, and pleasantly chilly weather"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s1_p1",
+              "sentence_id": "s1",
+              "prompt": "I've only been there once, ___ I immediately got ___ people keep going ___.",
+              "cues": [],
+              "answers": [
+                "yet",
+                "why",
+                "back"
+              ],
+              "full_sentence": "I've only been there once, yet I immediately got why people keep going back."
+            },
+            {
+              "id": "s2_p1",
+              "sentence_id": "s2",
+              "prompt": "Because ___ its high elevation, Đà Lạt is noticeably cooler ___ most other Vietnamese cities.",
+              "cues": [],
+              "answers": [
+                "of",
+                "than"
+              ],
+              "full_sentence": "Because of its high elevation, Đà Lạt is noticeably cooler than most other Vietnamese cities."
+            },
+            {
+              "id": "s3_p1",
+              "sentence_id": "s3",
+              "prompt": "That's a massive relief compared ___ Huế, ___ the weather swings wildly and storms seem ___ hit out ___ nowhere, or Ho Chi Minh City ___ its sudden afternoon downpours.",
+              "cues": [],
+              "answers": [
+                "to",
+                "where",
+                "to",
+                "of",
+                "with"
+              ],
+              "full_sentence": "That's a massive relief compared to Huế, where the weather swings wildly and storms seem to hit out of nowhere, or Ho Chi Minh City with its sudden afternoon downpours."
+            },
+            {
+              "id": "s4_p1",
+              "sentence_id": "s4",
+              "prompt": "Just walking around ___ that crisp, cool air puts you ___ a better mood.",
+              "cues": [],
+              "answers": [
+                "in",
+                "in"
+              ],
+              "full_sentence": "Just walking around in that crisp, cool air puts you in a better mood."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s1_p2",
+              "sentence_id": "s1",
+              "prompt": "I've ___ been there ___, yet I ___ ___ why people ___ going back.",
+              "cues": [
+                "adv: solely",
+                "adv: one time",
+                "adv: right away",
+                "verb: understood (past)",
+                "verb: continue repeatedly"
+              ],
+              "answers": [
+                "only",
+                "once",
+                "immediately",
+                "got",
+                "keep"
+              ],
+              "full_sentence": "I've only been there once, yet I immediately got why people keep going back."
+            },
+            {
+              "id": "s2_p2",
+              "sentence_id": "s2",
+              "prompt": "Because of its high ___, Đà Lạt is ___ ___ than ___ other Vietnamese cities.",
+              "cues": [
+                "noun: altitude above sea",
+                "adv: clearly/visibly",
+                "adj: lower temperature",
+                "det: the majority of"
+              ],
+              "answers": [
+                "elevation",
+                "noticeably",
+                "cooler",
+                "most"
+              ],
+              "full_sentence": "Because of its high elevation, Đà Lạt is noticeably cooler than most other Vietnamese cities."
+            },
+            {
+              "id": "s3_p2",
+              "sentence_id": "s3",
+              "prompt": "That's a ___ ___ compared to Huế, where the weather ___ ___ and storms seem to ___ out of ___, or Ho Chi Minh City with its ___ afternoon ___.",
+              "cues": [
+                "adj: huge",
+                "noun: comfort/break",
+                "verb: shifts abruptly",
+                "adv: unpredictably",
+                "verb: strike hard",
+                "pron: no place at all",
+                "adj: abrupt",
+                "noun: heavy rains (plural)"
+              ],
+              "answers": [
+                "massive",
+                "relief",
+                "swings",
+                "wildly",
+                "hit",
+                "nowhere",
+                "sudden",
+                "downpours"
+              ],
+              "full_sentence": "That's a massive relief compared to Huế, where the weather swings wildly and storms seem to hit out of nowhere, or Ho Chi Minh City with its sudden afternoon downpours."
+            },
+            {
+              "id": "s4_p2",
+              "sentence_id": "s4",
+              "prompt": "Just ___ ___ in that ___, cool air ___ you in a ___ ___.",
+              "cues": [
+                "v-ing: strolling on foot",
+                "adv: here and there",
+                "adj: fresh and dry",
+                "verb: places (3rd sing.)",
+                "adj: improved",
+                "noun: emotional state"
+              ],
+              "answers": [
+                "walking",
+                "around",
+                "crisp",
+                "puts",
+                "better",
+                "mood"
+              ],
+              "full_sentence": "Just walking around in that crisp, cool air puts you in a better mood."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s1_p3",
+              "sentence_id": "s1",
+              "prompt": "I've ___ ___ there ___, ___ I ___ ___ ___ people ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "only",
+                "been",
+                "once",
+                "yet",
+                "immediately",
+                "got",
+                "why",
+                "keep",
+                "going",
+                "back"
+              ],
+              "full_sentence": "I've only been there once, yet I immediately got why people keep going back."
+            },
+            {
+              "id": "s2_p3",
+              "sentence_id": "s2",
+              "prompt": "___ ___ its ___ ___, Đà Lạt is ___ ___ ___ ___ ___ Vietnamese cities.",
+              "cues": [],
+              "answers": [
+                "Because",
+                "of",
+                "high",
+                "elevation",
+                "noticeably",
+                "cooler",
+                "than",
+                "most",
+                "other"
+              ],
+              "full_sentence": "Because of its high elevation, Đà Lạt is noticeably cooler than most other Vietnamese cities."
+            },
+            {
+              "id": "s3_p3",
+              "sentence_id": "s3",
+              "prompt": "That's a ___ ___ ___ to Huế, ___ the ___ ___ ___ and ___ seem to ___ ___ of ___, or Ho Chi Minh City ___ its ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "massive",
+                "relief",
+                "compared",
+                "where",
+                "weather",
+                "swings",
+                "wildly",
+                "storms",
+                "hit",
+                "out",
+                "nowhere",
+                "with",
+                "sudden",
+                "afternoon",
+                "downpours"
+              ],
+              "full_sentence": "That's a massive relief compared to Huế, where the weather swings wildly and storms seem to hit out of nowhere, or Ho Chi Minh City with its sudden afternoon downpours."
+            },
+            {
+              "id": "s4_p3",
+              "sentence_id": "s4",
+              "prompt": "Just ___ ___ ___ that ___, ___ ___ ___ you ___ a ___ ___.",
+              "cues": [],
+              "answers": [
+                "walking",
+                "around",
+                "in",
+                "crisp",
+                "cool",
+                "air",
+                "puts",
+                "in",
+                "better",
+                "mood"
+              ],
+              "full_sentence": "Just walking around in that crisp, cool air puts you in a better mood."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s1_rc",
+              "sentence_id": "s1",
+              "cues": [
+                "I've only been there once",
+                "yet I immediately got",
+                "why people keep going back"
+              ],
+              "answer": "I've only been there once, yet I immediately got why people keep going back."
+            },
+            {
+              "id": "s2_rc",
+              "sentence_id": "s2",
+              "cues": [
+                "Because of its high elevation",
+                "Đà Lạt is noticeably cooler",
+                "than most other Vietnamese cities"
+              ],
+              "answer": "Because of its high elevation, Đà Lạt is noticeably cooler than most other Vietnamese cities."
+            },
+            {
+              "id": "s3_rc",
+              "sentence_id": "s3",
+              "cues": [
+                "That's a massive relief compared to Huế",
+                "where the weather swings wildly",
+                "and storms seem to hit out of nowhere",
+                "or Ho Chi Minh City with its sudden afternoon downpours"
+              ],
+              "answer": "That's a massive relief compared to Huế, where the weather swings wildly and storms seem to hit out of nowhere, or Ho Chi Minh City with its sudden afternoon downpours."
+            },
+            {
+              "id": "s4_rc",
+              "sentence_id": "s4",
+              "cues": [
+                "Just walking around",
+                "in that crisp, cool air",
+                "puts you in a better mood"
+              ],
+              "answer": "Just walking around in that crisp, cool air puts you in a better mood."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Scenery and Atmosphere",
+      "summary": "Describe the pine forests, rolling hills, and misty mornings that give Da Lat a surreal, cinematic vibe unlike coastal cities.",
+      "sentence_ids": [
+        "s5",
+        "s6"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m2_1",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "huge draw",
+              "meaning": "a major attraction that pulls many visitors in"
+            },
+            {
+              "id": "m2_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "rolling hills",
+              "meaning": "gentle, rounded slopes stretching across the landscape"
+            },
+            {
+              "id": "m2_3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "misty mornings",
+              "meaning": "early hours softened by light fog in the air"
+            },
+            {
+              "id": "m2_4",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "surreal",
+              "meaning": "dreamlike and slightly unusual in a striking way"
+            },
+            {
+              "id": "m2_5",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "cinematic",
+              "meaning": "looking vivid and dramatic, like a scene from a movie"
+            },
+            {
+              "id": "m2_6",
+              "round": 2,
+              "type": "adjective phrase",
+              "phrase": "be used to",
+              "meaning": "be familiar and accustomed to something from experience"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s5_p1",
+              "sentence_id": "s5",
+              "prompt": "The scenery ___ another huge draw.",
+              "cues": [],
+              "answers": [
+                "is"
+              ],
+              "full_sentence": "The scenery is another huge draw."
+            },
+            {
+              "id": "s6_p1",
+              "sentence_id": "s6",
+              "prompt": "Between the pine forests, rolling hills, and misty mornings, the whole place has this slightly surreal, cinematic atmosphere ___ feels totally different ___ the coastal cities I'm used ___.",
+              "cues": [],
+              "answers": [
+                "that",
+                "from",
+                "to"
+              ],
+              "full_sentence": "Between the pine forests, rolling hills, and misty mornings, the whole place has this slightly surreal, cinematic atmosphere that feels totally different from the coastal cities I'm used to."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s5_p2",
+              "sentence_id": "s5",
+              "prompt": "The ___ is ___ ___ ___.",
+              "cues": [
+                "noun: natural landscape",
+                "det: one more",
+                "adj: massive",
+                "noun: major attraction"
+              ],
+              "answers": [
+                "scenery",
+                "another",
+                "huge",
+                "draw"
+              ],
+              "full_sentence": "The scenery is another huge draw."
+            },
+            {
+              "id": "s6_p2",
+              "sentence_id": "s6",
+              "prompt": "Between the ___ forests, ___ hills, and ___ mornings, the whole place has this slightly ___, ___ ___ that feels totally different from the ___ cities I'm ___ to.",
+              "cues": [
+                "noun: evergreen needle tree",
+                "adj: gently sloping",
+                "adj: lightly foggy",
+                "adj: dreamlike",
+                "adj: movie-like",
+                "noun: overall vibe",
+                "adj: seaside",
+                "adj: accustomed"
+              ],
+              "answers": [
+                "pine",
+                "rolling",
+                "misty",
+                "surreal",
+                "cinematic",
+                "atmosphere",
+                "coastal",
+                "used"
+              ],
+              "full_sentence": "Between the pine forests, rolling hills, and misty mornings, the whole place has this slightly surreal, cinematic atmosphere that feels totally different from the coastal cities I'm used to."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s5_p3",
+              "sentence_id": "s5",
+              "prompt": "The ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "scenery",
+                "is",
+                "another",
+                "huge",
+                "draw"
+              ],
+              "full_sentence": "The scenery is another huge draw."
+            },
+            {
+              "id": "s6_p3",
+              "sentence_id": "s6",
+              "prompt": "___ the ___ ___, ___ ___, and ___ ___, the ___ place has this ___ ___, ___ ___ that ___ totally ___ from the ___ cities I'm ___ ___.",
+              "cues": [],
+              "answers": [
+                "Between",
+                "pine",
+                "forests",
+                "rolling",
+                "hills",
+                "misty",
+                "mornings",
+                "whole",
+                "slightly",
+                "surreal",
+                "cinematic",
+                "atmosphere",
+                "feels",
+                "different",
+                "coastal",
+                "used",
+                "to"
+              ],
+              "full_sentence": "Between the pine forests, rolling hills, and misty mornings, the whole place has this slightly surreal, cinematic atmosphere that feels totally different from the coastal cities I'm used to."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s5_rc",
+              "sentence_id": "s5",
+              "cues": [
+                "The scenery is",
+                "another huge draw"
+              ],
+              "answer": "The scenery is another huge draw."
+            },
+            {
+              "id": "s6_rc",
+              "sentence_id": "s6",
+              "cues": [
+                "Between the pine forests, rolling hills, and misty mornings",
+                "the whole place has this slightly surreal, cinematic atmosphere",
+                "that feels totally different",
+                "from the coastal cities I'm used to"
+              ],
+              "answer": "Between the pine forests, rolling hills, and misty mornings, the whole place has this slightly surreal, cinematic atmosphere that feels totally different from the coastal cities I'm used to."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Local Farms and Ethical Visits",
+      "summary": "Talk about exploring smaller farms outside the center next time and ensuring any animals are well cared for rather than treated like photo props.",
+      "sentence_ids": [
+        "s7",
+        "s8"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m3_1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "slow down",
+              "meaning": "move at a calmer, less hurried pace"
+            },
+            {
+              "id": "m3_2",
+              "round": 1,
+              "type": "noun",
+              "phrase": "grower",
+              "meaning": "a farmer who cultivates fruit, vegetables, or plants"
+            },
+            {
+              "id": "m3_3",
+              "round": 1,
+              "type": "noun",
+              "phrase": "produce",
+              "meaning": "fresh fruit and vegetables grown on farms"
+            },
+            {
+              "id": "m3_4",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "make sure",
+              "meaning": "verify carefully so that something is definitely true"
+            },
+            {
+              "id": "m3_5",
+              "round": 2,
+              "type": "adjective phrase",
+              "phrase": "well cared for",
+              "meaning": "properly fed, sheltered, and looked after"
+            },
+            {
+              "id": "m3_6",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "photo prop",
+              "meaning": "an object or animal used purely to pose for pictures"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s7_p1",
+              "sentence_id": "s7",
+              "prompt": "Next time I go, I'd love ___ slow down and explore the smaller spots outside the city center, like visiting local farms, picking strawberries, or seeing ___ growers raise ___ produce.",
+              "cues": [],
+              "answers": [
+                "to",
+                "how",
+                "their"
+              ],
+              "full_sentence": "Next time I go, I'd love to slow down and explore the smaller spots outside the city center, like visiting local farms, picking strawberries, or seeing how growers raise their produce."
+            },
+            {
+              "id": "s8_p1",
+              "sentence_id": "s8",
+              "prompt": "Some places have animals like alpacas and rabbits too, ___ I'd definitely want ___ make sure they're well cared ___ and not just treated ___ photo props.",
+              "cues": [],
+              "answers": [
+                "though",
+                "to",
+                "for",
+                "like"
+              ],
+              "full_sentence": "Some places have animals like alpacas and rabbits too, though I'd definitely want to make sure they're well cared for and not just treated like photo props."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s7_p2",
+              "sentence_id": "s7",
+              "prompt": "Next time I go, I'd love to ___ down and ___ the smaller spots outside the city center, like visiting ___ farms, ___ strawberries, or seeing how ___ ___ their ___.",
+              "cues": [
+                "verb: ease the pace",
+                "verb: discover around",
+                "adj: neighborhood/regional",
+                "v-ing: harvesting by hand",
+                "noun: farmers (plural)",
+                "verb: cultivate",
+                "noun: fresh crops"
+              ],
+              "answers": [
+                "slow",
+                "explore",
+                "local",
+                "picking",
+                "growers",
+                "raise",
+                "produce"
+              ],
+              "full_sentence": "Next time I go, I'd love to slow down and explore the smaller spots outside the city center, like visiting local farms, picking strawberries, or seeing how growers raise their produce."
+            },
+            {
+              "id": "s8_p2",
+              "sentence_id": "s8",
+              "prompt": "Some places have animals like alpacas and rabbits too, though I'd ___ want to ___ ___ they're ___ ___ for and not just ___ like photo ___.",
+              "cues": [
+                "adv: certainly",
+                "verb: confirm/verify",
+                "adj: certain",
+                "adv: properly",
+                "verb: looked after (p.p.)",
+                "verb: handled (p.p.)",
+                "noun: stage items (plural)"
+              ],
+              "answers": [
+                "definitely",
+                "make",
+                "sure",
+                "well",
+                "cared",
+                "treated",
+                "props"
+              ],
+              "full_sentence": "Some places have animals like alpacas and rabbits too, though I'd definitely want to make sure they're well cared for and not just treated like photo props."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s7_p3",
+              "sentence_id": "s7",
+              "prompt": "___ time I go, I'd love to ___ ___ and ___ the ___ spots ___ the city ___, like ___ ___ ___, ___ strawberries, or ___ ___ ___ ___ their ___.",
+              "cues": [],
+              "answers": [
+                "Next",
+                "slow",
+                "down",
+                "explore",
+                "smaller",
+                "outside",
+                "center",
+                "visiting",
+                "local",
+                "farms",
+                "picking",
+                "seeing",
+                "how",
+                "growers",
+                "raise",
+                "produce"
+              ],
+              "full_sentence": "Next time I go, I'd love to slow down and explore the smaller spots outside the city center, like visiting local farms, picking strawberries, or seeing how growers raise their produce."
+            },
+            {
+              "id": "s8_p3",
+              "sentence_id": "s8",
+              "prompt": "Some ___ have ___ like alpacas and rabbits too, ___ I'd ___ want to ___ ___ they're ___ ___ ___ and not just ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "places",
+                "animals",
+                "though",
+                "definitely",
+                "make",
+                "sure",
+                "well",
+                "cared",
+                "for",
+                "treated",
+                "like",
+                "photo",
+                "props"
+              ],
+              "full_sentence": "Some places have animals like alpacas and rabbits too, though I'd definitely want to make sure they're well cared for and not just treated like photo props."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s7_rc",
+              "sentence_id": "s7",
+              "cues": [
+                "Next time I go, I'd love to slow down",
+                "and explore the smaller spots outside the city center",
+                "like visiting local farms, picking strawberries",
+                "or seeing how growers raise their produce"
+              ],
+              "answer": "Next time I go, I'd love to slow down and explore the smaller spots outside the city center, like visiting local farms, picking strawberries, or seeing how growers raise their produce."
+            },
+            {
+              "id": "s8_rc",
+              "sentence_id": "s8",
+              "cues": [
+                "Some places have animals like alpacas and rabbits too",
+                "though I'd definitely want to make sure",
+                "they're well cared for",
+                "and not just treated like photo props"
+              ],
+              "answer": "Some places have animals like alpacas and rabbits too, though I'd definitely want to make sure they're well cared for and not just treated like photo props."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Food, Pace and Why I Want to Return",
+      "summary": "Highlight night-market favorites, contrast Da Lat with an overwhelming metropolis, and close with wanting a full week there.",
+      "sentence_ids": [
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m4_1",
+              "round": 1,
+              "type": "verb",
+              "phrase": "sip",
+              "meaning": "drink something slowly in small mouthfuls"
+            },
+            {
+              "id": "m4_2",
+              "round": 1,
+              "type": "verb",
+              "phrase": "wander",
+              "meaning": "walk around casually with no fixed destination"
+            },
+            {
+              "id": "m4_3",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "overwhelming",
+              "meaning": "so intense or crowded that it feels exhausting"
+            },
+            {
+              "id": "m4_4",
+              "round": 2,
+              "type": "noun",
+              "phrase": "metropolis",
+              "meaning": "a very large, busy, fast-paced city"
+            },
+            {
+              "id": "m4_5",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "keep you busy",
+              "meaning": "give you enough activities to stay occupied"
+            },
+            {
+              "id": "m4_6",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "rush through",
+              "meaning": "move through a place or trip far too quickly"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s9_p1",
+              "sentence_id": "s9",
+              "prompt": "And ___ course, there's the food.",
+              "cues": [],
+              "answers": [
+                "of"
+              ],
+              "full_sentence": "And of course, there's the food."
+            },
+            {
+              "id": "s10_p1",
+              "sentence_id": "s10",
+              "prompt": "I still think ___ sipping warm soy milk ___ the chilly night air, eating grilled rice paper, and wandering ___ the night market.",
+              "cues": [],
+              "answers": [
+                "about",
+                "in",
+                "through"
+              ],
+              "full_sentence": "I still think about sipping warm soy milk in the chilly night air, eating grilled rice paper, and wandering through the night market."
+            },
+            {
+              "id": "s11_p1",
+              "sentence_id": "s11",
+              "prompt": "___ I love most about Đà Lạt is ___ it doesn't feel overwhelming ___ a major metropolis.",
+              "cues": [],
+              "answers": [
+                "What",
+                "that",
+                "like"
+              ],
+              "full_sentence": "What I love most about Đà Lạt is that it doesn't feel overwhelming like a major metropolis."
+            },
+            {
+              "id": "s12_p1",
+              "sentence_id": "s12",
+              "prompt": "There's plenty ___ keep you busy, ___ it still invites you ___ slow down.",
+              "cues": [],
+              "answers": [
+                "to",
+                "yet",
+                "to"
+              ],
+              "full_sentence": "There's plenty to keep you busy, yet it still invites you to slow down."
+            },
+            {
+              "id": "s13_p1",
+              "sentence_id": "s13",
+              "prompt": "I'd love ___ go back ___ a full week instead ___ rushing through it.",
+              "cues": [],
+              "answers": [
+                "to",
+                "for",
+                "of"
+              ],
+              "full_sentence": "I'd love to go back for a full week instead of rushing through it."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s9_p2",
+              "sentence_id": "s9",
+              "prompt": "And of ___, ___ the ___.",
+              "cues": [
+                "noun: certainly phrase",
+                "verb: contraction exists",
+                "noun: local cuisine"
+              ],
+              "answers": [
+                "course",
+                "there's",
+                "food"
+              ],
+              "full_sentence": "And of course, there's the food."
+            },
+            {
+              "id": "s10_p2",
+              "sentence_id": "s10",
+              "prompt": "I still think about ___ warm soy milk in the ___ night air, eating ___ rice paper, and ___ through the night ___.",
+              "cues": [
+                "v-ing: drinking slowly",
+                "adj: cool and crisp",
+                "adj: cooked over flame",
+                "v-ing: strolling aimlessly",
+                "noun: open-air stalls"
+              ],
+              "answers": [
+                "sipping",
+                "chilly",
+                "grilled",
+                "wandering",
+                "market"
+              ],
+              "full_sentence": "I still think about sipping warm soy milk in the chilly night air, eating grilled rice paper, and wandering through the night market."
+            },
+            {
+              "id": "s11_p2",
+              "sentence_id": "s11",
+              "prompt": "What I love ___ about Đà Lạt is that it doesn't ___ ___ like a ___ ___.",
+              "cues": [
+                "adv: above all",
+                "verb: seem/sense",
+                "adj: stressful/too much",
+                "adj: large/important",
+                "noun: giant city"
+              ],
+              "answers": [
+                "most",
+                "feel",
+                "overwhelming",
+                "major",
+                "metropolis"
+              ],
+              "full_sentence": "What I love most about Đà Lạt is that it doesn't feel overwhelming like a major metropolis."
+            },
+            {
+              "id": "s12_p2",
+              "sentence_id": "s12",
+              "prompt": "There's ___ to ___ you ___, yet it still ___ you to ___ down.",
+              "cues": [
+                "pron: more than enough",
+                "verb: maintain/hold",
+                "adj: occupied",
+                "verb: encourages warmly",
+                "verb: ease your pace"
+              ],
+              "answers": [
+                "plenty",
+                "keep",
+                "busy",
+                "invites",
+                "slow"
+              ],
+              "full_sentence": "There's plenty to keep you busy, yet it still invites you to slow down."
+            },
+            {
+              "id": "s13_p2",
+              "sentence_id": "s13",
+              "prompt": "I'd love to ___ ___ for a ___ ___ ___ of ___ through it.",
+              "cues": [
+                "verb: travel again",
+                "adv: return",
+                "adj: complete",
+                "noun: seven days",
+                "adv: rather than",
+                "v-ing: hurrying fast"
+              ],
+              "answers": [
+                "go",
+                "back",
+                "full",
+                "week",
+                "instead",
+                "rushing"
+              ],
+              "full_sentence": "I'd love to go back for a full week instead of rushing through it."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s9_p3",
+              "sentence_id": "s9",
+              "prompt": "And ___ ___, ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "of",
+                "course",
+                "there's",
+                "the",
+                "food"
+              ],
+              "full_sentence": "And of course, there's the food."
+            },
+            {
+              "id": "s10_p3",
+              "sentence_id": "s10",
+              "prompt": "I ___ think ___ ___ ___ soy milk ___ the ___ night ___, eating ___ rice ___, and ___ ___ the ___ ___.",
+              "cues": [],
+              "answers": [
+                "still",
+                "about",
+                "sipping",
+                "warm",
+                "in",
+                "chilly",
+                "air",
+                "grilled",
+                "paper",
+                "wandering",
+                "through",
+                "night",
+                "market"
+              ],
+              "full_sentence": "I still think about sipping warm soy milk in the chilly night air, eating grilled rice paper, and wandering through the night market."
+            },
+            {
+              "id": "s11_p3",
+              "sentence_id": "s11",
+              "prompt": "___ I ___ ___ about Đà Lạt is ___ it ___ ___ ___ like a ___ ___.",
+              "cues": [],
+              "answers": [
+                "What",
+                "love",
+                "most",
+                "that",
+                "doesn't",
+                "feel",
+                "overwhelming",
+                "major",
+                "metropolis"
+              ],
+              "full_sentence": "What I love most about Đà Lạt is that it doesn't feel overwhelming like a major metropolis."
+            },
+            {
+              "id": "s12_p3",
+              "sentence_id": "s12",
+              "prompt": "There's ___ ___ ___ you ___, ___ it ___ ___ you ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "plenty",
+                "to",
+                "keep",
+                "busy",
+                "yet",
+                "still",
+                "invites",
+                "to",
+                "slow",
+                "down"
+              ],
+              "full_sentence": "There's plenty to keep you busy, yet it still invites you to slow down."
+            },
+            {
+              "id": "s13_p3",
+              "sentence_id": "s13",
+              "prompt": "I'd ___ ___ ___ ___ ___ a ___ ___ ___ ___ ___ ___ it.",
+              "cues": [],
+              "answers": [
+                "love",
+                "to",
+                "go",
+                "back",
+                "for",
+                "full",
+                "week",
+                "instead",
+                "of",
+                "rushing",
+                "through"
+              ],
+              "full_sentence": "I'd love to go back for a full week instead of rushing through it."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s9_rc",
+              "sentence_id": "s9",
+              "cues": [
+                "And of course",
+                "there's the food"
+              ],
+              "answer": "And of course, there's the food."
+            },
+            {
+              "id": "s10_rc",
+              "sentence_id": "s10",
+              "cues": [
+                "I still think about",
+                "sipping warm soy milk in the chilly night air",
+                "eating grilled rice paper",
+                "and wandering through the night market"
+              ],
+              "answer": "I still think about sipping warm soy milk in the chilly night air, eating grilled rice paper, and wandering through the night market."
+            },
+            {
+              "id": "s11_rc",
+              "sentence_id": "s11",
+              "cues": [
+                "What I love most about Đà Lạt",
+                "is that it doesn't feel overwhelming",
+                "like a major metropolis"
+              ],
+              "answer": "What I love most about Đà Lạt is that it doesn't feel overwhelming like a major metropolis."
+            },
+            {
+              "id": "s12_rc",
+              "sentence_id": "s12",
+              "cues": [
+                "There's plenty to keep you busy",
+                "yet it still invites you",
+                "to slow down"
+              ],
+              "answer": "There's plenty to keep you busy, yet it still invites you to slow down."
+            },
+            {
+              "id": "s13_rc",
+              "sentence_id": "s13",
+              "cues": [
+                "I'd love to go back",
+                "for a full week",
+                "instead of rushing through it"
+              ],
+              "answer": "I'd love to go back for a full week instead of rushing through it."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "I've only been there once, yet I immediately got why people keep to go back.",
+          "corrected": "I've only been there once, yet I immediately got why people keep going back.",
+          "focus": "gerund after 'keep' ('keep going back')"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "Because its high elevation, Đà Lạt is noticeably cooler than most Vietnamese cities.",
+          "corrected": "Because of its high elevation, Đà Lạt is noticeably cooler than most Vietnamese cities.",
+          "focus": "'because of' before a noun phrase"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 1",
+          "flawed": "That's a massive relief compared to Huế, where storms hit out from nowhere.",
+          "corrected": "That's a massive relief compared to Huế, where storms hit out of nowhere.",
+          "focus": "fixed idiom preposition ('out of nowhere')"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 1",
+          "flawed": "Just walking around in that crisp, cool air put you in a better mood.",
+          "corrected": "Just walking around in that crisp, cool air puts you in a better mood.",
+          "focus": "present tense for general truth + 3rd person singular ('puts')"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "The sceneries in Đà Lạt are another huge draw.",
+          "corrected": "The scenery in Đà Lạt is another huge draw.",
+          "focus": "uncountable noun ('scenery is', never 'sceneries are')"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 2",
+          "flawed": "It feels totally different with the coastal cities I'm used to.",
+          "corrected": "It feels totally different from the coastal cities I'm used to.",
+          "focus": "adjective preposition collocation ('different from')"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 3",
+          "flawed": "Next time I go, I'd love slowing down and explore the smaller spots outside the center.",
+          "corrected": "Next time I go, I'd love to slow down and explore the smaller spots outside the city center.",
+          "focus": "infinitive after 'would love' ('love to slow down')"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "I'd definitely want to make sure they're well cared and not just treated like photo props.",
+          "corrected": "I'd definitely want to make sure they're well cared for and not just treated like photo props.",
+          "focus": "required phrasal preposition ('well cared for')"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 4",
+          "flawed": "I still think about to sip warm soy milk in the chilly night air.",
+          "corrected": "I still think about sipping warm soy milk in the chilly night air.",
+          "focus": "gerund after preposition ('think about sipping')"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 4",
+          "flawed": "What I love most about Đà Lạt is that it doesn't feel overwhelmed like a major metropolis.",
+          "corrected": "What I love most about Đà Lạt is that it doesn't feel overwhelming like a major metropolis.",
+          "focus": "-ing vs -ed adjective ('overwhelming' describes the city)"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 4",
+          "flawed": "There's plenty to keep you busy, yet it still invites you slow down.",
+          "corrected": "There's plenty to keep you busy, yet it still invites you to slow down.",
+          "focus": "infinitive after 'invite someone' ('invites you to slow down')"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 4",
+          "flawed": "I'd love to go back for a full week instead of rush through it.",
+          "corrected": "I'd love to go back for a full week instead of rushing through it.",
+          "focus": "gerund after 'instead of' ('instead of rushing')"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each reusable sentence frame to answer related IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "I've only been there once, yet I immediately got why people keep going back.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0065",
+              "ielts_question": "Would you recommend your city to others?",
+              "context": "Recommending a memorable city",
+              "prompt": "Describe a city with instant repeat appeal.",
+              "sample_response": "Absolutely, and I feel the same way about Đà Lạt: I've only been there once, yet I immediately got why people keep going back."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "ielts_question": "Describe an interesting or beautiful city you visited and enjoyed",
+              "context": "Opening a city story",
+              "prompt": "State how quickly you connected with the city.",
+              "sample_response": "I've only been to Đà Lạt once, yet I immediately got why people keep going back every year."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0833",
+              "ielts_question": "Are cities that tourists like to visit also good places to live?",
+              "context": "Appeal vs livability",
+              "prompt": "Acknowledge why a place draws repeat visitors.",
+              "sample_response": "Some tourist cities earn loyalty fast; I've only been to Đà Lạt once, yet I immediately got why people keep going back, even if living there full-time feels different."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 1",
+          "target_frame": "Because of its [feature], [place] is noticeably [adj-er] than most other [places].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1078",
+              "ielts_question": "What's the weather like where you live?",
+              "context": "Comparing local climate",
+              "prompt": "Contrast your area's climate with another city.",
+              "sample_response": "Where I live it's humid, whereas because of its high elevation, Đà Lạt is noticeably cooler than most other Vietnamese cities."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C065",
+              "ielts_question": "Describe a travel destination you would recommend to others",
+              "context": "Selling a destination",
+              "prompt": "Use geography to explain its appeal.",
+              "sample_response": "Because of its high elevation, Đà Lạt is noticeably cooler than most other cities in Vietnam, which makes it ideal for a relaxing break."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0825",
+              "ielts_question": "What impact do you think climate has on architectural design?",
+              "context": "Climate shaping cities",
+              "prompt": "Tie elevation or weather to local design.",
+              "sample_response": "Because of its high elevation, Đà Lạt is noticeably cooler than most coastal cities, so you see more sloped roofs and cozy cafés than open-air cooling corridors."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 1",
+          "target_frame": "That's a massive relief compared to [place], where [weather problem].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1082",
+              "ielts_question": "Do you prefer cold or hot weather?",
+              "context": "Cold vs hot weather preference",
+              "prompt": "Compare crisp air with unpredictable storms.",
+              "sample_response": "I definitely prefer cooler weather; crisp mountain air is a massive relief compared to central cities where the weather swings wildly and storms hit out of nowhere."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C076",
+              "ielts_question": "Describe a trip you would like to make again",
+              "context": "Trip you want to repeat",
+              "prompt": "Highlight weather comfort as a reason to return.",
+              "sample_response": "Walking around without breaking a sweat was a massive relief compared to Ho Chi Minh City, where sudden afternoon downpours derail your plans."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0221",
+              "ielts_question": "Who likes to travel more, older people or younger people?",
+              "context": "Weather comfort for travelers",
+              "prompt": "Mention mild weather's appeal across generations.",
+              "sample_response": "Mild highland weather is a massive relief compared to humid lowland cities where sudden downpours make sightseeing exhausting for older travelers."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 1",
+          "target_frame": "Just walking around in that [sensory detail] puts you in a better mood.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1081",
+              "ielts_question": "Do you like rainy days? Why?",
+              "context": "Weather and mood",
+              "prompt": "Connect atmosphere directly to mood.",
+              "sample_response": "I prefer cool, dry days because just walking around in that crisp air puts you in a better mood right away."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C080",
+              "ielts_question": "Describe a place with a lot of trees you would like to visit",
+              "context": "Place with lots of trees",
+              "prompt": "Show how nature lifts your energy.",
+              "sample_response": "You don't even need a packed itinerary; just walking around under those pine trees in the cool air puts you in a better mood."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0319",
+              "ielts_question": "Is it easy for children living in cities to enjoy the natural world?",
+              "context": "Access to nature for kids",
+              "prompt": "Explain the immediate emotional benefit of outdoors.",
+              "sample_response": "City kids spend so much time indoors that just walking around in green spaces with crisp air puts them in a better mood."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 2",
+          "target_frame": "The whole place has this slightly [adj], [adj] atmosphere that feels totally different from [baseline].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0062",
+              "ielts_question": "Do you like this city? Why?",
+              "context": "City character",
+              "prompt": "Contrast a place's vibe with what you know.",
+              "sample_response": "I enjoy visiting highland towns because they have this slightly surreal, cinematic atmosphere that feels totally different from coastal cities."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C068",
+              "ielts_question": "Describe a place in the countryside or a village that you visited",
+              "context": "Countryside or village visit",
+              "prompt": "Paint a vivid, memorable sense of place.",
+              "sample_response": "Between the fog and the quiet hills, the whole place has this slightly surreal, cinematic atmosphere that feels totally different from Hanoi."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0817",
+              "ielts_question": "Do you think a city's buildings affect its vibe or atmosphere?",
+              "context": "How buildings shape atmosphere",
+              "prompt": "Explain how setting creates a distinct identity.",
+              "sample_response": "Yes, hillside streets and low timber buildings create a calm, cinematic atmosphere that feels totally different from concrete high-rise districts."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "Next time I go, I'd love to slow down and explore [smaller spots], like [V-ing] and [V-ing].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0105",
+              "ielts_question": "Would you visit a country because of its geographical location?",
+              "context": "Travel curiosity",
+              "prompt": "Describe slow, local exploration plans.",
+              "sample_response": "Definitely, and next time I visit a mountain region, I'd love to slow down and explore smaller spots like visiting local farms and seeing how growers raise their produce."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C216",
+              "ielts_question": "Describe a place far away or new that you would like to visit in the future",
+              "context": "Future travel plan",
+              "prompt": "Plan a slower, deeper next trip.",
+              "sample_response": "Next time I go, I'd love to slow down and explore the smaller spots outside the center, like picking strawberries and talking with local growers."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0846",
+              "ielts_question": "What do people usually do when going to the countryside?",
+              "context": "Activities in the countryside",
+              "prompt": "Name calm, hands-on countryside activities.",
+              "sample_response": "When people escape to the countryside, they love to slow down and explore smaller spots, like visiting local farms and seeing how produce is grown."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 3",
+          "target_frame": "I'd definitely want to make sure [they/things] are well cared for and not just treated like [shallow use].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0015",
+              "ielts_question": "Do you think we should keep old buildings in cities?",
+              "context": "Respecting heritage sites",
+              "prompt": "Apply an ethical standard to old buildings.",
+              "sample_response": "Yes, though I'd definitely want to make sure old buildings are well cared for and not just treated like photo props for tourists."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C077",
+              "ielts_question": "Describe a person who encourages others to protect the environment/nature",
+              "context": "Protecting nature and animals",
+              "prompt": "State a clear ethical boundary for tourism.",
+              "sample_response": "Whenever tourists visit farm animals, we should make sure they're well cared for and not just treated like photo props."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0257",
+              "ielts_question": "Do you think it's important to take children to the zoo to see animals?",
+              "context": "Ethics of zoos and animal sites",
+              "prompt": "Weigh education against animal welfare.",
+              "sample_response": "Only if the venues make sure the animals are well cared for and not just treated like photo props or entertainment."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 4",
+          "target_frame": "I still think about [sensory food moment] and wandering through [local place].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0263",
+              "ielts_question": "Do you bring food or snacks with you when going out?",
+              "context": "Memorable local snacks",
+              "prompt": "Contrast bringing snacks with local street food.",
+              "sample_response": "Usually no, because half the fun of a trip is discovering local treats; I still think about sipping warm soy milk in Đà Lạt and wandering through the night market."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C095",
+              "ielts_question": "Describe a foreign food you tried and liked",
+              "context": "Memorable travel food",
+              "prompt": "Evoke a vivid food memory.",
+              "sample_response": "I still think about sipping warm soy milk in the chilly air, eating grilled rice paper, and wandering through the night market."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0730",
+              "ielts_question": "Do most people in your country prefer to buy clothes online or at the street market? Why?",
+              "context": "Why street markets endure",
+              "prompt": "Explain the sensory pull of evening markets.",
+              "sample_response": "People keep visiting street markets for the atmosphere; you still think about grabbing warm snacks and wandering through the stalls long after the trip ends."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 4",
+          "target_frame": "What I love most about [place] is that it doesn't feel overwhelming like a major metropolis.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0016",
+              "ielts_question": "Is the city where you live crowded?",
+              "context": "Big-city crowding",
+              "prompt": "Compare a crowded city with a calmer one.",
+              "sample_response": "Yes, central Hanoi gets pretty packed, so what I love most about places like Đà Lạt is that they don't feel overwhelming like a major metropolis."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C217",
+              "ielts_question": "Describe a place you have visited that you recommend as a good place to live",
+              "context": "Good place to live",
+              "prompt": "Highlight livability and manageable scale.",
+              "sample_response": "What I love most about Đà Lạt is that it doesn't feel overwhelming like a major metropolis, yet it still has everything you need."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0232",
+              "ielts_question": "Does living in cities have more advantages for younger or older people?",
+              "context": "Big cities vs smaller towns",
+              "prompt": "Note why quieter cities appeal to some residents.",
+              "sample_response": "For people who value calm, what they love most about smaller highland cities is that they don't feel overwhelming like a major metropolis."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 4",
+          "target_frame": "There's plenty to keep you busy, yet it still invites you to slow down; I'd love [longer stay] instead of rushing through it.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0557",
+              "ielts_question": "How do you often relax yourself on weekends?",
+              "context": "Relaxing weekends",
+              "prompt": "Describe an ideal unhurried break.",
+              "sample_response": "I prefer a city where there's plenty to keep you busy, yet it still invites you to slow down instead of rushing through a checklist."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C070",
+              "ielts_question": "Describe a long journey or road trip (car/bike/motorbike)",
+              "context": "Road trip pace",
+              "prompt": "Close your trip reflection on pacing.",
+              "sample_response": "There's plenty to keep you busy along the way, yet it still invites you to slow down; I'd love a full week instead of rushing through it."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0221",
+              "ielts_question": "Who likes to travel more, older people or younger people?",
+              "context": "Travel styles and pacing",
+              "prompt": "Contrast slow travel with rushed itineraries.",
+              "sample_response": "The best destinations have plenty to keep you busy yet still invite you to slow down, so travelers spend a full week instead of rushing through them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a full 2-minute answer using the outline and target phrases, then compare with the model script.",
+      "items": [
+        {
+          "id": "sp_38",
+          "question": "A city you have visited and would like to visit again",
+          "cue_points": [
+            "Which city it is and when you visited it",
+            "What the weather and scenery are like there",
+            "What you would like to do there next time",
+            "And explain why you want to visit this city again"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Cool Weather and First Impressions",
+              "goal": "Explain how quickly Da Lat won you over and contrast its crisp elevation with Hue and Ho Chi Minh City.",
+              "keywords": [
+                "keep going back",
+                "high elevation",
+                "massive relief",
+                "swings wildly",
+                "out of nowhere",
+                "downpours"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Scenery and Atmosphere",
+              "goal": "Paint the pine forests, rolling hills, and misty mornings as a surreal, cinematic contrast to coastal cities.",
+              "keywords": [
+                "huge draw",
+                "pine forests",
+                "rolling hills",
+                "misty mornings",
+                "surreal",
+                "cinematic atmosphere"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Local Farms and Ethical Visits",
+              "goal": "Describe exploring smaller farms next time and caring about animal welfare over photo props.",
+              "keywords": [
+                "slow down",
+                "local farms",
+                "picking strawberries",
+                "growers",
+                "well cared for",
+                "photo props"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Food, Pace and Why I Want to Return",
+              "goal": "Highlight warm soy milk and grilled rice paper at the night market, contrast Da Lat with a metropolis, and wish for a full week.",
+              "keywords": [
+                "warm soy milk",
+                "grilled rice paper",
+                "night market",
+                "overwhelming",
+                "major metropolis",
+                "rushing through it"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0065",
+              "text": "Would you recommend your city to others?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q1078",
+              "text": "What's the weather like where you live?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q1082",
+              "text": "Do you prefer cold or hot weather?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0016",
+              "text": "Is the city where you live crowded?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C061",
+              "text": "Describe an interesting or beautiful city you visited and enjoyed"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C065",
+              "text": "Describe a travel destination you would recommend to others"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C076",
+              "text": "Describe a trip you would like to make again"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C080",
+              "text": "Describe a place with a lot of trees you would like to visit"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0221",
+              "text": "Who likes to travel more, older people or younger people?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0817",
+              "text": "Do you think a city's buildings affect its vibe or atmosphere?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0833",
+              "text": "Are cities that tourists like to visit also good places to live?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0846",
+              "text": "What do people usually do when going to the countryside?"
+            }
+          ],
+          "target_phrases": [
+            "high elevation",
+            "noticeably cooler",
+            "massive relief",
+            "swings wildly",
+            "out of nowhere",
+            "crisp, cool air",
+            "slightly surreal, cinematic atmosphere",
+            "well cared for",
+            "photo props",
+            "sipping warm soy milk",
+            "feel overwhelming like a major metropolis",
+            "instead of rushing through it"
+          ],
+          "model_answer": "If I had to pick one city in Vietnam to visit again, I'd definitely go with Đà Lạt in the Central Highlands. I've only been there once, yet I immediately got why people keep going back.\n\nBecause of its high elevation, Đà Lạt is noticeably cooler than most other Vietnamese cities. That's a massive relief compared to Huế, where the weather swings wildly and storms seem to hit out of nowhere, or Ho Chi Minh City with its sudden afternoon downpours. Just walking around in that crisp, cool air puts you in a better mood.\n\nThe scenery is another huge draw. Between the pine forests, rolling hills, and misty mornings, the whole place has this slightly surreal, cinematic atmosphere that feels totally different from the coastal cities I'm used to.\n\nNext time I go, I'd love to slow down and explore the smaller spots outside the city center, like visiting local farms, picking strawberries, or seeing how growers raise their produce. Some places have animals like alpacas and rabbits too, though I'd definitely want to make sure they're well cared for and not just treated like photo props.\n\nAnd of course, there's the food. I still think about sipping warm soy milk in the chilly night air, eating grilled rice paper, and wandering through the night market. What I love most about Đà Lạt is that it doesn't feel overwhelming like a major metropolis. There's plenty to keep you busy, yet it still invites you to slow down. I'd love to go back for a full week instead of rushing through it."
+        }
+      ]
+    }
+  ]
+}

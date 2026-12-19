@@ -1,0 +1,1404 @@
+{
+  "topic_id": 32,
+  "topic": "Riding a Bike",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 20,
+    "matching_rounds": 2,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 48,
+    "pass2_total_blanks": 93,
+    "pass3_total_blanks": 156,
+    "context_transfer_prompts": 24,
+    "error_correction_items": 10,
+    "reconstruction_items": 12,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "training wheels",
+          "meaning": "small extra side wheels that help beginners stay upright"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "take [the wheels] off",
+          "meaning": "remove an attached part from something"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "one at a time",
+          "meaning": "individually in sequence rather than all together"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "figure out [how to balance]",
+          "meaning": "discover or solve how to do something through effort"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "remember [it] pretty clearly",
+          "meaning": "keep a vivid and detailed memory of a past event"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "every single day",
+          "meaning": "daily without skipping a day"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a big part of [my] routine",
+          "meaning": "a regular, central habit in your daily schedule"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "get back into [it]",
+          "meaning": "resume a hobby or activity you stopped doing earlier"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "fair warning",
+          "meaning": "an honest heads-up about a likely downside or consequence"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "ridiculously sore",
+          "meaning": "extremely achy and stiff after physical effort"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "go through [it] before",
+          "meaning": "have already experienced a difficult situation in the past"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "push through",
+          "meaning": "keep going despite discomfort or difficulty"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "both for [A] and [B]",
+          "meaning": "giving two equally valid reasons for doing something"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "bike around [the whole city]",
+          "meaning": "cycle casually or freely across an area"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "the catch",
+          "meaning": "the hidden drawback or tricky downside of an idea"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "unbearably hot",
+          "meaning": "so intensely hot that it is hard to tolerate"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "structure",
+          "phrase": "never mind [cycling]",
+          "meaning": "used to stress that a second thing is even harder or worse"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "make sense in [a smaller city]",
+          "meaning": "be practical and logical in a given setting"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "go for [electric bikes]",
+          "meaning": "choose or prefer a specific option"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "on the move all day",
+          "meaning": "constantly traveling from place to place throughout the day"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "No adults ___ actually involved ___ ___ process.",
+          "cues": [],
+          "answers": [
+            "were",
+            "in",
+            "the"
+          ],
+          "full_sentence": "No adults were actually involved in the process.",
+          "note": "involved in + process"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "We started ___ little bikes ___ had training wheels, then took the wheels ___ one ___ ___ time ___ we got more confident.",
+          "cues": [],
+          "answers": [
+            "with",
+            "that",
+            "off",
+            "at",
+            "a",
+            "as"
+          ],
+          "full_sentence": "We started with little bikes that had training wheels, then took the wheels off one at a time as we got more confident.",
+          "note": "start with | take X off | one at a time | get more confident"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "Eventually, I just figured ___ ___ ___ balance ___ two wheels.",
+          "cues": [],
+          "answers": [
+            "out",
+            "how",
+            "to",
+            "on"
+          ],
+          "full_sentence": "Eventually, I just figured out how to balance on two wheels.",
+          "note": "figure out how to + V | balance on two wheels"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I cycled ___ school every single day ___ high school, so it used to be a big part ___ my routine, and I'd love to get ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "to",
+            "in",
+            "of",
+            "back",
+            "into"
+          ],
+          "full_sentence": "I cycled to school every single day in high school, so it used to be a big part of my routine, and I'd love to get back into it.",
+          "note": "used to be | a big part of | get back into + noun"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "___ ___ long break, they ___ ridiculously sore.",
+          "cues": [],
+          "answers": [
+            "After",
+            "a",
+            "get"
+          ],
+          "full_sentence": "After a long break, they get ridiculously sore.",
+          "note": "after a long break | get + adj."
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Still, I think it's worth pushing ___, ___ ___ the exercise ___ the convenience.",
+          "cues": [],
+          "answers": [
+            "through",
+            "both",
+            "for",
+            "and"
+          ],
+          "full_sentence": "Still, I think it's worth pushing through, both for the exercise and the convenience.",
+          "note": "worth + V-ing | push through | both for A and B"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "My hometown is small enough ___ I used ___ bike ___ the whole city ___ high school.",
+          "cues": [],
+          "answers": [
+            "that",
+            "to",
+            "around",
+            "in"
+          ],
+          "full_sentence": "My hometown is small enough that I used to bike around the whole city in high school.",
+          "note": "adj. + enough that | used to + V | bike around"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "Summers ___ unbearably hot, and ___ September ___ December we ___ heavy rain.",
+          "cues": [],
+          "answers": [
+            "are",
+            "from",
+            "to",
+            "get"
+          ],
+          "full_sentence": "Summers are unbearably hot, and from September to December we get heavy rain.",
+          "note": "from X to Y | heavy rain (uncountable)"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Even riding ___ motorbike ___ ___ miserable ___ that, never mind cycling.",
+          "cues": [],
+          "answers": [
+            "a",
+            "can",
+            "be",
+            "in"
+          ],
+          "full_sentence": "Even riding a motorbike can be miserable in that, never mind cycling.",
+          "note": "gerund subject 'riding' | never mind + V-ing"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "Most young people go ___ electric bikes ___ motorbikes ___ they're faster.",
+          "cues": [],
+          "answers": [
+            "for",
+            "or",
+            "because"
+          ],
+          "full_sentence": "Most young people go for electric bikes or motorbikes because they're faster.",
+          "note": "go for + noun | because + clause"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "Students are ___ ___ move ___ day, ___ a motorbike saves them time ___ energy.",
+          "cues": [],
+          "answers": [
+            "on",
+            "the",
+            "all",
+            "so",
+            "and"
+          ],
+          "full_sentence": "Students are on the move all day, so a motorbike saves them time and energy.",
+          "note": "on the move | save someone time and energy"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "Cycling is still ___ option, ___ course, but it's not ___ most young people choose.",
+          "cues": [],
+          "answers": [
+            "an",
+            "of",
+            "what"
+          ],
+          "full_sentence": "Cycling is still an option, of course, but it's not what most young people choose.",
+          "note": "still an option | of course | not what + clause"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "No ___ ___ ___ ___ ___ the ___.",
+          "cues": [
+            "grown-ups",
+            "aux.",
+            "in fact",
+            "included",
+            "prep.",
+            "series of steps"
+          ],
+          "answers": [
+            "adults",
+            "were",
+            "actually",
+            "involved",
+            "in",
+            "process"
+          ],
+          "full_sentence": "No adults were actually involved in the process."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "We started ___ little bikes ___ had ___ wheels, then ___ the wheels ___ ___ ___ a ___ as we ___ more ___.",
+          "cues": [
+            "prep.",
+            "rel. pronoun",
+            "practice noun",
+            "removed past",
+            "particle",
+            "single",
+            "prep.",
+            "instance",
+            "became past",
+            "self-assured"
+          ],
+          "answers": [
+            "with",
+            "that",
+            "training",
+            "took",
+            "off",
+            "one",
+            "at",
+            "time",
+            "got",
+            "confident"
+          ],
+          "full_sentence": "We started with little bikes that had training wheels, then took the wheels off one at a time as we got more confident."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "___, I just ___ ___ ___ ___ ___ ___ ___ wheels.",
+          "cues": [
+            "in the end",
+            "worked past",
+            "particle",
+            "manner adv.",
+            "infinitive",
+            "stay upright",
+            "prep.",
+            "a pair of"
+          ],
+          "answers": [
+            "Eventually",
+            "figured",
+            "out",
+            "how",
+            "to",
+            "balance",
+            "on",
+            "two"
+          ],
+          "full_sentence": "Eventually, I just figured out how to balance on two wheels."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I ___ ___ school ___ ___ day in high school, so it ___ to be a big part of my ___, and I'd ___ to ___ ___ ___ it.",
+          "cues": [
+            "pedaled past",
+            "prep.",
+            "each",
+            "individual",
+            "habitual past",
+            "daily habit",
+            "enjoy verb",
+            "return verb",
+            "particle",
+            "prep."
+          ],
+          "answers": [
+            "cycled",
+            "to",
+            "every",
+            "single",
+            "used",
+            "routine",
+            "love",
+            "get",
+            "back",
+            "into"
+          ],
+          "full_sentence": "I cycled to school every single day in high school, so it used to be a big part of my routine, and I'd love to get back into it."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "___ a ___ ___, they ___ ___ ___.",
+          "cues": [
+            "following",
+            "extended",
+            "pause/gap",
+            "become",
+            "absurdly",
+            "achy/stiff"
+          ],
+          "answers": [
+            "After",
+            "long",
+            "break",
+            "get",
+            "ridiculously",
+            "sore"
+          ],
+          "full_sentence": "After a long break, they get ridiculously sore."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Still, I think it's ___ ___ ___, ___ ___ the ___ and the ___.",
+          "cues": [
+            "deserving",
+            "powering (V-ing)",
+            "particle",
+            "pair det.",
+            "prep.",
+            "workout",
+            "ease/handiness"
+          ],
+          "answers": [
+            "worth",
+            "pushing",
+            "through",
+            "both",
+            "for",
+            "exercise",
+            "convenience"
+          ],
+          "full_sentence": "Still, I think it's worth pushing through, both for the exercise and the convenience."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "My hometown is ___ ___ ___ I ___ to ___ ___ the ___ city ___ high school.",
+          "cues": [
+            "compact",
+            "sufficiently",
+            "result conj.",
+            "habitual past",
+            "pedal verb",
+            "prep.",
+            "entire",
+            "prep."
+          ],
+          "answers": [
+            "small",
+            "enough",
+            "that",
+            "used",
+            "bike",
+            "around",
+            "whole",
+            "in"
+          ],
+          "full_sentence": "My hometown is small enough that I used to bike around the whole city in high school."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "Summers ___ ___ ___, and ___ September ___ December we ___ ___ ___.",
+          "cues": [
+            "aux.",
+            "painfully",
+            "scorching",
+            "prep.",
+            "prep.",
+            "receive",
+            "intense",
+            "downpours"
+          ],
+          "answers": [
+            "are",
+            "unbearably",
+            "hot",
+            "from",
+            "to",
+            "get",
+            "heavy",
+            "rain"
+          ],
+          "full_sentence": "Summers are unbearably hot, and from September to December we get heavy rain."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "___ ___ a motorbike ___ ___ ___ ___ that, ___ ___ cycling.",
+          "cues": [
+            "emphatic adv.",
+            "driving (V-ing)",
+            "modal",
+            "copula",
+            "awful",
+            "prep.",
+            "not to mention 1",
+            "not to mention 2"
+          ],
+          "answers": [
+            "Even",
+            "riding",
+            "can",
+            "be",
+            "miserable",
+            "in",
+            "never",
+            "mind"
+          ],
+          "full_sentence": "Even riding a motorbike can be miserable in that, never mind cycling."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ ___ people ___ ___ ___ bikes ___ motorbikes because they're ___.",
+          "cues": [
+            "majority",
+            "youthful",
+            "choose verb",
+            "prep.",
+            "battery-powered",
+            "conj.",
+            "quicker"
+          ],
+          "answers": [
+            "Most",
+            "young",
+            "go",
+            "for",
+            "electric",
+            "or",
+            "faster"
+          ],
+          "full_sentence": "Most young people go for electric bikes or motorbikes because they're faster."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "Students ___ ___ the ___ ___ day, so a motorbike ___ ___ ___ and ___.",
+          "cues": [
+            "aux.",
+            "prep.",
+            "go noun",
+            "entire",
+            "spares",
+            "pronoun",
+            "hours",
+            "stamina"
+          ],
+          "answers": [
+            "are",
+            "on",
+            "move",
+            "all",
+            "saves",
+            "them",
+            "time",
+            "energy"
+          ],
+          "full_sentence": "Students are on the move all day, so a motorbike saves them time and energy."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "Cycling is ___ ___ ___, ___ ___, but it's not ___ most young people ___.",
+          "cues": [
+            "yet",
+            "article",
+            "choice",
+            "prep.",
+            "certainly",
+            "rel. pronoun",
+            "pick"
+          ],
+          "answers": [
+            "still",
+            "an",
+            "option",
+            "of",
+            "course",
+            "what",
+            "choose"
+          ],
+          "full_sentence": "Cycling is still an option, of course, but it's not what most young people choose."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "No",
+            "adults",
+            "were",
+            "actually",
+            "involved",
+            "in",
+            "the",
+            "process"
+          ],
+          "full_sentence": "No adults were actually involved in the process."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "We ___ ___ ___ ___ ___ ___ ___ ___, then ___ the wheels ___ ___ ___ ___ ___ ___ we ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "started",
+            "with",
+            "little",
+            "bikes",
+            "that",
+            "had",
+            "training",
+            "wheels",
+            "took",
+            "off",
+            "one",
+            "at",
+            "a",
+            "time",
+            "as",
+            "got",
+            "more",
+            "confident"
+          ],
+          "full_sentence": "We started with little bikes that had training wheels, then took the wheels off one at a time as we got more confident."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___, I ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Eventually",
+            "just",
+            "figured",
+            "out",
+            "how",
+            "to",
+            "balance",
+            "on",
+            "two",
+            "wheels"
+          ],
+          "full_sentence": "Eventually, I just figured out how to balance on two wheels."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I ___ ___ school ___ ___ ___ ___ high school, ___ it ___ ___ ___ ___ ___ ___ ___ my ___, and I'd ___ ___ ___ ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "cycled",
+            "to",
+            "every",
+            "single",
+            "day",
+            "in",
+            "so",
+            "used",
+            "to",
+            "be",
+            "a",
+            "big",
+            "part",
+            "of",
+            "routine",
+            "love",
+            "to",
+            "get",
+            "back",
+            "into"
+          ],
+          "full_sentence": "I cycled to school every single day in high school, so it used to be a big part of my routine, and I'd love to get back into it."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ ___ ___ ___, ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "After",
+            "a",
+            "long",
+            "break",
+            "they",
+            "get",
+            "ridiculously",
+            "sore"
+          ],
+          "full_sentence": "After a long break, they get ridiculously sore."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___, I ___ it's ___ ___ ___, ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Still",
+            "think",
+            "worth",
+            "pushing",
+            "through",
+            "both",
+            "for",
+            "the",
+            "exercise",
+            "and",
+            "the",
+            "convenience"
+          ],
+          "full_sentence": "Still, I think it's worth pushing through, both for the exercise and the convenience."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "My ___ ___ ___ ___ ___ I ___ ___ ___ ___ ___ ___ ___ ___ ___ school.",
+          "cues": [],
+          "answers": [
+            "hometown",
+            "is",
+            "small",
+            "enough",
+            "that",
+            "used",
+            "to",
+            "bike",
+            "around",
+            "the",
+            "whole",
+            "city",
+            "in",
+            "high"
+          ],
+          "full_sentence": "My hometown is small enough that I used to bike around the whole city in high school."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "___ ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Summers",
+            "are",
+            "unbearably",
+            "hot",
+            "and",
+            "from",
+            "September",
+            "to",
+            "December",
+            "we",
+            "get",
+            "heavy",
+            "rain"
+          ],
+          "full_sentence": "Summers are unbearably hot, and from September to December we get heavy rain."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___, ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Even",
+            "riding",
+            "a",
+            "motorbike",
+            "can",
+            "be",
+            "miserable",
+            "in",
+            "that",
+            "never",
+            "mind",
+            "cycling"
+          ],
+          "full_sentence": "Even riding a motorbike can be miserable in that, never mind cycling."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Most",
+            "young",
+            "people",
+            "go",
+            "for",
+            "electric",
+            "bikes",
+            "or",
+            "motorbikes",
+            "because",
+            "they're",
+            "faster"
+          ],
+          "full_sentence": "Most young people go for electric bikes or motorbikes because they're faster."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "___ ___ ___ ___ ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Students",
+            "are",
+            "on",
+            "the",
+            "move",
+            "all",
+            "day",
+            "so",
+            "a",
+            "motorbike",
+            "saves",
+            "them",
+            "time",
+            "and",
+            "energy"
+          ],
+          "full_sentence": "Students are on the move all day, so a motorbike saves them time and energy."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "___ ___ ___ ___ ___, ___ ___, ___ it's ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Cycling",
+            "is",
+            "still",
+            "an",
+            "option",
+            "of",
+            "course",
+            "but",
+            "not",
+            "what",
+            "most",
+            "young",
+            "people",
+            "choose"
+          ],
+          "full_sentence": "Cycling is still an option, of course, but it's not what most young people choose."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "one at a time",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Tackling a to-do list",
+              "prompt": "Say you handle big projects step by step instead of multitasking.",
+              "answer": "I handle major tasks one at a time so I don't make careless mistakes."
+            },
+            {
+              "label": "B",
+              "context": "Learning new habits",
+              "prompt": "Say it is easier to add new routines slowly.",
+              "answer": "It's much easier to build new habits one at a time instead of changing everything overnight."
+            },
+            {
+              "label": "C",
+              "context": "Answering emails",
+              "prompt": "Say you go through inbox messages individually.",
+              "answer": "After a long weekend, I just reply to urgent messages one at a time."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "figure out how to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cooking a new dish",
+              "prompt": "Say it took a few tries to get the sauce right.",
+              "answer": "It took me three tries to figure out how to season the broth properly."
+            },
+            {
+              "label": "B",
+              "context": "Using a new app",
+              "prompt": "Say you learned keyboard shortcuts on your own.",
+              "answer": "I spent an afternoon clicking around to figure out how to organize my folders."
+            },
+            {
+              "label": "C",
+              "context": "Managing sleep",
+              "prompt": "Say you learned how to fall asleep earlier before workdays.",
+              "answer": "I finally figured out how to wind down before midnight without scrolling."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "a big part of my routine ... get back into it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Morning swimming",
+              "prompt": "Say swimming used to be central to your week and you want to resume it.",
+              "answer": "Swimming used to be a big part of my routine, and I'd love to get back into it."
+            },
+            {
+              "label": "B",
+              "context": "Reading before bed",
+              "prompt": "Say nightly reading was a habit you dropped and want back.",
+              "answer": "Reading novels before bed was a big part of my routine, so I'm trying to get back into it."
+            },
+            {
+              "label": "C",
+              "context": "Sketching",
+              "prompt": "Say drawing every weekend used to be normal for you.",
+              "answer": "Sketching at cafes used to be a big part of my routine, and I really want to get back into it."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "fair warning",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Spicy street food",
+              "prompt": "Say the chili sauce at your favorite spot is surprisingly hot.",
+              "answer": "Fair warning, though: the chili sauce at that stall is way hotter than it looks."
+            },
+            {
+              "label": "B",
+              "context": "Long TV series",
+              "prompt": "Say a show starts slowly before it gets exciting.",
+              "answer": "Fair warning: the first two episodes move pretty slowly, so stick with it."
+            },
+            {
+              "label": "C",
+              "context": "Hiking trails",
+              "prompt": "Say the last climb is steeper than people expect.",
+              "answer": "Fair warning: that final kilometer uphill is brutal if you're wearing regular sneakers."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "worth pushing through",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning a language",
+              "prompt": "Say the awkward beginner stage is uncomfortable but pays off.",
+              "answer": "The awkward speaking stage feels rough, but it's worth pushing through for real fluency."
+            },
+            {
+              "label": "B",
+              "context": "Cold morning runs",
+              "prompt": "Say the first five minutes of a run feel tough but the end feels great.",
+              "answer": "The first five minutes are tough, yet it's always worth pushing through."
+            },
+            {
+              "label": "C",
+              "context": "Hard textbook chapter",
+              "prompt": "Say a dense chapter is worth finishing for the big picture.",
+              "answer": "That chapter is dry at first, but it's worth pushing through so everything clicks later."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "the catch is [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cheap flights",
+              "prompt": "Say a budget ticket is affordable, with the downside being bad departure times.",
+              "answer": "The fare is super cheap; the catch is that the flight leaves at four in the morning."
+            },
+            {
+              "label": "B",
+              "context": "Remote jobs",
+              "prompt": "Say working from home saves commuting time but can feel isolating.",
+              "answer": "Remote work is flexible, and the catch is that you can end up feeling pretty isolated."
+            },
+            {
+              "label": "C",
+              "context": "A cozy cafe",
+              "prompt": "Say a cafe has great coffee but almost no outlets.",
+              "answer": "The coffee there is amazing, though the catch is there's hardly anywhere to plug in a laptop."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "even [V-ing] can be miserable in that, never mind [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Driving in heavy fog",
+              "prompt": "Say walking in a storm is hard enough, let alone biking.",
+              "answer": "Even walking across the street can be miserable in a downpour, never mind biking."
+            },
+            {
+              "label": "B",
+              "context": "Noisy cafes",
+              "prompt": "Say reading in a loud room is hard, let alone recording audio.",
+              "answer": "Even reading can be miserable in that noise, never mind recording a voice note."
+            },
+            {
+              "label": "C",
+              "context": "Winter wind",
+              "prompt": "Say waiting for a bus in freezing wind is tough, let alone running.",
+              "answer": "Even waiting at the bus stop can be miserable in that wind, never mind jogging."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "on the move all day, so [X] saves them time and energy",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Delivery riders",
+              "prompt": "Say couriers move nonstop so fuel-efficient bikes help them.",
+              "answer": "Couriers are on the move all day, so an electric scooter saves them time and energy."
+            },
+            {
+              "label": "B",
+              "context": "Hospital nurses",
+              "prompt": "Say nurses walk constantly so supportive shoes help.",
+              "answer": "Nurses are on the move all day, so comfortable running shoes save them a lot of energy."
+            },
+            {
+              "label": "C",
+              "context": "Tour guides",
+              "prompt": "Say guides travel across sites so a compact mic saves their voice.",
+              "answer": "Tour guides are on the move all day, so a wireless headset saves them time and energy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "No adults were actually involved on the process.",
+          "corrected": "No adults were actually involved in the process.",
+          "focus": "adjective preposition: 'involved in' (not 'involved on')"
+        },
+        {
+          "id": "e2",
+          "flawed": "We took the training wheels off one at the time as we got more confident.",
+          "corrected": "We took the training wheels off one at a time as we got more confident.",
+          "focus": "fixed idiom requires indefinite article: 'one at a time'"
+        },
+        {
+          "id": "e3",
+          "flawed": "Eventually, I just figured out how balancing on two wheels.",
+          "corrected": "Eventually, I just figured out how to balance on two wheels.",
+          "focus": "'how + to + base verb' (not 'how + V-ing')"
+        },
+        {
+          "id": "e4",
+          "flawed": "I cycled to school every day, so I'd love to get back into cycle.",
+          "corrected": "I cycled to school every day, so I'd love to get back into cycling.",
+          "focus": "preposition + gerund: 'get back into + V-ing' (not bare verb)"
+        },
+        {
+          "id": "e5",
+          "flawed": "I think it's worth to push through, both for the exercise and the convenience.",
+          "corrected": "I think it's worth pushing through, both for the exercise and the convenience.",
+          "focus": "adjective pattern: 'worth + V-ing' (not 'worth to + V')"
+        },
+        {
+          "id": "e6",
+          "flawed": "My hometown is enough small that I used to bike around the whole city.",
+          "corrected": "My hometown is small enough that I used to bike around the whole city.",
+          "focus": "word order: adjective comes BEFORE 'enough' ('small enough')"
+        },
+        {
+          "id": "e7",
+          "flawed": "From September to December we get heavy rain every single days.",
+          "corrected": "From September to December we get heavy rain every single day.",
+          "focus": "determiner agreement: 'every single + singular noun' (not plural 'days')"
+        },
+        {
+          "id": "e8",
+          "flawed": "Even ride a motorbike can be miserable in that weather, never mind cycling.",
+          "corrected": "Even riding a motorbike can be miserable in that weather, never mind cycling.",
+          "focus": "gerund subject required: 'riding' (not bare infinitive 'ride')"
+        },
+        {
+          "id": "e9",
+          "flawed": "Students are in the move all day, so a motorbike saves them time.",
+          "corrected": "Students are on the move all day, so a motorbike saves them time.",
+          "focus": "fixed idiom preposition: 'on the move' (not 'in the move')"
+        },
+        {
+          "id": "e10",
+          "flawed": "Cycling is still an option, but it's not that most young people choose.",
+          "corrected": "Cycling is still an option, but it's not what most young people choose.",
+          "focus": "nominal relative clause: 'not what' (= not the thing that)"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "No adults",
+            "actually involved",
+            "in the process"
+          ],
+          "answer": "No adults were actually involved in the process."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "little bikes",
+            "training wheels",
+            "took the wheels off",
+            "one at a time",
+            "as we got more confident"
+          ],
+          "answer": "We started with little bikes that had training wheels, then took the wheels off one at a time as we got more confident."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "Eventually",
+            "figured out",
+            "how to balance",
+            "on two wheels"
+          ],
+          "answer": "Eventually, I just figured out how to balance on two wheels."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "cycled to school",
+            "every single day",
+            "used to be a big part of my routine",
+            "love to get back into it"
+          ],
+          "answer": "I cycled to school every single day in high school, so it used to be a big part of my routine, and I'd love to get back into it."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "After a long break",
+            "get ridiculously sore"
+          ],
+          "answer": "After a long break, they get ridiculously sore."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "Still",
+            "worth pushing through",
+            "both for the exercise",
+            "and the convenience"
+          ],
+          "answer": "Still, I think it's worth pushing through, both for the exercise and the convenience."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "small enough that",
+            "used to bike around",
+            "the whole city",
+            "in high school"
+          ],
+          "answer": "My hometown is small enough that I used to bike around the whole city in high school."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "Summers are unbearably hot",
+            "from September to December",
+            "get heavy rain"
+          ],
+          "answer": "Summers are unbearably hot, and from September to December we get heavy rain."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "Even riding a motorbike",
+            "can be miserable in that",
+            "never mind cycling"
+          ],
+          "answer": "Even riding a motorbike can be miserable in that, never mind cycling."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "Most young people",
+            "go for electric bikes",
+            "because they're faster"
+          ],
+          "answer": "Most young people go for electric bikes or motorbikes because they're faster."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "Students",
+            "on the move all day",
+            "saves them time and energy"
+          ],
+          "answer": "Students are on the move all day, so a motorbike saves them time and energy."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "Cycling is still an option",
+            "of course",
+            "not what most young people choose"
+          ],
+          "answer": "Cycling is still an option, of course, but it's not what most young people choose."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Did you ride a bike when you were little?",
+          "target_phrases": [
+            "involved in the process",
+            "training wheels",
+            "took the wheels off",
+            "one at a time",
+            "figured out how to balance",
+            "remember it pretty clearly"
+          ],
+          "model_answer": "Yeah! I learned with my friends. No adults were actually involved in the process. We started with little bikes that had training wheels, then took the wheels off one at a time as we got more confident. Eventually, I just figured out how to balance on two wheels. It was a lot of fun, and I still remember it pretty clearly.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you think you'll cycle more in the future?",
+          "target_phrases": [
+            "every single day",
+            "a big part of my routine",
+            "get back into it",
+            "fair warning",
+            "ridiculously sore",
+            "been through it before",
+            "worth pushing through"
+          ],
+          "model_answer": "Definitely. I cycled to school every single day in high school, so it used to be a big part of my routine, and I'd love to get back into it. Fair warning to my legs, though. After a long break, they get ridiculously sore. I've been through it before, and it was not pleasant! Still, I think it's worth pushing through, both for the exercise and the convenience.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you think bicycles would do well in your city?",
+          "target_phrases": [
+            "bike around the whole city",
+            "the catch",
+            "unbearably hot",
+            "heavy rain",
+            "never mind cycling",
+            "make sense in a smaller city"
+          ],
+          "model_answer": "In my hometown, yes. In a huge city like Hanoi, probably not. My hometown is small enough that I used to bike around the whole city in high school. The weather is the catch, though. Summers are unbearably hot, and from September to December we get heavy rain. Even riding a motorbike can be miserable in that, never mind cycling. But overall, bicycles make sense in a smaller city like mine.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Are there many young people riding bicycles in Vietnam?",
+          "target_phrases": [
+            "go for electric bikes",
+            "on the move all day",
+            "saves them time and energy",
+            "still an option"
+          ],
+          "model_answer": "Not really. Most young people go for electric bikes or motorbikes because they're faster. Students are on the move all day, so a motorbike saves them time and energy. Cycling is still an option, of course, but it's not what most young people choose.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

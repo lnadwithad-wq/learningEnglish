@@ -1,0 +1,2093 @@
+{
+  "card_id": "sp2_card29_protect_environment_grandpa",
+  "card_number": 29,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "A person who helps protect the environment",
+  "subject": "Grandpa",
+  "cue_points": [
+    "Who this person is",
+    "How he/she helps protect the environment",
+    "What difficulties he/she faces or how others react",
+    "And explain how you feel about this person"
+  ],
+  "source_question_bank_id": "C077",
+  "word_count": 287,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 24,
+    "core_sentences": 15,
+    "gap_fill_items_total": 45,
+    "pass1_total_blanks": 55,
+    "pass2_total_blanks": 114,
+    "pass3_total_blanks": 217,
+    "reconstruction_items": 15,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 11
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Introducing Grandpa and His Generation",
+      "summary": "Explain who your grandpa was and why his generation was quietly sustainable.",
+      "sentence_ids": [
+        "c29_s1",
+        "c29_s2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase, collocation, or expression from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p1_m_1",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "pass away peacefully",
+              "meaning": "die calmly and without pain"
+            },
+            {
+              "id": "p1_m_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "surrounded by family",
+              "meaning": "with close relatives present around someone"
+            },
+            {
+              "id": "p1_m_3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "everyday habits",
+              "meaning": "regular actions done as part of daily life"
+            },
+            {
+              "id": "p1_m_4",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "give someone credit for",
+              "meaning": "acknowledge someone's good effort or achievement"
+            },
+            {
+              "id": "p1_m_5",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "throw around buzzwords",
+              "meaning": "casually repeat trendy or fashionable terms"
+            },
+            {
+              "id": "p1_m_6",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "carbon footprint",
+              "meaning": "total greenhouse gas emissions caused by a person or activity"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammar forms, prepositions, articles, or tense markers.",
+          "items": [
+            {
+              "id": "p1_g1_1",
+              "sentence_id": "c29_s1",
+              "prompt": "He actually ___ away peacefully earlier this summer, surrounded ___ family, so ___ found myself thinking ___ his everyday habits even more lately.",
+              "cues": [],
+              "answers": [
+                "passed",
+                "by",
+                "I've",
+                "about"
+              ],
+              "full_sentence": "He actually passed away peacefully earlier this summer, surrounded by family, so I've found myself thinking about his everyday habits even more lately."
+            },
+            {
+              "id": "p1_g1_2",
+              "sentence_id": "c29_s2",
+              "prompt": "Honestly, I feel ___ people from his generation ___ way more environmentally friendly ___ practice than we give them credit ___, even if they never threw around buzzwords like sustainability or carbon footprint.",
+              "cues": [],
+              "answers": [
+                "like",
+                "were",
+                "in",
+                "for"
+              ],
+              "full_sentence": "Honestly, I feel like people from his generation were way more environmentally friendly in practice than we give them credit for, even if they never threw around buzzwords like sustainability or carbon footprint."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations, key vocabulary, and grammar words.",
+          "items": [
+            {
+              "id": "p1_g2_1",
+              "sentence_id": "c29_s1",
+              "prompt": "He actually ___ ___ peacefully earlier this summer, ___ by ___, so I've ___ myself thinking about his ___ ___ even more lately.",
+              "cues": [
+                "verb: died, past tense",
+                "adv particle: gone",
+                "adj/participle: encircled",
+                "noun: relatives",
+                "verb: discovered, participle",
+                "adj: daily",
+                "plural noun: routines"
+              ],
+              "answers": [
+                "passed",
+                "away",
+                "surrounded",
+                "family",
+                "found",
+                "everyday",
+                "habits"
+              ],
+              "full_sentence": "He actually passed away peacefully earlier this summer, surrounded by family, so I've found myself thinking about his everyday habits even more lately."
+            },
+            {
+              "id": "p1_g2_2",
+              "sentence_id": "c29_s2",
+              "prompt": "Honestly, I feel like people from his ___ were ___ more ___ friendly in ___ than we give them ___ for, even if they never ___ around ___ like sustainability or ___ ___.",
+              "cues": [
+                "noun: age cohort",
+                "adv: much, informal",
+                "adv: eco-related",
+                "noun: real life",
+                "noun: recognition",
+                "verb: tossed, past",
+                "plural noun: trendy terms",
+                "noun: chemical element",
+                "noun: impact mark"
+              ],
+              "answers": [
+                "generation",
+                "way",
+                "environmentally",
+                "practice",
+                "credit",
+                "threw",
+                "buzzwords",
+                "carbon",
+                "footprint"
+              ],
+              "full_sentence": "Honestly, I feel like people from his generation were way more environmentally friendly in practice than we give them credit for, even if they never threw around buzzwords like sustainability or carbon footprint."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentences from memory with no hints provided for the missing words and phrases.",
+          "items": [
+            {
+              "id": "p1_g3_1",
+              "sentence_id": "c29_s1",
+              "prompt": "He ___ ___ ___ ___ ___ ___ ___, ___ ___ ___, so I've ___ ___ ___ ___ his ___ ___ even more lately.",
+              "cues": [],
+              "answers": [
+                "actually",
+                "passed",
+                "away",
+                "peacefully",
+                "earlier",
+                "this",
+                "summer",
+                "surrounded",
+                "by",
+                "family",
+                "found",
+                "myself",
+                "thinking",
+                "about",
+                "everyday",
+                "habits"
+              ],
+              "full_sentence": "He actually passed away peacefully earlier this summer, surrounded by family, so I've found myself thinking about his everyday habits even more lately."
+            },
+            {
+              "id": "p1_g3_2",
+              "sentence_id": "c29_s2",
+              "prompt": "___, I feel like ___ ___ ___ ___ were ___ ___ ___ ___ in ___ than we ___ ___ ___ ___, even if they never ___ ___ ___ like sustainability or ___ ___.",
+              "cues": [],
+              "answers": [
+                "Honestly",
+                "people",
+                "from",
+                "his",
+                "generation",
+                "way",
+                "more",
+                "environmentally",
+                "friendly",
+                "practice",
+                "give",
+                "them",
+                "credit",
+                "for",
+                "threw",
+                "around",
+                "buzzwords",
+                "carbon",
+                "footprint"
+              ],
+              "full_sentence": "Honestly, I feel like people from his generation were way more environmentally friendly in practice than we give them credit for, even if they never threw around buzzwords like sustainability or carbon footprint."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild each complete spoken sentence accurately using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "p1_rc_1",
+              "sentence_id": "c29_s1",
+              "cues": [
+                "actually / pass away / peacefully",
+                "earlier this summer / surrounded / family",
+                "find myself / think about / everyday habits / lately"
+              ],
+              "answer": "He actually passed away peacefully earlier this summer, surrounded by family, so I've found myself thinking about his everyday habits even more lately."
+            },
+            {
+              "id": "p1_rc_2",
+              "sentence_id": "c29_s2",
+              "cues": [
+                "honestly / feel like / people / generation",
+                "way more / environmentally friendly / in practice",
+                "give them credit for",
+                "even if / never throw around / buzzwords / sustainability / carbon footprint"
+              ],
+              "answer": "Honestly, I feel like people from his generation were way more environmentally friendly in practice than we give them credit for, even if they never threw around buzzwords like sustainability or carbon footprint."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "The Tree-Planting Project and Forest",
+      "summary": "Describe how he joined local tree-planting efforts and felt quiet pride seeing the forest today.",
+      "sentence_ids": [
+        "c29_s3",
+        "c29_s4",
+        "c29_s5",
+        "c29_s6"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase, collocation, or expression from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p2_m_1",
+              "round": 1,
+              "type": "phrase",
+              "phrase": "take part in",
+              "meaning": "join or participate in an organized activity"
+            },
+            {
+              "id": "p2_m_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "tree-planting efforts",
+              "meaning": "organized actions to put new trees in the ground"
+            },
+            {
+              "id": "p2_m_3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "community project",
+              "meaning": "a local initiative carried out by neighborhood residents"
+            },
+            {
+              "id": "p2_m_4",
+              "round": 2,
+              "type": "verb_phrase",
+              "phrase": "still standing today",
+              "meaning": "remaining intact and existing in the present"
+            },
+            {
+              "id": "p2_m_5",
+              "round": 2,
+              "type": "verb",
+              "phrase": "brag",
+              "meaning": "talk boastfully or proudly about one's own achievements"
+            },
+            {
+              "id": "p2_m_6",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "quiet pride",
+              "meaning": "calm, understated satisfaction without showing off"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammar forms, prepositions, articles, or tense markers.",
+          "items": [
+            {
+              "id": "p2_g1_1",
+              "sentence_id": "c29_s3",
+              "prompt": "Back when he ___ younger, he ___ part ___ local tree-planting efforts ___ our area.",
+              "cues": [],
+              "answers": [
+                "was",
+                "took",
+                "in",
+                "in"
+              ],
+              "full_sentence": "Back when he was younger, he took part in local tree-planting efforts in our area."
+            },
+            {
+              "id": "p2_g1_2",
+              "sentence_id": "c29_s4",
+              "prompt": "What started ___ a small community project eventually grew ___ ___ actual forest ___ still standing today.",
+              "cues": [],
+              "answers": [
+                "as",
+                "into",
+                "an",
+                "that's"
+              ],
+              "full_sentence": "What started as a small community project eventually grew into an actual forest that's still standing today."
+            },
+            {
+              "id": "p2_g1_3",
+              "sentence_id": "c29_s5",
+              "prompt": "Whenever we ___ past it, ___ point ___ the window ___ say something like, \"Those were my trees.\"",
+              "cues": [],
+              "answers": [
+                "drove",
+                "he'd",
+                "out",
+                "and"
+              ],
+              "full_sentence": "Whenever we drove past it, he'd point out the window and say something like, \"Those were my trees.\""
+            },
+            {
+              "id": "p2_g1_4",
+              "sentence_id": "c29_s6",
+              "prompt": "He never ___ it ___ brag. It ___ just quiet pride.",
+              "cues": [],
+              "answers": [
+                "said",
+                "to",
+                "was"
+              ],
+              "full_sentence": "He never said it to brag. It was just quiet pride."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations, key vocabulary, and grammar words.",
+          "items": [
+            {
+              "id": "p2_g2_1",
+              "sentence_id": "c29_s3",
+              "prompt": "___ when he was ___, he ___ ___ in ___ ___ ___ in our area.",
+              "cues": [
+                "adv: earlier in time",
+                "adj: less old",
+                "verb: past of take",
+                "noun: role or share",
+                "adj: nearby",
+                "hyphenated adj: reforestation",
+                "plural noun: initiatives"
+              ],
+              "answers": [
+                "Back",
+                "younger",
+                "took",
+                "part",
+                "local",
+                "tree-planting",
+                "efforts"
+              ],
+              "full_sentence": "Back when he was younger, he took part in local tree-planting efforts in our area."
+            },
+            {
+              "id": "p2_g2_2",
+              "sentence_id": "c29_s4",
+              "prompt": "What ___ as a small ___ ___ eventually ___ into an ___ ___ that's ___ ___ today.",
+              "cues": [
+                "verb: began, past",
+                "noun: neighborhood group",
+                "noun: planned task",
+                "verb: expanded, past",
+                "adj: real",
+                "noun: dense woods",
+                "adv: continuing",
+                "verb-ing: upright"
+              ],
+              "answers": [
+                "started",
+                "community",
+                "project",
+                "grew",
+                "actual",
+                "forest",
+                "still",
+                "standing"
+              ],
+              "full_sentence": "What started as a small community project eventually grew into an actual forest that's still standing today."
+            },
+            {
+              "id": "p2_g2_3",
+              "sentence_id": "c29_s5",
+              "prompt": "___ we ___ ___ it, he'd ___ ___ the ___ and say ___ like, \"___ were my ___.\"",
+              "cues": [
+                "conj: every time",
+                "verb: operated a car, past",
+                "prep: beyond",
+                "verb: indicate with a finger",
+                "adv: toward outside",
+                "noun: glass opening",
+                "pron: unspecified phrase",
+                "demonstrative: plural far",
+                "plural noun: woody plants"
+              ],
+              "answers": [
+                "Whenever",
+                "drove",
+                "past",
+                "point",
+                "out",
+                "window",
+                "something",
+                "Those",
+                "trees"
+              ],
+              "full_sentence": "Whenever we drove past it, he'd point out the window and say something like, \"Those were my trees.\""
+            },
+            {
+              "id": "p2_g2_4",
+              "sentence_id": "c29_s6",
+              "prompt": "He ___ ___ it to ___. It was ___ ___ ___.",
+              "cues": [
+                "adv: at no time",
+                "verb: spoke, past",
+                "verb: boast",
+                "adv: simply",
+                "adj: understated",
+                "noun: self-satisfaction"
+              ],
+              "answers": [
+                "never",
+                "said",
+                "brag",
+                "just",
+                "quiet",
+                "pride"
+              ],
+              "full_sentence": "He never said it to brag. It was just quiet pride."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentences from memory with no hints provided for the missing words and phrases.",
+          "items": [
+            {
+              "id": "p2_g3_1",
+              "sentence_id": "c29_s3",
+              "prompt": "___ ___ he ___ ___, he ___ ___ ___ ___ ___ ___ ___ ___ area.",
+              "cues": [],
+              "answers": [
+                "Back",
+                "when",
+                "was",
+                "younger",
+                "took",
+                "part",
+                "in",
+                "local",
+                "tree-planting",
+                "efforts",
+                "in",
+                "our"
+              ],
+              "full_sentence": "Back when he was younger, he took part in local tree-planting efforts in our area."
+            },
+            {
+              "id": "p2_g3_2",
+              "sentence_id": "c29_s4",
+              "prompt": "___ ___ ___ a ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ today.",
+              "cues": [],
+              "answers": [
+                "What",
+                "started",
+                "as",
+                "small",
+                "community",
+                "project",
+                "eventually",
+                "grew",
+                "into",
+                "an",
+                "actual",
+                "forest",
+                "that's",
+                "still",
+                "standing"
+              ],
+              "full_sentence": "What started as a small community project eventually grew into an actual forest that's still standing today."
+            },
+            {
+              "id": "p2_g3_3",
+              "sentence_id": "c29_s5",
+              "prompt": "___ we ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___ ___, \"___ ___ ___ ___.\"",
+              "cues": [],
+              "answers": [
+                "Whenever",
+                "drove",
+                "past",
+                "it",
+                "he'd",
+                "point",
+                "out",
+                "the",
+                "window",
+                "and",
+                "say",
+                "something",
+                "like",
+                "Those",
+                "were",
+                "my",
+                "trees"
+              ],
+              "full_sentence": "Whenever we drove past it, he'd point out the window and say something like, \"Those were my trees.\""
+            },
+            {
+              "id": "p2_g3_4",
+              "sentence_id": "c29_s6",
+              "prompt": "He ___ ___ ___ ___ ___. ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "never",
+                "said",
+                "it",
+                "to",
+                "brag",
+                "It",
+                "was",
+                "just",
+                "quiet",
+                "pride"
+              ],
+              "full_sentence": "He never said it to brag. It was just quiet pride."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild each complete spoken sentence accurately using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "p2_rc_1",
+              "sentence_id": "c29_s3",
+              "cues": [
+                "back when / younger",
+                "take part in / local",
+                "tree-planting efforts / area"
+              ],
+              "answer": "Back when he was younger, he took part in local tree-planting efforts in our area."
+            },
+            {
+              "id": "p2_rc_2",
+              "sentence_id": "c29_s4",
+              "cues": [
+                "what started as / small community project",
+                "eventually grew into / actual forest",
+                "still standing today"
+              ],
+              "answer": "What started as a small community project eventually grew into an actual forest that's still standing today."
+            },
+            {
+              "id": "p2_rc_3",
+              "sentence_id": "c29_s5",
+              "cues": [
+                "whenever / drive past it",
+                "he'd / point out / window",
+                "say something like / those were my trees"
+              ],
+              "answer": "Whenever we drove past it, he'd point out the window and say something like, \"Those were my trees.\""
+            },
+            {
+              "id": "p2_rc_4",
+              "sentence_id": "c29_s6",
+              "cues": [
+                "never / say it / to brag",
+                "just / quiet pride"
+              ],
+              "answer": "He never said it to brag. It was just quiet pride."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Daily Habits and Practical Respect",
+      "summary": "Detail how he repaired, reused, and grew vegetables instead of wasting things.",
+      "sentence_ids": [
+        "c29_s7",
+        "c29_s8",
+        "c29_s9"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase, collocation, or expression from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p3_m_1",
+              "round": 1,
+              "type": "phrase",
+              "phrase": "tell the exact same story",
+              "meaning": "show the identical pattern or message"
+            },
+            {
+              "id": "p3_m_2",
+              "round": 1,
+              "type": "adverb_phrase",
+              "phrase": "practically nothing",
+              "meaning": "almost zero; virtually nothing at all"
+            },
+            {
+              "id": "p3_m_3",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "toss something out",
+              "meaning": "throw something away casually"
+            },
+            {
+              "id": "p3_m_4",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "wear down",
+              "meaning": "gradually deteriorate through repeated use"
+            },
+            {
+              "id": "p3_m_5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "modern conveniences",
+              "meaning": "contemporary appliances and tools that make life easier"
+            },
+            {
+              "id": "p3_m_6",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "practical respect for resources",
+              "meaning": "down-to-earth care to avoid wasting materials"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammar forms, prepositions, articles, or tense markers.",
+          "items": [
+            {
+              "id": "p3_g1_1",
+              "sentence_id": "c29_s7",
+              "prompt": "His daily habits ___ ___ exact same story. He ___ practically nothing.",
+              "cues": [],
+              "answers": [
+                "told",
+                "the",
+                "wasted"
+              ],
+              "full_sentence": "His daily habits told the exact same story. He wasted practically nothing."
+            },
+            {
+              "id": "p3_g1_2",
+              "sentence_id": "c29_s8",
+              "prompt": "Instead ___ tossing things out the second they ___ down, he fixed them, reused whatever still had life ___ it, and ___ his own vegetables in the backyard.",
+              "cues": [],
+              "answers": [
+                "of",
+                "wore",
+                "in",
+                "grew"
+              ],
+              "full_sentence": "Instead of tossing things out the second they wore down, he fixed them, reused whatever still had life in it, and grew his own vegetables in the backyard."
+            },
+            {
+              "id": "p3_g1_3",
+              "sentence_id": "c29_s9",
+              "prompt": "I'm not saying we ___ all give ___ modern conveniences, ___ course, but he had this grounded, practical respect ___ resources that a lot of us have lost.",
+              "cues": [],
+              "answers": [
+                "should",
+                "up",
+                "of",
+                "for"
+              ],
+              "full_sentence": "I'm not saying we should all give up modern conveniences, of course, but he had this grounded, practical respect for resources that a lot of us have lost."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations, key vocabulary, and grammar words.",
+          "items": [
+            {
+              "id": "p3_g2_1",
+              "sentence_id": "c29_s7",
+              "prompt": "His ___ ___ told the ___ ___ ___. He ___ ___ nothing.",
+              "cues": [
+                "adj: everyday",
+                "plural noun: routines",
+                "adj: precise",
+                "adj: identical",
+                "noun: account",
+                "verb: squandered, past",
+                "adv: almost"
+              ],
+              "answers": [
+                "daily",
+                "habits",
+                "exact",
+                "same",
+                "story",
+                "wasted",
+                "practically"
+              ],
+              "full_sentence": "His daily habits told the exact same story. He wasted practically nothing."
+            },
+            {
+              "id": "p3_g2_2",
+              "sentence_id": "c29_s8",
+              "prompt": "Instead of ___ things ___ the ___ they ___ down, he ___ them, ___ whatever still had ___ in it, and grew his own ___ in the ___.",
+              "cues": [
+                "verb-ing: throwing",
+                "adv particle: away",
+                "noun: instant",
+                "verb: deteriorated, past",
+                "verb: repaired, past",
+                "verb: used again, past",
+                "noun: usability",
+                "plural noun: produce",
+                "noun: rear garden"
+              ],
+              "answers": [
+                "tossing",
+                "out",
+                "second",
+                "wore",
+                "fixed",
+                "reused",
+                "life",
+                "vegetables",
+                "backyard"
+              ],
+              "full_sentence": "Instead of tossing things out the second they wore down, he fixed them, reused whatever still had life in it, and grew his own vegetables in the backyard."
+            },
+            {
+              "id": "p3_g2_3",
+              "sentence_id": "c29_s9",
+              "prompt": "I'm not saying we should all ___ ___ ___ ___, of course, but he had this ___, ___ ___ for ___ that a lot of us have ___.",
+              "cues": [
+                "verb: surrender",
+                "adv particle: abandon",
+                "adj: contemporary",
+                "plural noun: comforts",
+                "adj: sensible",
+                "adj: realistic",
+                "noun: regard",
+                "plural noun: materials",
+                "verb: misplaced, participle"
+              ],
+              "answers": [
+                "give",
+                "up",
+                "modern",
+                "conveniences",
+                "grounded",
+                "practical",
+                "respect",
+                "resources",
+                "lost"
+              ],
+              "full_sentence": "I'm not saying we should all give up modern conveniences, of course, but he had this grounded, practical respect for resources that a lot of us have lost."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentences from memory with no hints provided for the missing words and phrases.",
+          "items": [
+            {
+              "id": "p3_g3_1",
+              "sentence_id": "c29_s7",
+              "prompt": "His ___ ___ ___ ___ ___ ___ ___. He ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "daily",
+                "habits",
+                "told",
+                "the",
+                "exact",
+                "same",
+                "story",
+                "wasted",
+                "practically",
+                "nothing"
+              ],
+              "full_sentence": "His daily habits told the exact same story. He wasted practically nothing."
+            },
+            {
+              "id": "p3_g3_2",
+              "sentence_id": "c29_s8",
+              "prompt": "___ ___ ___ ___ ___ the ___ they ___ ___, he ___ ___, ___ ___ ___ ___ ___ in it, and ___ ___ ___ ___ in the ___.",
+              "cues": [],
+              "answers": [
+                "Instead",
+                "of",
+                "tossing",
+                "things",
+                "out",
+                "second",
+                "wore",
+                "down",
+                "fixed",
+                "them",
+                "reused",
+                "whatever",
+                "still",
+                "had",
+                "life",
+                "grew",
+                "his",
+                "own",
+                "vegetables",
+                "backyard"
+              ],
+              "full_sentence": "Instead of tossing things out the second they wore down, he fixed them, reused whatever still had life in it, and grew his own vegetables in the backyard."
+            },
+            {
+              "id": "p3_g3_3",
+              "sentence_id": "c29_s9",
+              "prompt": "I'm ___ ___ we ___ all ___ ___ ___ ___, ___ ___, but he ___ ___ ___, ___ ___ ___ ___ that a ___ ___ ___ have ___.",
+              "cues": [],
+              "answers": [
+                "not",
+                "saying",
+                "should",
+                "give",
+                "up",
+                "modern",
+                "conveniences",
+                "of",
+                "course",
+                "had",
+                "this",
+                "grounded",
+                "practical",
+                "respect",
+                "for",
+                "resources",
+                "lot",
+                "of",
+                "us",
+                "lost"
+              ],
+              "full_sentence": "I'm not saying we should all give up modern conveniences, of course, but he had this grounded, practical respect for resources that a lot of us have lost."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild each complete spoken sentence accurately using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "p3_rc_1",
+              "sentence_id": "c29_s7",
+              "cues": [
+                "daily habits / tell the exact same story",
+                "waste / practically nothing"
+              ],
+              "answer": "His daily habits told the exact same story. He wasted practically nothing."
+            },
+            {
+              "id": "p3_rc_2",
+              "sentence_id": "c29_s8",
+              "cues": [
+                "instead of / toss out / the second / wear down",
+                "fix / reuse / still had life in it",
+                "grow own vegetables / backyard"
+              ],
+              "answer": "Instead of tossing things out the second they wore down, he fixed them, reused whatever still had life in it, and grew his own vegetables in the backyard."
+            },
+            {
+              "id": "p3_rc_3",
+              "sentence_id": "c29_s9",
+              "cues": [
+                "not saying / give up / modern conveniences",
+                "grounded / practical respect / resources",
+                "a lot of us / have lost"
+              ],
+              "answer": "I'm not saying we should all give up modern conveniences, of course, but he had this grounded, practical respect for resources that a lot of us have lost."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Personal Reflection and Lasting Proof",
+      "summary": "Contrast modern habits with his simple lifestyle and summarize why you admire him.",
+      "sentence_ids": [
+        "c29_s10",
+        "c29_s11",
+        "c29_s12",
+        "c29_s13",
+        "c29_s14",
+        "c29_s15"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase, collocation, or expression from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "p4_m_1",
+              "round": 1,
+              "type": "phrase",
+              "phrase": "do my part",
+              "meaning": "contribute my share of effort toward a goal"
+            },
+            {
+              "id": "p4_m_2",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "cut down on",
+              "meaning": "reduce the amount or frequency of something"
+            },
+            {
+              "id": "p4_m_3",
+              "round": 1,
+              "type": "phrase",
+              "phrase": "nowhere near as consistent",
+              "meaning": "far less steady or reliable in comparison"
+            },
+            {
+              "id": "p4_m_4",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "common sense",
+              "meaning": "sound practical judgment based on experience"
+            },
+            {
+              "id": "p4_m_5",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "hit the headlines",
+              "meaning": "become major news reported everywhere"
+            },
+            {
+              "id": "p4_m_6",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "look after",
+              "meaning": "take care of and maintain something properly"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence using the correct grammar forms, prepositions, articles, or tense markers.",
+          "items": [
+            {
+              "id": "p4_g1_1",
+              "sentence_id": "c29_s10",
+              "prompt": "I try to ___ my part too, like cutting down ___ plastic when I can, ___ I'll admit I'm nowhere near ___ consistent.",
+              "cues": [],
+              "answers": [
+                "do",
+                "on",
+                "though",
+                "as"
+              ],
+              "full_sentence": "I try to do my part too, like cutting down on plastic when I can, though I'll admit I'm nowhere near as consistent."
+            },
+            {
+              "id": "p4_g1_2",
+              "sentence_id": "c29_s11",
+              "prompt": "___ difference is my grandpa never ___ it ___ some trendy eco-friendly project.",
+              "cues": [],
+              "answers": [
+                "The",
+                "treated",
+                "like"
+              ],
+              "full_sentence": "The difference is my grandpa never treated it like some trendy eco-friendly project."
+            },
+            {
+              "id": "p4_g1_3",
+              "sentence_id": "c29_s12",
+              "prompt": "He simply ___ what he ___, looked ___ his land, and hated waste.",
+              "cues": [],
+              "answers": [
+                "used",
+                "had",
+                "after"
+              ],
+              "full_sentence": "He simply used what he had, looked after his land, and hated waste."
+            },
+            {
+              "id": "p4_g1_4",
+              "sentence_id": "c29_s13",
+              "prompt": "His habits came ___ ___ necessity and common sense long ___ climate change ___ the headlines.",
+              "cues": [],
+              "answers": [
+                "out",
+                "of",
+                "before",
+                "hit"
+              ],
+              "full_sentence": "His habits came out of necessity and common sense long before climate change hit the headlines."
+            },
+            {
+              "id": "p4_g1_5",
+              "sentence_id": "c29_s14",
+              "prompt": "I really ___ that ___ him. He never gave speeches ___ saving ___ planet.",
+              "cues": [],
+              "answers": [
+                "admired",
+                "about",
+                "about",
+                "the"
+              ],
+              "full_sentence": "I really admired that about him. He never gave speeches about saving the planet."
+            },
+            {
+              "id": "p4_g1_6",
+              "sentence_id": "c29_s15",
+              "prompt": "He just ___ simply, and ___ proof ___ still standing decades later.",
+              "cues": [],
+              "answers": [
+                "lived",
+                "the",
+                "is"
+              ],
+              "full_sentence": "He just lived simply, and the proof is still standing decades later."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the meaning and grammar cues to fill in the missing collocations, key vocabulary, and grammar words.",
+          "items": [
+            {
+              "id": "p4_g2_1",
+              "sentence_id": "c29_s10",
+              "prompt": "I try to do my ___ too, like ___ ___ ___ ___ when I can, though I'll ___ I'm ___ ___ as ___.",
+              "cues": [
+                "noun: share",
+                "verb-ing: reducing",
+                "adv: lower",
+                "prep: concerning",
+                "noun: synthetic material",
+                "verb: confess",
+                "adv: far from",
+                "adv: close",
+                "adj: steady"
+              ],
+              "answers": [
+                "part",
+                "cutting",
+                "down",
+                "on",
+                "plastic",
+                "admit",
+                "nowhere",
+                "near",
+                "consistent"
+              ],
+              "full_sentence": "I try to do my part too, like cutting down on plastic when I can, though I'll admit I'm nowhere near as consistent."
+            },
+            {
+              "id": "p4_g2_2",
+              "sentence_id": "c29_s11",
+              "prompt": "The ___ is my grandpa ___ ___ it like some ___ ___ ___.",
+              "cues": [
+                "noun: contrast",
+                "adv: not once",
+                "verb: handled, past",
+                "adj: fashionable",
+                "hyphenated adj: green",
+                "noun: activity"
+              ],
+              "answers": [
+                "difference",
+                "never",
+                "treated",
+                "trendy",
+                "eco-friendly",
+                "project"
+              ],
+              "full_sentence": "The difference is my grandpa never treated it like some trendy eco-friendly project."
+            },
+            {
+              "id": "p4_g2_3",
+              "sentence_id": "c29_s12",
+              "prompt": "He ___ ___ what he had, ___ ___ his ___, and ___ ___.",
+              "cues": [
+                "adv: just",
+                "verb: employed, past",
+                "verb: cared, past",
+                "prep: following/tending",
+                "noun: property/soil",
+                "verb: disliked strongly",
+                "noun: squandering"
+              ],
+              "answers": [
+                "simply",
+                "used",
+                "looked",
+                "after",
+                "land",
+                "hated",
+                "waste"
+              ],
+              "full_sentence": "He simply used what he had, looked after his land, and hated waste."
+            },
+            {
+              "id": "p4_g2_4",
+              "sentence_id": "c29_s13",
+              "prompt": "His habits ___ out of ___ and ___ ___ long before ___ ___ ___ the ___.",
+              "cues": [
+                "verb: arose, past",
+                "noun: need",
+                "adj: ordinary",
+                "noun: judgment",
+                "noun: long-term weather",
+                "noun: shift",
+                "verb: reached, past",
+                "plural noun: news titles"
+              ],
+              "answers": [
+                "came",
+                "necessity",
+                "common",
+                "sense",
+                "climate",
+                "change",
+                "hit",
+                "headlines"
+              ],
+              "full_sentence": "His habits came out of necessity and common sense long before climate change hit the headlines."
+            },
+            {
+              "id": "p4_g2_5",
+              "sentence_id": "c29_s14",
+              "prompt": "I really ___ that about him. He ___ ___ ___ about ___ the ___.",
+              "cues": [
+                "verb: respected, past",
+                "adv: not once",
+                "verb: delivered, past",
+                "plural noun: talks",
+                "verb-ing: rescuing",
+                "noun: Earth"
+              ],
+              "answers": [
+                "admired",
+                "never",
+                "gave",
+                "speeches",
+                "saving",
+                "planet"
+              ],
+              "full_sentence": "I really admired that about him. He never gave speeches about saving the planet."
+            },
+            {
+              "id": "p4_g2_6",
+              "sentence_id": "c29_s15",
+              "prompt": "He just ___ ___, and the ___ is ___ ___ ___ ___.",
+              "cues": [
+                "verb: existed, past",
+                "adv: modestly",
+                "noun: evidence",
+                "adv: yet",
+                "verb-ing: upright",
+                "plural noun: ten-year spans",
+                "adv: afterward"
+              ],
+              "answers": [
+                "lived",
+                "simply",
+                "proof",
+                "still",
+                "standing",
+                "decades",
+                "later"
+              ],
+              "full_sentence": "He just lived simply, and the proof is still standing decades later."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall the full sentences from memory with no hints provided for the missing words and phrases.",
+          "items": [
+            {
+              "id": "p4_g3_1",
+              "sentence_id": "c29_s10",
+              "prompt": "I ___ ___ ___ ___ ___ too, like ___ ___ ___ ___ when I ___, ___ ___ ___ I'm ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "try",
+                "to",
+                "do",
+                "my",
+                "part",
+                "cutting",
+                "down",
+                "on",
+                "plastic",
+                "can",
+                "though",
+                "I'll",
+                "admit",
+                "nowhere",
+                "near",
+                "as",
+                "consistent"
+              ],
+              "full_sentence": "I try to do my part too, like cutting down on plastic when I can, though I'll admit I'm nowhere near as consistent."
+            },
+            {
+              "id": "p4_g3_2",
+              "sentence_id": "c29_s11",
+              "prompt": "___ ___ ___ my ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "The",
+                "difference",
+                "is",
+                "grandpa",
+                "never",
+                "treated",
+                "it",
+                "like",
+                "some",
+                "trendy",
+                "eco-friendly",
+                "project"
+              ],
+              "full_sentence": "The difference is my grandpa never treated it like some trendy eco-friendly project."
+            },
+            {
+              "id": "p4_g3_3",
+              "sentence_id": "c29_s12",
+              "prompt": "He ___ ___ ___ ___ ___, ___ ___ ___ ___, and ___ ___.",
+              "cues": [],
+              "answers": [
+                "simply",
+                "used",
+                "what",
+                "he",
+                "had",
+                "looked",
+                "after",
+                "his",
+                "land",
+                "hated",
+                "waste"
+              ],
+              "full_sentence": "He simply used what he had, looked after his land, and hated waste."
+            },
+            {
+              "id": "p4_g3_4",
+              "sentence_id": "c29_s13",
+              "prompt": "His ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "habits",
+                "came",
+                "out",
+                "of",
+                "necessity",
+                "and",
+                "common",
+                "sense",
+                "long",
+                "before",
+                "climate",
+                "change",
+                "hit",
+                "the",
+                "headlines"
+              ],
+              "full_sentence": "His habits came out of necessity and common sense long before climate change hit the headlines."
+            },
+            {
+              "id": "p4_g3_5",
+              "sentence_id": "c29_s14",
+              "prompt": "I ___ ___ ___ ___ ___. He ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "really",
+                "admired",
+                "that",
+                "about",
+                "him",
+                "never",
+                "gave",
+                "speeches",
+                "about",
+                "saving",
+                "the",
+                "planet"
+              ],
+              "full_sentence": "I really admired that about him. He never gave speeches about saving the planet."
+            },
+            {
+              "id": "p4_g3_6",
+              "sentence_id": "c29_s15",
+              "prompt": "He ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "just",
+                "lived",
+                "simply",
+                "and",
+                "the",
+                "proof",
+                "is",
+                "still",
+                "standing",
+                "decades",
+                "later"
+              ],
+              "full_sentence": "He just lived simply, and the proof is still standing decades later."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild each complete spoken sentence accurately using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "p4_rc_1",
+              "sentence_id": "c29_s10",
+              "cues": [
+                "try to / do my part",
+                "cut down on / plastic / when I can",
+                "though / admit / nowhere near as consistent"
+              ],
+              "answer": "I try to do my part too, like cutting down on plastic when I can, though I'll admit I'm nowhere near as consistent."
+            },
+            {
+              "id": "p4_rc_2",
+              "sentence_id": "c29_s11",
+              "cues": [
+                "the difference is / grandpa",
+                "never treated it like",
+                "trendy / eco-friendly project"
+              ],
+              "answer": "The difference is my grandpa never treated it like some trendy eco-friendly project."
+            },
+            {
+              "id": "p4_rc_3",
+              "sentence_id": "c29_s12",
+              "cues": [
+                "simply used / what he had",
+                "looked after / his land",
+                "hated waste"
+              ],
+              "answer": "He simply used what he had, looked after his land, and hated waste."
+            },
+            {
+              "id": "p4_rc_4",
+              "sentence_id": "c29_s13",
+              "cues": [
+                "habits / came out of / necessity / common sense",
+                "long before / climate change",
+                "hit the headlines"
+              ],
+              "answer": "His habits came out of necessity and common sense long before climate change hit the headlines."
+            },
+            {
+              "id": "p4_rc_5",
+              "sentence_id": "c29_s14",
+              "cues": [
+                "really admired / that about him",
+                "never gave speeches",
+                "saving the planet"
+              ],
+              "answer": "I really admired that about him. He never gave speeches about saving the planet."
+            },
+            {
+              "id": "p4_rc_6",
+              "sentence_id": "c29_s15",
+              "cues": [
+                "just lived simply",
+                "the proof / still standing",
+                "decades later"
+              ],
+              "answer": "He just lived simply, and the proof is still standing decades later."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the grammar, preposition, word-form, or article error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "part_1",
+          "flawed": "He passed away peaceful earlier this summer, surrounding by family.",
+          "corrected": "He passed away peacefully earlier this summer, surrounded by family.",
+          "focus": "adverb form (peacefully) and passive participle (surrounded)"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "part_1",
+          "flawed": "I've found myself think about his everyday habits even more lately.",
+          "corrected": "I've found myself thinking about his everyday habits even more lately.",
+          "focus": "find oneself + -ing gerund"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "part_1",
+          "flawed": "People from his generation were way more environmental friendly in practice.",
+          "corrected": "People from his generation were way more environmentally friendly in practice.",
+          "focus": "adverb modifying adjective (environmentally friendly)"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "part_1",
+          "flawed": "We do not give them credit about what they actually accomplished.",
+          "corrected": "We do not give them credit for what they actually accomplished.",
+          "focus": "fixed preposition (give credit for)"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "part_2",
+          "flawed": "Back when he was younger, he took part on local tree-planting efforts.",
+          "corrected": "Back when he was younger, he took part in local tree-planting efforts.",
+          "focus": "fixed preposition (take part in)"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "part_2",
+          "flawed": "A small community project eventually grew in an actual forest.",
+          "corrected": "A small community project eventually grew into an actual forest.",
+          "focus": "phrasal verb for transformation (grow into)"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "part_2",
+          "flawed": "Whenever we drive past it, he would pointed out the window.",
+          "corrected": "Whenever we drove past it, he would point out the window.",
+          "focus": "past tense consistency and base verb after would"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "part_3",
+          "flawed": "Instead of toss things out, he fixed them and reused them.",
+          "corrected": "Instead of tossing things out, he fixed them and reused them.",
+          "focus": "gerund after preposition (instead of + -ing)"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "part_3",
+          "flawed": "He had a practical respect of resources that many people lost.",
+          "corrected": "He had a practical respect for resources that many people have lost.",
+          "focus": "fixed preposition (respect for) and present perfect"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "part_4",
+          "flawed": "I try to cut down plastic when I can, though I am not consistent.",
+          "corrected": "I try to cut down on plastic when I can, though I am not consistent.",
+          "focus": "complete phrasal verb (cut down on)"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "part_4",
+          "flawed": "I'll admit I'm nowhere near than consistent as he was.",
+          "corrected": "I'll admit I'm nowhere near as consistent as he was.",
+          "focus": "comparative structure (nowhere near as ... as)"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "part_4",
+          "flawed": "His habits came out from necessity long before climate change hit headlines.",
+          "corrected": "His habits came out of necessity long before climate change hit the headlines.",
+          "focus": "fixed phrase (come out of) and article (the headlines)"
+        },
+        {
+          "id": "ec_13",
+          "part_ref": "part_4",
+          "flawed": "He never gave speeches about save the planet.",
+          "corrected": "He never gave speeches about saving the planet.",
+          "focus": "gerund after preposition (about + -ing)"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Reuse each target frame naturally across IELTS Part 1, Part 2, and Part 3 environment questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "part_1",
+          "target_frame": "in practice / give them credit for",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1074",
+              "ielts_question": "Do you recycle now? Why?",
+              "context": "Recycling habits",
+              "prompt": "Explain how older or quiet habits help more in practice.",
+              "sample_response": "People often recycle quietly without bragging, so their impact is bigger in practice than we give them credit for."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C077",
+              "ielts_question": "Describe a person who encourages others to protect the environment/nature",
+              "context": "Describing an eco-conscious person",
+              "prompt": "Evaluate their real impact beyond slogans.",
+              "sample_response": "He was far more eco-friendly in practice than most people give him credit for."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0974",
+              "ielts_question": "Why are some people more willing to protect wild animals than others?",
+              "context": "Willingness to protect wildlife",
+              "prompt": "Compare talk with practical action.",
+              "sample_response": "Some people care deeply in practice even if we rarely give them credit for it online."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "part_1",
+          "target_frame": "throw around buzzwords like ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1030",
+              "ielts_question": "How important is it to protect wild animals? (Why/Why not?)",
+              "context": "Protecting wild animals",
+              "prompt": "Contrast genuine concern with buzzwords.",
+              "sample_response": "Protecting wildlife matters more than just throwing around buzzwords like biodiversity."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C089",
+              "ielts_question": "Describe a law on environmental protection you would like to introduce",
+              "context": "Proposing an environmental law",
+              "prompt": "Ask for concrete rules rather than slogans.",
+              "sample_response": "A good law enforces real change instead of throwing around buzzwords like green growth."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0122",
+              "ielts_question": "Is it easy to succeed in the college entrance examination in Vietnam, and is it easy for companies to succeed without damaging the environment?",
+              "context": "Companies and the environment",
+              "prompt": "Critique corporate greenwashing.",
+              "sample_response": "Some companies throw around buzzwords like sustainability without changing how they pollute."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "part_2",
+          "target_frame": "take part in ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1075",
+              "ielts_question": "Did you recycle when you were a kid?",
+              "context": "Childhood recycling",
+              "prompt": "Mention a school or neighborhood activity.",
+              "sample_response": "When I was a kid, I took part in small school drives to collect paper and cans."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C087",
+              "ielts_question": "Describe a time when you saw a lot of plastic waste",
+              "context": "Seeing a lot of plastic waste",
+              "prompt": "Mention a cleanup action.",
+              "sample_response": "Seeing that mess pushed me to take part in a weekend cleanup near the river."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0974",
+              "ielts_question": "Why are some people more willing to protect wild animals than others?",
+              "context": "Wildlife protection",
+              "prompt": "Explain why some people join initiatives.",
+              "sample_response": "People are more likely to take part in conservation when they feel connected to nature."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "part_2",
+          "target_frame": "What started as ... eventually grew into ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1074",
+              "ielts_question": "Do you recycle now? Why?",
+              "context": "Current recycling",
+              "prompt": "Trace how a habit expanded.",
+              "sample_response": "What started as separating bottles eventually grew into a full household recycling routine."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C077",
+              "ielts_question": "Describe a person who encourages others to protect the environment/nature",
+              "context": "Long-term community impact",
+              "prompt": "Show lasting results of small efforts.",
+              "sample_response": "What started as a few volunteers planting saplings eventually grew into a shady park."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0122",
+              "ielts_question": "Is it easy to succeed in the college entrance examination in Vietnam, and is it easy for companies to succeed without damaging the environment?",
+              "context": "Sustainable business growth",
+              "prompt": "Explain how green firms scale.",
+              "sample_response": "What started as a niche local shop eventually grew into a successful eco-friendly brand."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "part_3",
+          "target_frame": "waste practically nothing",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1077",
+              "ielts_question": "What kind of things do you recycle?",
+              "context": "Things you recycle",
+              "prompt": "Describe low-waste habits at home.",
+              "sample_response": "We sort paper, glass, and food scraps so we waste practically nothing."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C077",
+              "ielts_question": "Describe a person who encourages others to protect the environment/nature",
+              "context": "Role model's lifestyle",
+              "prompt": "Highlight extreme frugality.",
+              "sample_response": "She planned every meal carefully and wasted practically nothing in the kitchen."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1000",
+              "ielts_question": "What do you think of the people who waste water?",
+              "context": "People who waste water",
+              "prompt": "Contrast careless waste with mindful living.",
+              "sample_response": "Unlike people who leave taps running, careful households waste practically nothing."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "part_3",
+          "target_frame": "instead of tossing ... out, ... reused ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1077",
+              "ielts_question": "What kind of things do you recycle?",
+              "context": "Items recycled or reused",
+              "prompt": "Explain how you extend item life.",
+              "sample_response": "Instead of tossing jars out, we wash and reuse them for storing dry food."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C087",
+              "ielts_question": "Describe a time when you saw a lot of plastic waste",
+              "context": "Plastic waste experience",
+              "prompt": "Describe a better alternative.",
+              "sample_response": "Instead of tossing bags out after one trip, shoppers should reuse cloth totes."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1000",
+              "ielts_question": "What do you think of the people who waste water?",
+              "context": "Wasting water",
+              "prompt": "Suggest reusing gray water.",
+              "sample_response": "Instead of tossing rinse water out, people can reuse it to water balcony plants."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "part_3",
+          "target_frame": "give up modern conveniences / practical respect for resources",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1074",
+              "ielts_question": "Do you recycle now? Why?",
+              "context": "Recycling today",
+              "prompt": "Keep green advice realistic.",
+              "sample_response": "You do not have to give up modern conveniences to show practical respect for resources."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C081",
+              "ielts_question": "Describe a place you visited that was affected by air pollution",
+              "context": "Air pollution",
+              "prompt": "Balance comfort with responsibility.",
+              "sample_response": "Fixing air pollution does not mean giving up modern conveniences, just using cleaner energy."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0122",
+              "ielts_question": "Is it easy to succeed in the college entrance examination in Vietnam, and is it easy for companies to succeed without damaging the environment?",
+              "context": "Companies and profit",
+              "prompt": "Note balanced corporate practices.",
+              "sample_response": "Firms can succeed without destroying nature if they build a practical respect for resources."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "part_4",
+          "target_frame": "do my part by cutting down on ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1074",
+              "ielts_question": "Do you recycle now? Why?",
+              "context": "Why you recycle now",
+              "prompt": "Name one realistic daily habit.",
+              "sample_response": "I try to do my part by cutting down on single-use cups whenever I buy coffee."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C087",
+              "ielts_question": "Describe a time when you saw a lot of plastic waste",
+              "context": "Plastic waste lesson",
+              "prompt": "Describe your personal response.",
+              "sample_response": "After seeing all that litter, I started doing my part by cutting down on packaged snacks."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1000",
+              "ielts_question": "What do you think of the people who waste water?",
+              "context": "Water conservation",
+              "prompt": "Connect personal action to public duty.",
+              "sample_response": "Everyone can do their part by cutting down on unnecessary water use during dry months."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "part_4",
+          "target_frame": "nowhere near as consistent",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1075",
+              "ielts_question": "Did you recycle when you were a kid?",
+              "context": "Recycling as a child vs now",
+              "prompt": "Compare consistency across time.",
+              "sample_response": "I recycle more today, though I am nowhere near as consistent about sorting plastics properly."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C077",
+              "ielts_question": "Describe a person who encourages others to protect the environment/nature",
+              "context": "Comparing yourself to a role model",
+              "prompt": "Admit your own gap honestly.",
+              "sample_response": "I follow her example on weekends, but I am nowhere near as consistent as she is."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0974",
+              "ielts_question": "Why are some people more willing to protect wild animals than others?",
+              "context": "Protecting wild animals",
+              "prompt": "Explain uneven public effort.",
+              "sample_response": "Most people care in theory, yet they are nowhere near as consistent in their daily spending."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "part_4",
+          "target_frame": "out of necessity and common sense / hit the headlines",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1030",
+              "ielts_question": "How important is it to protect wild animals? (Why/Why not?)",
+              "context": "Importance of wild animals",
+              "prompt": "Show long-standing awareness.",
+              "sample_response": "Local farmers respected wildlife out of common sense long before conservation hit the headlines."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C089",
+              "ielts_question": "Describe a law on environmental protection you would like to introduce",
+              "context": "Environmental law",
+              "prompt": "Ground rules in common sense.",
+              "sample_response": "Good regulations reflect common sense rather than reacting only when crises hit the headlines."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1000",
+              "ielts_question": "What do you think of the people who waste water?",
+              "context": "People who waste water",
+              "prompt": "Point out older conservation logic.",
+              "sample_response": "Saving water used to come out of necessity and common sense long before droughts hit the headlines."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a complete 2-minute answer using the outline and target phrases, then compare with the model answer.",
+      "items": [
+        {
+          "id": "sp_card29",
+          "question": "A person who helps protect the environment",
+          "cue_points": [
+            "Who this person is",
+            "How he/she helps protect the environment",
+            "What difficulties he/she faces or how others react",
+            "And explain how you feel about this person"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Introducing Grandpa and His Generation",
+              "goal": "Introduce your grandpa and his generation's practical mindset.",
+              "keywords": [
+                "passed away peacefully",
+                "everyday habits",
+                "give them credit for",
+                "carbon footprint"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "The Tree-Planting Project and Forest",
+              "goal": "Tell the story of the local tree-planting project and his quiet pride.",
+              "keywords": [
+                "took part in",
+                "community project",
+                "actual forest",
+                "quiet pride"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Daily Habits and Practical Respect",
+              "goal": "Explain his repair, reuse, and gardening habits.",
+              "keywords": [
+                "wasted practically nothing",
+                "tossing things out",
+                "wore down",
+                "practical respect for resources"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Personal Reflection and Lasting Proof",
+              "goal": "Compare your habits with his and close with why you admire him.",
+              "keywords": [
+                "cutting down on plastic",
+                "nowhere near as consistent",
+                "common sense",
+                "still standing decades later"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q1030",
+              "text": "How important is it to protect wild animals? (Why/Why not?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q1074",
+              "text": "Do you recycle now? Why?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q1075",
+              "text": "Did you recycle when you were a kid?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q1077",
+              "text": "What kind of things do you recycle?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C077",
+              "text": "Describe a person who encourages others to protect the environment/nature"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C081",
+              "text": "Describe a place you visited that was affected by air pollution"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C087",
+              "text": "Describe a time when you saw a lot of plastic waste"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C089",
+              "text": "Describe a law on environmental protection you would like to introduce"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0122",
+              "text": "Is it easy to succeed in the college entrance examination in Vietnam, and is it easy for companies to succeed without damaging the environment?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0974",
+              "text": "Why are some people more willing to protect wild animals than others?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1000",
+              "text": "What do you think of the people who waste water?"
+            }
+          ],
+          "target_phrases": [
+            "give them credit for",
+            "throw around buzzwords",
+            "carbon footprint",
+            "take part in",
+            "quiet pride",
+            "waste practically nothing",
+            "toss things out",
+            "practical respect for resources",
+            "cut down on",
+            "nowhere near as consistent",
+            "out of necessity and common sense",
+            "hit the headlines"
+          ],
+          "model_answer": "When I saw this prompt, I immediately thought of my grandpa. He actually passed away peacefully earlier this summer, surrounded by family, so I've found myself thinking about his everyday habits even more lately. Honestly, I feel like people from his generation were way more environmentally friendly in practice than we give them credit for, even if they never threw around buzzwords like sustainability or carbon footprint.\n\nBack when he was younger, he took part in local tree-planting efforts in our area. What started as a small community project eventually grew into an actual forest that's still standing today. Whenever we drove past it, he'd point out the window and say something like, \"Those were my trees.\" He never said it to brag. It was just quiet pride.\n\nHis daily habits told the exact same story. He wasted practically nothing. Instead of tossing things out the second they wore down, he fixed them, reused whatever still had life in it, and grew his own vegetables in the backyard. I'm not saying we should all give up modern conveniences, of course, but he had this grounded, practical respect for resources that a lot of us have lost.\n\nI try to do my part too, like cutting down on plastic when I can, though I'll admit I'm nowhere near as consistent. The difference is my grandpa never treated it like some trendy eco-friendly project. He simply used what he had, looked after his land, and hated waste. His habits came out of necessity and common sense long before climate change hit the headlines.\n\nI really admired that about him. He never gave speeches about saving the planet. He just lived simply, and the proof is still standing decades later."
+        }
+      ]
+    }
+  ]
+}

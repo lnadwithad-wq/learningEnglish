@@ -1,0 +1,1288 @@
+{
+  "topic_id": 34,
+  "topic": "Streets, Roads, and Traffic",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 22,
+    "matching_rounds": 2,
+    "core_sentences": 11,
+    "gap_fill_items_total": 33,
+    "pass1_total_blanks": 37,
+    "pass2_total_blanks": 76,
+    "pass3_total_blanks": 112,
+    "context_transfer_prompts": 24,
+    "error_correction_items": 10,
+    "reconstruction_items": 11,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "packed close together",
+          "meaning": "located very tightly in a small area with little space between"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "pedestrian infrastructure",
+          "meaning": "built features like sidewalks, crosswalks, and overpasses for walkers"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "the catch is [that clause]",
+          "meaning": "the hidden drawback or problem in an otherwise good situation"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "end up [doing something]",
+          "meaning": "finally find yourself in a situation you did not originally plan"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "weave around [obstacles]",
+          "meaning": "move skillfully in and out to avoid things blocking your path"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "squeeze through [a gap]",
+          "meaning": "push or slip sideways through a very narrow opening"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "follow the rules consistently",
+          "meaning": "obey traffic laws regularly rather than only sometimes"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "hefty fines",
+          "meaning": "very large financial penalties for breaking a rule"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "drive like [they] have nine lives",
+          "meaning": "drive extremely recklessly as if unafraid of dying"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "drag on for months",
+          "meaning": "continue slowly and painfully much longer than expected"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "eat up [lanes]",
+          "meaning": "consume or take over valuable space or time"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "create bottlenecks",
+          "meaning": "cause narrow points where traffic slows down sharply"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "at rush hour",
+          "meaning": "during the busiest commuting periods in the morning and evening"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a constant flow of [students]",
+          "meaning": "a steady, uninterrupted stream of people moving past"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "get congested fast",
+          "meaning": "become heavily crowded and jammed with traffic very quickly"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be a hassle",
+          "meaning": "be annoying, inconvenient, or frustrating to deal with"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "right across the street from [X]",
+          "meaning": "directly on the opposite side of the road from a place"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "fight through [traffic and crowds]",
+          "meaning": "force your way carefully through heavy congestion and people"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "pedestrian overpass",
+          "meaning": "a bridge built above a road so people can cross safely"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "at ground level",
+          "meaning": "directly on the street surface rather than over or under it"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "step out [into traffic]",
+          "meaning": "walk forward off the curb onto the road"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "stay alert",
+          "meaning": "keep your full attention sharp and watch for sudden danger"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I live in a university area ___ Hanoi, ___ several campuses packed close together, and there's a big park about a kilometer away, ___ there's plenty ___ pedestrian infrastructure.",
+          "cues": [],
+          "answers": [
+            "in",
+            "with",
+            "so",
+            "of"
+          ],
+          "full_sentence": "I live in a university area in Hanoi, with several campuses packed close together, and there's a big park about a kilometer away, so there's plenty of pedestrian infrastructure.",
+          "note": "in Hanoi | with + noun + packed | plenty of + uncountable noun"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "The catch is ___ people park their motorbikes right ___ the crosswalks, so you end ___ weaving around them or squeezing ___ whatever gap is left.",
+          "cues": [],
+          "answers": [
+            "that",
+            "on",
+            "up",
+            "through"
+          ],
+          "full_sentence": "The catch is that people park their motorbikes right on the crosswalks, so you end up weaving around them or squeezing through whatever gap is left.",
+          "note": "The catch is that | right on | end up + V-ing | squeeze through"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "Still, there are more crosswalks here ___ ___ most parts ___ the city.",
+          "cues": [],
+          "answers": [
+            "than",
+            "in",
+            "of"
+          ],
+          "full_sentence": "Still, there are more crosswalks here than in most parts of the city.",
+          "note": "more ... than in | parts of the city"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "First, I wish people ___ follow ___ rules more consistently.",
+          "cues": [],
+          "answers": [
+            "would",
+            "the"
+          ],
+          "full_sentence": "First, I wish people would follow the rules more consistently.",
+          "note": "wish + would (complaint about behavior) | follow the rules"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "The fines are hefty, ___ some people still drive ___ they have nine lives, ___ is pretty scary.",
+          "cues": [],
+          "answers": [
+            "but",
+            "like",
+            "which"
+          ],
+          "full_sentence": "The fines are hefty, but some people still drive like they have nine lives, which is pretty scary.",
+          "note": "drive like + clause | non-defining 'which' commenting on whole clause"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Some road construction projects ___ Hanoi drag ___ ___ months, even over a year, eating ___ lanes and creating bottlenecks ___ make congestion worse.",
+          "cues": [],
+          "answers": [
+            "in",
+            "on",
+            "for",
+            "up",
+            "that"
+          ],
+          "full_sentence": "Some road construction projects in Hanoi drag on for months, even over a year, eating up lanes and creating bottlenecks that make congestion worse.",
+          "note": "drag on for months | eat up lanes | bottlenecks that"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "There are several universities around, ___ there's a constant flow ___ students going to and ___ class all day, and traffic gets congested fast.",
+          "cues": [],
+          "answers": [
+            "so",
+            "of",
+            "from"
+          ],
+          "full_sentence": "There are several universities around, so there's a constant flow of students going to and from class all day, and traffic gets congested fast.",
+          "note": "a constant flow of | to and from | get congested"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "My school is literally right ___ the street ___ my dorm, but I still have ___ fight ___ traffic and crowds just to cross it.",
+          "cues": [],
+          "answers": [
+            "across",
+            "from",
+            "to",
+            "through"
+          ],
+          "full_sentence": "My school is literally right across the street from my dorm, but I still have to fight through traffic and crowds just to cross it.",
+          "note": "right across the street from | fight through"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "It can get ___ bad ___ even walking is ___ hassle.",
+          "cues": [],
+          "answers": [
+            "so",
+            "that",
+            "a"
+          ],
+          "full_sentence": "It can get so bad that even walking is a hassle.",
+          "note": "so + adj + that | be a hassle (countable)"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "A lot ___ people skip the pedestrian overpass, even ___ there's one nearby, and just cross ___ ground level.",
+          "cues": [],
+          "answers": [
+            "of",
+            "when",
+            "at"
+          ],
+          "full_sentence": "A lot of people skip the pedestrian overpass, even when there's one nearby, and just cross at ground level.",
+          "note": "A lot of | even when | at ground level"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "We're used ___ it, ___ you still have ___ stay alert, because traffic is unpredictable.",
+          "cues": [],
+          "answers": [
+            "to",
+            "but",
+            "to"
+          ],
+          "full_sentence": "We're used to it, but you still have to stay alert, because traffic is unpredictable.",
+          "note": "be used to + noun | have to + base verb | stay alert"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I live in a university area ___ Hanoi, ___ several campuses ___ ___ together, and there's a big park about a kilometer away, ___ there's ___ ___ pedestrian ___.",
+          "cues": [
+            "prep.",
+            "prep.",
+            "crowded",
+            "near",
+            "conj.",
+            "lots",
+            "prep.",
+            "public facilities"
+          ],
+          "answers": [
+            "in",
+            "with",
+            "packed",
+            "close",
+            "so",
+            "plenty",
+            "of",
+            "infrastructure"
+          ],
+          "full_sentence": "I live in a university area in Hanoi, with several campuses packed close together, and there's a big park about a kilometer away, so there's plenty of pedestrian infrastructure."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "The ___ is ___ people park their motorbikes right ___ the ___, so you ___ ___ ___ around them or ___ ___ whatever gap is left.",
+          "cues": [
+            "drawback",
+            "conj.",
+            "prep.",
+            "zebra lines",
+            "wind",
+            "particle",
+            "zigzagging",
+            "pushing",
+            "prep."
+          ],
+          "answers": [
+            "catch",
+            "that",
+            "on",
+            "crosswalks",
+            "end",
+            "up",
+            "weaving",
+            "squeezing",
+            "through"
+          ],
+          "full_sentence": "The catch is that people park their motorbikes right on the crosswalks, so you end up weaving around them or squeezing through whatever gap is left."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "___, there are more ___ here ___ ___ most parts ___ the city.",
+          "cues": [
+            "yet",
+            "zebra lines",
+            "conj.",
+            "prep.",
+            "prep."
+          ],
+          "answers": [
+            "Still",
+            "crosswalks",
+            "than",
+            "in",
+            "of"
+          ],
+          "full_sentence": "Still, there are more crosswalks here than in most parts of the city."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "First, I wish people ___ ___ ___ ___ more ___.",
+          "cues": [
+            "modal",
+            "obey",
+            "article",
+            "laws",
+            "steadily"
+          ],
+          "answers": [
+            "would",
+            "follow",
+            "the",
+            "rules",
+            "consistently"
+          ],
+          "full_sentence": "First, I wish people would follow the rules more consistently."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "The ___ are ___, ___ some people still drive ___ they have ___ ___, ___ is pretty scary.",
+          "cues": [
+            "penalties",
+            "steep",
+            "conj.",
+            "as if",
+            "number 9",
+            "existences",
+            "rel. pronoun"
+          ],
+          "answers": [
+            "fines",
+            "hefty",
+            "but",
+            "like",
+            "nine",
+            "lives",
+            "which"
+          ],
+          "full_sentence": "The fines are hefty, but some people still drive like they have nine lives, which is pretty scary."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Some road construction projects ___ Hanoi ___ ___ ___ months, even over a year, ___ ___ lanes and creating ___ ___ make ___ worse.",
+          "cues": [
+            "prep.",
+            "stretch",
+            "particle",
+            "prep.",
+            "consuming",
+            "particle",
+            "choke points",
+            "rel. pronoun",
+            "gridlock"
+          ],
+          "answers": [
+            "in",
+            "drag",
+            "on",
+            "for",
+            "eating",
+            "up",
+            "bottlenecks",
+            "that",
+            "congestion"
+          ],
+          "full_sentence": "Some road construction projects in Hanoi drag on for months, even over a year, eating up lanes and creating bottlenecks that make congestion worse."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "There are several universities around, ___ there's a ___ ___ ___ students going to and ___ class all day, and traffic gets ___ fast.",
+          "cues": [
+            "conj.",
+            "steady",
+            "stream",
+            "prep.",
+            "prep.",
+            "jammed"
+          ],
+          "answers": [
+            "so",
+            "constant",
+            "flow",
+            "of",
+            "from",
+            "congested"
+          ],
+          "full_sentence": "There are several universities around, so there's a constant flow of students going to and from class all day, and traffic gets congested fast."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "My school is literally ___ ___ the street ___ my dorm, but I still have ___ ___ ___ traffic and ___ just to ___ it.",
+          "cues": [
+            "directly",
+            "opposite",
+            "prep.",
+            "infinitive",
+            "push",
+            "prep.",
+            "throngs",
+            "walk over"
+          ],
+          "answers": [
+            "right",
+            "across",
+            "from",
+            "to",
+            "fight",
+            "through",
+            "crowds",
+            "cross"
+          ],
+          "full_sentence": "My school is literally right across the street from my dorm, but I still have to fight through traffic and crowds just to cross it."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "It can get ___ bad ___ even ___ is ___ ___.",
+          "cues": [
+            "very",
+            "conj.",
+            "on foot",
+            "article",
+            "nuisance"
+          ],
+          "answers": [
+            "so",
+            "that",
+            "walking",
+            "a",
+            "hassle"
+          ],
+          "full_sentence": "It can get so bad that even walking is a hassle."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "A lot ___ people ___ the pedestrian ___, even ___ there's one ___, and just cross ___ ___ level.",
+          "cues": [
+            "prep.",
+            "bypass",
+            "footbridge",
+            "conj.",
+            "close by",
+            "prep.",
+            "surface"
+          ],
+          "answers": [
+            "of",
+            "skip",
+            "overpass",
+            "when",
+            "nearby",
+            "at",
+            "ground"
+          ],
+          "full_sentence": "A lot of people skip the pedestrian overpass, even when there's one nearby, and just cross at ground level."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "We're ___ ___ it, ___ you still have ___ ___ ___, because traffic is ___.",
+          "cues": [
+            "accustomed",
+            "prep.",
+            "conj.",
+            "infinitive",
+            "remain",
+            "sharp",
+            "erratic"
+          ],
+          "answers": [
+            "used",
+            "to",
+            "but",
+            "to",
+            "stay",
+            "alert",
+            "unpredictable"
+          ],
+          "full_sentence": "We're used to it, but you still have to stay alert, because traffic is unpredictable."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I live in a ___ area ___ Hanoi, ___ several campuses ___ ___ together, and there's a big park about a kilometer ___, ___ there's ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "university",
+            "in",
+            "with",
+            "packed",
+            "close",
+            "away",
+            "so",
+            "plenty",
+            "of",
+            "pedestrian",
+            "infrastructure"
+          ],
+          "full_sentence": "I live in a university area in Hanoi, with several campuses packed close together, and there's a big park about a kilometer away, so there's plenty of pedestrian infrastructure."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "The ___ is ___ people ___ their motorbikes right ___ the ___, so you ___ ___ ___ ___ them or ___ ___ whatever ___ is ___.",
+          "cues": [],
+          "answers": [
+            "catch",
+            "that",
+            "park",
+            "on",
+            "crosswalks",
+            "end",
+            "up",
+            "weaving",
+            "around",
+            "squeezing",
+            "through",
+            "gap",
+            "left"
+          ],
+          "full_sentence": "The catch is that people park their motorbikes right on the crosswalks, so you end up weaving around them or squeezing through whatever gap is left."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___, there are ___ ___ here ___ ___ ___ ___ ___ the city.",
+          "cues": [],
+          "answers": [
+            "Still",
+            "more",
+            "crosswalks",
+            "than",
+            "in",
+            "most",
+            "parts",
+            "of"
+          ],
+          "full_sentence": "Still, there are more crosswalks here than in most parts of the city."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "First, I ___ people ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "wish",
+            "would",
+            "follow",
+            "the",
+            "rules",
+            "more",
+            "consistently"
+          ],
+          "full_sentence": "First, I wish people would follow the rules more consistently."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "The ___ are ___, ___ some people still ___ ___ they ___ ___ ___, ___ is pretty ___.",
+          "cues": [],
+          "answers": [
+            "fines",
+            "hefty",
+            "but",
+            "drive",
+            "like",
+            "have",
+            "nine",
+            "lives",
+            "which",
+            "scary"
+          ],
+          "full_sentence": "The fines are hefty, but some people still drive like they have nine lives, which is pretty scary."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "Some road ___ projects ___ Hanoi ___ ___ ___ months, even over a year, ___ ___ ___ and ___ ___ ___ make ___ ___.",
+          "cues": [],
+          "answers": [
+            "construction",
+            "in",
+            "drag",
+            "on",
+            "for",
+            "eating",
+            "up",
+            "lanes",
+            "creating",
+            "bottlenecks",
+            "that",
+            "congestion",
+            "worse"
+          ],
+          "full_sentence": "Some road construction projects in Hanoi drag on for months, even over a year, eating up lanes and creating bottlenecks that make congestion worse."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "There are several ___ around, ___ there's a ___ ___ ___ students ___ to and ___ class all day, and ___ ___ ___ fast.",
+          "cues": [],
+          "answers": [
+            "universities",
+            "so",
+            "constant",
+            "flow",
+            "of",
+            "going",
+            "from",
+            "traffic",
+            "gets",
+            "congested"
+          ],
+          "full_sentence": "There are several universities around, so there's a constant flow of students going to and from class all day, and traffic gets congested fast."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "My school is ___ ___ ___ the ___ ___ my dorm, but I still ___ ___ ___ ___ ___ and ___ just ___ ___ it.",
+          "cues": [],
+          "answers": [
+            "literally",
+            "right",
+            "across",
+            "street",
+            "from",
+            "have",
+            "to",
+            "fight",
+            "through",
+            "traffic",
+            "crowds",
+            "to",
+            "cross"
+          ],
+          "full_sentence": "My school is literally right across the street from my dorm, but I still have to fight through traffic and crowds just to cross it."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "It can ___ ___ ___ ___ ___ ___ is ___ ___.",
+          "cues": [],
+          "answers": [
+            "get",
+            "so",
+            "bad",
+            "that",
+            "even",
+            "walking",
+            "a",
+            "hassle"
+          ],
+          "full_sentence": "It can get so bad that even walking is a hassle."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "A lot ___ people ___ the ___ ___, even ___ there's one ___, and just ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "of",
+            "skip",
+            "pedestrian",
+            "overpass",
+            "when",
+            "nearby",
+            "cross",
+            "at",
+            "ground",
+            "level"
+          ],
+          "full_sentence": "A lot of people skip the pedestrian overpass, even when there's one nearby, and just cross at ground level."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "We're ___ ___ it, ___ you still ___ ___ ___ ___, because ___ is ___.",
+          "cues": [],
+          "answers": [
+            "used",
+            "to",
+            "but",
+            "have",
+            "to",
+            "stay",
+            "alert",
+            "traffic",
+            "unpredictable"
+          ],
+          "full_sentence": "We're used to it, but you still have to stay alert, because traffic is unpredictable."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "the catch is [that clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Renting a cheap apartment",
+              "prompt": "Say the rent is low, but there is no elevator.",
+              "answer": "I found a really cheap apartment downtown; the catch is that it's on the fifth floor with no elevator."
+            },
+            {
+              "label": "B",
+              "context": "A great flight deal",
+              "prompt": "Say the ticket price is amazing, but the layover is ten hours.",
+              "answer": "The flight was half the usual price, though the catch is that it comes with a ten-hour overnight layover."
+            },
+            {
+              "label": "C",
+              "context": "Working remotely",
+              "prompt": "Say you love the flexibility, but it gets lonely sometimes.",
+              "answer": "Remote work saves me so much commuting time; the catch is that you can go a whole day without talking to anyone."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "end up [doing something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Checking your phone at night",
+              "prompt": "Say you mean to read for five minutes and lose an hour.",
+              "answer": "I always tell myself I'll check one message, and I end up scrolling until midnight."
+            },
+            {
+              "label": "B",
+              "context": "Going grocery shopping hungry",
+              "prompt": "Say you buy way more snacks than planned.",
+              "answer": "If I walk into a supermarket hungry, I always end up tossing three extra bags of chips into the cart."
+            },
+            {
+              "label": "C",
+              "context": "Missing the last bus",
+              "prompt": "Say you have to pay for a rideshare home.",
+              "answer": "We talked for too long at dinner and ended up splitting a cab back across town."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "drag on for [months/hours]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "An office meeting",
+              "prompt": "Say a quick check-in lasted way past lunch.",
+              "answer": "It was supposed to be a fifteen-minute sync, but the meeting dragged on for nearly two hours."
+            },
+            {
+              "label": "B",
+              "context": "A home renovation",
+              "prompt": "Say kitchen repairs took much longer than quoted.",
+              "answer": "They promised our kitchen would be done in two weeks, yet the repairs dragged on for almost two months."
+            },
+            {
+              "label": "C",
+              "context": "Waiting for an email reply",
+              "prompt": "Say an approval process felt painfully slow.",
+              "answer": "We submitted the paperwork in May, and the final approval dragged on for weeks."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "eat up [time/space/budget]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Daily commuting",
+              "prompt": "Say rush-hour traffic consumes two hours a day.",
+              "answer": "Sitting in bumper-to-bumper traffic eats up almost two hours of my day before I even start work."
+            },
+            {
+              "label": "B",
+              "context": "Large video files",
+              "prompt": "Say 4K footage fills up laptop storage fast.",
+              "answer": "Raw video clips from my phone eat up all my storage space way faster than I expect."
+            },
+            {
+              "label": "C",
+              "context": "Eating out every day",
+              "prompt": "Say lunch delivery drains a monthly budget.",
+              "answer": "Ordering takeout every afternoon quietly eats up a huge chunk of my paycheck."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "be a hassle",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Parking downtown",
+              "prompt": "Say finding a spot takes forever on weekends.",
+              "answer": "Driving to the old quarter on Saturday night is such a hassle because there's nowhere to park."
+            },
+            {
+              "label": "B",
+              "context": "Returning an online order",
+              "prompt": "Say printing labels and dropping off boxes is annoying.",
+              "answer": "The jacket didn't fit, and mailing it back is honestly too much of a hassle for twenty bucks."
+            },
+            {
+              "label": "C",
+              "context": "Carrying cash for small fees",
+              "prompt": "Say needing exact bills is inconvenient.",
+              "answer": "Paying for parking with cash is a hassle when nobody ever has small bills for change."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "right across the street from [X]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A favorite coffee shop",
+              "prompt": "Say it's directly opposite your office building.",
+              "answer": "My favorite bakery is right across the street from my office, which is dangerous for my budget."
+            },
+            {
+              "label": "B",
+              "context": "A metro station",
+              "prompt": "Say transit access is super convenient from your home.",
+              "answer": "The new metro station is right across the street from my apartment, so I barely need a bike anymore."
+            },
+            {
+              "label": "C",
+              "context": "A local park",
+              "prompt": "Say you go running right opposite campus.",
+              "answer": "There's a quiet running track right across the street from my dorm, so I have no excuse to skip cardio."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "fight through [traffic/crowds]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Leaving a concert",
+              "prompt": "Say getting out of the stadium was packed.",
+              "answer": "After the show ended, we had to fight through crowds for twenty minutes just to reach the exit gate."
+            },
+            {
+              "label": "B",
+              "context": "Morning rush hour",
+              "prompt": "Say driving to an early meeting is stressful.",
+              "answer": "I'd rather take an earlier train than fight through rush-hour traffic on the highway."
+            },
+            {
+              "label": "C",
+              "context": "Holiday shopping",
+              "prompt": "Say the mall was wall-to-wall people.",
+              "answer": "On the weekend before Tet, you practically have to fight through crowds just to buy groceries."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "stay alert",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Driving in heavy rain",
+              "prompt": "Say low visibility demands extra focus.",
+              "answer": "When it pours at night, you really have to stay alert because potholes vanish under the water."
+            },
+            {
+              "label": "B",
+              "context": "Hiking on a steep trail",
+              "prompt": "Say loose rocks require careful footing.",
+              "answer": "The last mile of the trail gets slippery, so everyone needs to stay alert and watch their step."
+            },
+            {
+              "label": "C",
+              "context": "Cycling near busy intersections",
+              "prompt": "Say turning cars can be unpredictable.",
+              "answer": "Even when you have the green light on a bike, you still have to stay alert for drivers rushing a turn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "There's plenty of pedestrian infrastructures around my home.",
+          "corrected": "There's plenty of pedestrian infrastructure around my home.",
+          "focus": "uncountable noun: 'infrastructure' (never plural 'infrastructures')"
+        },
+        {
+          "id": "e2",
+          "flawed": "You end up to weave around motorbikes parked on the sidewalk.",
+          "corrected": "You end up weaving around motorbikes parked on the sidewalk.",
+          "focus": "end up + V-ing (not to-infinitive)"
+        },
+        {
+          "id": "e3",
+          "flawed": "I wish people will follow the traffic rules more consistently.",
+          "corrected": "I wish people would follow the traffic rules more consistently.",
+          "focus": "wish + would for complaints about habits/behavior"
+        },
+        {
+          "id": "e4",
+          "flawed": "Road projects drag on since months and block two lanes.",
+          "corrected": "Road projects drag on for months and block two lanes.",
+          "focus": "duration preposition: 'for months' (not 'since months')"
+        },
+        {
+          "id": "e5",
+          "flawed": "People drive like they have nine lives, what is pretty scary.",
+          "corrected": "People drive like they have nine lives, which is pretty scary.",
+          "focus": "non-defining clause referring to whole idea uses 'which' (not 'what')"
+        },
+        {
+          "id": "e6",
+          "flawed": "There's a constant flow of students go to and from class.",
+          "corrected": "There's a constant flow of students going to and from class.",
+          "focus": "reduced relative clause takes present participle 'going'"
+        },
+        {
+          "id": "e7",
+          "flawed": "My school is right across the street with my dorm.",
+          "corrected": "My school is right across the street from my dorm.",
+          "focus": "fixed preposition: 'across the street from' (not 'with')"
+        },
+        {
+          "id": "e8",
+          "flawed": "It can get so bad that even walk is a hassle.",
+          "corrected": "It can get so bad that even walking is a hassle.",
+          "focus": "gerund subject: 'walking is a hassle' (not bare verb 'walk')"
+        },
+        {
+          "id": "e9",
+          "flawed": "Most people skip the overpass and cross in ground level.",
+          "corrected": "Most people skip the overpass and cross at ground level.",
+          "focus": "fixed phrase: 'at ground level' (not 'in')"
+        },
+        {
+          "id": "e10",
+          "flawed": "We are used to cross busy streets without overpasses.",
+          "corrected": "We are used to crossing busy streets without overpasses.",
+          "focus": "be used to + V-ing (not base verb)"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "university area in Hanoi",
+            "campuses packed close together",
+            "big park about a kilometer away",
+            "plenty of pedestrian infrastructure"
+          ],
+          "answer": "I live in a university area in Hanoi, with several campuses packed close together, and there's a big park about a kilometer away, so there's plenty of pedestrian infrastructure."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "the catch is that",
+            "park right on the crosswalks",
+            "end up weaving around them",
+            "squeezing through whatever gap is left"
+          ],
+          "answer": "The catch is that people park their motorbikes right on the crosswalks, so you end up weaving around them or squeezing through whatever gap is left."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "still",
+            "more crosswalks here",
+            "than in most parts of the city"
+          ],
+          "answer": "Still, there are more crosswalks here than in most parts of the city."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "I wish people would",
+            "follow the rules",
+            "more consistently"
+          ],
+          "answer": "First, I wish people would follow the rules more consistently."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "the fines are hefty",
+            "drive like they have nine lives",
+            "which is pretty scary"
+          ],
+          "answer": "The fines are hefty, but some people still drive like they have nine lives, which is pretty scary."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "road construction projects",
+            "drag on for months",
+            "eating up lanes",
+            "creating bottlenecks that make congestion worse"
+          ],
+          "answer": "Some road construction projects in Hanoi drag on for months, even over a year, eating up lanes and creating bottlenecks that make congestion worse."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "several universities around",
+            "a constant flow of students",
+            "going to and from class",
+            "traffic gets congested fast"
+          ],
+          "answer": "There are several universities around, so there's a constant flow of students going to and from class all day, and traffic gets congested fast."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "right across the street from my dorm",
+            "still have to fight through",
+            "traffic and crowds",
+            "just to cross it"
+          ],
+          "answer": "My school is literally right across the street from my dorm, but I still have to fight through traffic and crowds just to cross it."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "get so bad that",
+            "even walking",
+            "is a hassle"
+          ],
+          "answer": "It can get so bad that even walking is a hassle."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "skip the pedestrian overpass",
+            "even when there's one nearby",
+            "cross at ground level"
+          ],
+          "answer": "A lot of people skip the pedestrian overpass, even when there's one nearby, and just cross at ground level."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "we're used to it",
+            "still have to stay alert",
+            "because traffic is unpredictable"
+          ],
+          "answer": "We're used to it, but you still have to stay alert, because traffic is unpredictable."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Are there a lot of crosswalks around the place where you live?",
+          "target_phrases": [
+            "packed close together",
+            "pedestrian infrastructure",
+            "the catch is",
+            "end up weaving around",
+            "squeeze through"
+          ],
+          "model_answer": "Yeah, quite a lot. I live in a university area in Hanoi, with several campuses packed close together, and there's a big park about a kilometer away, so there's plenty of pedestrian infrastructure. The catch is that people park their motorbikes right on the crosswalks, so you end up weaving around them or squeezing through whatever gap is left. Still, there are more crosswalks here than in most parts of the city.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Is there anything you'd like to change about the traffic in your area?",
+          "target_phrases": [
+            "follow the rules consistently",
+            "hefty fines",
+            "drive like they have nine lives",
+            "drag on for months",
+            "eat up lanes",
+            "create bottlenecks"
+          ],
+          "model_answer": "Definitely, a few things. First, I wish people would follow the rules more consistently. The fines are hefty, but some people still drive like they have nine lives, which is pretty scary. Second, the infrastructure. Some road construction projects in Hanoi drag on for months, even over a year, eating up lanes and creating bottlenecks that make congestion worse.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Are the roads and streets in the area where you live busy?",
+          "target_phrases": [
+            "at rush hour",
+            "a constant flow of students",
+            "get congested fast",
+            "be a hassle",
+            "right across the street from",
+            "fight through traffic and crowds"
+          ],
+          "model_answer": "Oh, absolutely, especially at rush hour. There are several universities around, so there's a constant flow of students going to and from class all day, and traffic gets congested fast. It can get so bad that even walking is a hassle. My school is literally right across the street from my dorm, but I still have to fight through traffic and crowds just to cross it. So yes, it's a busy neighborhood.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "How do people cross the road in the city where you live?",
+          "target_phrases": [
+            "pedestrian overpass",
+            "at ground level",
+            "step out together",
+            "stay alert"
+          ],
+          "model_answer": "Pretty casually, honestly. A lot of people skip the pedestrian overpass, even when there's one nearby, and just cross at ground level. Sometimes they'll grab a friend's hand, step out together, and hope drivers slow down. We're used to it, but you still have to stay alert, because traffic is unpredictable.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

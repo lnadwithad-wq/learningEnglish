@@ -1,0 +1,1910 @@
+{
+  "card_id": "sp2_card06_interview_finance_professor",
+  "card_number": 6,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "Describe a time when you interviewed a famous person",
+  "subject": "University finance professor",
+  "cue_points": [
+    "Who the famous person was",
+    "When and where you interviewed this person",
+    "What you talked about during the interview",
+    "And explain how you feel about the experience"
+  ],
+  "source_question_bank_id": "C001",
+  "word_count": 342,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 24,
+    "core_sentences": 16,
+    "gap_fill_items_total": 48,
+    "pass1_total_blanks": 33,
+    "pass2_total_blanks": 60,
+    "pass3_total_blanks": 117,
+    "reconstruction_items": 16,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 13
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Academic Profile & Roles",
+      "summary": "Introduce the interview you conducted for your junior-year research paper and outline your professor's many roles.",
+      "sentence_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful word or expression from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p1_m_1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "conduct an interview",
+              "meaning": "formally carry out a planned question-and-answer conversation"
+            },
+            {
+              "id": "p1_m_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "submit a research paper",
+              "meaning": "hand in a formal academic essay for evaluation"
+            },
+            {
+              "id": "p1_m_3",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "junior year",
+              "meaning": "the third year of a four-year university degree"
+            },
+            {
+              "id": "p1_m_4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "hold a PhD",
+              "meaning": "possess the highest academic doctoral degree"
+            },
+            {
+              "id": "p1_m_5",
+              "round": 2,
+              "type": "noun",
+              "phrase": "consultant",
+              "meaning": "an expert hired to give specialist advice to organizations"
+            },
+            {
+              "id": "p1_m_6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "take an active role",
+              "meaning": "participate energetically and regularly in an organization"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence with the exact missing grammar words (prepositions, articles, auxiliaries, or linkers).",
+          "items": [
+            {
+              "id": "p1_g1_1",
+              "sentence_id": "s1",
+              "prompt": "I conducted ___ interview with one of my university professors ___ a research paper I had to submit ___ my junior year.",
+              "cues": [],
+              "answers": [
+                "an",
+                "for",
+                "in"
+              ],
+              "full_sentence": "I conducted an interview with one of my university professors for a research paper I had to submit in my junior year."
+            },
+            {
+              "id": "p1_g1_2",
+              "sentence_id": "s2",
+              "prompt": "He's a finance professor ___ my university and holds a PhD ___ finance.",
+              "cues": [],
+              "answers": [
+                "at",
+                "in"
+              ],
+              "full_sentence": "He's a finance professor at my university and holds a PhD in finance."
+            },
+            {
+              "id": "p1_g1_3",
+              "sentence_id": "s3",
+              "prompt": "Apart ___ his academic responsibilities, like teaching and helping us ___ our research, he's also a consultant ___ several private firms and banks in my country.",
+              "cues": [],
+              "answers": [
+                "from",
+                "with",
+                "for"
+              ],
+              "full_sentence": "Apart from his academic responsibilities, like teaching and helping us with our research, he's also a consultant for several private firms and banks in my country."
+            },
+            {
+              "id": "p1_g1_4",
+              "sentence_id": "s4",
+              "prompt": "He also takes ___ active role ___ our university's youth union, so he's a really active person.",
+              "cues": [],
+              "answers": [
+                "an",
+                "in"
+              ],
+              "full_sentence": "He also takes an active role in our university's youth union, so he's a really active person."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning cues provided below each sentence.",
+          "items": [
+            {
+              "id": "p1_g2_1",
+              "sentence_id": "s1",
+              "prompt": "I ___ an interview with one of my university professors for a ___ paper I had to ___ in my ___ year.",
+              "cues": [
+                "carried out formally",
+                "academic study",
+                "turn in officially",
+                "third college level"
+              ],
+              "answers": [
+                "conducted",
+                "research",
+                "submit",
+                "junior"
+              ],
+              "full_sentence": "I conducted an interview with one of my university professors for a research paper I had to submit in my junior year."
+            },
+            {
+              "id": "p1_g2_2",
+              "sentence_id": "s2",
+              "prompt": "He's a finance ___ at my university and ___ a ___ in finance.",
+              "cues": [
+                "senior lecturer title",
+                "possesses degree",
+                "doctoral credential"
+              ],
+              "answers": [
+                "professor",
+                "holds",
+                "PhD"
+              ],
+              "full_sentence": "He's a finance professor at my university and holds a PhD in finance."
+            },
+            {
+              "id": "p1_g2_3",
+              "sentence_id": "s3",
+              "prompt": "___ from his academic ___, like teaching and helping us with our research, he's also a ___ for several private ___ and banks in my country.",
+              "cues": [
+                "in addition to",
+                "work obligations",
+                "outside advisor",
+                "commercial companies"
+              ],
+              "answers": [
+                "Apart",
+                "responsibilities",
+                "consultant",
+                "firms"
+              ],
+              "full_sentence": "Apart from his academic responsibilities, like teaching and helping us with our research, he's also a consultant for several private firms and banks in my country."
+            },
+            {
+              "id": "p1_g2_4",
+              "sentence_id": "s4",
+              "prompt": "He also ___ an active ___ in our university's youth ___, so he's a really active person.",
+              "cues": [
+                "verb for joining",
+                "part or position",
+                "student group"
+              ],
+              "answers": [
+                "takes",
+                "role",
+                "union"
+              ],
+              "full_sentence": "He also takes an active role in our university's youth union, so he's a really active person."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall all missing collocations, key vocabulary, and grammar words without cues.",
+          "items": [
+            {
+              "id": "p1_g3_1",
+              "sentence_id": "s1",
+              "prompt": "I ___ ___ ___ with one of my university professors ___ a ___ paper I had to ___ ___ my ___ year.",
+              "cues": [],
+              "answers": [
+                "conducted",
+                "an",
+                "interview",
+                "for",
+                "research",
+                "submit",
+                "in",
+                "junior"
+              ],
+              "full_sentence": "I conducted an interview with one of my university professors for a research paper I had to submit in my junior year."
+            },
+            {
+              "id": "p1_g3_2",
+              "sentence_id": "s2",
+              "prompt": "He's a finance ___ ___ my university and ___ a ___ ___ finance.",
+              "cues": [],
+              "answers": [
+                "professor",
+                "at",
+                "holds",
+                "PhD",
+                "in"
+              ],
+              "full_sentence": "He's a finance professor at my university and holds a PhD in finance."
+            },
+            {
+              "id": "p1_g3_3",
+              "sentence_id": "s3",
+              "prompt": "___ ___ his academic ___, like teaching and helping us ___ our research, he's also a ___ ___ several private ___ and banks in my country.",
+              "cues": [],
+              "answers": [
+                "Apart",
+                "from",
+                "responsibilities",
+                "with",
+                "consultant",
+                "for",
+                "firms"
+              ],
+              "full_sentence": "Apart from his academic responsibilities, like teaching and helping us with our research, he's also a consultant for several private firms and banks in my country."
+            },
+            {
+              "id": "p1_g3_4",
+              "sentence_id": "s4",
+              "prompt": "He also ___ ___ ___ ___ in our university's ___ ___, so he's a really active person.",
+              "cues": [],
+              "answers": [
+                "takes",
+                "an",
+                "active",
+                "role",
+                "youth",
+                "union"
+              ],
+              "full_sentence": "He also takes an active role in our university's youth union, so he's a really active person."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the prompt cues to rebuild each full sentence accurately in natural spoken English.",
+          "items": [
+            {
+              "id": "p1_r_1",
+              "sentence_id": "s1",
+              "cues": [
+                "carried out Q&A",
+                "university lecturer",
+                "academic essay",
+                "third year"
+              ],
+              "answer": "I conducted an interview with one of my university professors for a research paper I had to submit in my junior year."
+            },
+            {
+              "id": "p1_r_2",
+              "sentence_id": "s2",
+              "cues": [
+                "money subject teacher",
+                "my school",
+                "has doctoral degree"
+              ],
+              "answer": "He's a finance professor at my university and holds a PhD in finance."
+            },
+            {
+              "id": "p1_r_3",
+              "sentence_id": "s3",
+              "cues": [
+                "besides teaching duties",
+                "helping our studies",
+                "advisor for companies & banks"
+              ],
+              "answer": "Apart from his academic responsibilities, like teaching and helping us with our research, he's also a consultant for several private firms and banks in my country."
+            },
+            {
+              "id": "p1_r_4",
+              "sentence_id": "s4",
+              "cues": [
+                "engages energetically",
+                "campus student club",
+                "very lively person"
+              ],
+              "answer": "He also takes an active role in our university's youth union, so he's a really active person."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Reputation & Teaching Personality",
+      "summary": "Describe why he stands out in academic circles and what makes his lectures memorable.",
+      "sentence_ids": [
+        "s5",
+        "s6",
+        "s6b",
+        "s7",
+        "s8"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful word or expression from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p2_m_1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "in my book",
+              "meaning": "in my personal opinion or judgment"
+            },
+            {
+              "id": "p2_m_2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "accomplished",
+              "meaning": "highly skilled and successful after long effort"
+            },
+            {
+              "id": "p2_m_3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "in the conventional sense",
+              "meaning": "according to the usual, traditional meaning"
+            },
+            {
+              "id": "p2_m_4",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "prominent figure",
+              "meaning": "a well-known and respected person in a field"
+            },
+            {
+              "id": "p2_m_5",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "academic circles",
+              "meaning": "the community of scholars, researchers, and universities"
+            },
+            {
+              "id": "p2_m_6",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "devoted family man",
+              "meaning": "a husband or father deeply committed to his home life"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence with the exact missing grammar words (prepositions, articles, auxiliaries, or linkers).",
+          "items": [
+            {
+              "id": "p2_g1_1",
+              "sentence_id": "s5",
+              "prompt": "In my book, he's probably one of ___ most accomplished and well-known people I've ever had the opportunity ___ interview.",
+              "cues": [],
+              "answers": [
+                "the",
+                "to"
+              ],
+              "full_sentence": "In my book, he's probably one of the most accomplished and well-known people I've ever had the opportunity to interview."
+            },
+            {
+              "id": "p2_g1_2",
+              "sentence_id": "s6",
+              "prompt": "Of course, he's not a celebrity or a famous person ___ the conventional sense, but he's certainly a prominent figure in his academic circles and is really popular ___ the students at my university.",
+              "cues": [],
+              "answers": [
+                "in",
+                "among"
+              ],
+              "full_sentence": "Of course, he's not a celebrity or a famous person in the conventional sense, but he's certainly a prominent figure in his academic circles and is really popular among the students at my university."
+            },
+            {
+              "id": "p2_g1_6b",
+              "sentence_id": "s6b",
+              "prompt": "I think that's partly because ___ his quirky, mischievous side, too.",
+              "cues": [],
+              "answers": [
+                "of"
+              ],
+              "full_sentence": "I think that's partly because of his quirky, mischievous side, too."
+            },
+            {
+              "id": "p2_g1_3",
+              "sentence_id": "s7",
+              "prompt": "He makes a lot of dark, dry jokes ___ his lectures, so his classes are kind ___ unforgettable.",
+              "cues": [],
+              "answers": [
+                "during",
+                "of"
+              ],
+              "full_sentence": "He makes a lot of dark, dry jokes during his lectures, so his classes are kind of unforgettable."
+            },
+            {
+              "id": "p2_g1_4",
+              "sentence_id": "s8",
+              "prompt": "He's really demanding ___ a professor, but from the stories he's shared ___ us, he's also a very good person and a devoted family man.",
+              "cues": [],
+              "answers": [
+                "as",
+                "with"
+              ],
+              "full_sentence": "He's really demanding as a professor, but from the stories he's shared with us, he's also a very good person and a devoted family man."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning cues provided below each sentence.",
+          "items": [
+            {
+              "id": "p2_g2_1",
+              "sentence_id": "s5",
+              "prompt": "In my ___, he's probably one of the most ___ and ___ people I've ever had the ___ to interview.",
+              "cues": [
+                "opinion idiom word",
+                "highly achieved",
+                "widely recognized",
+                "lucky chance"
+              ],
+              "answers": [
+                "book",
+                "accomplished",
+                "well-known",
+                "opportunity"
+              ],
+              "full_sentence": "In my book, he's probably one of the most accomplished and well-known people I've ever had the opportunity to interview."
+            },
+            {
+              "id": "p2_g2_2",
+              "sentence_id": "s6",
+              "prompt": "Of course, he's not a ___ or a famous person in the ___ sense, but he's certainly a ___ ___ in his academic circles and is really popular among the students at my university.",
+              "cues": [
+                "pop star or actor",
+                "usual, standard",
+                "widely respected",
+                "public individual"
+              ],
+              "answers": [
+                "celebrity",
+                "conventional",
+                "prominent",
+                "figure"
+              ],
+              "full_sentence": "Of course, he's not a celebrity or a famous person in the conventional sense, but he's certainly a prominent figure in his academic circles and is really popular among the students at my university."
+            },
+            {
+              "id": "p2_g2_6b",
+              "sentence_id": "s6b",
+              "prompt": "I think that's ___ because of his ___, ___ side, too.",
+              "cues": [
+                "adv: in some measure",
+                "adj: playfully eccentric",
+                "adj: playfully teasing"
+              ],
+              "answers": [
+                "partly",
+                "quirky",
+                "mischievous"
+              ],
+              "full_sentence": "I think that's partly because of his quirky, mischievous side, too."
+            },
+            {
+              "id": "p2_g2_3",
+              "sentence_id": "s7",
+              "prompt": "He makes a lot of ___, ___ jokes during his ___, so his classes are kind of ___.",
+              "cues": [
+                "ironic, bleak humor",
+                "deadpan style",
+                "university talks",
+                "stays in your mind"
+              ],
+              "answers": [
+                "dark",
+                "dry",
+                "lectures",
+                "unforgettable"
+              ],
+              "full_sentence": "He makes a lot of dark, dry jokes during his lectures, so his classes are kind of unforgettable."
+            },
+            {
+              "id": "p2_g2_4",
+              "sentence_id": "s8",
+              "prompt": "He's really ___ as a professor, but from the stories he's ___ with us, he's also a very good person and a ___ ___ man.",
+              "cues": [
+                "strict and tough",
+                "told openly",
+                "deeply loyal",
+                "home-oriented"
+              ],
+              "answers": [
+                "demanding",
+                "shared",
+                "devoted",
+                "family"
+              ],
+              "full_sentence": "He's really demanding as a professor, but from the stories he's shared with us, he's also a very good person and a devoted family man."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall all missing collocations, key vocabulary, and grammar words without cues.",
+          "items": [
+            {
+              "id": "p2_g3_1",
+              "sentence_id": "s5",
+              "prompt": "___ my ___, he's probably one of ___ most ___ and ___ people I've ever had ___ ___ ___ interview.",
+              "cues": [],
+              "answers": [
+                "In",
+                "book",
+                "the",
+                "accomplished",
+                "well-known",
+                "the",
+                "opportunity",
+                "to"
+              ],
+              "full_sentence": "In my book, he's probably one of the most accomplished and well-known people I've ever had the opportunity to interview."
+            },
+            {
+              "id": "p2_g3_2",
+              "sentence_id": "s6",
+              "prompt": "Of course, he's not a ___ or a famous person ___ the ___ sense, but he's certainly a ___ ___ in his ___ ___ and is really popular ___ the students at my university.",
+              "cues": [],
+              "answers": [
+                "celebrity",
+                "in",
+                "conventional",
+                "prominent",
+                "figure",
+                "academic",
+                "circles",
+                "among"
+              ],
+              "full_sentence": "Of course, he's not a celebrity or a famous person in the conventional sense, but he's certainly a prominent figure in his academic circles and is really popular among the students at my university."
+            },
+            {
+              "id": "p2_g3_6b",
+              "sentence_id": "s6b",
+              "prompt": "I think ___ ___ ___ ___ ___ ___, ___ ___, too.",
+              "cues": [],
+              "answers": [
+                "that's",
+                "partly",
+                "because",
+                "of",
+                "his",
+                "quirky",
+                "mischievous",
+                "side"
+              ],
+              "full_sentence": "I think that's partly because of his quirky, mischievous side, too."
+            },
+            {
+              "id": "p2_g3_3",
+              "sentence_id": "s7",
+              "prompt": "He makes ___ ___ of ___, ___ jokes ___ his ___, so his classes are kind ___ ___.",
+              "cues": [],
+              "answers": [
+                "a",
+                "lot",
+                "dark",
+                "dry",
+                "during",
+                "lectures",
+                "of",
+                "unforgettable"
+              ],
+              "full_sentence": "He makes a lot of dark, dry jokes during his lectures, so his classes are kind of unforgettable."
+            },
+            {
+              "id": "p2_g3_4",
+              "sentence_id": "s8",
+              "prompt": "He's really ___ ___ a professor, but from the stories he's ___ ___ us, he's also a very good person and a ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "demanding",
+                "as",
+                "shared",
+                "with",
+                "devoted",
+                "family",
+                "man"
+              ],
+              "full_sentence": "He's really demanding as a professor, but from the stories he's shared with us, he's also a very good person and a devoted family man."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the prompt cues to rebuild each full sentence accurately in natural spoken English.",
+          "items": [
+            {
+              "id": "p2_r_1",
+              "sentence_id": "s5",
+              "cues": [
+                "my view",
+                "one of most successful",
+                "famous to me",
+                "chance to talk"
+              ],
+              "answer": "In my book, he's probably one of the most accomplished and well-known people I've ever had the opportunity to interview."
+            },
+            {
+              "id": "p2_r_2",
+              "sentence_id": "s6",
+              "cues": [
+                "not typical star",
+                "respected scholar",
+                "liked by campus students"
+              ],
+              "answer": "Of course, he's not a celebrity or a famous person in the conventional sense, but he's certainly a prominent figure in his academic circles and is really popular among the students at my university."
+            },
+            {
+              "id": "p2_r_6b",
+              "sentence_id": "s6b",
+              "cues": [
+                "partly due to",
+                "eccentric teasing streak"
+              ],
+              "answer": "I think that's partly because of his quirky, mischievous side, too."
+            },
+            {
+              "id": "p2_r_3",
+              "sentence_id": "s7",
+              "cues": [
+                "deadpan humor",
+                "while teaching",
+                "memorable sessions"
+              ],
+              "answer": "He makes a lot of dark, dry jokes during his lectures, so his classes are kind of unforgettable."
+            },
+            {
+              "id": "p2_r_4",
+              "sentence_id": "s8",
+              "cues": [
+                "strict teacher",
+                "tales he told",
+                "good heart",
+                "loyal father"
+              ],
+              "answer": "He's really demanding as a professor, but from the stories he's shared with us, he's also a very good person and a devoted family man."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Interview Topic & Confidentiality",
+      "summary": "Explain the banking topic you discussed and why publicly available data was not enough.",
+      "sentence_ids": [
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful word or expression from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p3_m_1",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "interest rate risk management",
+              "meaning": "controlling financial exposure when borrowing rates change"
+            },
+            {
+              "id": "p3_m_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "readily available",
+              "meaning": "easy to find and access right away"
+            },
+            {
+              "id": "p3_m_3",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "highly confidential matter",
+              "meaning": "a sensitive issue kept strictly private inside an organization"
+            },
+            {
+              "id": "p3_m_4",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "senior management",
+              "meaning": "the top-level executives who lead a company"
+            },
+            {
+              "id": "p3_m_5",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "industry experience",
+              "meaning": "hands-on practical knowledge gained by working in a sector"
+            },
+            {
+              "id": "p3_m_6",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "commercial banking",
+              "meaning": "banking services provided to businesses and individuals"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence with the exact missing grammar words (prepositions, articles, auxiliaries, or linkers).",
+          "items": [
+            {
+              "id": "p3_g1_1",
+              "sentence_id": "s9",
+              "prompt": "Regarding the interview, I interviewed him ___ campus last year ___ interest rate risk management in Vietnamese commercial banking.",
+              "cues": [],
+              "answers": [
+                "on",
+                "about"
+              ],
+              "full_sentence": "Regarding the interview, I interviewed him on campus last year about interest rate risk management in Vietnamese commercial banking."
+            },
+            {
+              "id": "p3_g1_2",
+              "sentence_id": "s10",
+              "prompt": "You know, interest rates ___ published online every day, so that information ___ readily available.",
+              "cues": [],
+              "answers": [
+                "are",
+                "is"
+              ],
+              "full_sentence": "You know, interest rates are published online every day, so that information is readily available."
+            },
+            {
+              "id": "p3_g1_3",
+              "sentence_id": "s11",
+              "prompt": "But interest rate risk management is ___ highly confidential matter, and commercial banks usually keep that information ___ senior management.",
+              "cues": [],
+              "answers": [
+                "a",
+                "within"
+              ],
+              "full_sentence": "But interest rate risk management is a highly confidential matter, and commercial banks usually keep that information within senior management."
+            },
+            {
+              "id": "p3_g1_4",
+              "sentence_id": "s12",
+              "prompt": "So I really had ___ ask for help and interview someone ___ industry experience to get the information I needed.",
+              "cues": [],
+              "answers": [
+                "to",
+                "with"
+              ],
+              "full_sentence": "So I really had to ask for help and interview someone with industry experience to get the information I needed."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning cues provided below each sentence.",
+          "items": [
+            {
+              "id": "p3_g2_1",
+              "sentence_id": "s9",
+              "prompt": "___ the interview, I interviewed him on ___ last year about interest rate ___ management in Vietnamese ___ banking.",
+              "cues": [
+                "with respect to",
+                "university grounds",
+                "potential loss",
+                "retail/business type"
+              ],
+              "answers": [
+                "Regarding",
+                "campus",
+                "risk",
+                "commercial"
+              ],
+              "full_sentence": "Regarding the interview, I interviewed him on campus last year about interest rate risk management in Vietnamese commercial banking."
+            },
+            {
+              "id": "p3_g2_2",
+              "sentence_id": "s10",
+              "prompt": "You know, interest rates are ___ online every day, so that information is ___ ___.",
+              "cues": [
+                "released openly",
+                "easily, freely",
+                "open to access"
+              ],
+              "answers": [
+                "published",
+                "readily",
+                "available"
+              ],
+              "full_sentence": "You know, interest rates are published online every day, so that information is readily available."
+            },
+            {
+              "id": "p3_g2_3",
+              "sentence_id": "s11",
+              "prompt": "But interest rate risk management is a ___ ___ ___, and commercial banks usually keep that information within ___ management.",
+              "cues": [
+                "extremely, very",
+                "kept secret",
+                "topic or issue",
+                "top executive"
+              ],
+              "answers": [
+                "highly",
+                "confidential",
+                "matter",
+                "senior"
+              ],
+              "full_sentence": "But interest rate risk management is a highly confidential matter, and commercial banks usually keep that information within senior management."
+            },
+            {
+              "id": "p3_g2_4",
+              "sentence_id": "s12",
+              "prompt": "So I really had to ___ for help and interview someone with ___ ___ to get the information I ___.",
+              "cues": [
+                "request support",
+                "business sector",
+                "real-world background",
+                "required"
+              ],
+              "answers": [
+                "ask",
+                "industry",
+                "experience",
+                "needed"
+              ],
+              "full_sentence": "So I really had to ask for help and interview someone with industry experience to get the information I needed."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall all missing collocations, key vocabulary, and grammar words without cues.",
+          "items": [
+            {
+              "id": "p3_g3_1",
+              "sentence_id": "s9",
+              "prompt": "___ the interview, I interviewed him ___ ___ last year ___ interest rate ___ ___ in Vietnamese ___ banking.",
+              "cues": [],
+              "answers": [
+                "Regarding",
+                "on",
+                "campus",
+                "about",
+                "risk",
+                "management",
+                "commercial"
+              ],
+              "full_sentence": "Regarding the interview, I interviewed him on campus last year about interest rate risk management in Vietnamese commercial banking."
+            },
+            {
+              "id": "p3_g3_2",
+              "sentence_id": "s10",
+              "prompt": "You know, interest rates ___ ___ online every day, so that information ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "are",
+                "published",
+                "is",
+                "readily",
+                "available"
+              ],
+              "full_sentence": "You know, interest rates are published online every day, so that information is readily available."
+            },
+            {
+              "id": "p3_g3_3",
+              "sentence_id": "s11",
+              "prompt": "But interest rate risk management is ___ ___ ___ ___, and commercial banks usually ___ that information ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "a",
+                "highly",
+                "confidential",
+                "matter",
+                "keep",
+                "within",
+                "senior",
+                "management"
+              ],
+              "full_sentence": "But interest rate risk management is a highly confidential matter, and commercial banks usually keep that information within senior management."
+            },
+            {
+              "id": "p3_g3_4",
+              "sentence_id": "s12",
+              "prompt": "So I really had ___ ___ ___ help and interview someone ___ ___ ___ ___ get the information I ___.",
+              "cues": [],
+              "answers": [
+                "to",
+                "ask",
+                "for",
+                "with",
+                "industry",
+                "experience",
+                "to",
+                "needed"
+              ],
+              "full_sentence": "So I really had to ask for help and interview someone with industry experience to get the information I needed."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the prompt cues to rebuild each full sentence accurately in natural spoken English.",
+          "items": [
+            {
+              "id": "p3_r_1",
+              "sentence_id": "s9",
+              "cues": [
+                "talking about interview",
+                "at university",
+                "last year",
+                "bank rate topic"
+              ],
+              "answer": "Regarding the interview, I interviewed him on campus last year about interest rate risk management in Vietnamese commercial banking."
+            },
+            {
+              "id": "p3_r_2",
+              "sentence_id": "s10",
+              "cues": [
+                "daily rates online",
+                "easy to obtain"
+              ],
+              "answer": "You know, interest rates are published online every day, so that information is readily available."
+            },
+            {
+              "id": "p3_r_3",
+              "sentence_id": "s11",
+              "cues": [
+                "very private subject",
+                "kept inside top leaders"
+              ],
+              "answer": "But interest rate risk management is a highly confidential matter, and commercial banks usually keep that information within senior management."
+            },
+            {
+              "id": "p3_r_4",
+              "sentence_id": "s12",
+              "cues": [
+                "request assistance",
+                "someone inside sector",
+                "obtain needed details"
+              ],
+              "answer": "So I really had to ask for help and interview someone with industry experience to get the information I needed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Process & Reflection",
+      "summary": "Walk through how you arranged the interview and reflect on the lasting insights and respect you gained.",
+      "sentence_ids": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful word or expression from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p4_m_1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "schedule an appointment",
+              "meaning": "formally arrange a set time to meet someone"
+            },
+            {
+              "id": "p4_m_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "relevant to",
+              "meaning": "directly connected or useful for a specific topic"
+            },
+            {
+              "id": "p4_m_3",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "behind-the-scenes insights",
+              "meaning": "private, insider understanding not visible to the public"
+            },
+            {
+              "id": "p4_m_4",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "walked away with",
+              "meaning": "left a situation having gained something valuable"
+            },
+            {
+              "id": "p4_m_5",
+              "round": 2,
+              "type": "noun",
+              "phrase": "mentor",
+              "meaning": "an experienced advisor who guides and supports someone less experienced"
+            },
+            {
+              "id": "p4_m_6",
+              "round": 2,
+              "type": "expression",
+              "phrase": "looking back",
+              "meaning": "reflecting on a past event with present perspective"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence with the exact missing grammar words (prepositions, articles, auxiliaries, or linkers).",
+          "items": [
+            {
+              "id": "p4_g1_1",
+              "sentence_id": "s13",
+              "prompt": "I scheduled ___ appointment with him, prepared a list of questions relevant ___ my paper, and discussed those topics with him.",
+              "cues": [],
+              "answers": [
+                "an",
+                "to"
+              ],
+              "full_sentence": "I scheduled an appointment with him, prepared a list of questions relevant to my paper, and discussed those topics with him."
+            },
+            {
+              "id": "p4_g1_2",
+              "sentence_id": "s14",
+              "prompt": "Looking back, he gave me a lot ___ practical, behind-the-scenes insights ___ I otherwise couldn't have found online.",
+              "cues": [],
+              "answers": [
+                "of",
+                "that"
+              ],
+              "full_sentence": "Looking back, he gave me a lot of practical, behind-the-scenes insights that I otherwise couldn't have found online."
+            },
+            {
+              "id": "p4_g1_3",
+              "sentence_id": "s15",
+              "prompt": "I walked away ___ the information I needed and even more respect ___ him as an expert, mentor, and friend.",
+              "cues": [],
+              "answers": [
+                "with",
+                "for"
+              ],
+              "full_sentence": "I walked away with the information I needed and even more respect for him as an expert, mentor, and friend."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning cues provided below each sentence.",
+          "items": [
+            {
+              "id": "p4_g2_1",
+              "sentence_id": "s13",
+              "prompt": "I ___ an ___ with him, prepared a list of questions ___ to my paper, and ___ those topics with him.",
+              "cues": [
+                "booked a time",
+                "formal meeting slot",
+                "closely tied",
+                "talked through"
+              ],
+              "answers": [
+                "scheduled",
+                "appointment",
+                "relevant",
+                "discussed"
+              ],
+              "full_sentence": "I scheduled an appointment with him, prepared a list of questions relevant to my paper, and discussed those topics with him."
+            },
+            {
+              "id": "p4_g2_2",
+              "sentence_id": "s14",
+              "prompt": "___ back, he gave me a lot of ___, ___ insights that I ___ couldn't have found online.",
+              "cues": [
+                "glancing in memory",
+                "useful, realistic",
+                "private insider",
+                "without that help"
+              ],
+              "answers": [
+                "Looking",
+                "practical",
+                "behind-the-scenes",
+                "otherwise"
+              ],
+              "full_sentence": "Looking back, he gave me a lot of practical, behind-the-scenes insights that I otherwise couldn't have found online."
+            },
+            {
+              "id": "p4_g2_3",
+              "sentence_id": "s15",
+              "prompt": "I walked ___ with the information I needed and even more ___ for him as an ___, ___, and friend.",
+              "cues": [
+                "left carrying",
+                "high regard",
+                "specialist",
+                "guiding teacher"
+              ],
+              "answers": [
+                "away",
+                "respect",
+                "expert",
+                "mentor"
+              ],
+              "full_sentence": "I walked away with the information I needed and even more respect for him as an expert, mentor, and friend."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall all missing collocations, key vocabulary, and grammar words without cues.",
+          "items": [
+            {
+              "id": "p4_g3_1",
+              "sentence_id": "s13",
+              "prompt": "I ___ ___ ___ with him, prepared a list of questions ___ ___ my paper, and ___ those topics ___ him.",
+              "cues": [],
+              "answers": [
+                "scheduled",
+                "an",
+                "appointment",
+                "relevant",
+                "to",
+                "discussed",
+                "with"
+              ],
+              "full_sentence": "I scheduled an appointment with him, prepared a list of questions relevant to my paper, and discussed those topics with him."
+            },
+            {
+              "id": "p4_g3_2",
+              "sentence_id": "s14",
+              "prompt": "___ ___, he gave me ___ ___ ___ ___, ___ insights ___ I ___ couldn't have found online.",
+              "cues": [],
+              "answers": [
+                "Looking",
+                "back",
+                "a",
+                "lot",
+                "of",
+                "practical",
+                "behind-the-scenes",
+                "that",
+                "otherwise"
+              ],
+              "full_sentence": "Looking back, he gave me a lot of practical, behind-the-scenes insights that I otherwise couldn't have found online."
+            },
+            {
+              "id": "p4_g3_3",
+              "sentence_id": "s15",
+              "prompt": "I ___ ___ ___ the information I needed and even more ___ ___ him as ___ ___, ___, and friend.",
+              "cues": [],
+              "answers": [
+                "walked",
+                "away",
+                "with",
+                "respect",
+                "for",
+                "an",
+                "expert",
+                "mentor"
+              ],
+              "full_sentence": "I walked away with the information I needed and even more respect for him as an expert, mentor, and friend."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the prompt cues to rebuild each full sentence accurately in natural spoken English.",
+          "items": [
+            {
+              "id": "p4_r_1",
+              "sentence_id": "s13",
+              "cues": [
+                "booked meeting",
+                "prepared paper-linked Qs",
+                "talked over topics"
+              ],
+              "answer": "I scheduled an appointment with him, prepared a list of questions relevant to my paper, and discussed those topics with him."
+            },
+            {
+              "id": "p4_r_2",
+              "sentence_id": "s14",
+              "cues": [
+                "reflecting later",
+                "insider knowledge",
+                "not on the web"
+              ],
+              "answer": "Looking back, he gave me a lot of practical, behind-the-scenes insights that I otherwise couldn't have found online."
+            },
+            {
+              "id": "p4_r_3",
+              "sentence_id": "s15",
+              "cues": [
+                "gained info",
+                "deeper admiration",
+                "specialist + guide + friend"
+              ],
+              "answer": "I walked away with the information I needed and even more respect for him as an expert, mentor, and friend."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify and correct the grammar mistake in each sentence from Card 06.",
+      "items": [
+        {
+          "id": "ec1",
+          "part_ref": "part_1",
+          "flawed": "I conducted an interview with one of my university professor for a research paper.",
+          "corrected": "I conducted an interview with one of my university professors for a research paper.",
+          "focus": "Plural noun after 'one of my'"
+        },
+        {
+          "id": "ec2",
+          "part_ref": "part_1",
+          "flawed": "He holds a PhD on finance at my university.",
+          "corrected": "He holds a PhD in finance at my university.",
+          "focus": "Preposition 'in' with academic fields"
+        },
+        {
+          "id": "ec3",
+          "part_ref": "part_1",
+          "flawed": "Apart for his academic responsibilities, he also works as a consultant.",
+          "corrected": "Apart from his academic responsibilities, he also works as a consultant.",
+          "focus": "Preposition 'from' after 'apart'"
+        },
+        {
+          "id": "ec4",
+          "part_ref": "part_1",
+          "flawed": "He takes an active role on our university's youth union.",
+          "corrected": "He takes an active role in our university's youth union.",
+          "focus": "Preposition 'in' with organizations"
+        },
+        {
+          "id": "ec5",
+          "part_ref": "part_2",
+          "flawed": "He's one of the most accomplished people I ever had the chance to interview.",
+          "corrected": "He's one of the most accomplished people I've ever had the chance to interview.",
+          "focus": "Present perfect with superlative + 'ever'"
+        },
+        {
+          "id": "ec6",
+          "part_ref": "part_2",
+          "flawed": "He's really popular between the students at my university.",
+          "corrected": "He's really popular among the students at my university.",
+          "focus": "'Among' for a group of more than two"
+        },
+        {
+          "id": "ec7",
+          "part_ref": "part_2",
+          "flawed": "He's really demanded as a professor, but he's a very good person.",
+          "corrected": "He's really demanding as a professor, but he's a very good person.",
+          "focus": "'-ing' vs '-ed' adjective form"
+        },
+        {
+          "id": "ec8",
+          "part_ref": "part_3",
+          "flawed": "Interest rates are publish online every single day.",
+          "corrected": "Interest rates are published online every single day.",
+          "focus": "Past participle in passive voice"
+        },
+        {
+          "id": "ec9",
+          "part_ref": "part_3",
+          "flawed": "That information is readily availably to the public.",
+          "corrected": "That information is readily available to the public.",
+          "focus": "Adjective form after linking verb 'is'"
+        },
+        {
+          "id": "ec10",
+          "part_ref": "part_3",
+          "flawed": "Banks usually keep that information inside senior managements.",
+          "corrected": "Banks usually keep that information within senior management.",
+          "focus": "Uncountable noun 'management'"
+        },
+        {
+          "id": "ec11",
+          "part_ref": "part_4",
+          "flawed": "I prepared a list of questions relevant with my paper.",
+          "corrected": "I prepared a list of questions relevant to my paper.",
+          "focus": "Preposition 'to' after 'relevant'"
+        },
+        {
+          "id": "ec12",
+          "part_ref": "part_4",
+          "flawed": "He gave me insights that I otherwise couldn't have find online.",
+          "corrected": "He gave me insights that I otherwise couldn't have found online.",
+          "focus": "Past unreal modal 'couldn't have + past participle'"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Reuse each high-value sentence frame from Card 06 across different official IELTS Speaking questions.",
+      "items": [
+        {
+          "id": "ct1",
+          "part_ref": "part_1",
+          "target_frame": "Apart from [role A], he/she is also [role B] in my country/area.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "ielts_question": "Describe a popular or famous person in your country/area",
+              "context": "Popular local figure",
+              "prompt": "Highlight a public figure's dual roles.",
+              "sample_response": "Apart from his charity work, he's also a well-known television host in my country."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0053",
+              "ielts_question": "Do you know any famous people in your area?",
+              "context": "Famous local person",
+              "prompt": "Mention someone known for two things.",
+              "sample_response": "Apart from running a local bakery, she's also a food blogger followed by thousands in our area."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "ielts_question": "Describe a famous person you would like to meet",
+              "context": "Person you'd like to meet",
+              "prompt": "Describe a role model's multiple hats.",
+              "sample_response": "Apart from leading an engineering team, she's also an active speaker for women in technology."
+            }
+          ]
+        },
+        {
+          "id": "ct2",
+          "part_ref": "part_1",
+          "target_frame": "He/She takes an active role in [organization/community].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "ielts_question": "Describe a popular or famous person in your country/area",
+              "context": "Community reputation",
+              "prompt": "Show civic involvement.",
+              "sample_response": "She takes an active role in several youth education charities across our city."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0095",
+              "ielts_question": "What would parents prepare for their kids when they first go to school?",
+              "context": "Parents preparing kids",
+              "prompt": "Describe engaged parents at school.",
+              "sample_response": "Some parents also take an active role in parent-teacher committees during the first school year."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "ielts_question": "Describe a famous person you would like to meet",
+              "context": "Admired public figure",
+              "prompt": "Highlight leadership beyond fame.",
+              "sample_response": "He takes an active role in mentoring young musicians who can't afford private lessons."
+            }
+          ]
+        },
+        {
+          "id": "ct3",
+          "part_ref": "part_2",
+          "target_frame": "In my book, he/she is one of the most accomplished and well-known people in [field].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "ielts_question": "Describe a famous person you would like to meet",
+              "context": "Dream interview",
+              "prompt": "Justify wanting to meet an expert.",
+              "sample_response": "In my book, she's one of the most accomplished and well-known architects in Southeast Asia."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C131",
+              "ielts_question": "Describe an advertisement featuring a famous person",
+              "context": "Famous person in an ad",
+              "prompt": "Give credibility to a celebrity endorser.",
+              "sample_response": "In my book, he's one of the most accomplished athletes in our region, which makes the ad believable."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0001",
+              "ielts_question": "Do people become famous because of their talent?",
+              "context": "Fame and talent",
+              "prompt": "Point to genuine merit.",
+              "sample_response": "In my book, the most respected artists are the ones who remain deeply accomplished long after their debut."
+            }
+          ]
+        },
+        {
+          "id": "ct4",
+          "part_ref": "part_2",
+          "target_frame": "Not a celebrity in the conventional sense, but certainly a prominent figure in [circle].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0053",
+              "ielts_question": "Do you know any famous people in your area?",
+              "context": "Local celebrity",
+              "prompt": "Reframe what 'famous' means locally.",
+              "sample_response": "He's not a celebrity in the conventional sense, but he's certainly a prominent figure in our local theater scene."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0013",
+              "ielts_question": "Is it possible for people to become famous without talent?",
+              "context": "Fame without talent",
+              "prompt": "Contrast hype with real respect.",
+              "sample_response": "Many scholars aren't celebrities in the conventional sense, yet they are prominent figures in their own fields."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C028",
+              "ielts_question": "Describe a person who learned something new without a teacher",
+              "context": "Self-taught learner",
+              "prompt": "Describe a niche community expert.",
+              "sample_response": "She's not famous in the conventional sense, but she's a prominent figure among self-taught illustrators online."
+            }
+          ]
+        },
+        {
+          "id": "ct5",
+          "part_ref": "part_2",
+          "target_frame": "He/She is really demanding as a [role], but also a very good person.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0140",
+              "ielts_question": "Did any teacher require you to strictly follow these rules?",
+              "context": "Strict teacher rules",
+              "prompt": "Balance strictness with warmth.",
+              "sample_response": "My math teacher was really demanding in class, but she genuinely cared about every student's progress."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0141",
+              "ielts_question": "What rules did your teacher tell you when you were a child?",
+              "context": "Childhood rules",
+              "prompt": "Recall a strict but kind mentor.",
+              "sample_response": "He was demanding about classroom rules, yet outside class he was patient and encouraging."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0093",
+              "ielts_question": "Did you ever tell anybody that you are interested in this subject?",
+              "context": "Sharing subject interest",
+              "prompt": "Explain why a strict teacher inspired you.",
+              "sample_response": "He was demanding as a supervisor, but his enthusiasm made me feel proud to tell others I loved the subject."
+            }
+          ]
+        },
+        {
+          "id": "ct6",
+          "part_ref": "part_3",
+          "target_frame": "That basic information is readily available online, but [topic] is a different matter.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C028",
+              "ielts_question": "Describe a person who learned something new without a teacher",
+              "context": "Self-learning limits",
+              "prompt": "Compare online tutorials with real mastery.",
+              "sample_response": "Basic coding syntax is readily available online, but building reliable software architecture is a different matter."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0093",
+              "ielts_question": "Did you ever tell anybody that you are interested in this subject?",
+              "context": "Academic interest",
+              "prompt": "Explain why talking to experts helps.",
+              "sample_response": "Exam syllabi are readily available online, but knowing what a subject actually feels like in practice is a different matter."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0059",
+              "ielts_question": "What's your hometown famous for?",
+              "context": "Hometown fame",
+              "prompt": "Contrast tourist facts with local culture.",
+              "sample_response": "Our town's landmarks are readily available online, but understanding the stories behind them is a different matter."
+            }
+          ]
+        },
+        {
+          "id": "ct7",
+          "part_ref": "part_3",
+          "target_frame": "It's a highly confidential matter usually kept within [group].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C131",
+              "ielts_question": "Describe an advertisement featuring a famous person",
+              "context": "Advertising industry",
+              "prompt": "Reference behind-the-scenes deal terms.",
+              "sample_response": "Celebrity endorsement fees are usually a highly confidential matter kept within agencies and senior staff."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C137",
+              "ielts_question": "Describe a time when you missed or were late for an important meeting/appointment",
+              "context": "Missed meeting",
+              "prompt": "Explain the sensitivity of an appointment.",
+              "sample_response": "It was a client budget review, a highly confidential matter kept within the project leads."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0001",
+              "ielts_question": "Do people become famous because of their talent?",
+              "context": "Fame and industry",
+              "prompt": "Note private vetting behind success.",
+              "sample_response": "Contract negotiations are a highly confidential matter usually kept within talent managers and studios."
+            }
+          ]
+        },
+        {
+          "id": "ct8",
+          "part_ref": "part_4",
+          "target_frame": "I scheduled an appointment with him/her and prepared a list of questions relevant to [goal].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C137",
+              "ielts_question": "Describe a time when you missed or were late for an important meeting/appointment",
+              "context": "Important appointment",
+              "prompt": "Set up the context before a delay.",
+              "sample_response": "I scheduled an appointment with the advisor and prepared a list of questions relevant to my application."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "ielts_question": "Describe a famous person you would like to meet",
+              "context": "Meeting a famous person",
+              "prompt": "Describe how you would prepare.",
+              "sample_response": "If I got the chance, I'd schedule an appointment and prepare a list of questions relevant to her early career."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0095",
+              "ielts_question": "What would parents prepare for their kids when they first go to school?",
+              "context": "School preparation",
+              "prompt": "Adapt to parents meeting teachers.",
+              "sample_response": "Many parents schedule an appointment with the school and prepare a list of questions relevant to daily routines."
+            }
+          ]
+        },
+        {
+          "id": "ct9",
+          "part_ref": "part_4",
+          "target_frame": "Looking back, he/she gave me practical, behind-the-scenes insights I otherwise couldn't have found online.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C028",
+              "ielts_question": "Describe a person who learned something new without a teacher",
+              "context": "Learning without a teacher",
+              "prompt": "Reflect on rare advice from a peer.",
+              "sample_response": "Looking back, that short chat gave me practical, behind-the-scenes insights I otherwise couldn't have found online."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0140",
+              "ielts_question": "Did any teacher require you to strictly follow these rules?",
+              "context": "Strict teacher",
+              "prompt": "Re-evaluate strict guidance positively.",
+              "sample_response": "Looking back, my teacher's strict feedback gave me practical insights I otherwise couldn't have picked up on my own."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0059",
+              "ielts_question": "What's your hometown famous for?",
+              "context": "Hometown culture",
+              "prompt": "Appreciate local stories over brochures.",
+              "sample_response": "Looking back, listening to older neighbors gave me behind-the-scenes insights about our town I couldn't have found online."
+            }
+          ]
+        },
+        {
+          "id": "ct10",
+          "part_ref": "part_4",
+          "target_frame": "I walked away with [benefit] and even more respect for him/her as [role].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "ielts_question": "Describe a famous person you would like to meet",
+              "context": "Hoped-for takeaway",
+              "prompt": "Imagine how a dream meeting would end.",
+              "sample_response": "I'm sure I'd walk away with fresh ideas and even more respect for her as a creator."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0141",
+              "ielts_question": "What rules did your teacher tell you when you were a child?",
+              "context": "Lessons from childhood",
+              "prompt": "Summarize lasting gratitude for a teacher.",
+              "sample_response": "Looking back, I walked away with strong habits and even more respect for him as an educator."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C137",
+              "ielts_question": "Describe a time when you missed or were late for an important meeting/appointment",
+              "context": "After a late meeting",
+              "prompt": "Show a positive outcome after apologizing.",
+              "sample_response": "I walked away with a rescheduled plan and even more respect for her as a calm, patient mentor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a natural 2-minute response using the part outline, target phrases, and canonical model answer below.",
+      "items": [
+        {
+          "id": "sp_card06",
+          "question": "Describe a time when you interviewed a famous person",
+          "cue_points": [
+            "Who the famous person was",
+            "When and where you interviewed this person",
+            "What you talked about during the interview",
+            "And explain how you feel about the experience"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Academic Profile & Roles",
+              "goal": "Introduce the research-paper interview and the professor's finance, consulting, and campus roles.",
+              "keywords": [
+                "conducted an interview",
+                "research paper",
+                "holds a PhD",
+                "consultant",
+                "active role"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Reputation & Teaching Personality",
+              "goal": "Explain why he is prominent in academic circles and loved for his dry humor.",
+              "keywords": [
+                "in my book",
+                "accomplished",
+                "conventional sense",
+                "prominent figure",
+                "devoted family man"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Interview Topic & Confidentiality",
+              "goal": "Clarify why interest rate risk management required an insider interview.",
+              "keywords": [
+                "commercial banking",
+                "readily available",
+                "highly confidential",
+                "senior management",
+                "industry experience"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Process & Reflection",
+              "goal": "Describe scheduling, preparing questions, and walking away with insider insights and respect.",
+              "keywords": [
+                "scheduled an appointment",
+                "relevant to",
+                "behind-the-scenes",
+                "walked away with",
+                "mentor"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0053",
+              "text": "Do you know any famous people in your area?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0059",
+              "text": "What's your hometown famous for?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0140",
+              "text": "Did any teacher require you to strictly follow these rules?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0141",
+              "text": "What rules did your teacher tell you when you were a child?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "text": "Describe a popular or famous person in your country/area"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "text": "Describe a famous person you would like to meet"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C028",
+              "text": "Describe a person who learned something new without a teacher"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C131",
+              "text": "Describe an advertisement featuring a famous person"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C137",
+              "text": "Describe a time when you missed or were late for an important meeting/appointment"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0001",
+              "text": "Do people become famous because of their talent?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0013",
+              "text": "Is it possible for people to become famous without talent?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0093",
+              "text": "Did you ever tell anybody that you are interested in this subject?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0095",
+              "text": "What would parents prepare for their kids when they first go to school?"
+            }
+          ],
+          "target_phrases": [
+            "conducted an interview",
+            "holds a PhD in finance",
+            "apart from his academic responsibilities",
+            "takes an active role",
+            "in my book",
+            "in the conventional sense",
+            "prominent figure in his academic circles",
+            "readily available",
+            "highly confidential matter",
+            "behind-the-scenes insights",
+            "walked away with"
+          ],
+          "model_answer": "When I saw this prompt, I immediately thought of an interview I conducted with one of my university professors for a research paper I had to submit in my junior year.\n\nHe's a finance professor at my university and holds a PhD in finance. Apart from his academic responsibilities, like teaching and helping us with our research, he's also a consultant for several private firms and banks in my country. He also takes an active role in our university's youth union, so he's a really active person.\n\nIn my book, he's probably one of the most accomplished and well-known people I've ever had the opportunity to interview. Of course, he's not a celebrity or a famous person in the conventional sense, but he's certainly a prominent figure in his academic circles and is really popular among the students at my university. I think that's partly because of his quirky, mischievous side, too. He makes a lot of dark, dry jokes during his lectures, so his classes are kind of unforgettable. He's really demanding as a professor, but from the stories he's shared with us, he's also a very good person and a devoted family man.\n\nRegarding the interview, I interviewed him on campus last year about interest rate risk management in Vietnamese commercial banking. You know, interest rates are published online every day, so that information is readily available. But interest rate risk management is a highly confidential matter, and commercial banks usually keep that information within senior management. So I really had to ask for help and interview someone with industry experience to get the information I needed.\n\nI scheduled an appointment with him, prepared a list of questions relevant to my paper, and discussed those topics with him. Looking back, he gave me a lot of practical, behind-the-scenes insights that I otherwise couldn't have found online. I walked away with the information I needed and even more respect for him as an expert, mentor, and friend. I was really grateful for that opportunity. It was a lot of fun, too."
+        }
+      ]
+    }
+  ]
+}

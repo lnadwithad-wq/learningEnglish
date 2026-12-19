@@ -55,7 +55,13 @@ function computeStreak(studyLogs: Record<string, { secondsStudied: number }>): n
   return streak;
 }
 
-function HexagonRadar({ axes }: { axes: Array<{ label: string; pct: number; total: number }> }) {
+function HexagonRadar({
+  axes,
+  fillColor = 'rgba(103, 153, 108, 0.30)',
+}: {
+  axes: Array<{ label: string; pct: number; total: number }>;
+  fillColor?: string;
+}) {
   const cx = 170;
   const cy = 155;
   const radius = 98;
@@ -115,7 +121,7 @@ function HexagonRadar({ axes }: { axes: Array<{ label: string; pct: number; tota
       {/* Filled accuracy polygon */}
       <polygon
         points={dataPoints}
-        fill="rgba(78, 139, 87, 0.28)"
+        fill={fillColor}
         stroke="#3E2723"
         strokeWidth={2.2}
       />
@@ -221,6 +227,20 @@ export function ProgressPage({ topics }: { topics: TopicMeta[] }) {
     ],
     [attemptsList]
   );
+
+  const speakingRadarAxes = useMemo(
+    () => [
+      { label: 'Matching', ...calcAccuracy(['sp_matching']) },
+      { label: 'Gap-Fill', ...calcAccuracy(['sp_gap_fill']) },
+      { label: 'Error Fix', ...calcAccuracy(['sp_error_correction']) },
+      { label: 'Rebuild', ...calcAccuracy(['sp_reconstruction']) },
+      { label: 'Transfer', ...calcAccuracy(['sp_context_transfer']) },
+      { label: 'Speaking', ...calcAccuracy(['sp_prompt']) },
+    ],
+    [attemptsList]
+  );
+
+  const speakingDrillsCompleted = attemptsList.filter((a) => a.kind.startsWith('sp_')).length;
 
   // 3. Streak + Today Study Bar + Weekly Plan vs Actual
   const streak = computeStreak(snapshot.studyLogs);
@@ -494,42 +514,55 @@ export function ProgressPage({ topics }: { topics: TopicMeta[] }) {
         </div>
       </section>
 
-      {/* SECTION 3: EXERCISE PERFORMANCE + MASTERY COUNT */}
+      {/* SECTION 3: DUAL EXERCISE PERFORMANCE HEXAGONS (WRITING & SPEAKING) */}
       <div className="two-col">
-        <section className="card stack-md">
-          <h2>Exercise Performance</h2>
-          <HexagonRadar axes={radarAxes} />
+        <section className="card surface-writing stack-md">
+          <div className="eyebrow">Writing</div>
+          <h2>Writing Performance</h2>
+          <HexagonRadar axes={radarAxes} fillColor="rgba(103, 153, 108, 0.30)" />
         </section>
 
-        <section className="card stack-md">
-          <h2>Mastery Count</h2>
-          <div className="stack-sm">
-            {([1, 2, 3, 4, 5] as MasteryStage[]).map((stage) => {
-              const info = MASTERY_LABELS[stage];
-              return (
-                <div
-                  key={stage}
-                  className="card-flat row-between"
-                  style={{ padding: '11px 14px', flexWrap: 'nowrap' }}
-                >
-                  <div className="row" style={{ gap: 12, minWidth: 0 }}>
-                    <span className={`mastery-dot stage-${stage}`}>{info.code}</span>
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 700, fontSize: 14 }}>{info.title}</div>
-                      <div className="muted" style={{ fontSize: 12.5 }}>
-                        {info.desc}
-                      </div>
-                    </div>
-                  </div>
-                  <strong style={{ fontSize: 18, fontFamily: 'var(--ui)', flexShrink: 0 }}>
-                    {stageCounts[stage]}
-                  </strong>
-                </div>
-              );
-            })}
+        <section className="card surface-speaking stack-md">
+          <div className="row-between">
+            <div className="eyebrow">Speaking</div>
+            <span className="muted" style={{ fontSize: 12.5 }}>
+              {speakingDrillsCompleted} drills completed
+            </span>
           </div>
+          <h2>Speaking Performance</h2>
+          <HexagonRadar axes={speakingRadarAxes} fillColor="rgba(216, 134, 154, 0.30)" />
         </section>
       </div>
+
+      {/* SECTION 4: MASTERY COUNT */}
+      <section className="card stack-md">
+        <h2>Mastery Count</h2>
+        <div className="stack-sm">
+          {([1, 2, 3, 4, 5] as MasteryStage[]).map((stage) => {
+            const info = MASTERY_LABELS[stage];
+            return (
+              <div
+                key={stage}
+                className="card-flat row-between"
+                style={{ padding: '11px 14px', flexWrap: 'nowrap' }}
+              >
+                <div className="row" style={{ gap: 12, minWidth: 0 }}>
+                  <span className={`mastery-dot stage-${stage}`}>{info.code}</span>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontWeight: 700, fontSize: 14 }}>{info.title}</div>
+                    <div className="muted" style={{ fontSize: 12.5 }}>
+                      {info.desc}
+                    </div>
+                  </div>
+                </div>
+                <strong style={{ fontSize: 18, fontFamily: 'var(--ui)', flexShrink: 0 }}>
+                  {stageCounts[stage]}
+                </strong>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       {/* SECTION 4: PER-TOPIC UNIT COMPLETION COUNTS */}
       <section className="card stack-md">

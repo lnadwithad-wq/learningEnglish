@@ -1,0 +1,2997 @@
+{
+  "topic_id": 17,
+  "topic": "Pets & Animals",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 72,
+    "matching_rounds": 6,
+    "core_sentences": 24,
+    "gap_fill_items_total": 72,
+    "pass1_total_blanks": 98,
+    "pass2_total_blanks": 212,
+    "pass3_total_blanks": 325,
+    "context_transfer_prompts": 42,
+    "error_correction_items": 18,
+    "reconstruction_items": 24,
+    "speaking_questions": 10
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "plenty of [something]",
+          "meaning": "a large or more than sufficient amount of something"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "back in my hometown",
+          "meaning": "in the town or village where I grew up, contrasting with where I live now"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "a completely different story",
+          "meaning": "a situation that is totally unlike the previous one"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a pretty remote area",
+          "meaning": "a relatively isolated place far from major cities"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "completely untouched",
+          "meaning": "totally unaltered or undisturbed by human development"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "act like a natural corridor",
+          "meaning": "function as a safe passageway for wildlife moving between habitats"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "wander onto [farmland]",
+          "meaning": "roam or stray casually into an area without a fixed destination"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "from time to time",
+          "meaning": "occasionally, now and then, but not constantly"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "believe it or not",
+          "meaning": "surprising as it may sound, this is actually true"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "in my entire life",
+          "meaning": "at any point from the day I was born until now"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "structure",
+          "phrase": "it kind of depends",
+          "meaning": "the answer varies depending on the specific circumstances"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "structure",
+          "phrase": "that said",
+          "meaning": "introducing a contrasting point or reservation after what was just stated"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "stuck in cramped cages",
+          "meaning": "trapped in tiny, uncomfortable enclosures with barely any room to move"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "deal with [something]",
+          "meaning": "experience, cope with, or endure a difficult situation"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "structure",
+          "phrase": "what's the word",
+          "meaning": "a natural spoken filler used when searching your memory for a specific term"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "visibly distressed",
+          "meaning": "showing clear outward signs of anxiety, suffering, or stress"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "genuinely good",
+          "meaning": "truly high-quality and authentic, not just pretending to be"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "the name escapes me right now",
+          "meaning": "I cannot recall the specific name at this exact moment"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "do a great job with [conservation]",
+          "meaning": "perform very effectively in handling a particular effort or task"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a solid quality of life",
+          "meaning": "a reliably good standard of comfort, health, and well-being"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "our closest living relatives",
+          "meaning": "the existing species most closely related to humans evolutionarily"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "approach to life",
+          "meaning": "the general way a person or species handles daily existence and challenges"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "defuse tension",
+          "meaning": "calm down conflict or ease hostility before it escalates"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a matriarchal society",
+          "meaning": "a social group led and organized primarily by females"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "get the chance to [see something]",
+          "meaning": "have the opportunity to experience something"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "in real life",
+          "meaning": "physically in person rather than on a screen or in pictures"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be native to [a region]",
+          "meaning": "originate and naturally live in a particular geographic area"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "structure",
+          "phrase": "as far as I know",
+          "meaning": "to the best of my current knowledge, though I could be wrong"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "structure",
+          "phrase": "if we're talking about [something]",
+          "meaning": "narrowing the scope of a question to a specific category before answering"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "rely on [human care]",
+          "meaning": "depend on someone or something for survival or daily support"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "structure",
+          "phrase": "for one",
+          "meaning": "introducing the first reason among several"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "structure",
+          "phrase": "on top of that",
+          "meaning": "in addition to what was already mentioned; furthermore"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "feel awful [doing something]",
+          "meaning": "feel deeply guilty or sorry about doing something"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "blistering summer heat",
+          "meaning": "extremely intense, scorching hot summer weather"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "pouring rain",
+          "meaning": "very heavy, continuous rainfall"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "structure",
+          "phrase": "would much rather [have them indoors]",
+          "meaning": "strongly prefer one arrangement over the alternative"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "structure",
+          "phrase": "if I had to pick",
+          "meaning": "if I were forced to choose one option despite preferring neither"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "never set foot in [a place]",
+          "meaning": "never enter or visit a place even a single time"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "in all [22] years of my life",
+          "meaning": "across my entire lifespan up to the present"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "occasionally spot [wild animals]",
+          "meaning": "catch sight of something from time to time"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "structure",
+          "phrase": "like the idea of [V-ing]",
+          "meaning": "find a concept appealing in theory, even if you rarely do it"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "in its natural habitat",
+          "meaning": "living freely in the wild environment where the species belongs"
+        },
+        {
+          "id": "m43",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "not be big on [something]",
+          "meaning": "not be very enthusiastic about or fond of a particular activity"
+        },
+        {
+          "id": "m44",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "go deep into the wild",
+          "meaning": "venture far into remote, untamed wilderness"
+        },
+        {
+          "id": "m45",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "the exact same year as me",
+          "meaning": "born in the identical calendar year as I was"
+        },
+        {
+          "id": "m46",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "grow up together",
+          "meaning": "spend childhood and develop into adulthood side by side"
+        },
+        {
+          "id": "m47",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "pass away",
+          "meaning": "die (a gentle, respectful euphemism)"
+        },
+        {
+          "id": "m48",
+          "round": 4,
+          "type": "structure",
+          "phrase": "go [22 years] without ever [V-ing]",
+          "meaning": "pass a long stretch of time without doing something even once"
+        },
+        {
+          "id": "m49",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "come from social media",
+          "meaning": "originate from posts, clips, or content seen on online platforms"
+        },
+        {
+          "id": "m50",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "put on [wildlife documentaries]",
+          "meaning": "start playing a show, video, or audio track on a device"
+        },
+        {
+          "id": "m51",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "fall asleep",
+          "meaning": "drift off into sleep"
+        },
+        {
+          "id": "m52",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "more [clips] than usual",
+          "meaning": "a higher quantity than my normal habit"
+        },
+        {
+          "id": "m53",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "distinct dialects",
+          "meaning": "clearly recognizable, unique vocal patterns or communication styles"
+        },
+        {
+          "id": "m54",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "in the wild",
+          "meaning": "in natural, untamed surroundings rather than captivity"
+        },
+        {
+          "id": "m55",
+          "round": 5,
+          "type": "idiom",
+          "phrase": "know better than to [mess with us]",
+          "meaning": "be wise or sensible enough to avoid doing something risky"
+        },
+        {
+          "id": "m56",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "mess with [someone]",
+          "meaning": "provoke, interfere with, or pick a fight with someone"
+        },
+        {
+          "id": "m57",
+          "round": 5,
+          "type": "structure",
+          "phrase": "at the same time",
+          "meaning": "introducing a second, contrasting reaction held alongside the first"
+        },
+        {
+          "id": "m58",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "harass [other animals] for sport",
+          "meaning": "torment or chase other creatures purely for amusement rather than food"
+        },
+        {
+          "id": "m59",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "pretty distressing to watch",
+          "meaning": "quite upsetting or uncomfortable to look at"
+        },
+        {
+          "id": "m60",
+          "round": 5,
+          "type": "structure",
+          "phrase": "not as many as there used to be",
+          "meaning": "a smaller number now compared with the past"
+        },
+        {
+          "id": "m61",
+          "round": 6,
+          "type": "collocation",
+          "phrase": "chemicals sprayed on [forests]",
+          "meaning": "toxic substances dispersed over wooded areas"
+        },
+        {
+          "id": "m62",
+          "round": 6,
+          "type": "phrasal_verb",
+          "phrase": "be wiped out",
+          "meaning": "be completely destroyed or eliminated in large numbers"
+        },
+        {
+          "id": "m63",
+          "round": 6,
+          "type": "collocation",
+          "phrase": "nature reserves",
+          "meaning": "protected natural areas set aside to preserve wildlife and ecosystems"
+        },
+        {
+          "id": "m64",
+          "round": 6,
+          "type": "structure",
+          "phrase": "I'll be honest, though",
+          "meaning": "a candid spoken aside before admitting a weakness or gap"
+        },
+        {
+          "id": "m65",
+          "round": 6,
+          "type": "collocation",
+          "phrase": "can't name a single one",
+          "meaning": "unable to recall even one example"
+        },
+        {
+          "id": "m66",
+          "round": 6,
+          "type": "phrasal_verb",
+          "phrase": "brush up on [something]",
+          "meaning": "refresh or improve your rusty knowledge of a subject"
+        },
+        {
+          "id": "m67",
+          "round": 6,
+          "type": "structure",
+          "phrase": "to be honest",
+          "meaning": "speaking frankly or candidly"
+        },
+        {
+          "id": "m68",
+          "round": 6,
+          "type": "collocation",
+          "phrase": "a viral animal celebrity",
+          "meaning": "an animal that becomes wildly famous across the internet"
+        },
+        {
+          "id": "m69",
+          "round": 6,
+          "type": "collocation",
+          "phrase": "seem obsessed with [something]",
+          "meaning": "appear intensely fixated on or enthusiastic about a trend"
+        },
+        {
+          "id": "m70",
+          "round": 6,
+          "type": "collocation",
+          "phrase": "all over social media",
+          "meaning": "appearing everywhere across online feeds and platforms"
+        },
+        {
+          "id": "m71",
+          "round": 6,
+          "type": "structure",
+          "phrase": "other than that",
+          "meaning": "apart from the exception or point just mentioned"
+        },
+        {
+          "id": "m72",
+          "round": 6,
+          "type": "collocation",
+          "phrase": "beloved pretty much everywhere",
+          "meaning": "widely adored by people in almost every place"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "You don't typically see ___ wildlife around Hanoi ___ you go to the zoo, well, except ___ my school, ___ people somehow raise chickens and pigeons, so there's plenty ___ those.",
+          "cues": [],
+          "answers": [
+            "much",
+            "unless",
+            "at",
+            "where",
+            "of"
+          ],
+          "full_sentence": "You don't typically see much wildlife around Hanoi unless you go to the zoo, well, except at my school, where people somehow raise chickens and pigeons, so there's plenty of those.",
+          "note": "much wildlife (uncountable) | unless + clause | at my school | where | plenty of"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "Back ___ my hometown, ___, it's ___ completely different story.",
+          "cues": [],
+          "answers": [
+            "in",
+            "though",
+            "a"
+          ],
+          "full_sentence": "Back in my hometown, though, it's a completely different story.",
+          "note": "back in + place | mid-sentence 'though' | a completely different story"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "My family farms and we live ___ ___ pretty remote area, so there's a lot ___ nature ___.",
+          "cues": [],
+          "answers": [
+            "in",
+            "a",
+            "of",
+            "around"
+          ],
+          "full_sentence": "My family farms and we live in a pretty remote area, so there's a lot of nature around.",
+          "note": "live in a + area | a lot of nature around"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "Not completely untouched, obviously, but it acts ___ a natural corridor, so wild birds and animals wander ___ our farmland ___ time ___ time.",
+          "cues": [],
+          "answers": [
+            "like",
+            "onto",
+            "from",
+            "to"
+          ],
+          "full_sentence": "Not completely untouched, obviously, but it acts like a natural corridor, so wild birds and animals wander onto our farmland from time to time.",
+          "note": "act like + noun | wander onto (movement onto a surface) | from time to time"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Believe it ___ not, I've never actually ___ ___ a zoo ___ my entire life.",
+          "cues": [],
+          "answers": [
+            "or",
+            "been",
+            "to",
+            "in"
+          ],
+          "full_sentence": "Believe it or not, I've never actually been to a zoo in my entire life.",
+          "note": "believe it or not | been to a place | in my entire life"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "That said, I wouldn't feel great seeing animals stuck ___ cramped cages dealing ___, what's the word, zoochosis, ___ they're visibly distressed ___ their environment.",
+          "cues": [],
+          "answers": [
+            "in",
+            "with",
+            "where",
+            "by"
+          ],
+          "full_sentence": "That said, I wouldn't feel great seeing animals stuck in cramped cages dealing with, what's the word, zoochosis, where they're visibly distressed by their environment.",
+          "note": "stuck in | deal with | where (in which) | distressed by"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "There's a well-known one ___ China, the name escapes ___ right now, ___ apparently does a great job ___ conservation and giving animals a solid quality ___ life.",
+          "cues": [],
+          "answers": [
+            "in",
+            "me",
+            "that",
+            "with",
+            "of"
+          ],
+          "full_sentence": "There's a well-known one in China, the name escapes me right now, that apparently does a great job with conservation and giving animals a solid quality of life.",
+          "note": "in China | escapes me (no 'from') | does a great job with | quality of life"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "They're ___ closest living relatives alongside chimpanzees, ___ they're ___ calmer and ___ social.",
+          "cues": [],
+          "answers": [
+            "our",
+            "except",
+            "much",
+            "more"
+          ],
+          "full_sentence": "They're our closest living relatives alongside chimpanzees, except they're much calmer and more social.",
+          "note": "except + clause | much + comparative | more social"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Their whole approach ___ life is basically defusing tension ___ much ___ possible, and they live ___ a matriarchal society, ___ I really like.",
+          "cues": [],
+          "answers": [
+            "to",
+            "as",
+            "as",
+            "in",
+            "which"
+          ],
+          "full_sentence": "Their whole approach to life is basically defusing tension as much as possible, and they live in a matriarchal society, which I really like.",
+          "note": "approach to life | as much as possible | live in | non-defining 'which'"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "I'll probably never get ___ chance ___ see a bonobo in real life, though, ___ they're native ___ the Congo Basin and I'm in Vietnam, and ___ far as I know, they're pretty rare in zoos.",
+          "cues": [],
+          "answers": [
+            "the",
+            "to",
+            "since",
+            "to",
+            "as"
+          ],
+          "full_sentence": "I'll probably never get the chance to see a bonobo in real life, though, since they're native to the Congo Basin and I'm in Vietnam, and as far as I know, they're pretty rare in zoos.",
+          "note": "get the chance to + V | native to | as far as I know"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "If we're talking ___ pets ___ actually rely ___ human care, ___ cats and dogs, definitely indoors.",
+          "cues": [],
+          "answers": [
+            "about",
+            "that",
+            "on",
+            "like"
+          ],
+          "full_sentence": "If we're talking about pets that actually rely on human care, like cats and dogs, definitely indoors.",
+          "note": "talk about | rely on | like (for examples)"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "___ top ___ that, I'd feel awful leaving them outside ___ the blistering summer heat or out ___ the cold and pouring rain.",
+          "cues": [],
+          "answers": [
+            "On",
+            "of",
+            "in",
+            "in"
+          ],
+          "full_sentence": "On top of that, I'd feel awful leaving them outside in the blistering summer heat or out in the cold and pouring rain.",
+          "note": "on top of that | feel awful + V-ing | in the heat / in the cold"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "I'd much rather ___ them indoors ___ me ___ they're comfortable.",
+          "cues": [],
+          "answers": [
+            "have",
+            "with",
+            "where"
+          ],
+          "full_sentence": "I'd much rather have them indoors with me where they're comfortable.",
+          "note": "would much rather + bare verb | with me | where"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "Though if I ___ ___ pick, I'd say the wild, simply because I've technically never set foot ___ a zoo ___ all 22 years ___ my life.",
+          "cues": [],
+          "answers": [
+            "had",
+            "to",
+            "in",
+            "in",
+            "of"
+          ],
+          "full_sentence": "Though if I had to pick, I'd say the wild, simply because I've technically never set foot in a zoo in all 22 years of my life.",
+          "note": "second conditional 'if I had to pick' | set foot in | in all X years of my life"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "I actually like the idea ___ seeing wildlife ___ its natural habitat, I just don't get many chances because I'm not big ___ trekking or going deep ___ the wild.",
+          "cues": [],
+          "answers": [
+            "of",
+            "in",
+            "on",
+            "into"
+          ],
+          "full_sentence": "I actually like the idea of seeing wildlife in its natural habitat, I just don't get many chances because I'm not big on trekking or going deep into the wild.",
+          "note": "the idea of + V-ing | in its natural habitat | big on + V-ing | deep into"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "My family had a dog ___ ___ born the exact same year ___ me, so we basically grew ___ together.",
+          "cues": [],
+          "answers": [
+            "who",
+            "was",
+            "as",
+            "up"
+          ],
+          "full_sentence": "My family had a dog who was born the exact same year as me, so we basically grew up together.",
+          "note": "who was born | the same ... as me | grow up together"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "He's passed ___ now, sadly, ___ I really loved ___.",
+          "cues": [],
+          "answers": [
+            "away",
+            "but",
+            "him"
+          ],
+          "full_sentence": "He's passed away now, sadly, but I really loved him.",
+          "note": "pass away (present perfect for current state) | simple past 'loved'"
+        },
+        {
+          "id": "g18",
+          "sentence_id": "s18",
+          "prompt": "Somehow I've ___ 22 years ___ ever setting foot ___ a zoo, so pretty much everything I know about them comes ___ social media.",
+          "cues": [],
+          "answers": [
+            "gone",
+            "without",
+            "in",
+            "from"
+          ],
+          "full_sentence": "Somehow I've gone 22 years without ever setting foot in a zoo, so pretty much everything I know about them comes from social media.",
+          "note": "go [time] without + V-ing | set foot in | come from"
+        },
+        {
+          "id": "g19",
+          "sentence_id": "s19",
+          "prompt": "I usually put ___ wildlife documentaries ___ help ___ fall asleep.",
+          "cues": [],
+          "answers": [
+            "on",
+            "to",
+            "me"
+          ],
+          "full_sentence": "I usually put on wildlife documentaries to help me fall asleep.",
+          "note": "put on + show/media | help someone + bare verb"
+        },
+        {
+          "id": "g20",
+          "sentence_id": "s20",
+          "prompt": "Different pods actually have their own distinct dialects, and they're so intelligent they basically choose not ___ attack humans ___ the wild because they know better ___ to mess ___ us.",
+          "cues": [],
+          "answers": [
+            "to",
+            "in",
+            "than",
+            "with"
+          ],
+          "full_sentence": "Different pods actually have their own distinct dialects, and they're so intelligent they basically choose not to attack humans in the wild because they know better than to mess with us.",
+          "note": "choose not to + V | in the wild | know better than to + V | mess with"
+        },
+        {
+          "id": "g21",
+          "sentence_id": "s21",
+          "prompt": "___ the same time, some ___ the footage of them hunting, or honestly just harassing other animals ___ sport, ___ pretty distressing ___ watch.",
+          "cues": [],
+          "answers": [
+            "At",
+            "of",
+            "for",
+            "is",
+            "to"
+          ],
+          "full_sentence": "At the same time, some of the footage of them hunting, or honestly just harassing other animals for sport, is pretty distressing to watch.",
+          "note": "at the same time | for sport | uncountable 'footage ... is' | distressing to watch"
+        },
+        {
+          "id": "g22",
+          "sentence_id": "s22",
+          "prompt": "Because ___ the Vietnam War and all the chemicals sprayed ___ our largest forests, a huge amount ___ wildlife ___ wiped ___ alongside people.",
+          "cues": [],
+          "answers": [
+            "of",
+            "on",
+            "of",
+            "was",
+            "out"
+          ],
+          "full_sentence": "Because of the Vietnam War and all the chemicals sprayed on our largest forests, a huge amount of wildlife was wiped out alongside people.",
+          "note": "because of + noun | sprayed on | amount of wildlife was wiped out"
+        },
+        {
+          "id": "g23",
+          "sentence_id": "s23",
+          "prompt": "I'll be honest, though, I can't name a single one in ___ Vietnamese ___ English, so I really should brush ___ ___ that.",
+          "cues": [],
+          "answers": [
+            "either",
+            "or",
+            "up",
+            "on"
+          ],
+          "full_sentence": "I'll be honest, though, I can't name a single one in either Vietnamese or English, so I really should brush up on that.",
+          "note": "either A or B | brush up on + topic"
+        },
+        {
+          "id": "g24",
+          "sentence_id": "s24",
+          "prompt": "Lately, though, people here seem obsessed ___ capybaras and alpacas, because I see them all ___ social media ___ local zoos and cafes.",
+          "cues": [],
+          "answers": [
+            "with",
+            "over",
+            "at"
+          ],
+          "full_sentence": "Lately, though, people here seem obsessed with capybaras and alpacas, because I see them all over social media at local zoos and cafes.",
+          "note": "obsessed with | all over + media | at local zoos"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "You don't ___ see ___ ___ around Hanoi ___ you go to the zoo, well, except ___ my school, ___ people somehow ___ chickens and pigeons, so there's ___ ___ those.",
+          "cues": [
+            "normally",
+            "quantifier",
+            "native fauna",
+            "conj.",
+            "prep.",
+            "rel. adv.",
+            "keep/breed",
+            "a large amount",
+            "prep."
+          ],
+          "answers": [
+            "typically",
+            "much",
+            "wildlife",
+            "unless",
+            "at",
+            "where",
+            "raise",
+            "plenty",
+            "of"
+          ],
+          "full_sentence": "You don't typically see much wildlife around Hanoi unless you go to the zoo, well, except at my school, where people somehow raise chickens and pigeons, so there's plenty of those."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "Back ___ my ___, ___, it's ___ ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "where I grew up",
+            "contrast adv.",
+            "article",
+            "totally",
+            "unlike",
+            "situation/tale"
+          ],
+          "answers": [
+            "in",
+            "hometown",
+            "though",
+            "a",
+            "completely",
+            "different",
+            "story"
+          ],
+          "full_sentence": "Back in my hometown, though, it's a completely different story."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "My family ___ and we live ___ ___ pretty ___ ___, so there's a lot ___ ___ ___.",
+          "cues": [
+            "grows crops",
+            "prep.",
+            "article",
+            "isolated/far-off",
+            "region",
+            "prep.",
+            "outdoors/greenery",
+            "nearby"
+          ],
+          "answers": [
+            "farms",
+            "in",
+            "a",
+            "remote",
+            "area",
+            "of",
+            "nature",
+            "around"
+          ],
+          "full_sentence": "My family farms and we live in a pretty remote area, so there's a lot of nature around."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "Not completely ___, obviously, but it ___ ___ a natural ___, so wild birds and animals ___ ___ our ___ ___ time ___ time.",
+          "cues": [
+            "unspoiled",
+            "functions",
+            "prep.",
+            "passageway",
+            "roam casually",
+            "prep.",
+            "crop fields",
+            "prep.",
+            "prep."
+          ],
+          "answers": [
+            "untouched",
+            "acts",
+            "like",
+            "corridor",
+            "wander",
+            "onto",
+            "farmland",
+            "from",
+            "to"
+          ],
+          "full_sentence": "Not completely untouched, obviously, but it acts like a natural corridor, so wild birds and animals wander onto our farmland from time to time."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "___ it ___ not, I've never actually ___ ___ a zoo ___ my ___ ___.",
+          "cues": [
+            "accept as true",
+            "conj.",
+            "past part.",
+            "prep.",
+            "prep.",
+            "whole",
+            "existence"
+          ],
+          "answers": [
+            "Believe",
+            "or",
+            "been",
+            "to",
+            "in",
+            "entire",
+            "life"
+          ],
+          "full_sentence": "Believe it or not, I've never actually been to a zoo in my entire life."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "That ___, I wouldn't feel great seeing animals ___ ___ ___ ___ ___ ___, what's the word, zoochosis, ___ they're ___ ___ ___ their environment.",
+          "cues": [
+            "stated/spoken",
+            "trapped",
+            "prep.",
+            "tiny/tight",
+            "enclosures",
+            "coping",
+            "prep.",
+            "rel. adv.",
+            "outwardly",
+            "anxious/upset",
+            "prep."
+          ],
+          "answers": [
+            "said",
+            "stuck",
+            "in",
+            "cramped",
+            "cages",
+            "dealing",
+            "with",
+            "where",
+            "visibly",
+            "distressed",
+            "by"
+          ],
+          "full_sentence": "That said, I wouldn't feel great seeing animals stuck in cramped cages dealing with, what's the word, zoochosis, where they're visibly distressed by their environment."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "There's a ___ one ___ China, the name ___ ___ right now, ___ ___ does a great job ___ ___ and giving animals a ___ ___ ___ life.",
+          "cues": [
+            "famous",
+            "prep.",
+            "slips my mind",
+            "pronoun",
+            "rel. pron.",
+            "supposedly",
+            "prep.",
+            "wildlife protection",
+            "reliable/strong",
+            "standard",
+            "prep."
+          ],
+          "answers": [
+            "well-known",
+            "in",
+            "escapes",
+            "me",
+            "that",
+            "apparently",
+            "with",
+            "conservation",
+            "solid",
+            "quality",
+            "of"
+          ],
+          "full_sentence": "There's a well-known one in China, the name escapes me right now, that apparently does a great job with conservation and giving animals a solid quality of life."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "They're ___ ___ ___ ___ alongside chimpanzees, ___ they're ___ ___ and ___ ___.",
+          "cues": [
+            "possessive",
+            "nearest",
+            "alive",
+            "family members",
+            "conj.",
+            "intensifier",
+            "more peaceful",
+            "comparative",
+            "friendly/communal"
+          ],
+          "answers": [
+            "our",
+            "closest",
+            "living",
+            "relatives",
+            "except",
+            "much",
+            "calmer",
+            "more",
+            "social"
+          ],
+          "full_sentence": "They're our closest living relatives alongside chimpanzees, except they're much calmer and more social."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Their whole ___ ___ life is basically ___ ___ ___ much ___ possible, and they live ___ a ___ ___, ___ I really like.",
+          "cues": [
+            "attitude/way",
+            "prep.",
+            "easing/calming",
+            "conflict/stress",
+            "adv.",
+            "conj.",
+            "prep.",
+            "female-led",
+            "community",
+            "rel. pron."
+          ],
+          "answers": [
+            "approach",
+            "to",
+            "defusing",
+            "tension",
+            "as",
+            "as",
+            "in",
+            "matriarchal",
+            "society",
+            "which"
+          ],
+          "full_sentence": "Their whole approach to life is basically defusing tension as much as possible, and they live in a matriarchal society, which I really like."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "I'll probably never get ___ ___ ___ see a bonobo in ___ life, though, ___ they're ___ ___ the Congo Basin and I'm in Vietnam, and ___ ___ as I know, they're pretty ___ in zoos.",
+          "cues": [
+            "article",
+            "opportunity",
+            "infinitive",
+            "actual/physical",
+            "conj.",
+            "indigenous/local",
+            "prep.",
+            "adv.",
+            "distance/extent",
+            "uncommon"
+          ],
+          "answers": [
+            "the",
+            "chance",
+            "to",
+            "real",
+            "since",
+            "native",
+            "to",
+            "as",
+            "far",
+            "rare"
+          ],
+          "full_sentence": "I'll probably never get the chance to see a bonobo in real life, though, since they're native to the Congo Basin and I'm in Vietnam, and as far as I know, they're pretty rare in zoos."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "If we're talking ___ pets ___ actually ___ ___ human ___, ___ cats and dogs, ___ ___.",
+          "cues": [
+            "prep.",
+            "rel. pron.",
+            "depend",
+            "prep.",
+            "support/upkeep",
+            "prep.",
+            "without doubt",
+            "inside the house"
+          ],
+          "answers": [
+            "about",
+            "that",
+            "rely",
+            "on",
+            "care",
+            "like",
+            "definitely",
+            "indoors"
+          ],
+          "full_sentence": "If we're talking about pets that actually rely on human care, like cats and dogs, definitely indoors."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "___ ___ ___ that, I'd feel ___ leaving them outside ___ the ___ summer ___ or out ___ the cold and ___ ___.",
+          "cues": [
+            "prep.",
+            "upper/addition",
+            "prep.",
+            "terrible/guilty",
+            "prep.",
+            "scorching",
+            "high temperature",
+            "prep.",
+            "heavy/streaming",
+            "downpour"
+          ],
+          "answers": [
+            "On",
+            "top",
+            "of",
+            "awful",
+            "in",
+            "blistering",
+            "heat",
+            "in",
+            "pouring",
+            "rain"
+          ],
+          "full_sentence": "On top of that, I'd feel awful leaving them outside in the blistering summer heat or out in the cold and pouring rain."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "I'd much ___ ___ them ___ ___ me ___ they're ___.",
+          "cues": [
+            "prefer",
+            "keep/hold",
+            "inside",
+            "prep.",
+            "rel. adv.",
+            "cozy/at ease"
+          ],
+          "answers": [
+            "rather",
+            "have",
+            "indoors",
+            "with",
+            "where",
+            "comfortable"
+          ],
+          "full_sentence": "I'd much rather have them indoors with me where they're comfortable."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "Though if I ___ ___ ___, I'd say the wild, simply because I've ___ never ___ ___ ___ a zoo ___ all 22 years ___ my life.",
+          "cues": [
+            "past modal (1)",
+            "infinitive",
+            "choose",
+            "strictly speaking",
+            "stepped (idiom 1)",
+            "stepped (idiom 2)",
+            "prep.",
+            "prep.",
+            "prep."
+          ],
+          "answers": [
+            "had",
+            "to",
+            "pick",
+            "technically",
+            "set",
+            "foot",
+            "in",
+            "in",
+            "of"
+          ],
+          "full_sentence": "Though if I had to pick, I'd say the wild, simply because I've technically never set foot in a zoo in all 22 years of my life."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "I actually like the ___ ___ seeing wildlife ___ its natural ___, I just don't get many ___ because I'm not ___ ___ ___ or going ___ ___ the wild.",
+          "cues": [
+            "concept",
+            "prep.",
+            "prep.",
+            "native environment",
+            "opportunities",
+            "enthusiastic (idiom)",
+            "prep.",
+            "long-distance hiking",
+            "far inside",
+            "prep."
+          ],
+          "answers": [
+            "idea",
+            "of",
+            "in",
+            "habitat",
+            "chances",
+            "big",
+            "on",
+            "trekking",
+            "deep",
+            "into"
+          ],
+          "full_sentence": "I actually like the idea of seeing wildlife in its natural habitat, I just don't get many chances because I'm not big on trekking or going deep into the wild."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "My family had a dog ___ ___ ___ the ___ same year ___ me, so we basically ___ ___ ___.",
+          "cues": [
+            "rel. pron.",
+            "aux.",
+            "came into the world",
+            "precise",
+            "conj.",
+            "matured",
+            "particle",
+            "side by side"
+          ],
+          "answers": [
+            "who",
+            "was",
+            "born",
+            "exact",
+            "as",
+            "grew",
+            "up",
+            "together"
+          ],
+          "full_sentence": "My family had a dog who was born the exact same year as me, so we basically grew up together."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "He's ___ ___ now, ___, ___ I really ___ ___.",
+          "cues": [
+            "died (euphemism 1)",
+            "particle",
+            "unfortunately",
+            "conj.",
+            "adored",
+            "pronoun"
+          ],
+          "answers": [
+            "passed",
+            "away",
+            "sadly",
+            "but",
+            "loved",
+            "him"
+          ],
+          "full_sentence": "He's passed away now, sadly, but I really loved him."
+        },
+        {
+          "id": "c18",
+          "sentence_id": "s18",
+          "prompt": "Somehow I've ___ 22 years ___ ever ___ ___ ___ a zoo, so pretty much everything I know about them ___ ___ ___ ___.",
+          "cues": [
+            "passed/lived",
+            "prep.",
+            "stepping (V-ing)",
+            "step (idiom 2)",
+            "prep.",
+            "originates",
+            "prep.",
+            "online (1)",
+            "platforms (2)"
+          ],
+          "answers": [
+            "gone",
+            "without",
+            "setting",
+            "foot",
+            "in",
+            "comes",
+            "from",
+            "social",
+            "media"
+          ],
+          "full_sentence": "Somehow I've gone 22 years without ever setting foot in a zoo, so pretty much everything I know about them comes from social media."
+        },
+        {
+          "id": "c19",
+          "sentence_id": "s19",
+          "prompt": "I usually ___ ___ ___ ___ ___ help ___ ___ ___.",
+          "cues": [
+            "play (phrasal 1)",
+            "particle",
+            "nature/animal",
+            "nonfiction films",
+            "infinitive",
+            "pronoun",
+            "drift off (1)",
+            "drift off (2)"
+          ],
+          "answers": [
+            "put",
+            "on",
+            "wildlife",
+            "documentaries",
+            "to",
+            "me",
+            "fall",
+            "asleep"
+          ],
+          "full_sentence": "I usually put on wildlife documentaries to help me fall asleep."
+        },
+        {
+          "id": "c20",
+          "sentence_id": "s20",
+          "prompt": "Different ___ actually have their own ___ ___, and they're so ___ they basically choose not ___ attack humans ___ the wild because they ___ ___ ___ to ___ ___ us.",
+          "cues": [
+            "whale groups",
+            "unique/clear",
+            "regional speech forms",
+            "smart",
+            "infinitive",
+            "prep.",
+            "are wise (1)",
+            "are wise (2)",
+            "conj.",
+            "provoke/bother",
+            "prep."
+          ],
+          "answers": [
+            "pods",
+            "distinct",
+            "dialects",
+            "intelligent",
+            "to",
+            "in",
+            "know",
+            "better",
+            "than",
+            "mess",
+            "with"
+          ],
+          "full_sentence": "Different pods actually have their own distinct dialects, and they're so intelligent they basically choose not to attack humans in the wild because they know better than to mess with us."
+        },
+        {
+          "id": "c21",
+          "sentence_id": "s21",
+          "prompt": "___ the same time, some ___ the ___ of them hunting, or honestly just ___ other animals ___ ___, ___ pretty ___ ___ watch.",
+          "cues": [
+            "prep.",
+            "prep.",
+            "video clips",
+            "tormenting",
+            "prep.",
+            "amusement/fun",
+            "verb",
+            "upsetting",
+            "infinitive"
+          ],
+          "answers": [
+            "At",
+            "of",
+            "footage",
+            "harassing",
+            "for",
+            "sport",
+            "is",
+            "distressing",
+            "to"
+          ],
+          "full_sentence": "At the same time, some of the footage of them hunting, or honestly just harassing other animals for sport, is pretty distressing to watch."
+        },
+        {
+          "id": "c22",
+          "sentence_id": "s22",
+          "prompt": "Because ___ the Vietnam War and all the ___ ___ ___ our largest forests, a huge ___ ___ wildlife ___ ___ ___ ___ people.",
+          "cues": [
+            "prep.",
+            "toxic substances",
+            "dispersed",
+            "prep.",
+            "quantity",
+            "prep.",
+            "aux.",
+            "destroyed",
+            "particle",
+            "next to/together with"
+          ],
+          "answers": [
+            "of",
+            "chemicals",
+            "sprayed",
+            "on",
+            "amount",
+            "of",
+            "was",
+            "wiped",
+            "out",
+            "alongside"
+          ],
+          "full_sentence": "Because of the Vietnam War and all the chemicals sprayed on our largest forests, a huge amount of wildlife was wiped out alongside people."
+        },
+        {
+          "id": "c23",
+          "sentence_id": "s23",
+          "prompt": "I'll be ___, though, I can't ___ a ___ one in ___ Vietnamese ___ English, so I really should ___ ___ ___ that.",
+          "cues": [
+            "candid/frank",
+            "identify by title",
+            "even one",
+            "conj. (1)",
+            "conj. (2)",
+            "refresh (phrasal 1)",
+            "particle",
+            "prep."
+          ],
+          "answers": [
+            "honest",
+            "name",
+            "single",
+            "either",
+            "or",
+            "brush",
+            "up",
+            "on"
+          ],
+          "full_sentence": "I'll be honest, though, I can't name a single one in either Vietnamese or English, so I really should brush up on that."
+        },
+        {
+          "id": "c24",
+          "sentence_id": "s24",
+          "prompt": "___, though, people here ___ ___ ___ capybaras and alpacas, because I see them ___ ___ ___ ___ ___ local zoos and cafes.",
+          "cues": [
+            "recently",
+            "appear",
+            "fixated",
+            "prep.",
+            "completely",
+            "across",
+            "online (1)",
+            "platforms (2)",
+            "prep."
+          ],
+          "answers": [
+            "Lately",
+            "seem",
+            "obsessed",
+            "with",
+            "all",
+            "over",
+            "social",
+            "media",
+            "at"
+          ],
+          "full_sentence": "Lately, though, people here seem obsessed with capybaras and alpacas, because I see them all over social media at local zoos and cafes."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "You don't ___ ___ ___ ___ around Hanoi ___ you go to the zoo, well, ___ ___ my school, ___ people ___ ___ chickens and pigeons, so ___ ___ ___ those.",
+          "cues": [],
+          "answers": [
+            "typically",
+            "see",
+            "much",
+            "wildlife",
+            "unless",
+            "except",
+            "at",
+            "where",
+            "somehow",
+            "raise",
+            "there's",
+            "plenty",
+            "of"
+          ],
+          "full_sentence": "You don't typically see much wildlife around Hanoi unless you go to the zoo, well, except at my school, where people somehow raise chickens and pigeons, so there's plenty of those."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ ___ ___ ___, ___, ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Back",
+            "in",
+            "my",
+            "hometown",
+            "though",
+            "it's",
+            "a",
+            "completely",
+            "different",
+            "story"
+          ],
+          "full_sentence": "Back in my hometown, though, it's a completely different story."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "My family ___ and we ___ ___ ___ ___ ___ ___, so ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "farms",
+            "live",
+            "in",
+            "a",
+            "pretty",
+            "remote",
+            "area",
+            "there's",
+            "a",
+            "lot",
+            "of",
+            "nature",
+            "around"
+          ],
+          "full_sentence": "My family farms and we live in a pretty remote area, so there's a lot of nature around."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "Not ___ ___, obviously, but it ___ ___ ___ ___ ___, so wild birds and animals ___ ___ our ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "completely",
+            "untouched",
+            "acts",
+            "like",
+            "a",
+            "natural",
+            "corridor",
+            "wander",
+            "onto",
+            "farmland",
+            "from",
+            "time",
+            "to",
+            "time"
+          ],
+          "full_sentence": "Not completely untouched, obviously, but it acts like a natural corridor, so wild birds and animals wander onto our farmland from time to time."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ ___ ___ ___, I've ___ ___ ___ ___ a zoo ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Believe",
+            "it",
+            "or",
+            "not",
+            "never",
+            "actually",
+            "been",
+            "to",
+            "in",
+            "my",
+            "entire",
+            "life"
+          ],
+          "full_sentence": "Believe it or not, I've never actually been to a zoo in my entire life."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___ ___, I wouldn't ___ ___ seeing animals ___ ___ ___ ___ ___ ___, ___ the word, zoochosis, ___ they're ___ ___ ___ their ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "feel",
+            "great",
+            "stuck",
+            "in",
+            "cramped",
+            "cages",
+            "dealing",
+            "with",
+            "what's",
+            "where",
+            "visibly",
+            "distressed",
+            "by",
+            "environment"
+          ],
+          "full_sentence": "That said, I wouldn't feel great seeing animals stuck in cramped cages dealing with, what's the word, zoochosis, where they're visibly distressed by their environment."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "There's a ___ one ___ China, the ___ ___ ___ ___ ___, ___ ___ ___ a ___ ___ ___ ___ and giving animals a ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "well-known",
+            "in",
+            "name",
+            "escapes",
+            "me",
+            "right",
+            "now",
+            "that",
+            "apparently",
+            "does",
+            "great",
+            "job",
+            "with",
+            "conservation",
+            "solid",
+            "quality",
+            "of",
+            "life"
+          ],
+          "full_sentence": "There's a well-known one in China, the name escapes me right now, that apparently does a great job with conservation and giving animals a solid quality of life."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "They're ___ ___ ___ ___ ___ chimpanzees, ___ they're ___ ___ and ___ ___.",
+          "cues": [],
+          "answers": [
+            "our",
+            "closest",
+            "living",
+            "relatives",
+            "alongside",
+            "except",
+            "much",
+            "calmer",
+            "more",
+            "social"
+          ],
+          "full_sentence": "They're our closest living relatives alongside chimpanzees, except they're much calmer and more social."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "Their ___ ___ ___ ___ is basically ___ ___ ___ ___ ___ ___, and they ___ ___ a ___ ___, ___ I really like.",
+          "cues": [],
+          "answers": [
+            "whole",
+            "approach",
+            "to",
+            "life",
+            "defusing",
+            "tension",
+            "as",
+            "much",
+            "as",
+            "possible",
+            "live",
+            "in",
+            "matriarchal",
+            "society",
+            "which"
+          ],
+          "full_sentence": "Their whole approach to life is basically defusing tension as much as possible, and they live in a matriarchal society, which I really like."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "I'll probably never ___ ___ ___ ___ see a bonobo ___ ___ ___, though, ___ they're ___ ___ the Congo Basin and I'm in Vietnam, and ___ ___ ___ ___ ___, they're ___ ___ in zoos.",
+          "cues": [],
+          "answers": [
+            "get",
+            "the",
+            "chance",
+            "to",
+            "in",
+            "real",
+            "life",
+            "since",
+            "native",
+            "to",
+            "as",
+            "far",
+            "as",
+            "I",
+            "know",
+            "pretty",
+            "rare"
+          ],
+          "full_sentence": "I'll probably never get the chance to see a bonobo in real life, though, since they're native to the Congo Basin and I'm in Vietnam, and as far as I know, they're pretty rare in zoos."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "If we're ___ ___ pets ___ actually ___ ___ ___ ___, ___ cats and dogs, ___ ___.",
+          "cues": [],
+          "answers": [
+            "talking",
+            "about",
+            "that",
+            "rely",
+            "on",
+            "human",
+            "care",
+            "like",
+            "definitely",
+            "indoors"
+          ],
+          "full_sentence": "If we're talking about pets that actually rely on human care, like cats and dogs, definitely indoors."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "___ ___ ___ ___, I'd ___ ___ ___ them ___ ___ the ___ ___ ___ or ___ ___ the cold and ___ ___.",
+          "cues": [],
+          "answers": [
+            "On",
+            "top",
+            "of",
+            "that",
+            "feel",
+            "awful",
+            "leaving",
+            "outside",
+            "in",
+            "blistering",
+            "summer",
+            "heat",
+            "out",
+            "in",
+            "pouring",
+            "rain"
+          ],
+          "full_sentence": "On top of that, I'd feel awful leaving them outside in the blistering summer heat or out in the cold and pouring rain."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "I'd ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "much",
+            "rather",
+            "have",
+            "them",
+            "indoors",
+            "with",
+            "me",
+            "where",
+            "they're",
+            "comfortable"
+          ],
+          "full_sentence": "I'd much rather have them indoors with me where they're comfortable."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "Though ___ I ___ ___ ___, I'd say the wild, ___ ___ I've ___ never ___ ___ ___ a zoo ___ ___ 22 years ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "if",
+            "had",
+            "to",
+            "pick",
+            "simply",
+            "because",
+            "technically",
+            "set",
+            "foot",
+            "in",
+            "in",
+            "all",
+            "of",
+            "my",
+            "life"
+          ],
+          "full_sentence": "Though if I had to pick, I'd say the wild, simply because I've technically never set foot in a zoo in all 22 years of my life."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "I actually ___ ___ ___ ___ ___ wildlife ___ ___ ___ ___, I just don't ___ ___ ___ because I'm ___ ___ ___ ___ or ___ ___ ___ the wild.",
+          "cues": [],
+          "answers": [
+            "like",
+            "the",
+            "idea",
+            "of",
+            "seeing",
+            "in",
+            "its",
+            "natural",
+            "habitat",
+            "get",
+            "many",
+            "chances",
+            "not",
+            "big",
+            "on",
+            "trekking",
+            "going",
+            "deep",
+            "into"
+          ],
+          "full_sentence": "I actually like the idea of seeing wildlife in its natural habitat, I just don't get many chances because I'm not big on trekking or going deep into the wild."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "My family had a dog ___ ___ ___ ___ ___ ___ ___ ___ ___, so we basically ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "who",
+            "was",
+            "born",
+            "the",
+            "exact",
+            "same",
+            "year",
+            "as",
+            "me",
+            "grew",
+            "up",
+            "together"
+          ],
+          "full_sentence": "My family had a dog who was born the exact same year as me, so we basically grew up together."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "___ ___ ___ ___, ___, ___ I ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "He's",
+            "passed",
+            "away",
+            "now",
+            "sadly",
+            "but",
+            "really",
+            "loved",
+            "him"
+          ],
+          "full_sentence": "He's passed away now, sadly, but I really loved him."
+        },
+        {
+          "id": "x18",
+          "sentence_id": "s18",
+          "prompt": "___ I've ___ 22 years ___ ___ ___ ___ ___ a zoo, so ___ ___ everything I know ___ them ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Somehow",
+            "gone",
+            "without",
+            "ever",
+            "setting",
+            "foot",
+            "in",
+            "pretty",
+            "much",
+            "about",
+            "comes",
+            "from",
+            "social",
+            "media"
+          ],
+          "full_sentence": "Somehow I've gone 22 years without ever setting foot in a zoo, so pretty much everything I know about them comes from social media."
+        },
+        {
+          "id": "x19",
+          "sentence_id": "s19",
+          "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "usually",
+            "put",
+            "on",
+            "wildlife",
+            "documentaries",
+            "to",
+            "help",
+            "me",
+            "fall",
+            "asleep"
+          ],
+          "full_sentence": "I usually put on wildlife documentaries to help me fall asleep."
+        },
+        {
+          "id": "x20",
+          "sentence_id": "s20",
+          "prompt": "Different ___ actually have their own ___ ___, and they're ___ ___ they basically ___ ___ ___ ___ humans ___ ___ ___ because they ___ ___ ___ ___ ___ ___ us.",
+          "cues": [],
+          "answers": [
+            "pods",
+            "distinct",
+            "dialects",
+            "so",
+            "intelligent",
+            "choose",
+            "not",
+            "to",
+            "attack",
+            "in",
+            "the",
+            "wild",
+            "know",
+            "better",
+            "than",
+            "to",
+            "mess",
+            "with"
+          ],
+          "full_sentence": "Different pods actually have their own distinct dialects, and they're so intelligent they basically choose not to attack humans in the wild because they know better than to mess with us."
+        },
+        {
+          "id": "x21",
+          "sentence_id": "s21",
+          "prompt": "___ ___ ___ ___, some ___ the ___ of them ___, or honestly just ___ other animals ___ ___, ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "At",
+            "the",
+            "same",
+            "time",
+            "of",
+            "footage",
+            "hunting",
+            "harassing",
+            "for",
+            "sport",
+            "is",
+            "pretty",
+            "distressing",
+            "to",
+            "watch"
+          ],
+          "full_sentence": "At the same time, some of the footage of them hunting, or honestly just harassing other animals for sport, is pretty distressing to watch."
+        },
+        {
+          "id": "x22",
+          "sentence_id": "s22",
+          "prompt": "___ ___ the Vietnam War and all the ___ ___ ___ our ___ forests, a ___ ___ ___ ___ ___ ___ ___ ___ people.",
+          "cues": [],
+          "answers": [
+            "Because",
+            "of",
+            "chemicals",
+            "sprayed",
+            "on",
+            "largest",
+            "huge",
+            "amount",
+            "of",
+            "wildlife",
+            "was",
+            "wiped",
+            "out",
+            "alongside"
+          ],
+          "full_sentence": "Because of the Vietnam War and all the chemicals sprayed on our largest forests, a huge amount of wildlife was wiped out alongside people."
+        },
+        {
+          "id": "x23",
+          "sentence_id": "s23",
+          "prompt": "___ ___ ___, though, I ___ ___ ___ ___ ___ in ___ Vietnamese ___ English, so I really should ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "I'll",
+            "be",
+            "honest",
+            "can't",
+            "name",
+            "a",
+            "single",
+            "one",
+            "either",
+            "or",
+            "brush",
+            "up",
+            "on",
+            "that"
+          ],
+          "full_sentence": "I'll be honest, though, I can't name a single one in either Vietnamese or English, so I really should brush up on that."
+        },
+        {
+          "id": "x24",
+          "sentence_id": "s24",
+          "prompt": "___, though, people here ___ ___ ___ capybaras and alpacas, ___ I see them ___ ___ ___ ___ ___ ___ zoos and cafes.",
+          "cues": [],
+          "answers": [
+            "Lately",
+            "seem",
+            "obsessed",
+            "with",
+            "because",
+            "all",
+            "over",
+            "social",
+            "media",
+            "at",
+            "local"
+          ],
+          "full_sentence": "Lately, though, people here seem obsessed with capybaras and alpacas, because I see them all over social media at local zoos and cafes."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "back in [place], though, it's a completely different story",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cost of living",
+              "prompt": "Contrast pricey coffee in Hanoi with how cheap it is in your hometown.",
+              "answer": "Coffee in central Hanoi adds up pretty fast. Back in my hometown, though, it's a completely different story."
+            },
+            {
+              "label": "B",
+              "context": "Traffic and pace of life",
+              "prompt": "Contrast rush-hour chaos in the city with quiet evenings back home.",
+              "answer": "Weekday traffic here is nonstop. Back in my neighborhood, though, it's a completely different story once the sun goes down."
+            },
+            {
+              "label": "C",
+              "context": "Weather across regions",
+              "prompt": "Contrast mild southern weather with humid northern winters.",
+              "answer": "Saigon stays warm all year round. Up north in January, though, it's a completely different story."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "believe it or not, I've never actually [past participle] in my entire life",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Driving a car",
+              "prompt": "Say you've only ever ridden motorbikes and never driven a car.",
+              "answer": "Believe it or not, I've never actually driven a car in my entire life."
+            },
+            {
+              "label": "B",
+              "context": "Seeing snow",
+              "prompt": "Say you've never seen real snow in person.",
+              "answer": "Believe it or not, I've never actually seen real snow in my entire life."
+            },
+            {
+              "label": "C",
+              "context": "Going to a stadium concert",
+              "prompt": "Say you love music but have never attended a huge live concert.",
+              "answer": "Believe it or not, I've never actually been to a stadium concert in my entire life."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "that said, I wouldn't feel great [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Using AI to write personal messages",
+              "prompt": "Say AI tools are handy, but you wouldn't feel right using one for a birthday note to a close friend.",
+              "answer": "AI is convenient for quick drafts. That said, I wouldn't feel great using it to write a birthday message to a close friend."
+            },
+            {
+              "label": "B",
+              "context": "Working remotely forever",
+              "prompt": "Say remote work saves commute time, but you wouldn't love being isolated all week.",
+              "answer": "Skipping the commute is nice. That said, I wouldn't feel great spending five days a week without talking to anyone in person."
+            },
+            {
+              "label": "C",
+              "context": "Buying ultra-cheap fast fashion",
+              "prompt": "Say low prices are tempting, but you wouldn't feel good supporting terrible labor conditions.",
+              "answer": "Cheap clothes are tempting on a student budget. That said, I wouldn't feel great buying stuff made in awful factory conditions."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "do a great job with [noun] and giving [people/things] a solid quality of life",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Public parks in a city",
+              "prompt": "Say a city manages its green spaces well and improves residents' daily well-being.",
+              "answer": "Singapore does a great job with urban green spaces and giving residents a solid quality of life."
+            },
+            {
+              "label": "B",
+              "context": "An animal shelter",
+              "prompt": "Say a local rescue group handles adoptions well and takes good care of stray dogs.",
+              "answer": "There's a local shelter that does a great job with rescue work and giving stray dogs a solid quality of life."
+            },
+            {
+              "label": "C",
+              "context": "A small company",
+              "prompt": "Say a company handles work-life balance well so employees aren't burned out.",
+              "answer": "My friend's studio does a great job with reasonable hours and giving its team a solid quality of life."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "their whole approach to [noun] is basically [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A minimalist designer",
+              "prompt": "Say a designer focuses on stripping away anything unnecessary.",
+              "answer": "Their whole approach to design is basically stripping away everything unnecessary until only the essentials remain."
+            },
+            {
+              "label": "B",
+              "context": "A strict teacher",
+              "prompt": "Say a professor's style is making students figure out answers through debate.",
+              "answer": "His whole approach to teaching is basically pushing students to defend their own arguments instead of handing out notes."
+            },
+            {
+              "label": "C",
+              "context": "A calm friend",
+              "prompt": "Say your friend handles stress by laughing things off and moving on.",
+              "answer": "Her whole approach to stress is basically shrugging off what she can't control and focusing on the next step."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "I'll probably never get the chance to [verb] in real life, though, since [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Visiting Antarctica",
+              "prompt": "Say you'd love to see Antarctica, though it's too far and expensive.",
+              "answer": "I'll probably never get the chance to visit Antarctica in real life, though, since it's insanely expensive and halfway across the planet."
+            },
+            {
+              "label": "B",
+              "context": "Seeing a classic band",
+              "prompt": "Say you love an old band that broke up years ago.",
+              "answer": "I'll probably never get the chance to see them perform in real life, though, since they broke up before I even started high school."
+            },
+            {
+              "label": "C",
+              "context": "Viewing a fragile painting",
+              "prompt": "Say a famous artwork rarely leaves its museum in Europe.",
+              "answer": "I'll probably never get the chance to see that mural in real life, though, since it's fragile and never leaves Italy."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "for one, [reason 1]. On top of that, [reason 2]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Skipping a late-night party",
+              "prompt": "Give two reasons for staying home: an early class and bad weather.",
+              "answer": "For one, I have an 8 a.m. class tomorrow. On top of that, it's pouring outside and I don't feel like fighting traffic."
+            },
+            {
+              "label": "B",
+              "context": "Choosing a laptop over a tablet",
+              "prompt": "Give two reasons: better keyboard and full software support.",
+              "answer": "For one, typing long essays on a tablet gets annoying fast. On top of that, I need desktop software that mobile apps just don't handle well."
+            },
+            {
+              "label": "C",
+              "context": "Living near a market",
+              "prompt": "Give two reasons you like it: fresh produce and lower prices.",
+              "answer": "For one, I can grab fresh fruit on my walk home. On top of that, everything costs half as much as it does at a supermarket."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "I've gone [time] without ever [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Breaking a bone",
+              "prompt": "Say you've lived 22 years without ever breaking a bone.",
+              "answer": "Somehow I've gone 22 years without ever breaking a bone, knock on wood."
+            },
+            {
+              "label": "B",
+              "context": "Using TikTok",
+              "prompt": "Say you've gone years without ever downloading TikTok.",
+              "answer": "I've gone several years without ever downloading TikTok, and honestly my attention span thanks me for it."
+            },
+            {
+              "label": "C",
+              "context": "Drinking energy drinks",
+              "prompt": "Say you made it through university without ever trying an energy drink.",
+              "answer": "I've gone my whole college life without ever touching an energy drink; plain black coffee is plenty for me."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "I actually like the idea of [V-ing], I just [constraint] because I'm not big on [V-ing/noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Camping in the mountains",
+              "prompt": "Say camping sounds peaceful in theory, but you dislike bugs and cold showers.",
+              "answer": "I actually like the idea of waking up in the mountains, I just never go camping because I'm not big on bugs or sleeping on the ground."
+            },
+            {
+              "label": "B",
+              "context": "Hosting dinner parties",
+              "prompt": "Say hosting sounds cozy, but you hate washing piles of dishes.",
+              "answer": "I actually like the idea of hosting friends for dinner, I just rarely do it because I'm not big on spending two hours cleaning up afterward."
+            },
+            {
+              "label": "C",
+              "context": "Joining a running club",
+              "prompt": "Say group runs sound motivating, but you dislike waking up at 5 a.m.",
+              "answer": "I actually like the idea of joining a weekend running club, I just never sign up because I'm not big on 5 a.m. alarms."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "put on [noun] to help me [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Studying at a noisy cafe",
+              "prompt": "Say you play ambient rain sounds to help you focus.",
+              "answer": "I usually put on rain sounds or lo-fi instrumentals to help me focus when a cafe gets too loud."
+            },
+            {
+              "label": "B",
+              "context": "Winding down after work",
+              "prompt": "Say you play an old sitcom to help you switch off at night.",
+              "answer": "At night I'll put on a comfort sitcom I've seen ten times just to help me unwind."
+            },
+            {
+              "label": "C",
+              "context": "Doing chores",
+              "prompt": "Say you play long podcasts to help you get through cleaning your room.",
+              "answer": "Whenever I have to clean my room, I put on a two-hour podcast to help me power through it."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "know better than to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Late-night caffeine",
+              "prompt": "Say you've learned not to drink espresso after 4 p.m.",
+              "answer": "At this point I know better than to order espresso after 4 p.m., unless I want to stare at the ceiling until 3 a.m."
+            },
+            {
+              "label": "B",
+              "context": "Arguing in comment sections",
+              "prompt": "Say you avoid debating strangers online because it never goes anywhere.",
+              "answer": "I know better than to argue with strangers in a comment section; nobody's changing their mind there."
+            },
+            {
+              "label": "C",
+              "context": "Shopping while hungry",
+              "prompt": "Say you never go grocery shopping on an empty stomach.",
+              "answer": "I know better than to go grocery shopping when I'm starving, or I'll come home with four bags of snacks and zero actual meals."
+            }
+          ]
+        },
+        {
+          "id": "t12",
+          "target_frame": "at the same time, [clause] is pretty distressing to watch",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A gritty crime documentary",
+              "prompt": "Say a documentary is well made, though the court footage is hard to watch.",
+              "answer": "The reporting is sharp. At the same time, some of the courtroom footage is pretty distressing to watch."
+            },
+            {
+              "label": "B",
+              "context": "Climate news clips",
+              "prompt": "Say staying informed matters, though footage of wildfires is upsetting.",
+              "answer": "It's important to keep up with environmental news. At the same time, footage of entire forests burning down is pretty distressing to watch."
+            },
+            {
+              "label": "C",
+              "context": "Contact sports",
+              "prompt": "Say you admire athletes' skill, though heavy knockouts make you uncomfortable.",
+              "answer": "I respect the discipline behind combat sports. At the same time, a brutal knockout replay is pretty distressing to watch."
+            }
+          ]
+        },
+        {
+          "id": "t13",
+          "target_frame": "I'll be honest, though, I can't name a single [noun], so I really should brush up on that",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Local birds or trees",
+              "prompt": "Admit you walk past trees every day but can't name a single species.",
+              "answer": "I'll be honest, though, I can't name a single tree species on my street, so I really should brush up on that."
+            },
+            {
+              "label": "B",
+              "context": "Classical composers",
+              "prompt": "Admit you enjoy piano music but can't name any pieces beyond the obvious ones.",
+              "answer": "I'll be honest, though, I can't name a single Chopin nocturne by number, so I really should brush up on that."
+            },
+            {
+              "label": "C",
+              "context": "Geography of neighboring countries",
+              "prompt": "Admit you can't name a single province in Laos or Cambodia.",
+              "answer": "I'll be honest, though, I can't name a single region outside the main tourist cities, so I really should brush up on that."
+            }
+          ]
+        },
+        {
+          "id": "t14",
+          "target_frame": "lately, though, people here seem obsessed with [noun], because I see [them/it] all over social media",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Matcha lattes",
+              "prompt": "Say specialty matcha drinks are suddenly trending everywhere online.",
+              "answer": "Lately, though, people here seem obsessed with ceremonial matcha lattes, because I see them all over social media at every new cafe."
+            },
+            {
+              "label": "B",
+              "context": "Pickleball",
+              "prompt": "Say pickleball has exploded in popularity across your city.",
+              "answer": "Lately, though, people here seem obsessed with pickleball, because I see courts and match clips all over social media."
+            },
+            {
+              "label": "C",
+              "context": "Blind-box collectibles",
+              "prompt": "Say everyone is unboxing tiny designer figurines right now.",
+              "answer": "Lately, though, people here seem obsessed with blind-box figurines, because I see unboxing videos all over social media."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "You don't typically see many wildlife around Hanoi unless you go to the zoo.",
+          "corrected": "You don't typically see much wildlife around Hanoi unless you go to the zoo.",
+          "focus": "uncountable 'wildlife' takes 'much' (not 'many')"
+        },
+        {
+          "id": "e2",
+          "flawed": "Wild birds and animals wander in our farmland from time to time.",
+          "corrected": "Wild birds and animals wander onto our farmland from time to time.",
+          "focus": "wander onto + open land/surface (movement into the area)"
+        },
+        {
+          "id": "e3",
+          "flawed": "Believe it or not, I've never actually gone to a zoo in all my entire life.",
+          "corrected": "Believe it or not, I've never actually been to a zoo in my entire life.",
+          "focus": "have been to (life experience); avoid redundant 'all my entire'"
+        },
+        {
+          "id": "e4",
+          "flawed": "I wouldn't feel great seeing animals stuck in cramped cages where they're visibly distressed with their environment.",
+          "corrected": "I wouldn't feel great seeing animals stuck in cramped cages where they're visibly distressed by their environment.",
+          "focus": "distressed by (not 'with')"
+        },
+        {
+          "id": "e5",
+          "flawed": "That zoo does a great job for conservation and giving animals a solid quality of life.",
+          "corrected": "That zoo does a great job with conservation and giving animals a solid quality of life.",
+          "focus": "do a great job with + noun (or 'of + V-ing')"
+        },
+        {
+          "id": "e6",
+          "flawed": "Their whole approach for life is basically defusing tension as much as possible.",
+          "corrected": "Their whole approach to life is basically defusing tension as much as possible.",
+          "focus": "approach to (not 'approach for')"
+        },
+        {
+          "id": "e7",
+          "flawed": "They live in a matriarchal society, that I really like.",
+          "corrected": "They live in a matriarchal society, which I really like.",
+          "focus": "non-defining relative clause after a comma requires 'which' (never 'that')"
+        },
+        {
+          "id": "e8",
+          "flawed": "I'll probably never get the chance to see a bonobo since they're native in the Congo Basin.",
+          "corrected": "I'll probably never get the chance to see a bonobo since they're native to the Congo Basin.",
+          "focus": "native to + region (not 'native in')"
+        },
+        {
+          "id": "e9",
+          "flawed": "If we're talking about pets that actually rely in human care, definitely indoors.",
+          "corrected": "If we're talking about pets that actually rely on human care, definitely indoors.",
+          "focus": "rely on (not 'rely in')"
+        },
+        {
+          "id": "e10",
+          "flawed": "I'd feel awful to leave them outside in the blistering summer heat.",
+          "corrected": "I'd feel awful leaving them outside in the blistering summer heat.",
+          "focus": "feel awful + V-ing (natural spoken pattern for an ongoing action)"
+        },
+        {
+          "id": "e11",
+          "flawed": "I'd much rather to have them indoors with me where they're comfortable.",
+          "corrected": "I'd much rather have them indoors with me where they're comfortable.",
+          "focus": "would rather + bare infinitive (no 'to')"
+        },
+        {
+          "id": "e12",
+          "flawed": "I've technically never set my foot in a zoo in all 22 years of my life.",
+          "corrected": "I've technically never set foot in a zoo in all 22 years of my life.",
+          "focus": "fixed idiom 'set foot in' (no possessive 'my')"
+        },
+        {
+          "id": "e13",
+          "flawed": "I just don't get many chances because I'm not big in trekking or going deep into the wild.",
+          "corrected": "I just don't get many chances because I'm not big on trekking or going deep into the wild.",
+          "focus": "be big on + noun/V-ing (not 'big in')"
+        },
+        {
+          "id": "e14",
+          "flawed": "Somehow I've gone 22 years without ever to set foot in a zoo.",
+          "corrected": "Somehow I've gone 22 years without ever setting foot in a zoo.",
+          "focus": "without + V-ing (preposition takes gerund)"
+        },
+        {
+          "id": "e15",
+          "flawed": "They're so intelligent they know better than messing with us.",
+          "corrected": "They're so intelligent they know better than to mess with us.",
+          "focus": "know better than to + base verb (not V-ing)"
+        },
+        {
+          "id": "e16",
+          "flawed": "Some of the footage of them harassing other animals for sport are pretty distressing to watch.",
+          "corrected": "Some of the footage of them harassing other animals for sport is pretty distressing to watch.",
+          "focus": "uncountable 'footage' takes singular verb 'is'"
+        },
+        {
+          "id": "e17",
+          "flawed": "I can't name a single species in either Vietnamese or English, so I really should brush up that.",
+          "corrected": "I can't name a single species in either Vietnamese or English, so I really should brush up on that.",
+          "focus": "brush up on + topic (needs preposition 'on')"
+        },
+        {
+          "id": "e18",
+          "flawed": "Lately, people here seem obsessed about capybaras and alpacas.",
+          "corrected": "Lately, people here seem obsessed with capybaras and alpacas.",
+          "focus": "obsessed with (not 'obsessed about')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "typically see much wildlife",
+            "unless you go to the zoo",
+            "except at my school",
+            "somehow raise chickens and pigeons",
+            "plenty of those"
+          ],
+          "answer": "You don't typically see much wildlife around Hanoi unless you go to the zoo, well, except at my school, where people somehow raise chickens and pigeons, so there's plenty of those."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "back in my hometown",
+            "though",
+            "completely different story"
+          ],
+          "answer": "Back in my hometown, though, it's a completely different story."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "family farms",
+            "pretty remote area",
+            "a lot of nature around"
+          ],
+          "answer": "My family farms and we live in a pretty remote area, so there's a lot of nature around."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "not completely untouched",
+            "acts like a natural corridor",
+            "wander onto our farmland",
+            "from time to time"
+          ],
+          "answer": "Not completely untouched, obviously, but it acts like a natural corridor, so wild birds and animals wander onto our farmland from time to time."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "believe it or not",
+            "never actually been to a zoo",
+            "in my entire life"
+          ],
+          "answer": "Believe it or not, I've never actually been to a zoo in my entire life."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "that said",
+            "stuck in cramped cages",
+            "dealing with",
+            "what's the word, zoochosis",
+            "visibly distressed by"
+          ],
+          "answer": "That said, I wouldn't feel great seeing animals stuck in cramped cages dealing with, what's the word, zoochosis, where they're visibly distressed by their environment."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "well-known one in China",
+            "name escapes me right now",
+            "does a great job with conservation",
+            "solid quality of life"
+          ],
+          "answer": "There's a well-known one in China, the name escapes me right now, that apparently does a great job with conservation and giving animals a solid quality of life."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "closest living relatives",
+            "alongside chimpanzees",
+            "except",
+            "much calmer and more social"
+          ],
+          "answer": "They're our closest living relatives alongside chimpanzees, except they're much calmer and more social."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "whole approach to life",
+            "defusing tension as much as possible",
+            "matriarchal society",
+            "which I really like"
+          ],
+          "answer": "Their whole approach to life is basically defusing tension as much as possible, and they live in a matriarchal society, which I really like."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "never get the chance",
+            "in real life",
+            "native to the Congo Basin",
+            "as far as I know",
+            "pretty rare in zoos"
+          ],
+          "answer": "I'll probably never get the chance to see a bonobo in real life, though, since they're native to the Congo Basin and I'm in Vietnam, and as far as I know, they're pretty rare in zoos."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "if we're talking about",
+            "rely on human care",
+            "cats and dogs",
+            "definitely indoors"
+          ],
+          "answer": "If we're talking about pets that actually rely on human care, like cats and dogs, definitely indoors."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "on top of that",
+            "feel awful leaving them outside",
+            "blistering summer heat",
+            "cold and pouring rain"
+          ],
+          "answer": "On top of that, I'd feel awful leaving them outside in the blistering summer heat or out in the cold and pouring rain."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "much rather",
+            "have them indoors with me",
+            "where they're comfortable"
+          ],
+          "answer": "I'd much rather have them indoors with me where they're comfortable."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "if I had to pick",
+            "simply because",
+            "never set foot in a zoo",
+            "all 22 years of my life"
+          ],
+          "answer": "Though if I had to pick, I'd say the wild, simply because I've technically never set foot in a zoo in all 22 years of my life."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "like the idea of",
+            "in its natural habitat",
+            "not big on trekking",
+            "going deep into the wild"
+          ],
+          "answer": "I actually like the idea of seeing wildlife in its natural habitat, I just don't get many chances because I'm not big on trekking or going deep into the wild."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "dog who was born",
+            "exact same year as me",
+            "basically grew up together"
+          ],
+          "answer": "My family had a dog who was born the exact same year as me, so we basically grew up together."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "passed away now",
+            "sadly",
+            "really loved him"
+          ],
+          "answer": "He's passed away now, sadly, but I really loved him."
+        },
+        {
+          "id": "r18",
+          "sentence_id": "s18",
+          "cues": [
+            "somehow I've gone 22 years",
+            "without ever setting foot",
+            "everything I know about them",
+            "comes from social media"
+          ],
+          "answer": "Somehow I've gone 22 years without ever setting foot in a zoo, so pretty much everything I know about them comes from social media."
+        },
+        {
+          "id": "r19",
+          "sentence_id": "s19",
+          "cues": [
+            "usually put on",
+            "wildlife documentaries",
+            "help me fall asleep"
+          ],
+          "answer": "I usually put on wildlife documentaries to help me fall asleep."
+        },
+        {
+          "id": "r20",
+          "sentence_id": "s20",
+          "cues": [
+            "different pods",
+            "distinct dialects",
+            "choose not to attack humans",
+            "know better than to mess with us"
+          ],
+          "answer": "Different pods actually have their own distinct dialects, and they're so intelligent they basically choose not to attack humans in the wild because they know better than to mess with us."
+        },
+        {
+          "id": "r21",
+          "sentence_id": "s21",
+          "cues": [
+            "at the same time",
+            "footage of them hunting",
+            "harassing other animals for sport",
+            "pretty distressing to watch"
+          ],
+          "answer": "At the same time, some of the footage of them hunting, or honestly just harassing other animals for sport, is pretty distressing to watch."
+        },
+        {
+          "id": "r22",
+          "sentence_id": "s22",
+          "cues": [
+            "Vietnam War",
+            "chemicals sprayed on our largest forests",
+            "huge amount of wildlife",
+            "wiped out alongside people"
+          ],
+          "answer": "Because of the Vietnam War and all the chemicals sprayed on our largest forests, a huge amount of wildlife was wiped out alongside people."
+        },
+        {
+          "id": "r23",
+          "sentence_id": "s23",
+          "cues": [
+            "I'll be honest, though",
+            "can't name a single one",
+            "either Vietnamese or English",
+            "brush up on that"
+          ],
+          "answer": "I'll be honest, though, I can't name a single one in either Vietnamese or English, so I really should brush up on that."
+        },
+        {
+          "id": "r24",
+          "sentence_id": "s24",
+          "cues": [
+            "lately, though",
+            "seem obsessed with",
+            "capybaras and alpacas",
+            "all over social media",
+            "local zoos and cafes"
+          ],
+          "answer": "Lately, though, people here seem obsessed with capybaras and alpacas, because I see them all over social media at local zoos and cafes."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you see many birds and animals where you live?",
+          "target_phrases": [
+            "plenty of those",
+            "back in my hometown",
+            "a completely different story",
+            "a pretty remote area",
+            "acts like a natural corridor",
+            "wander onto our farmland",
+            "from time to time"
+          ],
+          "model_answer": "Where I live right now? Not really. You don't typically see much wildlife around Hanoi unless you go to the zoo, well, except at my school, where people somehow raise chickens and pigeons, so there's plenty of those. Back in my hometown, though, it's a completely different story. My family farms and we live in a pretty remote area, so there's a lot of nature around. Not completely untouched, obviously, but it acts like a natural corridor, so wild birds and animals wander onto our farmland from time to time.",
+          "short_version_20_25s": "Here in Hanoi, not really, unless you count the chickens and pigeons people somehow raise at my school. Back in my remote farming hometown, though, it's a completely different story. We're right near a natural corridor, so wild birds and animals wander onto our farmland pretty regularly.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you like seeing animals in a zoo?",
+          "target_phrases": [
+            "believe it or not",
+            "in my entire life",
+            "that said",
+            "stuck in cramped cages",
+            "what's the word, zoochosis",
+            "visibly distressed by",
+            "the name escapes me right now",
+            "does a great job with conservation",
+            "a solid quality of life"
+          ],
+          "model_answer": "Believe it or not, I've never actually been to a zoo in my entire life. So I guess it kind of depends. I see plenty of zoo animals on social media, and some of them are adorable and basically famous. That said, I wouldn't feel great seeing animals stuck in cramped cages dealing with, what's the word, zoochosis, where they're visibly distressed by their environment. Still, I know there are some genuinely good zoos out there. There's a well-known one in China, the name escapes me right now, that apparently does a great job with conservation and giving animals a solid quality of life.",
+          "short_version_20_25s": "Believe it or not, I've never actually been to a zoo. I see cute zoo animals on social media, and I know some big zoos do genuine conservation work. That said, I'd hate seeing animals stuck in cramped cages dealing with, what's the word, zoochosis, looking visibly miserable in their environment.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "What's your favorite animal?",
+          "target_phrases": [
+            "our closest living relatives",
+            "whole approach to life",
+            "defusing tension",
+            "a matriarchal society",
+            "get the chance to see",
+            "in real life",
+            "native to",
+            "as far as I know"
+          ],
+          "model_answer": "My favorite animal is actually the bonobo. They're our closest living relatives alongside chimpanzees, except they're much calmer and more social. Their whole approach to life is basically defusing tension as much as possible, and they live in a matriarchal society, which I really like. I'll probably never get the chance to see a bonobo in real life, though, since they're native to the Congo Basin and I'm in Vietnam, and as far as I know, they're pretty rare in zoos.",
+          "short_version_20_25s": "My favorite animal is actually the bonobo. They're our closest relatives alongside chimps, except way calmer. Their whole vibe is defusing tension instead of fighting, and they live in a matriarchal society, which I love. I'll probably never see one in person, though, since they're in the Congo and I'm in Vietnam.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Would you prefer to keep a pet indoors or outdoors?",
+          "target_phrases": [
+            "if we're talking about",
+            "rely on human care",
+            "for one",
+            "on top of that",
+            "feel awful leaving them outside",
+            "blistering summer heat",
+            "pouring rain",
+            "would much rather"
+          ],
+          "model_answer": "If we're talking about pets that actually rely on human care, like cats and dogs, definitely indoors. For one, I don't really have outdoor space anyway. On top of that, I'd feel awful leaving them outside in the blistering summer heat or out in the cold and pouring rain. I'd much rather have them indoors with me where they're comfortable.",
+          "short_version_20_25s": "Definitely indoors, especially for cats and dogs that rely on us. For one, I don't even have outdoor space. On top of that, I'd feel awful leaving them out in the blistering summer heat or pouring rain. I'd much rather keep them inside with me where they're safe and comfortable.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Do you often see animals in a zoo or in the wild?",
+          "target_phrases": [
+            "if I had to pick",
+            "never set foot in a zoo",
+            "in all 22 years of my life",
+            "occasionally spot",
+            "like the idea of",
+            "in its natural habitat",
+            "not big on trekking",
+            "going deep into the wild"
+          ],
+          "model_answer": "Neither, really. Though if I had to pick, I'd say the wild, simply because I've technically never set foot in a zoo in all 22 years of my life. Back in my hometown, I do occasionally spot wild animals like eagles and things like that. I actually like the idea of seeing wildlife in its natural habitat, I just don't get many chances because I'm not big on trekking or going deep into the wild. Honestly, I'm a little afraid I might die out there.",
+          "short_version_20_25s": "Neither, really, though technically the wild, since I've never set foot in a zoo in all 22 years of my life. Back home I'll occasionally spot eagles and stuff. I like the idea of seeing wildlife, I'm just not big on trekking because I'm honestly a little afraid I might die out there.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "Did you want a pet when you were a child?",
+          "target_phrases": [
+            "born the exact same year as me",
+            "grew up together",
+            "passed away now"
+          ],
+          "model_answer": "Technically, I already had one. My family had a dog who was born the exact same year as me, so we basically grew up together. He's passed away now, sadly, but I really loved him.",
+          "short_version_20_25s": "Technically, I already had one. My family had a dog who was born the exact same year as me, so we grew up side by side. He's passed away now, sadly, but I really loved having him around.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q7",
+          "question": "Have you ever been to a zoo?",
+          "target_phrases": [
+            "gone 22 years without ever setting foot in a zoo",
+            "comes from social media"
+          ],
+          "model_answer": "Not once. Somehow I've gone 22 years without ever setting foot in a zoo, so pretty much everything I know about them comes from social media.",
+          "short_version_20_25s": "Not once. Somehow I've gone 22 years without ever setting foot in a zoo, so literally everything I know about them comes straight from social media.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q8",
+          "question": "Have you seen any program about wild animals recently?",
+          "target_phrases": [
+            "put on wildlife documentaries",
+            "fall asleep",
+            "distinct dialects",
+            "know better than to mess with us",
+            "at the same time",
+            "harassing other animals for sport",
+            "pretty distressing to watch"
+          ],
+          "model_answer": "Actually, yes. I usually put on wildlife documentaries to help me fall asleep. Lately, I've been watching more clips about orcas than usual because they're just fascinating. Different pods actually have their own distinct dialects, and they're so intelligent they basically choose not to attack humans in the wild because they know better than to mess with us. At the same time, some of the footage of them hunting, or honestly just harassing other animals for sport, is pretty distressing to watch. Still fascinating, though.",
+          "short_version_20_25s": "Actually, yes. I usually put on wildlife documentaries to fall asleep, and lately I've been watching a lot about orcas. Different pods have their own dialects, and they're smart enough not to mess with humans in the wild. Footage of them harassing other animals is pretty distressing, though, even if it's fascinating.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q9",
+          "question": "Are there many wild animals in your country?",
+          "target_phrases": [
+            "not as many as there used to be",
+            "chemicals sprayed on",
+            "wiped out alongside",
+            "nature reserves",
+            "I'll be honest, though",
+            "can't name a single one",
+            "brush up on that"
+          ],
+          "model_answer": "Not as many as there used to be. Because of the Vietnam War and all the chemicals sprayed on our largest forests, a huge amount of wildlife was wiped out alongside people. That said, we do still have plenty of nature reserves, so there are still lots of monkeys, birds, and other species out there. I'll be honest, though, I can't name a single one in either Vietnamese or English. I really should brush up on that.",
+          "short_version_20_25s": "Not as many as there used to be, since the Vietnam War and the chemicals sprayed on our forests wiped out a massive amount of wildlife. We still have nature reserves with monkeys and birds, though I'll be honest, I can't name a single species in either Vietnamese or English.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q10",
+          "question": "What kind of animal is famous in your country?",
+          "target_phrases": [
+            "to be honest",
+            "a viral animal celebrity",
+            "seem obsessed with",
+            "all over social media",
+            "other than that",
+            "beloved pretty much everywhere"
+          ],
+          "model_answer": "I'm not really sure, to be honest. We don't have a viral animal celebrity like Moo Deng the hippo or anything like that. Lately, though, people here seem obsessed with capybaras and alpacas, because I see them all over social media at local zoos and cafes. Other than that, orange cats and dogs are beloved pretty much everywhere, so I'd say dogs and cats are still the real celebrities here.",
+          "short_version_20_25s": "I'm not really sure. We don't have a viral celebrity like Moo Deng the hippo. Lately, though, people here seem obsessed with capybaras and alpacas from local zoos and cafes. Other than that, orange cats and dogs are beloved everywhere, so they're still the real local celebrities.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

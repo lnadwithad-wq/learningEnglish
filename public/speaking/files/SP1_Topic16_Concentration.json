@@ -1,0 +1,1604 @@
+{
+  "topic_id": 16,
+  "topic": "Concentration",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 36,
+    "matching_rounds": 3,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 52,
+    "pass2_total_blanks": 109,
+    "pass3_total_blanks": 149,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 12,
+    "reconstruction_items": 12,
+    "speaking_questions": 3
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "structure",
+          "phrase": "to be completely honest",
+          "meaning": "a natural opener used to give a candid, direct answer"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "have no memory of [V-ing]",
+          "meaning": "be unable to recall doing or experiencing something"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "childhood memories",
+          "meaning": "recollections from the years when you were young"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "pretty fragmented",
+          "meaning": "broken into disconnected pieces rather than clear and continuous"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "don't have a clue",
+          "meaning": "have no idea at all about something"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "structure",
+          "phrase": "what I was like back then",
+          "meaning": "how I behaved or what my personality was during an earlier time"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "structure",
+          "phrase": "if I had to guess",
+          "meaning": "a hedge used before making an educated estimate"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "fairly attentive",
+          "meaning": "reasonably focused and paying close attention"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a curious kid",
+          "meaning": "a child who is naturally eager to ask questions and learn"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "listen to [adults]",
+          "meaning": "pay attention to and follow what someone says"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "couldn't tell you for sure",
+          "meaning": "cannot confirm something with certainty"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "pretty much anywhere",
+          "meaning": "in almost any setting or location"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "it's less about [A] and more about [B]",
+          "meaning": "a contrast frame shifting focus from one factor to a more important one"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "physical place",
+          "meaning": "an actual real-world location rather than a mental state"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "get into the right headspace",
+          "meaning": "reach the proper mental state to focus on a task"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "be completely locked in",
+          "meaning": "be deeply and intensely focused with zero distraction"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "structure",
+          "phrase": "one hour ... the next",
+          "meaning": "used to highlight a sharp contrast between two back-to-back moments"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "turn off [all music]",
+          "meaning": "switch off a device, audio track, or media source"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "close out [social media tabs]",
+          "meaning": "shut down open browser tabs or apps completely"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "pull [someone] off track",
+          "meaning": "distract someone and interrupt their focus or progress"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "structure",
+          "phrase": "kind of depends on [something]",
+          "meaning": "varies according to a specific factor or condition"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "the type of noise",
+          "meaning": "the specific kind or quality of sound in an environment"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "background sounds",
+          "meaning": "ambient noises happening behind your main activity"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "act like [white noise]",
+          "meaning": "function in the same way as something else"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "white noise",
+          "meaning": "a steady, uniform background sound that masks sharper interruptions"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "help you concentrate",
+          "meaning": "make it easier to keep your attention on a task"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "structure",
+          "phrase": "at the same time",
+          "meaning": "used to introduce a contrasting point that is also true"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "talk loudly",
+          "meaning": "speak at a high volume that carries across a room"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "way too distracting",
+          "meaning": "far too disruptive to allow proper focus"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "structure",
+          "phrase": "for instance",
+          "meaning": "used to introduce a concrete example supporting a general point"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "live in a dorm",
+          "meaning": "reside in a shared student dormitory building"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "chat and laugh nonstop",
+          "meaning": "talk and laugh continuously without taking a break"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "put on [headphones]",
+          "meaning": "place something onto your head or body to wear it"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "background music",
+          "meaning": "music played softly while you focus on another task"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "block [something] out",
+          "meaning": "shut out unwanted sound or distractions so you cannot hear them"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "get anything done",
+          "meaning": "make actual progress or finish tasks"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "___ be completely honest, I have ___ memory ___ sitting ___ a classroom ___ a kid.",
+          "cues": [],
+          "answers": [
+            "To",
+            "no",
+            "of",
+            "in",
+            "as"
+          ],
+          "full_sentence": "To be completely honest, I have no memory of sitting in a classroom as a kid.",
+          "note": "To be honest | have no memory of + V-ing | as a kid"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "My childhood memories ___ pretty fragmented, so I genuinely don't have ___ clue ___ I was ___ back then.",
+          "cues": [],
+          "answers": [
+            "are",
+            "a",
+            "what",
+            "like"
+          ],
+          "full_sentence": "My childhood memories are pretty fragmented, so I genuinely don't have a clue what I was like back then.",
+          "note": "have a clue | indirect question word order: what I was like"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "___ I had ___ guess, though, I was probably fairly attentive, ___ I was a curious kid and a good student ___ actually listened ___ adults.",
+          "cues": [],
+          "answers": [
+            "If",
+            "to",
+            "because",
+            "who",
+            "to"
+          ],
+          "full_sentence": "If I had to guess, though, I was probably fairly attentive, because I was a curious kid and a good student who actually listened to adults.",
+          "note": "If I had to guess | student who | listen to + person"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "So maybe, ___ I honestly couldn't tell ___ ___ sure.",
+          "cues": [],
+          "answers": [
+            "but",
+            "you",
+            "for"
+          ],
+          "full_sentence": "So maybe, but I honestly couldn't tell you for sure.",
+          "note": "tell + object (no 'to') | for sure"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "For me, it's less ___ the physical place and more ___ ___ I do ___ get ___ the right headspace.",
+          "cues": [],
+          "answers": [
+            "about",
+            "about",
+            "what",
+            "to",
+            "into"
+          ],
+          "full_sentence": "For me, it's less about the physical place and more about what I do to get into the right headspace.",
+          "note": "less about A and more about B | get into + headspace"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "I mean, I can literally watch a movie ___ the library one hour ___ ___ completely locked ___ the next.",
+          "cues": [],
+          "answers": [
+            "in",
+            "and",
+            "be",
+            "in"
+          ],
+          "full_sentence": "I mean, I can literally watch a movie in the library one hour and be completely locked in the next.",
+          "note": "parallel modals: can watch ... and be | locked in"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Usually, though, I study ___ home or at the library, and I'll turn ___ all music and close ___ my social media tabs ___ nothing pulls me ___ track.",
+          "cues": [],
+          "answers": [
+            "at",
+            "off",
+            "out",
+            "so",
+            "off"
+          ],
+          "full_sentence": "Usually, though, I study at home or at the library, and I'll turn off all music and close out my social media tabs so nothing pulls me off track.",
+          "note": "at home | turn off | close out | pull someone off track"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "It kind ___ depends ___ the type ___ noise.",
+          "cues": [],
+          "answers": [
+            "of",
+            "on",
+            "of"
+          ],
+          "full_sentence": "It kind of depends on the type of noise.",
+          "note": "kind of | depend on | type of + uncountable noise"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Certain background sounds basically act ___ white noise ___ ___ actually help ___ concentrate.",
+          "cues": [],
+          "answers": [
+            "like",
+            "and",
+            "can",
+            "you"
+          ],
+          "full_sentence": "Certain background sounds basically act like white noise and can actually help you concentrate.",
+          "note": "act like + noun | help + object + bare infinitive"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "___ the same time, you can't study ___ a room ___ people ___ talking loudly, ___ that's way too distracting.",
+          "cues": [],
+          "answers": [
+            "At",
+            "in",
+            "where",
+            "are",
+            "because"
+          ],
+          "full_sentence": "At the same time, you can't study in a room where people are talking loudly, because that's way too distracting.",
+          "note": "At the same time | a room where | people are talking"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "___ instance, I live ___ ___ dorm, and sometimes people ___ chatting and laughing nonstop.",
+          "cues": [],
+          "answers": [
+            "For",
+            "in",
+            "a",
+            "are"
+          ],
+          "full_sentence": "For instance, I live in a dorm, and sometimes people are chatting and laughing nonstop.",
+          "note": "For instance | live in a dorm | parallel V-ing: chatting and laughing"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "If I don't put ___ my headphones ___ some background music ___ block it ___, I can't get anything ___.",
+          "cues": [],
+          "answers": [
+            "on",
+            "with",
+            "to",
+            "out",
+            "done"
+          ],
+          "full_sentence": "If I don't put on my headphones with some background music to block it out, I can't get anything done.",
+          "note": "put on | block it out (pronoun between verb and particle) | get anything done"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "___ be ___ ___, I have ___ ___ ___ ___ ___ a ___ ___ a kid.",
+          "cues": [
+            "infinitive",
+            "totally",
+            "candid",
+            "zero",
+            "recollection",
+            "prep.",
+            "staying seated (V-ing)",
+            "prep.",
+            "lesson space",
+            "prep."
+          ],
+          "answers": [
+            "To",
+            "completely",
+            "honest",
+            "no",
+            "memory",
+            "of",
+            "sitting",
+            "in",
+            "classroom",
+            "as"
+          ],
+          "full_sentence": "To be completely honest, I have no memory of sitting in a classroom as a kid."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "My ___ ___ ___ pretty ___, so I ___ don't ___ ___ ___ ___ I was ___ back then.",
+          "cues": [
+            "early-life",
+            "recollections",
+            "verb",
+            "broken into bits",
+            "sincerely",
+            "possess",
+            "article",
+            "idea/hint",
+            "question word",
+            "similar to"
+          ],
+          "answers": [
+            "childhood",
+            "memories",
+            "are",
+            "fragmented",
+            "genuinely",
+            "have",
+            "a",
+            "clue",
+            "what",
+            "like"
+          ],
+          "full_sentence": "My childhood memories are pretty fragmented, so I genuinely don't have a clue what I was like back then."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "___ I ___ ___ ___, though, I was probably ___ ___, ___ I was a ___ kid and a good student ___ actually ___ ___ adults.",
+          "cues": [
+            "conditional conj.",
+            "past modal",
+            "infinitive",
+            "estimate",
+            "reasonably",
+            "focused",
+            "reason conj.",
+            "inquisitive",
+            "rel. pronoun",
+            "paid attention",
+            "prep."
+          ],
+          "answers": [
+            "If",
+            "had",
+            "to",
+            "guess",
+            "fairly",
+            "attentive",
+            "because",
+            "curious",
+            "who",
+            "listened",
+            "to"
+          ],
+          "full_sentence": "If I had to guess, though, I was probably fairly attentive, because I was a curious kid and a good student who actually listened to adults."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "So maybe, ___ I ___ ___ ___ you ___ ___.",
+          "cues": [
+            "contrast conj.",
+            "truthfully",
+            "neg. modal",
+            "inform",
+            "prep.",
+            "certain"
+          ],
+          "answers": [
+            "but",
+            "honestly",
+            "couldn't",
+            "tell",
+            "for",
+            "sure"
+          ],
+          "full_sentence": "So maybe, but I honestly couldn't tell you for sure."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "For me, it's ___ ___ the ___ place and ___ ___ ___ I do ___ ___ ___ the right ___.",
+          "cues": [
+            "smaller degree",
+            "prep.",
+            "tangible/real-world",
+            "greater degree",
+            "prep.",
+            "rel. pronoun",
+            "infinitive",
+            "enter/reach",
+            "prep.",
+            "mental state"
+          ],
+          "answers": [
+            "less",
+            "about",
+            "physical",
+            "more",
+            "about",
+            "what",
+            "to",
+            "get",
+            "into",
+            "headspace"
+          ],
+          "full_sentence": "For me, it's less about the physical place and more about what I do to get into the right headspace."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "I ___, I can ___ watch a movie ___ the library ___ hour ___ ___ ___ ___ ___ the next.",
+          "cues": [
+            "filler verb",
+            "no exaggeration",
+            "prep.",
+            "number",
+            "conj.",
+            "copula",
+            "totally",
+            "deeply focused",
+            "particle"
+          ],
+          "answers": [
+            "mean",
+            "literally",
+            "in",
+            "one",
+            "and",
+            "be",
+            "completely",
+            "locked",
+            "in"
+          ],
+          "full_sentence": "I mean, I can literally watch a movie in the library one hour and be completely locked in the next."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "Usually, though, I study ___ home or at the library, and I'll ___ ___ all music and ___ ___ my social media ___ ___ ___ ___ me ___ ___.",
+          "cues": [
+            "prep.",
+            "switch",
+            "particle",
+            "shut",
+            "particle",
+            "browser pages",
+            "purpose conj.",
+            "zero things",
+            "yanks/draws",
+            "prep.",
+            "course/path"
+          ],
+          "answers": [
+            "at",
+            "turn",
+            "off",
+            "close",
+            "out",
+            "tabs",
+            "so",
+            "nothing",
+            "pulls",
+            "off",
+            "track"
+          ],
+          "full_sentence": "Usually, though, I study at home or at the library, and I'll turn off all music and close out my social media tabs so nothing pulls me off track."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "It ___ ___ ___ ___ the ___ ___ noise.",
+          "cues": [
+            "hedge noun",
+            "prep.",
+            "varies with",
+            "prep.",
+            "category",
+            "prep."
+          ],
+          "answers": [
+            "kind",
+            "of",
+            "depends",
+            "on",
+            "type",
+            "of"
+          ],
+          "full_sentence": "It kind of depends on the type of noise."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Certain ___ sounds basically ___ ___ ___ ___ and ___ actually ___ you ___.",
+          "cues": [
+            "ambient",
+            "function",
+            "prep.",
+            "color adj.",
+            "steady sound",
+            "modal",
+            "assist",
+            "stay focused"
+          ],
+          "answers": [
+            "background",
+            "act",
+            "like",
+            "white",
+            "noise",
+            "can",
+            "help",
+            "concentrate"
+          ],
+          "full_sentence": "Certain background sounds basically act like white noise and can actually help you concentrate."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ the ___ ___, you can't study ___ a room ___ people are ___ ___, ___ that's ___ too ___.",
+          "cues": [
+            "prep.",
+            "identical",
+            "moment",
+            "prep.",
+            "rel. adverb",
+            "speaking (V-ing)",
+            "at high volume",
+            "reason conj.",
+            "far/much",
+            "disruptive"
+          ],
+          "answers": [
+            "At",
+            "same",
+            "time",
+            "in",
+            "where",
+            "talking",
+            "loudly",
+            "because",
+            "way",
+            "distracting"
+          ],
+          "full_sentence": "At the same time, you can't study in a room where people are talking loudly, because that's way too distracting."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "___ ___, I live ___ a ___, and sometimes people ___ ___ and ___ ___.",
+          "cues": [
+            "prep.",
+            "example",
+            "prep.",
+            "student residence",
+            "aux.",
+            "talking casually (V-ing)",
+            "giggling (V-ing)",
+            "without pause"
+          ],
+          "answers": [
+            "For",
+            "instance",
+            "in",
+            "dorm",
+            "are",
+            "chatting",
+            "laughing",
+            "nonstop"
+          ],
+          "full_sentence": "For instance, I live in a dorm, and sometimes people are chatting and laughing nonstop."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "If I don't ___ ___ my ___ ___ some ___ music ___ ___ it ___, I can't ___ anything ___.",
+          "cues": [
+            "wear/place",
+            "particle",
+            "earpieces",
+            "prep.",
+            "ambient",
+            "infinitive",
+            "shut",
+            "particle",
+            "accomplish verb",
+            "finished"
+          ],
+          "answers": [
+            "put",
+            "on",
+            "headphones",
+            "with",
+            "background",
+            "to",
+            "block",
+            "out",
+            "get",
+            "done"
+          ],
+          "full_sentence": "If I don't put on my headphones with some background music to block it out, I can't get anything done."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___ ___ ___ ___, I ___ ___ ___ ___ ___ ___ a ___ ___ a kid.",
+          "cues": [],
+          "answers": [
+            "To",
+            "be",
+            "completely",
+            "honest",
+            "have",
+            "no",
+            "memory",
+            "of",
+            "sitting",
+            "in",
+            "classroom",
+            "as"
+          ],
+          "full_sentence": "To be completely honest, I have no memory of sitting in a classroom as a kid."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "My ___ ___ ___ ___ ___, so I ___ ___ ___ ___ ___ ___ I was ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "childhood",
+            "memories",
+            "are",
+            "pretty",
+            "fragmented",
+            "genuinely",
+            "don't",
+            "have",
+            "a",
+            "clue",
+            "what",
+            "like",
+            "back",
+            "then"
+          ],
+          "full_sentence": "My childhood memories are pretty fragmented, so I genuinely don't have a clue what I was like back then."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___ I ___ ___ ___, ___, I was ___ ___ ___, ___ I was a ___ kid and a good ___ ___ ___ ___ ___ adults.",
+          "cues": [],
+          "answers": [
+            "If",
+            "had",
+            "to",
+            "guess",
+            "though",
+            "probably",
+            "fairly",
+            "attentive",
+            "because",
+            "curious",
+            "student",
+            "who",
+            "actually",
+            "listened",
+            "to"
+          ],
+          "full_sentence": "If I had to guess, though, I was probably fairly attentive, because I was a curious kid and a good student who actually listened to adults."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "So ___, ___ I ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "maybe",
+            "but",
+            "honestly",
+            "couldn't",
+            "tell",
+            "you",
+            "for",
+            "sure"
+          ],
+          "full_sentence": "So maybe, but I honestly couldn't tell you for sure."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "For me, it's ___ ___ the ___ ___ and ___ ___ ___ I ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "less",
+            "about",
+            "physical",
+            "place",
+            "more",
+            "about",
+            "what",
+            "do",
+            "to",
+            "get",
+            "into",
+            "the",
+            "right",
+            "headspace"
+          ],
+          "full_sentence": "For me, it's less about the physical place and more about what I do to get into the right headspace."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "I ___, I can ___ ___ a movie ___ the library ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "mean",
+            "literally",
+            "watch",
+            "in",
+            "one",
+            "hour",
+            "and",
+            "be",
+            "completely",
+            "locked",
+            "in",
+            "the",
+            "next"
+          ],
+          "full_sentence": "I mean, I can literally watch a movie in the library one hour and be completely locked in the next."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___, ___, I study ___ home or at the library, and I'll ___ ___ all music and ___ ___ my ___ ___ ___ ___ ___ ___ me ___ ___.",
+          "cues": [],
+          "answers": [
+            "Usually",
+            "though",
+            "at",
+            "turn",
+            "off",
+            "close",
+            "out",
+            "social",
+            "media",
+            "tabs",
+            "so",
+            "nothing",
+            "pulls",
+            "off",
+            "track"
+          ],
+          "full_sentence": "Usually, though, I study at home or at the library, and I'll turn off all music and close out my social media tabs so nothing pulls me off track."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "It ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "kind",
+            "of",
+            "depends",
+            "on",
+            "the",
+            "type",
+            "of",
+            "noise"
+          ],
+          "full_sentence": "It kind of depends on the type of noise."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ ___ ___ ___ ___ ___ ___ ___ and ___ actually ___ you ___.",
+          "cues": [],
+          "answers": [
+            "Certain",
+            "background",
+            "sounds",
+            "basically",
+            "act",
+            "like",
+            "white",
+            "noise",
+            "can",
+            "help",
+            "concentrate"
+          ],
+          "full_sentence": "Certain background sounds basically act like white noise and can actually help you concentrate."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___ ___ ___, you can't study ___ a room ___ people ___ ___ ___, ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "At",
+            "the",
+            "same",
+            "time",
+            "in",
+            "where",
+            "are",
+            "talking",
+            "loudly",
+            "because",
+            "that's",
+            "way",
+            "too",
+            "distracting"
+          ],
+          "full_sentence": "At the same time, you can't study in a room where people are talking loudly, because that's way too distracting."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "___ ___, I ___ ___ ___ ___, and sometimes people ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "For",
+            "instance",
+            "live",
+            "in",
+            "a",
+            "dorm",
+            "are",
+            "chatting",
+            "and",
+            "laughing",
+            "nonstop"
+          ],
+          "full_sentence": "For instance, I live in a dorm, and sometimes people are chatting and laughing nonstop."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "___ I don't ___ ___ my ___ ___ some ___ ___ ___ ___ ___ ___, I can't ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "If",
+            "put",
+            "on",
+            "headphones",
+            "with",
+            "background",
+            "music",
+            "to",
+            "block",
+            "it",
+            "out",
+            "get",
+            "anything",
+            "done"
+          ],
+          "full_sentence": "If I don't put on my headphones with some background music to block it out, I can't get anything done."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "have no memory of [V-ing] + pretty fragmented",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning to ride a bike",
+              "prompt": "Say you cannot recall learning to ride a bike because your early memories are patchy.",
+              "answer": "Honestly, I have no memory of learning to ride a bike, because my early memories are pretty fragmented."
+            },
+            {
+              "label": "B",
+              "context": "A childhood family trip",
+              "prompt": "Say you do not remember visiting Da Lat as a toddler since your memories from that age are scattered.",
+              "answer": "I have no memory of going to Da Lat when I was four, since everything from that age is pretty fragmented."
+            },
+            {
+              "label": "C",
+              "context": "Your first day of primary school",
+              "prompt": "Say you cannot recall walking into first grade at all.",
+              "answer": "To be completely honest, I have no memory of starting first grade, because my memories from back then are pretty fragmented."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "if I had to guess, though, [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Estimating screen time",
+              "prompt": "Say you do not track your screen time closely, but you would guess it is around four hours a day.",
+              "answer": "I don't really check my screen-time stats. If I had to guess, though, it's probably around four hours a day."
+            },
+            {
+              "label": "B",
+              "context": "Why a cafe closed",
+              "prompt": "Say you do not know why a local cafe shut down, but you would guess rent got too high.",
+              "answer": "I never heard the official reason. If I had to guess, though, the rent on that street just got way too high."
+            },
+            {
+              "label": "C",
+              "context": "Predicting a trend",
+              "prompt": "Say you are not sure how fast AI tools will change teaching, but you expect basic admin work to go first.",
+              "answer": "Nobody knows for sure. If I had to guess, though, routine grading and admin work will change first."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "it's less about [A] and more about [B]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing a coffee shop",
+              "prompt": "Say picking a cafe is less about the coffee and more about the seating and lighting.",
+              "answer": "For me, picking a cafe to work in is less about the coffee and more about the seating and natural light."
+            },
+            {
+              "label": "B",
+              "context": "Learning a language",
+              "prompt": "Say fluency is less about memorizing lists and more about consistent daily exposure.",
+              "answer": "Getting fluent is less about memorizing long vocab lists and more about getting consistent exposure every day."
+            },
+            {
+              "label": "C",
+              "context": "Buying clothes",
+              "prompt": "Say your wardrobe choices are less about trends and more about fabric and fit.",
+              "answer": "When I buy clothes, it's less about following trends and more about whether the fabric and fit actually feel right."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "get into the right headspace + be completely locked in",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Writing a long essay",
+              "prompt": "Say you need twenty quiet minutes to settle mentally before you can focus deeply on writing.",
+              "answer": "Once I spend twenty quiet minutes getting into the right headspace, I can be completely locked in for the next three hours."
+            },
+            {
+              "label": "B",
+              "context": "Painting or drawing",
+              "prompt": "Say clearing your desk helps you get mentally ready so you stay deeply absorbed.",
+              "answer": "Clearing my desk helps me get into the right headspace, and after that I'm completely locked in."
+            },
+            {
+              "label": "C",
+              "context": "Exam prep",
+              "prompt": "Say a short walk puts you in the right mental state before a mock test.",
+              "answer": "A ten-minute walk usually helps me get into the right headspace so I'm completely locked in for a practice test."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "turn off [A] and close out [B] so nothing pulls me off track",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Preparing a presentation",
+              "prompt": "Say you silence phone notifications and shut chat apps before building slides.",
+              "answer": "Before I start building a deck, I turn off my phone notifications and close out all my chat windows so nothing pulls me off track."
+            },
+            {
+              "label": "B",
+              "context": "Reading a dense book",
+              "prompt": "Say you switch off the TV and close your laptop when reading something demanding.",
+              "answer": "When I'm reading something dense, I turn off the TV and close out my laptop tabs so nothing pulls me off track."
+            },
+            {
+              "label": "C",
+              "context": "Budgeting at month-end",
+              "prompt": "Say you pause podcasts and shut shopping tabs while sorting out expenses.",
+              "answer": "When I sit down to review my budget, I turn off my podcast and close out my browser tabs so nothing pulls me off track."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "it kind of depends on [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Working in a group",
+              "prompt": "Say whether you enjoy group work depends on how organized the people are.",
+              "answer": "It kind of depends on the group. If everyone actually pulls their weight, I don't mind it at all."
+            },
+            {
+              "label": "B",
+              "context": "Waking up early",
+              "prompt": "Say whether you like early mornings depends on the weather and how well you slept.",
+              "answer": "It kind of depends on the season. On cool mornings, getting up early feels great."
+            },
+            {
+              "label": "C",
+              "context": "Cooking at home",
+              "prompt": "Say whether you cook dinner depends on how long your workday was.",
+              "answer": "It kind of depends on my schedule that day, since I rarely feel like cooking after an eight-hour shift."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "act like [noun] and actually help [someone] [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Rain on a window",
+              "prompt": "Say steady rain works like white noise and helps you fall asleep.",
+              "answer": "Steady rain on the window basically acts like white noise and actually helps me fall asleep faster."
+            },
+            {
+              "label": "B",
+              "context": "A daily checklist",
+              "prompt": "Say a short to-do list works like an anchor and helps you stay calm.",
+              "answer": "A three-item checklist acts like an anchor and actually helps me stay calm on hectic mornings."
+            },
+            {
+              "label": "C",
+              "context": "Cafe chatter",
+              "prompt": "Say low cafe hum works like background rhythm and helps you write.",
+              "answer": "Low-level cafe chatter acts like a gentle hum and actually helps me get through first drafts."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "at the same time, [clause] because that's way too [adj.]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Open-plan offices",
+              "prompt": "Say you like collaborating, but you cannot handle constant phone calls right next to you.",
+              "answer": "At the same time, I couldn't work right next to someone taking loud calls all day, because that's way too distracting."
+            },
+            {
+              "label": "B",
+              "context": "Spicy food",
+              "prompt": "Say you like bold flavor, but you skip dishes loaded with chili oil because they are too intense.",
+              "answer": "At the same time, I avoid anything drenched in chili oil, because that's way too overwhelming for me."
+            },
+            {
+              "label": "C",
+              "context": "Group travel",
+              "prompt": "Say traveling with friends is fun, but a ten-person trip is too chaotic.",
+              "answer": "At the same time, I'd never do a ten-person group tour, because that's way too chaotic."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "put on [noun] to block [something] out",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "On a long flight",
+              "prompt": "Say you wear noise-canceling earbuds on planes to shut out engine noise.",
+              "answer": "On long flights, I immediately put on noise-canceling earbuds to block out the engine hum."
+            },
+            {
+              "label": "B",
+              "context": "Sleeping in a bright room",
+              "prompt": "Say you wear a sleep mask when streetlamps shine through thin curtains.",
+              "answer": "When a hotel room has thin curtains, I put on a sleep mask to block the streetlight out."
+            },
+            {
+              "label": "C",
+              "context": "Studying near construction",
+              "prompt": "Say you put on rain sounds to drown out drilling next door.",
+              "answer": "Whenever there's construction outside, I put on a rain track to block the drilling out."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "if I don't [verb], I can't get anything done",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Morning coffee",
+              "prompt": "Say without a proper breakfast and coffee, you are unproductive all morning.",
+              "answer": "If I don't have a quiet cup of coffee first thing in the morning, I can't get anything done."
+            },
+            {
+              "label": "B",
+              "context": "Tidying your desk",
+              "prompt": "Say if your workspace is cluttered, you cannot focus on work.",
+              "answer": "If I don't clear the clutter off my desk before starting, I can't get anything done."
+            },
+            {
+              "label": "C",
+              "context": "Getting enough sleep",
+              "prompt": "Say without at least seven hours of sleep, your whole day is a write-off.",
+              "answer": "If I don't get at least seven hours of sleep, I honestly can't get anything done the next day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "To be completely honest, I have no memory to sit in a classroom as a kid.",
+          "corrected": "To be completely honest, I have no memory of sitting in a classroom as a kid.",
+          "focus": "preposition + gerund: 'have no memory of + V-ing' (not 'to + V')"
+        },
+        {
+          "id": "e2",
+          "flawed": "I genuinely don't have a clue what was I like back then.",
+          "corrected": "I genuinely don't have a clue what I was like back then.",
+          "focus": "indirect question word order: subject before verb ('what I was like')"
+        },
+        {
+          "id": "e3",
+          "flawed": "If I had to guess, I was a good student who actually listened adults.",
+          "corrected": "If I had to guess, I was a good student who actually listened to adults.",
+          "focus": "intransitive verb + preposition: 'listen to' (not bare 'listened adults')"
+        },
+        {
+          "id": "e4",
+          "flawed": "So maybe, but I honestly couldn't tell to you for surely.",
+          "corrected": "So maybe, but I honestly couldn't tell you for sure.",
+          "focus": "transitive 'tell + object' (no 'to'); fixed idiom 'for sure' (not 'for surely')"
+        },
+        {
+          "id": "e5",
+          "flawed": "For me, it's less about the physical place and more about getting on the right headspace.",
+          "corrected": "For me, it's less about the physical place and more about getting into the right headspace.",
+          "focus": "idiom preposition: 'get into the right headspace' (not 'on')"
+        },
+        {
+          "id": "e6",
+          "flawed": "I can literally watch a movie in the library one hour and be completely locked the next.",
+          "corrected": "I can literally watch a movie in the library one hour and be completely locked in the next.",
+          "focus": "missing particle: 'locked in' (deeply focused)"
+        },
+        {
+          "id": "e7",
+          "flawed": "I'll turn off all musics and close my social media tabs so nothing pulls me out of track.",
+          "corrected": "I'll turn off all music and close out my social media tabs so nothing pulls me off track.",
+          "focus": "uncountable 'music'; 'close out' tabs; idiom 'pull someone off track'"
+        },
+        {
+          "id": "e8",
+          "flawed": "It kind of depends the type of noises.",
+          "corrected": "It kind of depends on the type of noise.",
+          "focus": "'depend on' (missing 'on'); uncountable 'noise' for general ambient sound"
+        },
+        {
+          "id": "e9",
+          "flawed": "Certain background sounds act like white noise and can actually help you concentrating.",
+          "corrected": "Certain background sounds act like white noise and can actually help you concentrate.",
+          "focus": "'help + object + base verb' (not V-ing)"
+        },
+        {
+          "id": "e10",
+          "flawed": "You can't study in a room which people are talking loudly, because that's way too distracted.",
+          "corrected": "You can't study in a room where people are talking loudly, because that's way too distracting.",
+          "focus": "'a room where' (location relative adverb); '-ing' adjective 'distracting' for the cause"
+        },
+        {
+          "id": "e11",
+          "flawed": "For instance, I live in dorm, and sometimes people are chatting and laugh nonstop.",
+          "corrected": "For instance, I live in a dorm, and sometimes people are chatting and laughing nonstop.",
+          "focus": "countable 'a dorm' (needs article); verb parallelism 'chatting and laughing'"
+        },
+        {
+          "id": "e12",
+          "flawed": "If I don't put on my headphones to block out it, I can't get anything do.",
+          "corrected": "If I don't put on my headphones to block it out, I can't get anything done.",
+          "focus": "separable phrasal verb pronoun order ('block it out'); 'get + object + past participle (done)'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "To be completely honest",
+            "no memory of",
+            "sitting in a classroom",
+            "as a kid"
+          ],
+          "answer": "To be completely honest, I have no memory of sitting in a classroom as a kid."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "childhood memories",
+            "pretty fragmented",
+            "genuinely don't have a clue",
+            "what I was like",
+            "back then"
+          ],
+          "answer": "My childhood memories are pretty fragmented, so I genuinely don't have a clue what I was like back then."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "If I had to guess, though",
+            "fairly attentive",
+            "curious kid",
+            "good student",
+            "listened to adults"
+          ],
+          "answer": "If I had to guess, though, I was probably fairly attentive, because I was a curious kid and a good student who actually listened to adults."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "So maybe",
+            "honestly couldn't",
+            "tell you for sure"
+          ],
+          "answer": "So maybe, but I honestly couldn't tell you for sure."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "For me",
+            "less about",
+            "physical place",
+            "more about",
+            "get into the right headspace"
+          ],
+          "answer": "For me, it's less about the physical place and more about what I do to get into the right headspace."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "I mean",
+            "literally watch a movie",
+            "library",
+            "one hour",
+            "completely locked in",
+            "the next"
+          ],
+          "answer": "I mean, I can literally watch a movie in the library one hour and be completely locked in the next."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "Usually, though",
+            "home or at the library",
+            "turn off all music",
+            "close out",
+            "social media tabs",
+            "pulls me off track"
+          ],
+          "answer": "Usually, though, I study at home or at the library, and I'll turn off all music and close out my social media tabs so nothing pulls me off track."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "kind of depends on",
+            "type of noise"
+          ],
+          "answer": "It kind of depends on the type of noise."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "Certain background sounds",
+            "act like white noise",
+            "help you concentrate"
+          ],
+          "answer": "Certain background sounds basically act like white noise and can actually help you concentrate."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "At the same time",
+            "room where",
+            "talking loudly",
+            "way too distracting"
+          ],
+          "answer": "At the same time, you can't study in a room where people are talking loudly, because that's way too distracting."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "For instance",
+            "live in a dorm",
+            "chatting and laughing nonstop"
+          ],
+          "answer": "For instance, I live in a dorm, and sometimes people are chatting and laughing nonstop."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "put on my headphones",
+            "background music",
+            "block it out",
+            "get anything done"
+          ],
+          "answer": "If I don't put on my headphones with some background music to block it out, I can't get anything done."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Did you stay focused in class when you were a child?",
+          "target_phrases": [
+            "to be completely honest",
+            "have no memory of",
+            "pretty fragmented",
+            "don't have a clue",
+            "if I had to guess",
+            "fairly attentive",
+            "couldn't tell you for sure"
+          ],
+          "model_answer": "To be completely honest, I have no memory of sitting in a classroom as a kid. My childhood memories are pretty fragmented, so I genuinely don't have a clue what I was like back then. Is it trauma? Who knows. If I had to guess, though, I was probably fairly attentive, because I was a curious kid and a good student who actually listened to adults. So maybe, but I honestly couldn't tell you for sure.",
+          "short_version_20_25s": "To be completely honest, I have zero memory of sitting in a classroom as a kid because my childhood memories are pretty fragmented. If I had to guess, though, I was probably fairly attentive since I was curious and actually listened to adults. I really couldn't say for sure.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Where do you like to go when you need to concentrate?",
+          "target_phrases": [
+            "pretty much anywhere",
+            "less about ... and more about",
+            "get into the right headspace",
+            "completely locked in",
+            "turn off all music",
+            "close out my social media tabs",
+            "pulls me off track"
+          ],
+          "model_answer": "I can actually concentrate pretty much anywhere. For me, it's less about the physical place and more about what I do to get into the right headspace. I mean, I can literally watch a movie in the library one hour and be completely locked in the next. Usually, though, I study at home or at the library, and I'll turn off all music and close out my social media tabs so nothing pulls me off track.",
+          "short_version_20_25s": "Honestly, I can focus pretty much anywhere. For me, it's less about the location and more about getting into the right headspace. Usually I study at home or the library, turn off any music, and close out all my social media tabs so nothing distracts me.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Is it easy to stay focused in a noisy environment?",
+          "target_phrases": [
+            "kind of depends on",
+            "background sounds",
+            "act like white noise",
+            "at the same time",
+            "way too distracting",
+            "chatting and laughing nonstop",
+            "block it out",
+            "get anything done"
+          ],
+          "model_answer": "It kind of depends on the type of noise. Certain background sounds basically act like white noise and can actually help you concentrate. At the same time, you can't study in a room where people are talking loudly, because that's way too distracting. For instance, I live in a dorm, and sometimes people are chatting and laughing nonstop. If I don't put on my headphones with some background music to block it out, I can't get anything done.",
+          "short_version_20_25s": "It kind of depends on the type of noise. Steady background sound acts like white noise and can actually help me focus, whereas loud conversations are way too distracting. I live in a dorm, so when people are laughing nonstop, I have to put on headphones with background music to block it out.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

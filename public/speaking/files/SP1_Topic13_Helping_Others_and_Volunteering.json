@@ -1,0 +1,2002 @@
+{
+  "topic_id": 13,
+  "topic": "Helping Others & Volunteering",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 52,
+    "matching_rounds": 5,
+    "core_sentences": 16,
+    "gap_fill_items_total": 48,
+    "pass1_total_blanks": 59,
+    "pass2_total_blanks": 134,
+    "pass3_total_blanks": 194,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 13,
+    "reconstruction_items": 16,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "pretty much [my whole life]",
+          "meaning": "almost completely; nearly all of"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "plenty of [people]",
+          "meaning": "a large number or amount of"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "structure",
+          "phrase": "That said, ...",
+          "meaning": "a natural pivot meaning 'even so' or 'however'"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "deep pockets",
+          "meaning": "a lot of money or strong financial resources"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "make a meaningful difference",
+          "meaning": "have a real, positive effect on someone or something"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "make a real impact",
+          "meaning": "create a noticeable, lasting positive effect"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a lot of the time",
+          "meaning": "very often; in many everyday situations"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "structure",
+          "phrase": "it's less about [X] and more about [Y]",
+          "meaning": "a frame that shifts focus from a surface factor to the real one"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "pay attention to [people]",
+          "meaning": "notice and focus carefully on someone or something"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "talk through [their daily routines]",
+          "meaning": "discuss something step by step to understand or work through it"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "deal with [something]",
+          "meaning": "face, manage, or cope with a problem or situation"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "go through [something]",
+          "meaning": "experience a difficult or demanding situation"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "offer solid, practical advice",
+          "meaning": "give dependable, realistic suggestions someone can actually use"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "go out of your way to [verb]",
+          "meaning": "make an extra, deliberate effort beyond what is expected"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "make someone feel comfortable and heard",
+          "meaning": "help a person feel at ease and genuinely listened to"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "go a long way",
+          "meaning": "be very helpful or have a much bigger positive effect than expected"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "at the end of the day",
+          "meaning": "when everything is considered; ultimately"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "pitch in with [skills or time]",
+          "meaning": "join in and contribute help or effort to a shared task"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "structure",
+          "phrase": "I'd have to say [my parents]",
+          "meaning": "a measured way to state your main choice after brief thought"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "put food on the table",
+          "meaning": "earn enough money to feed your family and cover basic needs"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "keep a roof over [someone's] head",
+          "meaning": "provide a home or shelter for someone"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "all the way through [high school]",
+          "meaning": "continuously from the beginning to the very end of a period"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "put [someone] through [high school]",
+          "meaning": "pay for and support someone's education through a stage of schooling"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "beyond [those basics]",
+          "meaning": "going further than or outside the most fundamental level"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "figure [everything] out",
+          "meaning": "understand or solve something through your own thinking"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "on my own",
+          "meaning": "independently, without help from others"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "handle [most things] independently",
+          "meaning": "manage responsibilities by yourself without relying on others"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be grateful for [that]",
+          "meaning": "feel thankful and appreciative for something"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "largely self-taught",
+          "meaning": "learned mostly through your own effort rather than formal instruction"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "take a lot of work",
+          "meaning": "require substantial time, effort, and energy"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "turn good intentions into something tangible",
+          "meaning": "convert well-meaning ideas into concrete, visible action"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "genuinely beneficial for [society]",
+          "meaning": "truly helpful and valuable to a wider community"
+        },
+        {
+          "id": "m33",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "earn a living",
+          "meaning": "make enough money through work to support yourself"
+        },
+        {
+          "id": "m34",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "devote time to [our careers]",
+          "meaning": "dedicate sustained hours and focus to a specific area"
+        },
+        {
+          "id": "m35",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "take a paying job",
+          "meaning": "accept employment that provides regular income"
+        },
+        {
+          "id": "m36",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "get by",
+          "meaning": "manage to survive financially on what you earn"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "structure",
+          "phrase": "I don't know if I'm putting this well, but...",
+          "meaning": "a natural spoken hedge when phrasing a nuanced idea"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "whenever you can swing it",
+          "meaning": "whenever you can manage to fit it into your schedule or budget"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "contribute to something that matters",
+          "meaning": "play a part in a cause or project with real significance"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "feel worthwhile",
+          "meaning": "feel valuable and rewarding enough to justify the effort"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "the financial capacity to [verb]",
+          "meaning": "the monetary resources needed to afford doing something"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "the financial means to [verb]",
+          "meaning": "having enough money or wealth to pay for something"
+        },
+        {
+          "id": "m43",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "hand out [large sums of money]",
+          "meaning": "distribute or give away things freely to people"
+        },
+        {
+          "id": "m44",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "show up with [emotional support]",
+          "meaning": "be present and ready to help by bringing a specific kind of support"
+        },
+        {
+          "id": "m45",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "emotional support",
+          "meaning": "comfort, empathy, and reassurance offered during a tough time"
+        },
+        {
+          "id": "m46",
+          "round": 5,
+          "type": "structure",
+          "phrase": "I'm no [life coach] myself",
+          "meaning": "a self-deprecating hedge showing you are not a specialist in that role"
+        },
+        {
+          "id": "m47",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "half the time",
+          "meaning": "very frequently; roughly fifty percent of occasions"
+        },
+        {
+          "id": "m48",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "end up [ignoring my advice]",
+          "meaning": "eventually do something or reach a result, often unexpectedly"
+        },
+        {
+          "id": "m49",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "look for a fix",
+          "meaning": "search for an immediate solution to a problem"
+        },
+        {
+          "id": "m50",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "open up to [someone]",
+          "meaning": "share personal feelings or problems honestly with someone"
+        },
+        {
+          "id": "m51",
+          "round": 5,
+          "type": "idiom",
+          "phrase": "be there for [someone]",
+          "meaning": "stay supportive and available when a person needs you"
+        },
+        {
+          "id": "m52",
+          "round": 5,
+          "type": "idiom",
+          "phrase": "count for a lot",
+          "meaning": "have real importance, value, or emotional weight"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I've worked pretty much my whole life and helped plenty ___ people ___ practical, money-related stuff, so I get ___ finances are the first thing people think ___.",
+          "cues": [],
+          "answers": [
+            "of",
+            "with",
+            "why",
+            "of"
+          ],
+          "full_sentence": "I've worked pretty much my whole life and helped plenty of people with practical, money-related stuff, so I get why finances are the first thing people think of.",
+          "note": "plenty of | help someone with | get why + clause | think of"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "That ___, you really don't need deep pockets ___ make ___ meaningful difference.",
+          "cues": [],
+          "answers": [
+            "said",
+            "to",
+            "a"
+          ],
+          "full_sentence": "That said, you really don't need deep pockets to make a meaningful difference.",
+          "note": "That said | need X to + V | make a meaningful difference"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "___ lot ___ the time, it's less ___ money and more about actually paying attention ___ people.",
+          "cues": [],
+          "answers": [
+            "A",
+            "of",
+            "about",
+            "to"
+          ],
+          "full_sentence": "A lot of the time, it's less about money and more about actually paying attention to people.",
+          "note": "A lot of the time | less about X and more about Y | pay attention to"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "You can talk ___ their daily routines, understand ___ they're dealing ___, and offer solid, practical advice.",
+          "cues": [],
+          "answers": [
+            "through",
+            "what",
+            "with"
+          ],
+          "full_sentence": "You can talk through their daily routines, understand what they're dealing with, and offer solid, practical advice.",
+          "note": "talk through | understand what + clause | deal with"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Going ___ ___ your way ___ make someone feel comfortable and heard goes ___ long way.",
+          "cues": [],
+          "answers": [
+            "out",
+            "of",
+            "to",
+            "a"
+          ],
+          "full_sentence": "Going out of your way to make someone feel comfortable and heard goes a long way.",
+          "note": "go out of your way to + V | go a long way"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "___ the end ___ the day, you just contribute ___ you already have, ___ that's your skills, your time, or your perspective.",
+          "cues": [],
+          "answers": [
+            "At",
+            "of",
+            "what",
+            "whether"
+          ],
+          "full_sentence": "At the end of the day, you just contribute what you already have, whether that's your skills, your time, or your perspective.",
+          "note": "At the end of the day | contribute what you have | whether A, B, or C"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "They put food ___ the table, kept a roof ___ my head, and paid ___ my schooling all the way ___ high school, though public school back home is pretty affordable.",
+          "cues": [],
+          "answers": [
+            "on",
+            "over",
+            "for",
+            "through"
+          ],
+          "full_sentence": "They put food on the table, kept a roof over my head, and paid for my schooling all the way through high school, though public school back home is pretty affordable.",
+          "note": "put food on the table | keep a roof over my head | pay for | all the way through"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "___ those basics, though, I pretty much had ___ figure everything ___ ___ my own.",
+          "cues": [],
+          "answers": [
+            "Beyond",
+            "to",
+            "out",
+            "on"
+          ],
+          "full_sentence": "Beyond those basics, though, I pretty much had to figure everything out on my own.",
+          "note": "Beyond + noun | have to + V | figure X out | on my own"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "That ___, the way I think ___ the world now, my mindset, my skills, all ___ that ___ largely self-taught.",
+          "cues": [],
+          "answers": [
+            "said",
+            "about",
+            "of",
+            "is"
+          ],
+          "full_sentence": "That said, the way I think about the world now, my mindset, my skills, all of that is largely self-taught.",
+          "note": "That said | think about | all of that + singular 'is'"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "That ___, I do think it's worth it, because helping other people makes you feel ___ you're turning good intentions ___ something tangible.",
+          "cues": [],
+          "answers": [
+            "said",
+            "like",
+            "into"
+          ],
+          "full_sentence": "That said, I do think it's worth it, because helping other people makes you feel like you're turning good intentions into something tangible.",
+          "note": "That said | make someone feel like + clause | turn X into Y"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "Now, realistically, most ___ us can't volunteer full-time because we still have ___ earn ___ living and devote time ___ our careers.",
+          "cues": [],
+          "answers": [
+            "of",
+            "to",
+            "a",
+            "to"
+          ],
+          "full_sentence": "Now, realistically, most of us can't volunteer full-time because we still have to earn a living and devote time to our careers.",
+          "note": "most of us | have to + V | earn a living | devote time to"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I don't know ___ I'm putting this well, but I still think volunteering is worth it ___ you can swing it, because it feels good knowing you contributed ___ something ___ matters.",
+          "cues": [],
+          "answers": [
+            "if",
+            "whenever",
+            "to",
+            "that"
+          ],
+          "full_sentence": "I don't know if I'm putting this well, but I still think volunteering is worth it whenever you can swing it, because it feels good knowing you contributed to something that matters.",
+          "note": "know if + clause | whenever you can swing it | contribute to | something that matters"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "I definitely don't have ___ financial capacity ___ fund someone's life or hand ___ large sums ___ money.",
+          "cues": [],
+          "answers": [
+            "the",
+            "to",
+            "out",
+            "of"
+          ],
+          "full_sentence": "I definitely don't have the financial capacity to fund someone's life or hand out large sums of money.",
+          "note": "the financial capacity to + V | hand out | large sums of money"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "So ___ my family, friends, and neighbors, I mostly show ___ ___ emotional support and practical advice.",
+          "cues": [],
+          "answers": [
+            "with",
+            "up",
+            "with"
+          ],
+          "full_sentence": "So with my family, friends, and neighbors, I mostly show up with emotional support and practical advice.",
+          "note": "with + people | show up with + noun"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "They just need someone they can open ___ ___ ___ will actually sit there and listen.",
+          "cues": [],
+          "answers": [
+            "up",
+            "to",
+            "who"
+          ],
+          "full_sentence": "They just need someone they can open up to who will actually sit there and listen.",
+          "note": "open up to + person | relative pronoun 'who' for a person"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "Even ___ it feels ___ talking won't solve the problem, just being there ___ them still counts ___ a lot.",
+          "cues": [],
+          "answers": [
+            "when",
+            "like",
+            "for",
+            "for"
+          ],
+          "full_sentence": "Even when it feels like talking won't solve the problem, just being there for them still counts for a lot.",
+          "note": "Even when + clause | feel like + clause | be there for | count for a lot"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I've worked ___ much my whole life and helped ___ ___ people ___ ___, money-related stuff, so I ___ ___ finances are the first thing people think ___.",
+          "cues": [
+            "adv. (almost)",
+            "a large number",
+            "prep.",
+            "prep.",
+            "down-to-earth",
+            "understand",
+            "conj.",
+            "prep."
+          ],
+          "answers": [
+            "pretty",
+            "plenty",
+            "of",
+            "with",
+            "practical",
+            "get",
+            "why",
+            "of"
+          ],
+          "full_sentence": "I've worked pretty much my whole life and helped plenty of people with practical, money-related stuff, so I get why finances are the first thing people think of."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "That ___, you really don't need ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [
+            "pivot participle",
+            "bottomless/ample",
+            "wealth idiom noun",
+            "infinitive",
+            "create",
+            "article",
+            "significant",
+            "change/impact"
+          ],
+          "answers": [
+            "said",
+            "deep",
+            "pockets",
+            "to",
+            "make",
+            "a",
+            "meaningful",
+            "difference"
+          ],
+          "full_sentence": "That said, you really don't need deep pockets to make a meaningful difference."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "___ ___ ___ the time, it's ___ ___ money and ___ about actually ___ ___ ___ people.",
+          "cues": [
+            "article",
+            "large share",
+            "prep.",
+            "smaller focus",
+            "prep.",
+            "greater focus",
+            "giving (V-ing)",
+            "focus/notice",
+            "prep."
+          ],
+          "answers": [
+            "A",
+            "lot",
+            "of",
+            "less",
+            "about",
+            "more",
+            "paying",
+            "attention",
+            "to"
+          ],
+          "full_sentence": "A lot of the time, it's less about money and more about actually paying attention to people."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "You can ___ ___ their daily ___, understand ___ they're ___ ___, and ___ ___, practical ___.",
+          "cues": [
+            "discuss",
+            "particle",
+            "habits/schedules",
+            "rel. pronoun",
+            "coping (V-ing)",
+            "prep.",
+            "give/provide",
+            "dependable",
+            "guidance (uncountable)"
+          ],
+          "answers": [
+            "talk",
+            "through",
+            "routines",
+            "what",
+            "dealing",
+            "with",
+            "offer",
+            "solid",
+            "advice"
+          ],
+          "full_sentence": "You can talk through their daily routines, understand what they're dealing with, and offer solid, practical advice."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "Going ___ ___ your ___ ___ make someone feel ___ and ___ ___ ___ ___ way.",
+          "cues": [
+            "particle",
+            "prep.",
+            "usual path",
+            "infinitive",
+            "at ease",
+            "listened to",
+            "verb (3rd sg.)",
+            "article",
+            "far-reaching"
+          ],
+          "answers": [
+            "out",
+            "of",
+            "way",
+            "to",
+            "comfortable",
+            "heard",
+            "goes",
+            "a",
+            "long"
+          ],
+          "full_sentence": "Going out of your way to make someone feel comfortable and heard goes a long way."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "___ the ___ ___ the day, you just ___ ___ you already have, ___ that's your ___, your time, or your ___.",
+          "cues": [
+            "prep.",
+            "final point",
+            "prep.",
+            "give/add",
+            "rel. pronoun",
+            "conj. (options)",
+            "abilities",
+            "viewpoint"
+          ],
+          "answers": [
+            "At",
+            "end",
+            "of",
+            "contribute",
+            "what",
+            "whether",
+            "skills",
+            "perspective"
+          ],
+          "full_sentence": "At the end of the day, you just contribute what you already have, whether that's your skills, your time, or your perspective."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "They ___ food ___ the ___, ___ a ___ ___ my head, and paid ___ my ___ all the way ___ high school, though public school back home is pretty ___.",
+          "cues": [
+            "placed",
+            "prep.",
+            "dining surface",
+            "maintained",
+            "shelter noun",
+            "prep.",
+            "prep.",
+            "education",
+            "prep.",
+            "reasonably priced"
+          ],
+          "answers": [
+            "put",
+            "on",
+            "table",
+            "kept",
+            "roof",
+            "over",
+            "for",
+            "schooling",
+            "through",
+            "affordable"
+          ],
+          "full_sentence": "They put food on the table, kept a roof over my head, and paid for my schooling all the way through high school, though public school back home is pretty affordable."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "___ those ___, though, I ___ much had ___ ___ everything ___ ___ my ___.",
+          "cues": [
+            "prep. (past)",
+            "fundamentals",
+            "adv. (almost)",
+            "infinitive",
+            "solve/work",
+            "particle",
+            "prep.",
+            "independent adj."
+          ],
+          "answers": [
+            "Beyond",
+            "basics",
+            "pretty",
+            "to",
+            "figure",
+            "out",
+            "on",
+            "own"
+          ],
+          "full_sentence": "Beyond those basics, though, I pretty much had to figure everything out on my own."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "That ___, the way I think ___ the world now, my ___, my skills, all ___ that ___ ___ ___.",
+          "cues": [
+            "pivot participle",
+            "prep.",
+            "mental outlook",
+            "prep.",
+            "singular verb",
+            "mostly",
+            "learned independently"
+          ],
+          "answers": [
+            "said",
+            "about",
+            "mindset",
+            "of",
+            "is",
+            "largely",
+            "self-taught"
+          ],
+          "full_sentence": "That said, the way I think about the world now, my mindset, my skills, all of that is largely self-taught."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "That ___, I do think it's ___ it, because helping other people makes you feel ___ you're ___ good ___ ___ something ___.",
+          "cues": [
+            "pivot participle",
+            "meriting the effort",
+            "prep.",
+            "converting (V-ing)",
+            "aims/wishes",
+            "prep.",
+            "concrete/real"
+          ],
+          "answers": [
+            "said",
+            "worth",
+            "like",
+            "turning",
+            "intentions",
+            "into",
+            "tangible"
+          ],
+          "full_sentence": "That said, I do think it's worth it, because helping other people makes you feel like you're turning good intentions into something tangible."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "Now, ___, most ___ us can't volunteer ___ because we still have ___ ___ ___ ___ and ___ time ___ our careers.",
+          "cues": [
+            "pragmatically",
+            "prep.",
+            "all working hours",
+            "infinitive",
+            "make (money)",
+            "article",
+            "livelihood",
+            "dedicate",
+            "prep."
+          ],
+          "answers": [
+            "realistically",
+            "of",
+            "full-time",
+            "to",
+            "earn",
+            "a",
+            "living",
+            "devote",
+            "to"
+          ],
+          "full_sentence": "Now, realistically, most of us can't volunteer full-time because we still have to earn a living and devote time to our careers."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I don't know ___ I'm ___ this well, but I still think volunteering is ___ it ___ you can ___ it, because it feels good knowing you ___ ___ something ___ ___.",
+          "cues": [
+            "conj.",
+            "phrasing (V-ing)",
+            "meriting effort",
+            "conj. (any time)",
+            "manage/fit in",
+            "played a part",
+            "prep.",
+            "rel. pronoun",
+            "is important"
+          ],
+          "answers": [
+            "if",
+            "putting",
+            "worth",
+            "whenever",
+            "swing",
+            "contributed",
+            "to",
+            "that",
+            "matters"
+          ],
+          "full_sentence": "I don't know if I'm putting this well, but I still think volunteering is worth it whenever you can swing it, because it feels good knowing you contributed to something that matters."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "I definitely don't have ___ ___ ___ ___ ___ someone's life or ___ ___ large ___ ___ money.",
+          "cues": [
+            "article",
+            "monetary",
+            "ability/bandwidth",
+            "infinitive",
+            "bankroll/pay for",
+            "give away",
+            "particle",
+            "amounts",
+            "prep."
+          ],
+          "answers": [
+            "the",
+            "financial",
+            "capacity",
+            "to",
+            "fund",
+            "hand",
+            "out",
+            "sums",
+            "of"
+          ],
+          "full_sentence": "I definitely don't have the financial capacity to fund someone's life or hand out large sums of money."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "So ___ my family, friends, and neighbors, I mostly ___ ___ ___ ___ ___ and ___ ___.",
+          "cues": [
+            "prep.",
+            "arrive/be present",
+            "particle",
+            "prep.",
+            "heartfelt/affective",
+            "backing/comfort",
+            "down-to-earth",
+            "guidance"
+          ],
+          "answers": [
+            "with",
+            "show",
+            "up",
+            "with",
+            "emotional",
+            "support",
+            "practical",
+            "advice"
+          ],
+          "full_sentence": "So with my family, friends, and neighbors, I mostly show up with emotional support and practical advice."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "They just need someone they can ___ ___ ___ ___ will ___ ___ there and ___.",
+          "cues": [
+            "confide (verb)",
+            "particle",
+            "prep.",
+            "rel. pronoun",
+            "genuinely",
+            "stay seated",
+            "hear attentively"
+          ],
+          "answers": [
+            "open",
+            "up",
+            "to",
+            "who",
+            "actually",
+            "sit",
+            "listen"
+          ],
+          "full_sentence": "They just need someone they can open up to who will actually sit there and listen."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "Even ___ it feels ___ talking won't ___ the problem, just ___ ___ ___ them still ___ ___ a ___.",
+          "cues": [
+            "conj.",
+            "prep.",
+            "fix/work out",
+            "existing (V-ing)",
+            "present adv.",
+            "prep.",
+            "matters/weighs",
+            "prep.",
+            "great deal"
+          ],
+          "answers": [
+            "when",
+            "like",
+            "solve",
+            "being",
+            "there",
+            "for",
+            "counts",
+            "for",
+            "lot"
+          ],
+          "full_sentence": "Even when it feels like talking won't solve the problem, just being there for them still counts for a lot."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I've worked ___ ___ my whole life and helped ___ ___ people ___ ___, ___ stuff, so I ___ ___ ___ are the first thing people ___ ___.",
+          "cues": [],
+          "answers": [
+            "pretty",
+            "much",
+            "plenty",
+            "of",
+            "with",
+            "practical",
+            "money-related",
+            "get",
+            "why",
+            "finances",
+            "think",
+            "of"
+          ],
+          "full_sentence": "I've worked pretty much my whole life and helped plenty of people with practical, money-related stuff, so I get why finances are the first thing people think of."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ ___, you really don't ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "need",
+            "deep",
+            "pockets",
+            "to",
+            "make",
+            "a",
+            "meaningful",
+            "difference"
+          ],
+          "full_sentence": "That said, you really don't need deep pockets to make a meaningful difference."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___ ___ ___ ___ ___, it's ___ ___ money and ___ ___ actually ___ ___ ___ people.",
+          "cues": [],
+          "answers": [
+            "A",
+            "lot",
+            "of",
+            "the",
+            "time",
+            "less",
+            "about",
+            "more",
+            "about",
+            "paying",
+            "attention",
+            "to"
+          ],
+          "full_sentence": "A lot of the time, it's less about money and more about actually paying attention to people."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "You can ___ ___ their ___ ___, ___ ___ they're ___ ___, and ___ ___, ___ ___.",
+          "cues": [],
+          "answers": [
+            "talk",
+            "through",
+            "daily",
+            "routines",
+            "understand",
+            "what",
+            "dealing",
+            "with",
+            "offer",
+            "solid",
+            "practical",
+            "advice"
+          ],
+          "full_sentence": "You can talk through their daily routines, understand what they're dealing with, and offer solid, practical advice."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ ___ ___ your ___ ___ ___ someone ___ ___ and ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Going",
+            "out",
+            "of",
+            "way",
+            "to",
+            "make",
+            "feel",
+            "comfortable",
+            "heard",
+            "goes",
+            "a",
+            "long",
+            "way"
+          ],
+          "full_sentence": "Going out of your way to make someone feel comfortable and heard goes a long way."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___ ___ ___ ___ ___ ___, you just ___ ___ you already have, ___ that's your ___, your ___, or your ___.",
+          "cues": [],
+          "answers": [
+            "At",
+            "the",
+            "end",
+            "of",
+            "the",
+            "day",
+            "contribute",
+            "what",
+            "whether",
+            "skills",
+            "time",
+            "perspective"
+          ],
+          "full_sentence": "At the end of the day, you just contribute what you already have, whether that's your skills, your time, or your perspective."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "They ___ ___ ___ ___ ___, ___ ___ ___ ___ my ___, and ___ ___ my ___ ___ ___ ___ ___ high school, though public school back home is pretty ___.",
+          "cues": [],
+          "answers": [
+            "put",
+            "food",
+            "on",
+            "the",
+            "table",
+            "kept",
+            "a",
+            "roof",
+            "over",
+            "head",
+            "paid",
+            "for",
+            "schooling",
+            "all",
+            "the",
+            "way",
+            "through",
+            "affordable"
+          ],
+          "full_sentence": "They put food on the table, kept a roof over my head, and paid for my schooling all the way through high school, though public school back home is pretty affordable."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "___ those ___, though, I ___ ___ ___ ___ ___ everything ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Beyond",
+            "basics",
+            "pretty",
+            "much",
+            "had",
+            "to",
+            "figure",
+            "out",
+            "on",
+            "my",
+            "own"
+          ],
+          "full_sentence": "Beyond those basics, though, I pretty much had to figure everything out on my own."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ ___, the way I ___ ___ the world now, my ___, my ___, ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "think",
+            "about",
+            "mindset",
+            "skills",
+            "all",
+            "of",
+            "that",
+            "is",
+            "largely",
+            "self-taught"
+          ],
+          "full_sentence": "That said, the way I think about the world now, my mindset, my skills, all of that is largely self-taught."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___, I do think it's ___ ___, because helping other people ___ you ___ ___ you're ___ ___ ___ ___ something ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "worth",
+            "it",
+            "makes",
+            "feel",
+            "like",
+            "turning",
+            "good",
+            "intentions",
+            "into",
+            "tangible"
+          ],
+          "full_sentence": "That said, I do think it's worth it, because helping other people makes you feel like you're turning good intentions into something tangible."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "Now, ___, ___ ___ us can't ___ ___ because we still ___ ___ ___ ___ ___ and ___ ___ ___ our ___.",
+          "cues": [],
+          "answers": [
+            "realistically",
+            "most",
+            "of",
+            "volunteer",
+            "full-time",
+            "have",
+            "to",
+            "earn",
+            "a",
+            "living",
+            "devote",
+            "time",
+            "to",
+            "careers"
+          ],
+          "full_sentence": "Now, realistically, most of us can't volunteer full-time because we still have to earn a living and devote time to our careers."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "I don't know ___ I'm ___ this ___, but I still think volunteering is ___ ___ ___ you can ___ ___, because it feels good knowing you ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "if",
+            "putting",
+            "well",
+            "worth",
+            "it",
+            "whenever",
+            "swing",
+            "it",
+            "contributed",
+            "to",
+            "something",
+            "that",
+            "matters"
+          ],
+          "full_sentence": "I don't know if I'm putting this well, but I still think volunteering is worth it whenever you can swing it, because it feels good knowing you contributed to something that matters."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "I definitely don't have ___ ___ ___ ___ ___ someone's life or ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "the",
+            "financial",
+            "capacity",
+            "to",
+            "fund",
+            "hand",
+            "out",
+            "large",
+            "sums",
+            "of",
+            "money"
+          ],
+          "full_sentence": "I definitely don't have the financial capacity to fund someone's life or hand out large sums of money."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "So ___ my family, friends, and neighbors, I ___ ___ ___ ___ ___ ___ and ___ ___.",
+          "cues": [],
+          "answers": [
+            "with",
+            "mostly",
+            "show",
+            "up",
+            "with",
+            "emotional",
+            "support",
+            "practical",
+            "advice"
+          ],
+          "full_sentence": "So with my family, friends, and neighbors, I mostly show up with emotional support and practical advice."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "They just ___ ___ they can ___ ___ ___ ___ ___ ___ ___ ___ and ___.",
+          "cues": [],
+          "answers": [
+            "need",
+            "someone",
+            "open",
+            "up",
+            "to",
+            "who",
+            "will",
+            "actually",
+            "sit",
+            "there",
+            "listen"
+          ],
+          "full_sentence": "They just need someone they can open up to who will actually sit there and listen."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "___ ___ it ___ ___ talking won't ___ the problem, just ___ ___ ___ them still ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Even",
+            "when",
+            "feels",
+            "like",
+            "solve",
+            "being",
+            "there",
+            "for",
+            "counts",
+            "for",
+            "a",
+            "lot"
+          ],
+          "full_sentence": "Even when it feels like talking won't solve the problem, just being there for them still counts for a lot."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "you really don't need deep pockets to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Hosting friends for dinner",
+              "prompt": "Say you can host a great meal at home without spending a fortune.",
+              "answer": "You really don't need deep pockets to host a great dinner; one solid homemade dish and good conversation are plenty."
+            },
+            {
+              "label": "B",
+              "context": "Dressing well",
+              "prompt": "Say looking put-together comes down to fit, not expensive brands.",
+              "answer": "You really don't need deep pockets to dress well, as long as you pay attention to fit and fabrics."
+            },
+            {
+              "label": "C",
+              "context": "Weekend travel",
+              "prompt": "Say a short local trip can feel refreshing without a luxury budget.",
+              "answer": "You really don't need deep pockets to have a decent weekend away if you're willing to keep things simple."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "a lot of the time, it's less about [X] and more about [Y]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning a language",
+              "prompt": "Say consistency matters more than natural talent when learning a language.",
+              "answer": "A lot of the time, learning a language is less about natural talent and more about showing up consistently."
+            },
+            {
+              "label": "B",
+              "context": "Job interviews",
+              "prompt": "Say interviews are often more about clear thinking than memorized answers.",
+              "answer": "A lot of the time, interviews are less about having a perfect script and more about showing you can think clearly under pressure."
+            },
+            {
+              "label": "C",
+              "context": "Maintaining friendships",
+              "prompt": "Say adult friendships rely more on small check-ins than big gestures.",
+              "answer": "A lot of the time, keeping up with friends is less about grand gestures and more about checking in regularly."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "go out of your way to [verb] + go a long way",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Welcoming a new coworker",
+              "prompt": "Say taking time to orient a new teammate makes a huge difference.",
+              "answer": "Going out of your way to walk a new teammate through the basics during their first week goes a long way."
+            },
+            {
+              "label": "B",
+              "context": "Neighborhood shops",
+              "prompt": "Say a barista remembering your usual order builds real loyalty.",
+              "answer": "When someone at a local cafe goes out of their way to remember your usual order, that little touch goes a long way."
+            },
+            {
+              "label": "C",
+              "context": "Remembering details about friends",
+              "prompt": "Say following up after a friend's big exam or interview matters a lot.",
+              "answer": "Going out of your way to text a friend after a stressful interview goes a long way."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "put food on the table and keep a roof over [someone's] head",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing a practical job",
+              "prompt": "Say your first priority after graduation was covering basic living costs.",
+              "answer": "Right after school, my main priority was finding steady work that would put food on the table and keep a roof over my head."
+            },
+            {
+              "label": "B",
+              "context": "Working abroad",
+              "prompt": "Say many people move to bigger cities simply to support their families.",
+              "answer": "A lot of people relocate to major cities simply because it's the most reliable way to put food on the table and keep a roof over their family's head."
+            },
+            {
+              "label": "C",
+              "context": "Freelancing",
+              "prompt": "Say creative freedom sounds nice, but bills still come first.",
+              "answer": "Creative freedom sounds great on paper, but at the end of the day, your work still has to put food on the table and keep a roof over your head."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "beyond [the basics], I pretty much had to figure everything out on my own",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning software at work",
+              "prompt": "Say you got a quick intro to a tool, then learned the rest solo.",
+              "answer": "They gave me a quick overview on day one, but beyond the basics, I pretty much had to figure everything out on my own."
+            },
+            {
+              "label": "B",
+              "context": "Living alone",
+              "prompt": "Say once you moved out, you learned budgeting and errands by yourself.",
+              "answer": "My parents taught me how to cook a few simple meals, but beyond those basics, I pretty much had to figure everything out on my own."
+            },
+            {
+              "label": "C",
+              "context": "Starting a personal project",
+              "prompt": "Say tutorials only got you started on building a website.",
+              "answer": "Online tutorials helped me get set up, but beyond the basics, I pretty much had to figure everything out on my own."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "turn [good intentions / rough ideas] into something tangible",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "New Year's goals",
+              "prompt": "Say tracking daily habits helps turn vague goals into real progress.",
+              "answer": "Writing down a concrete weekly schedule is the only way I can turn good intentions into something tangible."
+            },
+            {
+              "label": "B",
+              "context": "Team meetings",
+              "prompt": "Say assigning clear owners turns brainstorming into actual output.",
+              "answer": "Assigning clear deadlines is what turns a decent brainstorming session into something tangible."
+            },
+            {
+              "label": "C",
+              "context": "Community projects",
+              "prompt": "Say organizing a neighborhood book swap makes community spirit concrete.",
+              "answer": "Setting up a small neighborhood book swap is an easy way to turn good intentions into something tangible."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "earn a living and devote time to [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Balancing work and a hobby",
+              "prompt": "Say it is tough to work full-time and still practice music seriously.",
+              "answer": "It's genuinely hard to earn a living and still devote time to a demanding hobby like playing an instrument."
+            },
+            {
+              "label": "B",
+              "context": "Part-time graduate study",
+              "prompt": "Say you respect people who hold down a job while studying at night.",
+              "answer": "I have a lot of respect for people who manage to earn a living and devote time to a graduate degree at the same time."
+            },
+            {
+              "label": "C",
+              "context": "Fitness goals",
+              "prompt": "Say training for a long race takes discipline when you have a day job.",
+              "answer": "Most adults have to earn a living first, so finding the energy to devote time to marathon training is no joke."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "whenever you can swing it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Taking short breaks",
+              "prompt": "Say stepping away from your desk for a walk is worth it when your schedule allows.",
+              "answer": "Taking a twenty-minute walk in the afternoon is definitely worth it whenever you can swing it."
+            },
+            {
+              "label": "B",
+              "context": "Visiting family",
+              "prompt": "Say you try to fly home for a long weekend when work slows down.",
+              "answer": "Flights aren't cheap, so I try to head back home for a long weekend whenever I can swing it."
+            },
+            {
+              "label": "C",
+              "context": "Cooking at home",
+              "prompt": "Say cooking from scratch feels much better than takeout when you have the time.",
+              "answer": "I still order in on crazy weekdays, but cooking a proper meal from scratch is way better whenever I can swing it."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "I'm no [role] myself, and half the time [clause] anyway",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Giving tech help to family",
+              "prompt": "Say you are not an IT specialist and mostly just search for the fix online.",
+              "answer": "I'm no IT specialist myself, and half the time I just end up looking up the error message anyway."
+            },
+            {
+              "label": "B",
+              "context": "Recommending books",
+              "prompt": "Say you are no literary critic and friends rarely finish your picks.",
+              "answer": "I'm no literary critic myself, and half the time my friends end up picking something totally different anyway."
+            },
+            {
+              "label": "C",
+              "context": "Giving cooking tips",
+              "prompt": "Say you are not a chef and you mostly eyeball the ingredients.",
+              "answer": "I'm no chef myself, and half the time I just improvise with whatever is in the fridge anyway."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "need someone they can open up to + just being there for [someone] counts for a lot",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A friend going through a breakup",
+              "prompt": "Say your friend doesn't need a lecture, just a safe person to talk to.",
+              "answer": "After a rough breakup, people mostly need someone they can open up to, and just being there for them counts for a lot."
+            },
+            {
+              "label": "B",
+              "context": "A stressed coworker",
+              "prompt": "Say letting a burned-out colleague vent over coffee really helps.",
+              "answer": "When a coworker is burned out, they usually just need someone they can open up to over coffee; even if you can't fix their workload, being there for them counts for a lot."
+            },
+            {
+              "label": "C",
+              "context": "A sibling in a new city",
+              "prompt": "Say checking in by phone matters when family lives far away.",
+              "answer": "When someone moves to a new city alone, they need someone they can open up to, and just being there for them on the phone counts for a lot."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "You really don't need deep pocket to do a meaningful difference.",
+          "corrected": "You really don't need deep pockets to make a meaningful difference.",
+          "focus": "deep pockets (plural in the idiom); make a difference (not do)"
+        },
+        {
+          "id": "e2",
+          "flawed": "A lot of the time, it's less about money and more about actually pay attention on people.",
+          "corrected": "A lot of the time, it's less about money and more about actually paying attention to people.",
+          "focus": "about + V-ing (paying); pay attention to (not on)"
+        },
+        {
+          "id": "e3",
+          "flawed": "You can talk through their daily routines, understand what they're dealing, and offer solid, practical advices.",
+          "corrected": "You can talk through their daily routines, understand what they're dealing with, and offer solid, practical advice.",
+          "focus": "deal with (do not drop trailing preposition); uncountable 'advice'"
+        },
+        {
+          "id": "e4",
+          "flawed": "Going out of your way for making someone feel comfortable and hearing goes a long way.",
+          "corrected": "Going out of your way to make someone feel comfortable and heard goes a long way.",
+          "focus": "go out of your way to + base verb; feel heard (past participle, passive meaning)"
+        },
+        {
+          "id": "e5",
+          "flawed": "They put food on the table, kept a roof on my head, and paid my schooling all the way through high school.",
+          "corrected": "They put food on the table, kept a roof over my head, and paid for my schooling all the way through high school.",
+          "focus": "keep a roof over my head (not on); pay for + service or expense"
+        },
+        {
+          "id": "e6",
+          "flawed": "Beyond those basics, though, I pretty much had to figure out everything by my own.",
+          "corrected": "Beyond those basics, though, I pretty much had to figure everything out on my own.",
+          "focus": "on my own (not by my own); natural phrasal verb order 'figure everything out'"
+        },
+        {
+          "id": "e7",
+          "flawed": "The way I think about the world now, my mindset, my skills, all of that are largely self-teaching.",
+          "corrected": "The way I think about the world now, my mindset, my skills, all of that is largely self-taught.",
+          "focus": "all of that + singular verb 'is'; self-taught (past participle adjective)"
+        },
+        {
+          "id": "e8",
+          "flawed": "Helping other people makes you to feel like you're turning good intentions to something tangible.",
+          "corrected": "Helping other people makes you feel like you're turning good intentions into something tangible.",
+          "focus": "make someone + bare infinitive (no 'to'); turn X into Y (not to)"
+        },
+        {
+          "id": "e9",
+          "flawed": "Most of us can't volunteer full-time because we still have to earn living and devote time for our careers.",
+          "corrected": "Most of us can't volunteer full-time because we still have to earn a living and devote time to our careers.",
+          "focus": "earn a living (needs 'a'); devote time to (not for)"
+        },
+        {
+          "id": "e10",
+          "flawed": "It feels good knowing you contributed for something that matter.",
+          "corrected": "It feels good knowing you contributed to something that matters.",
+          "focus": "contribute to (not for); singular verb agreement 'something that matters'"
+        },
+        {
+          "id": "e11",
+          "flawed": "I definitely don't have the financial capacity of funding someone's life or handing out large sum of money.",
+          "corrected": "I definitely don't have the financial capacity to fund someone's life or hand out large sums of money.",
+          "focus": "capacity to + base verb; parallel 'hand out'; plural 'large sums'"
+        },
+        {
+          "id": "e12",
+          "flawed": "Half the time people end up to ignore my advice anyway.",
+          "corrected": "Half the time people end up ignoring my advice anyway.",
+          "focus": "end up + V-ing (not to + V)"
+        },
+        {
+          "id": "e13",
+          "flawed": "They just need someone they can open up who will actually sit there and listen, because being there for them still count for a lot.",
+          "corrected": "They just need someone they can open up to who will actually sit there and listen, because being there for them still counts for a lot.",
+          "focus": "open up to (do not drop 'to'); gerund subject 'being there' takes singular 'counts'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "worked pretty much my whole life",
+            "plenty of people",
+            "practical, money-related stuff",
+            "get why",
+            "first thing people think of"
+          ],
+          "answer": "I've worked pretty much my whole life and helped plenty of people with practical, money-related stuff, so I get why finances are the first thing people think of."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "That said",
+            "don't need deep pockets",
+            "make a meaningful difference"
+          ],
+          "answer": "That said, you really don't need deep pockets to make a meaningful difference."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "a lot of the time",
+            "less about money",
+            "more about",
+            "paying attention to people"
+          ],
+          "answer": "A lot of the time, it's less about money and more about actually paying attention to people."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "talk through",
+            "daily routines",
+            "what they're dealing with",
+            "offer solid, practical advice"
+          ],
+          "answer": "You can talk through their daily routines, understand what they're dealing with, and offer solid, practical advice."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "going out of your way",
+            "feel comfortable and heard",
+            "goes a long way"
+          ],
+          "answer": "Going out of your way to make someone feel comfortable and heard goes a long way."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "at the end of the day",
+            "contribute what you already have",
+            "whether",
+            "skills, time, perspective"
+          ],
+          "answer": "At the end of the day, you just contribute what you already have, whether that's your skills, your time, or your perspective."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "put food on the table",
+            "roof over my head",
+            "paid for my schooling",
+            "all the way through high school",
+            "back home is pretty affordable"
+          ],
+          "answer": "They put food on the table, kept a roof over my head, and paid for my schooling all the way through high school, though public school back home is pretty affordable."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "beyond those basics",
+            "pretty much",
+            "figure everything out",
+            "on my own"
+          ],
+          "answer": "Beyond those basics, though, I pretty much had to figure everything out on my own."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "That said",
+            "way I think about the world",
+            "mindset, skills",
+            "all of that",
+            "largely self-taught"
+          ],
+          "answer": "That said, the way I think about the world now, my mindset, my skills, all of that is largely self-taught."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "That said",
+            "worth it",
+            "makes you feel like",
+            "turning good intentions",
+            "something tangible"
+          ],
+          "answer": "That said, I do think it's worth it, because helping other people makes you feel like you're turning good intentions into something tangible."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "realistically",
+            "most of us",
+            "volunteer full-time",
+            "earn a living",
+            "devote time to our careers"
+          ],
+          "answer": "Now, realistically, most of us can't volunteer full-time because we still have to earn a living and devote time to our careers."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "putting this well",
+            "worth it",
+            "whenever you can swing it",
+            "feels good knowing",
+            "contributed to something that matters"
+          ],
+          "answer": "I don't know if I'm putting this well, but I still think volunteering is worth it whenever you can swing it, because it feels good knowing you contributed to something that matters."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "financial capacity",
+            "fund someone's life",
+            "hand out",
+            "large sums of money"
+          ],
+          "answer": "I definitely don't have the financial capacity to fund someone's life or hand out large sums of money."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "family, friends, neighbors",
+            "mostly show up with",
+            "emotional support",
+            "practical advice"
+          ],
+          "answer": "So with my family, friends, and neighbors, I mostly show up with emotional support and practical advice."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "just need someone",
+            "open up to",
+            "actually sit there and listen"
+          ],
+          "answer": "They just need someone they can open up to who will actually sit there and listen."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "even when",
+            "talking won't solve the problem",
+            "being there for them",
+            "counts for a lot"
+          ],
+          "answer": "Even when it feels like talking won't solve the problem, just being there for them still counts for a lot."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you think you can help others when you don't have a lot of money?",
+          "target_phrases": [
+            "pretty much my whole life",
+            "deep pockets",
+            "make a meaningful difference",
+            "less about money and more about",
+            "talk through their daily routines",
+            "go out of your way",
+            "goes a long way",
+            "at the end of the day"
+          ],
+          "model_answer": "Absolutely. I've worked pretty much my whole life and helped plenty of people with practical, money-related stuff, so I get why finances are the first thing people think of. That said, you really don't need deep pockets to make a meaningful difference. A lot of the time, it's less about money and more about actually paying attention to people. You can talk through their daily routines, understand what they're dealing with, and offer solid, practical advice. Going out of your way to make someone feel comfortable and heard goes a long way. At the end of the day, you just contribute what you already have, whether that's your skills, your time, or your perspective.",
+          "short_version_20_25s": "Absolutely. You don't need deep pockets to make a real impact. A lot of the time, it's less about money and more about actually understanding what someone is going through and offering solid, practical advice. You just pitch in with whatever skills or time you have, and that goes a long way.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Who has helped you the most in your life?",
+          "target_phrases": [
+            "I'd have to say",
+            "put food on the table",
+            "kept a roof over my head",
+            "all the way through high school",
+            "beyond those basics",
+            "figure everything out on my own",
+            "largely self-taught"
+          ],
+          "model_answer": "I'd have to say my parents, simply because without them, I wouldn't be here today. They put food on the table, kept a roof over my head, and paid for my schooling all the way through high school, though public school back home is pretty affordable. Beyond those basics, though, I pretty much had to figure everything out on my own. I taught myself how to study and handled most things independently. So yeah, my parents raised me, and I'm grateful for that. That said, the way I think about the world now, my mindset, my skills, all of that is largely self-taught.",
+          "short_version_20_25s": "I'd have to say my parents. They kept a roof over my head, fed me, and put me through high school. Beyond the basics, though, I pretty much had to figure everything out on my own. They raised me, and I'm grateful for that, even if my mindset and skills are mostly self-taught.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Is volunteering worth it?",
+          "target_phrases": [
+            "takes a lot of work",
+            "turning good intentions into something tangible",
+            "genuinely beneficial for society",
+            "earn a living",
+            "devote time to our careers",
+            "whenever you can swing it",
+            "contributed to something that matters"
+          ],
+          "model_answer": "Well, volunteering definitely takes a lot of work, right? That said, I do think it's worth it, because helping other people makes you feel like you're turning good intentions into something tangible. Take environmental volunteering, for example. If you're helping protect a forest, you're not just helping nature survive, you're doing something genuinely beneficial for society. Now, realistically, most of us can't volunteer full-time because we still have to earn a living and devote time to our careers. At the end of the day, if you don't have money, you have to take a paying job. I don't know if I'm putting this well, but I still think volunteering is worth it whenever you can swing it, because it feels good knowing you contributed to something that matters.",
+          "short_version_20_25s": "It takes a lot of work, sure, but I think it's worth it. Volunteering lets you turn good intentions into something tangible, like protecting a forest that benefits everyone. Obviously, most of us still need paying jobs to get by, so you can't do it full-time, but pitching in when you can genuinely feels worthwhile.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "How do you help friends, family, or neighbors?",
+          "target_phrases": [
+            "financial capacity",
+            "hand out large sums of money",
+            "show up with emotional support",
+            "I'm no life coach myself",
+            "half the time",
+            "end up ignoring",
+            "open up to",
+            "counts for a lot"
+          ],
+          "model_answer": "I definitely don't have the financial capacity to fund someone's life or hand out large sums of money. So with my family, friends, and neighbors, I mostly show up with emotional support and practical advice. I mean, I'm no life coach myself, and half the time people end up ignoring my advice anyway. That said, I think most of the time people aren't even looking for a fix. They just need someone they can open up to who will actually sit there and listen. Even when it feels like talking won't solve the problem, just being there for them still counts for a lot.",
+          "short_version_20_25s": "I definitely don't have the financial means to fund anyone's life, so I mostly offer my family and friends emotional support and practical advice. Half the time they ignore my advice anyway, to be honest. Still, I think most people just need someone they can open up to who will genuinely listen.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

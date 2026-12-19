@@ -1,0 +1,2790 @@
+{
+  "topic_id": 30,
+  "topic": "Typing, Writing & Keeping Diaries",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 60,
+    "matching_rounds": 5,
+    "core_sentences": 23,
+    "gap_fill_items_total": 69,
+    "pass1_total_blanks": 103,
+    "pass2_total_blanks": 201,
+    "pass3_total_blanks": 263,
+    "context_transfer_prompts": 42,
+    "error_correction_items": 18,
+    "reconstruction_items": 23,
+    "speaking_questions": 9
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "structure",
+          "phrase": "if you count [typing]",
+          "meaning": "if you include a particular related activity in the total"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "learn through [writing]",
+          "meaning": "absorb and understand new material by doing a specific activity"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "write [everything] down",
+          "meaning": "record information on paper or a screen so you do not forget it"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "offload [our] cognitive load",
+          "meaning": "free up mental effort by putting thoughts outside your head"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "think clearly",
+          "meaning": "reason with focus and without mental clutter"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "half the time",
+          "meaning": "very often; in a large share of situations"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "scribble on paper",
+          "meaning": "write quickly and messily by hand"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "process things in the moment",
+          "meaning": "make sense of ideas or events right as they happen"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "switch over to [speech-to-text]",
+          "meaning": "change from one tool or method to another"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "type up [lesson plans]",
+          "meaning": "produce a finished digital document on a keyboard"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "sharpen [my] writing skills",
+          "meaning": "make an existing ability more polished and effective"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "jot down [ideas]",
+          "meaning": "write something down quickly and briefly"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "as [ideas] hit me",
+          "meaning": "the moment thoughts suddenly come to mind"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "revolve around [writing]",
+          "meaning": "center heavily on one main activity or focus"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "get through [a normal day]",
+          "meaning": "manage to complete or survive a period of time"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "slow [someone] down",
+          "meaning": "reduce someone's pace or hold up their progress"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "plenty fast",
+          "meaning": "more than quick enough for practical needs"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "coast at [this speed]",
+          "meaning": "maintain your current level effortlessly without pushing harder"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "become intuitive for [me]",
+          "meaning": "start to feel natural and automatic without conscious effort"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "noticeably slow at [it]",
+          "meaning": "visibly or obviously below average speed in a skill"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "serve totally different purposes",
+          "meaning": "fulfill completely separate roles or functions"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "easier on [my] hands",
+          "meaning": "causing less physical strain or fatigue"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "turn to [writing by hand]",
+          "meaning": "rely on a specific method or resource when you need help"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "wrap [my] head around [a concept]",
+          "meaning": "finally understand a complex or tricky idea"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "retain new information",
+          "meaning": "keep newly learned facts stored in your memory"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "structure",
+          "phrase": "funny enough",
+          "meaning": "used to introduce a slightly surprising or ironic fact"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "keep a diary",
+          "meaning": "regularly write personal entries about your days and thoughts"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "offload heavy emotions",
+          "meaning": "release intense or stressful feelings by expressing them"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "build up [tension]",
+          "meaning": "gradually accumulate until it becomes overwhelming"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "have [my] own workaround",
+          "meaning": "use a personal alternative method to solve a problem"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "talk [everything] out loud",
+          "meaning": "speak your thoughts aloud rather than keeping them silent"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "turn [thoughts] into [exercises]",
+          "meaning": "transform raw material into a different useful format"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "make [messy thoughts] more approachable",
+          "meaning": "make tangled ideas easier to face and work through"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "recurring themes",
+          "meaning": "patterns or topics that come up repeatedly over time"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "structure",
+          "phrase": "keep [me] from spiraling into [negative thoughts]",
+          "meaning": "prevent someone from falling into a worsening cycle of worry"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "kill two birds with one stone",
+          "meaning": "accomplish two separate goals with a single action"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "grow up [typing naturally]",
+          "meaning": "develop a habit effortlessly during childhood"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "pick up the basics",
+          "meaning": "learn the foundational skills of something informally"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "make the most progress",
+          "meaning": "improve faster or further than at any other time"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "day in and day out",
+          "meaning": "continuously every single day over a long period"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "over the years",
+          "meaning": "gradually across a span of several years"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "vanish completely",
+          "meaning": "disappear totally without leaving any trace"
+        },
+        {
+          "id": "m43",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "work with [their] hands",
+          "meaning": "do physical, tactile tasks directly using one's hands"
+        },
+        {
+          "id": "m44",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "a world flooded with [AI-generated text]",
+          "meaning": "an environment overwhelmed by an excess of something"
+        },
+        {
+          "id": "m45",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "AI-generated text",
+          "meaning": "written content produced automatically by artificial intelligence"
+        },
+        {
+          "id": "m46",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "more meaningful than ever",
+          "meaning": "carrying deeper emotional value now than at any past time"
+        },
+        {
+          "id": "m47",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "reconnect with [people]",
+          "meaning": "restore a genuine personal bond with others"
+        },
+        {
+          "id": "m48",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "not going anywhere",
+          "meaning": "certain to stay around and remain relevant"
+        },
+        {
+          "id": "m49",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "place a huge emphasis on [neat handwriting]",
+          "meaning": "treat a particular skill or standard as very important"
+        },
+        {
+          "id": "m50",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "neat handwriting",
+          "meaning": "clean, tidy, and legible penmanship"
+        },
+        {
+          "id": "m51",
+          "round": 5,
+          "type": "structure",
+          "phrase": "have a saying that [clause]",
+          "meaning": "share a well-known cultural proverb expressing a belief"
+        },
+        {
+          "id": "m52",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "reflect good character",
+          "meaning": "serve as a visible sign of strong personal integrity"
+        },
+        {
+          "id": "m53",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "take a careful approach to [your work]",
+          "meaning": "handle tasks thoughtfully and with attention to detail"
+        },
+        {
+          "id": "m54",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "a strong work ethic",
+          "meaning": "a consistent commitment to working diligently and responsibly"
+        },
+        {
+          "id": "m55",
+          "round": 5,
+          "type": "structure",
+          "phrase": "as soon as [they enter first grade]",
+          "meaning": "immediately at the moment an event begins"
+        },
+        {
+          "id": "m56",
+          "round": 5,
+          "type": "idiom",
+          "phrase": "be a big one for [me]",
+          "meaning": "be a major or especially important method or factor personally"
+        },
+        {
+          "id": "m57",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "back [photos] up",
+          "meaning": "save extra copies of digital files so they are not lost"
+        },
+        {
+          "id": "m58",
+          "round": 5,
+          "type": "structure",
+          "phrase": "beyond that",
+          "meaning": "in addition to what has already been mentioned"
+        },
+        {
+          "id": "m59",
+          "round": 5,
+          "type": "structure",
+          "phrase": "whether it's [A], [B], or [C]",
+          "meaning": "showing that a statement holds true across several examples"
+        },
+        {
+          "id": "m60",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "bring back [all the memories]",
+          "meaning": "cause past recollections to return vividly to mind"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "It's actually a bit frustrating ___ people like me ___ only really learn ___ writing, because we have to write everything ___ just ___ offload our cognitive load and think clearly.",
+          "cues": [],
+          "answers": [
+            "for",
+            "who",
+            "through",
+            "down",
+            "to"
+          ],
+          "full_sentence": "It's actually a bit frustrating for people like me who only really learn through writing, because we have to write everything down just to offload our cognitive load and think clearly.",
+          "note": "frustrating for | learn through + V-ing | write everything down | to offload"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "Half ___ time, ___ I scribble ___ paper isn't even meant ___ another human to read, it's just there to help my brain process things ___ the moment.",
+          "cues": [],
+          "answers": [
+            "the",
+            "what",
+            "on",
+            "for",
+            "in"
+          ],
+          "full_sentence": "Half the time, what I scribble on paper isn't even meant for another human to read, it's just there to help my brain process things in the moment.",
+          "note": "Half the time | meant for someone to read | in the moment"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "And ___ my hands get tired, I switch ___ ___ speech-to-text ___ I can keep ___.",
+          "cues": [],
+          "answers": [
+            "whenever",
+            "over",
+            "to",
+            "so",
+            "going"
+          ],
+          "full_sentence": "And whenever my hands get tired, I switch over to speech-to-text so I can keep going.",
+          "note": "switch over to | keep + V-ing"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "___ my laptop, I'm typing ___ lesson plans, work documents, ___ essays ___ sharpen my writing skills.",
+          "cues": [],
+          "answers": [
+            "On",
+            "up",
+            "and",
+            "to"
+          ],
+          "full_sentence": "On my laptop, I'm typing up lesson plans, work documents, and essays to sharpen my writing skills.",
+          "note": "On my laptop | type up | purpose infinitive: to sharpen"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "___ hand, I keep notebooks ___ capture everything I'm learning and jot ___ ideas ___ they hit ___.",
+          "cues": [],
+          "answers": [
+            "By",
+            "to",
+            "down",
+            "as",
+            "me"
+          ],
+          "full_sentence": "By hand, I keep notebooks to capture everything I'm learning and jot down ideas as they hit me.",
+          "note": "By hand | jot down | as they hit me"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Honestly, my life revolves ___ writing, ___ I couldn't get ___ a normal day ___ it.",
+          "cues": [],
+          "answers": [
+            "around",
+            "so",
+            "through",
+            "without"
+          ],
+          "full_sentence": "Honestly, my life revolves around writing, so I couldn't get through a normal day without it.",
+          "note": "revolve around | get through a day | without it"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "I'm pretty satisfied ___ my typing speed right now, and it's ___ a level ___ it never slows me ___.",
+          "cues": [],
+          "answers": [
+            "with",
+            "at",
+            "where",
+            "down"
+          ],
+          "full_sentence": "I'm pretty satisfied with my typing speed right now, and it's at a level where it never slows me down.",
+          "note": "satisfied with | at a level where | slow someone down"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I type around 150 words ___ minute, ___ is plenty fast, so I'm completely fine coasting ___ this speed ___ the rest ___ my life.",
+          "cues": [],
+          "answers": [
+            "a",
+            "which",
+            "at",
+            "for",
+            "of"
+          ],
+          "full_sentence": "I type around 150 words a minute, which is plenty fast, so I'm completely fine coasting at this speed for the rest of my life.",
+          "note": "words a minute | fine + V-ing | coast at this speed | for the rest of"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "___ I ___ want to improve, though, is typing in Mandarin, because typing in pinyin still hasn't become intuitive ___ me ___, so I'm noticeably slow ___ it.",
+          "cues": [],
+          "answers": [
+            "What",
+            "do",
+            "for",
+            "yet",
+            "at"
+          ],
+          "full_sentence": "What I do want to improve, though, is typing in Mandarin, because typing in pinyin still hasn't become intuitive for me yet, so I'm noticeably slow at it.",
+          "note": "cleft 'What I do want' | intuitive for me | slow at it"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "___ everyday work, I definitely prefer typing ___ a computer ___ it's faster and much easier ___ my hands.",
+          "cues": [],
+          "answers": [
+            "For",
+            "on",
+            "because",
+            "on"
+          ],
+          "full_sentence": "For everyday work, I definitely prefer typing on a computer because it's faster and much easier on my hands.",
+          "note": "typing on a computer | easier on my hands"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "Writing ___ hand, though, is ___ I turn ___ when I need to offload my cognitive load, wrap my head ___ a difficult concept, or actually retain new information.",
+          "cues": [],
+          "answers": [
+            "by",
+            "what",
+            "to",
+            "around"
+          ],
+          "full_sentence": "Writing by hand, though, is what I turn to when I need to offload my cognitive load, wrap my head around a difficult concept, or actually retain new information.",
+          "note": "by hand | turn to | wrap my head around"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "Funny enough, I don't actually keep a traditional written diary, even ___ I know it's a great exercise ___ metacognition and offloading heavy emotions ___ tension doesn't build ___ ___ you explode.",
+          "cues": [],
+          "answers": [
+            "though",
+            "for",
+            "so",
+            "up",
+            "until"
+          ],
+          "full_sentence": "Funny enough, I don't actually keep a traditional written diary, even though I know it's a great exercise for metacognition and offloading heavy emotions so tension doesn't build up until you explode.",
+          "note": "even though | exercise for | build up | until you explode"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "___ I'm practicing speaking ___ both English and Vietnamese, I talk everything ___ loud to AI and have it organize my thoughts or turn them ___ speaking exercises.",
+          "cues": [],
+          "answers": [
+            "Since",
+            "in",
+            "out",
+            "into"
+          ],
+          "full_sentence": "Since I'm practicing speaking in both English and Vietnamese, I talk everything out loud to AI and have it organize my thoughts or turn them into speaking exercises.",
+          "note": "practice + V-ing | talk out loud | have it + base verb | turn X into Y"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "Plus, reviewing my recurring themes keeps me ___ spiraling ___ negative thoughts, so it's really killing two birds ___ ___ stone.",
+          "cues": [],
+          "answers": [
+            "from",
+            "into",
+            "with",
+            "one"
+          ],
+          "full_sentence": "Plus, reviewing my recurring themes keeps me from spiraling into negative thoughts, so it's really killing two birds with one stone.",
+          "note": "keep someone from + V-ing | spiral into | with one stone"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "We had this classic *Mario* typing game ___ you had ___ type fast ___ Mario could rescue the princess, and that's ___ I picked ___ the basics.",
+          "cues": [],
+          "answers": [
+            "where",
+            "to",
+            "so",
+            "how",
+            "up"
+          ],
+          "full_sentence": "We had this classic *Mario* typing game where you had to type fast so Mario could rescue the princess, and that's how I picked up the basics.",
+          "note": "game where | had to + V | pick up the basics"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "I really made ___ most progress ___ I got my first personal laptop, though, just ___ typing day ___ and day ___ over the years.",
+          "cues": [],
+          "answers": [
+            "the",
+            "once",
+            "from",
+            "in",
+            "out"
+          ],
+          "full_sentence": "I really made the most progress once I got my first personal laptop, though, just from typing day in and day out over the years.",
+          "note": "make the most progress | from + V-ing | day in and day out"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "Still, ___ handwriting vanish completely? I doubt it, because people like me exist ___ genuinely learn best ___ handwriting and working ___ their hands.",
+          "cues": [],
+          "answers": [
+            "will",
+            "who",
+            "through",
+            "with"
+          ],
+          "full_sentence": "Still, will handwriting vanish completely? I doubt it, because people like me exist who genuinely learn best through handwriting and working with their hands.",
+          "note": "will + base verb | learn through | work with their hands"
+        },
+        {
+          "id": "g18",
+          "sentence_id": "s18",
+          "prompt": "Plus, ___ a world flooded ___ AI-generated text, receiving a handwritten letter feels ___ meaningful ___ ever.",
+          "cues": [],
+          "answers": [
+            "in",
+            "with",
+            "more",
+            "than"
+          ],
+          "full_sentence": "Plus, in a world flooded with AI-generated text, receiving a handwritten letter feels more meaningful than ever.",
+          "note": "flooded with | gerund subject 'receiving' + singular 'feels' | more ... than ever"
+        },
+        {
+          "id": "g19",
+          "sentence_id": "s19",
+          "prompt": "It's ___ genuine way ___ reconnect ___ people, ___ I don't think handwriting is going anywhere.",
+          "cues": [],
+          "answers": [
+            "a",
+            "to",
+            "with",
+            "so"
+          ],
+          "full_sentence": "It's a genuine way to reconnect with people, so I don't think handwriting is going anywhere.",
+          "note": "way to + V | reconnect with | not going anywhere"
+        },
+        {
+          "id": "g20",
+          "sentence_id": "s20",
+          "prompt": "Primary schools ___ Vietnam place ___ huge emphasis ___ neat handwriting.",
+          "cues": [],
+          "answers": [
+            "in",
+            "a",
+            "on"
+          ],
+          "full_sentence": "Primary schools in Vietnam place a huge emphasis on neat handwriting.",
+          "note": "place a huge emphasis on + noun"
+        },
+        {
+          "id": "g21",
+          "sentence_id": "s21",
+          "prompt": "We actually have a saying ___ good handwriting reflects good character, ___ basically implies ___ you take a careful approach ___ your work and have ___ strong work ethic.",
+          "cues": [],
+          "answers": [
+            "that",
+            "which",
+            "that",
+            "to",
+            "a"
+          ],
+          "full_sentence": "We actually have a saying that good handwriting reflects good character, which basically implies that you take a careful approach to your work and have a strong work ethic.",
+          "note": "a saying that | non-defining 'which' | approach to + noun | a strong work ethic"
+        },
+        {
+          "id": "g22",
+          "sentence_id": "s22",
+          "prompt": "Talking ___ loud ___ what I'm feeling is a big one for me, along ___ taking tons of photos and backing them ___ ___ storage so I can revisit them later.",
+          "cues": [],
+          "answers": [
+            "out",
+            "about",
+            "with",
+            "up",
+            "in"
+          ],
+          "full_sentence": "Talking out loud about what I'm feeling is a big one for me, along with taking tons of photos and backing them up in storage so I can revisit them later.",
+          "note": "talk out loud about | along with + V-ing | back them up (pronoun middle)"
+        },
+        {
+          "id": "g23",
+          "sentence_id": "s23",
+          "prompt": "___ it's a website I built, a project I finished, ___ something I wrote, looking back ___ something you made immediately brings ___ all the memories ___ that exact moment.",
+          "cues": [],
+          "answers": [
+            "Whether",
+            "or",
+            "at",
+            "back",
+            "from"
+          ],
+          "full_sentence": "Whether it's a website I built, a project I finished, or something I wrote, looking back at something you made immediately brings back all the memories from that exact moment.",
+          "note": "Whether A, B, or C | look back at | bring back memories from"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "It's actually a bit ___ ___ people like me ___ only really learn ___ writing, because we have to write everything ___ just ___ ___ our ___ ___ and think ___.",
+          "cues": [
+            "exasperating",
+            "prep.",
+            "rel. pronoun",
+            "via",
+            "particle",
+            "infinitive",
+            "shed/transfer",
+            "mental",
+            "burden",
+            "lucidly"
+          ],
+          "answers": [
+            "frustrating",
+            "for",
+            "who",
+            "through",
+            "down",
+            "to",
+            "offload",
+            "cognitive",
+            "load",
+            "clearly"
+          ],
+          "full_sentence": "It's actually a bit frustrating for people like me who only really learn through writing, because we have to write everything down just to offload our cognitive load and think clearly."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "___ ___ time, ___ I ___ ___ paper isn't even ___ ___ another human to read, it's just there to help my brain ___ things ___ the ___.",
+          "cues": [
+            "fifty percent",
+            "article",
+            "rel. pronoun",
+            "jot messily",
+            "prep.",
+            "intended",
+            "prep.",
+            "digest/handle",
+            "prep.",
+            "present instant"
+          ],
+          "answers": [
+            "Half",
+            "the",
+            "what",
+            "scribble",
+            "on",
+            "meant",
+            "for",
+            "process",
+            "in",
+            "moment"
+          ],
+          "full_sentence": "Half the time, what I scribble on paper isn't even meant for another human to read, it's just there to help my brain process things in the moment."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "And ___ my hands get ___, I ___ ___ ___ speech-to-text ___ I can ___ ___.",
+          "cues": [
+            "at any point",
+            "fatigued",
+            "shift",
+            "particle",
+            "prep.",
+            "purpose conj.",
+            "continue verb",
+            "moving forward"
+          ],
+          "answers": [
+            "whenever",
+            "tired",
+            "switch",
+            "over",
+            "to",
+            "so",
+            "keep",
+            "going"
+          ],
+          "full_sentence": "And whenever my hands get tired, I switch over to speech-to-text so I can keep going."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "___ my laptop, I'm ___ ___ lesson plans, work documents, ___ essays ___ ___ my writing ___.",
+          "cues": [
+            "prep.",
+            "keying (V-ing)",
+            "particle",
+            "conj.",
+            "infinitive",
+            "hone/refine",
+            "abilities"
+          ],
+          "answers": [
+            "On",
+            "typing",
+            "up",
+            "and",
+            "to",
+            "sharpen",
+            "skills"
+          ],
+          "full_sentence": "On my laptop, I'm typing up lesson plans, work documents, and essays to sharpen my writing skills."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "___ hand, I ___ notebooks ___ ___ everything I'm learning and ___ ___ ideas ___ they ___ ___.",
+          "cues": [
+            "prep.",
+            "maintain",
+            "infinitive",
+            "record/catch",
+            "scribble quickly",
+            "particle",
+            "conj.",
+            "strike",
+            "pronoun"
+          ],
+          "answers": [
+            "By",
+            "keep",
+            "to",
+            "capture",
+            "jot",
+            "down",
+            "as",
+            "hit",
+            "me"
+          ],
+          "full_sentence": "By hand, I keep notebooks to capture everything I'm learning and jot down ideas as they hit me."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Honestly, my life ___ ___ writing, ___ I couldn't ___ ___ a ___ day ___ it.",
+          "cues": [
+            "centers/orbits",
+            "prep.",
+            "result conj.",
+            "survive verb",
+            "particle",
+            "ordinary",
+            "lacking"
+          ],
+          "answers": [
+            "revolves",
+            "around",
+            "so",
+            "get",
+            "through",
+            "normal",
+            "without"
+          ],
+          "full_sentence": "Honestly, my life revolves around writing, so I couldn't get through a normal day without it."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "I'm pretty ___ ___ my typing ___ right now, and it's ___ a ___ ___ it never ___ me ___.",
+          "cues": [
+            "content",
+            "prep.",
+            "pace",
+            "prep.",
+            "stage/tier",
+            "rel. adverb",
+            "hinders/delays",
+            "particle"
+          ],
+          "answers": [
+            "satisfied",
+            "with",
+            "speed",
+            "at",
+            "level",
+            "where",
+            "slows",
+            "down"
+          ],
+          "full_sentence": "I'm pretty satisfied with my typing speed right now, and it's at a level where it never slows me down."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I type around 150 words ___ minute, ___ is ___ ___, so I'm completely fine ___ ___ this speed ___ the ___ ___ my life.",
+          "cues": [
+            "per (article)",
+            "rel. pronoun",
+            "more than enough",
+            "quick",
+            "cruising easily (V-ing)",
+            "prep.",
+            "prep.",
+            "remainder",
+            "prep."
+          ],
+          "answers": [
+            "a",
+            "which",
+            "plenty",
+            "fast",
+            "coasting",
+            "at",
+            "for",
+            "rest",
+            "of"
+          ],
+          "full_sentence": "I type around 150 words a minute, which is plenty fast, so I'm completely fine coasting at this speed for the rest of my life."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "___ I ___ want to improve, though, is typing in Mandarin, because typing in pinyin still hasn't become ___ ___ me ___, so I'm ___ ___ ___ it.",
+          "cues": [
+            "cleft pronoun",
+            "emphatic aux.",
+            "instinctive",
+            "prep.",
+            "so far",
+            "visibly",
+            "unhurried/sluggish",
+            "prep."
+          ],
+          "answers": [
+            "What",
+            "do",
+            "intuitive",
+            "for",
+            "yet",
+            "noticeably",
+            "slow",
+            "at"
+          ],
+          "full_sentence": "What I do want to improve, though, is typing in Mandarin, because typing in pinyin still hasn't become intuitive for me yet, so I'm noticeably slow at it."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ ___ work, I definitely ___ typing ___ a computer ___ it's faster and much ___ ___ my hands.",
+          "cues": [
+            "prep.",
+            "routine/daily",
+            "favor",
+            "prep.",
+            "reason conj.",
+            "gentler",
+            "prep."
+          ],
+          "answers": [
+            "For",
+            "everyday",
+            "prefer",
+            "on",
+            "because",
+            "easier",
+            "on"
+          ],
+          "full_sentence": "For everyday work, I definitely prefer typing on a computer because it's faster and much easier on my hands."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "Writing ___ hand, though, is ___ I ___ ___ when I need to ___ my cognitive load, ___ my head ___ a difficult ___, or actually ___ new information.",
+          "cues": [
+            "prep.",
+            "rel. pronoun",
+            "rely/pivot",
+            "prep.",
+            "shed/transfer",
+            "grasp idiom verb",
+            "prep.",
+            "idea/notion",
+            "keep in memory"
+          ],
+          "answers": [
+            "by",
+            "what",
+            "turn",
+            "to",
+            "offload",
+            "wrap",
+            "around",
+            "concept",
+            "retain"
+          ],
+          "full_sentence": "Writing by hand, though, is what I turn to when I need to offload my cognitive load, wrap my head around a difficult concept, or actually retain new information."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "___ enough, I don't actually ___ a traditional written ___, even ___ I know it's a great exercise ___ metacognition and ___ heavy emotions ___ ___ doesn't ___ ___ ___ you explode.",
+          "cues": [
+            "ironic adj.",
+            "maintain",
+            "journal",
+            "conj.",
+            "prep.",
+            "releasing (V-ing)",
+            "purpose conj.",
+            "pent-up stress",
+            "accumulate verb",
+            "particle",
+            "up to the point"
+          ],
+          "answers": [
+            "Funny",
+            "keep",
+            "diary",
+            "though",
+            "for",
+            "offloading",
+            "so",
+            "tension",
+            "build",
+            "up",
+            "until"
+          ],
+          "full_sentence": "Funny enough, I don't actually keep a traditional written diary, even though I know it's a great exercise for metacognition and offloading heavy emotions so tension doesn't build up until you explode."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "___ I'm practicing speaking ___ both English and Vietnamese, I ___ everything ___ ___ to AI and ___ it ___ my thoughts or ___ them ___ speaking exercises.",
+          "cues": [
+            "because conj.",
+            "prep.",
+            "speak verb",
+            "particle",
+            "audibly",
+            "causative verb",
+            "structure/sort",
+            "convert",
+            "prep."
+          ],
+          "answers": [
+            "Since",
+            "in",
+            "talk",
+            "out",
+            "loud",
+            "have",
+            "organize",
+            "turn",
+            "into"
+          ],
+          "full_sentence": "Since I'm practicing speaking in both English and Vietnamese, I talk everything out loud to AI and have it organize my thoughts or turn them into speaking exercises."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "Plus, reviewing my ___ ___ ___ me ___ ___ ___ negative thoughts, so it's really ___ two ___ ___ ___ stone.",
+          "cues": [
+            "repeating",
+            "patterns/motifs",
+            "prevents",
+            "prep.",
+            "descending rapidly (V-ing)",
+            "prep.",
+            "striking (idiom V-ing)",
+            "feathered creatures",
+            "prep.",
+            "single"
+          ],
+          "answers": [
+            "recurring",
+            "themes",
+            "keeps",
+            "from",
+            "spiraling",
+            "into",
+            "killing",
+            "birds",
+            "with",
+            "one"
+          ],
+          "full_sentence": "Plus, reviewing my recurring themes keeps me from spiraling into negative thoughts, so it's really killing two birds with one stone."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "We had this classic *Mario* typing game ___ you had ___ type fast ___ Mario could ___ the princess, and that's ___ I ___ ___ the ___.",
+          "cues": [
+            "rel. adverb",
+            "infinitive",
+            "purpose conj.",
+            "save",
+            "manner conj.",
+            "learned informally",
+            "particle",
+            "fundamentals"
+          ],
+          "answers": [
+            "where",
+            "to",
+            "so",
+            "rescue",
+            "how",
+            "picked",
+            "up",
+            "basics"
+          ],
+          "full_sentence": "We had this classic *Mario* typing game where you had to type fast so Mario could rescue the princess, and that's how I picked up the basics."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "I really ___ ___ most ___ ___ I got my first personal laptop, though, just ___ typing ___ ___ and day ___ ___ the years.",
+          "cues": [
+            "achieved verb",
+            "article",
+            "advancement",
+            "as soon as",
+            "prep.",
+            "24-hour unit",
+            "particle",
+            "particle",
+            "across"
+          ],
+          "answers": [
+            "made",
+            "the",
+            "progress",
+            "once",
+            "from",
+            "day",
+            "in",
+            "out",
+            "over"
+          ],
+          "full_sentence": "I really made the most progress once I got my first personal laptop, though, just from typing day in and day out over the years."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "Still, ___ handwriting ___ ___? I ___ it, because people like me exist ___ genuinely learn best ___ handwriting and ___ ___ their hands.",
+          "cues": [
+            "future modal",
+            "disappear",
+            "totally",
+            "disbelieve",
+            "rel. pronoun",
+            "via",
+            "crafting/operating (V-ing)",
+            "prep."
+          ],
+          "answers": [
+            "will",
+            "vanish",
+            "completely",
+            "doubt",
+            "who",
+            "through",
+            "working",
+            "with"
+          ],
+          "full_sentence": "Still, will handwriting vanish completely? I doubt it, because people like me exist who genuinely learn best through handwriting and working with their hands."
+        },
+        {
+          "id": "c18",
+          "sentence_id": "s18",
+          "prompt": "Plus, ___ a world ___ ___ AI-generated text, ___ a handwritten letter feels ___ ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "inundated",
+            "prep.",
+            "getting (V-ing)",
+            "comparative",
+            "significant",
+            "conj.",
+            "at any past time"
+          ],
+          "answers": [
+            "in",
+            "flooded",
+            "with",
+            "receiving",
+            "more",
+            "meaningful",
+            "than",
+            "ever"
+          ],
+          "full_sentence": "Plus, in a world flooded with AI-generated text, receiving a handwritten letter feels more meaningful than ever."
+        },
+        {
+          "id": "c19",
+          "sentence_id": "s19",
+          "prompt": "It's ___ ___ way ___ ___ ___ people, ___ I don't think handwriting is ___ ___.",
+          "cues": [
+            "article",
+            "authentic",
+            "infinitive",
+            "bond again",
+            "prep.",
+            "result conj.",
+            "leaving (V-ing)",
+            "to another place"
+          ],
+          "answers": [
+            "a",
+            "genuine",
+            "to",
+            "reconnect",
+            "with",
+            "so",
+            "going",
+            "anywhere"
+          ],
+          "full_sentence": "It's a genuine way to reconnect with people, so I don't think handwriting is going anywhere."
+        },
+        {
+          "id": "c20",
+          "sentence_id": "s20",
+          "prompt": "Primary schools ___ Vietnam ___ ___ ___ ___ ___ ___ handwriting.",
+          "cues": [
+            "prep.",
+            "put/assign",
+            "article",
+            "massive",
+            "priority/weight",
+            "prep.",
+            "tidy/clean"
+          ],
+          "answers": [
+            "in",
+            "place",
+            "a",
+            "huge",
+            "emphasis",
+            "on",
+            "neat"
+          ],
+          "full_sentence": "Primary schools in Vietnam place a huge emphasis on neat handwriting."
+        },
+        {
+          "id": "c21",
+          "sentence_id": "s21",
+          "prompt": "We actually have a ___ ___ good handwriting ___ good ___, ___ basically ___ ___ you take a careful ___ ___ your work and have ___ strong work ___.",
+          "cues": [
+            "proverb",
+            "conj.",
+            "mirrors",
+            "integrity/nature",
+            "rel. pronoun",
+            "suggests",
+            "conj.",
+            "method/stance",
+            "prep.",
+            "article",
+            "moral discipline"
+          ],
+          "answers": [
+            "saying",
+            "that",
+            "reflects",
+            "character",
+            "which",
+            "implies",
+            "that",
+            "approach",
+            "to",
+            "a",
+            "ethic"
+          ],
+          "full_sentence": "We actually have a saying that good handwriting reflects good character, which basically implies that you take a careful approach to your work and have a strong work ethic."
+        },
+        {
+          "id": "c22",
+          "sentence_id": "s22",
+          "prompt": "Talking ___ ___ ___ what I'm feeling is a ___ ___ for me, ___ ___ taking tons of photos and ___ them ___ ___ storage so I can ___ them later.",
+          "cues": [
+            "particle",
+            "audibly",
+            "prep.",
+            "major",
+            "pronoun",
+            "together",
+            "prep.",
+            "saving copies (V-ing)",
+            "particle",
+            "prep.",
+            "look at again"
+          ],
+          "answers": [
+            "out",
+            "loud",
+            "about",
+            "big",
+            "one",
+            "along",
+            "with",
+            "backing",
+            "up",
+            "in",
+            "revisit"
+          ],
+          "full_sentence": "Talking out loud about what I'm feeling is a big one for me, along with taking tons of photos and backing them up in storage so I can revisit them later."
+        },
+        {
+          "id": "c23",
+          "sentence_id": "s23",
+          "prompt": "___ it's a website I built, a project I finished, ___ something I wrote, ___ ___ ___ something you made immediately ___ ___ all the ___ ___ that exact moment.",
+          "cues": [
+            "conj.",
+            "conj.",
+            "glancing (V-ing)",
+            "particle",
+            "prep.",
+            "causes to return",
+            "particle",
+            "recollections",
+            "prep."
+          ],
+          "answers": [
+            "Whether",
+            "or",
+            "looking",
+            "back",
+            "at",
+            "brings",
+            "back",
+            "memories",
+            "from"
+          ],
+          "full_sentence": "Whether it's a website I built, a project I finished, or something I wrote, looking back at something you made immediately brings back all the memories from that exact moment."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "It's actually a bit ___ ___ people like me ___ only really ___ ___ writing, because we have to ___ everything ___ just ___ ___ our ___ ___ and ___ ___.",
+          "cues": [],
+          "answers": [
+            "frustrating",
+            "for",
+            "who",
+            "learn",
+            "through",
+            "write",
+            "down",
+            "to",
+            "offload",
+            "cognitive",
+            "load",
+            "think",
+            "clearly"
+          ],
+          "full_sentence": "It's actually a bit frustrating for people like me who only really learn through writing, because we have to write everything down just to offload our cognitive load and think clearly."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ ___ ___, ___ I ___ ___ paper isn't even ___ ___ another human ___ read, it's just there to help my brain ___ things ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Half",
+            "the",
+            "time",
+            "what",
+            "scribble",
+            "on",
+            "meant",
+            "for",
+            "to",
+            "process",
+            "in",
+            "the",
+            "moment"
+          ],
+          "full_sentence": "Half the time, what I scribble on paper isn't even meant for another human to read, it's just there to help my brain process things in the moment."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "And ___ my hands ___ ___, I ___ ___ ___ ___ ___ I can ___ ___.",
+          "cues": [],
+          "answers": [
+            "whenever",
+            "get",
+            "tired",
+            "switch",
+            "over",
+            "to",
+            "speech-to-text",
+            "so",
+            "keep",
+            "going"
+          ],
+          "full_sentence": "And whenever my hands get tired, I switch over to speech-to-text so I can keep going."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "___ my laptop, I'm ___ ___ lesson plans, work documents, ___ essays ___ ___ my ___ ___.",
+          "cues": [],
+          "answers": [
+            "On",
+            "typing",
+            "up",
+            "and",
+            "to",
+            "sharpen",
+            "writing",
+            "skills"
+          ],
+          "full_sentence": "On my laptop, I'm typing up lesson plans, work documents, and essays to sharpen my writing skills."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ ___, I ___ notebooks ___ ___ everything I'm learning and ___ ___ ___ ___ they ___ ___.",
+          "cues": [],
+          "answers": [
+            "By",
+            "hand",
+            "keep",
+            "to",
+            "capture",
+            "jot",
+            "down",
+            "ideas",
+            "as",
+            "hit",
+            "me"
+          ],
+          "full_sentence": "By hand, I keep notebooks to capture everything I'm learning and jot down ideas as they hit me."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "Honestly, my life ___ ___ ___, ___ I couldn't ___ ___ ___ ___ day ___ ___.",
+          "cues": [],
+          "answers": [
+            "revolves",
+            "around",
+            "writing",
+            "so",
+            "get",
+            "through",
+            "a",
+            "normal",
+            "without",
+            "it"
+          ],
+          "full_sentence": "Honestly, my life revolves around writing, so I couldn't get through a normal day without it."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "I'm pretty ___ ___ my ___ ___ right now, and it's ___ ___ ___ ___ it never ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "satisfied",
+            "with",
+            "typing",
+            "speed",
+            "at",
+            "a",
+            "level",
+            "where",
+            "slows",
+            "me",
+            "down"
+          ],
+          "full_sentence": "I'm pretty satisfied with my typing speed right now, and it's at a level where it never slows me down."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I type around 150 words ___ ___, ___ is ___ ___, so I'm completely fine ___ ___ this ___ ___ ___ ___ ___ my life.",
+          "cues": [],
+          "answers": [
+            "a",
+            "minute",
+            "which",
+            "plenty",
+            "fast",
+            "coasting",
+            "at",
+            "speed",
+            "for",
+            "the",
+            "rest",
+            "of"
+          ],
+          "full_sentence": "I type around 150 words a minute, which is plenty fast, so I'm completely fine coasting at this speed for the rest of my life."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ I ___ want to ___, though, is typing in Mandarin, because typing in pinyin still hasn't ___ ___ ___ me ___, so I'm ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "What",
+            "do",
+            "improve",
+            "become",
+            "intuitive",
+            "for",
+            "yet",
+            "noticeably",
+            "slow",
+            "at",
+            "it"
+          ],
+          "full_sentence": "What I do want to improve, though, is typing in Mandarin, because typing in pinyin still hasn't become intuitive for me yet, so I'm noticeably slow at it."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___ work, I definitely ___ ___ ___ a computer ___ it's faster and much ___ ___ my ___.",
+          "cues": [],
+          "answers": [
+            "For",
+            "everyday",
+            "prefer",
+            "typing",
+            "on",
+            "because",
+            "easier",
+            "on",
+            "hands"
+          ],
+          "full_sentence": "For everyday work, I definitely prefer typing on a computer because it's faster and much easier on my hands."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "Writing ___ ___, though, is ___ I ___ ___ when I need to ___ my ___ ___, ___ my ___ ___ a difficult ___, or actually ___ new ___.",
+          "cues": [],
+          "answers": [
+            "by",
+            "hand",
+            "what",
+            "turn",
+            "to",
+            "offload",
+            "cognitive",
+            "load",
+            "wrap",
+            "head",
+            "around",
+            "concept",
+            "retain",
+            "information"
+          ],
+          "full_sentence": "Writing by hand, though, is what I turn to when I need to offload my cognitive load, wrap my head around a difficult concept, or actually retain new information."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "___ ___, I don't actually ___ a traditional written ___, ___ ___ I know it's a great exercise ___ metacognition and ___ ___ emotions ___ ___ doesn't ___ ___ ___ you ___.",
+          "cues": [],
+          "answers": [
+            "Funny",
+            "enough",
+            "keep",
+            "diary",
+            "even",
+            "though",
+            "for",
+            "offloading",
+            "heavy",
+            "so",
+            "tension",
+            "build",
+            "up",
+            "until",
+            "explode"
+          ],
+          "full_sentence": "Funny enough, I don't actually keep a traditional written diary, even though I know it's a great exercise for metacognition and offloading heavy emotions so tension doesn't build up until you explode."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "___ I'm practicing speaking ___ both English and Vietnamese, I ___ everything ___ ___ to AI and ___ it ___ my ___ or ___ ___ ___ speaking exercises.",
+          "cues": [],
+          "answers": [
+            "Since",
+            "in",
+            "talk",
+            "out",
+            "loud",
+            "have",
+            "organize",
+            "thoughts",
+            "turn",
+            "them",
+            "into"
+          ],
+          "full_sentence": "Since I'm practicing speaking in both English and Vietnamese, I talk everything out loud to AI and have it organize my thoughts or turn them into speaking exercises."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "Plus, reviewing my ___ ___ ___ me ___ ___ ___ ___ thoughts, so it's really ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "recurring",
+            "themes",
+            "keeps",
+            "from",
+            "spiraling",
+            "into",
+            "negative",
+            "killing",
+            "two",
+            "birds",
+            "with",
+            "one",
+            "stone"
+          ],
+          "full_sentence": "Plus, reviewing my recurring themes keeps me from spiraling into negative thoughts, so it's really killing two birds with one stone."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "We had this classic *Mario* typing game ___ you ___ ___ type fast ___ Mario could ___ the princess, and that's ___ I ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "where",
+            "had",
+            "to",
+            "so",
+            "rescue",
+            "how",
+            "picked",
+            "up",
+            "the",
+            "basics"
+          ],
+          "full_sentence": "We had this classic *Mario* typing game where you had to type fast so Mario could rescue the princess, and that's how I picked up the basics."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "I really ___ ___ ___ ___ ___ I got my first personal laptop, though, just ___ typing ___ ___ and ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "made",
+            "the",
+            "most",
+            "progress",
+            "once",
+            "from",
+            "day",
+            "in",
+            "day",
+            "out",
+            "over",
+            "the",
+            "years"
+          ],
+          "full_sentence": "I really made the most progress once I got my first personal laptop, though, just from typing day in and day out over the years."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "Still, ___ handwriting ___ ___? I ___ ___, because people like me exist ___ genuinely ___ best ___ handwriting and ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "will",
+            "vanish",
+            "completely",
+            "doubt",
+            "it",
+            "who",
+            "learn",
+            "through",
+            "working",
+            "with",
+            "their",
+            "hands"
+          ],
+          "full_sentence": "Still, will handwriting vanish completely? I doubt it, because people like me exist who genuinely learn best through handwriting and working with their hands."
+        },
+        {
+          "id": "x18",
+          "sentence_id": "s18",
+          "prompt": "Plus, ___ a world ___ ___ ___ ___, ___ a ___ letter feels ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "in",
+            "flooded",
+            "with",
+            "AI-generated",
+            "text",
+            "receiving",
+            "handwritten",
+            "more",
+            "meaningful",
+            "than",
+            "ever"
+          ],
+          "full_sentence": "Plus, in a world flooded with AI-generated text, receiving a handwritten letter feels more meaningful than ever."
+        },
+        {
+          "id": "x19",
+          "sentence_id": "s19",
+          "prompt": "It's ___ ___ ___ ___ ___ ___ people, ___ I don't think handwriting is ___ ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "genuine",
+            "way",
+            "to",
+            "reconnect",
+            "with",
+            "so",
+            "going",
+            "anywhere"
+          ],
+          "full_sentence": "It's a genuine way to reconnect with people, so I don't think handwriting is going anywhere."
+        },
+        {
+          "id": "x20",
+          "sentence_id": "s20",
+          "prompt": "Primary schools ___ Vietnam ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "in",
+            "place",
+            "a",
+            "huge",
+            "emphasis",
+            "on",
+            "neat",
+            "handwriting"
+          ],
+          "full_sentence": "Primary schools in Vietnam place a huge emphasis on neat handwriting."
+        },
+        {
+          "id": "x21",
+          "sentence_id": "s21",
+          "prompt": "We actually have a ___ ___ good handwriting ___ good ___, ___ basically ___ ___ you ___ a ___ ___ ___ your work and have ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "saying",
+            "that",
+            "reflects",
+            "character",
+            "which",
+            "implies",
+            "that",
+            "take",
+            "careful",
+            "approach",
+            "to",
+            "a",
+            "strong",
+            "work",
+            "ethic"
+          ],
+          "full_sentence": "We actually have a saying that good handwriting reflects good character, which basically implies that you take a careful approach to your work and have a strong work ethic."
+        },
+        {
+          "id": "x22",
+          "sentence_id": "s22",
+          "prompt": "Talking ___ ___ ___ what I'm feeling is ___ ___ ___ for me, ___ ___ taking tons of photos and ___ ___ ___ ___ storage so I can ___ them later.",
+          "cues": [],
+          "answers": [
+            "out",
+            "loud",
+            "about",
+            "a",
+            "big",
+            "one",
+            "along",
+            "with",
+            "backing",
+            "them",
+            "up",
+            "in",
+            "revisit"
+          ],
+          "full_sentence": "Talking out loud about what I'm feeling is a big one for me, along with taking tons of photos and backing them up in storage so I can revisit them later."
+        },
+        {
+          "id": "x23",
+          "sentence_id": "s23",
+          "prompt": "___ it's a website I built, a project I finished, ___ something I wrote, ___ ___ ___ something you made ___ ___ ___ all ___ ___ ___ that exact moment.",
+          "cues": [],
+          "answers": [
+            "Whether",
+            "or",
+            "looking",
+            "back",
+            "at",
+            "immediately",
+            "brings",
+            "back",
+            "the",
+            "memories",
+            "from"
+          ],
+          "full_sentence": "Whether it's a website I built, a project I finished, or something I wrote, looking back at something you made immediately brings back all the memories from that exact moment."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "offload [my] cognitive load and think clearly",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Planning a busy week",
+              "prompt": "Say putting every deadline on a calendar frees up your mind so you can think straight.",
+              "answer": "I put every single deadline on my calendar on Sunday night just to offload my cognitive load and think clearly."
+            },
+            {
+              "label": "B",
+              "context": "Making a big decision",
+              "prompt": "Say listing pros and cons on paper helps clear mental clutter.",
+              "answer": "Whenever I'm stuck on a big decision, I sketch out a quick pros-and-cons list to offload my cognitive load and think clearly."
+            },
+            {
+              "label": "C",
+              "context": "Studying for an exam",
+              "prompt": "Say summarizing chapters in your own words reduces mental strain.",
+              "answer": "Writing short chapter summaries helps me offload my cognitive load and think clearly instead of juggling fifty facts at once."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "switch over to [noun] so I can keep going",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Eye strain while reading",
+              "prompt": "Say when your eyes get tired at night, you switch to audiobooks.",
+              "answer": "Whenever my eyes get tired at night, I switch over to audiobooks so I can keep going."
+            },
+            {
+              "label": "B",
+              "context": "Studying with low energy",
+              "prompt": "Say when dense reading drains you, you switch to light review flashcards.",
+              "answer": "If I'm too drained for dense reading, I switch over to quick flashcards so I can keep going."
+            },
+            {
+              "label": "C",
+              "context": "Long work sessions",
+              "prompt": "Say when sitting gets uncomfortable, you switch to a standing desk.",
+              "answer": "Once my back starts aching from sitting, I switch over to standing for an hour so I can keep going."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "jot down [noun] as they hit me",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Walking outside",
+              "prompt": "Say you keep a notes app open on walks to save essay angles right when they pop up.",
+              "answer": "I keep a quick notes app on my phone to jot down essay ideas as they hit me during walks."
+            },
+            {
+              "label": "B",
+              "context": "Watching films",
+              "prompt": "Say you write down natural English expressions as you hear them.",
+              "answer": "When I watch shows, I like to jot down natural phrases as they hit me."
+            },
+            {
+              "label": "C",
+              "context": "Grocery shopping",
+              "prompt": "Say you add missing kitchen items to a list the moment you notice them.",
+              "answer": "I keep a magnetic notepad on the fridge so I can jot down missing ingredients as they hit me."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "my life revolves around [noun/V-ing], so I couldn't get through a normal day without it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Using a laptop",
+              "prompt": "Say your work and study depend completely on your laptop.",
+              "answer": "Honestly, my life revolves around my laptop, so I couldn't get through a normal day without it."
+            },
+            {
+              "label": "B",
+              "context": "Listening to podcasts or audio",
+              "prompt": "Say audio learning is central to your daily routine.",
+              "answer": "My life kind of revolves around listening to podcasts while doing chores, so I couldn't get through a normal day without them."
+            },
+            {
+              "label": "C",
+              "context": "Calendar and task apps",
+              "prompt": "Say your whole schedule relies on your digital task list.",
+              "answer": "My life revolves around my daily task list, so I genuinely couldn't get through a normal day without it."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "at a level where it never slows me down",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Reading English articles",
+              "prompt": "Say your English reading speed is comfortable enough that it never holds you back.",
+              "answer": "I'm pretty happy with my English reading speed right now, and it's at a level where it never slows me down."
+            },
+            {
+              "label": "B",
+              "context": "Using spreadsheet shortcuts",
+              "prompt": "Say your Excel skills are solid enough for everyday work.",
+              "answer": "I'm no spreadsheet wizard, but my skills are at a level where they never slow me down."
+            },
+            {
+              "label": "C",
+              "context": "Navigating a new city",
+              "prompt": "Say you know the main bus routes well enough to get around smoothly.",
+              "answer": "My sense of direction in Hanoi is finally at a level where it never slows me down."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "hasn't become intuitive for me yet, so I'm noticeably slow at it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Using a new design tool",
+              "prompt": "Say keyboard shortcuts in a design app still feel awkward.",
+              "answer": "Editing in Figma still hasn't become intuitive for me yet, so I'm noticeably slow at it."
+            },
+            {
+              "label": "B",
+              "context": "Speaking a third language",
+              "prompt": "Say forming sentences in Mandarin still takes conscious effort.",
+              "answer": "Putting sentences together in Mandarin still hasn't become intuitive for me yet, so I'm noticeably slow at it."
+            },
+            {
+              "label": "C",
+              "context": "Cooking with a wok",
+              "prompt": "Say controlling heat on a gas stove still takes too much thought.",
+              "answer": "Managing high heat on a gas stove hasn't become intuitive for me yet, so I'm noticeably slow at prepping stir-fries."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "wrap my head around [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Personal finance taxes",
+              "prompt": "Say it took you a while to understand how tax brackets actually work.",
+              "answer": "It took me a long time to wrap my head around how progressive tax brackets actually work."
+            },
+            {
+              "label": "B",
+              "context": "A complex sci-fi movie",
+              "prompt": "Say you had to rewatch a film to understand its timeline.",
+              "answer": "I had to watch that movie twice just to wrap my head around the timeline."
+            },
+            {
+              "label": "C",
+              "context": "A new coding concept",
+              "prompt": "Say drawing a diagram helps you understand recursion.",
+              "answer": "Sketching it out on paper is the only way I can wrap my head around a tricky coding concept."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "keep [me] from spiraling into [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Going for a walk",
+              "prompt": "Say a quick walk stops you from falling into anxious overthinking.",
+              "answer": "Stepping outside for twenty minutes usually keeps me from spiraling into pointless overthinking."
+            },
+            {
+              "label": "B",
+              "context": "Talking to a close friend",
+              "prompt": "Say venting to a grounded friend stops you from panicking before deadlines.",
+              "answer": "Calling a grounded friend keeps me from spiraling into panic whenever deadlines pile up."
+            },
+            {
+              "label": "C",
+              "context": "Limiting late-night news",
+              "prompt": "Say putting your phone away at night stops you from falling into doomscrolling.",
+              "answer": "Leaving my phone across the room at night keeps me from spiraling into doomscrolling."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "killing two birds with one stone",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Listening to English podcasts while walking",
+              "prompt": "Say you get exercise and listening practice at the same time.",
+              "answer": "I listen to English podcasts while I walk in the evening, so I'm basically killing two birds with one stone."
+            },
+            {
+              "label": "B",
+              "context": "Meal prepping on Sunday",
+              "prompt": "Say batch cooking saves both money and weekday time.",
+              "answer": "Prepping lunches on Sunday saves me money and frees up my weekday evenings, so it's killing two birds with one stone."
+            },
+            {
+              "label": "C",
+              "context": "Teaching a topic to learn it",
+              "prompt": "Say explaining grammar to students also sharpens your own accuracy.",
+              "answer": "Building exercises for my students forces me to master every nuance myself, which is really killing two birds with one stone."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "make the most progress once [clause] + day in and day out",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Improving spoken English",
+              "prompt": "Say you improved fastest once you started speaking out loud every single day.",
+              "answer": "I really made the most progress once I started recording myself speaking day in and day out."
+            },
+            {
+              "label": "B",
+              "context": "Learning to paint",
+              "prompt": "Say your brushwork improved most once you started sketching daily.",
+              "answer": "I made the most progress once I stopped waiting for inspiration and started sketching day in and day out."
+            },
+            {
+              "label": "C",
+              "context": "Building fitness",
+              "prompt": "Say your stamina jumped once you started walking consistently every day.",
+              "answer": "I made the most progress once I committed to a thirty-minute walk day in and day out."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "in a world flooded with [noun], [subject] feels more meaningful than ever",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Slow, thoughtful essays",
+              "prompt": "Say with endless short clips everywhere, a well-researched essay feels extra valuable.",
+              "answer": "In a world flooded with fifteen-second clips, reading a thoughtful long-form essay feels more meaningful than ever."
+            },
+            {
+              "label": "B",
+              "context": "Handmade gifts",
+              "prompt": "Say with mass-produced goods everywhere, a handmade gift means more than before.",
+              "answer": "In a world flooded with mass-produced gadgets, receiving something handmade feels more meaningful than ever."
+            },
+            {
+              "label": "C",
+              "context": "Unplugged conversations",
+              "prompt": "Say with constant notifications everywhere, a phone-free dinner feels rare and valuable.",
+              "answer": "In a world flooded with constant notifications, a quiet phone-free dinner with friends feels more meaningful than ever."
+            }
+          ]
+        },
+        {
+          "id": "t12",
+          "target_frame": "not going anywhere",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Printed books",
+              "prompt": "Say despite e-readers, physical books will definitely stay around.",
+              "answer": "People keep predicting the death of print, but physical books are clearly not going anywhere."
+            },
+            {
+              "label": "B",
+              "context": "Local street food",
+              "prompt": "Say even with modern malls opening, neighborhood street food is here to stay.",
+              "answer": "Even with all the new chain restaurants popping up, traditional street food isn't going anywhere."
+            },
+            {
+              "label": "C",
+              "context": "Live concerts",
+              "prompt": "Say streaming cannot replace the energy of live music.",
+              "answer": "Streaming is convenient, sure, but live concerts aren't going anywhere."
+            }
+          ]
+        },
+        {
+          "id": "t13",
+          "target_frame": "place a huge emphasis on [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "High school exams",
+              "prompt": "Say schools in your country focus heavily on exam scores.",
+              "answer": "High schools in Vietnam place a huge emphasis on standardized test scores."
+            },
+            {
+              "label": "B",
+              "context": "Family meals",
+              "prompt": "Say your family values eating dinner together every night.",
+              "answer": "My parents always placed a huge emphasis on eating dinner together without phones at the table."
+            },
+            {
+              "label": "C",
+              "context": "Customer service in Japan",
+              "prompt": "Say Japanese shops focus heavily on small details and politeness.",
+              "answer": "Shops in Japan place a huge emphasis on packaging and small courtesies."
+            }
+          ]
+        },
+        {
+          "id": "t14",
+          "target_frame": "whether it's [A], [B], or [C], looking back at [noun] immediately brings back all the memories",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Old playlists",
+              "prompt": "Say whether it is a road-trip song, a study mix, or a breakup track, replaying old music revives memories.",
+              "answer": "Whether it's a road-trip track, a study playlist, or a song from college, listening back to old music immediately brings back all the memories."
+            },
+            {
+              "label": "B",
+              "context": "Old notebooks",
+              "prompt": "Say whether it is class notes, messy sketches, or a travel list, flipping through old notebooks brings memories rushing back.",
+              "answer": "Whether it's college lecture notes, messy sketches, or a packing list, looking back at an old notebook immediately brings back all the memories."
+            },
+            {
+              "label": "C",
+              "context": "Saved souvenirs",
+              "prompt": "Say whether it is a train ticket, a museum brochure, or a postcard, seeing small keepsakes revives the trip.",
+              "answer": "Whether it's a train ticket, a museum stub, or a postcard, looking back at small keepsakes immediately brings back all the memories."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "It's frustrating for people like me who only learn through write everything down.",
+          "corrected": "It's frustrating for people like me who only learn through writing everything down.",
+          "focus": "preposition + gerund: 'through writing' (not bare infinitive 'through write')"
+        },
+        {
+          "id": "e2",
+          "flawed": "Half the time, what I scribble on paper isn't even meant for another human reading.",
+          "corrected": "Half the time, what I scribble on paper isn't even meant for another human to read.",
+          "focus": "'meant for + someone + to + base verb' (not V-ing)"
+        },
+        {
+          "id": "e3",
+          "flawed": "Whenever my hands get tired, I switch over to speech-to-text so I can keep to go.",
+          "corrected": "Whenever my hands get tired, I switch over to speech-to-text so I can keep going.",
+          "focus": "'keep + V-ing' (not 'keep to + V')"
+        },
+        {
+          "id": "e4",
+          "flawed": "By hand, I keep notebooks for capture everything I'm learning and jotting down ideas.",
+          "corrected": "By hand, I keep notebooks to capture everything I'm learning and jot down ideas.",
+          "focus": "purpose infinitive 'to capture' + parallel bare infinitive 'jot down'"
+        },
+        {
+          "id": "e5",
+          "flawed": "Honestly, my life revolves writing, so I couldn't get through a normal day without it.",
+          "corrected": "Honestly, my life revolves around writing, so I couldn't get through a normal day without it.",
+          "focus": "intransitive verb + preposition: 'revolve around' (cannot take a direct object)"
+        },
+        {
+          "id": "e6",
+          "flawed": "I'm pretty satisfied of my typing speed, and it's at a level which it never slows me down.",
+          "corrected": "I'm pretty satisfied with my typing speed, and it's at a level where it never slows me down.",
+          "focus": "'satisfied with' (not 'of'); 'at a level where' (not bare 'which')"
+        },
+        {
+          "id": "e7",
+          "flawed": "I'm completely fine to coasting at this speed for the rest of my life.",
+          "corrected": "I'm completely fine coasting at this speed for the rest of my life.",
+          "focus": "'fine + V-ing' (do not mix 'to' + V-ing)"
+        },
+        {
+          "id": "e8",
+          "flawed": "Typing in pinyin still hasn't become intuitive for me yet, so I'm noticeably slow in it.",
+          "corrected": "Typing in pinyin still hasn't become intuitive for me yet, so I'm noticeably slow at it.",
+          "focus": "adjective preposition: 'slow at + skill' (not 'slow in')"
+        },
+        {
+          "id": "e9",
+          "flawed": "Writing by hand is what I turn when I need to retain new informations.",
+          "corrected": "Writing by hand is what I turn to when I need to retain new information.",
+          "focus": "missing preposition 'turn to'; uncountable 'information' (no -s)"
+        },
+        {
+          "id": "e10",
+          "flawed": "Writing by hand helps me wrap my head over a difficult concept.",
+          "corrected": "Writing by hand helps me wrap my head around a difficult concept.",
+          "focus": "fixed idiom preposition: 'wrap my head around' (not 'over')"
+        },
+        {
+          "id": "e11",
+          "flawed": "I talk everything out loud to AI and have it to organize my thoughts.",
+          "corrected": "I talk everything out loud to AI and have it organize my thoughts.",
+          "focus": "causative 'have + object + bare infinitive' (no 'to')"
+        },
+        {
+          "id": "e12",
+          "flawed": "Reviewing my recurring themes keeps me to spiral into negative thoughts.",
+          "corrected": "Reviewing my recurring themes keeps me from spiraling into negative thoughts.",
+          "focus": "'keep someone from + V-ing' (not 'keep someone to + V')"
+        },
+        {
+          "id": "e13",
+          "flawed": "We had a typing game where you had to type fast, and that's how I picked the basics.",
+          "corrected": "We had a typing game where you had to type fast, and that's how I picked up the basics.",
+          "focus": "phrasal verb 'pick up' (learn informally); missing particle 'up' changes meaning"
+        },
+        {
+          "id": "e14",
+          "flawed": "I really did the most progress once I got my first laptop, just from type day in and day out.",
+          "corrected": "I really made the most progress once I got my first laptop, just from typing day in and day out.",
+          "focus": "collocation 'make progress' (not 'do progress'); preposition + gerund 'from typing'"
+        },
+        {
+          "id": "e15",
+          "flawed": "In a world flooded of AI-generated text, receiving a handwritten letter feel more meaningful than ever.",
+          "corrected": "In a world flooded with AI-generated text, receiving a handwritten letter feels more meaningful than ever.",
+          "focus": "'flooded with' (not 'of'); singular gerund subject 'receiving' takes 'feels'"
+        },
+        {
+          "id": "e16",
+          "flawed": "Primary schools in Vietnam place a huge emphasis in neat handwritings.",
+          "corrected": "Primary schools in Vietnam place a huge emphasis on neat handwriting.",
+          "focus": "'place an emphasis on' (not 'in'); uncountable 'handwriting' (no -s)"
+        },
+        {
+          "id": "e17",
+          "flawed": "Good handwriting implies that you take a careful approach for your work.",
+          "corrected": "Good handwriting implies that you take a careful approach to your work.",
+          "focus": "noun preposition: 'approach to + noun' (not 'approach for')"
+        },
+        {
+          "id": "e18",
+          "flawed": "I take tons of photos and back up them in storage so I can revisit them later.",
+          "corrected": "I take tons of photos and back them up in storage so I can revisit them later.",
+          "focus": "separable phrasal verb pronoun placement: 'back them up' (never 'back up them')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "a bit frustrating",
+            "learn through writing",
+            "write everything down",
+            "offload our cognitive load",
+            "think clearly"
+          ],
+          "answer": "It's actually a bit frustrating for people like me who only really learn through writing, because we have to write everything down just to offload our cognitive load and think clearly."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "Half the time",
+            "scribble on paper",
+            "meant for another human to read",
+            "process things in the moment"
+          ],
+          "answer": "Half the time, what I scribble on paper isn't even meant for another human to read, it's just there to help my brain process things in the moment."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "whenever my hands get tired",
+            "switch over to",
+            "speech-to-text",
+            "keep going"
+          ],
+          "answer": "And whenever my hands get tired, I switch over to speech-to-text so I can keep going."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "On my laptop",
+            "typing up",
+            "lesson plans, work documents, and essays",
+            "sharpen my writing skills"
+          ],
+          "answer": "On my laptop, I'm typing up lesson plans, work documents, and essays to sharpen my writing skills."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "By hand",
+            "keep notebooks",
+            "capture everything",
+            "jot down ideas",
+            "as they hit me"
+          ],
+          "answer": "By hand, I keep notebooks to capture everything I'm learning and jot down ideas as they hit me."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "Honestly",
+            "revolves around writing",
+            "couldn't get through",
+            "normal day without it"
+          ],
+          "answer": "Honestly, my life revolves around writing, so I couldn't get through a normal day without it."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "pretty satisfied with",
+            "typing speed",
+            "at a level where",
+            "never slows me down"
+          ],
+          "answer": "I'm pretty satisfied with my typing speed right now, and it's at a level where it never slows me down."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "150 words a minute",
+            "plenty fast",
+            "completely fine coasting",
+            "rest of my life"
+          ],
+          "answer": "I type around 150 words a minute, which is plenty fast, so I'm completely fine coasting at this speed for the rest of my life."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "What I do want to improve",
+            "typing in Mandarin",
+            "pinyin",
+            "become intuitive for me yet",
+            "noticeably slow at it"
+          ],
+          "answer": "What I do want to improve, though, is typing in Mandarin, because typing in pinyin still hasn't become intuitive for me yet, so I'm noticeably slow at it."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "everyday work",
+            "prefer typing on a computer",
+            "faster",
+            "much easier on my hands"
+          ],
+          "answer": "For everyday work, I definitely prefer typing on a computer because it's faster and much easier on my hands."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "Writing by hand",
+            "what I turn to",
+            "offload my cognitive load",
+            "wrap my head around",
+            "retain new information"
+          ],
+          "answer": "Writing by hand, though, is what I turn to when I need to offload my cognitive load, wrap my head around a difficult concept, or actually retain new information."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "Funny enough",
+            "traditional written diary",
+            "metacognition",
+            "offloading heavy emotions",
+            "tension doesn't build up until you explode"
+          ],
+          "answer": "Funny enough, I don't actually keep a traditional written diary, even though I know it's a great exercise for metacognition and offloading heavy emotions so tension doesn't build up until you explode."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "practicing speaking",
+            "English and Vietnamese",
+            "talk everything out loud",
+            "have it organize",
+            "turn them into speaking exercises"
+          ],
+          "answer": "Since I'm practicing speaking in both English and Vietnamese, I talk everything out loud to AI and have it organize my thoughts or turn them into speaking exercises."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "reviewing my recurring themes",
+            "keeps me from spiraling into",
+            "negative thoughts",
+            "killing two birds with one stone"
+          ],
+          "answer": "Plus, reviewing my recurring themes keeps me from spiraling into negative thoughts, so it's really killing two birds with one stone."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "classic *Mario* typing game",
+            "type fast",
+            "rescue the princess",
+            "picked up the basics"
+          ],
+          "answer": "We had this classic *Mario* typing game where you had to type fast so Mario could rescue the princess, and that's how I picked up the basics."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "made the most progress",
+            "first personal laptop",
+            "day in and day out",
+            "over the years"
+          ],
+          "answer": "I really made the most progress once I got my first personal laptop, though, just from typing day in and day out over the years."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "vanish completely",
+            "doubt it",
+            "genuinely learn best through",
+            "working with their hands"
+          ],
+          "answer": "Still, will handwriting vanish completely? I doubt it, because people like me exist who genuinely learn best through handwriting and working with their hands."
+        },
+        {
+          "id": "r18",
+          "sentence_id": "s18",
+          "cues": [
+            "world flooded with",
+            "AI-generated text",
+            "handwritten letter",
+            "more meaningful than ever"
+          ],
+          "answer": "Plus, in a world flooded with AI-generated text, receiving a handwritten letter feels more meaningful than ever."
+        },
+        {
+          "id": "r19",
+          "sentence_id": "s19",
+          "cues": [
+            "genuine way",
+            "reconnect with people",
+            "handwriting",
+            "not going anywhere"
+          ],
+          "answer": "It's a genuine way to reconnect with people, so I don't think handwriting is going anywhere."
+        },
+        {
+          "id": "r20",
+          "sentence_id": "s20",
+          "cues": [
+            "Primary schools in Vietnam",
+            "place a huge emphasis on",
+            "neat handwriting"
+          ],
+          "answer": "Primary schools in Vietnam place a huge emphasis on neat handwriting."
+        },
+        {
+          "id": "r21",
+          "sentence_id": "s21",
+          "cues": [
+            "have a saying",
+            "reflects good character",
+            "basically implies",
+            "careful approach to your work",
+            "strong work ethic"
+          ],
+          "answer": "We actually have a saying that good handwriting reflects good character, which basically implies that you take a careful approach to your work and have a strong work ethic."
+        },
+        {
+          "id": "r22",
+          "sentence_id": "s22",
+          "cues": [
+            "Talking out loud",
+            "a big one for me",
+            "along with",
+            "backing them up in storage",
+            "revisit them later"
+          ],
+          "answer": "Talking out loud about what I'm feeling is a big one for me, along with taking tons of photos and backing them up in storage so I can revisit them later."
+        },
+        {
+          "id": "r23",
+          "sentence_id": "s23",
+          "cues": [
+            "Whether it's",
+            "website / project / something I wrote",
+            "looking back at",
+            "immediately brings back all the memories",
+            "exact moment"
+          ],
+          "answer": "Whether it's a website I built, a project I finished, or something I wrote, looking back at something you made immediately brings back all the memories from that exact moment."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you write a lot?",
+          "target_phrases": [
+            "if you count typing",
+            "learn through writing",
+            "write everything down",
+            "offload our cognitive load",
+            "half the time",
+            "scribble on paper",
+            "process things in the moment",
+            "switch over to speech-to-text"
+          ],
+          "model_answer": "Constantly, pretty much all day if you count typing. It's actually a bit frustrating for people like me who only really learn through writing, because we have to write everything down just to offload our cognitive load and think clearly. Half the time, what I scribble on paper isn't even meant for another human to read, it's just there to help my brain process things in the moment. And whenever my hands get tired, I switch over to speech-to-text so I can keep going.",
+          "short_version_20_25s": "Constantly, pretty much my whole day if you count typing. I'm one of those people who literally thinks through writing, so I have to jot things down to offload my cognitive load and think clearly. Half the time my notes aren't even readable, and when my hands get tired, I switch to speech-to-text.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "What kinds of things do you write during a typical day?",
+          "target_phrases": [
+            "typing up lesson plans",
+            "sharpen my writing skills",
+            "keep notebooks",
+            "jot down ideas as they hit me",
+            "revolves around writing",
+            "get through a normal day"
+          ],
+          "model_answer": "A mix of digital writing and handwriting every single day. On my laptop, I'm typing up lesson plans, work documents, and essays to sharpen my writing skills. By hand, I keep notebooks to capture everything I'm learning and jot down ideas as they hit me. Honestly, my life revolves around writing, so I couldn't get through a normal day without it.",
+          "short_version_20_25s": "A mix of digital and handwritten stuff every day. On my laptop, I write lesson plans, work documents, and essays to sharpen my writing skills. By hand, I keep notebooks to capture everything I'm learning and jot down ideas as they come up.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Would you like to improve your typing skills?",
+          "target_phrases": [
+            "pretty satisfied with",
+            "never slows me down",
+            "plenty fast",
+            "coasting at this speed",
+            "become intuitive for me",
+            "noticeably slow at it"
+          ],
+          "model_answer": "In English, not really. I'm pretty satisfied with my typing speed right now, and it's at a level where it never slows me down. I type around 150 words a minute, which is plenty fast, so I'm completely fine coasting at this speed for the rest of my life. What I do want to improve, though, is typing in Mandarin, because typing in pinyin still hasn't become intuitive for me yet, so I'm noticeably slow at it.",
+          "short_version_20_25s": "In English, not really, since I already type around 150 words a minute and I'm totally fine coasting at that speed. What I do want to improve is typing in Mandarin, because typing in pinyin still doesn't feel intuitive to me yet, so I'm pretty slow.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Do you prefer to write by hand or using a computer?",
+          "target_phrases": [
+            "serve totally different purposes",
+            "easier on my hands",
+            "what I turn to",
+            "offload my cognitive load",
+            "wrap my head around",
+            "retain new information"
+          ],
+          "model_answer": "They serve totally different purposes for me. For everyday work, I definitely prefer typing on a computer because it's faster and much easier on my hands. Writing by hand, though, is what I turn to when I need to offload my cognitive load, wrap my head around a difficult concept, or actually retain new information. I just feel much more confident when I write things down by hand, since that's how I learn best.",
+          "short_version_20_25s": "They serve totally different purposes for me. For everyday work, typing on a computer wins hands down because it's faster and doesn't strain my hands. When I'm tackling a tough concept or trying to retain new information, though, I always reach for pen and paper because it helps my brain absorb it.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "How often do you keep a diary?",
+          "target_phrases": [
+            "funny enough",
+            "keep a traditional written diary",
+            "offloading heavy emotions",
+            "build up",
+            "my own workaround",
+            "talk everything out loud",
+            "recurring themes",
+            "keeps me from spiraling into",
+            "killing two birds with one stone"
+          ],
+          "model_answer": "Funny enough, I don't actually keep a traditional written diary, even though I know it's a great exercise for metacognition and offloading heavy emotions so tension doesn't build up until you explode. Instead, I have my own workaround. Since I'm practicing speaking in both English and Vietnamese, I talk everything out loud to AI and have it organize my thoughts or turn them into speaking exercises. Honestly, AI makes my messy thoughts much more approachable and handles my occasional swearing and difficult emotions better than I do. Plus, reviewing my recurring themes keeps me from spiraling into negative thoughts, so it's really killing two birds with one stone.",
+          "short_version_20_25s": "Funny enough, I don't keep a traditional written diary, even though I know journaling is great for offloading heavy emotions. Instead, I talk everything out loud to AI and have it turn my thoughts into speaking practice. It handles my messy emotions better than I do, so it's killing two birds with one stone.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "When did you learn how to type on a keyboard?",
+          "target_phrases": [
+            "grow up typing naturally",
+            "picked up the basics",
+            "made the most progress",
+            "day in and day out",
+            "over the years"
+          ],
+          "model_answer": "I feel like Gen Alpha kids practically grow up typing naturally because they have screens so early. For my generation, Gen Z, most of us learned at school in computer class. We had this classic *Mario* typing game where you had to type fast so Mario could rescue the princess, and that's how I picked up the basics. I really made the most progress once I got my first personal laptop, though, just from typing day in and day out over the years.",
+          "short_version_20_25s": "Unlike Gen Alpha kids who grow up on screens, my generation mostly learned in school computer class. We had this *Mario* typing game where you typed fast to help him rescue the princess. I really leveled up once I got my first personal laptop, though, just from typing nonstop over the years.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q7",
+          "question": "Do you think computers might one day replace handwriting?",
+          "target_phrases": [
+            "vanish completely",
+            "working with their hands",
+            "world flooded with AI-generated text",
+            "more meaningful than ever",
+            "reconnect with people",
+            "not going anywhere"
+          ],
+          "model_answer": "I don't really think so. Sure, people write by hand much less now, and the reasons we write by hand are shifting, less for school drills and more for personal things. Still, will handwriting vanish completely? I doubt it, because people like me exist who genuinely learn best through handwriting and working with their hands. Plus, in a world flooded with AI-generated text, receiving a handwritten letter feels more meaningful than ever. It's a genuine way to reconnect with people, so I don't think handwriting is going anywhere.",
+          "short_version_20_25s": "I don't think it'll ever disappear completely. Sure, we write by hand way less than we used to, but there will always be learners like me who need pen and paper to think. Plus, with AI-generated text everywhere now, a handwritten letter feels more meaningful than ever as a way to genuinely reconnect.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q8",
+          "question": "When do children begin to learn to write in your country?",
+          "target_phrases": [
+            "place a huge emphasis on",
+            "neat handwriting",
+            "have a saying that",
+            "reflects good character",
+            "take a careful approach to",
+            "strong work ethic"
+          ],
+          "model_answer": "Right when they start elementary school, in first grade. Primary schools in Vietnam place a huge emphasis on neat handwriting. We actually have a saying that good handwriting reflects good character, which basically implies that you take a careful approach to your work and have a strong work ethic. We even have penmanship and calligraphy competitions, so kids spend a lot of time practicing as soon as they enter first grade.",
+          "short_version_20_25s": "Right when they start first grade in elementary school. Vietnamese schools place a huge emphasis on neat penmanship, and we even have a saying that good handwriting reflects good character and a strong work ethic. There are even handwriting competitions, so kids practice a ton right from day one.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q9",
+          "question": "What other methods do you use to record your life?",
+          "target_phrases": [
+            "talking out loud",
+            "a big one for me",
+            "backing them up in storage",
+            "beyond that",
+            "whether it's ... or",
+            "looking back at",
+            "brings back all the memories"
+          ],
+          "model_answer": "Talking out loud about what I'm feeling is a big one for me, along with taking tons of photos and backing them up in storage so I can revisit them later. Beyond that, I actually think creating things is one of the best ways to record your life. Whether it's a website I built, a project I finished, or something I wrote, looking back at something you made immediately brings back all the memories from that exact moment.",
+          "short_version_20_25s": "Talking out loud about my feelings is a big one, along with snapping tons of photos and backing them up. Beyond that, I think creating things is one of the best ways to document your life. Revisiting a website I built or something I wrote instantly brings back all the memories from that moment.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

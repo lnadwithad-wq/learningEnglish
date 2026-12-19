@@ -1,0 +1,2194 @@
+{
+  "topic_id": 22,
+  "topic": "Dreams",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 48,
+    "matching_rounds": 4,
+    "core_sentences": 18,
+    "gap_fill_items_total": 54,
+    "pass1_total_blanks": 66,
+    "pass2_total_blanks": 144,
+    "pass3_total_blanks": 211,
+    "context_transfer_prompts": 36,
+    "error_correction_items": 15,
+    "reconstruction_items": 18,
+    "speaking_questions": 7
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "structure",
+          "phrase": "to be honest, not really",
+          "meaning": "a candid, polite way to give a negative answer"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "get a little too superstitious about [something]",
+          "meaning": "attach overly irrational or supernatural beliefs to something"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "not be into [superstition]",
+          "meaning": "have no interest in or fondness for a topic or habit"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "sit around [trying to...]",
+          "meaning": "spend idle time doing something unproductive"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "pull [some mystical meaning] out of [a dream]",
+          "meaning": "force a deep or hidden interpretation from something random"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "read [superstitious meanings] into [something]",
+          "meaning": "imagine significance or hidden messages that are not really there"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "structure",
+          "phrase": "I'd much rather [talk about...]",
+          "meaning": "express a strong preference for one option over another"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "at this point",
+          "meaning": "by now, given how much time or experience has passed"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "jolt awake",
+          "meaning": "wake up suddenly with a sharp physical start or jerk"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "some kind of [body reflex]",
+          "meaning": "an unspecified type of automatic physical reaction"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "structure",
+          "phrase": "other than that",
+          "meaning": "apart from the point or example just mentioned"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "structure",
+          "phrase": "the second [I wake up]",
+          "meaning": "at the exact instant something happens"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "vaguely come back to [me]",
+          "meaning": "return dimly or partially to your memory"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "bring [something] up",
+          "meaning": "mention or introduce a topic in conversation"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "wipe [something] out",
+          "meaning": "completely erase or clear something from memory"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "stick with [me]",
+          "meaning": "stay clearly in your mind long after it happened"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "cover [something] up",
+          "meaning": "hide the truth about a mistake or wrongdoing"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "subconscious instinct",
+          "meaning": "an automatic impulse driven by the part of the mind below awareness"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "funnily enough",
+          "meaning": "used to introduce an amusing or surprising coincidence"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "the very next night",
+          "meaning": "on the immediately following evening with no gap in between"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "peak [sibling] energy",
+          "meaning": "the ultimate, most classic example of a particular vibe or dynamic"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "blind or deaf from birth",
+          "meaning": "having been without sight or hearing since being born"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "as far as I know",
+          "meaning": "based on what I have heard or learned, though I am not completely sure"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "an outlet for [your brain]",
+          "meaning": "a channel that lets pent-up thoughts or mental tension release"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "understand yourself and the world around you",
+          "meaning": "gain deeper insight into your own mind and your surroundings"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "the other way around",
+          "meaning": "in the exact reverse order or direction of what was suggested"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "structure",
+          "phrase": "not vice versa",
+          "meaning": "and not the reverse relationship"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "structure",
+          "phrase": "correct me if I'm wrong, but...",
+          "meaning": "a polite conversational hedge inviting correction if a fact is off"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "actual scientific evidence",
+          "meaning": "real, verifiable proof backed by empirical research"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "get in [your] head",
+          "meaning": "affect your confidence or make you overthink and worry"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "waking life",
+          "meaning": "normal everyday conscious experience when you are awake"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "be a big believer that [clause]",
+          "meaning": "strongly hold the conviction or view that something is true"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "draw on [something] to tweak [your routine]",
+          "meaning": "use insights from something to make small improvements to daily habits"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "take better care of yourself",
+          "meaning": "look after your own physical and mental health more attentively"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "in a literal way",
+          "meaning": "in a direct, factual sense rather than symbolically"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "intrusive thoughts",
+          "meaning": "unwanted, sudden thoughts that enter your mind uninvited"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "pop into [your] head",
+          "meaning": "appear suddenly and unexpectedly in your mind"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "act on [a thought]",
+          "meaning": "put an idea or impulse into real action"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "play [something] out",
+          "meaning": "let a scenario unfold or run through to its conclusion"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "structure",
+          "phrase": "beyond that, not really",
+          "meaning": "aside from the specific exception just named, the answer is no"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "loved ones who passed away",
+          "meaning": "close family members or dear friends who have died"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "buy into [something]",
+          "meaning": "accept or believe in an idea, claim, or trend"
+        },
+        {
+          "id": "m43",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "shake [someone] up",
+          "meaning": "leave someone feeling unsettled, rattled, or emotionally disturbed"
+        },
+        {
+          "id": "m44",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "vividly remember [V-ing]",
+          "meaning": "recall a past experience with sharp, lifelike clarity"
+        },
+        {
+          "id": "m45",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "get scolded by [someone]",
+          "meaning": "be sharply reprimanded or told off by an authority figure"
+        },
+        {
+          "id": "m46",
+          "round": 4,
+          "type": "structure",
+          "phrase": "for context, [clause]",
+          "meaning": "used to supply brief background information so a story makes sense"
+        },
+        {
+          "id": "m47",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "fall behind",
+          "meaning": "fail to keep pace with coursework or expected progress"
+        },
+        {
+          "id": "m48",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "genuinely terrified of [something]",
+          "meaning": "truly filled with intense fear about something"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "Dreams tend ___ be completely random and bizarre, and some people get ___ little too superstitious ___ them.",
+          "cues": [],
+          "answers": [
+            "to",
+            "a",
+            "about"
+          ],
+          "full_sentence": "Dreams tend to be completely random and bizarre, and some people get a little too superstitious about them.",
+          "note": "tend to + base V | a little too + adj | superstitious about"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "I'm not ___ superstition, and I definitely don't want to sit ___ trying to pull some mystical meaning ___ ___ a dream when I know it's just your brain remixing memories.",
+          "cues": [],
+          "answers": [
+            "into",
+            "around",
+            "out",
+            "of"
+          ],
+          "full_sentence": "I'm not into superstition, and I definitely don't want to sit around trying to pull some mystical meaning out of a dream when I know it's just your brain remixing memories.",
+          "note": "not into + noun | sit around + V-ing | pull X out of Y"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "We have limited time ___ life, ___ I'd much rather talk ___ meaningful topics.",
+          "cues": [],
+          "answers": [
+            "in",
+            "so",
+            "about"
+          ],
+          "full_sentence": "We have limited time in life, so I'd much rather talk about meaningful topics.",
+          "note": "in life | would rather + bare V | talk about"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I especially hate that type ___ dream ___ you suddenly feel ___ you're falling and jolt awake, ___ I think is some kind of body reflex.",
+          "cues": [],
+          "answers": [
+            "of",
+            "where",
+            "like",
+            "which"
+          ],
+          "full_sentence": "I especially hate that type of dream where you suddenly feel like you're falling and jolt awake, which I think is some kind of body reflex.",
+          "note": "type of dream where | feel like + clause | non-defining 'which'"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Thankfully, I forget almost all ___ them the second I wake ___, and they only vaguely come back ___ me when someone brings it ___ like this.",
+          "cues": [],
+          "answers": [
+            "of",
+            "up",
+            "to",
+            "up"
+          ],
+          "full_sentence": "Thankfully, I forget almost all of them the second I wake up, and they only vaguely come back to me when someone brings it up like this.",
+          "note": "all of them | wake up | come back to me | bring it up"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "I usually forget my dreams, ___ one really stuck ___ ___.",
+          "cues": [],
+          "answers": [
+            "but",
+            "with",
+            "me"
+          ],
+          "full_sentence": "I usually forget my dreams, but one really stuck with me.",
+          "note": "stick with someone (stay in memory)"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Once I dreamed that my brother killed someone, and instead ___ reporting it ___ the police, I helped him cover it ___.",
+          "cues": [],
+          "answers": [
+            "of",
+            "to",
+            "up"
+          ],
+          "full_sentence": "Once I dreamed that my brother killed someone, and instead of reporting it to the police, I helped him cover it up.",
+          "note": "instead of + V-ing | report X to the police | cover it up"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I figure that's just my subconscious instinct ___ protect him, because obviously neither ___ us ___ ever do that ___ real life.",
+          "cues": [],
+          "answers": [
+            "to",
+            "of",
+            "would",
+            "in"
+          ],
+          "full_sentence": "I figure that's just my subconscious instinct to protect him, because obviously neither of us would ever do that in real life.",
+          "note": "instinct to + V | neither of us + affirmative 'would' | in real life"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Funnily enough, ___ very next night ___ I told him ___ it, he dreamed that I killed someone and he helped me cover it ___.",
+          "cues": [],
+          "answers": [
+            "the",
+            "after",
+            "about",
+            "up"
+          ],
+          "full_sentence": "Funnily enough, the very next night after I told him about it, he dreamed that I killed someone and he helped me cover it up.",
+          "note": "the very next night | tell someone about | cover it up"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "I'd love ___ learn ___ how people ___ are blind or deaf ___ birth experience dreams, and how animals dream too.",
+          "cues": [],
+          "answers": [
+            "to",
+            "about",
+            "who",
+            "from"
+          ],
+          "full_sentence": "I'd love to learn about how people who are blind or deaf from birth experience dreams, and how animals dream too.",
+          "note": "love to learn about | people who are | from birth"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I feel ___ dreams are kind ___ an outlet ___ your brain, so it'd be really interesting to understand your body better ___ having weird dreams when you're exhausted.",
+          "cues": [],
+          "answers": [
+            "like",
+            "of",
+            "for",
+            "through"
+          ],
+          "full_sentence": "I feel like dreams are kind of an outlet for your brain, so it'd be really interesting to understand your body better through having weird dreams when you're exhausted.",
+          "note": "feel like | kind of | an outlet for | through + V-ing"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I think it's more ___ other way ___, ___ real life affects your dreams, ___ vice versa.",
+          "cues": [],
+          "answers": [
+            "the",
+            "around",
+            "that",
+            "not"
+          ],
+          "full_sentence": "I think it's more the other way around, that real life affects your dreams, not vice versa.",
+          "note": "the other way around | appositive 'that' | not vice versa"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "Correct ___ ___ I'm wrong, ___ I think there's actual scientific evidence ___ that.",
+          "cues": [],
+          "answers": [
+            "me",
+            "if",
+            "but",
+            "for"
+          ],
+          "full_sentence": "Correct me if I'm wrong, but I think there's actual scientific evidence for that.",
+          "note": "correct me if I'm wrong | evidence for that"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "I'm a big believer ___ life shapes your dreams, and you can actually draw ___ them ___ tweak your daily routine and take better care ___ yourself.",
+          "cues": [],
+          "answers": [
+            "that",
+            "on",
+            "to",
+            "of"
+          ],
+          "full_sentence": "I'm a big believer that life shapes your dreams, and you can actually draw on them to tweak your daily routine and take better care of yourself.",
+          "note": "believer that + clause | draw on | to + V | take care of"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "I also think dreams can be ___ outlet ___ your intrusive thoughts, the stuff that pops ___ your head that you'd never actually act ___.",
+          "cues": [],
+          "answers": [
+            "an",
+            "for",
+            "into",
+            "on"
+          ],
+          "full_sentence": "I also think dreams can be an outlet for your intrusive thoughts, the stuff that pops into your head that you'd never actually act on.",
+          "note": "an outlet for | pop into your head | act on (keep trailing 'on')"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "People say your loved ones ___ passed ___ can visit you ___ dreams, and I'd honestly love that, though I don't really buy ___ the special-meaning thing.",
+          "cues": [],
+          "answers": [
+            "who",
+            "away",
+            "in",
+            "into"
+          ],
+          "full_sentence": "People say your loved ones who passed away can visit you in dreams, and I'd honestly love that, though I don't really buy into the special-meaning thing.",
+          "note": "who passed away (active, not passive) | in dreams | buy into"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "Almost never, ___ it's a terrible nightmare ___ really shakes me ___.",
+          "cues": [],
+          "answers": [
+            "unless",
+            "that",
+            "up"
+          ],
+          "full_sentence": "Almost never, unless it's a terrible nightmare that really shakes me up.",
+          "note": "unless + affirmative verb | shake someone up"
+        },
+        {
+          "id": "g18",
+          "sentence_id": "s18",
+          "prompt": "I fell ___ in those brutal math classes and was genuinely terrified ___ every single lesson, so that trauma definitely followed me ___ my sleep.",
+          "cues": [],
+          "answers": [
+            "behind",
+            "of",
+            "into"
+          ],
+          "full_sentence": "I fell behind in those brutal math classes and was genuinely terrified of every single lesson, so that trauma definitely followed me into my sleep.",
+          "note": "fall behind | terrified of | follow someone into"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "Dreams ___ ___ be completely ___ and ___, and some people get ___ little too ___ ___ them.",
+          "cues": [
+            "usually lean",
+            "infinitive",
+            "unpredictable",
+            "strange",
+            "article",
+            "believing in omens",
+            "prep."
+          ],
+          "answers": [
+            "tend",
+            "to",
+            "random",
+            "bizarre",
+            "a",
+            "superstitious",
+            "about"
+          ],
+          "full_sentence": "Dreams tend to be completely random and bizarre, and some people get a little too superstitious about them."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "I'm not ___ ___, and I definitely don't want to ___ ___ trying to ___ some ___ ___ ___ ___ a dream when I know it's just your brain ___ memories.",
+          "cues": [
+            "prep.",
+            "omen belief",
+            "stay idle",
+            "particle",
+            "extract/draw",
+            "arcane/hidden",
+            "significance",
+            "particle",
+            "prep.",
+            "blending (V-ing)"
+          ],
+          "answers": [
+            "into",
+            "superstition",
+            "sit",
+            "around",
+            "pull",
+            "mystical",
+            "meaning",
+            "out",
+            "of",
+            "remixing"
+          ],
+          "full_sentence": "I'm not into superstition, and I definitely don't want to sit around trying to pull some mystical meaning out of a dream when I know it's just your brain remixing memories."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "We have ___ time ___ life, ___ I'd much ___ talk ___ ___ topics.",
+          "cues": [
+            "finite/scarce",
+            "prep.",
+            "conj.",
+            "prefer",
+            "prep.",
+            "worthwhile"
+          ],
+          "answers": [
+            "limited",
+            "in",
+            "so",
+            "rather",
+            "about",
+            "meaningful"
+          ],
+          "full_sentence": "We have limited time in life, so I'd much rather talk about meaningful topics."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I especially hate that type ___ dream ___ you ___ feel ___ you're falling and ___ ___, ___ I think is some kind of body ___.",
+          "cues": [
+            "prep.",
+            "rel. adverb",
+            "all at once",
+            "prep.",
+            "jerk sharply",
+            "not asleep",
+            "rel. pronoun",
+            "automatic reaction"
+          ],
+          "answers": [
+            "of",
+            "where",
+            "suddenly",
+            "like",
+            "jolt",
+            "awake",
+            "which",
+            "reflex"
+          ],
+          "full_sentence": "I especially hate that type of dream where you suddenly feel like you're falling and jolt awake, which I think is some kind of body reflex."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "___, I forget almost all ___ them the ___ I wake ___, and they only ___ come back ___ me when someone ___ it ___ like this.",
+          "cues": [
+            "luckily",
+            "prep.",
+            "exact instant",
+            "particle",
+            "dimly/faintly",
+            "prep.",
+            "mentions (3rd sg.)",
+            "particle"
+          ],
+          "answers": [
+            "Thankfully",
+            "of",
+            "second",
+            "up",
+            "vaguely",
+            "to",
+            "brings",
+            "up"
+          ],
+          "full_sentence": "Thankfully, I forget almost all of them the second I wake up, and they only vaguely come back to me when someone brings it up like this."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "I ___ ___ my dreams, ___ one really ___ ___ ___.",
+          "cues": [
+            "normally",
+            "fail to recall",
+            "conj.",
+            "lingered (past)",
+            "prep.",
+            "pronoun"
+          ],
+          "answers": [
+            "usually",
+            "forget",
+            "but",
+            "stuck",
+            "with",
+            "me"
+          ],
+          "full_sentence": "I usually forget my dreams, but one really stuck with me."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "Once I dreamed that my brother killed someone, and ___ ___ ___ it ___ the police, I helped him ___ it ___.",
+          "cues": [
+            "rather than",
+            "prep.",
+            "notifying (V-ing)",
+            "prep.",
+            "hide/conceal",
+            "particle"
+          ],
+          "answers": [
+            "instead",
+            "of",
+            "reporting",
+            "to",
+            "cover",
+            "up"
+          ],
+          "full_sentence": "Once I dreamed that my brother killed someone, and instead of reporting it to the police, I helped him cover it up."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I ___ that's just my ___ ___ ___ ___ him, because obviously ___ ___ us ___ ever do that ___ real life.",
+          "cues": [
+            "reckon/guess",
+            "below awareness",
+            "natural impulse",
+            "infinitive",
+            "shield/guard",
+            "not one of two",
+            "prep.",
+            "modal",
+            "prep."
+          ],
+          "answers": [
+            "figure",
+            "subconscious",
+            "instinct",
+            "to",
+            "protect",
+            "neither",
+            "of",
+            "would",
+            "in"
+          ],
+          "full_sentence": "I figure that's just my subconscious instinct to protect him, because obviously neither of us would ever do that in real life."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "___ ___, ___ ___ next night ___ I told him ___ it, he dreamed that I killed someone and he helped me ___ it ___.",
+          "cues": [
+            "amusingly",
+            "adv. in idiom",
+            "article",
+            "exact/immediate",
+            "conj.",
+            "prep.",
+            "hide/conceal",
+            "particle"
+          ],
+          "answers": [
+            "Funnily",
+            "enough",
+            "the",
+            "very",
+            "after",
+            "about",
+            "cover",
+            "up"
+          ],
+          "full_sentence": "Funnily enough, the very next night after I told him about it, he dreamed that I killed someone and he helped me cover it up."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "I'd love ___ ___ ___ how people ___ are ___ or ___ ___ ___ ___ dreams, and how animals dream too.",
+          "cues": [
+            "infinitive",
+            "find out",
+            "prep.",
+            "rel. pronoun",
+            "without sight",
+            "without hearing",
+            "prep.",
+            "being born",
+            "undergo/have"
+          ],
+          "answers": [
+            "to",
+            "learn",
+            "about",
+            "who",
+            "blind",
+            "deaf",
+            "from",
+            "birth",
+            "experience"
+          ],
+          "full_sentence": "I'd love to learn about how people who are blind or deaf from birth experience dreams, and how animals dream too."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I feel ___ dreams are kind ___ an ___ ___ your brain, so it'd be really interesting to ___ your body better ___ having weird dreams when you're ___.",
+          "cues": [
+            "prep.",
+            "prep.",
+            "release channel",
+            "prep.",
+            "grasp/comprehend",
+            "prep.",
+            "worn out/drained"
+          ],
+          "answers": [
+            "like",
+            "of",
+            "outlet",
+            "for",
+            "understand",
+            "through",
+            "exhausted"
+          ],
+          "full_sentence": "I feel like dreams are kind of an outlet for your brain, so it'd be really interesting to understand your body better through having weird dreams when you're exhausted."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I think it's more ___ ___ ___ ___, ___ real life ___ your dreams, ___ ___ ___.",
+          "cues": [
+            "article",
+            "opposite",
+            "direction",
+            "particle",
+            "conj.",
+            "influences (3rd sg.)",
+            "negation",
+            "reverse order (1)",
+            "reverse order (2)"
+          ],
+          "answers": [
+            "the",
+            "other",
+            "way",
+            "around",
+            "that",
+            "affects",
+            "not",
+            "vice",
+            "versa"
+          ],
+          "full_sentence": "I think it's more the other way around, that real life affects your dreams, not vice versa."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "___ ___ ___ I'm ___, ___ I think there's ___ ___ ___ ___ that.",
+          "cues": [
+            "fix/set right",
+            "pronoun",
+            "conj.",
+            "mistaken",
+            "conj.",
+            "real/genuine",
+            "empirical/lab-based",
+            "proof/data",
+            "prep."
+          ],
+          "answers": [
+            "Correct",
+            "me",
+            "if",
+            "wrong",
+            "but",
+            "actual",
+            "scientific",
+            "evidence",
+            "for"
+          ],
+          "full_sentence": "Correct me if I'm wrong, but I think there's actual scientific evidence for that."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "I'm a big ___ ___ life ___ your dreams, and you can actually ___ ___ them ___ ___ your daily ___ and take better ___ ___ yourself.",
+          "cues": [
+            "person with conviction",
+            "conj.",
+            "molds/forms (3rd sg.)",
+            "pull from",
+            "prep.",
+            "infinitive",
+            "adjust slightly",
+            "habit/schedule",
+            "attention/upkeep",
+            "prep."
+          ],
+          "answers": [
+            "believer",
+            "that",
+            "shapes",
+            "draw",
+            "on",
+            "to",
+            "tweak",
+            "routine",
+            "care",
+            "of"
+          ],
+          "full_sentence": "I'm a big believer that life shapes your dreams, and you can actually draw on them to tweak your daily routine and take better care of yourself."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "I also think dreams can be ___ ___ ___ your ___ ___, the stuff that ___ ___ your head that you'd never actually ___ ___.",
+          "cues": [
+            "article",
+            "release channel",
+            "prep.",
+            "unwanted/uninvited",
+            "ideas in mind",
+            "jumps suddenly (3rd sg.)",
+            "prep.",
+            "follow through",
+            "prep."
+          ],
+          "answers": [
+            "an",
+            "outlet",
+            "for",
+            "intrusive",
+            "thoughts",
+            "pops",
+            "into",
+            "act",
+            "on"
+          ],
+          "full_sentence": "I also think dreams can be an outlet for your intrusive thoughts, the stuff that pops into your head that you'd never actually act on."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "People say your ___ ones ___ ___ ___ can visit you ___ dreams, and I'd honestly love that, though I don't really ___ ___ the ___ thing.",
+          "cues": [
+            "dear/cherished",
+            "rel. pronoun",
+            "died (verb)",
+            "particle",
+            "prep.",
+            "accept/believe",
+            "prep.",
+            "hidden-significance (hyphenated)"
+          ],
+          "answers": [
+            "loved",
+            "who",
+            "passed",
+            "away",
+            "in",
+            "buy",
+            "into",
+            "special-meaning"
+          ],
+          "full_sentence": "People say your loved ones who passed away can visit you in dreams, and I'd honestly love that, though I don't really buy into the special-meaning thing."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "Almost never, ___ it's a ___ ___ ___ really ___ me ___.",
+          "cues": [
+            "except if",
+            "awful/dreadful",
+            "bad dream",
+            "rel. pronoun",
+            "rattles (3rd sg.)",
+            "particle"
+          ],
+          "answers": [
+            "unless",
+            "terrible",
+            "nightmare",
+            "that",
+            "shakes",
+            "up"
+          ],
+          "full_sentence": "Almost never, unless it's a terrible nightmare that really shakes me up."
+        },
+        {
+          "id": "c18",
+          "sentence_id": "s18",
+          "prompt": "I ___ ___ in those ___ math classes and was ___ ___ ___ every single lesson, so that ___ definitely ___ me ___ my sleep.",
+          "cues": [
+            "dropped (past)",
+            "lagging adv.",
+            "harsh/punishing",
+            "truly/sincerely",
+            "deeply scared",
+            "prep.",
+            "lasting shock",
+            "trailed (past)",
+            "prep."
+          ],
+          "answers": [
+            "fell",
+            "behind",
+            "brutal",
+            "genuinely",
+            "terrified",
+            "of",
+            "trauma",
+            "followed",
+            "into"
+          ],
+          "full_sentence": "I fell behind in those brutal math classes and was genuinely terrified of every single lesson, so that trauma definitely followed me into my sleep."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "Dreams ___ ___ ___ ___ ___ and ___, and some people ___ ___ ___ too ___ ___ them.",
+          "cues": [],
+          "answers": [
+            "tend",
+            "to",
+            "be",
+            "completely",
+            "random",
+            "bizarre",
+            "get",
+            "a",
+            "little",
+            "superstitious",
+            "about"
+          ],
+          "full_sentence": "Dreams tend to be completely random and bizarre, and some people get a little too superstitious about them."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "I'm ___ ___ ___, and I definitely don't want to ___ ___ trying to ___ some ___ ___ ___ ___ a dream when I know it's just your ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "not",
+            "into",
+            "superstition",
+            "sit",
+            "around",
+            "pull",
+            "mystical",
+            "meaning",
+            "out",
+            "of",
+            "brain",
+            "remixing",
+            "memories"
+          ],
+          "full_sentence": "I'm not into superstition, and I definitely don't want to sit around trying to pull some mystical meaning out of a dream when I know it's just your brain remixing memories."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "We have ___ ___ ___ life, ___ I'd ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "limited",
+            "time",
+            "in",
+            "so",
+            "much",
+            "rather",
+            "talk",
+            "about",
+            "meaningful",
+            "topics"
+          ],
+          "full_sentence": "We have limited time in life, so I'd much rather talk about meaningful topics."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I especially hate that ___ ___ dream ___ you ___ ___ ___ you're ___ and ___ ___, ___ I think is ___ ___ of ___ ___.",
+          "cues": [],
+          "answers": [
+            "type",
+            "of",
+            "where",
+            "suddenly",
+            "feel",
+            "like",
+            "falling",
+            "jolt",
+            "awake",
+            "which",
+            "some",
+            "kind",
+            "body",
+            "reflex"
+          ],
+          "full_sentence": "I especially hate that type of dream where you suddenly feel like you're falling and jolt awake, which I think is some kind of body reflex."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___, I ___ almost ___ ___ them ___ ___ I ___ ___, and they only ___ ___ ___ ___ me when someone ___ it ___ like this.",
+          "cues": [],
+          "answers": [
+            "Thankfully",
+            "forget",
+            "all",
+            "of",
+            "the",
+            "second",
+            "wake",
+            "up",
+            "vaguely",
+            "come",
+            "back",
+            "to",
+            "brings",
+            "up"
+          ],
+          "full_sentence": "Thankfully, I forget almost all of them the second I wake up, and they only vaguely come back to me when someone brings it up like this."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "I ___ ___ my dreams, ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "usually",
+            "forget",
+            "but",
+            "one",
+            "really",
+            "stuck",
+            "with",
+            "me"
+          ],
+          "full_sentence": "I usually forget my dreams, but one really stuck with me."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "Once I ___ that my brother killed someone, and ___ ___ ___ it ___ the ___, I ___ him ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "dreamed",
+            "instead",
+            "of",
+            "reporting",
+            "to",
+            "police",
+            "helped",
+            "cover",
+            "it",
+            "up"
+          ],
+          "full_sentence": "Once I dreamed that my brother killed someone, and instead of reporting it to the police, I helped him cover it up."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I ___ that's just my ___ ___ ___ ___ him, because ___ ___ ___ us ___ ___ do that ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "figure",
+            "subconscious",
+            "instinct",
+            "to",
+            "protect",
+            "obviously",
+            "neither",
+            "of",
+            "would",
+            "ever",
+            "in",
+            "real",
+            "life"
+          ],
+          "full_sentence": "I figure that's just my subconscious instinct to protect him, because obviously neither of us would ever do that in real life."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ ___, ___ ___ ___ ___ ___ I ___ him ___ it, he dreamed that I killed someone and he ___ me ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Funnily",
+            "enough",
+            "the",
+            "very",
+            "next",
+            "night",
+            "after",
+            "told",
+            "about",
+            "helped",
+            "cover",
+            "it",
+            "up"
+          ],
+          "full_sentence": "Funnily enough, the very next night after I told him about it, he dreamed that I killed someone and he helped me cover it up."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "I'd ___ ___ ___ ___ how people ___ are ___ or ___ ___ ___ ___ dreams, and how ___ ___ too.",
+          "cues": [],
+          "answers": [
+            "love",
+            "to",
+            "learn",
+            "about",
+            "who",
+            "blind",
+            "deaf",
+            "from",
+            "birth",
+            "experience",
+            "animals",
+            "dream"
+          ],
+          "full_sentence": "I'd love to learn about how people who are blind or deaf from birth experience dreams, and how animals dream too."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I ___ ___ dreams are ___ ___ an ___ ___ your ___, so it'd be really interesting to ___ your body better ___ ___ weird dreams when you're ___.",
+          "cues": [],
+          "answers": [
+            "feel",
+            "like",
+            "kind",
+            "of",
+            "outlet",
+            "for",
+            "brain",
+            "understand",
+            "through",
+            "having",
+            "exhausted"
+          ],
+          "full_sentence": "I feel like dreams are kind of an outlet for your brain, so it'd be really interesting to understand your body better through having weird dreams when you're exhausted."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "I think it's ___ ___ ___ ___ ___, ___ ___ ___ ___ your dreams, ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "more",
+            "the",
+            "other",
+            "way",
+            "around",
+            "that",
+            "real",
+            "life",
+            "affects",
+            "not",
+            "vice",
+            "versa"
+          ],
+          "full_sentence": "I think it's more the other way around, that real life affects your dreams, not vice versa."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "___ ___ ___ ___ ___, ___ I think ___ ___ ___ ___ ___ that.",
+          "cues": [],
+          "answers": [
+            "Correct",
+            "me",
+            "if",
+            "I'm",
+            "wrong",
+            "but",
+            "there's",
+            "actual",
+            "scientific",
+            "evidence",
+            "for"
+          ],
+          "full_sentence": "Correct me if I'm wrong, but I think there's actual scientific evidence for that."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "I'm a ___ ___ ___ life ___ your dreams, and you can actually ___ ___ them ___ ___ your ___ ___ and ___ ___ ___ ___ yourself.",
+          "cues": [],
+          "answers": [
+            "big",
+            "believer",
+            "that",
+            "shapes",
+            "draw",
+            "on",
+            "to",
+            "tweak",
+            "daily",
+            "routine",
+            "take",
+            "better",
+            "care",
+            "of"
+          ],
+          "full_sentence": "I'm a big believer that life shapes your dreams, and you can actually draw on them to tweak your daily routine and take better care of yourself."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "I also think dreams can be ___ ___ ___ your ___ ___, the stuff that ___ ___ your ___ that you'd ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "an",
+            "outlet",
+            "for",
+            "intrusive",
+            "thoughts",
+            "pops",
+            "into",
+            "head",
+            "never",
+            "actually",
+            "act",
+            "on"
+          ],
+          "full_sentence": "I also think dreams can be an outlet for your intrusive thoughts, the stuff that pops into your head that you'd never actually act on."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "People say your ___ ___ ___ ___ ___ can ___ you ___ dreams, and I'd ___ love that, though I don't really ___ ___ the ___ thing.",
+          "cues": [],
+          "answers": [
+            "loved",
+            "ones",
+            "who",
+            "passed",
+            "away",
+            "visit",
+            "in",
+            "honestly",
+            "buy",
+            "into",
+            "special-meaning"
+          ],
+          "full_sentence": "People say your loved ones who passed away can visit you in dreams, and I'd honestly love that, though I don't really buy into the special-meaning thing."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "___ ___, ___ it's a ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Almost",
+            "never",
+            "unless",
+            "terrible",
+            "nightmare",
+            "that",
+            "really",
+            "shakes",
+            "me",
+            "up"
+          ],
+          "full_sentence": "Almost never, unless it's a terrible nightmare that really shakes me up."
+        },
+        {
+          "id": "x18",
+          "sentence_id": "s18",
+          "prompt": "I ___ ___ in those ___ math classes and was ___ ___ ___ ___ ___ lesson, so that ___ ___ ___ me ___ my sleep.",
+          "cues": [],
+          "answers": [
+            "fell",
+            "behind",
+            "brutal",
+            "genuinely",
+            "terrified",
+            "of",
+            "every",
+            "single",
+            "trauma",
+            "definitely",
+            "followed",
+            "into"
+          ],
+          "full_sentence": "I fell behind in those brutal math classes and was genuinely terrified of every single lesson, so that trauma definitely followed me into my sleep."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "sit around trying to pull [meaning] out of [something] when it's just [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Overanalyzing a short text message",
+              "prompt": "Say you do not want to overthink a one-word reply when the sender was probably just busy.",
+              "answer": "I don't want to sit around trying to pull some hidden meaning out of a two-word text when they were probably just in a meeting."
+            },
+            {
+              "label": "B",
+              "context": "Horoscopes and astrology",
+              "prompt": "Say you are not interested in decoding daily horoscopes when they are vague enough to fit anyone.",
+              "answer": "I'm not going to sit around trying to pull deep meaning out of a horoscope when it's just generic advice written for everyone."
+            },
+            {
+              "label": "C",
+              "context": "Pretentious film theories",
+              "prompt": "Say some online movie theories invent symbolism where the director simply liked a shot.",
+              "answer": "Sometimes people sit around trying to pull elaborate symbolism out of a movie scene when it's just a cool visual choice."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "the second [clause] + vaguely come back to me when someone brings it up",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Forgetting people's names",
+              "prompt": "Say you forget a stranger's name right after meeting them, until someone mentions it again.",
+              "answer": "I'm awful with names; I forget them the second I walk away, and they only vaguely come back to me when someone brings them up later."
+            },
+            {
+              "label": "B",
+              "context": "High school chemistry formulas",
+              "prompt": "Say you forgot chemistry formulas right after the final exam.",
+              "answer": "I forgot almost every chemistry formula the second the exam ended, and they only vaguely come back to me when someone brings it up."
+            },
+            {
+              "label": "C",
+              "context": "Plots of forgettable TV shows",
+              "prompt": "Say you barely remember a casual show after finishing the season.",
+              "answer": "With light shows, the plot leaves my brain the second the credits roll, and it only vaguely comes back to me when a friend brings it up."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "really stick with me + funnily enough",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A piece of advice from a mentor",
+              "prompt": "Say one blunt comment from an old manager stayed in your mind and later proved true.",
+              "answer": "Most workplace advice fades fast, but one comment from a former manager really stuck with me, and funnily enough, I quote it to my students now."
+            },
+            {
+              "label": "B",
+              "context": "A stranger's kindness on a trip",
+              "prompt": "Say a small moment in a train station stayed with you and you later ran into the same person.",
+              "answer": "That small conversation at the train station really stuck with me, and funnily enough, I bumped into the exact same traveler two days later."
+            },
+            {
+              "label": "C",
+              "context": "A documentary scene",
+              "prompt": "Say one quiet scene in a documentary stayed with you and later inspired a hobby.",
+              "answer": "I rarely remember documentaries in detail, but one scene really stuck with me, and funnily enough, that's what got me into sketching."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "subconscious instinct to [verb] + in real life",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Checking your phone when bored",
+              "prompt": "Say reaching for your phone in an elevator is an automatic habit to avoid awkwardness.",
+              "answer": "Reaching for my phone in a quiet elevator is basically a subconscious instinct to look busy, even though in real life nobody cares."
+            },
+            {
+              "label": "B",
+              "context": "Lowering your voice in a library",
+              "prompt": "Say people automatically whisper in quiet spaces.",
+              "answer": "Walking into a quiet bookstore triggers a subconscious instinct to lower your voice, even if nobody is studying there in real life."
+            },
+            {
+              "label": "C",
+              "context": "Apologizing when someone bumps into you",
+              "prompt": "Say you instinctively say sorry even when a collision was not your fault.",
+              "answer": "Saying sorry when someone else bumps into me is just a subconscious instinct to smooth things over, even though in real life I didn't do anything wrong."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "as far as I know + an outlet for [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Journaling before bed",
+              "prompt": "Say journaling helps release mental clutter at the end of a busy day.",
+              "answer": "As far as I know, evening journaling works mostly as an outlet for mental clutter so you aren't carrying it into sleep."
+            },
+            {
+              "label": "B",
+              "context": "Running or boxing after work",
+              "prompt": "Say intense exercise gives people a healthy release for workday stress.",
+              "answer": "As far as I know, a lot of people treat boxing as an outlet for workday frustration rather than just cardio."
+            },
+            {
+              "label": "C",
+              "context": "Stand-up comedy",
+              "prompt": "Say comedy is often a way for writers to process awkward or painful experiences.",
+              "answer": "As far as I know, stand-up comedy is basically an outlet for turning everyday awkwardness into something people can laugh at."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "it's more the other way around, [clause], not vice versa",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Motivation vs. taking action",
+              "prompt": "Say starting the work creates motivation rather than waiting for motivation first.",
+              "answer": "With big projects, it's more the other way around, that starting the work creates motivation, not vice versa."
+            },
+            {
+              "label": "B",
+              "context": "Social media trends vs. music",
+              "prompt": "Say short-video algorithms shape how songs are written now, not the reverse.",
+              "answer": "In pop music lately, it's more the other way around, that short-video hooks dictate how songs are written, not vice versa."
+            },
+            {
+              "label": "C",
+              "context": "Confidence vs. skill",
+              "prompt": "Say competence builds confidence rather than confidence creating skill.",
+              "answer": "I think it's more the other way around, that genuine preparation builds confidence, not vice versa."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "correct me if I'm wrong, but [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Caffeine and sleep quality",
+              "prompt": "Say you believe late-afternoon coffee still disrupts deep sleep even if you fall asleep fine.",
+              "answer": "Correct me if I'm wrong, but late-afternoon caffeine still cuts into your deep sleep even if you manage to fall asleep quickly."
+            },
+            {
+              "label": "B",
+              "context": "A historical fact about a city",
+              "prompt": "Say you think Hanoi's Old Quarter originally organized its streets by guild or trade.",
+              "answer": "Correct me if I'm wrong, but the streets in Hanoi's Old Quarter were originally named after the specific trades practiced on each block."
+            },
+            {
+              "label": "C",
+              "context": "Airline baggage rules",
+              "prompt": "Say you think budget airlines charge extra if you wait until the airport to check a bag.",
+              "answer": "Correct me if I'm wrong, but budget airlines charge way more if you check a bag at the counter instead of online."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "get in your head + affect your [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Harsh online comments",
+              "prompt": "Say reading one negative comment can throw off your focus for hours.",
+              "answer": "If you read too many online comments, even one snarky remark can get in your head and affect your focus for the rest of the day."
+            },
+            {
+              "label": "B",
+              "context": "A bad first question in an exam",
+              "prompt": "Say stumbling on question one can rattle your whole performance if you let it.",
+              "answer": "If you stumble on the first question, it's easy to let it get in your head and affect your pacing for the whole test."
+            },
+            {
+              "label": "C",
+              "context": "Unrequested career advice",
+              "prompt": "Say constant unsolicited opinions from relatives can shake your confidence.",
+              "answer": "When relatives constantly second-guess your choices, it can get in your head and affect your confidence if you don't tune it out."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "be a big believer that [clause] + draw on [noun] to tweak [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Tracking energy levels",
+              "prompt": "Say you believe your energy patterns matter and you use them to adjust your workday.",
+              "answer": "I'm a big believer that your energy fluctuates naturally, so I draw on my weekly patterns to tweak my work schedule."
+            },
+            {
+              "label": "B",
+              "context": "Student feedback in teaching",
+              "prompt": "Say you believe honest feedback improves classes and you use it to refine your lessons.",
+              "answer": "I'm a big believer that honest feedback makes you sharper, so I draw on my students' questions to tweak my lesson plans."
+            },
+            {
+              "label": "C",
+              "context": "Home cooking experiments",
+              "prompt": "Say you believe small notes help you cook better and you use past mistakes to improve recipes.",
+              "answer": "I'm a big believer that cooking is iterative, so I draw on what went wrong last time to tweak the seasoning next time."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "pop into your head + never actually act on",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Impulsive travel ideas",
+              "prompt": "Say you sometimes imagine quitting everything to live on a remote island, though you would not do it.",
+              "answer": "Every winter, the urge to move to a tiny island pops into my head, even though I'd never actually act on it."
+            },
+            {
+              "label": "B",
+              "context": "Sarcastic comebacks in meetings",
+              "prompt": "Say sharp replies cross your mind during pointless meetings, though you stay polite.",
+              "answer": "During a two-hour meeting that could have been an email, plenty of blunt replies pop into my head that I'd never actually act on."
+            },
+            {
+              "label": "C",
+              "context": "Late-night shopping impulses",
+              "prompt": "Say random purchase ideas hit you at midnight, though you ignore them by morning.",
+              "answer": "Around midnight, all sorts of ridiculous shopping ideas pop into my head that I'd never actually act on in the daylight."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "beyond that, not really + don't really buy into [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Expensive skincare trends",
+              "prompt": "Say you use sunscreen and moisturizer, but you are skeptical of ten-step routines.",
+              "answer": "I stick to sunscreen and a basic moisturizer; beyond that, not really, because I don't really buy into ten-step skincare routines."
+            },
+            {
+              "label": "B",
+              "context": "Productivity hacks",
+              "prompt": "Say a simple to-do list works for you, and you are skeptical of elaborate productivity systems.",
+              "answer": "A plain checklist helps me stay organized; beyond that, not really, because I don't really buy into overly complicated productivity systems."
+            },
+            {
+              "label": "C",
+              "context": "Personality quizzes at work",
+              "prompt": "Say personality tests are fun icebreakers, though you do not take them seriously.",
+              "answer": "Personality quizzes are fine as a light icebreaker; beyond that, not really, because I don't really buy into putting people in rigid boxes."
+            }
+          ]
+        },
+        {
+          "id": "t12",
+          "target_frame": "unless it's [noun] that really shakes me up + fall behind",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Skipping a daily routine",
+              "prompt": "Say you rarely break your study habit unless an unexpected crisis throws you off and makes you lag.",
+              "answer": "I rarely skip my study blocks, unless it's a family emergency that really shakes me up and makes me fall behind for a few days."
+            },
+            {
+              "label": "B",
+              "context": "Losing sleep over work",
+              "prompt": "Say you normally sleep fine unless a major setback rattles you when you are already behind.",
+              "answer": "I usually sleep right through the night, unless it's a huge setback at work that really shakes me up when I'm already starting to fall behind."
+            },
+            {
+              "label": "C",
+              "context": "Remembering minor news stories",
+              "prompt": "Say daily news blurs together unless a shocking event rattles you.",
+              "answer": "Most headlines blur together for me, unless it's a major event that really shakes me up, and even then I fall behind on follow-up coverage."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Dreams tend being completely random, and some people get too superstitious with them.",
+          "corrected": "Dreams tend to be completely random, and some people get too superstitious about them.",
+          "focus": "tend to + base verb (not V-ing); superstitious about (not 'with')"
+        },
+        {
+          "id": "e2",
+          "flawed": "I definitely don't want sitting around analyzing dreams when I'd much rather to talk about meaningful topics.",
+          "corrected": "I definitely don't want to sit around analyzing dreams when I'd much rather talk about meaningful topics.",
+          "focus": "want to + base verb; would rather + bare infinitive (no 'to')"
+        },
+        {
+          "id": "e3",
+          "flawed": "I hate dreams where you jolt to wake, and I've also dreamed to be chased.",
+          "corrected": "I hate dreams where you jolt awake, and I've also dreamed about being chased.",
+          "focus": "jolt awake (adjective complement); dream about + V-ing"
+        },
+        {
+          "id": "e4",
+          "flawed": "Thankfully, I forget almost all them the second I wake up, and they only come back me when someone brings it up.",
+          "corrected": "Thankfully, I forget almost all of them the second I wake up, and they only come back to me when someone brings it up.",
+          "focus": "all of + object pronoun ('all of them'); come back to someone"
+        },
+        {
+          "id": "e5",
+          "flawed": "One dream really stuck on me because instead to report it to the police, I helped him cover it up.",
+          "corrected": "One dream really stuck with me because instead of reporting it to the police, I helped him cover it up.",
+          "focus": "stick with someone (stay in memory); instead of + V-ing"
+        },
+        {
+          "id": "e6",
+          "flawed": "That's just my subconscious instinct to protect him, because neither of us wouldn't ever do that in real life.",
+          "corrected": "That's just my subconscious instinct to protect him, because neither of us would ever do that in real life.",
+          "focus": "'neither' is already negative, so pair it with affirmative 'would'"
+        },
+        {
+          "id": "e7",
+          "flawed": "I'd love to learn about how do people who are blind from birth experience dreams.",
+          "corrected": "I'd love to learn about how people who are blind from birth experience dreams.",
+          "focus": "embedded question uses statement word order (no auxiliary 'do')"
+        },
+        {
+          "id": "e8",
+          "flawed": "Dreams are an outlet of your brain, so you can understand your body better through have weird dreams.",
+          "corrected": "Dreams are an outlet for your brain, so you can understand your body better through having weird dreams.",
+          "focus": "an outlet for (not 'of'); preposition 'through' + V-ing"
+        },
+        {
+          "id": "e9",
+          "flawed": "I think it's more in the other way around, that real life affects your dreams, not in vice versa.",
+          "corrected": "I think it's more the other way around, that real life affects your dreams, not vice versa.",
+          "focus": "no 'in' before 'the other way around' or 'vice versa'"
+        },
+        {
+          "id": "e10",
+          "flawed": "Correct me if I will be wrong, but I think there's actual scientific evidences for that.",
+          "corrected": "Correct me if I'm wrong, but I think there's actual scientific evidence for that.",
+          "focus": "if-clause uses present simple (not 'will'); uncountable 'evidence' (never 'evidences')"
+        },
+        {
+          "id": "e11",
+          "flawed": "I'm a big believer of that life shapes your dreams, so you can draw on them for tweaking your daily routine.",
+          "corrected": "I'm a big believer that life shapes your dreams, so you can draw on them to tweak your daily routine.",
+          "focus": "believer that + clause (no 'of'); purpose infinitive 'to tweak'"
+        },
+        {
+          "id": "e12",
+          "flawed": "Dreams can be an outlet for the stuff that pops into your head that you'd never actually act.",
+          "corrected": "Dreams can be an outlet for the stuff that pops into your head that you'd never actually act on.",
+          "focus": "act on + thought/impulse (do not drop the required preposition 'on')"
+        },
+        {
+          "id": "e13",
+          "flawed": "People say loved ones who were passed away can visit you, though I don't really buy to the special-meaning thing.",
+          "corrected": "People say loved ones who passed away can visit you, though I don't really buy into the special-meaning thing.",
+          "focus": "intransitive 'pass away' cannot be passive; phrasal verb 'buy into'"
+        },
+        {
+          "id": "e14",
+          "flawed": "I still vividly remember to dream I was back in high school getting scold by my math teacher.",
+          "corrected": "I still vividly remember dreaming I was back in high school getting scolded by my math teacher.",
+          "focus": "remember + V-ing for past memories; passive 'getting scolded'"
+        },
+        {
+          "id": "e15",
+          "flawed": "I fell behind and was genuinely terrified about every single lessons, so that trauma followed me into my sleep.",
+          "corrected": "I fell behind and was genuinely terrified of every single lesson, so that trauma followed me into my sleep.",
+          "focus": "terrified of (not 'about'); 'every single' takes a singular noun ('lesson')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "tend to be",
+            "completely random and bizarre",
+            "a little too superstitious about"
+          ],
+          "answer": "Dreams tend to be completely random and bizarre, and some people get a little too superstitious about them."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "not into superstition",
+            "sit around",
+            "pull some mystical meaning out of",
+            "your brain remixing memories"
+          ],
+          "answer": "I'm not into superstition, and I definitely don't want to sit around trying to pull some mystical meaning out of a dream when I know it's just your brain remixing memories."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "limited time in life",
+            "much rather",
+            "talk about",
+            "meaningful topics"
+          ],
+          "answer": "We have limited time in life, so I'd much rather talk about meaningful topics."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "type of dream where",
+            "feel like you're falling",
+            "jolt awake",
+            "some kind of body reflex"
+          ],
+          "answer": "I especially hate that type of dream where you suddenly feel like you're falling and jolt awake, which I think is some kind of body reflex."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "thankfully",
+            "the second I wake up",
+            "vaguely come back to me",
+            "brings it up"
+          ],
+          "answer": "Thankfully, I forget almost all of them the second I wake up, and they only vaguely come back to me when someone brings it up like this."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "usually forget",
+            "but one",
+            "really stuck with me"
+          ],
+          "answer": "I usually forget my dreams, but one really stuck with me."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "dreamed my brother killed someone",
+            "instead of reporting it",
+            "helped him cover it up"
+          ],
+          "answer": "Once I dreamed that my brother killed someone, and instead of reporting it to the police, I helped him cover it up."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "subconscious instinct",
+            "protect him",
+            "neither of us",
+            "in real life"
+          ],
+          "answer": "I figure that's just my subconscious instinct to protect him, because obviously neither of us would ever do that in real life."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "funnily enough",
+            "the very next night",
+            "after I told him",
+            "helped me cover it up"
+          ],
+          "answer": "Funnily enough, the very next night after I told him about it, he dreamed that I killed someone and he helped me cover it up."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "love to learn about",
+            "blind or deaf from birth",
+            "experience dreams",
+            "how animals dream too"
+          ],
+          "answer": "I'd love to learn about how people who are blind or deaf from birth experience dreams, and how animals dream too."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "kind of an outlet for your brain",
+            "understand your body better",
+            "through having weird dreams",
+            "when you're exhausted"
+          ],
+          "answer": "I feel like dreams are kind of an outlet for your brain, so it'd be really interesting to understand your body better through having weird dreams when you're exhausted."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "the other way around",
+            "real life affects your dreams",
+            "not vice versa"
+          ],
+          "answer": "I think it's more the other way around, that real life affects your dreams, not vice versa."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "correct me if I'm wrong",
+            "actual scientific evidence",
+            "for that"
+          ],
+          "answer": "Correct me if I'm wrong, but I think there's actual scientific evidence for that."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "big believer that",
+            "life shapes your dreams",
+            "draw on them to tweak",
+            "take better care of yourself"
+          ],
+          "answer": "I'm a big believer that life shapes your dreams, and you can actually draw on them to tweak your daily routine and take better care of yourself."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "an outlet for your intrusive thoughts",
+            "pops into your head",
+            "never actually act on"
+          ],
+          "answer": "I also think dreams can be an outlet for your intrusive thoughts, the stuff that pops into your head that you'd never actually act on."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "loved ones who passed away",
+            "visit you in dreams",
+            "honestly love that",
+            "buy into the special-meaning thing"
+          ],
+          "answer": "People say your loved ones who passed away can visit you in dreams, and I'd honestly love that, though I don't really buy into the special-meaning thing."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "almost never",
+            "unless",
+            "terrible nightmare",
+            "really shakes me up"
+          ],
+          "answer": "Almost never, unless it's a terrible nightmare that really shakes me up."
+        },
+        {
+          "id": "r18",
+          "sentence_id": "s18",
+          "cues": [
+            "fell behind",
+            "brutal math classes",
+            "genuinely terrified of",
+            "trauma followed me into my sleep"
+          ],
+          "answer": "I fell behind in those brutal math classes and was genuinely terrified of every single lesson, so that trauma definitely followed me into my sleep."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you like hearing about other people's dreams?",
+          "target_phrases": [
+            "to be honest, not really",
+            "get a little too superstitious about",
+            "not into superstition",
+            "sit around trying to pull some mystical meaning out of",
+            "brain reviewing or remixing memories",
+            "I'd much rather talk about meaningful topics"
+          ],
+          "model_answer": "To be honest, not really. Dreams tend to be completely random and bizarre, and some people get a little too superstitious about them. I'm not into superstition, and I definitely don't want to sit around trying to pull some mystical meaning out of a dream when I know it's just your brain reviewing or remixing memories, or maybe some scary movie you watched before bed. We have limited time in life, so I'd much rather talk about meaningful topics.",
+          "short_version_20_25s": "To be honest, not really. Dreams are usually completely random, and I'm not into people reading superstitious meanings into them when it's just your brain remixing memories or some scary movie you watched before bed. Life's too short, so I'd rather talk about something meaningful.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Have you had a bad dream before?",
+          "target_phrases": [
+            "at this point",
+            "jolt awake",
+            "some kind of body reflex",
+            "other than that",
+            "the second I wake up",
+            "vaguely come back to me",
+            "brings it up"
+          ],
+          "model_answer": "Definitely. I think everyone has had a bad dream at this point. I especially hate that type of dream where you suddenly feel like you're falling and jolt awake, which I think is some kind of body reflex. Other than that, I've dreamed about being chased, stuck in bizarre situations, or even murdered. Thankfully, I forget almost all of them the second I wake up. They only vaguely come back to me when someone brings it up like this.",
+          "short_version_20_25s": "Definitely, who hasn't? I hate those dreams where you suddenly feel like you're falling and jolt awake, which I think is some kind of body reflex. I've had nightmares about being chased or murdered too, though thankfully my brain wipes them out the second I wake up.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "What was the strangest dream you've had?",
+          "target_phrases": [
+            "really stuck with me",
+            "cover it up",
+            "subconscious instinct",
+            "funnily enough",
+            "the very next night",
+            "peak sibling energy"
+          ],
+          "model_answer": "I usually forget my dreams, but one really stuck with me. Once I dreamed that my brother killed someone, and instead of reporting it to the police, I helped him cover it up. I figure that's just my subconscious instinct to protect him, because obviously neither of us would ever do that in real life. Funnily enough, the very next night after I told him about it, *he* dreamed that *I* killed someone and he helped *me* cover it up. Peak sibling energy, honestly.",
+          "short_version_20_25s": "Once I dreamed my brother killed someone, and instead of calling the police, I helped him cover it up. Pure protective instinct, obviously. The funniest part is that the very next night after I told him, *he* dreamed *I* killed someone and he covered it up for me. Peak sibling energy.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Would you like to learn more about the subject of dreams?",
+          "target_phrases": [
+            "blind or deaf from birth",
+            "as far as I know",
+            "an outlet for your brain",
+            "when you're exhausted",
+            "understand yourself and the world around you"
+          ],
+          "model_answer": "Yeah, definitely. I'd love to learn about how people who are blind or deaf from birth experience dreams, and how animals dream too. As far as I know, some animals actually dream, like octopuses, right? I feel like dreams are kind of an outlet for your brain, so it'd be really interesting to understand your body better through having weird dreams when you're exhausted. It just seems like a fascinating way to understand yourself and the world around you.",
+          "short_version_20_25s": "Definitely. I'd love to know how people who are blind or deaf from birth dream, and how animals dream too, since apparently even octopuses might dream. Dreams feel like an outlet for your brain, so it'd be fascinating to understand what our bodies are processing at night.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Do you think dreams affect real life?",
+          "target_phrases": [
+            "the other way around",
+            "not vice versa",
+            "correct me if I'm wrong",
+            "actual scientific evidence",
+            "get in your head",
+            "waking life",
+            "a big believer that",
+            "draw on them to tweak your daily routine",
+            "take better care of yourself"
+          ],
+          "model_answer": "I think it's more the other way around, that real life affects your dreams, not vice versa. Correct me if I'm wrong, but I think there's actual scientific evidence for that. Now, if you're really superstitious about dreams, they might get in your head and affect your waking life, I suppose. I'm not superstitious, though, so I'm a big believer that life shapes your dreams, and you can actually draw on them to tweak your daily routine and take better care of yourself.",
+          "short_version_20_25s": "I think it's the other way around. Real life affects your dreams, and correct me if I'm wrong, I think science backs that up. Unless you're super superstitious, dreams mostly just reflect your stress or daily routine, so you can use them as a cue to take better care of yourself.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "Do you think dreams can have special meanings?",
+          "target_phrases": [
+            "in a literal way",
+            "intrusive thoughts",
+            "pops into your head",
+            "never actually act on",
+            "play it out",
+            "beyond that, not really",
+            "loved ones who passed away",
+            "buy into"
+          ],
+          "model_answer": "Some do, in a literal way, like when they tell you something about your body. I also think dreams can be an outlet for your intrusive thoughts, the stuff that pops into your head that you'd never actually act on. Your brain gets to play it out at night, where nobody gets hurt. Beyond that, not really. People say your loved ones who passed away can visit you in dreams, and I'd honestly love that, because it'd be a nice way to see them again. But I don't really buy into the special-meaning thing.",
+          "short_version_20_25s": "Some do in a literal way, like telling you something about your body, or acting as a safe outlet for intrusive thoughts where nobody gets hurt. Beyond that, not really. I'd love it if deceased loved ones really could visit us in dreams, though I don't buy into hidden meanings.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q7",
+          "question": "How often do you remember your dreams after you wake up?",
+          "target_phrases": [
+            "shakes me up",
+            "vividly remember",
+            "getting scolded by",
+            "for context",
+            "fell behind",
+            "genuinely terrified of",
+            "followed me into my sleep"
+          ],
+          "model_answer": "Almost never, unless it's a terrible nightmare that really shakes me up. For example, I still vividly remember dreaming I was back in high school getting scolded by my math teacher. For context, I was in a specialized math track where we had nonstop college-level and Olympiad-level math classes, and it was brutal. I fell behind and was genuinely terrified of every single math lesson. So yeah, that trauma definitely followed me into my sleep.",
+          "short_version_20_25s": "Almost never, unless it's a nightmare that really shakes me up. I still vividly remember dreaming I was back in high school getting chewed out by my Olympiad math teacher. Those classes were brutal, and I was terrified of every lesson, so that trauma definitely showed up in my sleep.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

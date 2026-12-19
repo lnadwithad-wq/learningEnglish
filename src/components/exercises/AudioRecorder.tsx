@@ -8,7 +8,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mic, Save, Square, Trash2 } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
 import { playCorrect } from '../../utils/soundEngine';
-import { DictateButton } from '../DictateButton';
+import { DictateButton, stopAllDictation } from '../DictateButton';
 
 interface AudioRecorderProps {
   promptId: string;
@@ -156,6 +156,7 @@ export function AudioRecorder({
   };
 
   const handleSave = async () => {
+    stopAllDictation();
     if (!blob && !notes.trim()) return;
     await upsertPortfolio({
       id: existing?.id ?? `speaking:${promptId}`,
@@ -240,7 +241,7 @@ export function AudioRecorder({
         rows={4}
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
-        placeholder="Live transcript appears here as you speak — or type your outline & self-feedback..."
+        placeholder="Live transcript appears here as you speak, or you can type your outline and self-feedback..."
         style={{ width: '100%', resize: 'vertical', fontSize: 14 }}
       />
 

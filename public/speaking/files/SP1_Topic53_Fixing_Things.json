@@ -1,0 +1,1947 @@
+{
+  "topic_id": 53,
+  "topic": "Fixing Things",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 36,
+    "matching_rounds": 3,
+    "core_sentences": 16,
+    "gap_fill_items_total": 48,
+    "pass1_total_blanks": 57,
+    "pass2_total_blanks": 134,
+    "pass3_total_blanks": 187,
+    "context_transfer_prompts": 33,
+    "error_correction_items": 14,
+    "reconstruction_items": 16,
+    "speaking_questions": 8
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "beyond repair",
+          "meaning": "so badly damaged that it cannot be fixed"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "salvage usable parts",
+          "meaning": "rescue still-working pieces from a broken item before discarding it"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "sentimental value",
+          "meaning": "emotional importance to you rather than financial worth"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "hang on to [something]",
+          "meaning": "keep something instead of throwing it away or selling it"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "call it quits",
+          "meaning": "decide to stop trying and accept that it is over"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "structure",
+          "phrase": "there's no point [doing something]",
+          "meaning": "used to say an action is useless or not worth the effort"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "sink [money] into [something]",
+          "meaning": "spend a large amount of money on something, often with poor return"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "make more sense",
+          "meaning": "be the more logical, practical, or reasonable option"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "reluctant to [attempt repairs]",
+          "meaning": "unwilling or hesitant to do something because of doubt or risk"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "make things worse",
+          "meaning": "accidentally cause more damage or turn a small issue into a bigger one"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "leave [something] to the professionals",
+          "meaning": "let trained experts handle a difficult or risky task"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "give it a shot",
+          "meaning": "try doing something to see if you can succeed"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "figure [things] out on [my] own",
+          "meaning": "learn how to solve a problem independently without being taught"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "look up [a tutorial]",
+          "meaning": "search for information or instructions online or in a reference"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "step-by-step instructions",
+          "meaning": "detailed directions presented one stage at a time in order"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "an incredible range of [problems]",
+          "meaning": "a surprisingly wide and varied selection of things"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "work out",
+          "meaning": "succeed or end with a good result"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a good starting point",
+          "meaning": "a useful place or basis to begin from"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "deal with [a problem]",
+          "meaning": "handle, manage, or take action to solve an issue"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "the cost of living",
+          "meaning": "the general amount of money needed for everyday expenses"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a life skill",
+          "meaning": "a practical ability that helps you cope effectively in daily life"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "troubleshoot common problems",
+          "meaning": "identify and fix ordinary faults step by step"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "structure",
+          "phrase": "I wouldn't call myself [handy]",
+          "meaning": "a modest way to say a label does not really describe you"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "minor software issues",
+          "meaning": "small, non-serious bugs or glitches in a program or device"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "come apart",
+          "meaning": "separate into pieces or break loose from normal wear"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "complicated mechanisms",
+          "meaning": "complex internal moving parts or systems inside a machine"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "structure",
+          "phrase": "as long as [the cost is reasonable]",
+          "meaning": "only if a particular condition is met"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "throw [something] away",
+          "meaning": "discard something as trash instead of keeping or fixing it"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "with a little maintenance",
+          "meaning": "with a small amount of regular care or minor upkeep"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "at the end of the day",
+          "meaning": "when everything is considered; in the final analysis"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "weigh the costs and benefits",
+          "meaning": "carefully compare the downsides against the advantages before deciding"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "turn to [YouTube]",
+          "meaning": "go to a specific person or resource whenever you need help"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "practical knowledge",
+          "meaning": "useful, hands-on know-how that can be applied in real situations"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "teach [someone] in person",
+          "meaning": "instruct someone face-to-face rather than online or through recordings"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "take time and effort",
+          "meaning": "require significant hours and energy to accomplish"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "lack the skills or tools",
+          "meaning": "not have the necessary ability or equipment to do a job"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "If it's truly ___ repair, I'd first see ___ I can salvage usable parts.",
+          "cues": [],
+          "answers": [
+            "beyond",
+            "whether"
+          ],
+          "full_sentence": "If it's truly beyond repair, I'd first see whether I can salvage usable parts.",
+          "note": "beyond repair | see whether + clause"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "There's no point ___ a ridiculous amount ___ a repair ___ replacing it makes more sense.",
+          "cues": [],
+          "answers": [
+            "sinking",
+            "into",
+            "when"
+          ],
+          "full_sentence": "There's no point sinking a ridiculous amount into a repair when replacing it makes more sense.",
+          "note": "no point + V-ing | sink money into + N | when + clause"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "I'm reluctant ___ attempt repairs when I'm not confident, ___ I'm afraid I'll make things worse, ___ I leave electrical components and complicated mechanisms ___ the professionals.",
+          "cues": [],
+          "answers": [
+            "to",
+            "because",
+            "so",
+            "to"
+          ],
+          "full_sentence": "I'm reluctant to attempt repairs when I'm not confident, because I'm afraid I'll make things worse, so I leave electrical components and complicated mechanisms to the professionals.",
+          "note": "reluctant to + V | because | so | leave X to Y"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "If it's something simple, ___, I'll give it a shot ___ first, ___ paying anyone.",
+          "cues": [],
+          "answers": [
+            "though",
+            "myself",
+            "before"
+          ],
+          "full_sentence": "If it's something simple, though, I'll give it a shot myself first, before paying anyone.",
+          "note": "though (mid-sentence contrast) | reflexive pronoun | before + V-ing"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "___ YouTube, you can find step-by-step instructions ___ ___ incredible range ___ problems.",
+          "cues": [],
+          "answers": [
+            "On",
+            "for",
+            "an",
+            "of"
+          ],
+          "full_sentence": "On YouTube, you can find step-by-step instructions for an incredible range of problems.",
+          "note": "on YouTube | instructions for | an incredible range of"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "It doesn't always work ___, ___ it's a pretty good starting point, and that's ___ I've learned ___ deal ___ a lot of things.",
+          "cues": [],
+          "answers": [
+            "out",
+            "but",
+            "how",
+            "to",
+            "with"
+          ],
+          "full_sentence": "It doesn't always work out, but it's a pretty good starting point, and that's how I've learned to deal with a lot of things.",
+          "note": "work out | how I've learned to | deal with"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "People can't always afford ___ call a professional every time something ___, ___ they?",
+          "cues": [],
+          "answers": [
+            "to",
+            "breaks",
+            "can"
+          ],
+          "full_sentence": "People can't always afford to call a professional every time something breaks, can they?",
+          "note": "afford to + V | present simple | tag question"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "More importantly, it's a life skill ___ makes us more handy and independent, you know, ___ able ___ troubleshoot common problems, ___ that makes everyday life a lot easier.",
+          "cues": [],
+          "answers": [
+            "that",
+            "being",
+            "to",
+            "because"
+          ],
+          "full_sentence": "More importantly, it's a life skill that makes us more handy and independent, you know, being able to troubleshoot common problems, because that makes everyday life a lot easier.",
+          "note": "rel. pronoun that | being able to + V | because"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "But I can troubleshoot minor software issues ___ my phone, and I've fixed a ___ household items ___ ___ YouTube tutorials.",
+          "cues": [],
+          "answers": [
+            "on",
+            "few",
+            "by",
+            "following"
+          ],
+          "full_sentence": "But I can troubleshoot minor software issues on my phone, and I've fixed a few household items by following YouTube tutorials.",
+          "note": "on my phone | a few + plural | by + V-ing"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "If it ___ complicated or dangerous, I leave it ___ someone ___ knows ___ they're doing.",
+          "cues": [],
+          "answers": [
+            "looks",
+            "to",
+            "who",
+            "what"
+          ],
+          "full_sentence": "If it looks complicated or dangerous, I leave it to someone who knows what they're doing.",
+          "note": "looks + adj. | leave it to | who knows what they're doing"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I don't like ___ away something ___ ___ still work ___ a little maintenance.",
+          "cues": [],
+          "answers": [
+            "throwing",
+            "that",
+            "could",
+            "with"
+          ],
+          "full_sentence": "I don't like throwing away something that could still work with a little maintenance.",
+          "note": "like + V-ing | that could still work | with a little maintenance"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "___ the end ___ the day, it's ___ ___ the costs and benefits.",
+          "cues": [],
+          "answers": [
+            "At",
+            "of",
+            "about",
+            "weighing"
+          ],
+          "full_sentence": "At the end of the day, it's about weighing the costs and benefits.",
+          "note": "at the end of the day | about + V-ing"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "I turn ___ YouTube ___ I'm stuck.",
+          "cues": [],
+          "answers": [
+            "to",
+            "whenever"
+          ],
+          "full_sentence": "I turn to YouTube whenever I'm stuck.",
+          "note": "turn to + resource | whenever + clause"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "I think ___ days we can truly learn so many things ___ ___ a course or ___ someone teach us ___ person.",
+          "cues": [],
+          "answers": [
+            "these",
+            "without",
+            "taking",
+            "having",
+            "in"
+          ],
+          "full_sentence": "I think these days we can truly learn so many things without taking a course or having someone teach us in person.",
+          "note": "these days | without + V-ing | have someone + V | in person"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "___ takes time and effort, ___ no guarantee it'll work ___.",
+          "cues": [],
+          "answers": [
+            "Repairing",
+            "with",
+            "out"
+          ],
+          "full_sentence": "Repairing takes time and effort, with no guarantee it'll work out.",
+          "note": "gerund subject | with no guarantee | work out"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "Some people lack ___ skills or tools, ___ ___ is easier.",
+          "cues": [],
+          "answers": [
+            "the",
+            "so",
+            "replacing"
+          ],
+          "full_sentence": "Some people lack the skills or tools, so replacing is easier.",
+          "note": "lack the + N | so + result | gerund subject"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "If it's ___ ___ ___, I'd first see ___ I can ___ ___ parts.",
+          "cues": [
+            "genuinely",
+            "past",
+            "fixing",
+            "conj.",
+            "rescue",
+            "working"
+          ],
+          "answers": [
+            "truly",
+            "beyond",
+            "repair",
+            "whether",
+            "salvage",
+            "usable"
+          ],
+          "full_sentence": "If it's truly beyond repair, I'd first see whether I can salvage usable parts."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "There's ___ ___ ___ a ___ amount ___ a repair ___ ___ it ___ more ___.",
+          "cues": [
+            "zero",
+            "use",
+            "pouring",
+            "absurd",
+            "prep.",
+            "conj.",
+            "swapping",
+            "yields",
+            "logic"
+          ],
+          "answers": [
+            "no",
+            "point",
+            "sinking",
+            "ridiculous",
+            "into",
+            "when",
+            "replacing",
+            "makes",
+            "sense"
+          ],
+          "full_sentence": "There's no point sinking a ridiculous amount into a repair when replacing it makes more sense."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "I'm ___ ___ ___ repairs when I'm not ___, ___ I'm afraid I'll ___ ___ ___, ___ I ___ electrical ___ and ___ ___ ___ the ___.",
+          "cues": [
+            "unwilling",
+            "infinitive",
+            "try",
+            "sure",
+            "conj.",
+            "turn",
+            "matters",
+            "uglier",
+            "conj.",
+            "entrust",
+            "parts",
+            "tricky",
+            "systems",
+            "prep.",
+            "experts"
+          ],
+          "answers": [
+            "reluctant",
+            "to",
+            "attempt",
+            "confident",
+            "because",
+            "make",
+            "things",
+            "worse",
+            "so",
+            "leave",
+            "components",
+            "complicated",
+            "mechanisms",
+            "to",
+            "professionals"
+          ],
+          "full_sentence": "I'm reluctant to attempt repairs when I'm not confident, because I'm afraid I'll make things worse, so I leave electrical components and complicated mechanisms to the professionals."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "If it's ___ simple, ___, I'll ___ it a ___ ___ first, ___ ___ anyone.",
+          "cues": [
+            "a task",
+            "contrast conj.",
+            "hand",
+            "try",
+            "reflexive",
+            "conj.",
+            "compensating"
+          ],
+          "answers": [
+            "something",
+            "though",
+            "give",
+            "shot",
+            "myself",
+            "before",
+            "paying"
+          ],
+          "full_sentence": "If it's something simple, though, I'll give it a shot myself first, before paying anyone."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "___ YouTube, you can find ___ ___ ___ ___ ___ ___ ___ problems.",
+          "cues": [
+            "prep.",
+            "staged",
+            "guides",
+            "prep.",
+            "article",
+            "amazing",
+            "variety",
+            "prep."
+          ],
+          "answers": [
+            "On",
+            "step-by-step",
+            "instructions",
+            "for",
+            "an",
+            "incredible",
+            "range",
+            "of"
+          ],
+          "full_sentence": "On YouTube, you can find step-by-step instructions for an incredible range of problems."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "It doesn't always ___ ___, ___ it's a pretty good ___ ___, and that's ___ I've learned ___ ___ ___ a lot of things.",
+          "cues": [
+            "succeed",
+            "particle",
+            "contrast conj.",
+            "opening",
+            "basis",
+            "rel. adverb",
+            "infinitive",
+            "handle",
+            "prep."
+          ],
+          "answers": [
+            "work",
+            "out",
+            "but",
+            "starting",
+            "point",
+            "how",
+            "to",
+            "deal",
+            "with"
+          ],
+          "full_sentence": "It doesn't always work out, but it's a pretty good starting point, and that's how I've learned to deal with a lot of things."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "People can't always ___ ___ call a ___ every time something ___, ___ they?",
+          "cues": [
+            "manage financially",
+            "infinitive",
+            "specialist",
+            "fails",
+            "modal"
+          ],
+          "answers": [
+            "afford",
+            "to",
+            "professional",
+            "breaks",
+            "can"
+          ],
+          "full_sentence": "People can't always afford to call a professional every time something breaks, can they?"
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "More ___, it's a ___ ___ ___ makes us more ___ and ___, you know, ___ able ___ ___ ___ problems, ___ that makes ___ life a lot ___.",
+          "cues": [
+            "crucially",
+            "daily",
+            "ability",
+            "rel. pronoun",
+            "skillful",
+            "self-reliant",
+            "gerund",
+            "infinitive",
+            "diagnose",
+            "ordinary",
+            "conj.",
+            "daily",
+            "simpler"
+          ],
+          "answers": [
+            "importantly",
+            "life",
+            "skill",
+            "that",
+            "handy",
+            "independent",
+            "being",
+            "to",
+            "troubleshoot",
+            "common",
+            "because",
+            "everyday",
+            "easier"
+          ],
+          "full_sentence": "More importantly, it's a life skill that makes us more handy and independent, you know, being able to troubleshoot common problems, because that makes everyday life a lot easier."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "But I can ___ ___ ___ ___ ___ my phone, and I've fixed a ___ ___ ___ ___ ___ YouTube ___.",
+          "cues": [
+            "diagnose",
+            "small",
+            "digital",
+            "glitches",
+            "prep.",
+            "det.",
+            "domestic",
+            "objects",
+            "prep.",
+            "using",
+            "guides"
+          ],
+          "answers": [
+            "troubleshoot",
+            "minor",
+            "software",
+            "issues",
+            "on",
+            "few",
+            "household",
+            "items",
+            "by",
+            "following",
+            "tutorials"
+          ],
+          "full_sentence": "But I can troubleshoot minor software issues on my phone, and I've fixed a few household items by following YouTube tutorials."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "If it ___ ___ or ___, I ___ it ___ someone ___ knows ___ they're ___.",
+          "cues": [
+            "seems",
+            "tricky",
+            "risky",
+            "entrust",
+            "prep.",
+            "rel. pronoun",
+            "conj.",
+            "handling"
+          ],
+          "answers": [
+            "looks",
+            "complicated",
+            "dangerous",
+            "leave",
+            "to",
+            "who",
+            "what",
+            "doing"
+          ],
+          "full_sentence": "If it looks complicated or dangerous, I leave it to someone who knows what they're doing."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I don't like ___ ___ something ___ ___ still ___ ___ a ___ ___.",
+          "cues": [
+            "tossing",
+            "particle",
+            "rel. pronoun",
+            "modal",
+            "function",
+            "prep.",
+            "det.",
+            "upkeep"
+          ],
+          "answers": [
+            "throwing",
+            "away",
+            "that",
+            "could",
+            "work",
+            "with",
+            "little",
+            "maintenance"
+          ],
+          "full_sentence": "I don't like throwing away something that could still work with a little maintenance."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "___ the ___ ___ the ___, it's ___ ___ the ___ and ___.",
+          "cues": [
+            "prep.",
+            "close",
+            "prep.",
+            "period",
+            "prep.",
+            "balancing",
+            "prices",
+            "upsides"
+          ],
+          "answers": [
+            "At",
+            "end",
+            "of",
+            "day",
+            "about",
+            "weighing",
+            "costs",
+            "benefits"
+          ],
+          "full_sentence": "At the end of the day, it's about weighing the costs and benefits."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "I ___ ___ YouTube ___ I'm ___.",
+          "cues": [
+            "head",
+            "prep.",
+            "any time",
+            "halted"
+          ],
+          "answers": [
+            "turn",
+            "to",
+            "whenever",
+            "stuck"
+          ],
+          "full_sentence": "I turn to YouTube whenever I'm stuck."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "I think ___ days we can ___ learn so many things ___ ___ a ___ or ___ someone ___ us ___ ___.",
+          "cues": [
+            "det.",
+            "really",
+            "prep.",
+            "attending",
+            "class",
+            "gerund",
+            "instruct",
+            "prep.",
+            "directly"
+          ],
+          "answers": [
+            "these",
+            "truly",
+            "without",
+            "taking",
+            "course",
+            "having",
+            "teach",
+            "in",
+            "person"
+          ],
+          "full_sentence": "I think these days we can truly learn so many things without taking a course or having someone teach us in person."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "___ takes ___ and ___, ___ no ___ it'll ___ ___.",
+          "cues": [
+            "gerund",
+            "hours",
+            "energy",
+            "prep.",
+            "promise",
+            "succeed",
+            "particle"
+          ],
+          "answers": [
+            "Repairing",
+            "time",
+            "effort",
+            "with",
+            "guarantee",
+            "work",
+            "out"
+          ],
+          "full_sentence": "Repairing takes time and effort, with no guarantee it'll work out."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "Some people ___ ___ ___ or ___, ___ ___ is ___.",
+          "cues": [
+            "miss",
+            "article",
+            "abilities",
+            "gear",
+            "conj.",
+            "swapping",
+            "simpler"
+          ],
+          "answers": [
+            "lack",
+            "the",
+            "skills",
+            "tools",
+            "so",
+            "replacing",
+            "easier"
+          ],
+          "full_sentence": "Some people lack the skills or tools, so replacing is easier."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "If it's ___ ___ ___, I'd first ___ ___ I ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "truly",
+            "beyond",
+            "repair",
+            "see",
+            "whether",
+            "can",
+            "salvage",
+            "usable",
+            "parts"
+          ],
+          "full_sentence": "If it's truly beyond repair, I'd first see whether I can salvage usable parts."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "There's ___ ___ ___ a ___ ___ ___ a ___ ___ ___ it ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "no",
+            "point",
+            "sinking",
+            "ridiculous",
+            "amount",
+            "into",
+            "repair",
+            "when",
+            "replacing",
+            "makes",
+            "more",
+            "sense"
+          ],
+          "full_sentence": "There's no point sinking a ridiculous amount into a repair when replacing it makes more sense."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "I'm ___ ___ ___ ___ when I'm not ___, ___ I'm ___ I'll ___ ___ ___, ___ I ___ ___ ___ and ___ ___ ___ the ___.",
+          "cues": [],
+          "answers": [
+            "reluctant",
+            "to",
+            "attempt",
+            "repairs",
+            "confident",
+            "because",
+            "afraid",
+            "make",
+            "things",
+            "worse",
+            "so",
+            "leave",
+            "electrical",
+            "components",
+            "complicated",
+            "mechanisms",
+            "to",
+            "professionals"
+          ],
+          "full_sentence": "I'm reluctant to attempt repairs when I'm not confident, because I'm afraid I'll make things worse, so I leave electrical components and complicated mechanisms to the professionals."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "If it's ___ ___, ___, I'll ___ ___ ___ ___ ___ first, ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "something",
+            "simple",
+            "though",
+            "give",
+            "it",
+            "a",
+            "shot",
+            "myself",
+            "before",
+            "paying",
+            "anyone"
+          ],
+          "full_sentence": "If it's something simple, though, I'll give it a shot myself first, before paying anyone."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ YouTube, you ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "On",
+            "can",
+            "find",
+            "step-by-step",
+            "instructions",
+            "for",
+            "an",
+            "incredible",
+            "range",
+            "of",
+            "problems"
+          ],
+          "full_sentence": "On YouTube, you can find step-by-step instructions for an incredible range of problems."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "It doesn't always ___ ___, ___ it's a ___ ___ ___ ___, and ___ ___ I've ___ ___ ___ ___ a lot of things.",
+          "cues": [],
+          "answers": [
+            "work",
+            "out",
+            "but",
+            "pretty",
+            "good",
+            "starting",
+            "point",
+            "that's",
+            "how",
+            "learned",
+            "to",
+            "deal",
+            "with"
+          ],
+          "full_sentence": "It doesn't always work out, but it's a pretty good starting point, and that's how I've learned to deal with a lot of things."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "People ___ always ___ ___ ___ a ___ ___ ___ something ___, ___ ___?",
+          "cues": [],
+          "answers": [
+            "can't",
+            "afford",
+            "to",
+            "call",
+            "professional",
+            "every",
+            "time",
+            "breaks",
+            "can",
+            "they"
+          ],
+          "full_sentence": "People can't always afford to call a professional every time something breaks, can they?"
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "___ ___, it's a ___ ___ ___ makes us ___ ___ and ___, you know, ___ ___ ___ ___ ___ ___, ___ that ___ ___ ___ a lot ___.",
+          "cues": [],
+          "answers": [
+            "More",
+            "importantly",
+            "life",
+            "skill",
+            "that",
+            "more",
+            "handy",
+            "independent",
+            "being",
+            "able",
+            "to",
+            "troubleshoot",
+            "common",
+            "problems",
+            "because",
+            "makes",
+            "everyday",
+            "life",
+            "easier"
+          ],
+          "full_sentence": "More importantly, it's a life skill that makes us more handy and independent, you know, being able to troubleshoot common problems, because that makes everyday life a lot easier."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "But I ___ ___ ___ ___ ___ ___ my ___, and I've ___ a ___ ___ ___ ___ ___ YouTube ___.",
+          "cues": [],
+          "answers": [
+            "can",
+            "troubleshoot",
+            "minor",
+            "software",
+            "issues",
+            "on",
+            "phone",
+            "fixed",
+            "few",
+            "household",
+            "items",
+            "by",
+            "following",
+            "tutorials"
+          ],
+          "full_sentence": "But I can troubleshoot minor software issues on my phone, and I've fixed a few household items by following YouTube tutorials."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "If it ___ ___ or ___, I ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "looks",
+            "complicated",
+            "dangerous",
+            "leave",
+            "it",
+            "to",
+            "someone",
+            "who",
+            "knows",
+            "what",
+            "they're",
+            "doing"
+          ],
+          "full_sentence": "If it looks complicated or dangerous, I leave it to someone who knows what they're doing."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I don't ___ ___ ___ ___ ___ ___ still ___ ___ a ___ ___.",
+          "cues": [],
+          "answers": [
+            "like",
+            "throwing",
+            "away",
+            "something",
+            "that",
+            "could",
+            "work",
+            "with",
+            "little",
+            "maintenance"
+          ],
+          "full_sentence": "I don't like throwing away something that could still work with a little maintenance."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "___ ___ ___ ___ ___ ___, it's ___ ___ ___ ___ and ___.",
+          "cues": [],
+          "answers": [
+            "At",
+            "the",
+            "end",
+            "of",
+            "the",
+            "day",
+            "about",
+            "weighing",
+            "the",
+            "costs",
+            "benefits"
+          ],
+          "full_sentence": "At the end of the day, it's about weighing the costs and benefits."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "I ___ ___ ___ ___ I'm ___.",
+          "cues": [],
+          "answers": [
+            "turn",
+            "to",
+            "YouTube",
+            "whenever",
+            "stuck"
+          ],
+          "full_sentence": "I turn to YouTube whenever I'm stuck."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "I think ___ ___ we ___ ___ ___ so ___ things ___ ___ a ___ or ___ someone ___ us ___ ___.",
+          "cues": [],
+          "answers": [
+            "these",
+            "days",
+            "can",
+            "truly",
+            "learn",
+            "many",
+            "without",
+            "taking",
+            "course",
+            "having",
+            "teach",
+            "in",
+            "person"
+          ],
+          "full_sentence": "I think these days we can truly learn so many things without taking a course or having someone teach us in person."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "___ ___ ___ and ___, ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Repairing",
+            "takes",
+            "time",
+            "effort",
+            "with",
+            "no",
+            "guarantee",
+            "it'll",
+            "work",
+            "out"
+          ],
+          "full_sentence": "Repairing takes time and effort, with no guarantee it'll work out."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "Some ___ ___ ___ ___ or ___, ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "people",
+            "lack",
+            "the",
+            "skills",
+            "tools",
+            "so",
+            "replacing",
+            "is",
+            "easier"
+          ],
+          "full_sentence": "Some people lack the skills or tools, so replacing is easier."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "beyond repair",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "An old laptop",
+              "prompt": "Say your laptop screen and motherboard are both dead and cannot be fixed.",
+              "answer": "After water spilled on the keyboard, the technician told me my old laptop was completely beyond repair."
+            },
+            {
+              "label": "B",
+              "context": "A pair of running shoes",
+              "prompt": "Say your sneakers are too worn out to save.",
+              "answer": "The soles on my running shoes are peeling off, so they're finally beyond repair."
+            },
+            {
+              "label": "C",
+              "context": "A damaged wooden chair",
+              "prompt": "Say a kitchen chair cracked badly enough that glue will not help.",
+              "answer": "Once the main leg snapped in half, that dining chair was pretty much beyond repair."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "hang on to [something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Childhood photos",
+              "prompt": "Say you keep old printed photos because they mean a lot to you.",
+              "answer": "I still hang on to my childhood photo albums because they have a ton of sentimental value."
+            },
+            {
+              "label": "B",
+              "context": "A spare phone charger",
+              "prompt": "Say you keep an extra cable just in case you need it later.",
+              "answer": "I always hang on to a spare charger in my backpack in case my phone dies at work."
+            },
+            {
+              "label": "C",
+              "context": "An old winter jacket",
+              "prompt": "Say you keep a faded coat even though you rarely wear it.",
+              "answer": "It's a little faded, but I'm going to hang on to that jacket for camping trips."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "call it quits",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Fixing a leaky faucet",
+              "prompt": "Say you stopped trying to fix the sink yourself and called a plumber.",
+              "answer": "After two hours under the sink, I decided to call it quits and call a plumber."
+            },
+            {
+              "label": "B",
+              "context": "Late-night studying",
+              "prompt": "Say you stopped reviewing notes once you became too tired to focus.",
+              "answer": "When I started rereading the same paragraph three times, I knew it was time to call it quits."
+            },
+            {
+              "label": "C",
+              "context": "Learning a hard song on guitar",
+              "prompt": "Say you took a break from practicing a tricky chord progression.",
+              "answer": "My fingers were killing me after an hour of practice, so I called it quits for the night."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "there's no point [doing something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Buying cheap headphones",
+              "prompt": "Say paying to fix five-dollar earbuds is useless.",
+              "answer": "There's no point paying to fix cheap earbuds when a new pair costs less than lunch."
+            },
+            {
+              "label": "B",
+              "context": "Rushing during a traffic jam",
+              "prompt": "Say stressing out when traffic is completely stopped achieves nothing.",
+              "answer": "Once the highway is backed up, there's no point getting angry about the delay."
+            },
+            {
+              "label": "C",
+              "context": "Arguing online",
+              "prompt": "Say debating strangers in comment sections is a waste of energy.",
+              "answer": "Honestly, there's no point arguing with strangers in the comments section."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "give it a shot",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Replacing a bike inner tube",
+              "prompt": "Say you are willing to try fixing a flat tire yourself first.",
+              "answer": "I've never changed a bike tube before, but I'll watch a quick video and give it a shot."
+            },
+            {
+              "label": "B",
+              "context": "Cooking a new recipe",
+              "prompt": "Say you want to try making homemade ramen this weekend.",
+              "answer": "That ramen recipe looks a bit ambitious, but I'm going to give it a shot on Sunday."
+            },
+            {
+              "label": "C",
+              "context": "Trying a new coffee shop",
+              "prompt": "Say you are open to testing out a cafe your friend recommended.",
+              "answer": "I haven't been to that cafe on the corner yet, so let's give it a shot tomorrow morning."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "figure [things] out on [my] own",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Setting up a new Wi-Fi router",
+              "prompt": "Say you installed the router without calling customer support.",
+              "answer": "The manual was confusing, so I just figured things out on my own and got the Wi-Fi running."
+            },
+            {
+              "label": "B",
+              "context": "Using a new design app",
+              "prompt": "Say you learned a piece of software by experimenting with it.",
+              "answer": "Nobody trained me on the app, so I had to figure things out on my own through trial and error."
+            },
+            {
+              "label": "C",
+              "context": "Navigating a new city",
+              "prompt": "Say you learned the subway lines independently after moving.",
+              "answer": "During my first month here, I loved figuring things out on my own by exploring the subway."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "make things worse",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Opening a sealed phone",
+              "prompt": "Say prying open your phone could cause extra damage.",
+              "answer": "I didn't want to pry the back off my phone because I was scared I'd make things worse."
+            },
+            {
+              "label": "B",
+              "context": "Stain on a white shirt",
+              "prompt": "Say scrubbing a coffee stain too hard might ruin the fabric.",
+              "answer": "Don't rub that stain too hard, or you'll just make things worse and spread the coffee."
+            },
+            {
+              "label": "C",
+              "context": "A tense group chat",
+              "prompt": "Say jumping into a disagreement while annoyed usually escalates it.",
+              "answer": "I waited until I cooled down to reply because texting while angry only makes things worse."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "deal with [a problem]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Slow computer performance",
+              "prompt": "Say you handle a sluggish laptop by clearing unused files.",
+              "answer": "Whenever my laptop slows down, I deal with it by clearing out old downloads and restarting."
+            },
+            {
+              "label": "B",
+              "context": "Noisy construction nearby",
+              "prompt": "Say you cope with morning noise by using headphones.",
+              "answer": "I deal with the construction noise outside by putting on noise-canceling headphones."
+            },
+            {
+              "label": "C",
+              "context": "A tight weekly schedule",
+              "prompt": "Say you manage busy weeks by writing out priorities.",
+              "answer": "The easiest way to deal with a packed week is to tackle the hardest task first each morning."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "as long as [condition]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Buying a used bicycle",
+              "prompt": "Say you do not mind buying secondhand if the brakes work.",
+              "answer": "I'm happy to buy a used bike as long as the brakes and gears are in good shape."
+            },
+            {
+              "label": "B",
+              "context": "Helping a friend move",
+              "prompt": "Say you can help on Saturday provided it is in the afternoon.",
+              "answer": "I can help you move the boxes on Saturday as long as we start after noon."
+            },
+            {
+              "label": "C",
+              "context": "Working from a cafe",
+              "prompt": "Say you enjoy working at cafes if the Wi-Fi is reliable.",
+              "answer": "I love working at that cafe as long as the Wi-Fi doesn't drop during my calls."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "at the end of the day",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing an apartment",
+              "prompt": "Say the commute matters most when making the final decision.",
+              "answer": "At the end of the day, a short commute matters more to me than having a huge living room."
+            },
+            {
+              "label": "B",
+              "context": "Picking a reliable phone",
+              "prompt": "Say battery life is what counts most.",
+              "answer": "Cameras are nice, but at the end of the day, I just want a phone whose battery lasts."
+            },
+            {
+              "label": "C",
+              "context": "Planning a weekend trip",
+              "prompt": "Say having fun with friends matters more than perfect weather.",
+              "answer": "Even if it rains a little, at the end of the day it's all about spending time together."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "turn to [a resource]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A cooking mistake",
+              "prompt": "Say you ask your mom whenever a dish does not taste right.",
+              "answer": "Whenever a soup tastes off, I turn to my mom for a quick fix."
+            },
+            {
+              "label": "B",
+              "context": "Learning Excel formulas",
+              "prompt": "Say you check online guides when you forget a spreadsheet formula.",
+              "answer": "I turn to short video guides whenever I'm stuck on a spreadsheet formula."
+            },
+            {
+              "label": "C",
+              "context": "Travel recommendations",
+              "prompt": "Say you ask local friends for good restaurants when visiting a city.",
+              "answer": "Before traveling somewhere new, I always turn to friends who live there for food tips."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "There's no point to sink a ridiculous amount into a repair when replacing it makes more sense.",
+          "corrected": "There's no point sinking a ridiculous amount into a repair when replacing it makes more sense.",
+          "focus": "fixed expression + gerund: 'no point sinking' (not 'no point to sink')"
+        },
+        {
+          "id": "e2",
+          "flawed": "I'm reluctant attempting repairs when I'm not confident about the problem.",
+          "corrected": "I'm reluctant to attempt repairs when I'm not confident about the problem.",
+          "focus": "adjective + to-infinitive: 'reluctant to attempt' (not gerund 'attempting')"
+        },
+        {
+          "id": "e3",
+          "flawed": "If it's something simple, I'll give it a shot myself before pay anyone.",
+          "corrected": "If it's something simple, I'll give it a shot myself before paying anyone.",
+          "focus": "preposition + gerund: 'before paying' (not bare infinitive 'before pay')"
+        },
+        {
+          "id": "e4",
+          "flawed": "In YouTube, you can find step-by-step instructions for all kinds of problems.",
+          "corrected": "On YouTube, you can find step-by-step instructions for all kinds of problems.",
+          "focus": "preposition for platforms: 'On YouTube' (not 'In YouTube')"
+        },
+        {
+          "id": "e5",
+          "flawed": "I don't like throwing away something that could still working with a little maintenance.",
+          "corrected": "I don't like throwing away something that could still work with a little maintenance.",
+          "focus": "modal + base verb: 'could still work' (not 'could still working')"
+        },
+        {
+          "id": "e6",
+          "flawed": "People can't always afford calling a professional every time something breaks.",
+          "corrected": "People can't always afford to call a professional every time something breaks.",
+          "focus": "verb + to-infinitive: 'afford to call' (not gerund 'afford calling')"
+        },
+        {
+          "id": "e7",
+          "flawed": "It's a life skill that makes us more handy and independent in everyday life, isn't they?",
+          "corrected": "It's a life skill that makes us more handy and independent in everyday life, isn't it?",
+          "focus": "tag question pronoun agreement: 'isn't it?' matching 'it's' (not 'isn't they?')"
+        },
+        {
+          "id": "e8",
+          "flawed": "I fixed a few household items by follow YouTube tutorials step by step.",
+          "corrected": "I fixed a few household items by following YouTube tutorials step by step.",
+          "focus": "preposition + gerund: 'by following' (not bare infinitive 'by follow')"
+        },
+        {
+          "id": "e9",
+          "flawed": "If it looks complicated or dangerous, I leave it for someone who know what they're doing.",
+          "corrected": "If it looks complicated or dangerous, I leave it for someone who knows what they're doing.",
+          "focus": "subject-verb agreement: 'someone who knows' (not 'someone who know')"
+        },
+        {
+          "id": "e10",
+          "flawed": "I'm afraid I'll make things worst if I try to open the machine myself.",
+          "corrected": "I'm afraid I'll make things worse if I try to open the machine myself.",
+          "focus": "comparative vs. superlative: 'make things worse' (not 'make things worst')"
+        },
+        {
+          "id": "e11",
+          "flawed": "Repair take time and effort, with no guarantee it'll work out.",
+          "corrected": "Repairing takes time and effort, with no guarantee it'll work out.",
+          "focus": "gerund subject + singular verb: 'Repairing takes' (not 'Repair take')"
+        },
+        {
+          "id": "e12",
+          "flawed": "At the end of the day, it's about weigh the costs and benefits carefully.",
+          "corrected": "At the end of the day, it's about weighing the costs and benefits carefully.",
+          "focus": "preposition + gerund: 'about weighing' (not bare infinitive 'about weigh')"
+        },
+        {
+          "id": "e13",
+          "flawed": "We can learn so many things online without take a course in person.",
+          "corrected": "We can learn so many things online without taking a course in person.",
+          "focus": "preposition + gerund: 'without taking' (not bare infinitive 'without take')"
+        },
+        {
+          "id": "e14",
+          "flawed": "My parents didn't teach me, so I figured things out on my himself.",
+          "corrected": "My parents didn't teach me, so I figured things out on my own.",
+          "focus": "fixed reflexive idiom: 'on my own' (not 'on my himself')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "truly beyond repair",
+            "see whether",
+            "salvage usable parts"
+          ],
+          "answer": "If it's truly beyond repair, I'd first see whether I can salvage usable parts."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "no point sinking",
+            "ridiculous amount into a repair",
+            "replacing it",
+            "makes more sense"
+          ],
+          "answer": "There's no point sinking a ridiculous amount into a repair when replacing it makes more sense."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "reluctant to attempt repairs",
+            "make things worse",
+            "leave electrical components",
+            "complicated mechanisms",
+            "to the professionals"
+          ],
+          "answer": "I'm reluctant to attempt repairs when I'm not confident, because I'm afraid I'll make things worse, so I leave electrical components and complicated mechanisms to the professionals."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "something simple, though",
+            "give it a shot myself",
+            "before paying anyone"
+          ],
+          "answer": "If it's something simple, though, I'll give it a shot myself first, before paying anyone."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "On YouTube",
+            "step-by-step instructions",
+            "incredible range of problems"
+          ],
+          "answer": "On YouTube, you can find step-by-step instructions for an incredible range of problems."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "doesn't always work out",
+            "pretty good starting point",
+            "learned to deal with"
+          ],
+          "answer": "It doesn't always work out, but it's a pretty good starting point, and that's how I've learned to deal with a lot of things."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "can't always afford to",
+            "call a professional",
+            "every time something breaks",
+            "can they?"
+          ],
+          "answer": "People can't always afford to call a professional every time something breaks, can they?"
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "life skill",
+            "handy and independent",
+            "troubleshoot common problems",
+            "everyday life a lot easier"
+          ],
+          "answer": "More importantly, it's a life skill that makes us more handy and independent, you know, being able to troubleshoot common problems, because that makes everyday life a lot easier."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "troubleshoot minor software issues",
+            "fixed a few household items",
+            "by following YouTube tutorials"
+          ],
+          "answer": "But I can troubleshoot minor software issues on my phone, and I've fixed a few household items by following YouTube tutorials."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "complicated or dangerous",
+            "leave it to someone",
+            "knows what they're doing"
+          ],
+          "answer": "If it looks complicated or dangerous, I leave it to someone who knows what they're doing."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "don't like throwing away",
+            "could still work",
+            "with a little maintenance"
+          ],
+          "answer": "I don't like throwing away something that could still work with a little maintenance."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "At the end of the day",
+            "weighing the costs and benefits"
+          ],
+          "answer": "At the end of the day, it's about weighing the costs and benefits."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "turn to YouTube",
+            "whenever I'm stuck"
+          ],
+          "answer": "I turn to YouTube whenever I'm stuck."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "these days",
+            "without taking a course",
+            "having someone teach us in person"
+          ],
+          "answer": "I think these days we can truly learn so many things without taking a course or having someone teach us in person."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "takes time and effort",
+            "with no guarantee",
+            "it'll work out"
+          ],
+          "answer": "Repairing takes time and effort, with no guarantee it'll work out."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "lack the skills or tools",
+            "replacing is easier"
+          ],
+          "answer": "Some people lack the skills or tools, so replacing is easier."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "What do you think should be done with things that are broken and can't be repaired?",
+          "target_phrases": [
+            "beyond repair",
+            "salvage usable parts",
+            "sentimental value",
+            "hang on to it",
+            "call it quits",
+            "there's no point sinking a ridiculous amount into a repair",
+            "makes more sense"
+          ],
+          "model_answer": "It depends on the item and how much value it still has. If it's truly beyond repair, I'd first see whether I can salvage usable parts. With electronics, some components can be reused or sold separately. If it has sentimental value, I'd hang on to it. Otherwise, you have to know when to call it quits. There's no point sinking a ridiculous amount into a repair when replacing it makes more sense.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "What do you do when something is broken and can't be fixed?",
+          "target_phrases": [
+            "call a technician",
+            "reluctant to attempt repairs",
+            "make things worse",
+            "electrical components",
+            "complicated mechanisms",
+            "leave it to the professionals",
+            "give it a shot"
+          ],
+          "model_answer": "If I can't fix it myself, I'll call a technician or take it to a repair shop. I'm reluctant to attempt repairs when I'm not confident, because I'm afraid I'll make things worse, so I leave electrical components and complicated mechanisms to the professionals. If it's something simple, though, I'll give it a shot myself first, before paying anyone.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Did anyone teach you how to fix things when you were a child?",
+          "target_phrases": [
+            "figure things out on my own",
+            "look up a YouTube tutorial",
+            "step-by-step instructions",
+            "an incredible range of problems",
+            "work out",
+            "a pretty good starting point",
+            "deal with a lot of things"
+          ],
+          "model_answer": "Not really. My parents didn't teach me, so I figured things out on my own. If something breaks, I look up a YouTube tutorial first. On YouTube, you can find step-by-step instructions for an incredible range of problems. It doesn't always work out, but it's a pretty good starting point, and that's how I've learned to deal with a lot of things.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Do you think it's necessary for people to learn how to fix things?",
+          "target_phrases": [
+            "the cost of living",
+            "afford to call a professional",
+            "save you both money and time",
+            "a life skill",
+            "handy and independent",
+            "troubleshoot common problems"
+          ],
+          "model_answer": "Absolutely, especially with the cost of living these days. People can't always afford to call a professional every time something breaks, can they? And I think basic repairs save you both money and time. More importantly, it's a life skill that makes us more handy and independent, you know, being able to troubleshoot common problems, because that makes everyday life a lot easier.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "What things can you fix?",
+          "target_phrases": [
+            "I wouldn't call myself handy",
+            "troubleshoot minor software issues",
+            "by following YouTube tutorials",
+            "come apart",
+            "give it a shot",
+            "leave it to someone who knows what they're doing"
+          ],
+          "model_answer": "A few simple things. I wouldn't call myself handy. But I can troubleshoot minor software issues on my phone, and I've fixed a few household items by following YouTube tutorials. I once repaired the electrical cord of my rice cooker when it died. I also fix small handmade items and things around the house that come apart. My rule is to look up the problem and give it a shot if I feel confident. If it looks complicated or dangerous, I leave it to someone who knows what they're doing.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "Do you prefer to repair things or buy new ones?",
+          "target_phrases": [
+            "as long as the cost is reasonable",
+            "throwing away something",
+            "with a little maintenance",
+            "at the end of the day",
+            "weighing the costs and benefits"
+          ],
+          "model_answer": "I prefer repairing, as long as the cost is reasonable. I don't like throwing away something that could still work with a little maintenance. But if a repair costs almost as much as a new appliance, I'd just buy new. At the end of the day, it's about weighing the costs and benefits.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q7",
+          "question": "Have you ever repaired anything yourself?",
+          "target_phrases": [
+            "handle minor problems",
+            "turn to YouTube whenever I'm stuck",
+            "practical knowledge",
+            "without taking a course",
+            "teach us in person"
+          ],
+          "model_answer": "Yes! I fixed the electrical cord of our rice cooker when it stopped working, and I try to handle minor problems with my phone and other household stuff. I turn to YouTube whenever I'm stuck. It's amazing how much practical knowledge people share online. I think these days we can truly learn so many things without taking a course or having someone teach us in person.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q8",
+          "question": "Why do some people prefer to throw things away rather than repair them?",
+          "target_phrases": [
+            "takes time and effort",
+            "with no guarantee it'll work out",
+            "lack the skills or tools",
+            "makes sense to toss them"
+          ],
+          "model_answer": "Mostly convenience. Repairing takes time and effort, with no guarantee it'll work out. Some people lack the skills or tools, so replacing is easier. And with cheap products, a repair can cost more than buying new, so it just makes sense to toss them.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

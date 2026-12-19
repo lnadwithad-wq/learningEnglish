@@ -1,0 +1,1609 @@
+{
+  "topic_id": 7,
+  "topic": "Jokes & Comedies",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 36,
+    "matching_rounds": 3,
+    "core_sentences": 13,
+    "gap_fill_items_total": 39,
+    "pass1_total_blanks": 52,
+    "pass2_total_blanks": 97,
+    "pass3_total_blanks": 128,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 12,
+    "reconstruction_items": 13,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "sense of humor",
+          "meaning": "a person's ability to appreciate or create comedy"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "dry [sense of humor]",
+          "meaning": "understated, deadpan comedy delivered without obvious emotion"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "dark [humor]",
+          "meaning": "comedy that makes light of serious, taboo, or grim subjects"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "structure",
+          "phrase": "that said",
+          "meaning": "a natural transition meaning even so or having said that"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "structure",
+          "phrase": "it takes [emotional intelligence] to [verb]",
+          "meaning": "a specific quality or effort is required to do something well"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "emotional intelligence",
+          "meaning": "the ability to read, understand, and handle emotions in social situations"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "read the room",
+          "meaning": "sense the mood and unspoken expectations of the people around you"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "crack a joke",
+          "meaning": "tell a joke, especially casually in conversation"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "lighten the mood",
+          "meaning": "make a tense or serious atmosphere more relaxed and cheerful"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "genuinely admire [someone]",
+          "meaning": "sincerely respect and look up to someone"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "structure",
+          "phrase": "pretty much like [someone]",
+          "meaning": "very similar to someone in almost every relevant way"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "in that respect",
+          "meaning": "regarding that specific point or quality"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "go out of [our] way to [verb]",
+          "meaning": "make a special or extra effort to do something"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "make people laugh",
+          "meaning": "amuse others and cause them to laugh"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "naturally witty",
+          "meaning": "effortlessly clever and quick with funny remarks"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "come up with [a response]",
+          "meaning": "think of or invent an idea or reply"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "hilarious responses",
+          "meaning": "extremely funny replies or comebacks"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "on the spot",
+          "meaning": "immediately, without any time to prepare"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "structure",
+          "phrase": "not a huge fan",
+          "meaning": "a polite, understated way to say you do not really enjoy something"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "mainstream comedy",
+          "meaning": "popular, widely marketed comedy aimed at a mass audience"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "fall flat",
+          "meaning": "fail to produce the intended laugh, impact, or reaction"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "the one major exception",
+          "meaning": "the single notable case that does not follow a general rule"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "seriously top-notch",
+          "meaning": "genuinely outstanding and of the highest quality"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "hold up [remarkably well]",
+          "meaning": "remain effective, funny, or relevant over time"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "remarkably well",
+          "meaning": "surprisingly or impressively well"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "structure",
+          "phrase": "one of those [shows] I like to [verb]",
+          "meaning": "a familiar category of things you enjoy for a particular purpose"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "unwind with [a show]",
+          "meaning": "relax and decompress by watching or doing something easy"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "structure",
+          "phrase": "if we're talking about [something]",
+          "meaning": "used to narrow down or clarify which specific meaning you are answering"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "stand-up comedy",
+          "meaning": "live comedy performed solo on stage in front of an audience"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "live performances in general",
+          "meaning": "any in-person stage show considered as a broad category"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "throughout school and college",
+          "meaning": "across the entire period of your student years"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "all sorts of [productions]",
+          "meaning": "many different kinds or varieties of something"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "student productions",
+          "meaning": "stage shows, plays, or events organized and performed by students"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "structure",
+          "phrase": "from [A] to [B]",
+          "meaning": "used to show a wide range of examples across a category"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "genuinely impressive",
+          "meaning": "truly admirable and worthy of respect"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "kind of a blur",
+          "meaning": "vague and hard to remember in clear detail"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "My sense ___ humor ___ pretty dry ___ occasionally ___ little dark.",
+          "cues": [],
+          "answers": [
+            "of",
+            "is",
+            "and",
+            "a"
+          ],
+          "full_sentence": "My sense of humor is pretty dry and occasionally a little dark.",
+          "note": "sense of humor (uncountable) | singular 'is' | a little dark"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "That said, I think ___ takes a lot ___ emotional intelligence ___ read the room and know what joke ___ crack ___ lighten the mood.",
+          "cues": [],
+          "answers": [
+            "it",
+            "of",
+            "to",
+            "to",
+            "to"
+          ],
+          "full_sentence": "That said, I think it takes a lot of emotional intelligence to read the room and know what joke to crack to lighten the mood.",
+          "note": "it takes X to + V | what joke to crack | to lighten (purpose infinitive)"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "I genuinely admire people ___ ___ do ___.",
+          "cues": [],
+          "answers": [
+            "who",
+            "can",
+            "that"
+          ],
+          "full_sentence": "I genuinely admire people who can do that.",
+          "note": "people who + modal 'can' + base verb"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "My close friends ___ pretty much ___ me ___ ___ respect.",
+          "cues": [],
+          "answers": [
+            "are",
+            "like",
+            "in",
+            "that"
+          ],
+          "full_sentence": "My close friends are pretty much like me in that respect.",
+          "note": "pretty much like + object | in that respect (not 'on')"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "None ___ us really go ___ ___ our way ___ make people ___.",
+          "cues": [],
+          "answers": [
+            "of",
+            "out",
+            "of",
+            "to",
+            "laugh"
+          ],
+          "full_sentence": "None of us really go out of our way to make people laugh.",
+          "note": "none of us | go out of our way to + V | make + object + bare infinitive"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "That said, I ___ know a few people ___ are naturally witty and can come ___ ___ hilarious responses ___ the spot.",
+          "cues": [],
+          "answers": [
+            "do",
+            "who",
+            "up",
+            "with",
+            "on"
+          ],
+          "full_sentence": "That said, I do know a few people who are naturally witty and can come up with hilarious responses on the spot.",
+          "note": "emphatic 'do know' | come up with | on the spot (not 'in')"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "A lot ___ mainstream comedy ___ falls flat ___ me.",
+          "cues": [],
+          "answers": [
+            "of",
+            "just",
+            "for"
+          ],
+          "full_sentence": "A lot of mainstream comedy just falls flat for me.",
+          "note": "a lot of + uncountable comedy (singular 'falls') | falls flat for me"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "___ ___ major exception ___ Modern Family.",
+          "cues": [],
+          "answers": [
+            "The",
+            "one",
+            "is"
+          ],
+          "full_sentence": "The one major exception is Modern Family.",
+          "note": "the one major exception is + noun"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "The writing ___ seriously top-notch, and ___ humor ___ holds ___ remarkably well.",
+          "cues": [],
+          "answers": [
+            "is",
+            "the",
+            "still",
+            "up"
+          ],
+          "full_sentence": "The writing is seriously top-notch, and the humor still holds up remarkably well.",
+          "note": "uncountable 'writing' / 'humor' (singular verbs) | holds up"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "It's one ___ ___ shows I like ___ unwind ___.",
+          "cues": [],
+          "answers": [
+            "of",
+            "those",
+            "to",
+            "with"
+          ],
+          "full_sentence": "It's one of those shows I like to unwind with.",
+          "note": "one of those + plural noun | unwind with (do not drop 'with')"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "Well, ___ we're talking ___ stand-up comedy, ___ no.",
+          "cues": [],
+          "answers": [
+            "if",
+            "about",
+            "then"
+          ],
+          "full_sentence": "Well, if we're talking about stand-up comedy, then no.",
+          "note": "if we're talking about + noun, then..."
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "___ school and college, I've ___ ___ all sorts ___ student productions, ___ musical performances to fashion shows.",
+          "cues": [],
+          "answers": [
+            "Throughout",
+            "been",
+            "to",
+            "of",
+            "from"
+          ],
+          "full_sentence": "Throughout school and college, I've been to all sorts of student productions, from musical performances to fashion shows.",
+          "note": "throughout | have been to | all sorts of | from A to B"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "Some ___ genuinely impressive, ___ the specifics are kind ___ ___ blur now.",
+          "cues": [],
+          "answers": [
+            "were",
+            "although",
+            "of",
+            "a"
+          ],
+          "full_sentence": "Some were genuinely impressive, although the specifics are kind of a blur now.",
+          "note": "some were | although + clause | kind of a blur"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "My ___ ___ ___ ___ pretty ___ and ___ a little ___.",
+          "cues": [
+            "instinct/taste",
+            "prep.",
+            "comedy",
+            "verb",
+            "deadpan",
+            "sometimes",
+            "grim/edgy"
+          ],
+          "answers": [
+            "sense",
+            "of",
+            "humor",
+            "is",
+            "dry",
+            "occasionally",
+            "dark"
+          ],
+          "full_sentence": "My sense of humor is pretty dry and occasionally a little dark."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "That ___, I think it ___ a lot ___ ___ ___ ___ ___ the ___ and know what joke ___ ___ ___ ___ the ___.",
+          "cues": [
+            "transition",
+            "requires",
+            "prep.",
+            "feeling-based",
+            "awareness",
+            "infinitive",
+            "sense/gauge",
+            "social setting",
+            "infinitive",
+            "tell casually",
+            "infinitive",
+            "ease/brighten",
+            "atmosphere"
+          ],
+          "answers": [
+            "said",
+            "takes",
+            "of",
+            "emotional",
+            "intelligence",
+            "to",
+            "read",
+            "room",
+            "to",
+            "crack",
+            "to",
+            "lighten",
+            "mood"
+          ],
+          "full_sentence": "That said, I think it takes a lot of emotional intelligence to read the room and know what joke to crack to lighten the mood."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "I ___ ___ people ___ ___ do ___.",
+          "cues": [
+            "sincerely",
+            "respect",
+            "rel. pronoun",
+            "modal",
+            "pronoun"
+          ],
+          "answers": [
+            "genuinely",
+            "admire",
+            "who",
+            "can",
+            "that"
+          ],
+          "full_sentence": "I genuinely admire people who can do that."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "My ___ friends ___ ___ ___ ___ me ___ that ___.",
+          "cues": [
+            "intimate/trusted",
+            "verb",
+            "adv.",
+            "adv.",
+            "similar to",
+            "prep.",
+            "aspect/point"
+          ],
+          "answers": [
+            "close",
+            "are",
+            "pretty",
+            "much",
+            "like",
+            "in",
+            "respect"
+          ],
+          "full_sentence": "My close friends are pretty much like me in that respect."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "___ ___ us really ___ ___ ___ our ___ ___ make people ___.",
+          "cues": [
+            "not one",
+            "prep.",
+            "make effort",
+            "particle",
+            "prep.",
+            "path/effort",
+            "infinitive",
+            "bare verb"
+          ],
+          "answers": [
+            "None",
+            "of",
+            "go",
+            "out",
+            "of",
+            "way",
+            "to",
+            "laugh"
+          ],
+          "full_sentence": "None of us really go out of our way to make people laugh."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "That ___, I ___ know a few people ___ are ___ ___ and can ___ ___ ___ ___ responses ___ the ___.",
+          "cues": [
+            "transition",
+            "emphatic aux.",
+            "rel. pronoun",
+            "effortlessly",
+            "quick/clever",
+            "invent/think",
+            "particle",
+            "prep.",
+            "extremely funny",
+            "prep.",
+            "immediately"
+          ],
+          "answers": [
+            "said",
+            "do",
+            "who",
+            "naturally",
+            "witty",
+            "come",
+            "up",
+            "with",
+            "hilarious",
+            "on",
+            "spot"
+          ],
+          "full_sentence": "That said, I do know a few people who are naturally witty and can come up with hilarious responses on the spot."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "A lot ___ ___ comedy just ___ ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "mass-market",
+            "fails to land",
+            "dull/lifeless",
+            "prep.",
+            "pronoun"
+          ],
+          "answers": [
+            "of",
+            "mainstream",
+            "falls",
+            "flat",
+            "for",
+            "me"
+          ],
+          "full_sentence": "A lot of mainstream comedy just falls flat for me."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "The ___ ___ ___ ___ Modern Family.",
+          "cues": [
+            "single",
+            "big/notable",
+            "case outside the rule",
+            "verb"
+          ],
+          "answers": [
+            "one",
+            "major",
+            "exception",
+            "is"
+          ],
+          "full_sentence": "The one major exception is Modern Family."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "The ___ ___ ___ ___, and the humor still ___ ___ ___ ___.",
+          "cues": [
+            "script/dialogue",
+            "verb",
+            "truly/genuinely",
+            "highest quality",
+            "stays strong",
+            "particle",
+            "surprisingly",
+            "adv."
+          ],
+          "answers": [
+            "writing",
+            "is",
+            "seriously",
+            "top-notch",
+            "holds",
+            "up",
+            "remarkably",
+            "well"
+          ],
+          "full_sentence": "The writing is seriously top-notch, and the humor still holds up remarkably well."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "It's ___ ___ ___ shows I like ___ ___ ___.",
+          "cues": [
+            "number",
+            "prep.",
+            "demonstrative",
+            "infinitive",
+            "relax/decompress",
+            "prep."
+          ],
+          "answers": [
+            "one",
+            "of",
+            "those",
+            "to",
+            "unwind",
+            "with"
+          ],
+          "full_sentence": "It's one of those shows I like to unwind with."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "Well, ___ we're ___ ___ ___ comedy, ___ no.",
+          "cues": [
+            "conj.",
+            "referring",
+            "prep.",
+            "solo stage",
+            "adv."
+          ],
+          "answers": [
+            "if",
+            "talking",
+            "about",
+            "stand-up",
+            "then"
+          ],
+          "full_sentence": "Well, if we're talking about stand-up comedy, then no."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "___ school and college, I've ___ ___ all ___ ___ ___ ___, ___ musical performances ___ fashion shows.",
+          "cues": [
+            "across all of",
+            "past part.",
+            "prep.",
+            "kinds/varieties",
+            "prep.",
+            "campus-run",
+            "stage shows",
+            "prep.",
+            "prep."
+          ],
+          "answers": [
+            "Throughout",
+            "been",
+            "to",
+            "sorts",
+            "of",
+            "student",
+            "productions",
+            "from",
+            "to"
+          ],
+          "full_sentence": "Throughout school and college, I've been to all sorts of student productions, from musical performances to fashion shows."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "Some ___ ___ ___, ___ the ___ are ___ ___ a ___ now.",
+          "cues": [
+            "verb",
+            "truly",
+            "admirable",
+            "contrast conj.",
+            "exact details",
+            "hedge noun",
+            "prep.",
+            "vague memory"
+          ],
+          "answers": [
+            "were",
+            "genuinely",
+            "impressive",
+            "although",
+            "specifics",
+            "kind",
+            "of",
+            "blur"
+          ],
+          "full_sentence": "Some were genuinely impressive, although the specifics are kind of a blur now."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "My ___ ___ ___ ___ ___ ___ and ___ a ___ ___.",
+          "cues": [],
+          "answers": [
+            "sense",
+            "of",
+            "humor",
+            "is",
+            "pretty",
+            "dry",
+            "occasionally",
+            "little",
+            "dark"
+          ],
+          "full_sentence": "My sense of humor is pretty dry and occasionally a little dark."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ ___, I think ___ ___ a lot ___ ___ ___ ___ ___ ___ ___ and know ___ joke ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "it",
+            "takes",
+            "of",
+            "emotional",
+            "intelligence",
+            "to",
+            "read",
+            "the",
+            "room",
+            "what",
+            "to",
+            "crack",
+            "to",
+            "lighten",
+            "the",
+            "mood"
+          ],
+          "full_sentence": "That said, I think it takes a lot of emotional intelligence to read the room and know what joke to crack to lighten the mood."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "I ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "genuinely",
+            "admire",
+            "people",
+            "who",
+            "can",
+            "do",
+            "that"
+          ],
+          "full_sentence": "I genuinely admire people who can do that."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "My ___ ___ ___ ___ ___ ___ me ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "close",
+            "friends",
+            "are",
+            "pretty",
+            "much",
+            "like",
+            "in",
+            "that",
+            "respect"
+          ],
+          "full_sentence": "My close friends are pretty much like me in that respect."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ ___ us really ___ ___ ___ ___ ___ ___ ___ people ___.",
+          "cues": [],
+          "answers": [
+            "None",
+            "of",
+            "go",
+            "out",
+            "of",
+            "our",
+            "way",
+            "to",
+            "make",
+            "laugh"
+          ],
+          "full_sentence": "None of us really go out of our way to make people laugh."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___ ___, I ___ know a few people ___ are ___ ___ and can ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "do",
+            "who",
+            "naturally",
+            "witty",
+            "come",
+            "up",
+            "with",
+            "hilarious",
+            "responses",
+            "on",
+            "the",
+            "spot"
+          ],
+          "full_sentence": "That said, I do know a few people who are naturally witty and can come up with hilarious responses on the spot."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "A ___ ___ ___ ___ ___ ___ ___ ___ me.",
+          "cues": [],
+          "answers": [
+            "lot",
+            "of",
+            "mainstream",
+            "comedy",
+            "just",
+            "falls",
+            "flat",
+            "for"
+          ],
+          "full_sentence": "A lot of mainstream comedy just falls flat for me."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "___ ___ ___ ___ ___ Modern Family.",
+          "cues": [],
+          "answers": [
+            "The",
+            "one",
+            "major",
+            "exception",
+            "is"
+          ],
+          "full_sentence": "The one major exception is Modern Family."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "The ___ ___ ___ ___, and the ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "writing",
+            "is",
+            "seriously",
+            "top-notch",
+            "humor",
+            "still",
+            "holds",
+            "up",
+            "remarkably",
+            "well"
+          ],
+          "full_sentence": "The writing is seriously top-notch, and the humor still holds up remarkably well."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "It's ___ ___ ___ ___ I ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "one",
+            "of",
+            "those",
+            "shows",
+            "like",
+            "to",
+            "unwind",
+            "with"
+          ],
+          "full_sentence": "It's one of those shows I like to unwind with."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "Well, ___ ___ ___ ___ ___ ___, ___ no.",
+          "cues": [],
+          "answers": [
+            "if",
+            "we're",
+            "talking",
+            "about",
+            "stand-up",
+            "comedy",
+            "then"
+          ],
+          "full_sentence": "Well, if we're talking about stand-up comedy, then no."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "___ school and college, I've ___ ___ ___ ___ ___ ___ ___, ___ ___ ___ ___ fashion ___.",
+          "cues": [],
+          "answers": [
+            "Throughout",
+            "been",
+            "to",
+            "all",
+            "sorts",
+            "of",
+            "student",
+            "productions",
+            "from",
+            "musical",
+            "performances",
+            "to",
+            "shows"
+          ],
+          "full_sentence": "Throughout school and college, I've been to all sorts of student productions, from musical performances to fashion shows."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "Some ___ ___ ___, ___ the ___ ___ ___ ___ ___ ___ now.",
+          "cues": [],
+          "answers": [
+            "were",
+            "genuinely",
+            "impressive",
+            "although",
+            "specifics",
+            "are",
+            "kind",
+            "of",
+            "a",
+            "blur"
+          ],
+          "full_sentence": "Some were genuinely impressive, although the specifics are kind of a blur now."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "it takes a lot of [noun] to [verb] and [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Teaching beginners",
+              "prompt": "Say teaching young learners requires real patience to stay calm and explain things clearly.",
+              "answer": "I think it takes a lot of patience to stay calm and explain the same concept clearly in three different ways."
+            },
+            {
+              "label": "B",
+              "context": "Running a small cafe",
+              "prompt": "Say running a cafe takes discipline to show up early and keep standards consistent.",
+              "answer": "It takes a lot of discipline to open early every morning and keep the quality consistent."
+            },
+            {
+              "label": "C",
+              "context": "Giving honest feedback",
+              "prompt": "Say giving constructive criticism takes tact to be honest without making people defensive.",
+              "answer": "It takes a lot of tact to point out a real flaw and still keep the conversation constructive."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "read the room + lighten the mood",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A tense work meeting",
+              "prompt": "Say your coworker always senses tension and knows how to ease it.",
+              "answer": "My colleague is great at reading the room and knowing exactly when to step in to lighten the mood."
+            },
+            {
+              "label": "B",
+              "context": "Hosting a dinner",
+              "prompt": "Say a good host notices awkward silence and helps everyone relax.",
+              "answer": "A good host can read the room quickly and find an easy way to lighten the mood."
+            },
+            {
+              "label": "C",
+              "context": "Before an exam",
+              "prompt": "Say your teacher noticed everyone was stressed and made a dry comment to relax the class.",
+              "answer": "Our teacher read the room before the test and made one dry remark to lighten the mood."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "pretty much like [someone] in that respect",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Travel habits with friends",
+              "prompt": "Say your friends also prefer slow, unplanned trips.",
+              "answer": "I'm not big on packed itineraries, and my close friends are pretty much like me in that respect."
+            },
+            {
+              "label": "B",
+              "context": "Social media use",
+              "prompt": "Say your sister rarely posts online either.",
+              "answer": "I barely post on social media, and my sister is pretty much like me in that respect."
+            },
+            {
+              "label": "C",
+              "context": "Weekend routines",
+              "prompt": "Say your roommate also prefers quiet weekends at home.",
+              "answer": "I like keeping my weekends low-key, and my roommate is pretty much like me in that respect."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "go out of [my/our] way to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Trendy restaurants",
+              "prompt": "Say you do not make an extra effort to chase viral restaurants.",
+              "answer": "I don't usually go out of my way to try viral restaurants if there's a huge line."
+            },
+            {
+              "label": "B",
+              "context": "Following celebrity news",
+              "prompt": "Say none of your friends actively follow celebrity gossip.",
+              "answer": "None of us really go out of our way to keep up with celebrity news."
+            },
+            {
+              "label": "C",
+              "context": "Helping a friend move",
+              "prompt": "Say your neighbor made a special effort to help you carry heavy boxes.",
+              "answer": "My neighbor went out of his way to help me carry everything upstairs when I moved in."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "naturally [adjective] and can come up with [noun] on the spot",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Public speaking",
+              "prompt": "Say a friend is articulate and can deliver a sharp answer without prep.",
+              "answer": "I know a few people who are naturally articulate and can come up with a solid answer on the spot."
+            },
+            {
+              "label": "B",
+              "context": "Cooking without a recipe",
+              "prompt": "Say your aunt is intuitive in the kitchen and invents meals from leftovers.",
+              "answer": "My aunt is naturally creative in the kitchen and can come up with a full meal on the spot."
+            },
+            {
+              "label": "C",
+              "context": "Classroom teaching",
+              "prompt": "Say an experienced teacher can invent clear examples immediately.",
+              "answer": "The best teachers are naturally observant and can come up with relatable examples on the spot."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "not a huge fan + fall flat for me",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Superhero movies",
+              "prompt": "Say you do not love superhero films because the big action plots feel empty.",
+              "answer": "I'm not a huge fan of superhero movies, actually. Most of the big action plots just fall flat for me."
+            },
+            {
+              "label": "B",
+              "context": "Self-help books",
+              "prompt": "Say you are not into self-help books because the generic advice does not land.",
+              "answer": "I'm not a huge fan of self-help books. A lot of the generic advice just falls flat for me."
+            },
+            {
+              "label": "C",
+              "context": "Live-action remakes",
+              "prompt": "Say you skip live-action remakes because the emotional beats rarely work.",
+              "answer": "I'm not a huge fan of live-action remakes, since the emotional moments usually fall flat for me."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "the one major exception is [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Listening to podcasts",
+              "prompt": "Say you rarely listen to podcasts, except for one history show.",
+              "answer": "I rarely listen to podcasts while working, though the one major exception is a history series I've followed for years."
+            },
+            {
+              "label": "B",
+              "context": "Drinking sweet drinks",
+              "prompt": "Say you avoid sugary drinks, except for Vietnamese iced coffee.",
+              "answer": "I usually skip sweet drinks, and the one major exception is an occasional glass of Vietnamese iced coffee."
+            },
+            {
+              "label": "C",
+              "context": "Shopping online",
+              "prompt": "Say you buy almost everything online, except for shoes.",
+              "answer": "I buy almost everything online these days, and the one major exception is shoes."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "seriously top-notch + hold up remarkably well",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "An older animated film",
+              "prompt": "Say a classic Studio Ghibli movie has great animation and still feels fresh.",
+              "answer": "The animation in Spirited Away is seriously top-notch, and the story still holds up remarkably well."
+            },
+            {
+              "label": "B",
+              "context": "A 1990s album",
+              "prompt": "Say a classic album has great production and does not sound dated.",
+              "answer": "The production on that album is seriously top-notch, and the songs still hold up remarkably well."
+            },
+            {
+              "label": "C",
+              "context": "A favorite novel",
+              "prompt": "Say a classic novel has sharp prose and still feels relevant.",
+              "answer": "The prose is seriously top-notch, and the social commentary still holds up remarkably well."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "one of those [plural noun] I like to unwind with",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cooking videos",
+              "prompt": "Say quiet cooking channels are what you watch to relax at night.",
+              "answer": "That quiet cooking channel is one of those channels I like to unwind with after a long day."
+            },
+            {
+              "label": "B",
+              "context": "Cozy mystery novels",
+              "prompt": "Say light detective books are what you read to decompress.",
+              "answer": "An Agatha Christie mystery is one of those books I like to unwind with before bed."
+            },
+            {
+              "label": "C",
+              "context": "Acoustic playlists",
+              "prompt": "Say mellow instrumental playlists help you relax on Sunday evenings.",
+              "answer": "My Sunday acoustic mix is one of those playlists I like to unwind with at the end of the week."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "all sorts of [noun], from [A] to [B] + kind of a blur now",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "College clubs",
+              "prompt": "Say you joined many student clubs in college, though the details are fuzzy now.",
+              "answer": "In college, I tried all sorts of clubs, from debate to photography, although the specifics are kind of a blur now."
+            },
+            {
+              "label": "B",
+              "context": "Childhood summer trips",
+              "prompt": "Say your family visited many beaches and mountain towns, though they blend together now.",
+              "answer": "Growing up, we went on all sorts of family trips, from beach towns to mountain resorts, though most of them are kind of a blur now."
+            },
+            {
+              "label": "C",
+              "context": "Part-time jobs",
+              "prompt": "Say you did many odd jobs as a student, though the exact dates are fuzzy.",
+              "answer": "Back in university, I took on all sorts of part-time gigs, from tutoring to event staffing, although the timeline is kind of a blur now."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "My sense of humors is pretty dry and occasionally little dark.",
+          "corrected": "My sense of humor is pretty dry and occasionally a little dark.",
+          "focus": "uncountable 'humor' (no -s); 'a little dark' needs 'a'"
+        },
+        {
+          "id": "e2",
+          "flawed": "It takes a lot of emotional intelligence to read the room and knowing what joke to crack.",
+          "corrected": "It takes a lot of emotional intelligence to read the room and know what joke to crack.",
+          "focus": "verb parallelism: 'to read ... and know' (not 'knowing')"
+        },
+        {
+          "id": "e3",
+          "flawed": "I genuinely admire people who can crack joke to lighten mood.",
+          "corrected": "I genuinely admire people who can crack a joke to lighten the mood.",
+          "focus": "countable 'crack a joke'; fixed collocation 'lighten the mood'"
+        },
+        {
+          "id": "e4",
+          "flawed": "My close friends are pretty much like me on that respect.",
+          "corrected": "My close friends are pretty much like me in that respect.",
+          "focus": "'in that respect' (not 'on')"
+        },
+        {
+          "id": "e5",
+          "flawed": "None of us really go out from our way to make people to laugh.",
+          "corrected": "None of us really go out of our way to make people laugh.",
+          "focus": "'go out of our way' (not 'from'); 'make + object + bare infinitive' (no 'to')"
+        },
+        {
+          "id": "e6",
+          "flawed": "I know a few people who can come up hilarious responses in the spot.",
+          "corrected": "I know a few people who can come up with hilarious responses on the spot.",
+          "focus": "three-part phrasal verb 'come up with'; idiom 'on the spot' (not 'in')"
+        },
+        {
+          "id": "e7",
+          "flawed": "A lot of mainstream comedies just fall flat to me.",
+          "corrected": "A lot of mainstream comedy just falls flat for me.",
+          "focus": "uncountable 'mainstream comedy' (singular 'falls'); 'falls flat for me' (not 'to')"
+        },
+        {
+          "id": "e8",
+          "flawed": "The writing is seriously top-notch, and the humor still holds remarkably well.",
+          "corrected": "The writing is seriously top-notch, and the humor still holds up remarkably well.",
+          "focus": "phrasal verb 'holds up' (do not drop particle 'up')"
+        },
+        {
+          "id": "e9",
+          "flawed": "It's one of those show I like to unwind.",
+          "corrected": "It's one of those shows I like to unwind with.",
+          "focus": "'one of those + plural noun (shows)'; keep trailing preposition 'with'"
+        },
+        {
+          "id": "e10",
+          "flawed": "Well, if we're talking stand-up comedy, then no, I've never been in a live show.",
+          "corrected": "Well, if we're talking about stand-up comedy, then no, I've never been to a live show.",
+          "focus": "'talking about' (intransitive talk needs 'about'); 'been to' (not 'in')"
+        },
+        {
+          "id": "e11",
+          "flawed": "Throughout school and college, I've been to all sort of student productions, from musical performances to fashion show.",
+          "corrected": "Throughout school and college, I've been to all sorts of student productions, from musical performances to fashion shows.",
+          "focus": "'all sorts of' (plural); plural 'fashion shows' parallel with 'musical performances'"
+        },
+        {
+          "id": "e12",
+          "flawed": "Some were genuinely impressed, although the specific is kind of a blur now.",
+          "corrected": "Some were genuinely impressive, although the specifics are kind of a blur now.",
+          "focus": "'impressive' (describing the shows, not 'impressed'); plural 'the specifics are'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "sense of humor",
+            "pretty dry",
+            "occasionally",
+            "a little dark"
+          ],
+          "answer": "My sense of humor is pretty dry and occasionally a little dark."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "That said",
+            "takes a lot of",
+            "emotional intelligence",
+            "read the room",
+            "what joke to crack",
+            "lighten the mood"
+          ],
+          "answer": "That said, I think it takes a lot of emotional intelligence to read the room and know what joke to crack to lighten the mood."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "genuinely admire",
+            "people who",
+            "do that"
+          ],
+          "answer": "I genuinely admire people who can do that."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "close friends",
+            "pretty much like me",
+            "in that respect"
+          ],
+          "answer": "My close friends are pretty much like me in that respect."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "None of us",
+            "go out of our way",
+            "make people laugh"
+          ],
+          "answer": "None of us really go out of our way to make people laugh."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "That said",
+            "do know",
+            "naturally witty",
+            "come up with",
+            "hilarious responses",
+            "on the spot"
+          ],
+          "answer": "That said, I do know a few people who are naturally witty and can come up with hilarious responses on the spot."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "A lot of",
+            "mainstream comedy",
+            "falls flat",
+            "for me"
+          ],
+          "answer": "A lot of mainstream comedy just falls flat for me."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "one major exception",
+            "Modern Family"
+          ],
+          "answer": "The one major exception is Modern Family."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "writing",
+            "seriously top-notch",
+            "humor",
+            "holds up",
+            "remarkably well"
+          ],
+          "answer": "The writing is seriously top-notch, and the humor still holds up remarkably well."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "one of those shows",
+            "like to",
+            "unwind with"
+          ],
+          "answer": "It's one of those shows I like to unwind with."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "Well",
+            "if we're talking about",
+            "stand-up comedy",
+            "then no"
+          ],
+          "answer": "Well, if we're talking about stand-up comedy, then no."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "Throughout school and college",
+            "been to",
+            "all sorts of",
+            "student productions",
+            "from musical performances to fashion shows"
+          ],
+          "answer": "Throughout school and college, I've been to all sorts of student productions, from musical performances to fashion shows."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "genuinely impressive",
+            "although",
+            "specifics",
+            "kind of a blur"
+          ],
+          "answer": "Some were genuinely impressive, although the specifics are kind of a blur now."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Are you good at telling jokes?",
+          "target_phrases": [
+            "sense of humor",
+            "pretty dry and occasionally a little dark",
+            "that said",
+            "emotional intelligence",
+            "read the room",
+            "crack a joke",
+            "lighten the mood",
+            "genuinely admire"
+          ],
+          "model_answer": "Definitely not. My sense of humor is pretty dry and occasionally a little dark. That said, I think it takes a lot of emotional intelligence to read the room and know what joke to crack to lighten the mood. I genuinely admire people who can do that.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do your friends like to tell jokes?",
+          "target_phrases": [
+            "pretty much like me",
+            "in that respect",
+            "go out of our way to",
+            "make people laugh",
+            "naturally witty",
+            "come up with hilarious responses",
+            "on the spot"
+          ],
+          "model_answer": "Not really, no. My close friends are pretty much like me in that respect. None of us really go out of our way to make people laugh. That said, I do know a few people who are naturally witty and can come up with hilarious responses on the spot.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you like to watch comedies?",
+          "target_phrases": [
+            "not a huge fan",
+            "mainstream comedy",
+            "falls flat for me",
+            "the one major exception",
+            "seriously top-notch",
+            "holds up remarkably well",
+            "unwind with"
+          ],
+          "model_answer": "I'm not a huge fan, actually. A lot of mainstream comedy just falls flat for me. The one major exception is Modern Family. The writing is seriously top-notch, and the humor still holds up remarkably well. It's one of those shows I like to unwind with.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Have you ever watched a live show?",
+          "target_phrases": [
+            "if we're talking about",
+            "stand-up comedy",
+            "live performances in general",
+            "throughout school and college",
+            "all sorts of student productions",
+            "genuinely impressive",
+            "kind of a blur"
+          ],
+          "model_answer": "Well, if we're talking about stand-up comedy, then no. But live performances in general? Absolutely. Throughout school and college, I've been to all sorts of student productions, from musical performances to fashion shows. Some were genuinely impressive, although the specifics are kind of a blur now.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

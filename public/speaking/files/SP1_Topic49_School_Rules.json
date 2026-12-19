@@ -1,0 +1,938 @@
+{
+  "topic_id": 49,
+  "topic": "School Rules",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 14,
+    "matching_rounds": 2,
+    "core_sentences": 8,
+    "gap_fill_items_total": 24,
+    "pass1_total_blanks": 21,
+    "pass2_total_blanks": 46,
+    "pass3_total_blanks": 69,
+    "context_transfer_prompts": 21,
+    "error_correction_items": 9,
+    "reconstruction_items": 8,
+    "speaking_questions": 2
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "arrive on time",
+          "meaning": "reach a place at the scheduled moment without being late"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "wear the uniform",
+          "meaning": "put on the required matching outfit for a school or job"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "behave in class",
+          "meaning": "act politely and follow expectations during a lesson"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "stick with [me]",
+          "meaning": "remain clearly in your memory long after it happened"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "give [us] permission",
+          "meaning": "officially allow someone to do something"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "cause trouble",
+          "meaning": "create disruption, conflict, or problems for others"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "looking back",
+          "meaning": "thinking about a past experience from a later point in time"
+        },
+        {
+          "id": "m8",
+          "round": 2,
+          "type": "structure",
+          "phrase": "encouraged to be [curious]",
+          "meaning": "actively supported in developing a helpful trait or mindset"
+        },
+        {
+          "id": "m9",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "feel like a nuisance",
+          "meaning": "be made to think you are bothering or annoying people"
+        },
+        {
+          "id": "m10",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "build discipline",
+          "meaning": "develop self-control and consistent effort over time"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "go overboard",
+          "meaning": "do something in a way that is excessive or too extreme"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "backfire",
+          "meaning": "produce the opposite effect of what was intended"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "keep up with [them]",
+          "meaning": "manage to stay on top of demands or rules at the required pace"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "structure",
+          "phrase": "I'd rather see [a reasonable set]",
+          "meaning": "used to state what kind of situation or option you prefer"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "Arrive ___ time, wear ___ uniform, behave ___ class, the usual.",
+          "cues": [],
+          "answers": [
+            "on",
+            "the",
+            "in"
+          ],
+          "full_sentence": "Arrive on time, wear the uniform, behave in class, the usual.",
+          "note": "on time | wear the uniform | behave in class"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "But the one that stuck ___ me was ___ we couldn't speak ___ the teacher gave us permission.",
+          "cues": [],
+          "answers": [
+            "with",
+            "that",
+            "unless"
+          ],
+          "full_sentence": "But the one that stuck with me was that we couldn't speak unless the teacher gave us permission.",
+          "note": "stick with someone | unless + clause"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "And I wasn't trying ___ cause trouble.",
+          "cues": [],
+          "answers": [
+            "to"
+          ],
+          "full_sentence": "And I wasn't trying to cause trouble.",
+          "note": "try to + V | cause trouble"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "Looking ___, students weren't really encouraged ___ be curious, and some teachers made you feel ___ a nuisance ___ asking too much.",
+          "cues": [],
+          "answers": [
+            "back",
+            "to",
+            "like",
+            "for"
+          ],
+          "full_sentence": "Looking back, students weren't really encouraged to be curious, and some teachers made you feel like a nuisance for asking too much.",
+          "note": "looking back | encouraged to be | feel like | for + V-ing"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Some basic ones, yes, ___ they build discipline ___ responsibility.",
+          "cues": [],
+          "answers": [
+            "because",
+            "and"
+          ],
+          "full_sentence": "Some basic ones, yes, because they build discipline and responsibility.",
+          "note": "because + clause | build discipline and responsibility"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "But schools ___ go overboard.",
+          "cues": [],
+          "answers": [
+            "shouldn't"
+          ],
+          "full_sentence": "But schools shouldn't go overboard.",
+          "note": "shouldn't + base verb | go overboard"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Too many rules backfire ___ students can't keep up ___ them all.",
+          "cues": [],
+          "answers": [
+            "when",
+            "with"
+          ],
+          "full_sentence": "Too many rules backfire when students can't keep up with them all.",
+          "note": "too many + plural | keep up with"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I'd rather see ___ reasonable set ___ builds good habits ___ schools trying ___ control every little part ___ kids' lives.",
+          "cues": [],
+          "answers": [
+            "a",
+            "that",
+            "than",
+            "to",
+            "of"
+          ],
+          "full_sentence": "I'd rather see a reasonable set that builds good habits than schools trying to control every little part of kids' lives.",
+          "note": "would rather ... than | a reasonable set that"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "___ ___ time, ___ ___ uniform, ___ ___ class, the usual.",
+          "cues": [
+            "reach/show up",
+            "prep.",
+            "put on",
+            "article",
+            "act well",
+            "prep."
+          ],
+          "answers": [
+            "Arrive",
+            "on",
+            "wear",
+            "the",
+            "behave",
+            "in"
+          ],
+          "full_sentence": "Arrive on time, wear the uniform, behave in class, the usual."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "But the one that ___ ___ me was ___ we couldn't speak ___ the teacher ___ us ___.",
+          "cues": [
+            "stayed in memory",
+            "prep.",
+            "conj.",
+            "except if",
+            "granted",
+            "approval"
+          ],
+          "answers": [
+            "stuck",
+            "with",
+            "that",
+            "unless",
+            "gave",
+            "permission"
+          ],
+          "full_sentence": "But the one that stuck with me was that we couldn't speak unless the teacher gave us permission."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "And I wasn't trying ___ ___ ___.",
+          "cues": [
+            "infinitive",
+            "spark/create",
+            "problems"
+          ],
+          "answers": [
+            "to",
+            "cause",
+            "trouble"
+          ],
+          "full_sentence": "And I wasn't trying to cause trouble."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "___ ___, students weren't really ___ ___ be ___, and some teachers made you feel ___ a ___ ___ asking too much.",
+          "cues": [
+            "reflecting",
+            "particle",
+            "urged/supported",
+            "infinitive",
+            "eager to learn",
+            "prep.",
+            "bother/pest",
+            "prep."
+          ],
+          "answers": [
+            "Looking",
+            "back",
+            "encouraged",
+            "to",
+            "curious",
+            "like",
+            "nuisance",
+            "for"
+          ],
+          "full_sentence": "Looking back, students weren't really encouraged to be curious, and some teachers made you feel like a nuisance for asking too much."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "Some ___ ones, yes, ___ they ___ ___ ___ ___.",
+          "cues": [
+            "simple/core",
+            "conj.",
+            "develop",
+            "self-control",
+            "conj.",
+            "accountability"
+          ],
+          "answers": [
+            "basic",
+            "because",
+            "build",
+            "discipline",
+            "and",
+            "responsibility"
+          ],
+          "full_sentence": "Some basic ones, yes, because they build discipline and responsibility."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "But schools ___ ___ ___.",
+          "cues": [
+            "modal",
+            "move/get",
+            "too far/excessive"
+          ],
+          "answers": [
+            "shouldn't",
+            "go",
+            "overboard"
+          ],
+          "full_sentence": "But schools shouldn't go overboard."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "Too many rules ___ ___ students can't ___ ___ ___ them all.",
+          "cues": [
+            "go wrong",
+            "conj.",
+            "stay",
+            "particle",
+            "prep."
+          ],
+          "answers": [
+            "backfire",
+            "when",
+            "keep",
+            "up",
+            "with"
+          ],
+          "full_sentence": "Too many rules backfire when students can't keep up with them all."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I'd rather see ___ ___ set ___ ___ good ___ ___ schools trying ___ ___ every little part ___ kids' lives.",
+          "cues": [
+            "article",
+            "fair/sensible",
+            "rel. pronoun",
+            "creates",
+            "routines",
+            "conj.",
+            "infinitive",
+            "micromanage",
+            "prep."
+          ],
+          "answers": [
+            "a",
+            "reasonable",
+            "that",
+            "builds",
+            "habits",
+            "than",
+            "to",
+            "control",
+            "of"
+          ],
+          "full_sentence": "I'd rather see a reasonable set that builds good habits than schools trying to control every little part of kids' lives."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___ ___ ___, ___ ___ ___, ___ ___ ___, the ___.",
+          "cues": [],
+          "answers": [
+            "Arrive",
+            "on",
+            "time",
+            "wear",
+            "the",
+            "uniform",
+            "behave",
+            "in",
+            "class",
+            "usual"
+          ],
+          "full_sentence": "Arrive on time, wear the uniform, behave in class, the usual."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "But the one that ___ ___ me was ___ we couldn't ___ ___ the ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "stuck",
+            "with",
+            "that",
+            "speak",
+            "unless",
+            "teacher",
+            "gave",
+            "us",
+            "permission"
+          ],
+          "full_sentence": "But the one that stuck with me was that we couldn't speak unless the teacher gave us permission."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "And I wasn't ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "trying",
+            "to",
+            "cause",
+            "trouble"
+          ],
+          "full_sentence": "And I wasn't trying to cause trouble."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "___ ___, students weren't really ___ ___ be ___, and some teachers ___ you ___ ___ a ___ ___ ___ too ___.",
+          "cues": [],
+          "answers": [
+            "Looking",
+            "back",
+            "encouraged",
+            "to",
+            "curious",
+            "made",
+            "feel",
+            "like",
+            "nuisance",
+            "for",
+            "asking",
+            "much"
+          ],
+          "full_sentence": "Looking back, students weren't really encouraged to be curious, and some teachers made you feel like a nuisance for asking too much."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "Some ___ ___, yes, ___ they ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "basic",
+            "ones",
+            "because",
+            "build",
+            "discipline",
+            "and",
+            "responsibility"
+          ],
+          "full_sentence": "Some basic ones, yes, because they build discipline and responsibility."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "But ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "schools",
+            "shouldn't",
+            "go",
+            "overboard"
+          ],
+          "full_sentence": "But schools shouldn't go overboard."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ ___ rules ___ ___ students ___ ___ ___ ___ ___ all.",
+          "cues": [],
+          "answers": [
+            "Too",
+            "many",
+            "backfire",
+            "when",
+            "can't",
+            "keep",
+            "up",
+            "with",
+            "them"
+          ],
+          "full_sentence": "Too many rules backfire when students can't keep up with them all."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I'd ___ see ___ ___ set ___ ___ good ___ ___ schools ___ ___ ___ every ___ ___ ___ kids' ___.",
+          "cues": [],
+          "answers": [
+            "rather",
+            "a",
+            "reasonable",
+            "that",
+            "builds",
+            "habits",
+            "than",
+            "trying",
+            "to",
+            "control",
+            "little",
+            "part",
+            "of",
+            "lives"
+          ],
+          "full_sentence": "I'd rather see a reasonable set that builds good habits than schools trying to control every little part of kids' lives."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "stuck with [me]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A piece of advice",
+              "prompt": "Say one comment from a coach has stayed in your memory for years.",
+              "answer": "One quick comment my soccer coach made after a tough loss really stuck with me."
+            },
+            {
+              "label": "B",
+              "context": "A travel experience",
+              "prompt": "Say a meal from a trip is the memory you remember most clearly.",
+              "answer": "Out of the whole trip to Oaxaca, that street market dinner is the memory that stuck with me."
+            },
+            {
+              "label": "C",
+              "context": "A book or movie",
+              "prompt": "Say the ending of a movie stayed on your mind for days.",
+              "answer": "The ending was so quiet and honest that it stuck with me for the rest of the week."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "looking back",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "First job",
+              "prompt": "Say in hindsight your first job taught you a lot about patience.",
+              "answer": "Looking back, working at that busy cafe taught me more about patience than any class did."
+            },
+            {
+              "label": "B",
+              "context": "Moving cities",
+              "prompt": "Say reflecting on the move makes you glad you took the risk.",
+              "answer": "Looking back, moving across the country on my own was easily the best leap I ever took."
+            },
+            {
+              "label": "C",
+              "context": "College choices",
+              "prompt": "Say now you realize you worried too much about small grades.",
+              "answer": "Looking back, I definitely stressed way too much about one bad midterm."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "feel like a nuisance",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Starting a new job",
+              "prompt": "Say you hated asking coworkers repeated questions on day one.",
+              "answer": "In my first week, I kept asking how the software worked and hated feeling like a nuisance."
+            },
+            {
+              "label": "B",
+              "context": "At a restaurant",
+              "prompt": "Say you did not want to bother the server about a small mistake.",
+              "answer": "My order was slightly wrong, but I didn't want to feel like a nuisance by sending it back."
+            },
+            {
+              "label": "C",
+              "context": "Borrowing a favor",
+              "prompt": "Say asking a friend for a ride twice felt awkward.",
+              "answer": "I hate asking my neighbor for a ride twice in one week because it makes me feel like a nuisance."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "go overboard",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Hosting dinner",
+              "prompt": "Say you cooked way too much food for four guests.",
+              "answer": "I always go overboard when I host dinner and end up with leftovers for five days."
+            },
+            {
+              "label": "B",
+              "context": "New Year's goals",
+              "prompt": "Say setting ten strict habits at once is too extreme.",
+              "answer": "When people set fitness goals, they often go overboard in January and burn out by February."
+            },
+            {
+              "label": "C",
+              "context": "Holiday spending",
+              "prompt": "Say you try not to spend too much on gifts.",
+              "answer": "We agreed on a small budget this year so nobody would go overboard on holiday gifts."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "backfire when",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Strict diets",
+              "prompt": "Say cutting out everything you love has the opposite effect when cravings hit.",
+              "answer": "Crash diets usually backfire when people feel too restricted and give up all at once."
+            },
+            {
+              "label": "B",
+              "context": "Micromanaging at work",
+              "prompt": "Say checking in every hour hurts morale when employees need trust.",
+              "answer": "Strict rules at the office can backfire when employees feel like nobody trusts them."
+            },
+            {
+              "label": "C",
+              "context": "All-night cramming",
+              "prompt": "Say studying all night goes wrong when you fall asleep during the test.",
+              "answer": "Pulling an all-nighter tends to backfire when you're too tired to focus on the exam."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "keep up with [them]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Work emails",
+              "prompt": "Say there are too many messages to stay on top of after vacation.",
+              "answer": "I took three days off, and now I can barely keep up with all the emails in my inbox."
+            },
+            {
+              "label": "B",
+              "context": "TV shows",
+              "prompt": "Say so many new shows come out that you cannot watch them all.",
+              "answer": "With new series dropping every week, it's impossible to keep up with everything friends recommend."
+            },
+            {
+              "label": "C",
+              "context": "Fitness class",
+              "prompt": "Say the pace of a group workout was hard to match at first.",
+              "answer": "During my first spin class, I had to slow down because I couldn't keep up with the instructor."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "I'd rather see [a reasonable set] than",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Office meetings",
+              "prompt": "Say you prefer one short meeting over five long check-ins.",
+              "answer": "I'd rather see one focused thirty-minute meeting than three scattered calls every afternoon."
+            },
+            {
+              "label": "B",
+              "context": "City parks",
+              "prompt": "Say you prefer shaded benches over another parking lot.",
+              "answer": "I'd rather see a small neighborhood park than another giant parking lot downtown."
+            },
+            {
+              "label": "C",
+              "context": "Homework policy",
+              "prompt": "Say you prefer meaningful assignments over busywork.",
+              "answer": "I'd rather see two thoughtful assignments a week than endless worksheets every night."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Students were always told to arrive at time and wear the uniform.",
+          "corrected": "Students were always told to arrive on time and wear the uniform.",
+          "focus": "preposition collocation: 'on time' (not 'at time')"
+        },
+        {
+          "id": "e2",
+          "flawed": "The rule that stuck on me was staying completely quiet in class.",
+          "corrected": "The rule that stuck with me was staying completely quiet in class.",
+          "focus": "phrasal verb preposition: 'stick with someone', not 'stick on'"
+        },
+        {
+          "id": "e3",
+          "flawed": "We couldn't speak unless the teacher didn't give us permission.",
+          "corrected": "We couldn't speak unless the teacher gave us permission.",
+          "focus": "double negative with 'unless': 'unless' already means 'if not'"
+        },
+        {
+          "id": "e4",
+          "flawed": "Students weren't really encouraged being curious during lessons.",
+          "corrected": "Students weren't really encouraged to be curious during lessons.",
+          "focus": "verb pattern: 'encourage someone to do', not 'encourage doing'"
+        },
+        {
+          "id": "e5",
+          "flawed": "Some teachers made you feel like a nuisance for ask too much.",
+          "corrected": "Some teachers made you feel like a nuisance for asking too much.",
+          "focus": "preposition + gerund: 'for asking', not bare infinitive 'for ask'"
+        },
+        {
+          "id": "e6",
+          "flawed": "Basic rules help students building discipline and responsibility.",
+          "corrected": "Basic rules help students build discipline and responsibility.",
+          "focus": "verb pattern: 'help someone (to) build', not 'help someone building'"
+        },
+        {
+          "id": "e7",
+          "flawed": "Too many rules backfire when students can't keep up them all.",
+          "corrected": "Too many rules backfire when students can't keep up with them all.",
+          "focus": "missing preposition in phrasal verb: 'keep up with'"
+        },
+        {
+          "id": "e8",
+          "flawed": "Schools shouldn't go overboard with controlling every little part of kids life.",
+          "corrected": "Schools shouldn't go overboard with controlling every little part of kids' lives.",
+          "focus": "possessive plural + noun agreement: 'kids' lives', not 'kids life'"
+        },
+        {
+          "id": "e9",
+          "flawed": "I'd rather to see a reasonable set of rules than strict control.",
+          "corrected": "I'd rather see a reasonable set of rules than strict control.",
+          "focus": "modal idiom: 'would rather' + bare infinitive ('see'), not 'to see'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "arrive on time",
+            "wear the uniform",
+            "behave in class",
+            "the usual"
+          ],
+          "answer": "Arrive on time, wear the uniform, behave in class, the usual."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "stuck with me",
+            "couldn't speak",
+            "unless",
+            "gave us permission"
+          ],
+          "answer": "But the one that stuck with me was that we couldn't speak unless the teacher gave us permission."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "wasn't trying",
+            "cause trouble"
+          ],
+          "answer": "And I wasn't trying to cause trouble."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "looking back",
+            "encouraged to be curious",
+            "feel like a nuisance",
+            "asking too much"
+          ],
+          "answer": "Looking back, students weren't really encouraged to be curious, and some teachers made you feel like a nuisance for asking too much."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "some basic ones",
+            "build discipline",
+            "responsibility"
+          ],
+          "answer": "Some basic ones, yes, because they build discipline and responsibility."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "schools shouldn't",
+            "go overboard"
+          ],
+          "answer": "But schools shouldn't go overboard."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "too many rules",
+            "backfire",
+            "keep up with them all"
+          ],
+          "answer": "Too many rules backfire when students can't keep up with them all."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "I'd rather see",
+            "a reasonable set",
+            "builds good habits",
+            "control every little part"
+          ],
+          "answer": "I'd rather see a reasonable set that builds good habits than schools trying to control every little part of kids' lives."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "What rules did your teachers tell you to follow when you were a child?",
+          "target_phrases": [
+            "arrive on time",
+            "wear the uniform",
+            "behave in class",
+            "stuck with me",
+            "give us permission",
+            "cause trouble",
+            "looking back",
+            "encouraged to be curious",
+            "feel like a nuisance"
+          ],
+          "model_answer": "Oh, loads. Arrive on time, wear the uniform, behave in class, the usual. But the one that stuck with me was that we couldn't speak unless the teacher gave us permission. And I wasn't trying to cause trouble. Looking back, students weren't really encouraged to be curious, and some teachers made you feel like a nuisance for asking too much. That did annoy me, for sure.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you think students would benefit from having more rules?",
+          "target_phrases": [
+            "build discipline",
+            "go overboard",
+            "backfire",
+            "keep up with them all",
+            "I'd rather see a reasonable set"
+          ],
+          "model_answer": "Some basic ones, yes, because they build discipline and responsibility. But schools shouldn't go overboard. Too many rules backfire when students can't keep up with them all. I'd rather see a reasonable set that builds good habits than schools trying to control every little part of kids' lives.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

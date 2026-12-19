@@ -1,0 +1,2292 @@
+{
+  "card_id": "sp2_card46_someone_gave_you_university_support",
+  "card_number": 46,
+  "part": "Speaking Part 2",
+  "category": "Events & Experiences",
+  "prompt": "A time when someone gave you something you really wanted",
+  "subject": "Four-year university tuition financial support",
+  "cue_points": [
+    "What you were given and when it happened",
+    "Who gave it to you and why you wanted it",
+    "What happened after you received it",
+    "And explain how you feel about it looking back"
+  ],
+  "source_question_bank_id": "C230",
+  "word_count": 297,
+  "stats": {
+    "parts_count": 5,
+    "matching_phrases": 26,
+    "core_sentences": 18,
+    "gap_fill_items_total": 54,
+    "pass1_total_blanks": 62,
+    "pass2_total_blanks": 107,
+    "pass3_total_blanks": 213,
+    "reconstruction_items": 18,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Background and Context",
+      "summary": "Introduce the university financial support you received and place the story at the end of high school.",
+      "sentence_ids": [
+        "s1",
+        "s2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m1_1",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "meaningful",
+              "meaning": "deeply important, valuable, and personally significant"
+            },
+            {
+              "id": "m1_2",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "financial support",
+              "meaning": "money provided to help cover living or study costs"
+            },
+            {
+              "id": "m1_3",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "figure out",
+              "meaning": "work out or decide an answer or plan"
+            },
+            {
+              "id": "m1_4",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "next step",
+              "meaning": "the following stage in someone's education or life"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s1_p1",
+              "sentence_id": "s1",
+              "prompt": "One ___ the most meaningful things I've ever ___ given was financial support ___ made it possible ___ me ___ attend university.",
+              "cues": [],
+              "answers": [
+                "of",
+                "been",
+                "that",
+                "for",
+                "to"
+              ],
+              "full_sentence": "One of the most meaningful things I've ever been given was financial support that made it possible for me to attend university."
+            },
+            {
+              "id": "s2_p1",
+              "sentence_id": "s2",
+              "prompt": "It happened back ___ twelfth grade ___ I was trying ___ figure ___ my next step.",
+              "cues": [],
+              "answers": [
+                "in",
+                "while",
+                "to",
+                "out"
+              ],
+              "full_sentence": "It happened back in twelfth grade while I was trying to figure out my next step."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s1_p2",
+              "sentence_id": "s1",
+              "prompt": "One of the most ___ things I've ___ been ___ was ___ support that made it ___ for me to ___ university.",
+              "cues": [
+                "adj: significant",
+                "adv: at any time",
+                "verb: handed/offered",
+                "adj: money-related",
+                "adj: achievable",
+                "verb: enroll/go to"
+              ],
+              "answers": [
+                "meaningful",
+                "ever",
+                "given",
+                "financial",
+                "possible",
+                "attend"
+              ],
+              "full_sentence": "One of the most meaningful things I've ever been given was financial support that made it possible for me to attend university."
+            },
+            {
+              "id": "s2_p2",
+              "sentence_id": "s2",
+              "prompt": "It ___ ___ in ___ ___ while I was ___ to ___ ___ my next step.",
+              "cues": [
+                "verb: took place",
+                "adv: earlier in time",
+                "adj: final HS year",
+                "noun: school level",
+                "v-ing: attempting",
+                "verb: work out",
+                "adv: clear/solved"
+              ],
+              "answers": [
+                "happened",
+                "back",
+                "twelfth",
+                "grade",
+                "trying",
+                "figure",
+                "out"
+              ],
+              "full_sentence": "It happened back in twelfth grade while I was trying to figure out my next step."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s1_p3",
+              "sentence_id": "s1",
+              "prompt": "One of the ___ ___ ___ ___ ___ ___ ___ was ___ ___ that ___ it ___ ___ me ___ ___ university.",
+              "cues": [],
+              "answers": [
+                "most",
+                "meaningful",
+                "things",
+                "I've",
+                "ever",
+                "been",
+                "given",
+                "financial",
+                "support",
+                "made",
+                "possible",
+                "for",
+                "to",
+                "attend"
+              ],
+              "full_sentence": "One of the most meaningful things I've ever been given was financial support that made it possible for me to attend university."
+            },
+            {
+              "id": "s2_p3",
+              "sentence_id": "s2",
+              "prompt": "It ___ ___ ___ ___ ___ ___ I was ___ ___ ___ ___ my ___ ___.",
+              "cues": [],
+              "answers": [
+                "happened",
+                "back",
+                "in",
+                "twelfth",
+                "grade",
+                "while",
+                "trying",
+                "to",
+                "figure",
+                "out",
+                "next",
+                "step"
+              ],
+              "full_sentence": "It happened back in twelfth grade while I was trying to figure out my next step."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s1_rc",
+              "sentence_id": "s1",
+              "cues": [
+                "most meaningful things I've ever been given",
+                "financial support",
+                "made it possible for me to attend university"
+              ],
+              "answer": "One of the most meaningful things I've ever been given was financial support that made it possible for me to attend university."
+            },
+            {
+              "id": "s2_rc",
+              "sentence_id": "s2",
+              "cues": [
+                "back in twelfth grade",
+                "while I was trying to",
+                "figure out my next step"
+              ],
+              "answer": "It happened back in twelfth grade while I was trying to figure out my next step."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "The Opportunity and What It Meant",
+      "summary": "Describe your family's budget limit, the unexpected four-year offer, and why it opened a realistic future.",
+      "sentence_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m2_1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "aim for",
+              "meaning": "set a goal to reach or be accepted into something"
+            },
+            {
+              "id": "m2_2",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "the catch",
+              "meaning": "the hidden drawback or obstacle in a situation"
+            },
+            {
+              "id": "m2_3",
+              "round": 1,
+              "type": "verb",
+              "phrase": "afford",
+              "meaning": "have enough money to pay for something comfortably"
+            },
+            {
+              "id": "m2_4",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "out of nowhere",
+              "meaning": "suddenly and completely unexpectedly"
+            },
+            {
+              "id": "m2_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "give up on",
+              "meaning": "stop pursuing or abandon hope for something"
+            },
+            {
+              "id": "m2_6",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "mean the world to someone",
+              "meaning": "be extraordinarily important and deeply appreciated"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s3_p1",
+              "sentence_id": "s3",
+              "prompt": "I wasn't the absolute top student ___ my school, ___ I was definitely ___ the stronger ones, and I really wanted ___ apply to the same universities my friends were aiming ___.",
+              "cues": [],
+              "answers": [
+                "in",
+                "though",
+                "among",
+                "to",
+                "for"
+              ],
+              "full_sentence": "I wasn't the absolute top student in my school, though I was definitely among the stronger ones, and I really wanted to apply to the same universities my friends were aiming for."
+            },
+            {
+              "id": "s4_p1",
+              "sentence_id": "s4",
+              "prompt": "The catch ___ ___ my family simply ___ afford the tuition comfortably.",
+              "cues": [],
+              "answers": [
+                "was",
+                "that",
+                "couldn't"
+              ],
+              "full_sentence": "The catch was that my family simply couldn't afford the tuition comfortably."
+            },
+            {
+              "id": "s5_p1",
+              "sentence_id": "s5",
+              "prompt": "Then, ___ ___ nowhere, a private organization offered ___ cover my tuition ___ all four years.",
+              "cues": [],
+              "answers": [
+                "out",
+                "of",
+                "to",
+                "for"
+              ],
+              "full_sentence": "Then, out of nowhere, a private organization offered to cover my tuition for all four years."
+            },
+            {
+              "id": "s6_p1",
+              "sentence_id": "s6",
+              "prompt": "It ___ just ___ ___ money.",
+              "cues": [],
+              "answers": [
+                "wasn't",
+                "about",
+                "the"
+              ],
+              "full_sentence": "It wasn't just about the money."
+            },
+            {
+              "id": "s7_p1",
+              "sentence_id": "s7",
+              "prompt": "Suddenly, I didn't have ___ give ___ ___ university purely ___ financial reasons.",
+              "cues": [],
+              "answers": [
+                "to",
+                "up",
+                "on",
+                "for"
+              ],
+              "full_sentence": "Suddenly, I didn't have to give up on university purely for financial reasons."
+            },
+            {
+              "id": "s8_p1",
+              "sentence_id": "s8",
+              "prompt": "I actually ___ ___ realistic path forward, and that meant the world ___ me.",
+              "cues": [],
+              "answers": [
+                "had",
+                "a",
+                "to"
+              ],
+              "full_sentence": "I actually had a realistic path forward, and that meant the world to me."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s3_p2",
+              "sentence_id": "s3",
+              "prompt": "I wasn't the ___ top student in my school, though I was ___ ___ the ___ ones, and I really wanted to ___ to the same universities my friends were ___ for.",
+              "cues": [
+                "adj: complete/total",
+                "adv: certainly",
+                "prep: included in",
+                "adj: comparative capable",
+                "verb: submit entry",
+                "v-ing: targeting"
+              ],
+              "answers": [
+                "absolute",
+                "definitely",
+                "among",
+                "stronger",
+                "apply",
+                "aiming"
+              ],
+              "full_sentence": "I wasn't the absolute top student in my school, though I was definitely among the stronger ones, and I really wanted to apply to the same universities my friends were aiming for."
+            },
+            {
+              "id": "s4_p2",
+              "sentence_id": "s4",
+              "prompt": "The ___ was that my family ___ couldn't ___ the ___ ___.",
+              "cues": [
+                "noun: hidden problem",
+                "adv: plainly/just",
+                "verb: pay without strain",
+                "noun: school fees",
+                "adv: with ease"
+              ],
+              "answers": [
+                "catch",
+                "simply",
+                "afford",
+                "tuition",
+                "comfortably"
+              ],
+              "full_sentence": "The catch was that my family simply couldn't afford the tuition comfortably."
+            },
+            {
+              "id": "s5_p2",
+              "sentence_id": "s5",
+              "prompt": "Then, ___ of ___, a ___ organization ___ to ___ my tuition for all four ___.",
+              "cues": [
+                "adv: away from",
+                "noun: unknown place",
+                "adj: non-government",
+                "verb: proposed freely",
+                "verb: pay for",
+                "noun: plural duration"
+              ],
+              "answers": [
+                "out",
+                "nowhere",
+                "private",
+                "offered",
+                "cover",
+                "years"
+              ],
+              "full_sentence": "Then, out of nowhere, a private organization offered to cover my tuition for all four years."
+            },
+            {
+              "id": "s6_p2",
+              "sentence_id": "s6",
+              "prompt": "It ___ ___ ___ the ___.",
+              "cues": [
+                "verb: past negative",
+                "adv: merely/only",
+                "prep: concerning",
+                "noun: cash/funds"
+              ],
+              "answers": [
+                "wasn't",
+                "just",
+                "about",
+                "money"
+              ],
+              "full_sentence": "It wasn't just about the money."
+            },
+            {
+              "id": "s7_p2",
+              "sentence_id": "s7",
+              "prompt": "___, I didn't have to ___ ___ on university ___ for ___ ___.",
+              "cues": [
+                "adv: all at once",
+                "verb: abandon",
+                "adv: completely stop",
+                "adv: solely/only",
+                "adj: money-based",
+                "noun: causes"
+              ],
+              "answers": [
+                "Suddenly",
+                "give",
+                "up",
+                "purely",
+                "financial",
+                "reasons"
+              ],
+              "full_sentence": "Suddenly, I didn't have to give up on university purely for financial reasons."
+            },
+            {
+              "id": "s8_p2",
+              "sentence_id": "s8",
+              "prompt": "I ___ had a ___ ___ ___, and that ___ the ___ to me.",
+              "cues": [
+                "adv: truly/in fact",
+                "adj: practical/achievable",
+                "noun: way ahead",
+                "adv: onward",
+                "verb: mattered deeply",
+                "noun: earth/everything"
+              ],
+              "answers": [
+                "actually",
+                "realistic",
+                "path",
+                "forward",
+                "meant",
+                "world"
+              ],
+              "full_sentence": "I actually had a realistic path forward, and that meant the world to me."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s3_p3",
+              "sentence_id": "s3",
+              "prompt": "I wasn't the ___ ___ ___ in my school, ___ I was ___ ___ the ___ ___, and I really ___ ___ ___ to the ___ universities my ___ were ___ ___.",
+              "cues": [],
+              "answers": [
+                "absolute",
+                "top",
+                "student",
+                "though",
+                "definitely",
+                "among",
+                "stronger",
+                "ones",
+                "wanted",
+                "to",
+                "apply",
+                "same",
+                "friends",
+                "aiming",
+                "for"
+              ],
+              "full_sentence": "I wasn't the absolute top student in my school, though I was definitely among the stronger ones, and I really wanted to apply to the same universities my friends were aiming for."
+            },
+            {
+              "id": "s4_p3",
+              "sentence_id": "s4",
+              "prompt": "The ___ ___ ___ my ___ ___ ___ ___ the ___ ___.",
+              "cues": [],
+              "answers": [
+                "catch",
+                "was",
+                "that",
+                "family",
+                "simply",
+                "couldn't",
+                "afford",
+                "tuition",
+                "comfortably"
+              ],
+              "full_sentence": "The catch was that my family simply couldn't afford the tuition comfortably."
+            },
+            {
+              "id": "s5_p3",
+              "sentence_id": "s5",
+              "prompt": "___, ___ ___ ___, a ___ ___ ___ ___ ___ my ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Then",
+                "out",
+                "of",
+                "nowhere",
+                "private",
+                "organization",
+                "offered",
+                "to",
+                "cover",
+                "tuition",
+                "for",
+                "all",
+                "four",
+                "years"
+              ],
+              "full_sentence": "Then, out of nowhere, a private organization offered to cover my tuition for all four years."
+            },
+            {
+              "id": "s6_p3",
+              "sentence_id": "s6",
+              "prompt": "It ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "wasn't",
+                "just",
+                "about",
+                "the",
+                "money"
+              ],
+              "full_sentence": "It wasn't just about the money."
+            },
+            {
+              "id": "s7_p3",
+              "sentence_id": "s7",
+              "prompt": "___, I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Suddenly",
+                "didn't",
+                "have",
+                "to",
+                "give",
+                "up",
+                "on",
+                "university",
+                "purely",
+                "for",
+                "financial",
+                "reasons"
+              ],
+              "full_sentence": "Suddenly, I didn't have to give up on university purely for financial reasons."
+            },
+            {
+              "id": "s8_p3",
+              "sentence_id": "s8",
+              "prompt": "I ___ ___ a ___ ___ ___, ___ that ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "actually",
+                "had",
+                "realistic",
+                "path",
+                "forward",
+                "and",
+                "meant",
+                "the",
+                "world",
+                "to",
+                "me"
+              ],
+              "full_sentence": "I actually had a realistic path forward, and that meant the world to me."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s3_rc",
+              "sentence_id": "s3",
+              "cues": [
+                "wasn't the absolute top student",
+                "among the stronger ones",
+                "same universities my friends were aiming for"
+              ],
+              "answer": "I wasn't the absolute top student in my school, though I was definitely among the stronger ones, and I really wanted to apply to the same universities my friends were aiming for."
+            },
+            {
+              "id": "s4_rc",
+              "sentence_id": "s4",
+              "cues": [
+                "The catch was that",
+                "my family simply couldn't",
+                "afford the tuition comfortably"
+              ],
+              "answer": "The catch was that my family simply couldn't afford the tuition comfortably."
+            },
+            {
+              "id": "s5_rc",
+              "sentence_id": "s5",
+              "cues": [
+                "out of nowhere",
+                "a private organization offered",
+                "to cover my tuition for all four years"
+              ],
+              "answer": "Then, out of nowhere, a private organization offered to cover my tuition for all four years."
+            },
+            {
+              "id": "s6_rc",
+              "sentence_id": "s6",
+              "cues": [
+                "It wasn't just",
+                "about the money"
+              ],
+              "answer": "It wasn't just about the money."
+            },
+            {
+              "id": "s7_rc",
+              "sentence_id": "s7",
+              "cues": [
+                "Suddenly, I didn't have to",
+                "give up on university",
+                "purely for financial reasons"
+              ],
+              "answer": "Suddenly, I didn't have to give up on university purely for financial reasons."
+            },
+            {
+              "id": "s8_rc",
+              "sentence_id": "s8",
+              "cues": [
+                "realistic path forward",
+                "meant the world to me"
+              ],
+              "answer": "I actually had a realistic path forward, and that meant the world to me."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "The Unexpected Setback",
+      "summary": "Reveal the sudden loss of funding during second semester and the shock of thinking you might have to leave university.",
+      "sentence_ids": [
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m3_1",
+              "round": 1,
+              "type": "noun",
+              "phrase": "twist",
+              "meaning": "an unexpected and dramatic turn in a story"
+            },
+            {
+              "id": "m3_2",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "run into",
+              "meaning": "suddenly encounter a difficulty or problem"
+            },
+            {
+              "id": "m3_3",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "hit hard",
+              "meaning": "affect someone with strong emotional shock"
+            },
+            {
+              "id": "m3_4",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "build around",
+              "meaning": "design a whole plan depending on one core piece"
+            },
+            {
+              "id": "m3_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "drop out",
+              "meaning": "leave school or university before finishing a degree"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s9_p1",
+              "sentence_id": "s9",
+              "prompt": "But there ___ ___ twist.",
+              "cues": [],
+              "answers": [
+                "was",
+                "a"
+              ],
+              "full_sentence": "But there was a twist."
+            },
+            {
+              "id": "s10_p1",
+              "sentence_id": "s10",
+              "prompt": "Sadly, the organization ran ___ financial trouble ___ my second semester ___ couldn't keep funding me.",
+              "cues": [],
+              "answers": [
+                "into",
+                "during",
+                "and"
+              ],
+              "full_sentence": "Sadly, the organization ran into financial trouble during my second semester and couldn't keep funding me."
+            },
+            {
+              "id": "s11_p1",
+              "sentence_id": "s11",
+              "prompt": "That hit really hard ___ I'd built my entire plan ___ that support, and ___ a while I genuinely thought I'd have to drop ___.",
+              "cues": [],
+              "answers": [
+                "because",
+                "around",
+                "for",
+                "out"
+              ],
+              "full_sentence": "That hit really hard because I'd built my entire plan around that support, and for a while I genuinely thought I'd have to drop out."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s9_p2",
+              "sentence_id": "s9",
+              "prompt": "But ___ ___ a ___.",
+              "cues": [
+                "pron: existential opener",
+                "verb: existed",
+                "noun: sudden turn"
+              ],
+              "answers": [
+                "there",
+                "was",
+                "twist"
+              ],
+              "full_sentence": "But there was a twist."
+            },
+            {
+              "id": "s10_p2",
+              "sentence_id": "s10",
+              "prompt": "___, the organization ___ ___ financial ___ during my second ___ and couldn't ___ ___ me.",
+              "cues": [
+                "adv: unfortunately",
+                "verb: encountered",
+                "prep: colliding with",
+                "noun: difficulty",
+                "noun: academic term",
+                "verb: continue",
+                "v-ing: financing"
+              ],
+              "answers": [
+                "Sadly",
+                "ran",
+                "into",
+                "trouble",
+                "semester",
+                "keep",
+                "funding"
+              ],
+              "full_sentence": "Sadly, the organization ran into financial trouble during my second semester and couldn't keep funding me."
+            },
+            {
+              "id": "s11_p2",
+              "sentence_id": "s11",
+              "prompt": "That ___ really ___ because I'd ___ my ___ plan ___ that support, and for a while I ___ thought I'd have to ___ ___.",
+              "cues": [
+                "verb: struck emotionally",
+                "adv: severely",
+                "verb: constructed",
+                "adj: whole",
+                "prep: centered on",
+                "adv: truly/really",
+                "verb: quit school",
+                "adv: leaving completely"
+              ],
+              "answers": [
+                "hit",
+                "hard",
+                "built",
+                "entire",
+                "around",
+                "genuinely",
+                "drop",
+                "out"
+              ],
+              "full_sentence": "That hit really hard because I'd built my entire plan around that support, and for a while I genuinely thought I'd have to drop out."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s9_p3",
+              "sentence_id": "s9",
+              "prompt": "___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "But",
+                "there",
+                "was",
+                "a",
+                "twist"
+              ],
+              "full_sentence": "But there was a twist."
+            },
+            {
+              "id": "s10_p3",
+              "sentence_id": "s10",
+              "prompt": "___, the ___ ___ ___ ___ ___ ___ my ___ ___ and ___ ___ ___ me.",
+              "cues": [],
+              "answers": [
+                "Sadly",
+                "organization",
+                "ran",
+                "into",
+                "financial",
+                "trouble",
+                "during",
+                "second",
+                "semester",
+                "couldn't",
+                "keep",
+                "funding"
+              ],
+              "full_sentence": "Sadly, the organization ran into financial trouble during my second semester and couldn't keep funding me."
+            },
+            {
+              "id": "s11_p3",
+              "sentence_id": "s11",
+              "prompt": "That ___ ___ ___ ___ ___ ___ my ___ ___ ___ that ___, and for a while I ___ ___ I'd have to ___ ___.",
+              "cues": [],
+              "answers": [
+                "hit",
+                "really",
+                "hard",
+                "because",
+                "I'd",
+                "built",
+                "entire",
+                "plan",
+                "around",
+                "support",
+                "genuinely",
+                "thought",
+                "drop",
+                "out"
+              ],
+              "full_sentence": "That hit really hard because I'd built my entire plan around that support, and for a while I genuinely thought I'd have to drop out."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s9_rc",
+              "sentence_id": "s9",
+              "cues": [
+                "But there was",
+                "a twist"
+              ],
+              "answer": "But there was a twist."
+            },
+            {
+              "id": "s10_rc",
+              "sentence_id": "s10",
+              "cues": [
+                "ran into financial trouble",
+                "during my second semester",
+                "couldn't keep funding me"
+              ],
+              "answer": "Sadly, the organization ran into financial trouble during my second semester and couldn't keep funding me."
+            },
+            {
+              "id": "s11_rc",
+              "sentence_id": "s11",
+              "cues": [
+                "hit really hard",
+                "built my entire plan around that support",
+                "genuinely thought I'd have to drop out"
+              ],
+              "answer": "That hit really hard because I'd built my entire plan around that support, and for a while I genuinely thought I'd have to drop out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Working Through It and Burning Out",
+      "summary": "Show how you tried to self-fund with an exhausting work schedule and had to pause to recover from burnout.",
+      "sentence_ids": [
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m4_1",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "cover expenses",
+              "meaning": "earn enough money to pay for daily costs"
+            },
+            {
+              "id": "m4_2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "a bit of a stretch",
+              "meaning": "an exaggeration that is not really accurate"
+            },
+            {
+              "id": "m4_3",
+              "round": 2,
+              "type": "phrase",
+              "phrase": "on top of",
+              "meaning": "in addition to other heavy demands"
+            },
+            {
+              "id": "m4_4",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "burn out",
+              "meaning": "become completely exhausted from overworking"
+            },
+            {
+              "id": "m4_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "step away",
+              "meaning": "temporarily leave a job or situation to rest"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s12_p1",
+              "sentence_id": "s12",
+              "prompt": "Instead, I took a part-time job ___ cover my expenses, ___ calling it \"part-time\" is a bit ___ a stretch.",
+              "cues": [],
+              "answers": [
+                "to",
+                "though",
+                "of"
+              ],
+              "full_sentence": "Instead, I took a part-time job to cover my expenses, though calling it \"part-time\" is a bit of a stretch."
+            },
+            {
+              "id": "s13_p1",
+              "sentence_id": "s13",
+              "prompt": "I was working six ___ seven hours ___ day, seven days a week, ___ top ___ classes.",
+              "cues": [],
+              "answers": [
+                "or",
+                "a",
+                "on",
+                "of"
+              ],
+              "full_sentence": "I was working six or seven hours a day, seven days a week, on top of classes."
+            },
+            {
+              "id": "s14_p1",
+              "sentence_id": "s14",
+              "prompt": "Eventually I burned ___ completely and had to step away ___ work just ___ recover.",
+              "cues": [],
+              "answers": [
+                "out",
+                "from",
+                "to"
+              ],
+              "full_sentence": "Eventually I burned out completely and had to step away from work just to recover."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s12_p2",
+              "sentence_id": "s12",
+              "prompt": "___, I ___ a part-time job to ___ my ___, though ___ it \"part-time\" is a bit of a ___.",
+              "cues": [
+                "adv: as alternative",
+                "verb: accepted job",
+                "verb: pay for",
+                "noun: costs/bills",
+                "v-ing: labeling",
+                "noun: exaggeration"
+              ],
+              "answers": [
+                "Instead",
+                "took",
+                "cover",
+                "expenses",
+                "calling",
+                "stretch"
+              ],
+              "full_sentence": "Instead, I took a part-time job to cover my expenses, though calling it \"part-time\" is a bit of a stretch."
+            },
+            {
+              "id": "s13_p2",
+              "sentence_id": "s13",
+              "prompt": "I was ___ ___ or seven ___ a day, ___ days a week, on ___ of ___.",
+              "cues": [
+                "v-ing: doing shifts",
+                "num: before seven",
+                "noun: time units",
+                "num: full week",
+                "noun: added layer",
+                "noun: courses"
+              ],
+              "answers": [
+                "working",
+                "six",
+                "hours",
+                "seven",
+                "top",
+                "classes"
+              ],
+              "full_sentence": "I was working six or seven hours a day, seven days a week, on top of classes."
+            },
+            {
+              "id": "s14_p2",
+              "sentence_id": "s14",
+              "prompt": "___ I ___ out ___ and had to ___ ___ from work just to ___.",
+              "cues": [
+                "adv: in the end",
+                "verb: wore down",
+                "adv: totally",
+                "verb: move/leave",
+                "adv: at distance",
+                "verb: regain health"
+              ],
+              "answers": [
+                "Eventually",
+                "burned",
+                "completely",
+                "step",
+                "away",
+                "recover"
+              ],
+              "full_sentence": "Eventually I burned out completely and had to step away from work just to recover."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s12_p3",
+              "sentence_id": "s12",
+              "prompt": "___, I ___ a ___ ___ ___ ___ my ___, ___ ___ it \"part-time\" is a ___ ___ a ___.",
+              "cues": [],
+              "answers": [
+                "Instead",
+                "took",
+                "part-time",
+                "job",
+                "to",
+                "cover",
+                "expenses",
+                "though",
+                "calling",
+                "bit",
+                "of",
+                "stretch"
+              ],
+              "full_sentence": "Instead, I took a part-time job to cover my expenses, though calling it \"part-time\" is a bit of a stretch."
+            },
+            {
+              "id": "s13_p3",
+              "sentence_id": "s13",
+              "prompt": "I ___ ___ ___ ___ ___ ___ a ___, ___ ___ a ___, ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "was",
+                "working",
+                "six",
+                "or",
+                "seven",
+                "hours",
+                "day",
+                "seven",
+                "days",
+                "week",
+                "on",
+                "top",
+                "of",
+                "classes"
+              ],
+              "full_sentence": "I was working six or seven hours a day, seven days a week, on top of classes."
+            },
+            {
+              "id": "s14_p3",
+              "sentence_id": "s14",
+              "prompt": "___ I ___ ___ ___ and ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Eventually",
+                "burned",
+                "out",
+                "completely",
+                "had",
+                "to",
+                "step",
+                "away",
+                "from",
+                "work",
+                "just",
+                "to",
+                "recover"
+              ],
+              "full_sentence": "Eventually I burned out completely and had to step away from work just to recover."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s12_rc",
+              "sentence_id": "s12",
+              "cues": [
+                "took a part-time job to cover my expenses",
+                "calling it \"part-time\"",
+                "is a bit of a stretch"
+              ],
+              "answer": "Instead, I took a part-time job to cover my expenses, though calling it \"part-time\" is a bit of a stretch."
+            },
+            {
+              "id": "s13_rc",
+              "sentence_id": "s13",
+              "cues": [
+                "working six or seven hours a day",
+                "seven days a week",
+                "on top of classes"
+              ],
+              "answer": "I was working six or seven hours a day, seven days a week, on top of classes."
+            },
+            {
+              "id": "s14_rc",
+              "sentence_id": "s14",
+              "cues": [
+                "burned out completely",
+                "step away from work",
+                "just to recover"
+              ],
+              "answer": "Eventually I burned out completely and had to step away from work just to recover."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "part_id": "part_5",
+      "title": "Hindsight and Lessons Learned",
+      "summary": "Reflect honestly on the scholarship choice, the harder path that followed, and the more deliberate way you decide now.",
+      "sentence_ids": [
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 5 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m5_1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "look back",
+              "meaning": "reflect on past events from the present"
+            },
+            {
+              "id": "m5_2",
+              "round": 1,
+              "type": "verb",
+              "phrase": "weigh",
+              "meaning": "carefully compare pros, cons, and options"
+            },
+            {
+              "id": "m5_3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "in a vacuum",
+              "meaning": "in isolation without considering real-world context"
+            },
+            {
+              "id": "m5_4",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "end up",
+              "meaning": "finally arrive in an unexpected place or situation"
+            },
+            {
+              "id": "m5_5",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "be easy on",
+              "meaning": "treat someone gently without harsh difficulty"
+            },
+            {
+              "id": "m5_6",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "put thought into",
+              "meaning": "spend deliberate mental effort considering something"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 5 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s15_p1",
+              "sentence_id": "s15",
+              "prompt": "Looking ___, maybe I would've weighed cheaper universities ___ carefully.",
+              "cues": [],
+              "answers": [
+                "back",
+                "more"
+              ],
+              "full_sentence": "Looking back, maybe I would've weighed cheaper universities more carefully."
+            },
+            {
+              "id": "s16_p1",
+              "sentence_id": "s16",
+              "prompt": "Accepting that scholarship and going ___ this university ___ finance was definitely a decision made ___ a vacuum.",
+              "cues": [],
+              "answers": [
+                "to",
+                "for",
+                "in"
+              ],
+              "full_sentence": "Accepting that scholarship and going to this university for finance was definitely a decision made in a vacuum."
+            },
+            {
+              "id": "s17_p1",
+              "sentence_id": "s17",
+              "prompt": "I ended ___ walking a totally different path, and the past few years have not been easy ___ me ___ all.",
+              "cues": [],
+              "answers": [
+                "up",
+                "on",
+                "at"
+              ],
+              "full_sentence": "I ended up walking a totally different path, and the past few years have not been easy on me at all."
+            },
+            {
+              "id": "s18_p1",
+              "sentence_id": "s18",
+              "prompt": "Now ___ I've grown ___ a lot, I put much more thought ___ weighing my options ___ making decisions.",
+              "cues": [],
+              "answers": [
+                "that",
+                "up",
+                "into",
+                "and"
+              ],
+              "full_sentence": "Now that I've grown up a lot, I put much more thought into weighing my options and making decisions."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 5 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s15_p2",
+              "sentence_id": "s15",
+              "prompt": "___ ___, maybe I ___ ___ ___ universities more ___.",
+              "cues": [
+                "v-ing: glancing",
+                "adv: toward past",
+                "verb: conditional past",
+                "verb: evaluated",
+                "adj: lower-cost",
+                "adv: with caution"
+              ],
+              "answers": [
+                "Looking",
+                "back",
+                "would've",
+                "weighed",
+                "cheaper",
+                "carefully"
+              ],
+              "full_sentence": "Looking back, maybe I would've weighed cheaper universities more carefully."
+            },
+            {
+              "id": "s16_p2",
+              "sentence_id": "s16",
+              "prompt": "___ that ___ and going to this university for ___ was ___ a decision made in a ___.",
+              "cues": [
+                "v-ing: saying yes",
+                "noun: tuition grant",
+                "noun: money major",
+                "adv: without doubt",
+                "noun: isolated bubble"
+              ],
+              "answers": [
+                "Accepting",
+                "scholarship",
+                "finance",
+                "definitely",
+                "vacuum"
+              ],
+              "full_sentence": "Accepting that scholarship and going to this university for finance was definitely a decision made in a vacuum."
+            },
+            {
+              "id": "s17_p2",
+              "sentence_id": "s17",
+              "prompt": "I ___ ___ ___ a ___ ___ path, and the past few years have not been ___ on me at ___.",
+              "cues": [
+                "verb: finished",
+                "adv: final state",
+                "v-ing: going down",
+                "adv: completely",
+                "adj: unlike before",
+                "adj: gentle/kind",
+                "pron: paired with at"
+              ],
+              "answers": [
+                "ended",
+                "up",
+                "walking",
+                "totally",
+                "different",
+                "easy",
+                "all"
+              ],
+              "full_sentence": "I ended up walking a totally different path, and the past few years have not been easy on me at all."
+            },
+            {
+              "id": "s18_p2",
+              "sentence_id": "s18",
+              "prompt": "Now that I've ___ ___ a lot, I ___ much more ___ into ___ my ___ and making ___.",
+              "cues": [
+                "verb: matured",
+                "adv: into adult",
+                "verb: invest/place",
+                "noun: careful reflection",
+                "v-ing: comparing",
+                "noun: choices",
+                "noun: final calls"
+              ],
+              "answers": [
+                "grown",
+                "up",
+                "put",
+                "thought",
+                "weighing",
+                "options",
+                "decisions"
+              ],
+              "full_sentence": "Now that I've grown up a lot, I put much more thought into weighing my options and making decisions."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 5 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s15_p3",
+              "sentence_id": "s15",
+              "prompt": "___ ___, ___ I ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Looking",
+                "back",
+                "maybe",
+                "would've",
+                "weighed",
+                "cheaper",
+                "universities",
+                "more",
+                "carefully"
+              ],
+              "full_sentence": "Looking back, maybe I would've weighed cheaper universities more carefully."
+            },
+            {
+              "id": "s16_p3",
+              "sentence_id": "s16",
+              "prompt": "___ that ___ and ___ ___ this ___ ___ ___ was ___ a ___ ___ ___ a ___.",
+              "cues": [],
+              "answers": [
+                "Accepting",
+                "scholarship",
+                "going",
+                "to",
+                "university",
+                "for",
+                "finance",
+                "definitely",
+                "decision",
+                "made",
+                "in",
+                "vacuum"
+              ],
+              "full_sentence": "Accepting that scholarship and going to this university for finance was definitely a decision made in a vacuum."
+            },
+            {
+              "id": "s17_p3",
+              "sentence_id": "s17",
+              "prompt": "I ___ ___ ___ a ___ ___ ___, and the ___ ___ ___ have ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "ended",
+                "up",
+                "walking",
+                "totally",
+                "different",
+                "path",
+                "past",
+                "few",
+                "years",
+                "not",
+                "been",
+                "easy",
+                "on",
+                "me",
+                "at",
+                "all"
+              ],
+              "full_sentence": "I ended up walking a totally different path, and the past few years have not been easy on me at all."
+            },
+            {
+              "id": "s18_p3",
+              "sentence_id": "s18",
+              "prompt": "___ ___ ___ ___ ___ a lot, I ___ ___ ___ ___ ___ ___ my ___ and ___ ___.",
+              "cues": [],
+              "answers": [
+                "Now",
+                "that",
+                "I've",
+                "grown",
+                "up",
+                "put",
+                "much",
+                "more",
+                "thought",
+                "into",
+                "weighing",
+                "options",
+                "making",
+                "decisions"
+              ],
+              "full_sentence": "Now that I've grown up a lot, I put much more thought into weighing my options and making decisions."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 5 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s15_rc",
+              "sentence_id": "s15",
+              "cues": [
+                "Looking back",
+                "maybe I would've weighed",
+                "cheaper universities more carefully"
+              ],
+              "answer": "Looking back, maybe I would've weighed cheaper universities more carefully."
+            },
+            {
+              "id": "s16_rc",
+              "sentence_id": "s16",
+              "cues": [
+                "Accepting that scholarship",
+                "going to this university for finance",
+                "a decision made in a vacuum"
+              ],
+              "answer": "Accepting that scholarship and going to this university for finance was definitely a decision made in a vacuum."
+            },
+            {
+              "id": "s17_rc",
+              "sentence_id": "s17",
+              "cues": [
+                "walking a totally different path",
+                "past few years have not been easy on me at all"
+              ],
+              "answer": "I ended up walking a totally different path, and the past few years have not been easy on me at all."
+            },
+            {
+              "id": "s18_rc",
+              "sentence_id": "s18",
+              "cues": [
+                "Now that I've grown up a lot",
+                "put much more thought into",
+                "weighing my options and making decisions"
+              ],
+              "answer": "Now that I've grown up a lot, I put much more thought into weighing my options and making decisions."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "One of the most meaningful things I've ever given was financial support for university.",
+          "corrected": "One of the most meaningful things I've ever been given was financial support for university.",
+          "focus": "passive voice required ('have been given')"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "It happened back in twelfth grade while I was trying to figure up my next step.",
+          "corrected": "It happened back in twelfth grade while I was trying to figure out my next step.",
+          "focus": "phrasal verb for solving or deciding ('figure out')"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 2",
+          "flawed": "I really wanted to apply to the same universities my friends were aiming to.",
+          "corrected": "I really wanted to apply to the same universities my friends were aiming for.",
+          "focus": "dependent preposition ('aim for')"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 2",
+          "flawed": "Then, out of nowhere, a private organization offered covering my tuition for four years.",
+          "corrected": "Then, out of nowhere, a private organization offered to cover my tuition for four years.",
+          "focus": "to-infinitive after 'offer' ('offered to cover')"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "Suddenly, I didn't have to give up in university purely for financial reasons.",
+          "corrected": "Suddenly, I didn't have to give up on university purely for financial reasons.",
+          "focus": "phrasal verb preposition ('give up on')"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 2",
+          "flawed": "I actually had a realistic path forward, and that meant the world for me.",
+          "corrected": "I actually had a realistic path forward, and that meant the world to me.",
+          "focus": "fixed idiom preposition ('mean the world to')"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 3",
+          "flawed": "Sadly, the organization ran into financial trouble and couldn't keep to fund me.",
+          "corrected": "Sadly, the organization ran into financial trouble and couldn't keep funding me.",
+          "focus": "gerund after 'keep' ('keep funding')"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "That hit really hard because I'd built my entire plan on around that support.",
+          "corrected": "That hit really hard because I'd built my entire plan around that support.",
+          "focus": "redundant preposition ('build ... around ...')"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 4",
+          "flawed": "I was working six or seven hours a day, seven days a week, on top with classes.",
+          "corrected": "I was working six or seven hours a day, seven days a week, on top of classes.",
+          "focus": "fixed prepositional phrase ('on top of')"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 4",
+          "flawed": "Eventually I burned out completely and had to step away from work just to recovering.",
+          "corrected": "Eventually I burned out completely and had to step away from work just to recover.",
+          "focus": "base verb after infinitive 'to' ('to recover')"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 5",
+          "flawed": "Looking back, maybe I would've weigh cheaper universities more carefully.",
+          "corrected": "Looking back, maybe I would've weighed cheaper universities more carefully.",
+          "focus": "past participle in 'would have + V3' ('would've weighed')"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 5",
+          "flawed": "I ended up to walk a totally different path than I had expected.",
+          "corrected": "I ended up walking a totally different path than I had expected.",
+          "focus": "gerund after 'end up' ('ended up walking')"
+        },
+        {
+          "id": "ec_13",
+          "part_ref": "Part 5",
+          "flawed": "Now that I've grown up a lot, I put much more thought into weigh my options.",
+          "corrected": "Now that I've grown up a lot, I put much more thought into weighing my options.",
+          "focus": "gerund after preposition 'into' ('into weighing')"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each reusable sentence frame to answer related IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "It happened back when I was trying to figure out my next step.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0189",
+              "ielts_question": "Why did you choose to study that major?",
+              "context": "Choosing a university major",
+              "prompt": "Explain the timing of your major decision.",
+              "sample_response": "I picked finance back in twelfth grade while I was trying to figure out my next step after high school."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C198",
+              "ielts_question": "Describe an important decision you made",
+              "context": "Setting up a major decision story",
+              "prompt": "Anchor an important decision in a transition period.",
+              "sample_response": "It happened right after graduation while I was trying to figure out my next step without rushing."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1666",
+              "ielts_question": "What important decisions do teenagers need to make after graduation?",
+              "context": "Decisions teenagers face",
+              "prompt": "Describe why post-graduation choices feel heavy.",
+              "sample_response": "Most teenagers feel pressure right when they're trying to figure out their next step, whether that's college or work."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 2",
+          "target_frame": "The catch was that [person/family] simply couldn't afford [cost] comfortably.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0958",
+              "ielts_question": "Do you want to own a very expensive car?",
+              "context": "Reaction to expensive cars",
+              "prompt": "Give a realistic financial caveat.",
+              "sample_response": "Sure, a sports car looks fun, but the catch is that most people simply couldn't afford the upkeep comfortably."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C106",
+              "ielts_question": "Describe a time when you saved money to buy something you wanted",
+              "context": "Why you had to save money",
+              "prompt": "Explain the financial obstacle in a saving story.",
+              "sample_response": "I really wanted the upgrade; the catch was that I simply couldn't afford the full price comfortably at the time."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1291",
+              "ielts_question": "Is it easy for people to save money to buy expensive items?",
+              "context": "Saving for expensive items",
+              "prompt": "Explain why big purchases strain household budgets.",
+              "sample_response": "For a lot of households, the catch is that they simply can't afford big items comfortably without saving for months."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 2",
+          "target_frame": "It wasn't just about the money; I actually had a realistic path forward.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0768",
+              "ielts_question": "Have you ever received a great gift?",
+              "context": "Meaning of a great gift",
+              "prompt": "Explain why a memorable gift mattered beyond cost.",
+              "sample_response": "Yeah, someone once helped cover a big expense for me, and it wasn't just about the money; it gave me a realistic path forward."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C116",
+              "ielts_question": "Describe an important gift you received",
+              "context": "Value of an important gift",
+              "prompt": "Highlight the deeper impact of receiving a gift.",
+              "sample_response": "It wasn't just about the money; suddenly I actually had a realistic path forward instead of feeling stuck."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1273",
+              "ielts_question": "Will people feel happy when receiving an expensive gift?",
+              "context": "Price vs. meaning of gifts",
+              "prompt": "Argue that emotional or practical impact outweighs price.",
+              "sample_response": "People feel happiest when a gift isn't just about the money, because it opens up a real opportunity or shows genuine care."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "Suddenly, I didn't have to give up on [goal] purely for financial reasons.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0186",
+              "ielts_question": "Have you always wanted to study this subject/ these subjects (Why/ Why not?)",
+              "context": "Sticking with a subject",
+              "prompt": "Mention what kept your study option alive.",
+              "sample_response": "I had doubts early on, though getting support meant I didn't have to give up on my major purely for financial reasons."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C230",
+              "ielts_question": "Describe a time you received something you really wanted for free",
+              "context": "Receiving something you wanted for free",
+              "prompt": "Show the relief of getting free support.",
+              "sample_response": "Getting that offer meant I suddenly didn't have to give up on university purely for financial reasons."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0152",
+              "ielts_question": "Should country spend money on education or hospital?",
+              "context": "Public spending on education",
+              "prompt": "Argue why funding education matters for students.",
+              "sample_response": "Strong education funding matters because talented students shouldn't have to give up on college purely for financial reasons."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 3",
+          "target_frame": "That hit really hard because I'd built my entire plan around [support/expectation].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0194",
+              "ielts_question": "Do you want to change your major?",
+              "context": "Thinking about switching majors",
+              "prompt": "Explain the impact of a plan falling through.",
+              "sample_response": "When the funding fell through, that hit really hard because I'd built my entire study plan around it."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C200",
+              "ielts_question": "Describe a difficult challenge you faced and overcame",
+              "context": "Describing a major setback",
+              "prompt": "Express why a surprise setback felt destabilizing.",
+              "sample_response": "Losing that support hit really hard because I'd built my entire plan around it for months."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1670",
+              "ielts_question": "How do people feel when their plans suddenly change?",
+              "context": "Emotional toll of sudden change",
+              "prompt": "Explain why sudden changes hurt people most.",
+              "sample_response": "Sudden changes hit hardest when people have already built their entire plan around one assumption."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 4",
+          "target_frame": "Calling it [label] is a bit of a stretch; I was [intense reality] on top of [other obligation].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0646",
+              "ielts_question": "Do you often feel tired?",
+              "context": "Talking about fatigue",
+              "prompt": "Explain why your schedule leaves you tired.",
+              "sample_response": "Calling my week 'balanced' is a bit of a stretch; I'm working long hours on top of studying."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C193",
+              "ielts_question": "Describe an activity that made you feel tired",
+              "context": "Activity that made you tired",
+              "prompt": "Describe an exhausting stretch of overwork.",
+              "sample_response": "Calling that job part-time was a bit of a stretch; I was pulling full shifts on top of classes."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0635",
+              "ielts_question": "Is working in the medical field more stressful than other jobs? Why?",
+              "context": "Stressful professions",
+              "prompt": "Contrast a light job label with real workload.",
+              "sample_response": "In medicine, calling a week 'manageable' is a bit of a stretch when doctors pull overnight shifts on top of paperwork."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 4",
+          "target_frame": "Eventually I burned out completely and had to step away just to recover.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0644",
+              "ielts_question": "Do you think you get enough rest?",
+              "context": "Honest check on getting enough rest",
+              "prompt": "Admit when overwork catches up with you.",
+              "sample_response": "Not really. Last year I pushed too hard, burned out completely, and had to step away just to recover."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C193",
+              "ielts_question": "Describe an activity that made you feel tired",
+              "context": "Reaching your limit",
+              "prompt": "Conclude how exhaustion forced you to stop.",
+              "sample_response": "By the end of the term, I burned out completely and had to step away from work just to recover."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0572",
+              "ielts_question": "Is it important to have a break during work or study?",
+              "context": "Why breaks matter during work or study",
+              "prompt": "Give a concrete reason to schedule breaks.",
+              "sample_response": "Without real breaks, people eventually burn out completely and have to step away just to recover."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 5",
+          "target_frame": "Looking back, maybe I would've weighed [option] more carefully.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0176",
+              "ielts_question": "Do you like your major? (Why?/Why not?)",
+              "context": "Reflecting on your major",
+              "prompt": "Add a realistic bit of hindsight about your choice.",
+              "sample_response": "It's a useful degree, though looking back, maybe I would've weighed a few different programs more carefully."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C198",
+              "ielts_question": "Describe an important decision you made",
+              "context": "Second-guessing a past choice",
+              "prompt": "Show maturity by evaluating your past decision.",
+              "sample_response": "Looking back, maybe I would've weighed the financial risk of that option more carefully before saying yes."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1715",
+              "ielts_question": "How can experience improve decision-making?",
+              "context": "How experience improves judgment",
+              "prompt": "Explain how past mistakes sharpen future choices.",
+              "sample_response": "Experience teaches you to look back and realize which trade-offs you should've weighed more carefully."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 5",
+          "target_frame": "Accepting [choice] was definitely a decision made in a vacuum.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0189",
+              "ielts_question": "Why did you choose to study that major?",
+              "context": "Candid reason for choosing a major",
+              "prompt": "Admit a choice was made without full context.",
+              "sample_response": "I picked it mostly for the scholarship; honestly, it was a decision made in a vacuum."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C202",
+              "ielts_question": "Describe a time when you changed an important opinion",
+              "context": "Why you changed your outlook",
+              "prompt": "Critique how narrowly you viewed an early choice.",
+              "sample_response": "At the time, taking the first offer felt easy, though looking back it was definitely a decision made in a vacuum."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0310",
+              "ielts_question": "Do young people take their parents' advice on choosing a major?",
+              "context": "Choosing a major with or without advice",
+              "prompt": "Warn against deciding without outside perspective.",
+              "sample_response": "When students ignore advice and compare nothing, picking a major becomes a decision made in a vacuum."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 5",
+          "target_frame": "Now that I've grown up a lot, I put much more thought into weighing my options and making decisions.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0317",
+              "ielts_question": "Do you like making plans?",
+              "context": "Why you plan more thoughtfully now",
+              "prompt": "Explain how your planning habits matured.",
+              "sample_response": "Yes, because now that I've grown up a lot, I put much more thought into weighing my options and making decisions."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C040",
+              "ielts_question": "Describe something important you learned outside school/college",
+              "context": "Important lesson learned outside class",
+              "prompt": "Summarize the growth you gained from hardship.",
+              "sample_response": "Now that I've grown up a lot, I put much more thought into weighing my options before committing."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1652",
+              "ielts_question": "Can difficult decisions help people grow as individuals? Why?",
+              "context": "How hard decisions build maturity",
+              "prompt": "Conclude how tough choices shape adults.",
+              "sample_response": "Difficult decisions definitely help people grow, because you learn to put much more thought into weighing your options."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a full 2-minute answer using the outline and target phrases, then compare with the model script.",
+      "items": [
+        {
+          "id": "sp_46",
+          "question": "A time when someone gave you something you really wanted",
+          "cue_points": [
+            "What you were given and when it happened",
+            "Who gave it to you and why you wanted it",
+            "What happened after you received it",
+            "And explain how you feel about it looking back"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Background and Context",
+              "goal": "Name the university financial support and place the moment in twelfth grade.",
+              "keywords": [
+                "meaningful",
+                "financial support",
+                "attend university",
+                "twelfth grade",
+                "figure out",
+                "next step"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "The Opportunity and What It Meant",
+              "goal": "Explain why your family couldn't afford tuition, the surprise four-year offer, and the hope it gave you.",
+              "keywords": [
+                "aiming for",
+                "the catch",
+                "afford the tuition",
+                "out of nowhere",
+                "give up on",
+                "meant the world"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "The Unexpected Setback",
+              "goal": "Describe the organization running into financial trouble in second semester and the fear of dropping out.",
+              "keywords": [
+                "twist",
+                "ran into financial trouble",
+                "second semester",
+                "hit really hard",
+                "built my entire plan",
+                "drop out"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Working Through It and Burning Out",
+              "goal": "Recount working heavy hours on top of classes until burnout forced you to step away.",
+              "keywords": [
+                "cover my expenses",
+                "bit of a stretch",
+                "on top of classes",
+                "burned out",
+                "step away",
+                "recover"
+              ]
+            },
+            {
+              "part_number": 5,
+              "title": "Hindsight and Lessons Learned",
+              "goal": "Reflect candidly on making the decision in a vacuum and how much more carefully you weigh options now.",
+              "keywords": [
+                "looking back",
+                "weighed",
+                "in a vacuum",
+                "different path",
+                "grown up",
+                "weighing my options"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0768",
+              "text": "Have you ever received a great gift?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0189",
+              "text": "Why did you choose to study that major?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0644",
+              "text": "Do you think you get enough rest?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0646",
+              "text": "Do you often feel tired?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C230",
+              "text": "Describe a time you received something you really wanted for free"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C116",
+              "text": "Describe an important gift you received"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C122",
+              "text": "Describe a time when you received money as a gift"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C198",
+              "text": "Describe an important decision you made"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1273",
+              "text": "Will people feel happy when receiving an expensive gift?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0152",
+              "text": "Should country spend money on education or hospital?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0572",
+              "text": "Is it important to have a break during work or study?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1652",
+              "text": "Can difficult decisions help people grow as individuals? Why?"
+            }
+          ],
+          "target_phrases": [
+            "figure out my next step",
+            "the catch was that",
+            "out of nowhere",
+            "give up on university",
+            "meant the world to me",
+            "ran into financial trouble",
+            "built my entire plan around",
+            "drop out",
+            "a bit of a stretch",
+            "burned out completely",
+            "a decision made in a vacuum",
+            "weighing my options"
+          ],
+          "model_answer": "One of the most meaningful things I've ever been given was financial support that made it possible for me to attend university. It happened back in twelfth grade while I was trying to figure out my next step.\n\nI wasn't the absolute top student in my school, though I was definitely among the stronger ones, and I really wanted to apply to the same universities my friends were aiming for. The catch was that my family simply couldn't afford the tuition comfortably. Then, out of nowhere, a private organization offered to cover my tuition for all four years. It wasn't just about the money. Suddenly, I didn't have to give up on university purely for financial reasons. I actually had a realistic path forward, and that meant the world to me.\n\nBut there was a twist. Sadly, the organization ran into financial trouble during my second semester and couldn't keep funding me. That hit really hard because I'd built my entire plan around that support, and for a while I genuinely thought I'd have to drop out.\n\nInstead, I took a part-time job to cover my expenses, though calling it \"part-time\" is a bit of a stretch. I was working six or seven hours a day, seven days a week, on top of classes. Eventually I burned out completely and had to step away from work just to recover.\n\nLooking back, maybe I would've weighed cheaper universities more carefully. Accepting that scholarship and going to this university for finance was definitely a decision made in a vacuum. I ended up walking a totally different path, and the past few years have not been easy on me at all. Now that I've grown up a lot, I put much more thought into weighing my options and making decisions."
+        }
+      ]
+    }
+  ]
+}

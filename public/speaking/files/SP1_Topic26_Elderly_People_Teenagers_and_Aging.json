@@ -1,0 +1,2165 @@
+{
+  "topic_id": 26,
+  "topic": "Elderly People, Teenagers & Aging",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 48,
+    "matching_rounds": 4,
+    "core_sentences": 18,
+    "gap_fill_items_total": 54,
+    "pass1_total_blanks": 69,
+    "pass2_total_blanks": 140,
+    "pass3_total_blanks": 206,
+    "context_transfer_prompts": 36,
+    "error_correction_items": 14,
+    "reconstruction_items": 18,
+    "speaking_questions": 6
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "can't say for sure",
+          "meaning": "cannot give a definite answer without enough experience"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "structure",
+          "phrase": "that said",
+          "meaning": "however; introducing a contrasting or qualifying point"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "rich conversations",
+          "meaning": "deep, meaningful, and thought-provoking talks"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "on the flip side",
+          "meaning": "looking at the opposite or negative aspect of something"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "deeply entrenched habits",
+          "meaning": "long-standing routines that are very hard to change"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a rigid mindset",
+          "meaning": "an inflexible way of thinking that resists new ideas"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "align with [someone]",
+          "meaning": "share similar values, views, or wavelengths with someone"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "put on a mask",
+          "meaning": "hide your true feelings and act differently to fit in"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "get through [a conversation]",
+          "meaning": "manage to endure or finish something mildly tiring"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "be set in [one's] ways",
+          "meaning": "be stubbornly attached to old habits and unwilling to change"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "quite a bit",
+          "meaning": "fairly often or to a noticeable degree"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "figure out what works for [you]",
+          "meaning": "discover through trial and error what suits you best"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "if I were in [their] shoes",
+          "meaning": "imagining myself in someone else's position"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be appreciative of [something]",
+          "meaning": "feel genuinely grateful for and value something"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "learn it all from scratch",
+          "meaning": "have to start completely from the beginning with no guidance"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a turbulent and awkward phase",
+          "meaning": "a chaotic, emotionally unstable, and self-conscious period"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "form [your] identity",
+          "meaning": "develop a clear sense of who you are as a person"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "end up [doing something]",
+          "meaning": "eventually find yourself doing something unplanned"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "look back on [something]",
+          "meaning": "reflect on a past period or event from the present"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "what on earth [was going through your head]",
+          "meaning": "an emphatic expression of disbelief at a past choice"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "go through [your] head",
+          "meaning": "pass through your mind as a thought at that moment"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "look back fondly on [something]",
+          "meaning": "remember a past time with warmth and affection"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "structure",
+          "phrase": "it really just depends on [your experience]",
+          "meaning": "the answer varies entirely based on individual circumstances"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be a little into [fashion]",
+          "meaning": "have a mild, casual interest in something"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "at the end of the day",
+          "meaning": "when everything is considered; ultimately"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a lasting personal style",
+          "meaning": "a consistent way of dressing that stays with you long-term"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "try things out",
+          "meaning": "test different options to see how well they work"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "structure",
+          "phrase": "as long as [clause]",
+          "meaning": "provided that a specific condition is met"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "make [something] [their] top priority",
+          "meaning": "treat something as the single most important thing"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "have [their] own distinct taste",
+          "meaning": "possess clearly individual and recognizable preferences"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "structure",
+          "phrase": "when it comes to [makeup]",
+          "meaning": "shifting focus specifically to a particular topic"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be heavily influenced by [something]",
+          "meaning": "be strongly shaped or inspired by a particular source"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "follow fashion trends",
+          "meaning": "keep up with and adopt whatever styles are currently popular"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "know what flatters [me]",
+          "meaning": "understand which colors, cuts, or styles make you look your best"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "structure",
+          "phrase": "if it suits you, you look good",
+          "meaning": "a crisp rule that personal fit matters more than trends"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "that's all that matters",
+          "meaning": "that is the only thing that is genuinely important"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "get the chance to [grow old]",
+          "meaning": "have the opportunity or good fortune to experience something"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "pass away",
+          "meaning": "die (a gentle, polite expression)"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "a lingering fear",
+          "meaning": "a persistent worry that stays in the back of your mind"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "live past [30]",
+          "meaning": "survive and reach an age beyond a certain milestone"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "achieve [my] goals",
+          "meaning": "accomplish the aims you have set for yourself"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "make it past [40]",
+          "meaning": "successfully reach or survive beyond a certain age or milestone"
+        },
+        {
+          "id": "m43",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "be thrilled",
+          "meaning": "feel genuinely delighted and excited"
+        },
+        {
+          "id": "m44",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "be full of difficulties",
+          "meaning": "contain many hardships and obstacles"
+        },
+        {
+          "id": "m45",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "come out of [a rough patch]",
+          "meaning": "emerge from and move past a difficult period in life"
+        },
+        {
+          "id": "m46",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "a rough patch",
+          "meaning": "a temporary period of hardship or struggle"
+        },
+        {
+          "id": "m47",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "a gift in itself",
+          "meaning": "something intrinsically valuable on its own, without needing extras"
+        },
+        {
+          "id": "m48",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "come with [more money, stability, and experience]",
+          "meaning": "naturally bring or include certain benefits alongside it"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "That said, talking ___ older folks who are open-minded is genuinely great, because you get ___ have rich conversations ___ life and learn a lot ___ their experience.",
+          "cues": [],
+          "answers": [
+            "to",
+            "to",
+            "about",
+            "from"
+          ],
+          "full_sentence": "That said, talking to older folks who are open-minded is genuinely great, because you get to have rich conversations about life and learn a lot from their experience.",
+          "note": "talk to | get to + V | conversations about | learn from"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "___ the flip side, if someone has deeply entrenched habits and ___ rigid mindset, it can get pretty frustrating if you don't align ___ them.",
+          "cues": [],
+          "answers": [
+            "On",
+            "a",
+            "with"
+          ],
+          "full_sentence": "On the flip side, if someone has deeply entrenched habits and a rigid mindset, it can get pretty frustrating if you don't align with them.",
+          "note": "On the flip side | a rigid mindset | align with"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "You end ___ feeling ___ you have to put ___ a mask just to get ___ the conversation, and I don't really enjoy that.",
+          "cues": [],
+          "answers": [
+            "up",
+            "like",
+            "on",
+            "through"
+          ],
+          "full_sentence": "You end up feeling like you have to put on a mask just to get through the conversation, and I don't really enjoy that.",
+          "note": "end up + V-ing | feel like + clause | put on | get through"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I talk ___ them a lot ___ school, studying, and mindset, and I help them ___ ___ homework.",
+          "cues": [],
+          "answers": [
+            "to",
+            "about",
+            "with",
+            "their"
+          ],
+          "full_sentence": "I talk to them a lot about school, studying, and mindset, and I help them with their homework.",
+          "note": "talk to X about Y | help someone with + noun"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "We also talk ___ clothes, skincare, makeup, and figuring ___ what works ___ ___ undertones.",
+          "cues": [],
+          "answers": [
+            "about",
+            "out",
+            "for",
+            "our"
+          ],
+          "full_sentence": "We also talk about clothes, skincare, makeup, and figuring out what works for our undertones.",
+          "note": "talk about | figure out | work for"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Honestly, if I ___ ___ their shoes, I'd be pretty appreciative ___ having an older sister sharing everything she's already figured out so they don't have to learn it all ___ scratch.",
+          "cues": [],
+          "answers": [
+            "were",
+            "in",
+            "of",
+            "from"
+          ],
+          "full_sentence": "Honestly, if I were in their shoes, I'd be pretty appreciative of having an older sister sharing everything she's already figured out so they don't have to learn it all from scratch.",
+          "note": "if I were in their shoes | appreciative of + V-ing | from scratch"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "I think most people ___ agree ___ your teenage years are ___ most turbulent and awkward phase ___ life.",
+          "cues": [],
+          "answers": [
+            "would",
+            "that",
+            "the",
+            "of"
+          ],
+          "full_sentence": "I think most people would agree that your teenage years are the most turbulent and awkward phase of life.",
+          "note": "would agree that | the most ... phase of life"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "You haven't really formed your identity yet, and you end ___ doing things ___ your older, more mature self looks back ___ wondering what ___ earth was going ___ your head.",
+          "cues": [],
+          "answers": [
+            "up",
+            "that",
+            "on",
+            "on",
+            "through"
+          ],
+          "full_sentence": "You haven't really formed your identity yet, and you end up doing things that your older, more mature self looks back on wondering what on earth was going through your head.",
+          "note": "end up + V-ing | look back on | what on earth | go through your head"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Some people might look back fondly ___ ___ a teenager because they didn't have ___ work yet.",
+          "cues": [],
+          "answers": [
+            "on",
+            "being",
+            "to"
+          ],
+          "full_sentence": "Some people might look back fondly on being a teenager because they didn't have to work yet.",
+          "note": "look back fondly on + V-ing | didn't have to + V"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "___ the end ___ the day, though, teenagers don't usually have much money ___ buy everything they want, and they haven't developed ___ lasting personal style yet anyway.",
+          "cues": [],
+          "answers": [
+            "At",
+            "of",
+            "to",
+            "a"
+          ],
+          "full_sentence": "At the end of the day, though, teenagers don't usually have much money to buy everything they want, and they haven't developed a lasting personal style yet anyway.",
+          "note": "At the end of the day | money to + V | a lasting personal style"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "So I see teenage fashion ___ a fun way ___ experiment and figure ___ what you actually like.",
+          "cues": [],
+          "answers": [
+            "as",
+            "to",
+            "out"
+          ],
+          "full_sentence": "So I see teenage fashion as a fun way to experiment and figure out what you actually like.",
+          "note": "see X as Y | a way to + V | figure out"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "They should definitely try things ___, just ___ long ___ they aren't spending all their time and money ___ it or making it their top priority.",
+          "cues": [],
+          "answers": [
+            "out",
+            "as",
+            "as",
+            "on"
+          ],
+          "full_sentence": "They should definitely try things out, just as long as they aren't spending all their time and money on it or making it their top priority.",
+          "note": "try things out | as long as | spend time/money on"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "I feel ___ everyone around me has their own distinct taste, and people just don't care ___ much ___ what others think anymore.",
+          "cues": [],
+          "answers": [
+            "like",
+            "as",
+            "about"
+          ],
+          "full_sentence": "I feel like everyone around me has their own distinct taste, and people just don't care as much about what others think anymore.",
+          "note": "feel like + clause | as much about"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "When it comes ___ makeup, though, we're heavily influenced ___ Chinese makeup, *Douyin* makeup if you know the name, ___ lots ___ pink blush and blurred glossy lips.",
+          "cues": [],
+          "answers": [
+            "to",
+            "by",
+            "with",
+            "of"
+          ],
+          "full_sentence": "When it comes to makeup, though, we're heavily influenced by Chinese makeup, *Douyin* makeup if you know the name, with lots of pink blush and blurred glossy lips.",
+          "note": "when it comes to | influenced by | with lots of"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "Personally, I don't really follow fashion trends ___ I already know ___ flatters ___.",
+          "cues": [],
+          "answers": [
+            "because",
+            "what",
+            "me"
+          ],
+          "full_sentence": "Personally, I don't really follow fashion trends because I already know what flatters me.",
+          "note": "know what + verb (no extra subject) | flatters me"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "A lot of people around me have passed ___, so I actually have this lingering fear ___ I won't live ___ 30 and won't get ___ achieve my goals.",
+          "cues": [],
+          "answers": [
+            "away",
+            "that",
+            "past",
+            "to"
+          ],
+          "full_sentence": "A lot of people around me have passed away, so I actually have this lingering fear that I won't live past 30 and won't get to achieve my goals.",
+          "note": "pass away | fear that + clause | live past | get to + V"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "If I make ___ past 40, I'd be thrilled, because it means I actually get the chance ___ grow and experience the world, especially since my life was full ___ difficulties and I only just came ___ ___ that rough patch a few months ago.",
+          "cues": [],
+          "answers": [
+            "it",
+            "to",
+            "of",
+            "out",
+            "of"
+          ],
+          "full_sentence": "If I make it past 40, I'd be thrilled, because it means I actually get the chance to grow and experience the world, especially since my life was full of difficulties and I only just came out of that rough patch a few months ago.",
+          "note": "make it past | the chance to + V | full of | come out of"
+        },
+        {
+          "id": "g18",
+          "sentence_id": "s18",
+          "prompt": "So growing old feels ___ a gift ___ ___, plus getting older usually comes ___ more money, stability, and experience.",
+          "cues": [],
+          "answers": [
+            "like",
+            "in",
+            "itself",
+            "with"
+          ],
+          "full_sentence": "So growing old feels like a gift in itself, plus getting older usually comes with more money, stability, and experience.",
+          "note": "feels like | in itself | come with"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "That said, talking ___ older folks who are ___ is ___ great, because you get ___ have ___ conversations ___ life and learn a lot ___ their experience.",
+          "cues": [
+            "prep.",
+            "receptive to new views",
+            "truly",
+            "infinitive",
+            "deep and meaningful",
+            "prep.",
+            "prep."
+          ],
+          "answers": [
+            "to",
+            "open-minded",
+            "genuinely",
+            "to",
+            "rich",
+            "about",
+            "from"
+          ],
+          "full_sentence": "That said, talking to older folks who are open-minded is genuinely great, because you get to have rich conversations about life and learn a lot from their experience."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "___ the ___ side, if someone has deeply ___ habits and ___ ___ mindset, it can get pretty ___ if you don't ___ ___ them.",
+          "cues": [
+            "prep.",
+            "opposite",
+            "firmly rooted",
+            "article",
+            "inflexible",
+            "annoying/exasperating",
+            "mesh/click",
+            "prep."
+          ],
+          "answers": [
+            "On",
+            "flip",
+            "entrenched",
+            "a",
+            "rigid",
+            "frustrating",
+            "align",
+            "with"
+          ],
+          "full_sentence": "On the flip side, if someone has deeply entrenched habits and a rigid mindset, it can get pretty frustrating if you don't align with them."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "You ___ ___ feeling ___ you have to ___ ___ a ___ just to get ___ the conversation, and I don't really enjoy that.",
+          "cues": [
+            "wind (verb)",
+            "particle",
+            "conj.",
+            "wear/adopt",
+            "particle",
+            "fake persona",
+            "prep."
+          ],
+          "answers": [
+            "end",
+            "up",
+            "like",
+            "put",
+            "on",
+            "mask",
+            "through"
+          ],
+          "full_sentence": "You end up feeling like you have to put on a mask just to get through the conversation, and I don't really enjoy that."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I talk ___ them a lot ___ school, studying, and ___, and I ___ them ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "prep.",
+            "mental outlook",
+            "assist",
+            "prep.",
+            "possessive",
+            "school assignments"
+          ],
+          "answers": [
+            "to",
+            "about",
+            "mindset",
+            "help",
+            "with",
+            "their",
+            "homework"
+          ],
+          "full_sentence": "I talk to them a lot about school, studying, and mindset, and I help them with their homework."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "We also talk ___ clothes, ___, makeup, and ___ ___ what ___ ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "facial routine",
+            "solving (V-ing)",
+            "particle",
+            "suits well",
+            "prep.",
+            "possessive",
+            "subtle complexion shades"
+          ],
+          "answers": [
+            "about",
+            "skincare",
+            "figuring",
+            "out",
+            "works",
+            "for",
+            "our",
+            "undertones"
+          ],
+          "full_sentence": "We also talk about clothes, skincare, makeup, and figuring out what works for our undertones."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Honestly, if I ___ ___ their ___, I'd be pretty ___ ___ having an older sister sharing everything she's already figured out so they don't have to learn it all ___ ___.",
+          "cues": [
+            "subjunctive verb",
+            "prep.",
+            "position (idiom)",
+            "grateful",
+            "prep.",
+            "prep.",
+            "zero/square one"
+          ],
+          "answers": [
+            "were",
+            "in",
+            "shoes",
+            "appreciative",
+            "of",
+            "from",
+            "scratch"
+          ],
+          "full_sentence": "Honestly, if I were in their shoes, I'd be pretty appreciative of having an older sister sharing everything she's already figured out so they don't have to learn it all from scratch."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "I think most people ___ ___ ___ your teenage years are ___ most ___ and ___ ___ ___ life.",
+          "cues": [
+            "modal",
+            "concur",
+            "conj.",
+            "article",
+            "chaotic/stormy",
+            "clumsy/self-conscious",
+            "stage",
+            "prep."
+          ],
+          "answers": [
+            "would",
+            "agree",
+            "that",
+            "the",
+            "turbulent",
+            "awkward",
+            "phase",
+            "of"
+          ],
+          "full_sentence": "I think most people would agree that your teenage years are the most turbulent and awkward phase of life."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "You haven't really ___ your ___ yet, and you end ___ doing things ___ your older, more ___ self looks back ___ wondering what ___ ___ was going ___ your head.",
+          "cues": [
+            "built/shaped",
+            "sense of self",
+            "particle",
+            "rel. pronoun",
+            "grown-up",
+            "prep.",
+            "prep.",
+            "emphasis noun",
+            "prep."
+          ],
+          "answers": [
+            "formed",
+            "identity",
+            "up",
+            "that",
+            "mature",
+            "on",
+            "on",
+            "earth",
+            "through"
+          ],
+          "full_sentence": "You haven't really formed your identity yet, and you end up doing things that your older, more mature self looks back on wondering what on earth was going through your head."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Some people might ___ ___ ___ ___ ___ a teenager because they didn't have ___ ___ yet.",
+          "cues": [
+            "gaze/reflect",
+            "adverb",
+            "warmly/affectionately",
+            "prep.",
+            "gerund verb",
+            "infinitive",
+            "hold a job"
+          ],
+          "answers": [
+            "look",
+            "back",
+            "fondly",
+            "on",
+            "being",
+            "to",
+            "work"
+          ],
+          "full_sentence": "Some people might look back fondly on being a teenager because they didn't have to work yet."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ the end ___ the day, though, teenagers don't usually have much money ___ buy everything they want, and they haven't ___ ___ ___ personal ___ yet anyway.",
+          "cues": [
+            "prep.",
+            "prep.",
+            "infinitive",
+            "built over time",
+            "article",
+            "enduring",
+            "aesthetic/way of dressing"
+          ],
+          "answers": [
+            "At",
+            "of",
+            "to",
+            "developed",
+            "a",
+            "lasting",
+            "style"
+          ],
+          "full_sentence": "At the end of the day, though, teenagers don't usually have much money to buy everything they want, and they haven't developed a lasting personal style yet anyway."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "So I ___ teenage fashion ___ a fun way ___ ___ and ___ ___ what you ___ like.",
+          "cues": [
+            "view",
+            "prep.",
+            "infinitive",
+            "test new ideas",
+            "discover (verb)",
+            "particle",
+            "truly"
+          ],
+          "answers": [
+            "see",
+            "as",
+            "to",
+            "experiment",
+            "figure",
+            "out",
+            "actually"
+          ],
+          "full_sentence": "So I see teenage fashion as a fun way to experiment and figure out what you actually like."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "They should definitely ___ things ___, just ___ ___ ___ they aren't ___ all their time and money ___ it or making it their ___ ___.",
+          "cues": [
+            "test",
+            "particle",
+            "condition (1)",
+            "condition (2)",
+            "condition (3)",
+            "devoting (V-ing)",
+            "prep.",
+            "highest",
+            "main concern"
+          ],
+          "answers": [
+            "try",
+            "out",
+            "as",
+            "long",
+            "as",
+            "spending",
+            "on",
+            "top",
+            "priority"
+          ],
+          "full_sentence": "They should definitely try things out, just as long as they aren't spending all their time and money on it or making it their top priority."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "I feel ___ everyone around me has their own ___ ___, and people just don't ___ ___ much ___ what others think ___.",
+          "cues": [
+            "conj.",
+            "unique/recognizable",
+            "personal preference",
+            "mind/worry",
+            "comparison adv.",
+            "prep.",
+            "these days"
+          ],
+          "answers": [
+            "like",
+            "distinct",
+            "taste",
+            "care",
+            "as",
+            "about",
+            "anymore"
+          ],
+          "full_sentence": "I feel like everyone around me has their own distinct taste, and people just don't care as much about what others think anymore."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "When it ___ ___ makeup, though, we're ___ ___ ___ Chinese makeup, *Douyin* makeup if you know the name, ___ lots ___ pink blush and ___ glossy lips.",
+          "cues": [
+            "relates (verb)",
+            "prep.",
+            "strongly",
+            "shaped/inspired",
+            "prep.",
+            "prep.",
+            "prep.",
+            "soft-edged"
+          ],
+          "answers": [
+            "comes",
+            "to",
+            "heavily",
+            "influenced",
+            "by",
+            "with",
+            "of",
+            "blurred"
+          ],
+          "full_sentence": "When it comes to makeup, though, we're heavily influenced by Chinese makeup, *Douyin* makeup if you know the name, with lots of pink blush and blurred glossy lips."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "___, I don't really ___ fashion ___ ___ I already know ___ ___ ___.",
+          "cues": [
+            "speaking for myself",
+            "keep up with",
+            "current crazes",
+            "conj.",
+            "pronoun",
+            "suits well",
+            "object pronoun"
+          ],
+          "answers": [
+            "Personally",
+            "follow",
+            "trends",
+            "because",
+            "what",
+            "flatters",
+            "me"
+          ],
+          "full_sentence": "Personally, I don't really follow fashion trends because I already know what flatters me."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "A lot of people around me have ___ ___, so I actually have this ___ ___ ___ I won't live ___ 30 and won't get ___ ___ my ___.",
+          "cues": [
+            "died (participle)",
+            "particle",
+            "persistent",
+            "worry/dread",
+            "conj.",
+            "beyond",
+            "infinitive",
+            "accomplish",
+            "aims"
+          ],
+          "answers": [
+            "passed",
+            "away",
+            "lingering",
+            "fear",
+            "that",
+            "past",
+            "to",
+            "achieve",
+            "goals"
+          ],
+          "full_sentence": "A lot of people around me have passed away, so I actually have this lingering fear that I won't live past 30 and won't get to achieve my goals."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "If I make ___ past 40, I'd be ___, because it means I actually get the ___ ___ grow and experience the world, especially since my life was full ___ ___ and I only just came ___ ___ that ___ ___ a few months ago.",
+          "cues": [
+            "pronoun",
+            "delighted",
+            "opportunity",
+            "infinitive",
+            "prep.",
+            "hardships",
+            "particle",
+            "prep.",
+            "tough",
+            "stretch/spell"
+          ],
+          "answers": [
+            "it",
+            "thrilled",
+            "chance",
+            "to",
+            "of",
+            "difficulties",
+            "out",
+            "of",
+            "rough",
+            "patch"
+          ],
+          "full_sentence": "If I make it past 40, I'd be thrilled, because it means I actually get the chance to grow and experience the world, especially since my life was full of difficulties and I only just came out of that rough patch a few months ago."
+        },
+        {
+          "id": "c18",
+          "sentence_id": "s18",
+          "prompt": "So growing old feels ___ a ___ ___ ___, plus getting older usually ___ ___ more money, ___, and ___.",
+          "cues": [
+            "prep.",
+            "present/blessing",
+            "prep.",
+            "reflexive",
+            "brings along",
+            "prep.",
+            "steadiness/security",
+            "lived wisdom"
+          ],
+          "answers": [
+            "like",
+            "gift",
+            "in",
+            "itself",
+            "comes",
+            "with",
+            "stability",
+            "experience"
+          ],
+          "full_sentence": "So growing old feels like a gift in itself, plus getting older usually comes with more money, stability, and experience."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___ ___, talking ___ older folks who are ___ is ___ great, because you ___ ___ have ___ ___ ___ life and ___ a lot ___ their ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "to",
+            "open-minded",
+            "genuinely",
+            "get",
+            "to",
+            "rich",
+            "conversations",
+            "about",
+            "learn",
+            "from",
+            "experience"
+          ],
+          "full_sentence": "That said, talking to older folks who are open-minded is genuinely great, because you get to have rich conversations about life and learn a lot from their experience."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ the ___ ___, if someone has ___ ___ ___ and ___ ___ ___, it can get pretty ___ if you don't ___ ___ them.",
+          "cues": [],
+          "answers": [
+            "On",
+            "flip",
+            "side",
+            "deeply",
+            "entrenched",
+            "habits",
+            "a",
+            "rigid",
+            "mindset",
+            "frustrating",
+            "align",
+            "with"
+          ],
+          "full_sentence": "On the flip side, if someone has deeply entrenched habits and a rigid mindset, it can get pretty frustrating if you don't align with them."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "You ___ ___ ___ ___ you have to ___ ___ a ___ just to ___ ___ the ___, and I don't really ___ that.",
+          "cues": [],
+          "answers": [
+            "end",
+            "up",
+            "feeling",
+            "like",
+            "put",
+            "on",
+            "mask",
+            "get",
+            "through",
+            "conversation",
+            "enjoy"
+          ],
+          "full_sentence": "You end up feeling like you have to put on a mask just to get through the conversation, and I don't really enjoy that."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I ___ ___ them a lot ___ ___, ___, and ___, and I ___ them ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "talk",
+            "to",
+            "about",
+            "school",
+            "studying",
+            "mindset",
+            "help",
+            "with",
+            "their",
+            "homework"
+          ],
+          "full_sentence": "I talk to them a lot about school, studying, and mindset, and I help them with their homework."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "We also ___ ___ ___, ___, ___, and ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "talk",
+            "about",
+            "clothes",
+            "skincare",
+            "makeup",
+            "figuring",
+            "out",
+            "what",
+            "works",
+            "for",
+            "our",
+            "undertones"
+          ],
+          "full_sentence": "We also talk about clothes, skincare, makeup, and figuring out what works for our undertones."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___, if I ___ ___ their ___, I'd be pretty ___ ___ having an older sister ___ everything she's already ___ ___ so they don't have to ___ it all ___ ___.",
+          "cues": [],
+          "answers": [
+            "Honestly",
+            "were",
+            "in",
+            "shoes",
+            "appreciative",
+            "of",
+            "sharing",
+            "figured",
+            "out",
+            "learn",
+            "from",
+            "scratch"
+          ],
+          "full_sentence": "Honestly, if I were in their shoes, I'd be pretty appreciative of having an older sister sharing everything she's already figured out so they don't have to learn it all from scratch."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "I think most people ___ ___ ___ your ___ ___ are ___ ___ ___ and ___ ___ ___ life.",
+          "cues": [],
+          "answers": [
+            "would",
+            "agree",
+            "that",
+            "teenage",
+            "years",
+            "the",
+            "most",
+            "turbulent",
+            "awkward",
+            "phase",
+            "of"
+          ],
+          "full_sentence": "I think most people would agree that your teenage years are the most turbulent and awkward phase of life."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "You haven't really ___ your ___ yet, and you ___ ___ doing things ___ your older, more ___ self ___ ___ ___ wondering ___ ___ ___ was ___ ___ your ___.",
+          "cues": [],
+          "answers": [
+            "formed",
+            "identity",
+            "end",
+            "up",
+            "that",
+            "mature",
+            "looks",
+            "back",
+            "on",
+            "what",
+            "on",
+            "earth",
+            "going",
+            "through",
+            "head"
+          ],
+          "full_sentence": "You haven't really formed your identity yet, and you end up doing things that your older, more mature self looks back on wondering what on earth was going through your head."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "Some people ___ ___ ___ ___ ___ ___ a ___ because they didn't ___ ___ ___ yet.",
+          "cues": [],
+          "answers": [
+            "might",
+            "look",
+            "back",
+            "fondly",
+            "on",
+            "being",
+            "teenager",
+            "have",
+            "to",
+            "work"
+          ],
+          "full_sentence": "Some people might look back fondly on being a teenager because they didn't have to work yet."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ the ___ ___ the ___, though, teenagers don't usually have much money ___ buy everything they want, and they haven't ___ ___ ___ ___ ___ yet ___.",
+          "cues": [],
+          "answers": [
+            "At",
+            "end",
+            "of",
+            "day",
+            "to",
+            "developed",
+            "a",
+            "lasting",
+            "personal",
+            "style",
+            "anyway"
+          ],
+          "full_sentence": "At the end of the day, though, teenagers don't usually have much money to buy everything they want, and they haven't developed a lasting personal style yet anyway."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "So I ___ teenage fashion ___ a fun ___ ___ ___ and ___ ___ ___ you ___ ___.",
+          "cues": [],
+          "answers": [
+            "see",
+            "as",
+            "way",
+            "to",
+            "experiment",
+            "figure",
+            "out",
+            "what",
+            "actually",
+            "like"
+          ],
+          "full_sentence": "So I see teenage fashion as a fun way to experiment and figure out what you actually like."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "They should ___ ___ things ___, just ___ ___ ___ they aren't ___ all their time and money ___ it or ___ it their ___ ___.",
+          "cues": [],
+          "answers": [
+            "definitely",
+            "try",
+            "out",
+            "as",
+            "long",
+            "as",
+            "spending",
+            "on",
+            "making",
+            "top",
+            "priority"
+          ],
+          "full_sentence": "They should definitely try things out, just as long as they aren't spending all their time and money on it or making it their top priority."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "I ___ ___ everyone around me has their ___ ___ ___, and people just don't ___ ___ ___ ___ what others ___ ___.",
+          "cues": [],
+          "answers": [
+            "feel",
+            "like",
+            "own",
+            "distinct",
+            "taste",
+            "care",
+            "as",
+            "much",
+            "about",
+            "think",
+            "anymore"
+          ],
+          "full_sentence": "I feel like everyone around me has their own distinct taste, and people just don't care as much about what others think anymore."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "___ it ___ ___ makeup, though, we're ___ ___ ___ Chinese makeup, *Douyin* makeup if you know the name, ___ ___ ___ pink blush and ___ ___ lips.",
+          "cues": [],
+          "answers": [
+            "When",
+            "comes",
+            "to",
+            "heavily",
+            "influenced",
+            "by",
+            "with",
+            "lots",
+            "of",
+            "blurred",
+            "glossy"
+          ],
+          "full_sentence": "When it comes to makeup, though, we're heavily influenced by Chinese makeup, *Douyin* makeup if you know the name, with lots of pink blush and blurred glossy lips."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "___, I don't really ___ ___ ___ ___ I already ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Personally",
+            "follow",
+            "fashion",
+            "trends",
+            "because",
+            "know",
+            "what",
+            "flatters",
+            "me"
+          ],
+          "full_sentence": "Personally, I don't really follow fashion trends because I already know what flatters me."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "A lot of people around me have ___ ___, so I actually have this ___ ___ ___ I won't ___ ___ 30 and won't ___ ___ ___ my ___.",
+          "cues": [],
+          "answers": [
+            "passed",
+            "away",
+            "lingering",
+            "fear",
+            "that",
+            "live",
+            "past",
+            "get",
+            "to",
+            "achieve",
+            "goals"
+          ],
+          "full_sentence": "A lot of people around me have passed away, so I actually have this lingering fear that I won't live past 30 and won't get to achieve my goals."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "If I ___ ___ ___ 40, I'd be ___, because it means I actually ___ the ___ ___ grow and experience the world, especially since my life was ___ ___ ___ and I only just ___ ___ ___ that ___ ___ a few months ago.",
+          "cues": [],
+          "answers": [
+            "make",
+            "it",
+            "past",
+            "thrilled",
+            "get",
+            "chance",
+            "to",
+            "full",
+            "of",
+            "difficulties",
+            "came",
+            "out",
+            "of",
+            "rough",
+            "patch"
+          ],
+          "full_sentence": "If I make it past 40, I'd be thrilled, because it means I actually get the chance to grow and experience the world, especially since my life was full of difficulties and I only just came out of that rough patch a few months ago."
+        },
+        {
+          "id": "x18",
+          "sentence_id": "s18",
+          "prompt": "So ___ old ___ ___ a ___ ___ ___, plus ___ older usually ___ ___ more money, ___, and ___.",
+          "cues": [],
+          "answers": [
+            "growing",
+            "feels",
+            "like",
+            "gift",
+            "in",
+            "itself",
+            "getting",
+            "comes",
+            "with",
+            "stability",
+            "experience"
+          ],
+          "full_sentence": "So growing old feels like a gift in itself, plus getting older usually comes with more money, stability, and experience."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "On the flip side, if someone has deeply entrenched [noun] and a rigid mindset, it can get pretty frustrating",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Workplace collaboration",
+              "prompt": "Contrast experienced teammates with colleagues who refuse to update old workflows.",
+              "answer": "On the flip side, if a teammate has deeply entrenched work habits and a rigid mindset, collaborating on anything new can get pretty frustrating."
+            },
+            {
+              "label": "B",
+              "context": "Learning a language",
+              "prompt": "Say learners who cling to old study routines struggle to improve.",
+              "answer": "On the flip side, if a learner has deeply entrenched study habits and a rigid mindset, breaking past a plateau can get pretty frustrating."
+            },
+            {
+              "label": "C",
+              "context": "Traveling with others",
+              "prompt": "Say traveling with someone inflexible about plans can be tiring.",
+              "answer": "On the flip side, if your travel partner has deeply entrenched routines and a rigid mindset, adjusting plans on the fly can get pretty frustrating."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "end up feeling like you have to put on a mask just to get through [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Networking events",
+              "prompt": "Say forced small talk at corporate mixers makes you feel fake.",
+              "answer": "At overly formal networking events, you end up feeling like you have to put on a mask just to get through the evening."
+            },
+            {
+              "label": "B",
+              "context": "Big family gatherings",
+              "prompt": "Say awkward holiday dinners can make you hide your real opinions.",
+              "answer": "At certain big family dinners, you end up feeling like you have to put on a mask just to get through the meal without sparking a debate."
+            },
+            {
+              "label": "C",
+              "context": "A mismatched job",
+              "prompt": "Say working in a culture that doesn't fit you drains your energy.",
+              "answer": "In a workplace that doesn't match your personality, you end up feeling like you have to put on a mask just to get through the workday."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "if I were in [someone's] shoes, I'd be pretty appreciative of [V-ing] so [clause] from scratch",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Onboarding a new colleague",
+              "prompt": "Say you'd be grateful for clear templates instead of starting from zero.",
+              "answer": "If I were in a new hire's shoes, I'd be pretty appreciative of having clean templates handed over so I wouldn't have to build everything from scratch."
+            },
+            {
+              "label": "B",
+              "context": "Moving to a new city",
+              "prompt": "Say you'd value a local friend sharing housing tips.",
+              "answer": "If I were in their shoes moving to a new city, I'd be pretty appreciative of a friend sharing neighborhood tips so I wouldn't have to figure it all out from scratch."
+            },
+            {
+              "label": "C",
+              "context": "Preparing for an exam",
+              "prompt": "Say you'd appreciate a mentor's curated study roadmap.",
+              "answer": "If I were in a student's shoes, I'd be pretty appreciative of having a clear study plan so I wouldn't have to piece together materials from scratch."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "figure out what works for [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Daily productivity",
+              "prompt": "Say it took you a while to discover the schedule that fits your energy.",
+              "answer": "It took me a couple of years of trial and error to figure out what works for my focus and energy levels."
+            },
+            {
+              "label": "B",
+              "context": "Fitness routines",
+              "prompt": "Say you prefer trying different workouts until something sticks.",
+              "answer": "Instead of copying someone else's gym plan, I'd rather experiment and figure out what works for my own body."
+            },
+            {
+              "label": "C",
+              "context": "Cooking at home",
+              "prompt": "Say you adjusted a few recipes to match your kitchen setup.",
+              "answer": "With weekday cooking, it's mostly about figuring out what works for your schedule so you don't burn out."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "look back on [noun] wondering what on earth was going through [my] head",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Old social media posts",
+              "prompt": "Say reading your old captions makes you cringe.",
+              "answer": "Whenever old Facebook posts pop up, I look back on them wondering what on earth was going through my head at 16."
+            },
+            {
+              "label": "B",
+              "context": "Impulse purchases",
+              "prompt": "Say you regret some weird things you bought online years ago.",
+              "answer": "I still look back on a few impulse purchases from college wondering what on earth was going through my head."
+            },
+            {
+              "label": "C",
+              "context": "Early design projects",
+              "prompt": "Say your first slides or websites look painfully cluttered now.",
+              "answer": "When I open my earliest design files, I look back on those color choices wondering what on earth was going through my head."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "look back fondly on [noun/V-ing] because [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "University years",
+              "prompt": "Say you remember college warmly for the late-night talks with friends.",
+              "answer": "I still look back fondly on my university years because my friends and I could stay up talking for hours without worrying about early meetings."
+            },
+            {
+              "label": "B",
+              "context": "A first part-time job",
+              "prompt": "Say you remember an old cafe job warmly despite the low pay.",
+              "answer": "Even though it was exhausting, I look back fondly on working at that little cafe because my coworkers made every shift fun."
+            },
+            {
+              "label": "C",
+              "context": "Summer trips as a kid",
+              "prompt": "Say you remember visiting your grandparents' town with affection.",
+              "answer": "I look back fondly on spending summers at my grandparents' house because the days felt completely unhurried."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "At the end of the day, though, [clause], just as long as [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Playing video games",
+              "prompt": "Say gaming is fine as a hobby if it doesn't wreck your sleep.",
+              "answer": "At the end of the day, though, gaming is a perfectly fine way to unwind, just as long as it isn't eating into your sleep or work."
+            },
+            {
+              "label": "B",
+              "context": "Ordering delivery food",
+              "prompt": "Say convenience food is fine if you still eat well overall.",
+              "answer": "At the end of the day, though, ordering takeout on busy nights makes total sense, just as long as you aren't relying on it for every single meal."
+            },
+            {
+              "label": "C",
+              "context": "Using AI tools for study",
+              "prompt": "Say study tools are helpful if you still do the real thinking yourself.",
+              "answer": "At the end of the day, though, digital study tools are great, just as long as you're still doing the actual thinking yourself."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "When it comes to [noun], though, [subject] be heavily influenced by [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cafe interiors",
+              "prompt": "Say local coffee shops borrow heavily from Japanese minimalism.",
+              "answer": "When it comes to cafe interiors, though, a lot of new spots here are heavily influenced by Japanese minimalism."
+            },
+            {
+              "label": "B",
+              "context": "Pop music",
+              "prompt": "Say many young local artists are shaped by K-pop production.",
+              "answer": "When it comes to mainstream pop music, though, younger artists are heavily influenced by Korean production styles."
+            },
+            {
+              "label": "C",
+              "context": "Home cooking",
+              "prompt": "Say your own cooking style is shaped by your mom's habits.",
+              "answer": "When it comes to everyday cooking, though, I'm still heavily influenced by the way my mom seasons dishes."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "don't really follow [noun] because I already know what flatters/suits me",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Hairstyles",
+              "prompt": "Say you ignore viral haircut trends because you know what fits your face.",
+              "answer": "Personally, I don't really follow haircut trends because I already know what flatters my face shape."
+            },
+            {
+              "label": "B",
+              "context": "Home decor",
+              "prompt": "Say you skip interior design fads because you know what feels calm.",
+              "answer": "I don't really follow home decor trends because I already know which colors and textures actually suit my space."
+            },
+            {
+              "label": "C",
+              "context": "Eyewear",
+              "prompt": "Say you ignore trendy frames and stick to shapes that look good on you.",
+              "answer": "When I buy glasses, I don't really follow frame trends because I already know what flatters me and feels comfortable."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "have this lingering fear that [clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Forgetting something before a flight",
+              "prompt": "Say you always have a nagging worry you forgot your passport.",
+              "answer": "Whenever I head to the airport, I have this lingering fear that I somehow left my passport on the kitchen counter."
+            },
+            {
+              "label": "B",
+              "context": "Career stagnation",
+              "prompt": "Say you sometimes worry about getting too comfortable and stopping growth.",
+              "answer": "Even when work is going smoothly, I have this lingering fear that I'll get too comfortable and stop learning new skills."
+            },
+            {
+              "label": "C",
+              "context": "Losing digital files",
+              "prompt": "Say you back everything up because you worry your laptop might crash.",
+              "answer": "I back up all my notes obsessively because I have this lingering fear that my laptop will die right before a deadline."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "only just came out of [a rough patch] + feels like a gift in itself",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Recovering from burnout",
+              "prompt": "Say after months of burnout, having a calm weekend feels priceless.",
+              "answer": "I only just came out of a rough patch with burnout, so having a quiet, stress-free weekend feels like a gift in itself."
+            },
+            {
+              "label": "B",
+              "context": "Healing from an injury",
+              "prompt": "Say after a knee injury, going for an ordinary walk feels wonderful.",
+              "answer": "After coming out of a rough patch with a knee injury, being able to go for a normal evening walk feels like a gift in itself."
+            },
+            {
+              "label": "C",
+              "context": "Financial stability",
+              "prompt": "Say after a tight year, sleeping without money stress feels huge.",
+              "answer": "I only just came out of a rough patch financially, so simply paying my bills without anxiety feels like a gift in itself."
+            }
+          ]
+        },
+        {
+          "id": "t12",
+          "target_frame": "[V-ing] usually comes with [noun, noun, and noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Living alone",
+              "prompt": "Say living by yourself brings freedom, peace, and responsibility.",
+              "answer": "Living alone usually comes with a lot more freedom, quiet, and personal responsibility."
+            },
+            {
+              "label": "B",
+              "context": "Freelancing",
+              "prompt": "Say working independently brings flexibility, autonomy, and uneven income.",
+              "answer": "Freelancing usually comes with more flexibility and autonomy, along with a bit of financial unpredictability."
+            },
+            {
+              "label": "C",
+              "context": "Adopting a pet",
+              "prompt": "Say having a dog brings companionship, routine, and extra expenses.",
+              "answer": "Getting a dog usually comes with genuine companionship, a healthier daily routine, and some unexpected vet bills."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Talking to open-minded older folks is great because you get to having rich conversations and learn a lot by their experience.",
+          "corrected": "Talking to open-minded older folks is great because you get to have rich conversations and learn a lot from their experience.",
+          "focus": "get to + base verb (not V-ing); learn from (not 'by')"
+        },
+        {
+          "id": "e2",
+          "flawed": "In the flip side, it can get pretty frustrated if you don't align to someone with a rigid mindset.",
+          "corrected": "On the flip side, it can get pretty frustrating if you don't align with someone with a rigid mindset.",
+          "focus": "On the flip side (not 'In'); frustrating (situation) vs. frustrated (person); align with"
+        },
+        {
+          "id": "e3",
+          "flawed": "You end up to feel like you have to put on a mask just to get through the conversation.",
+          "corrected": "You end up feeling like you have to put on a mask just to get through the conversation.",
+          "focus": "end up + V-ing (never 'end up to + V')"
+        },
+        {
+          "id": "e4",
+          "flawed": "If I was in their shoes, I'd be pretty appreciative for have an older sister sharing what she knows.",
+          "corrected": "If I were in their shoes, I'd be pretty appreciative of having an older sister sharing what she knows.",
+          "focus": "appreciative of + V-ing (not 'for + base verb'); standard counterfactual 'if I were in their shoes'"
+        },
+        {
+          "id": "e5",
+          "flawed": "They don't have to learn it all from the scratch if someone helps them in their homework.",
+          "corrected": "They don't have to learn it all from scratch if someone helps them with their homework.",
+          "focus": "from scratch (no 'the'); help someone with + noun"
+        },
+        {
+          "id": "e6",
+          "flawed": "Your older self looks back on those choices wondering what on the earth was going through your head.",
+          "corrected": "Your older self looks back on those choices wondering what on earth was going through your head.",
+          "focus": "what on earth (fixed idiom, no 'the')"
+        },
+        {
+          "id": "e7",
+          "flawed": "Some people might look back fondly on be a teenager because they didn't had to work yet.",
+          "corrected": "Some people might look back fondly on being a teenager because they didn't have to work yet.",
+          "focus": "preposition 'on' + V-ing ('being'); didn't + base verb ('have')"
+        },
+        {
+          "id": "e8",
+          "flawed": "Teenagers don't usually have many money to buy everything they want.",
+          "corrected": "Teenagers don't usually have much money to buy everything they want.",
+          "focus": "much + uncountable 'money' (never 'many money')"
+        },
+        {
+          "id": "e9",
+          "flawed": "They should try things out, as long as they aren't spending all their time and money in it.",
+          "corrected": "They should try things out, as long as they aren't spending all their time and money on it.",
+          "focus": "spend time/money on something (not 'in')"
+        },
+        {
+          "id": "e10",
+          "flawed": "When it comes to makeup, we're heavily influencing by Chinese styles.",
+          "corrected": "When it comes to makeup, we're heavily influenced by Chinese styles.",
+          "focus": "passive voice 'be influenced by' (not active 'influencing')"
+        },
+        {
+          "id": "e11",
+          "flawed": "I don't follow fashion trends because I already know what does flatter me.",
+          "corrected": "I don't follow fashion trends because I already know what flatters me.",
+          "focus": "embedded subject-question clause: 'what flatters me' (no auxiliary 'does')"
+        },
+        {
+          "id": "e12",
+          "flawed": "A lot of people around me have been passed away, so I have this lingering fear that I won't live past 30.",
+          "corrected": "A lot of people around me have passed away, so I have this lingering fear that I won't live past 30.",
+          "focus": "'pass away' is intransitive (never passive 'have been passed away')"
+        },
+        {
+          "id": "e13",
+          "flawed": "If I make it past 40, I'd be thrilling, because I only just came out from that rough patch.",
+          "corrected": "If I make it past 40, I'd be thrilled, because I only just came out of that rough patch.",
+          "focus": "thrilled (personal feeling, not 'thrilling'); come out of a rough patch"
+        },
+        {
+          "id": "e14",
+          "flawed": "Growing old feels like a gift in himself, plus getting older usually come with more stability.",
+          "corrected": "Growing old feels like a gift in itself, plus getting older usually comes with more stability.",
+          "focus": "in itself (matching 'a gift'); singular gerund subject 'getting older' + 'comes'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "that said",
+            "older folks who are open-minded",
+            "get to have rich conversations",
+            "learn a lot from their experience"
+          ],
+          "answer": "That said, talking to older folks who are open-minded is genuinely great, because you get to have rich conversations about life and learn a lot from their experience."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "on the flip side",
+            "deeply entrenched habits",
+            "rigid mindset",
+            "pretty frustrating",
+            "don't align with them"
+          ],
+          "answer": "On the flip side, if someone has deeply entrenched habits and a rigid mindset, it can get pretty frustrating if you don't align with them."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "end up feeling like",
+            "put on a mask",
+            "get through the conversation",
+            "don't really enjoy that"
+          ],
+          "answer": "You end up feeling like you have to put on a mask just to get through the conversation, and I don't really enjoy that."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "talk to them a lot about",
+            "school, studying, and mindset",
+            "help them with their homework"
+          ],
+          "answer": "I talk to them a lot about school, studying, and mindset, and I help them with their homework."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "clothes, skincare, makeup",
+            "figuring out",
+            "what works for our undertones"
+          ],
+          "answer": "We also talk about clothes, skincare, makeup, and figuring out what works for our undertones."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "if I were in their shoes",
+            "pretty appreciative of",
+            "older sister sharing everything",
+            "learn it all from scratch"
+          ],
+          "answer": "Honestly, if I were in their shoes, I'd be pretty appreciative of having an older sister sharing everything she's already figured out so they don't have to learn it all from scratch."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "most people would agree",
+            "teenage years",
+            "most turbulent and awkward phase of life"
+          ],
+          "answer": "I think most people would agree that your teenage years are the most turbulent and awkward phase of life."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "haven't really formed your identity yet",
+            "end up doing things",
+            "older, more mature self looks back on",
+            "what on earth was going through your head"
+          ],
+          "answer": "You haven't really formed your identity yet, and you end up doing things that your older, more mature self looks back on wondering what on earth was going through your head."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "look back fondly on",
+            "being a teenager",
+            "didn't have to work yet"
+          ],
+          "answer": "Some people might look back fondly on being a teenager because they didn't have to work yet."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "at the end of the day, though",
+            "don't usually have much money",
+            "haven't developed",
+            "lasting personal style yet anyway"
+          ],
+          "answer": "At the end of the day, though, teenagers don't usually have much money to buy everything they want, and they haven't developed a lasting personal style yet anyway."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "see teenage fashion as",
+            "fun way to experiment",
+            "figure out what you actually like"
+          ],
+          "answer": "So I see teenage fashion as a fun way to experiment and figure out what you actually like."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "definitely try things out",
+            "just as long as",
+            "spending all their time and money on it",
+            "making it their top priority"
+          ],
+          "answer": "They should definitely try things out, just as long as they aren't spending all their time and money on it or making it their top priority."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "everyone around me",
+            "own distinct taste",
+            "don't care as much about",
+            "what others think anymore"
+          ],
+          "answer": "I feel like everyone around me has their own distinct taste, and people just don't care as much about what others think anymore."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "when it comes to makeup, though",
+            "heavily influenced by Chinese makeup",
+            "*Douyin* makeup",
+            "pink blush and blurred glossy lips"
+          ],
+          "answer": "When it comes to makeup, though, we're heavily influenced by Chinese makeup, *Douyin* makeup if you know the name, with lots of pink blush and blurred glossy lips."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "personally",
+            "don't really follow fashion trends",
+            "already know what flatters me"
+          ],
+          "answer": "Personally, I don't really follow fashion trends because I already know what flatters me."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "passed away",
+            "lingering fear",
+            "won't live past 30",
+            "won't get to achieve my goals"
+          ],
+          "answer": "A lot of people around me have passed away, so I actually have this lingering fear that I won't live past 30 and won't get to achieve my goals."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "make it past 40",
+            "thrilled",
+            "get the chance to grow and experience the world",
+            "full of difficulties",
+            "came out of that rough patch"
+          ],
+          "answer": "If I make it past 40, I'd be thrilled, because it means I actually get the chance to grow and experience the world, especially since my life was full of difficulties and I only just came out of that rough patch a few months ago."
+        },
+        {
+          "id": "r18",
+          "sentence_id": "s18",
+          "cues": [
+            "growing old feels like",
+            "a gift in itself",
+            "getting older usually comes with",
+            "more money, stability, and experience"
+          ],
+          "answer": "So growing old feels like a gift in itself, plus getting older usually comes with more money, stability, and experience."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you enjoy spending time with elderly people?",
+          "target_phrases": [
+            "can't say for sure",
+            "that said",
+            "rich conversations about life",
+            "on the flip side",
+            "deeply entrenched habits",
+            "a rigid mindset",
+            "align with them",
+            "put on a mask",
+            "get through the conversation"
+          ],
+          "model_answer": "I rarely spend time with elderly people, so I can't say for sure. That said, talking to older folks who are open-minded is genuinely great, because you get to have rich conversations about life and learn a lot from their experience. On the flip side, if someone has deeply entrenched habits and a rigid mindset, it can get pretty frustrating if you don't align with them. You end up feeling like you have to put on a mask just to get through the conversation, and I don't really enjoy that.",
+          "short_version_20_25s": "I don't spend much time around older people, so it's hard to say for sure. I really enjoy talking to open-minded older folks because you learn so much from their life experience. On the flip side, if someone is really set in their ways, it gets frustrating because you feel like you have to put on a mask.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you often spend time with teenagers?",
+          "target_phrases": [
+            "quite a bit",
+            "figuring out what works for our undertones",
+            "if I were in their shoes",
+            "pretty appreciative of",
+            "learn it all from scratch"
+          ],
+          "model_answer": "Yes, quite a bit, since my younger sister and brother are teenagers. I talk to them a lot about school, studying, and mindset, and I help them with their homework. We also talk about clothes, skincare, makeup, and figuring out what works for our undertones. Honestly, if I were in their shoes, I'd be pretty appreciative of having an older sister sharing everything she's already figured out so they don't have to learn it all from scratch.",
+          "short_version_20_25s": "Yes, quite a bit, since my younger sister and brother are teenagers. I help them with school and talk through mindset stuff, plus we talk about clothes, skincare, and makeup. Honestly, if I were in their shoes, I'd love having an older sister sharing everything she's already figured out.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you think it's good to be a teenager?",
+          "target_phrases": [
+            "most turbulent and awkward phase of life",
+            "formed your identity",
+            "end up doing things",
+            "looks back on",
+            "what on earth was going through your head",
+            "look back fondly on",
+            "depends on your own experience"
+          ],
+          "model_answer": "Not really. I think most people would agree that your teenage years are the most turbulent and awkward phase of life. You haven't really formed your identity yet, and you end up doing things that your older, more mature self looks back on wondering what on earth was going through your head. That said, life is different for everyone. Some people might look back fondly on being a teenager because they didn't have to work yet. It really just depends on your own experience.",
+          "short_version_20_25s": "Not really. Most people agree your teen years are awkward and turbulent because you haven't figured out who you are yet, and your older self looks back wondering what you were thinking. That said, some people miss not having to work yet, so it really depends on your experience.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Should teenagers be fashionable?",
+          "target_phrases": [
+            "being a little into fashion",
+            "at the end of the day",
+            "a lasting personal style",
+            "experiment and figure out",
+            "try things out",
+            "just as long as",
+            "top priority"
+          ],
+          "model_answer": "If we're talking trendy clothes and makeup, being a little into fashion is totally fine. At the end of the day, though, teenagers don't usually have much money to buy everything they want, and they haven't developed a lasting personal style yet anyway. So I see teenage fashion as a fun way to experiment and figure out what you actually like. They should definitely try things out, just as long as they aren't spending all their time and money on it or making it their top priority.",
+          "short_version_20_25s": "Being a little into fashion is totally fine, since your teen years are a good time to experiment and figure out what you actually like. At the end of the day, though, most teens don't have much money or a settled personal style yet, so it definitely shouldn't be their top priority.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Do you know what the fashion trends among young people are like in your country?",
+          "target_phrases": [
+            "their own distinct taste",
+            "when it comes to makeup",
+            "heavily influenced by",
+            "follow fashion trends",
+            "know what flatters me",
+            "if it suits you, you look good",
+            "that's all that matters"
+          ],
+          "model_answer": "Wait, I am a young person, right? Honestly, I don't really know. I feel like everyone around me has their own distinct taste, and people just don't care as much about what others think anymore. When it comes to makeup, though, we're heavily influenced by Chinese makeup, *Douyin* makeup if you know the name, with lots of pink blush and blurred glossy lips. Personally, I don't really follow fashion trends because I already know what flatters me. I just buy what looks good on me and ignore what everyone else is wearing. If it suits you, you look good, and that's all that matters.",
+          "short_version_20_25s": "Honestly, I'm not even sure. Everyone around me has their own distinct taste and doesn't really care what others think. In makeup, though, Chinese *Douyin* makeup with pink blush and glossy lips is huge here. Personally, I ignore trends and just wear whatever flatters me. If it suits you, you look good.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "How do you feel about getting old?",
+          "target_phrases": [
+            "get the chance to grow old",
+            "passed away",
+            "lingering fear",
+            "live past 30 / make it past 40",
+            "came out of that rough patch",
+            "a gift in itself",
+            "comes with more money, stability, and experience"
+          ],
+          "model_answer": "If I get the chance to grow old, I'll be genuinely happy. A lot of people around me have passed away, so I actually have this lingering fear that I won't live past 30 and won't get to achieve my goals. If I make it past 40, I'd be thrilled, because it means I actually get the chance to grow and experience the world, especially since my life was full of difficulties and I only just came out of that rough patch a few months ago. So growing old feels like a gift in itself. Plus, getting older usually comes with more money, stability, and experience. And hey, I'm Asian, Asian people barely age anyway. So yeah, I think getting older is a good thing.",
+          "short_version_20_25s": "Honestly, I'd be genuinely happy to grow old. I've lost quite a few people around me, so making it past 40 and getting to experience life feels like a gift. Plus, getting older usually brings more money, stability, and wisdom. And hey, I'm Asian, we barely age anyway.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

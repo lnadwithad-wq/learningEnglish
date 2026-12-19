@@ -1,0 +1,1428 @@
+{
+  "topic_id": 42,
+  "topic": "T-Shirts",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 24,
+    "matching_rounds": 2,
+    "core_sentences": 13,
+    "gap_fill_items_total": 39,
+    "pass1_total_blanks": 42,
+    "pass2_total_blanks": 87,
+    "pass3_total_blanks": 124,
+    "context_transfer_prompts": 24,
+    "error_correction_items": 10,
+    "reconstruction_items": 13,
+    "speaking_questions": 5
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "not really my thing",
+          "meaning": "not something that matches my personal taste or interests"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "cheap or tacky",
+          "meaning": "looking low-quality, flashy, or in poor taste"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a well-designed graphic tee",
+          "meaning": "a T-shirt with a thoughtful, visually appealing printed design"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "original artwork",
+          "meaning": "creative visual designs made uniquely rather than copied"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "mass-produced prints",
+          "meaning": "generic designs manufactured in huge identical quantities"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "turn [a T-shirt] into [a wearable piece of art]",
+          "meaning": "transform something ordinary into something much more impressive"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "structure",
+          "phrase": "hardly ever",
+          "meaning": "almost never; very infrequently"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "go for [tops with distinctive cuts]",
+          "meaning": "tend to choose or prefer a particular option"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "flatter [my] proportions",
+          "meaning": "make your body shape look balanced and well-suited"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "blow [most of my budget] on [those]",
+          "meaning": "spend almost all your available money on something"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "structure",
+          "phrase": "there's no room left for [basics]",
+          "meaning": "no space, money, or capacity remains for anything else"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "be redundant",
+          "meaning": "be unnecessary because something else already serves the same purpose"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "I'd rather [bring home something useful]",
+          "meaning": "express a preference for one action over another"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "bring home [something]",
+          "meaning": "return from a trip carrying a particular item with you"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "make better keepsakes",
+          "meaning": "work more effectively as lasting reminders of a trip"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "poorly made",
+          "meaning": "constructed badly using weak materials or careless work"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "structure",
+          "phrase": "so specific to [the place] that [clause]",
+          "meaning": "tied so closely to one context that it limits wider use"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "end up sitting in [your wardrobe]",
+          "meaning": "finish by staying unused in storage for a long time"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "inherently fashionable",
+          "meaning": "naturally stylish all by itself without extra effort"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "structure",
+          "phrase": "whatever [your] age",
+          "meaning": "regardless of how old someone happens to be"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "depend on the styling",
+          "meaning": "change based on how items are paired and worn together"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "look put-together",
+          "meaning": "appear neat, intentional, and well-coordinated"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "put [everything] together",
+          "meaning": "combine different pieces into a cohesive whole"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "tell a story about [who you are]",
+          "meaning": "communicate something genuine about your identity and personality"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "T-shirts aren't really my thing, ___ I don't mind printed ones ___ the design is tasteful, not cheap ___ tacky.",
+          "cues": [],
+          "answers": [
+            "but",
+            "if",
+            "or"
+          ],
+          "full_sentence": "T-shirts aren't really my thing, but I don't mind printed ones if the design is tasteful, not cheap or tacky.",
+          "note": "contrast but | conditional if | not X or Y"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "I'd want original artwork ___ ___ independent artist, not mass-produced prints.",
+          "cues": [],
+          "answers": [
+            "by",
+            "an"
+          ],
+          "full_sentence": "I'd want original artwork by an independent artist, not mass-produced prints.",
+          "note": "by + creator | an before vowel sound"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "That can turn ___ T-shirt ___ ___ wearable piece ___ art.",
+          "cues": [],
+          "answers": [
+            "a",
+            "into",
+            "a",
+            "of"
+          ],
+          "full_sentence": "That can turn a T-shirt into a wearable piece of art.",
+          "note": "turn X into Y | a piece of art"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I go ___ tops ___ distinctive cuts and silhouettes, like off-the-shoulder and babydoll tops, ___ flatter my proportions.",
+          "cues": [],
+          "answers": [
+            "for",
+            "with",
+            "which"
+          ],
+          "full_sentence": "I go for tops with distinctive cuts and silhouettes, like off-the-shoulder and babydoll tops, which flatter my proportions.",
+          "note": "go for | non-defining which"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I guess I've blown most ___ my clothing budget ___ those, so there's ___ room left ___ basics.",
+          "cues": [],
+          "answers": [
+            "of",
+            "on",
+            "no",
+            "for"
+          ],
+          "full_sentence": "I guess I've blown most of my clothing budget on those, so there's no room left for basics.",
+          "note": "most of | blow money on | no room left for"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "And ___ home, I wear pajamas anyway, so ___ T-shirt would ___ redundant.",
+          "cues": [],
+          "answers": [
+            "at",
+            "a",
+            "be"
+          ],
+          "full_sentence": "And at home, I wear pajamas anyway, so a T-shirt would be redundant.",
+          "note": "at home | modal would + be"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "___ I travel, I'd rather bring home something I can actually use, like ___ piece ___ jewelry, a ring, ___ a little keychain.",
+          "cues": [],
+          "answers": [
+            "When",
+            "a",
+            "of",
+            "or"
+          ],
+          "full_sentence": "When I travel, I'd rather bring home something I can actually use, like a piece of jewelry, a ring, or a little keychain.",
+          "note": "would rather + bare infinitive | a piece of jewelry"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "Souvenir T-shirts are often poorly made, and the designs are so specific ___ the place ___ they end ___ sitting ___ your wardrobe.",
+          "cues": [],
+          "answers": [
+            "to",
+            "that",
+            "up",
+            "in"
+          ],
+          "full_sentence": "Souvenir T-shirts are often poorly made, and the designs are so specific to the place that they end up sitting in your wardrobe.",
+          "note": "so ... to ... that ... | end up + V-ing"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "I'd rather spend my money ___ something practical ___ sentimental.",
+          "cues": [],
+          "answers": [
+            "on",
+            "or"
+          ],
+          "full_sentence": "I'd rather spend my money on something practical or sentimental.",
+          "note": "spend money on | practical or sentimental"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "I don't think ___ T-shirt ___ inherently fashionable, ___ your age.",
+          "cues": [],
+          "answers": [
+            "a",
+            "is",
+            "whatever"
+          ],
+          "full_sentence": "I don't think a T-shirt is inherently fashionable, whatever your age.",
+          "note": "singular agreement is | whatever your age"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I've seen older people ___ simple wardrobes ___ look ___ put-together.",
+          "cues": [],
+          "answers": [
+            "with",
+            "who",
+            "so"
+          ],
+          "full_sentence": "I've seen older people with simple wardrobes who look so put-together.",
+          "note": "with + noun | rel. pronoun who | so + adj"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "It's ___ ___ you put everything ___.",
+          "cues": [],
+          "answers": [
+            "about",
+            "how",
+            "together"
+          ],
+          "full_sentence": "It's about how you put everything together.",
+          "note": "be about how | put together"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "A good outfit tells ___ story ___ who you are, even ___ each piece ___ simple.",
+          "cues": [],
+          "answers": [
+            "a",
+            "about",
+            "when",
+            "is"
+          ],
+          "full_sentence": "A good outfit tells a story about who you are, even when each piece is simple.",
+          "note": "tell a story about | even when | each + singular is"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "T-shirts aren't really my ___, ___ I don't ___ printed ones ___ the design is ___, not cheap ___ ___.",
+          "cues": [
+            "preference",
+            "conj.",
+            "object to",
+            "conj.",
+            "refined/classy",
+            "conj.",
+            "gaudy/cheap"
+          ],
+          "answers": [
+            "thing",
+            "but",
+            "mind",
+            "if",
+            "tasteful",
+            "or",
+            "tacky"
+          ],
+          "full_sentence": "T-shirts aren't really my thing, but I don't mind printed ones if the design is tasteful, not cheap or tacky."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "I'd want ___ ___ ___ ___ ___ artist, not ___ prints.",
+          "cues": [
+            "unique",
+            "drawings/design",
+            "prep.",
+            "article",
+            "solo/indie",
+            "factory-made"
+          ],
+          "answers": [
+            "original",
+            "artwork",
+            "by",
+            "an",
+            "independent",
+            "mass-produced"
+          ],
+          "full_sentence": "I'd want original artwork by an independent artist, not mass-produced prints."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "That can ___ ___ T-shirt ___ ___ ___ ___ ___ art.",
+          "cues": [
+            "transform",
+            "article",
+            "prep.",
+            "article",
+            "okay to put on",
+            "work/item",
+            "prep."
+          ],
+          "answers": [
+            "turn",
+            "a",
+            "into",
+            "a",
+            "wearable",
+            "piece",
+            "of"
+          ],
+          "full_sentence": "That can turn a T-shirt into a wearable piece of art."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I ___ ___ tops ___ ___ cuts and ___, like off-the-shoulder and babydoll tops, ___ ___ my ___.",
+          "cues": [
+            "choose",
+            "prep.",
+            "prep.",
+            "standout/unique",
+            "shapes/outlines",
+            "rel. pronoun",
+            "complement nicely",
+            "body ratios"
+          ],
+          "answers": [
+            "go",
+            "for",
+            "with",
+            "distinctive",
+            "silhouettes",
+            "which",
+            "flatter",
+            "proportions"
+          ],
+          "full_sentence": "I go for tops with distinctive cuts and silhouettes, like off-the-shoulder and babydoll tops, which flatter my proportions."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I guess I've ___ most ___ my clothing ___ ___ those, so there's ___ ___ ___ ___ basics.",
+          "cues": [
+            "spent/wasted",
+            "prep.",
+            "spending plan",
+            "prep.",
+            "zero",
+            "space",
+            "remaining",
+            "prep."
+          ],
+          "answers": [
+            "blown",
+            "of",
+            "budget",
+            "on",
+            "no",
+            "room",
+            "left",
+            "for"
+          ],
+          "full_sentence": "I guess I've blown most of my clothing budget on those, so there's no room left for basics."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "And ___ home, I wear pajamas anyway, so ___ T-shirt would ___ ___.",
+          "cues": [
+            "prep.",
+            "article",
+            "verb",
+            "unnecessary"
+          ],
+          "answers": [
+            "at",
+            "a",
+            "be",
+            "redundant"
+          ],
+          "full_sentence": "And at home, I wear pajamas anyway, so a T-shirt would be redundant."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "___ I travel, I'd ___ ___ ___ something I can actually use, like ___ ___ ___ jewelry, a ring, ___ a little ___.",
+          "cues": [
+            "conj.",
+            "prefer",
+            "carry back",
+            "back to base",
+            "article",
+            "item",
+            "prep.",
+            "conj.",
+            "ring for keys"
+          ],
+          "answers": [
+            "When",
+            "rather",
+            "bring",
+            "home",
+            "a",
+            "piece",
+            "of",
+            "or",
+            "keychain"
+          ],
+          "full_sentence": "When I travel, I'd rather bring home something I can actually use, like a piece of jewelry, a ring, or a little keychain."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "Souvenir T-shirts are often ___ ___, and the designs are so ___ ___ the place ___ they ___ ___ ___ ___ your wardrobe.",
+          "cues": [
+            "badly",
+            "crafted",
+            "tied/limited",
+            "prep.",
+            "conj.",
+            "finish",
+            "particle",
+            "resting unused",
+            "prep."
+          ],
+          "answers": [
+            "poorly",
+            "made",
+            "specific",
+            "to",
+            "that",
+            "end",
+            "up",
+            "sitting",
+            "in"
+          ],
+          "full_sentence": "Souvenir T-shirts are often poorly made, and the designs are so specific to the place that they end up sitting in your wardrobe."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "I'd ___ ___ my money ___ something ___ ___ ___.",
+          "cues": [
+            "prefer",
+            "pay/use",
+            "prep.",
+            "useful",
+            "conj.",
+            "emotional"
+          ],
+          "answers": [
+            "rather",
+            "spend",
+            "on",
+            "practical",
+            "or",
+            "sentimental"
+          ],
+          "full_sentence": "I'd rather spend my money on something practical or sentimental."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "I don't think ___ T-shirt ___ ___ ___, ___ your age.",
+          "cues": [
+            "article",
+            "verb",
+            "naturally/by itself",
+            "stylish",
+            "no matter"
+          ],
+          "answers": [
+            "a",
+            "is",
+            "inherently",
+            "fashionable",
+            "whatever"
+          ],
+          "full_sentence": "I don't think a T-shirt is inherently fashionable, whatever your age."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I've seen older people ___ simple wardrobes ___ ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "rel. pronoun",
+            "appear",
+            "very",
+            "neat/polished"
+          ],
+          "answers": [
+            "with",
+            "who",
+            "look",
+            "so",
+            "put-together"
+          ],
+          "full_sentence": "I've seen older people with simple wardrobes who look so put-together."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "It's ___ ___ you ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "the way",
+            "combine",
+            "all items",
+            "as one"
+          ],
+          "answers": [
+            "about",
+            "how",
+            "put",
+            "everything",
+            "together"
+          ],
+          "full_sentence": "It's about how you put everything together."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "A good outfit ___ ___ ___ ___ who you are, even ___ ___ piece ___ ___.",
+          "cues": [
+            "shares/shows",
+            "article",
+            "narrative",
+            "prep.",
+            "conj.",
+            "every single",
+            "verb",
+            "plain/basic"
+          ],
+          "answers": [
+            "tells",
+            "a",
+            "story",
+            "about",
+            "when",
+            "each",
+            "is",
+            "simple"
+          ],
+          "full_sentence": "A good outfit tells a story about who you are, even when each piece is simple."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "T-shirts aren't ___ ___ ___, ___ I don't ___ ___ ones ___ the design is ___, not ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "really",
+            "my",
+            "thing",
+            "but",
+            "mind",
+            "printed",
+            "if",
+            "tasteful",
+            "cheap",
+            "or",
+            "tacky"
+          ],
+          "full_sentence": "T-shirts aren't really my thing, but I don't mind printed ones if the design is tasteful, not cheap or tacky."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "I'd want ___ ___ ___ ___ ___ ___, not ___ ___.",
+          "cues": [],
+          "answers": [
+            "original",
+            "artwork",
+            "by",
+            "an",
+            "independent",
+            "artist",
+            "mass-produced",
+            "prints"
+          ],
+          "full_sentence": "I'd want original artwork by an independent artist, not mass-produced prints."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "That can ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "turn",
+            "a",
+            "T-shirt",
+            "into",
+            "a",
+            "wearable",
+            "piece",
+            "of",
+            "art"
+          ],
+          "full_sentence": "That can turn a T-shirt into a wearable piece of art."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I ___ ___ tops ___ ___ ___ and ___, like off-the-shoulder and babydoll tops, ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "go",
+            "for",
+            "with",
+            "distinctive",
+            "cuts",
+            "silhouettes",
+            "which",
+            "flatter",
+            "my",
+            "proportions"
+          ],
+          "full_sentence": "I go for tops with distinctive cuts and silhouettes, like off-the-shoulder and babydoll tops, which flatter my proportions."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I guess I've ___ ___ ___ my ___ ___ ___ those, so ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "blown",
+            "most",
+            "of",
+            "clothing",
+            "budget",
+            "on",
+            "there's",
+            "no",
+            "room",
+            "left",
+            "for",
+            "basics"
+          ],
+          "full_sentence": "I guess I've blown most of my clothing budget on those, so there's no room left for basics."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "And ___ ___, I wear pajamas anyway, so ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "at",
+            "home",
+            "a",
+            "T-shirt",
+            "would",
+            "be",
+            "redundant"
+          ],
+          "full_sentence": "And at home, I wear pajamas anyway, so a T-shirt would be redundant."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ I travel, I'd ___ ___ ___ ___ I can ___ ___, like ___ ___ ___ ___, a ring, ___ a little ___.",
+          "cues": [],
+          "answers": [
+            "When",
+            "rather",
+            "bring",
+            "home",
+            "something",
+            "actually",
+            "use",
+            "a",
+            "piece",
+            "of",
+            "jewelry",
+            "or",
+            "keychain"
+          ],
+          "full_sentence": "When I travel, I'd rather bring home something I can actually use, like a piece of jewelry, a ring, or a little keychain."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "Souvenir T-shirts are often ___ ___, and the designs are ___ ___ ___ the place ___ they ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "poorly",
+            "made",
+            "so",
+            "specific",
+            "to",
+            "that",
+            "end",
+            "up",
+            "sitting",
+            "in",
+            "your",
+            "wardrobe"
+          ],
+          "full_sentence": "Souvenir T-shirts are often poorly made, and the designs are so specific to the place that they end up sitting in your wardrobe."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "I'd ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "rather",
+            "spend",
+            "my",
+            "money",
+            "on",
+            "something",
+            "practical",
+            "or",
+            "sentimental"
+          ],
+          "full_sentence": "I'd rather spend my money on something practical or sentimental."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "I don't think ___ ___ ___ ___ ___, ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "T-shirt",
+            "is",
+            "inherently",
+            "fashionable",
+            "whatever",
+            "your",
+            "age"
+          ],
+          "full_sentence": "I don't think a T-shirt is inherently fashionable, whatever your age."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I've seen older people ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "with",
+            "simple",
+            "wardrobes",
+            "who",
+            "look",
+            "so",
+            "put-together"
+          ],
+          "full_sentence": "I've seen older people with simple wardrobes who look so put-together."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "It's ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "about",
+            "how",
+            "you",
+            "put",
+            "everything",
+            "together"
+          ],
+          "full_sentence": "It's about how you put everything together."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "A good outfit ___ ___ ___ ___ ___ ___ ___, even ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "tells",
+            "a",
+            "story",
+            "about",
+            "who",
+            "you",
+            "are",
+            "when",
+            "each",
+            "piece",
+            "is",
+            "simple"
+          ],
+          "full_sentence": "A good outfit tells a story about who you are, even when each piece is simple."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "not really my thing",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Music preferences",
+              "prompt": "Say heavy metal concerts do not suit your taste.",
+              "answer": "Loud rock concerts aren't really my thing, so I usually stick to smaller acoustic shows."
+            },
+            {
+              "label": "B",
+              "context": "Weekend activities",
+              "prompt": "Say clubbing is not what you enjoy on a Friday night.",
+              "answer": "Honestly, going to nightclubs isn't really my thing anymore."
+            },
+            {
+              "label": "C",
+              "context": "Food choices",
+              "prompt": "Say extremely sweet desserts do not appeal to you.",
+              "answer": "Super sugary desserts aren't really my thing, though I love dark chocolate."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "go for [something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Ordering at a cafe",
+              "prompt": "Say you usually pick iced matcha over espresso.",
+              "answer": "When I'm at a coffee shop, I usually go for an iced matcha latte instead of espresso."
+            },
+            {
+              "label": "B",
+              "context": "Choosing a movie",
+              "prompt": "Say you prefer mystery thrillers over comedies.",
+              "answer": "On movie nights, I almost always go for a tense thriller rather than a rom-com."
+            },
+            {
+              "label": "C",
+              "context": "Buying shoes",
+              "prompt": "Say you choose comfort over trendy styles.",
+              "answer": "Whenever I buy shoes, I go for comfort first and looks second."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "blow [my budget] on [something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Vacation spending",
+              "prompt": "Say you spent most of your trip money on food.",
+              "answer": "I ended up blowing half my travel budget on local restaurants."
+            },
+            {
+              "label": "B",
+              "context": "Hobby gear",
+              "prompt": "Say you spent too much on art supplies last month.",
+              "answer": "I blew my entire hobby budget on new watercolors before the month even started."
+            },
+            {
+              "label": "C",
+              "context": "Concert tickets",
+              "prompt": "Say you do not want to spend all your savings on one show.",
+              "answer": "I love that band, but I'm not going to blow my savings on front-row tickets."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "end up sitting in [somewhere]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Kitchen gadgets",
+              "prompt": "Say novelty appliances usually go unused in a cabinet.",
+              "answer": "Whenever I buy a fancy kitchen gadget, it ends up sitting in a drawer."
+            },
+            {
+              "label": "B",
+              "context": "Unread books",
+              "prompt": "Say impulse book buys collect dust on your shelf.",
+              "answer": "Half the books I buy on sale just end up sitting on my shelf unread."
+            },
+            {
+              "label": "C",
+              "context": "Gym equipment",
+              "prompt": "Say cheap dumbbells stay unused under the bed.",
+              "answer": "My friend bought a pull-up bar that ended up sitting in his closet for a year."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "turn [X] into [Y]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Everyday cooking",
+              "prompt": "Say fresh herbs make plain rice taste like a real meal.",
+              "answer": "A handful of herbs and chili oil can turn plain rice into an amazing meal."
+            },
+            {
+              "label": "B",
+              "context": "Side hobbies",
+              "prompt": "Say she transformed weekend baking into a small business.",
+              "answer": "My cousin managed to turn her weekend baking habit into a profitable side business."
+            },
+            {
+              "label": "C",
+              "context": "Apartment decor",
+              "prompt": "Say warm lamps make a cold dorm room feel cozy.",
+              "answer": "String lights and a small rug can turn a sterile dorm room into a cozy space."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "there's no room left for [something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A packed suitcase",
+              "prompt": "Say your bag is so full you cannot fit extra shoes.",
+              "answer": "I packed so many sweaters that there's no room left for an extra pair of shoes."
+            },
+            {
+              "label": "B",
+              "context": "A busy schedule",
+              "prompt": "Say your week is completely booked with no space for new plans.",
+              "answer": "Between classes and work, there's no room left for another project this month."
+            },
+            {
+              "label": "C",
+              "context": "Phone storage",
+              "prompt": "Say your videos filled up your phone memory.",
+              "answer": "My photo library is huge, so there's no room left for any new apps."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "tell a story about [someone/something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Decorating a home",
+              "prompt": "Say souvenirs on a shelf reflect where you have traveled.",
+              "answer": "Every little object on that bookshelf tells a story about where I've been."
+            },
+            {
+              "label": "B",
+              "context": "Photography",
+              "prompt": "Say a candid street photo captures the mood of a neighborhood.",
+              "answer": "I love street photos because a single shot can tell a story about a whole city."
+            },
+            {
+              "label": "C",
+              "context": "Local recipes",
+              "prompt": "Say traditional dishes reflect family history.",
+              "answer": "My grandma's handwritten recipe notebook tells a story about our family's history."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "it's about how you put everything together",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Hosting dinner",
+              "prompt": "Say a great dinner party relies on combining food, music, and lighting.",
+              "answer": "You don't need expensive food to host well; it's about how you put everything together."
+            },
+            {
+              "label": "B",
+              "context": "Giving a presentation",
+              "prompt": "Say clear slides matter less than how the whole talk connects.",
+              "answer": "Good slides are nice, but really it's about how you put everything together when you speak."
+            },
+            {
+              "label": "C",
+              "context": "Interior design",
+              "prompt": "Say affordable furniture still looks great when styled cohesively.",
+              "answer": "IKEA furniture can look high-end; it's just about how you put everything together."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I'd want original artwork by a independent artist, not mass-produced prints.",
+          "corrected": "I'd want original artwork by an independent artist, not mass-produced prints.",
+          "focus": "indefinite article before vowel sound: 'an independent artist' (not 'a independent artist')"
+        },
+        {
+          "id": "e2",
+          "flawed": "That can turn a T-shirt to a wearable piece of art.",
+          "corrected": "That can turn a T-shirt into a wearable piece of art.",
+          "focus": "phrasal verb preposition: 'turn X into Y' (not 'turn X to Y')"
+        },
+        {
+          "id": "e3",
+          "flawed": "I guess I've blown most of my clothing budget in those, so there's no room left for basics.",
+          "corrected": "I guess I've blown most of my clothing budget on those, so there's no room left for basics.",
+          "focus": "collocation preposition: 'blow budget on' (not 'blow budget in')"
+        },
+        {
+          "id": "e4",
+          "flawed": "When I travel, I'd rather bringing home something I can actually use.",
+          "corrected": "When I travel, I'd rather bring home something I can actually use.",
+          "focus": "verb pattern: 'would rather + bare infinitive' (not gerund 'bringing')"
+        },
+        {
+          "id": "e5",
+          "flawed": "Souvenir T-shirts are often poorly made, and they end up sit in your wardrobe.",
+          "corrected": "Souvenir T-shirts are often poorly made, and they end up sitting in your wardrobe.",
+          "focus": "verb pattern: 'end up + V-ing' (not bare verb 'sit')"
+        },
+        {
+          "id": "e6",
+          "flawed": "The designs are so specific about the place that they rarely get worn.",
+          "corrected": "The designs are so specific to the place that they rarely get worn.",
+          "focus": "dependent preposition: 'specific to' (not 'specific about' here)"
+        },
+        {
+          "id": "e7",
+          "flawed": "I'd rather spend my money for something practical or sentimental.",
+          "corrected": "I'd rather spend my money on something practical or sentimental.",
+          "focus": "dependent preposition: 'spend money on' (not 'spend money for')"
+        },
+        {
+          "id": "e8",
+          "flawed": "I don't think a T-shirt are inherently fashionable, whatever your age.",
+          "corrected": "I don't think a T-shirt is inherently fashionable, whatever your age.",
+          "focus": "subject-verb agreement: 'a T-shirt is' (not 'are')"
+        },
+        {
+          "id": "e9",
+          "flawed": "It's about how you put everything up together.",
+          "corrected": "It's about how you put everything together.",
+          "focus": "phrasal verb: 'put everything together' (no extra 'up')"
+        },
+        {
+          "id": "e10",
+          "flawed": "A good outfit tells a story about who you are, even when each pieces is simple.",
+          "corrected": "A good outfit tells a story about who you are, even when each piece is simple.",
+          "focus": "determiner agreement: 'each piece' singular (not 'each pieces')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "not really my thing",
+            "don't mind printed ones",
+            "design is tasteful",
+            "not cheap or tacky"
+          ],
+          "answer": "T-shirts aren't really my thing, but I don't mind printed ones if the design is tasteful, not cheap or tacky."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "original artwork",
+            "independent artist",
+            "not mass-produced prints"
+          ],
+          "answer": "I'd want original artwork by an independent artist, not mass-produced prints."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "turn a T-shirt into",
+            "a wearable piece of art"
+          ],
+          "answer": "That can turn a T-shirt into a wearable piece of art."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "go for tops",
+            "distinctive cuts and silhouettes",
+            "off-the-shoulder and babydoll",
+            "flatter my proportions"
+          ],
+          "answer": "I go for tops with distinctive cuts and silhouettes, like off-the-shoulder and babydoll tops, which flatter my proportions."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "blown most of",
+            "clothing budget on those",
+            "no room left for basics"
+          ],
+          "answer": "I guess I've blown most of my clothing budget on those, so there's no room left for basics."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "at home",
+            "wear pajamas anyway",
+            "a T-shirt would be redundant"
+          ],
+          "answer": "And at home, I wear pajamas anyway, so a T-shirt would be redundant."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "when I travel",
+            "I'd rather bring home",
+            "something I can actually use",
+            "jewelry, ring, or keychain"
+          ],
+          "answer": "When I travel, I'd rather bring home something I can actually use, like a piece of jewelry, a ring, or a little keychain."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "poorly made",
+            "so specific to the place",
+            "end up sitting",
+            "in your wardrobe"
+          ],
+          "answer": "Souvenir T-shirts are often poorly made, and the designs are so specific to the place that they end up sitting in your wardrobe."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "I'd rather spend my money",
+            "practical or sentimental"
+          ],
+          "answer": "I'd rather spend my money on something practical or sentimental."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "don't think",
+            "inherently fashionable",
+            "whatever your age"
+          ],
+          "answer": "I don't think a T-shirt is inherently fashionable, whatever your age."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "seen older people",
+            "simple wardrobes",
+            "look so put-together"
+          ],
+          "answer": "I've seen older people with simple wardrobes who look so put-together."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "it's about",
+            "how you put everything together"
+          ],
+          "answer": "It's about how you put everything together."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "a good outfit",
+            "tells a story",
+            "about who you are",
+            "even when each piece is simple"
+          ],
+          "answer": "A good outfit tells a story about who you are, even when each piece is simple."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you like T-shirts with pictures or prints?",
+          "target_phrases": [
+            "not really my thing",
+            "cheap or tacky",
+            "a well-designed graphic tee",
+            "original artwork",
+            "mass-produced prints",
+            "turn a T-shirt into a wearable piece of art"
+          ],
+          "model_answer": "T-shirts aren't really my thing, but I don't mind printed ones if the design is tasteful, not cheap or tacky. A well-designed graphic tee can actually be pretty interesting. I'd want original artwork by an independent artist, not mass-produced prints. That can turn a T-shirt into a wearable piece of art.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "How often do you wear T-shirts?",
+          "target_phrases": [
+            "hardly ever",
+            "go for tops with distinctive cuts",
+            "flatter my proportions",
+            "blow most of my budget on those",
+            "there's no room left for basics",
+            "be redundant"
+          ],
+          "model_answer": "Hardly ever. I don't think I own a single basic T-shirt. I go for tops with distinctive cuts and silhouettes, like off-the-shoulder and babydoll tops, which flatter my proportions. I guess I've blown most of my clothing budget on those, so there's no room left for basics. And at home, I wear pajamas anyway, so a T-shirt would be redundant.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Have you ever bought a T-shirt as a souvenir from a holiday?",
+          "target_phrases": [
+            "I'd rather bring home something useful",
+            "bring home something",
+            "make better keepsakes"
+          ],
+          "model_answer": "No. I haven't traveled much, so I haven't had many chances, and I don't really wear T-shirts anyway. When I travel, I'd rather bring home something I can actually use, like a piece of jewelry, a ring, or a little keychain. Those make better keepsakes for me.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Would you buy T-shirts as souvenirs when traveling?",
+          "target_phrases": [
+            "poorly made",
+            "so specific to the place that...",
+            "end up sitting in your wardrobe"
+          ],
+          "model_answer": "Probably not. There are so many better options, like a tote bag, a little pouch, jewelry, or a keychain. Souvenir T-shirts are often poorly made, and the designs are so specific to the place that they end up sitting in your wardrobe. I'd rather spend my money on something practical or sentimental.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Do you think T-shirts are fashionable, including for older people?",
+          "target_phrases": [
+            "inherently fashionable",
+            "whatever your age",
+            "depend on the styling",
+            "look put-together",
+            "put everything together",
+            "tell a story about who you are"
+          ],
+          "model_answer": "I don't think a T-shirt is inherently fashionable, whatever your age. It's a basic item, so it all depends on the styling. A plain tee with the right pants and accessories can look amazing. I've seen older people with simple wardrobes who look so put-together. For me, fashion isn't about any individual piece. It's about how you put everything together. A good outfit tells a story about who you are, even when each piece is simple.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2230 @@
+{
+  "card_id": "sp2_card31_grandparents_job_farming",
+  "card_number": 31,
+  "part": "Speaking Part 2",
+  "category": "Objects, Websites & Technology",
+  "prompt": "One of your grandparents' jobs",
+  "subject": "Grandpa's farming",
+  "cue_points": [
+    "What the job was",
+    "Where and how he/she did it",
+    "What was difficult about the job",
+    "And explain how you feel about this job"
+  ],
+  "source_question_bank_id": "C031",
+  "word_count": 290,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 27,
+    "core_sentences": 17,
+    "gap_fill_items_total": 51,
+    "pass1_total_blanks": 71,
+    "pass2_total_blanks": 111,
+    "pass3_total_blanks": 216,
+    "reconstruction_items": 17,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 11
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Family Farming Background",
+      "summary": "Introduce the grandfather's lifelong job in farming, his peaceful passing, and how the speaker's father carried on the work.",
+      "sentence_ids": [
+        "c31_s01",
+        "c31_s02",
+        "c31_s03"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful expression from Part 1 with its accurate meaning.",
+          "items": [
+            {
+              "id": "p1_m_01",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "pass away",
+              "meaning": "die (used politely and gently)"
+            },
+            {
+              "id": "p1_m_02",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "surrounded by family",
+              "meaning": "with close relatives present at one's side"
+            },
+            {
+              "id": "p1_m_03",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "live a full, happy life",
+              "meaning": "have a rich, satisfying, and joyful existence"
+            },
+            {
+              "id": "p1_m_04",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "carry on",
+              "meaning": "continue doing an activity or tradition"
+            },
+            {
+              "id": "p1_m_05",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "work the land",
+              "meaning": "farm and cultivate crops for a living"
+            },
+            {
+              "id": "p1_m_06",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "see firsthand",
+              "meaning": "witness something directly through personal experience"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill each blank with the exact grammatical form, article, preposition, or linker from the script.",
+          "items": [
+            {
+              "id": "p1_g1_01",
+              "sentence_id": "c31_s01",
+              "prompt": "One job in my family ___ I've always respected ___ farming, ___ is what my grandpa ___ ___ most of his life.",
+              "cues": [],
+              "answers": [
+                "that",
+                "is",
+                "which",
+                "did",
+                "for"
+              ],
+              "full_sentence": "One job in my family that I've always respected is farming, which is what my grandpa did for most of his life."
+            },
+            {
+              "id": "p1_g1_02",
+              "sentence_id": "c31_s02",
+              "prompt": "He actually passed ___ peacefully earlier ___ summer surrounded ___ family, ___ ___ a really full, happy life.",
+              "cues": [],
+              "answers": [
+                "away",
+                "this",
+                "by",
+                "after",
+                "living"
+              ],
+              "full_sentence": "He actually passed away peacefully earlier this summer surrounded by family, after living a really full, happy life."
+            },
+            {
+              "id": "p1_g1_03",
+              "sentence_id": "c31_s03",
+              "prompt": "My dad ___ carried on ___ the land, ___ I ___ up seeing firsthand ___ that kind of work actually takes.",
+              "cues": [],
+              "answers": [
+                "has",
+                "working",
+                "so",
+                "grew",
+                "what"
+              ],
+              "full_sentence": "My dad has carried on working the land, so I grew up seeing firsthand what that kind of work actually takes."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic or grammar cues to restore the exact collocations, vocabulary, and grammar forms.",
+          "items": [
+            {
+              "id": "p1_g2_01",
+              "sentence_id": "c31_s01",
+              "prompt": "___ in my family that I've ___ ___ is ___, ___ is what my grandpa ___ for ___ his life.",
+              "cues": [
+                "single occupation",
+                "at all times",
+                "admired",
+                "agriculture",
+                "relative pron: referring to farming",
+                "past of do",
+                "majority"
+              ],
+              "answers": [
+                "One job",
+                "always",
+                "respected",
+                "farming",
+                "which",
+                "did",
+                "most of"
+              ],
+              "full_sentence": "One job in my family that I've always respected is farming, which is what my grandpa did for most of his life."
+            },
+            {
+              "id": "p1_g2_02",
+              "sentence_id": "c31_s02",
+              "prompt": "He ___ ___ ___ ___ this summer ___ family, ___ ___ a ___, happy life.",
+              "cues": [
+                "in fact",
+                "died gently",
+                "calmly",
+                "previously",
+                "encircled by",
+                "time conj: following",
+                "gerund: leading",
+                "very rich"
+              ],
+              "answers": [
+                "actually",
+                "passed away",
+                "peacefully",
+                "earlier",
+                "surrounded by",
+                "after",
+                "living",
+                "really full"
+              ],
+              "full_sentence": "He actually passed away peacefully earlier this summer surrounded by family, after living a really full, happy life."
+            },
+            {
+              "id": "p1_g2_03",
+              "sentence_id": "c31_s03",
+              "prompt": "My dad has ___ ___ ___, ___ I ___ ___ ___ what that kind of work actually ___.",
+              "cues": [
+                "continued",
+                "tilling",
+                "soil/fields",
+                "result conj",
+                "became older",
+                "gerund: witnessing",
+                "directly",
+                "requires"
+              ],
+              "answers": [
+                "carried on",
+                "working",
+                "the land",
+                "so",
+                "grew up",
+                "seeing",
+                "firsthand",
+                "takes"
+              ],
+              "full_sentence": "My dad has carried on working the land, so I grew up seeing firsthand what that kind of work actually takes."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by completing all missing grammar and content blanks without cues.",
+          "items": [
+            {
+              "id": "p1_g3_01",
+              "sentence_id": "c31_s01",
+              "prompt": "One ___ in my ___ ___ I've ___ ___ ___ ___, ___ is ___ my grandpa ___ ___ ___ of his ___.",
+              "cues": [],
+              "answers": [
+                "job",
+                "family",
+                "that",
+                "always",
+                "respected",
+                "is",
+                "farming",
+                "which",
+                "what",
+                "did",
+                "for",
+                "most",
+                "life"
+              ],
+              "full_sentence": "One job in my family that I've always respected is farming, which is what my grandpa did for most of his life."
+            },
+            {
+              "id": "p1_g3_02",
+              "sentence_id": "c31_s02",
+              "prompt": "He ___ ___ ___ ___ ___ this ___ ___ ___ family, ___ ___ a ___ ___, ___ life.",
+              "cues": [],
+              "answers": [
+                "actually",
+                "passed",
+                "away",
+                "peacefully",
+                "earlier",
+                "summer",
+                "surrounded",
+                "by",
+                "after",
+                "living",
+                "really",
+                "full",
+                "happy"
+              ],
+              "full_sentence": "He actually passed away peacefully earlier this summer surrounded by family, after living a really full, happy life."
+            },
+            {
+              "id": "p1_g3_03",
+              "sentence_id": "c31_s03",
+              "prompt": "My ___ ___ ___ ___ ___ the ___, ___ I ___ ___ ___ ___ ___ that ___ of work ___ ___.",
+              "cues": [],
+              "answers": [
+                "dad",
+                "has",
+                "carried",
+                "on",
+                "working",
+                "land",
+                "so",
+                "grew",
+                "up",
+                "seeing",
+                "firsthand",
+                "what",
+                "kind",
+                "actually",
+                "takes"
+              ],
+              "full_sentence": "My dad has carried on working the land, so I grew up seeing firsthand what that kind of work actually takes."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to reconstruct each full sentence accurately.",
+          "items": [
+            {
+              "id": "p1_rc_01",
+              "sentence_id": "c31_s01",
+              "cues": [
+                "job",
+                "family",
+                "always respected",
+                "farming",
+                "grandpa did",
+                "most of his life"
+              ],
+              "answer": "One job in my family that I've always respected is farming, which is what my grandpa did for most of his life."
+            },
+            {
+              "id": "p1_rc_02",
+              "sentence_id": "c31_s02",
+              "cues": [
+                "passed away",
+                "peacefully",
+                "earlier this summer",
+                "surrounded by family",
+                "full, happy life"
+              ],
+              "answer": "He actually passed away peacefully earlier this summer surrounded by family, after living a really full, happy life."
+            },
+            {
+              "id": "p1_rc_03",
+              "sentence_id": "c31_s03",
+              "cues": [
+                "dad",
+                "carried on",
+                "working the land",
+                "grew up",
+                "seeing firsthand",
+                "actually takes"
+              ],
+              "answer": "My dad has carried on working the land, so I grew up seeing firsthand what that kind of work actually takes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Location and Farming Scale",
+      "summary": "Describe the village outside Hue and contrast large commercial operations with traditional small-scale family farming.",
+      "sentence_ids": [
+        "c31_s04",
+        "c31_s05",
+        "c31_s06",
+        "c31_s07"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful expression from Part 2 with its accurate meaning.",
+          "items": [
+            {
+              "id": "p2_m_01",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "on the outskirts of",
+              "meaning": "in the outer area just outside a city or town"
+            },
+            {
+              "id": "p2_m_02",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "huge commercial operation",
+              "meaning": "large-scale business run for profit"
+            },
+            {
+              "id": "p2_m_03",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "heavy machinery",
+              "meaning": "large, powerful industrial or agricultural vehicles"
+            },
+            {
+              "id": "p2_m_04",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "small-scale farming",
+              "meaning": "agriculture done on a modest area of land"
+            },
+            {
+              "id": "p2_m_05",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "a modest plot of land",
+              "meaning": "a small, simple piece of farmland"
+            },
+            {
+              "id": "p2_m_06",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "nonstop physical labor",
+              "meaning": "continuous, exhausting manual work"
+            },
+            {
+              "id": "p2_m_07",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "make ends meet",
+              "meaning": "earn just enough money to pay for basic needs"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill each blank with the exact grammatical form, article, preposition, or linker from the script.",
+          "items": [
+            {
+              "id": "p2_g1_01",
+              "sentence_id": "c31_s04",
+              "prompt": "My grandpa ___ ___ a small village ___ the outskirts ___ Huế.",
+              "cues": [],
+              "answers": [
+                "farmed",
+                "in",
+                "on",
+                "of"
+              ],
+              "full_sentence": "My grandpa farmed in a small village on the outskirts of Huế."
+            },
+            {
+              "id": "p2_g1_02",
+              "sentence_id": "c31_s05",
+              "prompt": "And ___ I say farming, I ___ mean some huge commercial operation ___ heavy machinery and hundreds ___ hectares.",
+              "cues": [],
+              "answers": [
+                "when",
+                "don't",
+                "with",
+                "of"
+              ],
+              "full_sentence": "And when I say farming, I don't mean some huge commercial operation with heavy machinery and hundreds of hectares."
+            },
+            {
+              "id": "p2_g1_03",
+              "sentence_id": "c31_s06",
+              "prompt": "It ___ tr___ditional, small-scale farming: a modest plot ___ l___, basic hand tools, and nonstop physical labor.",
+              "cues": [],
+              "answers": [
+                "was",
+                "a",
+                "of",
+                "and"
+              ],
+              "full_sentence": "It was traditional, small-scale farming: a modest plot of land, basic hand tools, and nonstop physical labor."
+            },
+            {
+              "id": "p2_g1_04",
+              "sentence_id": "c31_s07",
+              "prompt": "___ simply ___ most families ___ our village ___ ends meet.",
+              "cues": [],
+              "answers": [
+                "That's",
+                "how",
+                "in",
+                "made"
+              ],
+              "full_sentence": "That's simply how most families in our village made ends meet."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic or grammar cues to restore the exact collocations, vocabulary, and grammar forms.",
+          "items": [
+            {
+              "id": "p2_g2_01",
+              "sentence_id": "c31_s04",
+              "prompt": "My grandpa ___ in a ___ ___ on the ___ ___ Huế.",
+              "cues": [
+                "cultivated",
+                "tiny",
+                "rural town",
+                "outer edge",
+                "prep: belonging to"
+              ],
+              "answers": [
+                "farmed",
+                "small",
+                "village",
+                "outskirts",
+                "of"
+              ],
+              "full_sentence": "My grandpa farmed in a small village on the outskirts of Huế."
+            },
+            {
+              "id": "p2_g2_02",
+              "sentence_id": "c31_s05",
+              "prompt": "And when I ___ farming, I don't ___ some ___ ___ ___ with ___ ___ and ___ of hectares.",
+              "cues": [
+                "mention",
+                "refer to",
+                "massive",
+                "for-profit",
+                "enterprise",
+                "bulky",
+                "equipment",
+                "many 100s"
+              ],
+              "answers": [
+                "say",
+                "mean",
+                "huge",
+                "commercial",
+                "operation",
+                "heavy",
+                "machinery",
+                "hundreds"
+              ],
+              "full_sentence": "And when I say farming, I don't mean some huge commercial operation with heavy machinery and hundreds of hectares."
+            },
+            {
+              "id": "p2_g2_03",
+              "sentence_id": "c31_s06",
+              "prompt": "It was ___, ___ farming: a ___ ___ of land, ___ ___, and ___ ___.",
+              "cues": [
+                "old-style",
+                "limited-size",
+                "humble",
+                "patch",
+                "simple",
+                "manual gear",
+                "continuous",
+                "bodily work"
+              ],
+              "answers": [
+                "traditional",
+                "small-scale",
+                "modest",
+                "plot",
+                "basic",
+                "hand tools",
+                "nonstop",
+                "physical labor"
+              ],
+              "full_sentence": "It was traditional, small-scale farming: a modest plot of land, basic hand tools, and nonstop physical labor."
+            },
+            {
+              "id": "p2_g2_04",
+              "sentence_id": "c31_s07",
+              "prompt": "That's ___ how ___ ___ in our ___ ___ ___.",
+              "cues": [
+                "just",
+                "majority",
+                "households",
+                "rural town",
+                "earned",
+                "enough to live"
+              ],
+              "answers": [
+                "simply",
+                "most",
+                "families",
+                "village",
+                "made",
+                "ends meet"
+              ],
+              "full_sentence": "That's simply how most families in our village made ends meet."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by completing all missing grammar and content blanks without cues.",
+          "items": [
+            {
+              "id": "p2_g3_01",
+              "sentence_id": "c31_s04",
+              "prompt": "My ___ ___ ___ a ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "grandpa",
+                "farmed",
+                "in",
+                "small",
+                "village",
+                "on",
+                "the",
+                "outskirts",
+                "of",
+                "Huế"
+              ],
+              "full_sentence": "My grandpa farmed in a small village on the outskirts of Huế."
+            },
+            {
+              "id": "p2_g3_02",
+              "sentence_id": "c31_s05",
+              "prompt": "And ___ I ___ farming, I ___ ___ ___ ___ ___ ___ ___ ___ ___ and ___ of ___.",
+              "cues": [],
+              "answers": [
+                "when",
+                "say",
+                "don't",
+                "mean",
+                "some",
+                "huge",
+                "commercial",
+                "operation",
+                "with",
+                "heavy",
+                "machinery",
+                "hundreds",
+                "hectares"
+              ],
+              "full_sentence": "And when I say farming, I don't mean some huge commercial operation with heavy machinery and hundreds of hectares."
+            },
+            {
+              "id": "p2_g3_03",
+              "sentence_id": "c31_s06",
+              "prompt": "It ___ ___, ___ ___: a ___ ___ of ___, ___ ___ ___, and ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "was",
+                "traditional",
+                "small-scale",
+                "farming",
+                "modest",
+                "plot",
+                "land",
+                "basic",
+                "hand",
+                "tools",
+                "nonstop",
+                "physical",
+                "labor"
+              ],
+              "full_sentence": "It was traditional, small-scale farming: a modest plot of land, basic hand tools, and nonstop physical labor."
+            },
+            {
+              "id": "p2_g3_04",
+              "sentence_id": "c31_s07",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "That's",
+                "simply",
+                "how",
+                "most",
+                "families",
+                "in",
+                "our",
+                "village",
+                "made",
+                "ends",
+                "meet"
+              ],
+              "full_sentence": "That's simply how most families in our village made ends meet."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to reconstruct each full sentence accurately.",
+          "items": [
+            {
+              "id": "p2_rc_01",
+              "sentence_id": "c31_s04",
+              "cues": [
+                "grandpa farmed",
+                "small village",
+                "outskirts",
+                "Huế"
+              ],
+              "answer": "My grandpa farmed in a small village on the outskirts of Huế."
+            },
+            {
+              "id": "p2_rc_02",
+              "sentence_id": "c31_s05",
+              "cues": [
+                "when I say",
+                "don't mean",
+                "huge commercial operation",
+                "heavy machinery",
+                "hundreds of hectares"
+              ],
+              "answer": "And when I say farming, I don't mean some huge commercial operation with heavy machinery and hundreds of hectares."
+            },
+            {
+              "id": "p2_rc_03",
+              "sentence_id": "c31_s06",
+              "cues": [
+                "traditional",
+                "small-scale",
+                "modest plot of land",
+                "basic hand tools",
+                "nonstop physical labor"
+              ],
+              "answer": "It was traditional, small-scale farming: a modest plot of land, basic hand tools, and nonstop physical labor."
+            },
+            {
+              "id": "p2_rc_04",
+              "sentence_id": "c31_s07",
+              "cues": [
+                "simply how",
+                "most families",
+                "village",
+                "made ends meet"
+              ],
+              "answer": "That's simply how most families in our village made ends meet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Crops, Yard Plants, and Resilience",
+      "summary": "Detail the staple crops, seasonal vegetables, fruit trees, and the stubborn orchid symbolizing persistence.",
+      "sentence_ids": [
+        "c31_s08",
+        "c31_s09",
+        "c31_s10",
+        "c31_s11"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful expression from Part 3 with its accurate meaning.",
+          "items": [
+            {
+              "id": "p3_m_01",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "seasonal veggies",
+              "meaning": "fresh produce harvested during specific times of year"
+            },
+            {
+              "id": "p3_m_02",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "cut down",
+              "meaning": "fell a tree by sawing or chopping its trunk"
+            },
+            {
+              "id": "p3_m_03",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "too tall to manage",
+              "meaning": "grown too high to safely trim or care for"
+            },
+            {
+              "id": "p3_m_04",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "stubborn orchid",
+              "meaning": "flowering plant that refuses to die despite harsh conditions"
+            },
+            {
+              "id": "p3_m_05",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "brutal central Vietnamese heat",
+              "meaning": "extremely harsh hot weather in that region"
+            },
+            {
+              "id": "p3_m_06",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "think of his persistence",
+              "meaning": "remember someone's steady determination"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill each blank with the exact grammatical form, article, preposition, or linker from the script.",
+          "items": [
+            {
+              "id": "p3_g1_01",
+              "sentence_id": "c31_s08",
+              "prompt": "Rice and cassava ___ his main crops, ___ he also ___ seasonal veggies ___ water spinach, sweet potato vines, chili peppers, and tomatoes.",
+              "cues": [],
+              "answers": [
+                "were",
+                "though",
+                "grew",
+                "like"
+              ],
+              "full_sentence": "Rice and cassava were his main crops, though he also grew seasonal veggies like water spinach, sweet potato vines, chili peppers, and tomatoes."
+            },
+            {
+              "id": "p3_g1_02",
+              "sentence_id": "c31_s09",
+              "prompt": "___ the yard, we ___ fruit trees like papaya, jackfruit, and dragon fruit, plus a massive coconut tree we eventually had ___ ___ down ___ it got way ___o tall to manage.",
+              "cues": [],
+              "answers": [
+                "Around",
+                "had",
+                "to",
+                "cut",
+                "because",
+                "to"
+              ],
+              "full_sentence": "Around the yard, we had fruit trees like papaya, jackfruit, and dragon fruit, plus a massive coconut tree we eventually had to cut down because it got way too tall to manage."
+            },
+            {
+              "id": "p3_g1_03",
+              "sentence_id": "c31_s10",
+              "prompt": "He even planted flowers, ___ one stubborn orchid ___ somehow ___ storms, floods, ___ brutal central Vietnamese heat.",
+              "cues": [],
+              "answers": [
+                "including",
+                "that",
+                "survived",
+                "and"
+              ],
+              "full_sentence": "He even planted flowers, including one stubborn orchid that somehow survived storms, floods, and brutal central Vietnamese heat."
+            },
+            {
+              "id": "p3_g1_04",
+              "sentence_id": "c31_s11",
+              "prompt": "It's ___ ___ there today, and I always think ___ his persistence ___ I see it.",
+              "cues": [],
+              "answers": [
+                "still",
+                "blooming",
+                "of",
+                "whenever"
+              ],
+              "full_sentence": "It's still blooming there today, and I always think of his persistence whenever I see it."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic or grammar cues to restore the exact collocations, vocabulary, and grammar forms.",
+          "items": [
+            {
+              "id": "p3_g2_01",
+              "sentence_id": "c31_s08",
+              "prompt": "Rice and cassava were his ___ ___, ___ he ___ ___ ___ ___ like water spinach, sweet potato vines, chili peppers, and tomatoes.",
+              "cues": [
+                "primary",
+                "farm plants",
+                "contrast conj",
+                "in addition",
+                "cultivated",
+                "time-of-year",
+                "greens"
+              ],
+              "answers": [
+                "main",
+                "crops",
+                "though",
+                "also",
+                "grew",
+                "seasonal",
+                "veggies"
+              ],
+              "full_sentence": "Rice and cassava were his main crops, though he also grew seasonal veggies like water spinach, sweet potato vines, chili peppers, and tomatoes."
+            },
+            {
+              "id": "p3_g2_02",
+              "sentence_id": "c31_s09",
+              "prompt": "___ the ___, we had fruit trees like papaya, jackfruit, and dragon fruit, ___ a ___ coconut tree we ___ had to ___ because it got ___ tall to ___.",
+              "cues": [
+                "surrounding",
+                "garden area",
+                "in addition to",
+                "enormous",
+                "in the end",
+                "felled",
+                "far overly",
+                "handle"
+              ],
+              "answers": [
+                "Around",
+                "yard",
+                "plus",
+                "massive",
+                "eventually",
+                "cut down",
+                "way too",
+                "manage"
+              ],
+              "full_sentence": "Around the yard, we had fruit trees like papaya, jackfruit, and dragon fruit, plus a massive coconut tree we eventually had to cut down because it got way too tall to manage."
+            },
+            {
+              "id": "p3_g2_03",
+              "sentence_id": "c31_s10",
+              "prompt": "He ___ ___ flowers, ___ one ___ orchid that ___ ___ storms, floods, and ___ central Vietnamese heat.",
+              "cues": [
+                "surprisingly",
+                "put in soil",
+                "such as",
+                "persistent",
+                "unexpectedly",
+                "endured",
+                "harsh"
+              ],
+              "answers": [
+                "even",
+                "planted",
+                "including",
+                "stubborn",
+                "somehow",
+                "survived",
+                "brutal"
+              ],
+              "full_sentence": "He even planted flowers, including one stubborn orchid that somehow survived storms, floods, and brutal central Vietnamese heat."
+            },
+            {
+              "id": "p3_g2_04",
+              "sentence_id": "c31_s11",
+              "prompt": "It's ___ ___ there ___, and I ___ ___ his ___ ___ I see it.",
+              "cues": [
+                "continuing",
+                "flowering",
+                "at present",
+                "every time",
+                "recall",
+                "determination",
+                "at any time"
+              ],
+              "answers": [
+                "still",
+                "blooming",
+                "today",
+                "always",
+                "think of",
+                "persistence",
+                "whenever"
+              ],
+              "full_sentence": "It's still blooming there today, and I always think of his persistence whenever I see it."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by completing all missing grammar and content blanks without cues.",
+          "items": [
+            {
+              "id": "p3_g3_01",
+              "sentence_id": "c31_s08",
+              "prompt": "___ and ___ ___ his ___ ___, ___ he ___ ___ ___ ___ ___ ___ ___, sweet potato vines, ___ ___, and tomatoes.",
+              "cues": [],
+              "answers": [
+                "Rice",
+                "cassava",
+                "were",
+                "main",
+                "crops",
+                "though",
+                "also",
+                "grew",
+                "seasonal",
+                "veggies",
+                "like",
+                "water",
+                "spinach",
+                "chili",
+                "peppers"
+              ],
+              "full_sentence": "Rice and cassava were his main crops, though he also grew seasonal veggies like water spinach, sweet potato vines, chili peppers, and tomatoes."
+            },
+            {
+              "id": "p3_g3_02",
+              "sentence_id": "c31_s09",
+              "prompt": "___ the ___, we ___ ___ ___ ___ papaya, jackfruit, and dragon fruit, ___ a ___ ___ tree we ___ ___ to ___ ___ ___ it got way too ___ to ___.",
+              "cues": [],
+              "answers": [
+                "Around",
+                "yard",
+                "had",
+                "fruit",
+                "trees",
+                "like",
+                "plus",
+                "massive",
+                "coconut",
+                "eventually",
+                "had",
+                "cut",
+                "down",
+                "because",
+                "tall",
+                "manage"
+              ],
+              "full_sentence": "Around the yard, we had fruit trees like papaya, jackfruit, and dragon fruit, plus a massive coconut tree we eventually had to cut down because it got way too tall to manage."
+            },
+            {
+              "id": "p3_g3_03",
+              "sentence_id": "c31_s10",
+              "prompt": "He ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___, ___, and ___ ___ Vietnamese ___.",
+              "cues": [],
+              "answers": [
+                "even",
+                "planted",
+                "flowers",
+                "including",
+                "one",
+                "stubborn",
+                "orchid",
+                "that",
+                "somehow",
+                "survived",
+                "storms",
+                "floods",
+                "brutal",
+                "central",
+                "heat"
+              ],
+              "full_sentence": "He even planted flowers, including one stubborn orchid that somehow survived storms, floods, and brutal central Vietnamese heat."
+            },
+            {
+              "id": "p3_g3_04",
+              "sentence_id": "c31_s11",
+              "prompt": "___ ___ ___ ___ ___, ___ I ___ ___ ___ ___ ___ ___ I ___ ___.",
+              "cues": [],
+              "answers": [
+                "It's",
+                "still",
+                "blooming",
+                "there",
+                "today",
+                "and",
+                "always",
+                "think",
+                "of",
+                "his",
+                "persistence",
+                "whenever",
+                "see",
+                "it"
+              ],
+              "full_sentence": "It's still blooming there today, and I always think of his persistence whenever I see it."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to reconstruct each full sentence accurately.",
+          "items": [
+            {
+              "id": "p3_rc_01",
+              "sentence_id": "c31_s08",
+              "cues": [
+                "rice and cassava",
+                "main crops",
+                "seasonal veggies",
+                "water spinach",
+                "sweet potato vines",
+                "chili peppers",
+                "tomatoes"
+              ],
+              "answer": "Rice and cassava were his main crops, though he also grew seasonal veggies like water spinach, sweet potato vines, chili peppers, and tomatoes."
+            },
+            {
+              "id": "p3_rc_02",
+              "sentence_id": "c31_s09",
+              "cues": [
+                "around the yard",
+                "fruit trees",
+                "massive coconut tree",
+                "eventually had to cut down",
+                "too tall to manage"
+              ],
+              "answer": "Around the yard, we had fruit trees like papaya, jackfruit, and dragon fruit, plus a massive coconut tree we eventually had to cut down because it got way too tall to manage."
+            },
+            {
+              "id": "p3_rc_03",
+              "sentence_id": "c31_s10",
+              "cues": [
+                "planted flowers",
+                "stubborn orchid",
+                "somehow survived",
+                "storms, floods",
+                "brutal central Vietnamese heat"
+              ],
+              "answer": "He even planted flowers, including one stubborn orchid that somehow survived storms, floods, and brutal central Vietnamese heat."
+            },
+            {
+              "id": "p3_rc_04",
+              "sentence_id": "c31_s11",
+              "cues": [
+                "still blooming",
+                "today",
+                "always think of",
+                "persistence",
+                "whenever I see it"
+              ],
+              "answer": "It's still blooming there today, and I always think of his persistence whenever I see it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Consistency and Work Ethic",
+      "summary": "Reflect on the grandfather's daily discipline, resilience after bad weather, and the legacy passed down to the speaker's father.",
+      "sentence_ids": [
+        "c31_s12",
+        "c31_s13",
+        "c31_s14",
+        "c31_s15",
+        "c31_s16",
+        "c31_s17"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful expression from Part 4 with its accurate meaning.",
+          "items": [
+            {
+              "id": "p4_m_01",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "sheer consistency",
+              "meaning": "pure, uninterrupted steadiness in effort"
+            },
+            {
+              "id": "p4_m_02",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "rain or shine",
+              "meaning": "regardless of the weather or circumstances"
+            },
+            {
+              "id": "p4_m_03",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "tend the fields",
+              "meaning": "care for and look after farmland crops"
+            },
+            {
+              "id": "p4_m_04",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "wipe out",
+              "meaning": "destroy something completely"
+            },
+            {
+              "id": "p4_m_05",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "sit around",
+              "meaning": "spend time idly without taking action"
+            },
+            {
+              "id": "p4_m_06",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "quiet work ethic",
+              "meaning": "humble, steady belief in diligent effort"
+            },
+            {
+              "id": "p4_m_07",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "pass down",
+              "meaning": "transfer a trait or tradition to the next generation"
+            },
+            {
+              "id": "p4_m_08",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "green thumb",
+              "meaning": "natural talent for growing plants"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill each blank with the exact grammatical form, article, preposition, or linker from the script.",
+          "items": [
+            {
+              "id": "p4_g1_01",
+              "sentence_id": "c31_s12",
+              "prompt": "___ impressed me most ___ his sheer consistency.",
+              "cues": [],
+              "answers": [
+                "What",
+                "was"
+              ],
+              "full_sentence": "What impressed me most was his sheer consistency."
+            },
+            {
+              "id": "p4_g1_02",
+              "sentence_id": "c31_s13",
+              "prompt": "He was ___ ___ sunrise every single day, rain or shine, ___ straight out ___ tend the fields.",
+              "cues": [],
+              "answers": [
+                "up",
+                "at",
+                "heading",
+                "to"
+              ],
+              "full_sentence": "He was up at sunrise every single day, rain or shine, heading straight out to tend the fields."
+            },
+            {
+              "id": "p4_g1_03",
+              "sentence_id": "c31_s14",
+              "prompt": "___ a crop ___ wiped out ___ weather, he didn't sit around ___.",
+              "cues": [],
+              "answers": [
+                "If",
+                "got",
+                "by",
+                "complaining"
+              ],
+              "full_sentence": "If a crop got wiped out by weather, he didn't sit around complaining."
+            },
+            {
+              "id": "p4_g1_04",
+              "sentence_id": "c31_s15",
+              "prompt": "He just ___ ___ ___ going.",
+              "cues": [],
+              "answers": [
+                "replanted",
+                "and",
+                "kept"
+              ],
+              "full_sentence": "He just replanted and kept going."
+            },
+            {
+              "id": "p4_g1_05",
+              "sentence_id": "c31_s16",
+              "prompt": "___ that same quiet work ethic ___ down ___ my dad ___ me appreciate ___ much grit it takes.",
+              "cues": [],
+              "answers": [
+                "Seeing",
+                "passed",
+                "to",
+                "makes",
+                "how"
+              ],
+              "full_sentence": "Seeing that same quiet work ethic passed down to my dad makes me appreciate how much grit it takes."
+            },
+            {
+              "id": "p4_g1_06",
+              "sentence_id": "c31_s17",
+              "prompt": "I definitely ___ inherit their green thumb, ___ I'd love ___ grow something ___ my own someday.",
+              "cues": [],
+              "answers": [
+                "didn't",
+                "though",
+                "to",
+                "of"
+              ],
+              "full_sentence": "I definitely didn't inherit their green thumb, though I'd love to grow something of my own someday."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic or grammar cues to restore the exact collocations, vocabulary, and grammar forms.",
+          "items": [
+            {
+              "id": "p4_g2_01",
+              "sentence_id": "c31_s12",
+              "prompt": "What ___ me ___ was his ___ ___.",
+              "cues": [
+                "struck",
+                "above all",
+                "pure",
+                "steadiness"
+              ],
+              "answers": [
+                "impressed",
+                "most",
+                "sheer",
+                "consistency"
+              ],
+              "full_sentence": "What impressed me most was his sheer consistency."
+            },
+            {
+              "id": "p4_g2_02",
+              "sentence_id": "c31_s13",
+              "prompt": "He was up at ___ ___ day, ___, ___ ___ out to ___ the fields.",
+              "cues": [
+                "dawn",
+                "each individual",
+                "in any weather",
+                "going",
+                "directly",
+                "care for"
+              ],
+              "answers": [
+                "sunrise",
+                "every single",
+                "rain or shine",
+                "heading",
+                "straight",
+                "tend"
+              ],
+              "full_sentence": "He was up at sunrise every single day, rain or shine, heading straight out to tend the fields."
+            },
+            {
+              "id": "p4_g2_03",
+              "sentence_id": "c31_s14",
+              "prompt": "If a ___ got ___ by ___, he didn't ___ ___.",
+              "cues": [
+                "harvest",
+                "destroyed",
+                "climate events",
+                "stay idle",
+                "grumbling"
+              ],
+              "answers": [
+                "crop",
+                "wiped out",
+                "weather",
+                "sit around",
+                "complaining"
+              ],
+              "full_sentence": "If a crop got wiped out by weather, he didn't sit around complaining."
+            },
+            {
+              "id": "p4_g2_04",
+              "sentence_id": "c31_s15",
+              "prompt": "He ___ ___ and ___ ___.",
+              "cues": [
+                "simply",
+                "sowed again",
+                "continued",
+                "moving forward"
+              ],
+              "answers": [
+                "just",
+                "replanted",
+                "kept",
+                "going"
+              ],
+              "full_sentence": "He just replanted and kept going."
+            },
+            {
+              "id": "p4_g2_05",
+              "sentence_id": "c31_s16",
+              "prompt": "Seeing that same ___ ___ ___ to my dad makes me ___ how ___ ___ it ___.",
+              "cues": [
+                "modest",
+                "diligence",
+                "handed on",
+                "value",
+                "amount",
+                "toughness",
+                "requires"
+              ],
+              "answers": [
+                "quiet",
+                "work ethic",
+                "passed down",
+                "appreciate",
+                "much",
+                "grit",
+                "takes"
+              ],
+              "full_sentence": "Seeing that same quiet work ethic passed down to my dad makes me appreciate how much grit it takes."
+            },
+            {
+              "id": "p4_g2_06",
+              "sentence_id": "c31_s17",
+              "prompt": "I ___ didn't ___ their ___, ___ I'd love to ___ something of my own ___.",
+              "cues": [
+                "certainly",
+                "receive genetically",
+                "plant talent",
+                "even so",
+                "cultivate",
+                "one day"
+              ],
+              "answers": [
+                "definitely",
+                "inherit",
+                "green thumb",
+                "though",
+                "grow",
+                "someday"
+              ],
+              "full_sentence": "I definitely didn't inherit their green thumb, though I'd love to grow something of my own someday."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory by completing all missing grammar and content blanks without cues.",
+          "items": [
+            {
+              "id": "p4_g3_01",
+              "sentence_id": "c31_s12",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "What",
+                "impressed",
+                "me",
+                "most",
+                "was",
+                "his",
+                "sheer",
+                "consistency"
+              ],
+              "full_sentence": "What impressed me most was his sheer consistency."
+            },
+            {
+              "id": "p4_g3_02",
+              "sentence_id": "c31_s13",
+              "prompt": "He ___ ___ ___ ___ ___ ___ ___, ___ or ___, ___ ___ ___ to ___ the ___.",
+              "cues": [],
+              "answers": [
+                "was",
+                "up",
+                "at",
+                "sunrise",
+                "every",
+                "single",
+                "day",
+                "rain",
+                "shine",
+                "heading",
+                "straight",
+                "out",
+                "tend",
+                "fields"
+              ],
+              "full_sentence": "He was up at sunrise every single day, rain or shine, heading straight out to tend the fields."
+            },
+            {
+              "id": "p4_g3_03",
+              "sentence_id": "c31_s14",
+              "prompt": "___ a ___ ___ ___ ___ ___ ___, he ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "If",
+                "crop",
+                "got",
+                "wiped",
+                "out",
+                "by",
+                "weather",
+                "didn't",
+                "sit",
+                "around",
+                "complaining"
+              ],
+              "full_sentence": "If a crop got wiped out by weather, he didn't sit around complaining."
+            },
+            {
+              "id": "p4_g3_04",
+              "sentence_id": "c31_s15",
+              "prompt": "___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "He",
+                "just",
+                "replanted",
+                "and",
+                "kept",
+                "going"
+              ],
+              "full_sentence": "He just replanted and kept going."
+            },
+            {
+              "id": "p4_g3_05",
+              "sentence_id": "c31_s16",
+              "prompt": "___ that ___ ___ ___ ___ ___ ___ ___ my ___ ___ me ___ ___ ___ ___ it ___.",
+              "cues": [],
+              "answers": [
+                "Seeing",
+                "same",
+                "quiet",
+                "work",
+                "ethic",
+                "passed",
+                "down",
+                "to",
+                "dad",
+                "makes",
+                "appreciate",
+                "how",
+                "much",
+                "grit",
+                "takes"
+              ],
+              "full_sentence": "Seeing that same quiet work ethic passed down to my dad makes me appreciate how much grit it takes."
+            },
+            {
+              "id": "p4_g3_06",
+              "sentence_id": "c31_s17",
+              "prompt": "I ___ ___ ___ ___ ___ ___, ___ ___ ___ to ___ ___ of ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "definitely",
+                "didn't",
+                "inherit",
+                "their",
+                "green",
+                "thumb",
+                "though",
+                "I'd",
+                "love",
+                "grow",
+                "something",
+                "my",
+                "own",
+                "someday"
+              ],
+              "full_sentence": "I definitely didn't inherit their green thumb, though I'd love to grow something of my own someday."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to reconstruct each full sentence accurately.",
+          "items": [
+            {
+              "id": "p4_rc_01",
+              "sentence_id": "c31_s12",
+              "cues": [
+                "what impressed me most",
+                "sheer consistency"
+              ],
+              "answer": "What impressed me most was his sheer consistency."
+            },
+            {
+              "id": "p4_rc_02",
+              "sentence_id": "c31_s13",
+              "cues": [
+                "up at sunrise",
+                "every single day",
+                "rain or shine",
+                "heading straight out",
+                "tend the fields"
+              ],
+              "answer": "He was up at sunrise every single day, rain or shine, heading straight out to tend the fields."
+            },
+            {
+              "id": "p4_rc_03",
+              "sentence_id": "c31_s14",
+              "cues": [
+                "crop got wiped out",
+                "weather",
+                "didn't sit around",
+                "complaining"
+              ],
+              "answer": "If a crop got wiped out by weather, he didn't sit around complaining."
+            },
+            {
+              "id": "p4_rc_04",
+              "sentence_id": "c31_s15",
+              "cues": [
+                "just replanted",
+                "kept going"
+              ],
+              "answer": "He just replanted and kept going."
+            },
+            {
+              "id": "p4_rc_05",
+              "sentence_id": "c31_s16",
+              "cues": [
+                "seeing",
+                "same quiet work ethic",
+                "passed down",
+                "appreciate",
+                "how much grit"
+              ],
+              "answer": "Seeing that same quiet work ethic passed down to my dad makes me appreciate how much grit it takes."
+            },
+            {
+              "id": "p4_rc_06",
+              "sentence_id": "c31_s17",
+              "cues": [
+                "definitely didn't inherit",
+                "green thumb",
+                "love to grow",
+                "own someday"
+              ],
+              "answer": "I definitely didn't inherit their green thumb, though I'd love to grow something of my own someday."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify and correct the grammatical or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "ec_01",
+          "part_ref": "part_1",
+          "flawed": "He actually passed away peaceful earlier this summer, surrounded with family.",
+          "corrected": "He actually passed away peacefully earlier this summer surrounded by family.",
+          "focus": "Adverb form and preposition in passive participle"
+        },
+        {
+          "id": "ec_02",
+          "part_ref": "part_1",
+          "flawed": "My dad has carried on to work the land since he was young.",
+          "corrected": "My dad has carried on working the land since he was young.",
+          "focus": "Gerund after 'carry on'"
+        },
+        {
+          "id": "ec_03",
+          "part_ref": "part_1",
+          "flawed": "I grew up seeing firsthand what does that kind of work actually take.",
+          "corrected": "I grew up seeing firsthand what that kind of work actually takes.",
+          "focus": "Embedded clause word order"
+        },
+        {
+          "id": "ec_04",
+          "part_ref": "part_2",
+          "flawed": "My grandpa farmed in a small village in the outskirts of Hue.",
+          "corrected": "My grandpa farmed in a small village on the outskirts of Huế.",
+          "focus": "Preposition 'on the outskirts of'"
+        },
+        {
+          "id": "ec_05",
+          "part_ref": "part_2",
+          "flawed": "When I say farming, I don't mean huge commercial operation with heavy machineries.",
+          "corrected": "When I say farming, I don't mean some huge commercial operation with heavy machinery.",
+          "focus": "Uncountable noun 'machinery' and determiner"
+        },
+        {
+          "id": "ec_06",
+          "part_ref": "part_2",
+          "flawed": "That's simply how most families in our village made end meets.",
+          "corrected": "That's simply how most families in our village made ends meet.",
+          "focus": "Fixed idiom 'make ends meet'"
+        },
+        {
+          "id": "ec_07",
+          "part_ref": "part_3",
+          "flawed": "Rice and cassava was his main crops, though he also grew seasonal veggies.",
+          "corrected": "Rice and cassava were his main crops, though he also grew seasonal veggies.",
+          "focus": "Plural subject-verb agreement"
+        },
+        {
+          "id": "ec_08",
+          "part_ref": "part_3",
+          "flawed": "We eventually had to cut down it because it got way too tall to manage.",
+          "corrected": "We eventually had to cut it down because it got way too tall to manage.",
+          "focus": "Separable phrasal verb pronoun placement"
+        },
+        {
+          "id": "ec_09",
+          "part_ref": "part_3",
+          "flawed": "He planted one stubborn orchid that somehow survived from storms and floods.",
+          "corrected": "He planted one stubborn orchid that somehow survived storms and floods.",
+          "focus": "Transitive verb 'survive' without preposition"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "part_3",
+          "flawed": "It's still bloom there today, and I think of his persistence whenever I see it.",
+          "corrected": "It's still blooming there today, and I always think of his persistence whenever I see it.",
+          "focus": "Present continuous participle form"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "part_4",
+          "flawed": "If a crop got wiped out by weather, he didn't sit around to complain.",
+          "corrected": "If a crop got wiped out by weather, he didn't sit around complaining.",
+          "focus": "Gerund after 'sit around'"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "part_4",
+          "flawed": "Seeing that same quiet work ethic pass down to my dad make me appreciate his grit.",
+          "corrected": "Seeing that same quiet work ethic passed down to my dad makes me appreciate how much grit it takes.",
+          "focus": "Singular gerund subject agreement and passive participle"
+        },
+        {
+          "id": "ec_13",
+          "part_ref": "part_4",
+          "flawed": "I definitely didn't inherit their green thumbs, though I'd love growing something someday.",
+          "corrected": "I definitely didn't inherit their green thumb, though I'd love to grow something of my own someday.",
+          "focus": "Singular idiom 'green thumb' and 'would love to'"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each target frame to answer three verified IELTS Speaking questions across Parts 1, 2, and 3.",
+      "items": [
+        {
+          "id": "ct_01",
+          "part_ref": "part_1",
+          "target_frame": "One job in my family that I've always respected is ___, which is what ___ did for most of his/her life.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C031",
+              "ielts_question": "Describe a job that is useful to the society",
+              "context": "Opening your talk about a socially useful job",
+              "prompt": "Use the frame to introduce a family member's useful profession.",
+              "sample_response": "One job in my family that I've always respected is nursing, which is what my aunt did for most of her life."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C027",
+              "ielts_question": "Describe a person who does a job useful to society",
+              "context": "Introducing a person with a useful job",
+              "prompt": "Adapt the frame for a community role like teaching or medicine.",
+              "sample_response": "One job in my neighborhood that I've always respected is primary school teaching, which is what my mentor did for most of his life."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0191",
+              "ielts_question": "Are you looking forward to working?",
+              "context": "Talking about career goals and role models",
+              "prompt": "Link a respected career to why you look forward to working.",
+              "sample_response": "One job in my family that I've always respected is engineering, which is what my older sister has pursued for most of her career, and it inspires me to start working soon."
+            }
+          ]
+        },
+        {
+          "id": "ct_02",
+          "part_ref": "part_1",
+          "target_frame": "I grew up seeing firsthand what that kind of work actually takes.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0166",
+              "ielts_question": "Have you ever worked in small businesses?",
+              "context": "Explaining experience with small family businesses",
+              "prompt": "Use 'seeing firsthand' to describe watching a small business operate.",
+              "sample_response": "My parents ran a corner shop, so I grew up seeing firsthand what that kind of work actually takes."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Describing a successful business owner",
+              "prompt": "Describe learning the reality of running a business.",
+              "sample_response": "Watching my uncle expand his bakery meant I grew up seeing firsthand what running a successful business actually takes."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0245",
+              "ielts_question": "Should companies employ older workers?",
+              "context": "Discussing why experienced workers matter",
+              "prompt": "Explain how younger staff gain practical insight from veterans.",
+              "sample_response": "Working alongside older colleagues lets new hires see firsthand what complex projects actually take."
+            }
+          ]
+        },
+        {
+          "id": "ct_03",
+          "part_ref": "part_2",
+          "target_frame": "It was in a small village on the outskirts of ___.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0043",
+              "ielts_question": "What's the difference between where you are living now and where you have lived in the past?",
+              "context": "Comparing past and current homes",
+              "prompt": "Contrast living near a city edge with living downtown.",
+              "sample_response": "Previously, I lived in a small village on the outskirts of Hue, whereas now I live right in the center of Hanoi."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0056",
+              "ielts_question": "Is your hometown a good place for young people to pursue their careers?",
+              "context": "Describing your hometown's location",
+              "prompt": "State where your hometown sits before discussing career options.",
+              "sample_response": "My hometown is a quiet town on the outskirts of Da Nang, so young people often commute into the city for tech jobs."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C031",
+              "ielts_question": "Describe a job that is useful to the society",
+              "context": "Setting the scene for a rural job",
+              "prompt": "Ground the useful job in a specific location.",
+              "sample_response": "The clinic where my cousin volunteered was in a small village on the outskirts of the province."
+            }
+          ]
+        },
+        {
+          "id": "ct_04",
+          "part_ref": "part_2",
+          "target_frame": "When I say ___, I don't mean ___; it was ___, ___ and ___.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0166",
+              "ielts_question": "Have you ever worked in small businesses?",
+              "context": "Clarifying the size of a small business",
+              "prompt": "Contrast a corporation with a modest family-run shop.",
+              "sample_response": "When I say business, I don't mean a huge retail chain; it was a tiny, family-run cafe with just four tables."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Defining a successful local enterprise",
+              "prompt": "Clarify what kind of success a business achieved.",
+              "sample_response": "When I say successful, I don't mean a billion-dollar startup; it was a steady, beloved neighborhood bakery with loyal regulars."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0530",
+              "ielts_question": "What are the advantages of working in an international company?",
+              "context": "Contrasting international vs. local companies",
+              "prompt": "Highlight the scale difference clearly.",
+              "sample_response": "When I say global exposure, I don't mean moving abroad forever; it can be cross-border teams, diverse clients, and faster learning."
+            }
+          ]
+        },
+        {
+          "id": "ct_05",
+          "part_ref": "part_2",
+          "target_frame": "That's simply how most families in ___ made ends meet.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0056",
+              "ielts_question": "Is your hometown a good place for young people to pursue their careers?",
+              "context": "Explaining local livelihood in your hometown",
+              "prompt": "Describe traditional ways people earned a living.",
+              "sample_response": "For decades, fishing and small trade were simply how most families in my hometown made ends meet."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C027",
+              "ielts_question": "Describe a person who does a job useful to society",
+              "context": "Explaining economic necessity behind a job",
+              "prompt": "Show why the useful job mattered locally.",
+              "sample_response": "Running repair workshops was simply how most families in that district made ends meet."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0245",
+              "ielts_question": "Should companies employ older workers?",
+              "context": "Justifying why older people keep working",
+              "prompt": "Connect employment to financial stability.",
+              "sample_response": "In many regions, part-time work is simply how older adults make ends meet after retiring from full-time roles."
+            }
+          ]
+        },
+        {
+          "id": "ct_06",
+          "part_ref": "part_3",
+          "target_frame": "It got way too ___ to manage, so we eventually had to ___.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0043",
+              "ielts_question": "What's the difference between where you are living now and where you have lived in the past?",
+              "context": "Explaining why you moved homes",
+              "prompt": "Describe an old living situation that became hard to manage.",
+              "sample_response": "Our old commute got way too tiring to manage, so we eventually had to move closer to the city center."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Describing a growing business challenge",
+              "prompt": "Show how a business adapted to growth.",
+              "sample_response": "Order volume got way too big to manage by hand, so they eventually had to adopt an inventory app."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "ielts_question": "Might it ever be a good idea for retired people to go back to full-time education?",
+              "context": "Discussing workload for retired learners",
+              "prompt": "Note when full-time study might become difficult.",
+              "sample_response": "A heavy exam schedule can get way too stressful to manage, so retirees often choose flexible part-time courses instead."
+            }
+          ]
+        },
+        {
+          "id": "ct_07",
+          "part_ref": "part_3",
+          "target_frame": "I always think of ___ whenever I see ___.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Showing admiration for a family member",
+              "prompt": "Tie a daily object or habit to their character.",
+              "sample_response": "I always think of my grandmother's patience whenever I see neatly folded fabrics at the market."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0043",
+              "ielts_question": "What's the difference between where you are living now and where you have lived in the past?",
+              "context": "Recalling a past neighborhood",
+              "prompt": "Connect a present sight to a childhood memory.",
+              "sample_response": "I always think of our old yard whenever I see blooming orchids on someone's balcony."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C027",
+              "ielts_question": "Describe a person who does a job useful to society",
+              "context": "Ending a story about a role model",
+              "prompt": "Leave the listener with a lasting visual image.",
+              "sample_response": "I always think of our local paramedics' calm focus whenever I see an ambulance pass by."
+            }
+          ]
+        },
+        {
+          "id": "ct_08",
+          "part_ref": "part_4",
+          "target_frame": "What impressed me most was his/her sheer consistency.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Explaining why you want to work with a relative",
+              "prompt": "Highlight reliability as a major strength.",
+              "sample_response": "What impressed me most about my brother was his sheer consistency during busy project deadlines."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Explaining a business owner's success",
+              "prompt": "Attribute growth to steady daily habits.",
+              "sample_response": "What impressed me most about the founder was her sheer consistency in greeting every customer warmly."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0245",
+              "ielts_question": "Should companies employ older workers?",
+              "context": "Praising older employees' strengths",
+              "prompt": "Point to reliability as a key asset.",
+              "sample_response": "What impresses employers most about older workers is often their sheer consistency and low turnover."
+            }
+          ]
+        },
+        {
+          "id": "ct_09",
+          "part_ref": "part_4",
+          "target_frame": "If ___, he/she didn't sit around complaining; he/she just ___ and kept going.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Describing how a relative handles setbacks",
+              "prompt": "Show resilience under pressure.",
+              "sample_response": "If a supplier canceled last minute, she didn't sit around complaining; she just called another vendor and kept going."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "ielts_question": "Might it ever be a good idea for retired people to go back to full-time education?",
+              "context": "Discussing how retirees handle study challenges",
+              "prompt": "Praise perseverance in lifelong learning.",
+              "sample_response": "When technology feels unfamiliar, motivated retirees don't sit around complaining; they just practice step by step and keep going."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0191",
+              "ielts_question": "Are you looking forward to working?",
+              "context": "Describing your attitude toward future work",
+              "prompt": "Express readiness to overcome challenges.",
+              "sample_response": "If my first project gets rejected, I won't sit around complaining; I'll just revise my approach and keep going."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "part_4",
+          "target_frame": "I definitely didn't inherit their ___, though I'd love to ___ someday.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Comparing your skills to a family member's",
+              "prompt": "Add a lighthearted self-deprecating line.",
+              "sample_response": "I definitely didn't inherit my mom's knack for accounting, though I'd love to manage my own small studio someday."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0191",
+              "ielts_question": "Are you looking forward to working?",
+              "context": "Talking modestly about career aspirations",
+              "prompt": "Contrast current skill with future ambition.",
+              "sample_response": "I definitely didn't inherit my dad's natural sales charm, though I'd love to lead a client-facing team someday."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0530",
+              "ielts_question": "What are the advantages of working in an international company?",
+              "context": "Discussing language skills in global firms",
+              "prompt": "Highlight a realistic growth goal.",
+              "sample_response": "Most graduates don't immediately have native-level fluency, though they'd love to work smoothly in an international team someday."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a complete 2-minute response covering every cue point using the outline and target phrases, then compare with the model answer.",
+      "items": [
+        {
+          "id": "sp_c31",
+          "question": "One of your grandparents' jobs",
+          "cue_points": [
+            "What the job was",
+            "Where and how he/she did it",
+            "What was difficult about the job",
+            "And explain how you feel about this job"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Family Farming Background",
+              "goal": "Introduce farming, your grandpa's passing, and your dad carrying on the work.",
+              "keywords": [
+                "always respected",
+                "passed away peacefully",
+                "carried on working the land",
+                "seeing firsthand"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Location and Farming Scale",
+              "goal": "Place the farm on the outskirts of Hue and contrast small-scale labor with commercial operations.",
+              "keywords": [
+                "outskirts of Huế",
+                "commercial operation",
+                "small-scale farming",
+                "made ends meet"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Crops, Yard Plants, and Resilience",
+              "goal": "List main crops, yard fruit trees, and the stubborn orchid symbolizing persistence.",
+              "keywords": [
+                "rice and cassava",
+                "seasonal veggies",
+                "cut down",
+                "stubborn orchid",
+                "persistence"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Consistency and Work Ethic",
+              "goal": "Highlight his daily discipline, resilience, and your admiration despite not having a green thumb.",
+              "keywords": [
+                "sheer consistency",
+                "rain or shine",
+                "wiped out",
+                "quiet work ethic",
+                "green thumb"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 2",
+              "source_id": "C031",
+              "text": "Describe a job that is useful to the society"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C027",
+              "text": "Describe a person who does a job useful to society"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "text": "Describe a family member you would like to work with in the future"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "text": "Describe a person who runs or works in a successful business"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0043",
+              "text": "What's the difference between where you are living now and where you have lived in the past?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0056",
+              "text": "Is your hometown a good place for young people to pursue their careers?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0166",
+              "text": "Have you ever worked in small businesses?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0191",
+              "text": "Are you looking forward to working?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "text": "Might it ever be a good idea for retired people to go back to full-time education?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0245",
+              "text": "Should companies employ older workers?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0530",
+              "text": "What are the advantages of working in an international company?"
+            }
+          ],
+          "target_phrases": [
+            "pass away peacefully",
+            "work the land",
+            "seeing firsthand",
+            "on the outskirts of",
+            "small-scale farming",
+            "make ends meet",
+            "sheer consistency",
+            "rain or shine",
+            "quiet work ethic",
+            "green thumb"
+          ],
+          "model_answer": "One job in my family that I've always respected is farming, which is what my grandpa did for most of his life. He actually passed away peacefully earlier this summer surrounded by family, after living a really full, happy life. My dad has carried on working the land, so I grew up seeing firsthand what that kind of work actually takes.\n\nMy grandpa farmed in a small village on the outskirts of Huế. And when I say farming, I don't mean some huge commercial operation with heavy machinery and hundreds of hectares. It was traditional, small-scale farming: a modest plot of land, basic hand tools, and nonstop physical labor. That's simply how most families in our village made ends meet.\n\nRice and cassava were his main crops, though he also grew seasonal veggies like water spinach, sweet potato vines, chili peppers, and tomatoes. Around the yard, we had fruit trees like papaya, jackfruit, and dragon fruit, plus a massive coconut tree we eventually had to cut down because it got way too tall to manage. He even planted flowers, including one stubborn orchid that somehow survived storms, floods, and brutal central Vietnamese heat. It's still blooming there today, and I always think of his persistence whenever I see it.\n\nWhat impressed me most was his sheer consistency. He was up at sunrise every single day, rain or shine, heading straight out to tend the fields. If a crop got wiped out by weather, he didn't sit around complaining. He just replanted and kept going. Seeing that same quiet work ethic passed down to my dad makes me appreciate how much grit it takes. I definitely didn't inherit their green thumb, though I'd love to grow something of my own someday."
+        }
+      ]
+    }
+  ]
+}

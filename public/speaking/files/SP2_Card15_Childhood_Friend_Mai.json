@@ -1,0 +1,2248 @@
+{
+  "card_id": "sp2_card15_childhood_friend_mai",
+  "card_number": 15,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "Describe a friend from your childhood",
+  "subject": "Mai",
+  "cue_points": [
+    "Who he/she is",
+    "Where and how you met each other",
+    "What you often did together",
+    "And explain what made you like him/her"
+  ],
+  "source_question_bank_id": "C003",
+  "word_count": 276,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 26,
+    "core_sentences": 19,
+    "gap_fill_items_total": 57,
+    "pass1_total_blanks": 60,
+    "pass2_total_blanks": 95,
+    "pass3_total_blanks": 215,
+    "reconstruction_items": 19,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Introduction and Staying in Touch",
+      "summary": "Introduce Mai, explain where she lived, and describe how you still stay connected as adults.",
+      "sentence_ids": [
+        "s1",
+        "s2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "p1_m1",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "keep in touch with",
+              "meaning": "continue communicating regularly with someone"
+            },
+            {
+              "id": "p1_m2",
+              "round": 1,
+              "type": "location_phrase",
+              "phrase": "right down the street",
+              "meaning": "very close by on the same road"
+            },
+            {
+              "id": "p1_m3",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "hang out",
+              "meaning": "spend relaxed free time together"
+            },
+            {
+              "id": "p1_m4",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "catch up",
+              "meaning": "talk to someone to share recent life news"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar words (prepositions, articles, pronouns, auxiliaries, linkers) without hints.",
+          "items": [
+            {
+              "id": "p1_g1_s1",
+              "sentence_id": "s1",
+              "prompt": "The ___ childhood friend I still keep ___ touch with today is Mai, ___ grew up right down the street ___ my parents' house.",
+              "cues": [],
+              "answers": [
+                "only",
+                "in",
+                "who",
+                "from"
+              ],
+              "full_sentence": "The only childhood friend I still keep in touch with today is Mai, who grew up right down the street from my parents' house."
+            },
+            {
+              "id": "p1_g1_s2",
+              "sentence_id": "s2",
+              "prompt": "___ we don't hang out ___ often ___ we're adults, we still catch up ___ I visit home.",
+              "cues": [],
+              "answers": [
+                "Even though",
+                "as",
+                "now that",
+                "whenever"
+              ],
+              "full_sentence": "Even though we don't hang out as often now that we're adults, we still catch up whenever I visit home."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the bracketed function or meaning cues to restore key grammar and natural collocations.",
+          "items": [
+            {
+              "id": "p1_g2_s1",
+              "sentence_id": "s1",
+              "prompt": "The ___ childhood friend I still ___ today is Mai, ___ ___ ___ ___ my parents' house.",
+              "cues": [
+                "sole; single",
+                "maintain contact",
+                "relative pron for person",
+                "spent youth (past)",
+                "very nearby on same road",
+                "prep of distance"
+              ],
+              "answers": [
+                "only",
+                "keep in touch with",
+                "who",
+                "grew up",
+                "right down the street",
+                "from"
+              ],
+              "full_sentence": "The only childhood friend I still keep in touch with today is Mai, who grew up right down the street from my parents' house."
+            },
+            {
+              "id": "p1_g2_s2",
+              "sentence_id": "s2",
+              "prompt": "___ we don't ___ ___ ___ ___ adults, we still ___ ___ I visit home.",
+              "cues": [
+                "contrast linker",
+                "spend casual time",
+                "with the same frequency",
+                "causal time linker",
+                "subject + be contraction",
+                "reconnect and share news",
+                "every time that"
+              ],
+              "answers": [
+                "Even though",
+                "hang out",
+                "as often",
+                "now that",
+                "we're",
+                "catch up",
+                "whenever"
+              ],
+              "full_sentence": "Even though we don't hang out as often now that we're adults, we still catch up whenever I visit home."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "p1_g3_s1",
+              "sentence_id": "s1",
+              "prompt": "The ___ ___ friend I ___ ___ ___ ___ ___ ___ is Mai, ___ ___ ___ ___ ___ ___ ___ ___ my parents' house.",
+              "cues": [],
+              "answers": [
+                "only",
+                "childhood",
+                "still",
+                "keep",
+                "in",
+                "touch",
+                "with",
+                "today",
+                "who",
+                "grew",
+                "up",
+                "right",
+                "down",
+                "the",
+                "street",
+                "from"
+              ],
+              "full_sentence": "The only childhood friend I still keep in touch with today is Mai, who grew up right down the street from my parents' house."
+            },
+            {
+              "id": "p1_g3_s2",
+              "sentence_id": "s2",
+              "prompt": "___ ___ we ___ ___ ___ ___ ___ ___ ___ ___ ___, we ___ ___ ___ ___ I ___ home.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "though",
+                "don't",
+                "hang",
+                "out",
+                "as",
+                "often",
+                "now",
+                "that",
+                "we're",
+                "adults",
+                "still",
+                "catch",
+                "up",
+                "whenever",
+                "visit"
+              ],
+              "full_sentence": "Even though we don't hang out as often now that we're adults, we still catch up whenever I visit home."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete sentence accurately.",
+          "items": [
+            {
+              "id": "p1_rc_s1",
+              "sentence_id": "s1",
+              "cues": [
+                "only childhood friend",
+                "still / contact",
+                "Mai",
+                "spent youth / nearby",
+                "parents' house"
+              ],
+              "answer": "The only childhood friend I still keep in touch with today is Mai, who grew up right down the street from my parents' house."
+            },
+            {
+              "id": "p1_rc_s2",
+              "sentence_id": "s2",
+              "cues": [
+                "despite fact",
+                "don't / spend time",
+                "as frequently",
+                "because now / grown-ups",
+                "still / share updates",
+                "every time / visit home"
+              ],
+              "answer": "Even though we don't hang out as often now that we're adults, we still catch up whenever I visit home."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Appearance and Childhood Adventures",
+      "summary": "Describe Mai's appearance, smile, and the playful mischief you got into growing up.",
+      "sentence_ids": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "p2_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "beaming smile",
+              "meaning": "a very bright, warm, and joyful grin"
+            },
+            {
+              "id": "p2_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "radiates positive energy",
+              "meaning": "gives off noticeable warmth and cheerfulness"
+            },
+            {
+              "id": "p2_m3",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "practically inseparable",
+              "meaning": "almost always together"
+            },
+            {
+              "id": "p2_m4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "play make-believe",
+              "meaning": "engage in imaginative pretend games"
+            },
+            {
+              "id": "p2_m5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "got into plenty of mischief",
+              "meaning": "did many playful, slightly naughty things"
+            },
+            {
+              "id": "p2_m6",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "sneaked out",
+              "meaning": "left quietly without being noticed"
+            },
+            {
+              "id": "p2_m7",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "got into trouble",
+              "meaning": "was scolded or punished for doing something wrong"
+            },
+            {
+              "id": "p2_m8",
+              "round": 2,
+              "type": "discourse_marker",
+              "phrase": "Looking back",
+              "meaning": "when reflecting on the past"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar words (prepositions, articles, pronouns, auxiliaries, linkers) without hints.",
+          "items": [
+            {
+              "id": "p2_g1_s3",
+              "sentence_id": "s3",
+              "prompt": "Mai ___ really cute.",
+              "cues": [],
+              "answers": [
+                "is"
+              ],
+              "full_sentence": "Mai is really cute."
+            },
+            {
+              "id": "p2_g1_s4",
+              "sentence_id": "s4",
+              "prompt": "She's ___ chubby, and she has ___ wide, beaming smile ___ ___ radiates positive energy.",
+              "cues": [],
+              "answers": [
+                "a little",
+                "this",
+                "that",
+                "just"
+              ],
+              "full_sentence": "She's a little chubby, and she has this wide, beaming smile that just radiates positive energy."
+            },
+            {
+              "id": "p2_g1_s5",
+              "sentence_id": "s5",
+              "prompt": "___, we ___ practically inseparable.",
+              "cues": [],
+              "answers": [
+                "Growing up",
+                "were"
+              ],
+              "full_sentence": "Growing up, we were practically inseparable."
+            },
+            {
+              "id": "p2_g1_s6",
+              "sentence_id": "s6",
+              "prompt": "We ___ play make-believe ___ hours, and we even taught ___ how to ride bikes ___ any adults helping us.",
+              "cues": [],
+              "answers": [
+                "used to",
+                "for",
+                "ourselves",
+                "without"
+              ],
+              "full_sentence": "We used to play make-believe for hours, and we even taught ourselves how to ride bikes without any adults helping us."
+            },
+            {
+              "id": "p2_g1_s7",
+              "sentence_id": "s7",
+              "prompt": "We also got ___ plenty ___ mischief.",
+              "cues": [],
+              "answers": [
+                "into",
+                "of"
+              ],
+              "full_sentence": "We also got into plenty of mischief."
+            },
+            {
+              "id": "p2_g1_s8",
+              "sentence_id": "s8",
+              "prompt": "We often sneaked out ___ afternoon nap time ___ catch fish ___ the river, and I always got ___ trouble afterward.",
+              "cues": [],
+              "answers": [
+                "during",
+                "to",
+                "in",
+                "into"
+              ],
+              "full_sentence": "We often sneaked out during afternoon nap time to catch fish in the river, and I always got into trouble afterward."
+            },
+            {
+              "id": "p2_g1_s9",
+              "sentence_id": "s9",
+              "prompt": "Looking back, it ___ definitely ___ dangerous, ___ it was ___ fun.",
+              "cues": [],
+              "answers": [
+                "was",
+                "a little",
+                "but",
+                "so much"
+              ],
+              "full_sentence": "Looking back, it was definitely a little dangerous, but it was so much fun."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the bracketed function or meaning cues to restore key grammar and natural collocations.",
+          "items": [
+            {
+              "id": "p2_g2_s3",
+              "sentence_id": "s3",
+              "prompt": "Mai is ___ ___.",
+              "cues": [
+                "intensifier",
+                "adorable; sweet-looking"
+              ],
+              "answers": [
+                "really",
+                "cute"
+              ],
+              "full_sentence": "Mai is really cute."
+            },
+            {
+              "id": "p2_g2_s4",
+              "sentence_id": "s4",
+              "prompt": "She's ___ ___, and she has this ___, ___ smile ___ just ___ ___.",
+              "cues": [
+                "slightly",
+                "slightly plump",
+                "broad across the face",
+                "bright and joyful",
+                "relative pron",
+                "emits strongly",
+                "upbeat, cheerful vibe"
+              ],
+              "answers": [
+                "a little",
+                "chubby",
+                "wide",
+                "beaming",
+                "that",
+                "radiates",
+                "positive energy"
+              ],
+              "full_sentence": "She's a little chubby, and she has this wide, beaming smile that just radiates positive energy."
+            },
+            {
+              "id": "p2_g2_s5",
+              "sentence_id": "s5",
+              "prompt": "___, we were ___ ___.",
+              "cues": [
+                "during childhood",
+                "almost; virtually",
+                "always together"
+              ],
+              "answers": [
+                "Growing up",
+                "practically",
+                "inseparable"
+              ],
+              "full_sentence": "Growing up, we were practically inseparable."
+            },
+            {
+              "id": "p2_g2_s6",
+              "sentence_id": "s6",
+              "prompt": "We ___ ___ ___, and we even ___ ___ bikes ___ any adults ___.",
+              "cues": [
+                "past habit modal",
+                "do pretend games",
+                "duration phrase",
+                "learned independently",
+                "infinitive skill phrase",
+                "lacking; not having",
+                "participial action"
+              ],
+              "answers": [
+                "used to",
+                "play make-believe",
+                "for hours",
+                "taught ourselves",
+                "how to ride",
+                "without",
+                "helping us"
+              ],
+              "full_sentence": "We used to play make-believe for hours, and we even taught ourselves how to ride bikes without any adults helping us."
+            },
+            {
+              "id": "p2_g2_s7",
+              "sentence_id": "s7",
+              "prompt": "We ___ ___ ___ ___.",
+              "cues": [
+                "in addition",
+                "became involved in",
+                "a large amount of",
+                "playful trouble"
+              ],
+              "answers": [
+                "also",
+                "got into",
+                "plenty of",
+                "mischief"
+              ],
+              "full_sentence": "We also got into plenty of mischief."
+            },
+            {
+              "id": "p2_g2_s8",
+              "sentence_id": "s8",
+              "prompt": "We often ___ ___ afternoon ___ to ___ in the river, and I always ___ ___ ___.",
+              "cues": [
+                "slipped away secretly",
+                "prep of period",
+                "short midday sleep",
+                "angle or grab water creatures",
+                "ended up in",
+                "punishment or scolding",
+                "later; subsequently"
+              ],
+              "answers": [
+                "sneaked out",
+                "during",
+                "nap time",
+                "catch fish",
+                "got into",
+                "trouble",
+                "afterward"
+              ],
+              "full_sentence": "We often sneaked out during afternoon nap time to catch fish in the river, and I always got into trouble afterward."
+            },
+            {
+              "id": "p2_g2_s9",
+              "sentence_id": "s9",
+              "prompt": "___, it was ___ ___ ___, but it was ___.",
+              "cues": [
+                "reflecting on the past",
+                "certainly; without doubt",
+                "slightly",
+                "risky; unsafe",
+                "extremely enjoyable"
+              ],
+              "answers": [
+                "Looking back",
+                "definitely",
+                "a little",
+                "dangerous",
+                "so much fun"
+              ],
+              "full_sentence": "Looking back, it was definitely a little dangerous, but it was so much fun."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "p2_g3_s3",
+              "sentence_id": "s3",
+              "prompt": "Mai ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "is",
+                "really",
+                "cute"
+              ],
+              "full_sentence": "Mai is really cute."
+            },
+            {
+              "id": "p2_g3_s4",
+              "sentence_id": "s4",
+              "prompt": "___ ___ ___ ___, and she ___ ___ ___, ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "She's",
+                "a",
+                "little",
+                "chubby",
+                "has",
+                "this",
+                "wide",
+                "beaming",
+                "smile",
+                "that",
+                "just",
+                "radiates",
+                "positive",
+                "energy"
+              ],
+              "full_sentence": "She's a little chubby, and she has this wide, beaming smile that just radiates positive energy."
+            },
+            {
+              "id": "p2_g3_s5",
+              "sentence_id": "s5",
+              "prompt": "___ ___, ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Growing",
+                "up",
+                "we",
+                "were",
+                "practically",
+                "inseparable"
+              ],
+              "full_sentence": "Growing up, we were practically inseparable."
+            },
+            {
+              "id": "p2_g3_s6",
+              "sentence_id": "s6",
+              "prompt": "We ___ ___ ___ ___ ___ ___, and we ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ helping us.",
+              "cues": [],
+              "answers": [
+                "used",
+                "to",
+                "play",
+                "make-believe",
+                "for",
+                "hours",
+                "even",
+                "taught",
+                "ourselves",
+                "how",
+                "to",
+                "ride",
+                "bikes",
+                "without",
+                "any",
+                "adults"
+              ],
+              "full_sentence": "We used to play make-believe for hours, and we even taught ourselves how to ride bikes without any adults helping us."
+            },
+            {
+              "id": "p2_g3_s7",
+              "sentence_id": "s7",
+              "prompt": "___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "We",
+                "also",
+                "got",
+                "into",
+                "plenty",
+                "of",
+                "mischief"
+              ],
+              "full_sentence": "We also got into plenty of mischief."
+            },
+            {
+              "id": "p2_g3_s8",
+              "sentence_id": "s8",
+              "prompt": "We ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___, and I always ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "often",
+                "sneaked",
+                "out",
+                "during",
+                "afternoon",
+                "nap",
+                "time",
+                "to",
+                "catch",
+                "fish",
+                "in",
+                "the",
+                "river",
+                "got",
+                "into",
+                "trouble",
+                "afterward"
+              ],
+              "full_sentence": "We often sneaked out during afternoon nap time to catch fish in the river, and I always got into trouble afterward."
+            },
+            {
+              "id": "p2_g3_s9",
+              "sentence_id": "s9",
+              "prompt": "___ ___, it ___ ___ ___ ___ ___, ___ it ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Looking",
+                "back",
+                "was",
+                "definitely",
+                "a",
+                "little",
+                "dangerous",
+                "but",
+                "was",
+                "so",
+                "much",
+                "fun"
+              ],
+              "full_sentence": "Looking back, it was definitely a little dangerous, but it was so much fun."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete sentence accurately.",
+          "items": [
+            {
+              "id": "p2_rc_s3",
+              "sentence_id": "s3",
+              "cues": [
+                "Mai",
+                "very",
+                "adorable"
+              ],
+              "answer": "Mai is really cute."
+            },
+            {
+              "id": "p2_rc_s4",
+              "sentence_id": "s4",
+              "cues": [
+                "slightly plump",
+                "broad bright grin",
+                "emits",
+                "cheerful vibe"
+              ],
+              "answer": "She's a little chubby, and she has this wide, beaming smile that just radiates positive energy."
+            },
+            {
+              "id": "p2_rc_s5",
+              "sentence_id": "s5",
+              "cues": [
+                "during youth",
+                "almost",
+                "always side by side"
+              ],
+              "answer": "Growing up, we were practically inseparable."
+            },
+            {
+              "id": "p2_rc_s6",
+              "sentence_id": "s6",
+              "cues": [
+                "past habit",
+                "pretend games / long time",
+                "learned on our own",
+                "cycle",
+                "no grown-ups assisting"
+              ],
+              "answer": "We used to play make-believe for hours, and we even taught ourselves how to ride bikes without any adults helping us."
+            },
+            {
+              "id": "p2_rc_s7",
+              "sentence_id": "s7",
+              "cues": [
+                "also",
+                "entered / lots of",
+                "playful trouble"
+              ],
+              "answer": "We also got into plenty of mischief."
+            },
+            {
+              "id": "p2_rc_s8",
+              "sentence_id": "s8",
+              "cues": [
+                "often / left secretly",
+                "midday rest period",
+                "grab river creatures",
+                "always / scolded later"
+              ],
+              "answer": "We often sneaked out during afternoon nap time to catch fish in the river, and I always got into trouble afterward."
+            },
+            {
+              "id": "p2_rc_s9",
+              "sentence_id": "s9",
+              "cues": [
+                "reflecting now",
+                "certainly / slightly risky",
+                "yet / hugely enjoyable"
+              ],
+              "answer": "Looking back, it was definitely a little dangerous, but it was so much fun."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Current Life and Warm Personality",
+      "summary": "Explain what Mai does now and highlight her sociable, thoughtful, and accepting character.",
+      "sentence_ids": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "p3_m1",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "textile factory",
+              "meaning": "a manufacturing plant that produces fabric or cloth"
+            },
+            {
+              "id": "p3_m2",
+              "round": 1,
+              "type": "adverb",
+              "phrase": "Personality-wise",
+              "meaning": "when looking specifically at someone's character"
+            },
+            {
+              "id": "p3_m3",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "sociable and outgoing",
+              "meaning": "friendly and energized by being around others"
+            },
+            {
+              "id": "p3_m4",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "up for parties",
+              "meaning": "eager and willing to join social events"
+            },
+            {
+              "id": "p3_m5",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "local get-togethers",
+              "meaning": "casual neighborhood or community gatherings"
+            },
+            {
+              "id": "p3_m6",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "considerate and thoughtful",
+              "meaning": "attentive to other people's feelings and needs"
+            },
+            {
+              "id": "p3_m7",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "accepting of others",
+              "meaning": "open-minded and non-judgmental toward people"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar words (prepositions, articles, pronouns, auxiliaries, linkers) without hints.",
+          "items": [
+            {
+              "id": "p3_g1_s10",
+              "sentence_id": "s10",
+              "prompt": "Nowadays, she works ___ a local textile factory ___ our home___wn and lives close to her family.",
+              "cues": [],
+              "answers": [
+                "at",
+                "in",
+                "to"
+              ],
+              "full_sentence": "Nowadays, she works at a local textile factory in our hometown and lives close to her family."
+            },
+            {
+              "id": "p3_g1_s11",
+              "sentence_id": "s11",
+              "prompt": "Personality-wise, she's ___ ___ sociable and outgoing ___ ever.",
+              "cues": [],
+              "answers": [
+                "still",
+                "as",
+                "as"
+              ],
+              "full_sentence": "Personality-wise, she's still as sociable and outgoing as ever."
+            },
+            {
+              "id": "p3_g1_s12",
+              "sentence_id": "s12",
+              "prompt": "She's ___ ___ ___ parties and local get-togethers.",
+              "cues": [],
+              "answers": [
+                "always",
+                "up",
+                "for"
+              ],
+              "full_sentence": "She's always up for parties and local get-togethers."
+            },
+            {
+              "id": "p3_g1_s13",
+              "sentence_id": "s13",
+              "prompt": "___ importantly, she's considerate ___ thoughtful.",
+              "cues": [],
+              "answers": [
+                "More",
+                "and"
+              ],
+              "full_sentence": "More importantly, she's considerate and thoughtful."
+            },
+            {
+              "id": "p3_g1_s14",
+              "sentence_id": "s14",
+              "prompt": "She's friendly, helpful, ___ ___ accepting ___ others.",
+              "cues": [],
+              "answers": [
+                "and",
+                "very",
+                "of"
+              ],
+              "full_sentence": "She's friendly, helpful, and very accepting of others."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the bracketed function or meaning cues to restore key grammar and natural collocations.",
+          "items": [
+            {
+              "id": "p3_g2_s10",
+              "sentence_id": "s10",
+              "prompt": "___, she works at a ___ ___ in our ___ and lives ___ her family.",
+              "cues": [
+                "at the present time",
+                "in the nearby area",
+                "cloth production plant",
+                "city where she grew up",
+                "near; not far from"
+              ],
+              "answers": [
+                "Nowadays",
+                "local",
+                "textile factory",
+                "hometown",
+                "close to"
+              ],
+              "full_sentence": "Nowadays, she works at a local textile factory in our hometown and lives close to her family."
+            },
+            {
+              "id": "p3_g2_s11",
+              "sentence_id": "s11",
+              "prompt": "___, she's still as ___ and ___ ___.",
+              "cues": [
+                "in terms of character",
+                "enjoys company",
+                "extroverted and warm",
+                "just like always"
+              ],
+              "answers": [
+                "Personality-wise",
+                "sociable",
+                "outgoing",
+                "as ever"
+              ],
+              "full_sentence": "Personality-wise, she's still as sociable and outgoing as ever."
+            },
+            {
+              "id": "p3_g2_s12",
+              "sentence_id": "s12",
+              "prompt": "She's always ___ ___ and ___ ___.",
+              "cues": [
+                "enthusiastic about joining",
+                "social celebrations",
+                "neighborhood; nearby",
+                "informal gatherings"
+              ],
+              "answers": [
+                "up for",
+                "parties",
+                "local",
+                "get-togethers"
+              ],
+              "full_sentence": "She's always up for parties and local get-togethers."
+            },
+            {
+              "id": "p3_g2_s13",
+              "sentence_id": "s13",
+              "prompt": "___, she's ___ and ___.",
+              "cues": [
+                "above all; even further",
+                "caring about feelings",
+                "attentive and kind"
+              ],
+              "answers": [
+                "More importantly",
+                "considerate",
+                "thoughtful"
+              ],
+              "full_sentence": "More importantly, she's considerate and thoughtful."
+            },
+            {
+              "id": "p3_g2_s14",
+              "sentence_id": "s14",
+              "prompt": "She's ___, ___, and very ___ ___.",
+              "cues": [
+                "warm and approachable",
+                "ready to assist",
+                "open and tolerant",
+                "toward different people"
+              ],
+              "answers": [
+                "friendly",
+                "helpful",
+                "accepting",
+                "of others"
+              ],
+              "full_sentence": "She's friendly, helpful, and very accepting of others."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "p3_g3_s10",
+              "sentence_id": "s10",
+              "prompt": "___, she ___ ___ ___ ___ ___ ___ ___ ___ ___ and ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Nowadays",
+                "works",
+                "at",
+                "a",
+                "local",
+                "textile",
+                "factory",
+                "in",
+                "our",
+                "hometown",
+                "lives",
+                "close",
+                "to",
+                "her",
+                "family"
+              ],
+              "full_sentence": "Nowadays, she works at a local textile factory in our hometown and lives close to her family."
+            },
+            {
+              "id": "p3_g3_s11",
+              "sentence_id": "s11",
+              "prompt": "___, ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Personality-wise",
+                "she's",
+                "still",
+                "as",
+                "sociable",
+                "and",
+                "outgoing",
+                "as",
+                "ever"
+              ],
+              "full_sentence": "Personality-wise, she's still as sociable and outgoing as ever."
+            },
+            {
+              "id": "p3_g3_s12",
+              "sentence_id": "s12",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "She's",
+                "always",
+                "up",
+                "for",
+                "parties",
+                "and",
+                "local",
+                "get-togethers"
+              ],
+              "full_sentence": "She's always up for parties and local get-togethers."
+            },
+            {
+              "id": "p3_g3_s13",
+              "sentence_id": "s13",
+              "prompt": "___ ___, ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "More",
+                "importantly",
+                "she's",
+                "considerate",
+                "and",
+                "thoughtful"
+              ],
+              "full_sentence": "More importantly, she's considerate and thoughtful."
+            },
+            {
+              "id": "p3_g3_s14",
+              "sentence_id": "s14",
+              "prompt": "___ ___, ___, ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "She's",
+                "friendly",
+                "helpful",
+                "and",
+                "very",
+                "accepting",
+                "of",
+                "others"
+              ],
+              "full_sentence": "She's friendly, helpful, and very accepting of others."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete sentence accurately.",
+          "items": [
+            {
+              "id": "p3_rc_s10",
+              "sentence_id": "s10",
+              "cues": [
+                "currently",
+                "nearby fabric plant",
+                "native town",
+                "lives near / relatives"
+              ],
+              "answer": "Nowadays, she works at a local textile factory in our hometown and lives close to her family."
+            },
+            {
+              "id": "p3_rc_s11",
+              "sentence_id": "s11",
+              "cues": [
+                "in terms of character",
+                "still",
+                "equally gregarious / extroverted",
+                "like always"
+              ],
+              "answer": "Personality-wise, she's still as sociable and outgoing as ever."
+            },
+            {
+              "id": "p3_rc_s12",
+              "sentence_id": "s12",
+              "cues": [
+                "always keen on",
+                "celebrations",
+                "casual neighborhood meetups"
+              ],
+              "answer": "She's always up for parties and local get-togethers."
+            },
+            {
+              "id": "p3_rc_s13",
+              "sentence_id": "s13",
+              "cues": [
+                "even more significantly",
+                "caring",
+                "attentive"
+              ],
+              "answer": "More importantly, she's considerate and thoughtful."
+            },
+            {
+              "id": "p3_rc_s14",
+              "sentence_id": "s14",
+              "cues": [
+                "warm",
+                "supportive",
+                "tolerant / toward people"
+              ],
+              "answer": "She's friendly, helpful, and very accepting of others."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Laid-Back Outlook and Contrasting Personalities",
+      "summary": "Compare Mai's easygoing attitude with your own more reserved nature and explain how you balance each other out.",
+      "sentence_ids": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "p4_m1",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "easygoing and laid-back",
+              "meaning": "calm, relaxed, and slow to get stressed"
+            },
+            {
+              "id": "p4_m2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "take life as it comes",
+              "meaning": "accept situations calmly without forcing control"
+            },
+            {
+              "id": "p4_m3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "go with the flow",
+              "meaning": "adapt easily to changing plans or circumstances"
+            },
+            {
+              "id": "p4_m4",
+              "round": 1,
+              "type": "discourse_marker",
+              "phrase": "in that respect",
+              "meaning": "regarding that specific point or quality"
+            },
+            {
+              "id": "p4_m5",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "reserved",
+              "meaning": "quiet and restrained about expressing feelings"
+            },
+            {
+              "id": "p4_m6",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "come across as",
+              "meaning": "seem or give a particular impression to others"
+            },
+            {
+              "id": "p4_m7",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "balance each other out",
+              "meaning": "complement each other's strengths and weaknesses"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar words (prepositions, articles, pronouns, auxiliaries, linkers) without hints.",
+          "items": [
+            {
+              "id": "p4_g1_s15",
+              "sentence_id": "s15",
+              "prompt": "___ that, she's ___ easygoing ___ laid-back.",
+              "cues": [],
+              "answers": [
+                "Other than",
+                "pretty",
+                "and"
+              ],
+              "full_sentence": "Other than that, she's pretty easygoing and laid-back."
+            },
+            {
+              "id": "p4_g1_s16",
+              "sentence_id": "s16",
+              "prompt": "She tends ___ take life as it comes, ___ overthinking or worrying too much ___ what might happen ___ the future.",
+              "cues": [],
+              "answers": [
+                "to",
+                "rather than",
+                "about",
+                "in"
+              ],
+              "full_sentence": "She tends to take life as it comes, rather than overthinking or worrying too much about what might happen in the future."
+            },
+            {
+              "id": "p4_g1_s17",
+              "sentence_id": "s17",
+              "prompt": "She's happy ___ go with the flow, and I th___k we're pretty different in that respect ___ I'm naturally more reserved and tend to think a lot ___ the future.",
+              "cues": [],
+              "answers": [
+                "to",
+                "in",
+                "because",
+                "about"
+              ],
+              "full_sentence": "She's happy to go with the flow, and I think we're pretty different in that respect because I'm naturally more reserved and tend to think a lot about the future."
+            },
+            {
+              "id": "p4_g1_s18",
+              "sentence_id": "s18",
+              "prompt": "Sometimes I even worry ___ I might come across ___ too serious around her, ___ I suppose our differences are also part ___ what makes our friendship interesting.",
+              "cues": [],
+              "answers": [
+                "that",
+                "as",
+                "but",
+                "of"
+              ],
+              "full_sentence": "Sometimes I even worry that I might come across as too serious around her, but I suppose our differences are also part of what makes our friendship interesting."
+            },
+            {
+              "id": "p4_g1_s19",
+              "sentence_id": "s19",
+              "prompt": "I hope we balance ___ ___ out.",
+              "cues": [],
+              "answers": [
+                "each",
+                "other"
+              ],
+              "full_sentence": "I hope we balance each other out."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the bracketed function or meaning cues to restore key grammar and natural collocations.",
+          "items": [
+            {
+              "id": "p4_g2_s15",
+              "sentence_id": "s15",
+              "prompt": "___, she's ___ ___ and ___.",
+              "cues": [
+                "apart from that",
+                "fairly; quite",
+                "relaxed and amiable",
+                "calm and unhurried"
+              ],
+              "answers": [
+                "Other than that",
+                "pretty",
+                "easygoing",
+                "laid-back"
+              ],
+              "full_sentence": "Other than that, she's pretty easygoing and laid-back."
+            },
+            {
+              "id": "p4_g2_s16",
+              "sentence_id": "s16",
+              "prompt": "She ___ ___, ___ ___ or ___ too much about ___ in the future.",
+              "cues": [
+                "is inclined to",
+                "accept events calmly",
+                "instead of",
+                "analyzing excessively",
+                "feeling anxious",
+                "possible future events"
+              ],
+              "answers": [
+                "tends to",
+                "take life as it comes",
+                "rather than",
+                "overthinking",
+                "worrying",
+                "what might happen"
+              ],
+              "full_sentence": "She tends to take life as it comes, rather than overthinking or worrying too much about what might happen in the future."
+            },
+            {
+              "id": "p4_g2_s17",
+              "sentence_id": "s17",
+              "prompt": "She's happy to ___, and I think we're ___ ___ because I'm ___ ___ and ___ think ___ the future.",
+              "cues": [
+                "adapt easily to plans",
+                "quite contrasting",
+                "on that specific point",
+                "by temperament",
+                "quieter and less expressive",
+                "usually; be inclined to",
+                "extensively concerning"
+              ],
+              "answers": [
+                "go with the flow",
+                "pretty different",
+                "in that respect",
+                "naturally",
+                "more reserved",
+                "tend to",
+                "a lot about"
+              ],
+              "full_sentence": "She's happy to go with the flow, and I think we're pretty different in that respect because I'm naturally more reserved and tend to think a lot about the future."
+            },
+            {
+              "id": "p4_g2_s18",
+              "sentence_id": "s18",
+              "prompt": "Sometimes I ___ worry that I ___ ___ as ___ around her, but ___ our ___ are also ___ makes our friendship interesting.",
+              "cues": [
+                "emphasis adverb",
+                "modal of possibility",
+                "appear to others",
+                "overly grave",
+                "I guess; arguably",
+                "contrasting traits",
+                "one element that"
+              ],
+              "answers": [
+                "even",
+                "might",
+                "come across",
+                "too serious",
+                "I suppose",
+                "differences",
+                "part of what"
+              ],
+              "full_sentence": "Sometimes I even worry that I might come across as too serious around her, but I suppose our differences are also part of what makes our friendship interesting."
+            },
+            {
+              "id": "p4_g2_s19",
+              "sentence_id": "s19",
+              "prompt": "I ___ we ___ ___.",
+              "cues": [
+                "wish for",
+                "offset; equalize",
+                "complement one another"
+              ],
+              "answers": [
+                "hope",
+                "balance",
+                "each other out"
+              ],
+              "full_sentence": "I hope we balance each other out."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "p4_g3_s15",
+              "sentence_id": "s15",
+              "prompt": "___ ___ ___, ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Other",
+                "than",
+                "that",
+                "she's",
+                "pretty",
+                "easygoing",
+                "and",
+                "laid-back"
+              ],
+              "full_sentence": "Other than that, she's pretty easygoing and laid-back."
+            },
+            {
+              "id": "p4_g3_s16",
+              "sentence_id": "s16",
+              "prompt": "She ___ ___ ___ ___ ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___ ___ might happen in the future.",
+              "cues": [],
+              "answers": [
+                "tends",
+                "to",
+                "take",
+                "life",
+                "as",
+                "it",
+                "comes",
+                "rather",
+                "than",
+                "overthinking",
+                "or",
+                "worrying",
+                "too",
+                "much",
+                "about",
+                "what"
+              ],
+              "full_sentence": "She tends to take life as it comes, rather than overthinking or worrying too much about what might happen in the future."
+            },
+            {
+              "id": "p4_g3_s17",
+              "sentence_id": "s17",
+              "prompt": "She's ___ ___ ___ ___ ___ ___, and I think we're ___ ___ ___ ___ ___ because I'm ___ ___ ___ and ___ ___ think a lot about the future.",
+              "cues": [],
+              "answers": [
+                "happy",
+                "to",
+                "go",
+                "with",
+                "the",
+                "flow",
+                "pretty",
+                "different",
+                "in",
+                "that",
+                "respect",
+                "naturally",
+                "more",
+                "reserved",
+                "tend",
+                "to"
+              ],
+              "full_sentence": "She's happy to go with the flow, and I think we're pretty different in that respect because I'm naturally more reserved and tend to think a lot about the future."
+            },
+            {
+              "id": "p4_g3_s18",
+              "sentence_id": "s18",
+              "prompt": "___ I ___ ___ ___ I ___ ___ ___ ___ ___ ___ ___ ___, but I ___ our ___ are also ___ of what makes our friendship ___.",
+              "cues": [],
+              "answers": [
+                "Sometimes",
+                "even",
+                "worry",
+                "that",
+                "might",
+                "come",
+                "across",
+                "as",
+                "too",
+                "serious",
+                "around",
+                "her",
+                "suppose",
+                "differences",
+                "part",
+                "interesting"
+              ],
+              "full_sentence": "Sometimes I even worry that I might come across as too serious around her, but I suppose our differences are also part of what makes our friendship interesting."
+            },
+            {
+              "id": "p4_g3_s19",
+              "sentence_id": "s19",
+              "prompt": "I ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "hope",
+                "we",
+                "balance",
+                "each",
+                "other",
+                "out"
+              ],
+              "full_sentence": "I hope we balance each other out."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete sentence accurately.",
+          "items": [
+            {
+              "id": "p4_rc_s15",
+              "sentence_id": "s15",
+              "cues": [
+                "apart from that",
+                "fairly",
+                "relaxed / unhurried"
+              ],
+              "answer": "Other than that, she's pretty easygoing and laid-back."
+            },
+            {
+              "id": "p4_rc_s16",
+              "sentence_id": "s16",
+              "cues": [
+                "usually",
+                "accepts events calmly",
+                "instead of",
+                "excessive analysis / anxiety",
+                "possible future"
+              ],
+              "answer": "She tends to take life as it comes, rather than overthinking or worrying too much about what might happen in the future."
+            },
+            {
+              "id": "p4_rc_s17",
+              "sentence_id": "s17",
+              "cues": [
+                "glad to adapt",
+                "quite contrasting / on that point",
+                "by nature quieter",
+                "often dwell on future"
+              ],
+              "answer": "She's happy to go with the flow, and I think we're pretty different in that respect because I'm naturally more reserved and tend to think a lot about the future."
+            },
+            {
+              "id": "p4_rc_s18",
+              "sentence_id": "s18",
+              "cues": [
+                "occasionally fear",
+                "seem overly grave around her",
+                "guess contrasting traits",
+                "make friendship engaging"
+              ],
+              "answer": "Sometimes I even worry that I might come across as too serious around her, but I suppose our differences are also part of what makes our friendship interesting."
+            },
+            {
+              "id": "p4_rc_s19",
+              "sentence_id": "s19",
+              "cues": [
+                "wish",
+                "complement one another"
+              ],
+              "answer": "I hope we balance each other out."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Each sentence contains one clear grammar or collocation error. Identify and rewrite it accurately.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "part_1",
+          "flawed": "The only childhood friend I still keep in touch today is Mai.",
+          "corrected": "The only childhood friend I still keep in touch with today is Mai.",
+          "focus": "Missing required preposition 'with' in 'keep in touch with someone'."
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "part_1",
+          "flawed": "Even though we don't hang out as often now that we're adults, but we still catch up whenever I visit home.",
+          "corrected": "Even though we don't hang out as often now that we're adults, we still catch up whenever I visit home.",
+          "focus": "Double conjunction error: do not pair 'even though' with 'but'."
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "part_2",
+          "flawed": "She has this wide, beaming smile that just radiate positive energy.",
+          "corrected": "She has this wide, beaming smile that just radiates positive energy.",
+          "focus": "Subject-verb agreement with singular antecedent 'smile' in a relative clause."
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "part_2",
+          "flawed": "We used to playing make-believe for hours during the summer.",
+          "corrected": "We used to play make-believe for hours during the summer.",
+          "focus": "Past habit structure requires 'used to + base verb', not '-ing'."
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "part_2",
+          "flawed": "We taught us how to ride bikes without any adults helping us.",
+          "corrected": "We taught ourselves how to ride bikes without any adults helping us.",
+          "focus": "Reflexive pronoun 'ourselves' is required when subject and object match."
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "part_2",
+          "flawed": "We often sneaked out while afternoon nap time to catch fish in the river.",
+          "corrected": "We often sneaked out during afternoon nap time to catch fish in the river.",
+          "focus": "Use 'during' before a noun phrase; 'while' requires a clause."
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "part_2",
+          "flawed": "Looking back, it was definitely a little dangerous, but it was so many fun.",
+          "corrected": "Looking back, it was definitely a little dangerous, but it was so much fun.",
+          "focus": "'Fun' is uncountable, so it takes 'much', not 'many'."
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "part_3",
+          "flawed": "She works at a local textile factory and lives close her family.",
+          "corrected": "She works at a local textile factory and lives close to her family.",
+          "focus": "Missing preposition 'to' in 'close to her family'."
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "part_3",
+          "flawed": "Personality-wise, she's still so sociable and outgoing as ever.",
+          "corrected": "Personality-wise, she's still as sociable and outgoing as ever.",
+          "focus": "Equative comparison structure uses 'as ... as', not 'so ... as' here."
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "part_3",
+          "flawed": "She's friendly, helpful, and very accepting with others.",
+          "corrected": "She's friendly, helpful, and very accepting of others.",
+          "focus": "Incorrect preposition: the adjective 'accepting' collocates with 'of'."
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "part_4",
+          "flawed": "She tends to take life as it comes rather than overthink about what might happen.",
+          "corrected": "She tends to take life as it comes rather than overthinking or worrying too much about what might happen.",
+          "focus": "Parallel gerund form after 'rather than' and transitive use of 'overthink' (no 'about')."
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "part_4",
+          "flawed": "Sometimes I worry that I might come across like too serious around her.",
+          "corrected": "Sometimes I worry that I might come across as too serious around her.",
+          "focus": "Phrasal verb collocation is 'come across as + adjective', not 'like'."
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each target frame from the model answer to answer three related IELTS questions across Parts 1, 2, and 3.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "part_1",
+          "target_frame": "still keep in touch with ... who grew up right down the street from ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0074",
+              "ielts_question": "Do you know any of your neighbours?",
+              "context": "Talking about long-time neighbors",
+              "prompt": "Mention one neighbor you still stay in contact with and how close they live.",
+              "sample_response": "Yes, I still keep in touch with Mrs. Lan, who grew up right down the street from my family's old house."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C003",
+              "ielts_question": "Describe a friend from your childhood you remember well",
+              "context": "Opening a childhood friend story",
+              "prompt": "Introduce a friend from primary school using proximity and contact.",
+              "sample_response": "The only primary-school friend I still keep in touch with today is Minh, who grew up right down the street from my grandparents."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C014",
+              "ielts_question": "Describe a good friend who is important to you",
+              "context": "Showing why a bond lasted",
+              "prompt": "Explain how proximity helped create a lasting friendship.",
+              "sample_response": "One person I still keep in touch with every week is Hoa, who grew up right down the street from us and shared my whole childhood."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "part_1",
+          "target_frame": "Even though we don't hang out as often now that ..., we still catch up whenever ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0019",
+              "ielts_question": "Do you usually go to public places with your friends?",
+              "context": "Busy adult schedules",
+              "prompt": "Contrast meeting less often with staying connected.",
+              "sample_response": "Even though we don't hang out as often now that everyone works full-time, we still catch up at coffee shops whenever we get a free weekend."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C013",
+              "ielts_question": "Describe a friend you enjoy talking with",
+              "context": "Explaining the rhythm of your friendship",
+              "prompt": "Use the frame to show your conversations remain easy despite less frequent meetings.",
+              "sample_response": "Even though we don't hang out as often now that we live in different cities, we still catch up for hours whenever she comes back to town."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C014",
+              "ielts_question": "Describe a good friend who is important to you",
+              "context": "Demonstrating durability of friendship",
+              "prompt": "Show how a key friendship survives changing life stages.",
+              "sample_response": "Even though we don't hang out as often now that we have demanding careers, we still catch up whenever there is a holiday."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "part_2",
+          "target_frame": "has this wide, beaming smile that just radiates positive energy",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0067",
+              "ielts_question": "Are the people friendly in the city?",
+              "context": "Describing warm locals",
+              "prompt": "Describe typical people in your city using the smile image.",
+              "sample_response": "For the most part, yes. Many local shopkeepers have this wide, beaming smile that just radiates positive energy."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C012",
+              "ielts_question": "Describe a friend who has a good habit",
+              "context": "Describing a friend's demeanor",
+              "prompt": "Show how your friend's healthy routine reflects in their face and mood.",
+              "sample_response": "Because he runs every morning, he always has this wide, beaming smile that just radiates positive energy."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0137",
+              "ielts_question": "Can you explain why some students at school are more popular than others?",
+              "context": "Explaining social appeal",
+              "prompt": "Connect warmth and optimism to popularity at school.",
+              "sample_response": "Students naturally gravitate toward classmates who have a wide, beaming smile that radiates positive energy."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "part_2",
+          "target_frame": "We used to ... for hours, and we even taught ourselves how to ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C003",
+              "ielts_question": "Describe a friend from your childhood you remember well",
+              "context": "Recalling shared childhood hobbies",
+              "prompt": "Describe something creative you learned together without adults.",
+              "sample_response": "We used to draw comic books for hours, and we even taught ourselves how to fold complicated origami shapes."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0095",
+              "ielts_question": "What would parents prepare for their kids when they first go to school?",
+              "context": "Balancing preparation with independence",
+              "prompt": "Show how kids also build independence through trial and error.",
+              "sample_response": "When I was young, we used to practice basic tasks for hours, and we even taught ourselves how to tie our shoes without constant help."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0089",
+              "ielts_question": "Should people continue to study science after graduating from school?",
+              "context": "Self-directed learning",
+              "prompt": "Adapt the frame to independent learning habits.",
+              "sample_response": "Curious adults often watch science videos for hours, and many even teach themselves how to interpret basic data."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "part_2",
+          "target_frame": "Looking back, it was definitely a little ..., but it was so much fun.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0068",
+              "ielts_question": "Is the city friendly to children and old people?",
+              "context": "Comparing past and present safety",
+              "prompt": "Reflect on an old childhood activity in your neighborhood.",
+              "sample_response": "Looking back, playing football in the narrow alley was definitely a little risky, but it was so much fun."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C003",
+              "ielts_question": "Describe a friend from your childhood you remember well",
+              "context": "Wrapping up a nostalgic anecdote",
+              "prompt": "Close a memory about a mischievous game with balanced reflection.",
+              "sample_response": "Looking back, climbing the neighbor's mango tree was definitely a little reckless, but it was so much fun."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C017",
+              "ielts_question": "Describe a person you disliked at first but became friends with",
+              "context": "Reflecting on an awkward start",
+              "prompt": "Reflect on an early argument that turned into friendship.",
+              "sample_response": "Looking back, our constant competition in class was definitely a little childish, but it was so much fun."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "part_3",
+          "target_frame": "Personality-wise, she's still as sociable and outgoing as ever.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0074",
+              "ielts_question": "Do you know any of your neighbours?",
+              "context": "Describing an energetic neighbor",
+              "prompt": "Mention an older neighbor who has stayed cheerful over the years.",
+              "sample_response": "Yes, my next-door neighbor is in her seventies now, and personality-wise, she's still as sociable and outgoing as ever."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C013",
+              "ielts_question": "Describe a friend you enjoy talking with",
+              "context": "Introducing a talkative friend's traits",
+              "prompt": "Summarize why talking with this friend is always lively.",
+              "sample_response": "Even after starting a serious office job, personality-wise, he's still as sociable and outgoing as ever."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0137",
+              "ielts_question": "Can you explain why some students at school are more popular than others?",
+              "context": "Explaining enduring personality traits",
+              "prompt": "Describe why outgoing traits help students stand out socially.",
+              "sample_response": "Students who are naturally sociable and outgoing tend to build large circles of friends very quickly."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "part_3",
+          "target_frame": "More importantly, she's considerate and thoughtful ... and very accepting of others.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0067",
+              "ielts_question": "Are the people friendly in the city?",
+              "context": "Qualities beyond surface politeness",
+              "prompt": "Describe deeper kindness among city residents.",
+              "sample_response": "More importantly, people here are considerate and thoughtful, and they are generally very accepting of newcomers."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C014",
+              "ielts_question": "Describe a good friend who is important to you",
+              "context": "Explaining emotional trust",
+              "prompt": "Highlight why you feel safe opening up to your friend.",
+              "sample_response": "More importantly, she's considerate and thoughtful, and she's very accepting of others even when we make mistakes."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0137",
+              "ielts_question": "Can you explain why some students at school are more popular than others?",
+              "context": "Why popularity lasts",
+              "prompt": "Contrast charisma with genuine kindness among students.",
+              "sample_response": "Being funny helps at first, but more importantly, popular students are considerate, thoughtful, and very accepting of others."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "part_4",
+          "target_frame": "tends to take life as it comes, rather than overthinking or worrying too much about ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C012",
+              "ielts_question": "Describe a friend who has a good habit",
+              "context": "Mental wellness habits",
+              "prompt": "Frame calmness as a healthy daily habit.",
+              "sample_response": "He tends to take life as it comes, rather than overthinking or worrying too much about minor setbacks."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C013",
+              "ielts_question": "Describe a friend you enjoy talking with",
+              "context": "Why someone is comforting to talk to",
+              "prompt": "Explain how their relaxed mindset lowers your stress.",
+              "sample_response": "I love venting to her because she tends to take life as it comes, rather than overthinking or worrying too much about things we can't change."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0095",
+              "ielts_question": "What would parents prepare for their kids when they first go to school?",
+              "context": "Emotional readiness for young kids",
+              "prompt": "Suggest teaching children flexibility rather than perfectionism.",
+              "sample_response": "Parents can encourage kids to take school life as it comes, rather than overthinking or worrying too much about small mistakes."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "part_4",
+          "target_frame": "we're pretty different in that respect because I'm naturally more reserved",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0019",
+              "ielts_question": "Do you usually go to public places with your friends?",
+              "context": "Comparing social energy with friends",
+              "prompt": "Contrast your quieter preference with your friends' love of crowds.",
+              "sample_response": "My friends love noisy malls, but we're pretty different in that respect because I'm naturally more reserved and prefer quiet cafes."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C017",
+              "ielts_question": "Describe a person you disliked at first but became friends with",
+              "context": "Explaining initial friction",
+              "prompt": "Show how opposite communication styles caused misunderstanding at first.",
+              "sample_response": "At first he seemed too loud to me; we're pretty different in that respect because I'm naturally more reserved."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C014",
+              "ielts_question": "Describe a good friend who is important to you",
+              "context": "Highlighting complementary traits",
+              "prompt": "Explain how contrasting temperaments enrich a close bond.",
+              "sample_response": "She chats easily with strangers, and we're pretty different in that respect because I'm naturally more reserved."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "part_4",
+          "target_frame": "our differences are also part of what makes our friendship interesting. I hope we balance each other out.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C017",
+              "ielts_question": "Describe a person you disliked at first but became friends with",
+              "context": "Ending a story about winning someone over",
+              "prompt": "Conclude by celebrating how opposite styles work well together.",
+              "sample_response": "Now I see that our differences are also part of what makes our friendship interesting, and I hope we balance each other out."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C014",
+              "ielts_question": "Describe a good friend who is important to you",
+              "context": "Summing up value in a friendship",
+              "prompt": "Close a Part 2 answer with mutual complementarity.",
+              "sample_response": "Ultimately, our differences are part of what makes our friendship interesting, and I truly believe we balance each other out."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0137",
+              "ielts_question": "Can you explain why some students at school are more popular than others?",
+              "context": "Nuance on diverse friendships",
+              "prompt": "Point out that healthy friend groups benefit from different personalities.",
+              "sample_response": "Strong friend groups value differences because they make friendships more interesting and help classmates balance each other out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Use the outline and target phrases to deliver a fluent 2-minute response, then compare your delivery with the full model answer.",
+      "items": [
+        {
+          "id": "sp_1",
+          "question": "Describe a friend from your childhood",
+          "cue_points": [
+            "Who he/she is",
+            "Where and how you met each other",
+            "What you often did together",
+            "And explain what made you like him/her"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Introduction and Staying in Touch",
+              "goal": "Name Mai, explain she grew up nearby, and note how you still reconnect.",
+              "keywords": [
+                "keep in touch with",
+                "right down the street",
+                "hang out",
+                "catch up"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Appearance and Childhood Adventures",
+              "goal": "Paint a vivid picture of her smile and tell one memorable mischief story.",
+              "keywords": [
+                "beaming smile",
+                "radiates positive energy",
+                "practically inseparable",
+                "sneaked out",
+                "Looking back"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Current Life and Warm Personality",
+              "goal": "Give a brief update on her life today and describe her kind, sociable nature.",
+              "keywords": [
+                "textile factory",
+                "Personality-wise",
+                "sociable and outgoing",
+                "considerate and thoughtful",
+                "accepting of others"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Laid-Back Outlook and Contrasting Personalities",
+              "goal": "Contrast her easygoing attitude with your reserved side and conclude warmly.",
+              "keywords": [
+                "easygoing and laid-back",
+                "take life as it comes",
+                "go with the flow",
+                "more reserved",
+                "balance each other out"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0019",
+              "text": "Do you usually go to public places with your friends?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0067",
+              "text": "Are the people friendly in the city?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0068",
+              "text": "Is the city friendly to children and old people?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0074",
+              "text": "Do you know any of your neighbours?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C003",
+              "text": "Describe a friend from your childhood you remember well"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C013",
+              "text": "Describe a friend you enjoy talking with"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C014",
+              "text": "Describe a good friend who is important to you"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C012",
+              "text": "Describe a friend who has a good habit"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C017",
+              "text": "Describe a person you disliked at first but became friends with"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0137",
+              "text": "Can you explain why some students at school are more popular than others?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0095",
+              "text": "What would parents prepare for their kids when they first go to school?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0089",
+              "text": "Should people continue to study science after graduating from school?"
+            }
+          ],
+          "target_phrases": [
+            "keep in touch with",
+            "right down the street",
+            "beaming smile",
+            "radiates positive energy",
+            "practically inseparable",
+            "play make-believe",
+            "got into plenty of mischief",
+            "sneaked out",
+            "Looking back",
+            "sociable and outgoing",
+            "considerate and thoughtful",
+            "easygoing and laid-back",
+            "take life as it comes",
+            "go with the flow",
+            "come across as",
+            "balance each other out"
+          ],
+          "model_answer": "The only childhood friend I still keep in touch with today is Mai, who grew up right down the street from my parents' house. Even though we don't hang out as often now that we're adults, we still catch up whenever I visit home.\n\nMai is really cute. She's a little chubby, and she has this wide, beaming smile that just radiates positive energy. Growing up, we were practically inseparable. We used to play make-believe for hours, and we even taught ourselves how to ride bikes without any adults helping us. We also got into plenty of mischief. We often sneaked out during afternoon nap time to catch fish in the river, and I always got into trouble afterward. Looking back, it was definitely a little dangerous, but it was so much fun.\n\nNowadays, she works at a local textile factory in our hometown and lives close to her family. Personality-wise, she's still as sociable and outgoing as ever. She's always up for parties and local get-togethers. More importantly, she's considerate and thoughtful. She's friendly, helpful, and very accepting of others.\n\nOther than that, she's pretty easygoing and laid-back. She tends to take life as it comes, rather than overthinking or worrying too much about what might happen in the future. She's happy to go with the flow, and I think we're pretty different in that respect because I'm naturally more reserved and tend to think a lot about the future. Sometimes I even worry that I might come across as too serious around her, but I suppose our differences are also part of what makes our friendship interesting. I hope we balance each other out."
+        }
+      ]
+    }
+  ]
+}

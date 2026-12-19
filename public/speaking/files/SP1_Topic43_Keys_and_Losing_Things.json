@@ -1,0 +1,1801 @@
+{
+  "topic_id": 43,
+  "topic": "Keys and Losing Things",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 30,
+    "matching_rounds": 3,
+    "core_sentences": 15,
+    "gap_fill_items_total": 45,
+    "pass1_total_blanks": 49,
+    "pass2_total_blanks": 119,
+    "pass3_total_blanks": 175,
+    "context_transfer_prompts": 33,
+    "error_correction_items": 12,
+    "reconstruction_items": 15,
+    "speaking_questions": 7
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "break into [my dorm]",
+          "meaning": "force entry into a building or room without permission"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "somewhere discreet",
+          "meaning": "in a subtle, hidden spot that does not draw attention"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a separate spare",
+          "meaning": "an extra copy kept apart in case the main one is lost"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "keep track of [something]",
+          "meaning": "stay aware of where an item is or how it is managed"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "structure",
+          "phrase": "anything more is just [something else to...]",
+          "meaning": "used to explain why extra items create unnecessary hassle"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "structure",
+          "phrase": "not anymore, but I used to",
+          "meaning": "signals that a past habit or problem no longer happens"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "lock [yourself] out",
+          "meaning": "accidentally leave a door shut without your key so you cannot re-enter"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "get back to [my dorm]",
+          "meaning": "return to the place you live or were previously at"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "get in",
+          "meaning": "succeed in entering a locked room or building"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "come up with a fix",
+          "meaning": "think of a practical solution to a recurring problem"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a shared spare key",
+          "meaning": "an extra backup key used by everyone living in the same place"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "structure",
+          "phrase": "haven't [done something] since",
+          "meaning": "shows a problem completely stopped after a specific turning point"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "must've left it at [the table]",
+          "meaning": "expresses a strong guess about where you accidentally abandoned an item"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "rush back",
+          "meaning": "hurry back to a place you just left"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "look for [me]",
+          "meaning": "actively search around trying to find someone or something"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "run into each other halfway",
+          "meaning": "meet unexpectedly while heading toward one another"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "so relieved",
+          "meaning": "feeling a strong sense of calm after stress or worry ends"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "something valuable",
+          "meaning": "an object worth a lot of money or personal importance"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "post on social media",
+          "meaning": "share a message or notice publicly on online platforms"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a local community group",
+          "meaning": "an online or neighborhood group connecting residents nearby"
+        },
+        {
+          "id": "m21",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "reach a lot of people",
+          "meaning": "be seen by a large audience quickly"
+        },
+        {
+          "id": "m22",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "in plain sight",
+          "meaning": "clearly visible where anyone passing by can see it"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "the most effective way",
+          "meaning": "the method most likely to produce the desired result"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "lost belongings",
+          "meaning": "personal items that someone has accidentally misplaced"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "get [them] back",
+          "meaning": "have your missing items returned to you"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "spread through social networks",
+          "meaning": "travel rapidly from person to person via connected accounts"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "your immediate circle",
+          "meaning": "the close friends, family, or coworkers around you directly"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a strong sense of community",
+          "meaning": "a feeling of mutual trust and support among neighbors"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "check on [your house]",
+          "meaning": "visit or inspect a place briefly to make sure everything is safe"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "live next door",
+          "meaning": "occupy the apartment or house immediately beside yours"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "Basically, the four ___ us share one key ___ we keep somewhere discreet ___ the room, and I have ___ separate spare.",
+          "cues": [],
+          "answers": [
+            "of",
+            "that",
+            "outside",
+            "a"
+          ],
+          "full_sentence": "Basically, the four of us share one key that we keep somewhere discreet outside the room, and I have a separate spare.",
+          "note": "four of us | that (relative pronoun) | outside the room | a separate spare"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "I only carry ___ I need, ___ is usually one ___ two keys.",
+          "cues": [],
+          "answers": [
+            "what",
+            "which",
+            "or"
+          ],
+          "full_sentence": "I only carry what I need, which is usually one or two keys.",
+          "note": "carry what I need | non-defining 'which is'"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "Anything more ___ just something else ___ keep track ___.",
+          "cues": [],
+          "answers": [
+            "is",
+            "to",
+            "of"
+          ],
+          "full_sentence": "Anything more is just something else to keep track of.",
+          "note": "something else to keep track of"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I'd forget my key or lose it, get back ___ my dorm, and realize I couldn't get ___.",
+          "cues": [],
+          "answers": [
+            "to",
+            "in"
+          ],
+          "full_sentence": "I'd forget my key or lose it, get back to my dorm, and realize I couldn't get in.",
+          "note": "habitual past 'would' (I'd) | get back to | get in"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Eventually, we came ___ ___ ___ fix: we have a shared spare key hidden somewhere discreet ___ the room.",
+          "cues": [],
+          "answers": [
+            "up",
+            "with",
+            "a",
+            "outside"
+          ],
+          "full_sentence": "Eventually, we came up with a fix: we have a shared spare key hidden somewhere discreet outside the room.",
+          "note": "came up with a fix | shared spare key hidden somewhere discreet"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Now, even ___ someone forgets ___, they can still get ___.",
+          "cues": [],
+          "answers": [
+            "if",
+            "theirs",
+            "in"
+          ],
+          "full_sentence": "Now, even if someone forgets theirs, they can still get in.",
+          "note": "even if | singular 'someone' -> 'theirs' / 'they'"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "I must've left it ___ the registration table, and when I rushed ___, it ___ gone.",
+          "cues": [],
+          "answers": [
+            "at",
+            "back",
+            "was"
+          ],
+          "full_sentence": "I must've left it at the registration table, and when I rushed back, it was gone.",
+          "note": "must've left (past deduction) | rushed back | was gone"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "Luckily, a volunteer ___ already found it and ___ looking ___ me.",
+          "cues": [],
+          "answers": [
+            "had",
+            "was",
+            "for"
+          ],
+          "full_sentence": "Luckily, a volunteer had already found it and was looking for me.",
+          "note": "past perfect 'had already found' | was looking for"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "We ran ___ each other halfway, and I ___ ___ relieved.",
+          "cues": [],
+          "answers": [
+            "into",
+            "was",
+            "so"
+          ],
+          "full_sentence": "We ran into each other halfway, and I was so relieved.",
+          "note": "ran into each other | halfway | so relieved"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "I'd post ___ social media or ___ a local community group, since those posts can reach a lot ___ people in Vietnam, and I'd keep the phone somewhere safe rather than leave it out in plain sight ___ someone else might grab it.",
+          "cues": [],
+          "answers": [
+            "on",
+            "in",
+            "of",
+            "where"
+          ],
+          "full_sentence": "I'd post on social media or in a local community group, since those posts can reach a lot of people in Vietnam, and I'd keep the phone somewhere safe rather than leave it out in plain sight where someone else might grab it.",
+          "note": "post on social media | rather than + bare infinitive | in plain sight"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "Social media is probably ___ most effective way ___ find lost belongings ___ Vietnam.",
+          "cues": [],
+          "answers": [
+            "the",
+            "to",
+            "in"
+          ],
+          "full_sentence": "Social media is probably the most effective way to find lost belongings in Vietnam.",
+          "note": "the most effective way to + V | lost belongings"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I've seen quite ___ few posts ___ people looking ___ things they misplaced, and some actually got them ___.",
+          "cues": [],
+          "answers": [
+            "a",
+            "from",
+            "for",
+            "back"
+          ],
+          "full_sentence": "I've seen quite a few posts from people looking for things they misplaced, and some actually got them back.",
+          "note": "quite a few | looking for | things they misplaced | got them back"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "It works because information spreads ___ social networks fast, so someone ___ your immediate circle might see it ___ help.",
+          "cues": [],
+          "answers": [
+            "through",
+            "outside",
+            "and"
+          ],
+          "full_sentence": "It works because information spreads through social networks fast, so someone outside your immediate circle might see it and help.",
+          "note": "spreads through | outside your immediate circle"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "In my hometown, neighbors are pretty close, and there's a strong sense ___ community, so you can find someone you trust ___ hold your keys or check ___ your house ___ you're away.",
+          "cues": [],
+          "answers": [
+            "of",
+            "to",
+            "on",
+            "while"
+          ],
+          "full_sentence": "In my hometown, neighbors are pretty close, and there's a strong sense of community, so you can find someone you trust to hold your keys or check on your house while you're away.",
+          "note": "a strong sense of community | trust to hold | check on | while you're away"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "In a big city ___ Hanoi, though, you might not even know ___ lives next door, ___ I'd be more reluctant.",
+          "cues": [],
+          "answers": [
+            "like",
+            "who",
+            "so"
+          ],
+          "full_sentence": "In a big city like Hanoi, though, you might not even know who lives next door, so I'd be more reluctant.",
+          "note": "like Hanoi, though | lives next door | more reluctant"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "Basically, the four ___ us ___ one key ___ we keep somewhere ___ ___ the room, and I have ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "split/use together",
+            "rel. pronoun",
+            "subtle/hidden",
+            "prep.",
+            "article",
+            "distinct",
+            "backup copy"
+          ],
+          "answers": [
+            "of",
+            "share",
+            "that",
+            "discreet",
+            "outside",
+            "a",
+            "separate",
+            "spare"
+          ],
+          "full_sentence": "Basically, the four of us share one key that we keep somewhere discreet outside the room, and I have a separate spare."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "I only ___ ___ I need, ___ is ___ one ___ two keys.",
+          "cues": [
+            "bring with me",
+            "pronoun",
+            "rel. pronoun",
+            "normally",
+            "conj."
+          ],
+          "answers": [
+            "carry",
+            "what",
+            "which",
+            "usually",
+            "or"
+          ],
+          "full_sentence": "I only carry what I need, which is usually one or two keys."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "Anything ___ ___ just something else ___ ___ ___ ___.",
+          "cues": [
+            "extra/additional",
+            "verb",
+            "infinitive",
+            "verb",
+            "monitor/tab",
+            "prep."
+          ],
+          "answers": [
+            "more",
+            "is",
+            "to",
+            "keep",
+            "track",
+            "of"
+          ],
+          "full_sentence": "Anything more is just something else to keep track of."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I'd ___ my key or ___ it, get ___ ___ my dorm, and ___ I couldn't ___ ___.",
+          "cues": [
+            "fail to bring",
+            "misplace",
+            "particle",
+            "prep.",
+            "notice suddenly",
+            "verb",
+            "particle"
+          ],
+          "answers": [
+            "forget",
+            "lose",
+            "back",
+            "to",
+            "realize",
+            "get",
+            "in"
+          ],
+          "full_sentence": "I'd forget my key or lose it, get back to my dorm, and realize I couldn't get in."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "___, we ___ ___ ___ a ___: we have a ___ ___ key hidden somewhere ___ ___ the room.",
+          "cues": [
+            "in the end",
+            "verb",
+            "particle",
+            "prep.",
+            "solution",
+            "communal",
+            "backup",
+            "hidden/subtle",
+            "prep."
+          ],
+          "answers": [
+            "Eventually",
+            "came",
+            "up",
+            "with",
+            "fix",
+            "shared",
+            "spare",
+            "discreet",
+            "outside"
+          ],
+          "full_sentence": "Eventually, we came up with a fix: we have a shared spare key hidden somewhere discreet outside the room."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Now, ___ ___ someone ___ ___, they can ___ ___ ___.",
+          "cues": [
+            "adverb",
+            "conj.",
+            "fails to bring",
+            "possessive",
+            "adverb",
+            "verb",
+            "particle"
+          ],
+          "answers": [
+            "even",
+            "if",
+            "forgets",
+            "theirs",
+            "still",
+            "get",
+            "in"
+          ],
+          "full_sentence": "Now, even if someone forgets theirs, they can still get in."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "I ___ ___ it ___ the ___ table, and when I ___ ___, it ___ ___.",
+          "cues": [
+            "modal",
+            "abandoned",
+            "prep.",
+            "sign-in",
+            "hurried",
+            "particle",
+            "verb",
+            "missing"
+          ],
+          "answers": [
+            "must've",
+            "left",
+            "at",
+            "registration",
+            "rushed",
+            "back",
+            "was",
+            "gone"
+          ],
+          "full_sentence": "I must've left it at the registration table, and when I rushed back, it was gone."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "___, a ___ ___ ___ ___ it and ___ ___ ___ me.",
+          "cues": [
+            "fortunately",
+            "unpaid helper",
+            "aux.",
+            "earlier",
+            "discovered",
+            "aux.",
+            "searching",
+            "prep."
+          ],
+          "answers": [
+            "Luckily",
+            "volunteer",
+            "had",
+            "already",
+            "found",
+            "was",
+            "looking",
+            "for"
+          ],
+          "full_sentence": "Luckily, a volunteer had already found it and was looking for me."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "We ___ ___ each other ___, and I ___ ___ ___.",
+          "cues": [
+            "verb",
+            "prep.",
+            "midpoint",
+            "verb",
+            "adverb",
+            "calm/reassured"
+          ],
+          "answers": [
+            "ran",
+            "into",
+            "halfway",
+            "was",
+            "so",
+            "relieved"
+          ],
+          "full_sentence": "We ran into each other halfway, and I was so relieved."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "I'd ___ ___ social media or in a local ___ group, since those posts can ___ a lot of people in Vietnam, and I'd keep the phone somewhere ___ ___ than leave it out in ___ ___ ___ someone else might ___ it.",
+          "cues": [
+            "publish online",
+            "prep.",
+            "neighborhood",
+            "be seen by",
+            "secure",
+            "contrast conj.",
+            "open/clear",
+            "view",
+            "rel. adverb",
+            "snatch/take"
+          ],
+          "answers": [
+            "post",
+            "on",
+            "community",
+            "reach",
+            "safe",
+            "rather",
+            "plain",
+            "sight",
+            "where",
+            "grab"
+          ],
+          "full_sentence": "I'd post on social media or in a local community group, since those posts can reach a lot of people in Vietnam, and I'd keep the phone somewhere safe rather than leave it out in plain sight where someone else might grab it."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "Social media is ___ the ___ ___ ___ ___ find ___ ___ ___ Vietnam.",
+          "cues": [
+            "likely",
+            "adverb",
+            "successful",
+            "method",
+            "infinitive",
+            "missing",
+            "possessions",
+            "prep."
+          ],
+          "answers": [
+            "probably",
+            "most",
+            "effective",
+            "way",
+            "to",
+            "lost",
+            "belongings",
+            "in"
+          ],
+          "full_sentence": "Social media is probably the most effective way to find lost belongings in Vietnam."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I've seen ___ ___ ___ posts ___ people ___ ___ things they ___, and some actually ___ them ___.",
+          "cues": [
+            "fairly",
+            "article",
+            "several",
+            "prep.",
+            "searching",
+            "prep.",
+            "lost temporarily",
+            "verb",
+            "particle"
+          ],
+          "answers": [
+            "quite",
+            "a",
+            "few",
+            "from",
+            "looking",
+            "for",
+            "misplaced",
+            "got",
+            "back"
+          ],
+          "full_sentence": "I've seen quite a few posts from people looking for things they misplaced, and some actually got them back."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "It ___ because information ___ ___ social networks ___, so someone ___ your ___ ___ ___ see it and help.",
+          "cues": [
+            "succeeds",
+            "travels rapidly",
+            "prep.",
+            "quickly",
+            "prep.",
+            "closest",
+            "group of peers",
+            "modal"
+          ],
+          "answers": [
+            "works",
+            "spreads",
+            "through",
+            "fast",
+            "outside",
+            "immediate",
+            "circle",
+            "might"
+          ],
+          "full_sentence": "It works because information spreads through social networks fast, so someone outside your immediate circle might see it and help."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "In my hometown, ___ are pretty ___, and there's a ___ ___ ___ ___, so you can find someone you ___ ___ ___ your keys or ___ ___ your house while you're ___.",
+          "cues": [
+            "people nearby",
+            "friendly",
+            "powerful",
+            "feeling",
+            "prep.",
+            "shared bond",
+            "rely on",
+            "infinitive",
+            "keep safely",
+            "inspect briefly",
+            "prep.",
+            "out of town"
+          ],
+          "answers": [
+            "neighbors",
+            "close",
+            "strong",
+            "sense",
+            "of",
+            "community",
+            "trust",
+            "to",
+            "hold",
+            "check",
+            "on",
+            "away"
+          ],
+          "full_sentence": "In my hometown, neighbors are pretty close, and there's a strong sense of community, so you can find someone you trust to hold your keys or check on your house while you're away."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "In a big city ___ Hanoi, ___, you ___ not even know ___ ___ ___ ___, so I'd be more ___.",
+          "cues": [
+            "such as",
+            "however",
+            "modal",
+            "rel. pronoun",
+            "resides",
+            "adjacent",
+            "entry",
+            "hesitant"
+          ],
+          "answers": [
+            "like",
+            "though",
+            "might",
+            "who",
+            "lives",
+            "next",
+            "door",
+            "reluctant"
+          ],
+          "full_sentence": "In a big city like Hanoi, though, you might not even know who lives next door, so I'd be more reluctant."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___, the four ___ us ___ one key ___ we ___ ___ ___ ___ the room, and I have ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Basically",
+            "of",
+            "share",
+            "that",
+            "keep",
+            "somewhere",
+            "discreet",
+            "outside",
+            "a",
+            "separate",
+            "spare"
+          ],
+          "full_sentence": "Basically, the four of us share one key that we keep somewhere discreet outside the room, and I have a separate spare."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "I ___ ___ ___ I ___, ___ is ___ one ___ two ___.",
+          "cues": [],
+          "answers": [
+            "only",
+            "carry",
+            "what",
+            "need",
+            "which",
+            "usually",
+            "or",
+            "keys"
+          ],
+          "full_sentence": "I only carry what I need, which is usually one or two keys."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___ ___ ___ ___ something ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Anything",
+            "more",
+            "is",
+            "just",
+            "else",
+            "to",
+            "keep",
+            "track",
+            "of"
+          ],
+          "full_sentence": "Anything more is just something else to keep track of."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I'd ___ my ___ ___ ___ it, ___ ___ ___ my ___, and ___ I ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "forget",
+            "key",
+            "or",
+            "lose",
+            "get",
+            "back",
+            "to",
+            "dorm",
+            "realize",
+            "couldn't",
+            "get",
+            "in"
+          ],
+          "full_sentence": "I'd forget my key or lose it, get back to my dorm, and realize I couldn't get in."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___, we ___ ___ ___ ___ ___: we have a ___ ___ key ___ ___ ___ ___ the room.",
+          "cues": [],
+          "answers": [
+            "Eventually",
+            "came",
+            "up",
+            "with",
+            "a",
+            "fix",
+            "shared",
+            "spare",
+            "hidden",
+            "somewhere",
+            "discreet",
+            "outside"
+          ],
+          "full_sentence": "Eventually, we came up with a fix: we have a shared spare key hidden somewhere discreet outside the room."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "Now, ___ ___ ___ ___ ___, they ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "even",
+            "if",
+            "someone",
+            "forgets",
+            "theirs",
+            "can",
+            "still",
+            "get",
+            "in"
+          ],
+          "full_sentence": "Now, even if someone forgets theirs, they can still get in."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "I ___ ___ it ___ ___ ___ ___, and when I ___ ___, it ___ ___.",
+          "cues": [],
+          "answers": [
+            "must've",
+            "left",
+            "at",
+            "the",
+            "registration",
+            "table",
+            "rushed",
+            "back",
+            "was",
+            "gone"
+          ],
+          "full_sentence": "I must've left it at the registration table, and when I rushed back, it was gone."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "___, ___ ___ ___ ___ ___ it and ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Luckily",
+            "a",
+            "volunteer",
+            "had",
+            "already",
+            "found",
+            "was",
+            "looking",
+            "for",
+            "me"
+          ],
+          "full_sentence": "Luckily, a volunteer had already found it and was looking for me."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "We ___ ___ ___ ___ ___, ___ I ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "ran",
+            "into",
+            "each",
+            "other",
+            "halfway",
+            "and",
+            "was",
+            "so",
+            "relieved"
+          ],
+          "full_sentence": "We ran into each other halfway, and I was so relieved."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "I'd ___ ___ ___ ___ or ___ a ___ ___ group, since those posts can ___ a ___ ___ people in Vietnam, and I'd keep the phone ___ ___ ___ ___ leave it out in ___ ___ ___ someone else might ___ it.",
+          "cues": [],
+          "answers": [
+            "post",
+            "on",
+            "social",
+            "media",
+            "in",
+            "local",
+            "community",
+            "reach",
+            "lot",
+            "of",
+            "somewhere",
+            "safe",
+            "rather",
+            "than",
+            "plain",
+            "sight",
+            "where",
+            "grab"
+          ],
+          "full_sentence": "I'd post on social media or in a local community group, since those posts can reach a lot of people in Vietnam, and I'd keep the phone somewhere safe rather than leave it out in plain sight where someone else might grab it."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "___ ___ is ___ ___ ___ ___ ___ ___ ___ ___ ___ in Vietnam.",
+          "cues": [],
+          "answers": [
+            "Social",
+            "media",
+            "probably",
+            "the",
+            "most",
+            "effective",
+            "way",
+            "to",
+            "find",
+            "lost",
+            "belongings"
+          ],
+          "full_sentence": "Social media is probably the most effective way to find lost belongings in Vietnam."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "___ ___ ___ ___ ___ ___ ___ people ___ ___ things they ___, and some ___ ___ them ___.",
+          "cues": [],
+          "answers": [
+            "I've",
+            "seen",
+            "quite",
+            "a",
+            "few",
+            "posts",
+            "from",
+            "looking",
+            "for",
+            "misplaced",
+            "actually",
+            "got",
+            "back"
+          ],
+          "full_sentence": "I've seen quite a few posts from people looking for things they misplaced, and some actually got them back."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "It ___ ___ ___ ___ ___ ___ ___ ___, so someone ___ your ___ ___ ___ see it and ___.",
+          "cues": [],
+          "answers": [
+            "works",
+            "because",
+            "information",
+            "spreads",
+            "through",
+            "social",
+            "networks",
+            "fast",
+            "outside",
+            "immediate",
+            "circle",
+            "might",
+            "help"
+          ],
+          "full_sentence": "It works because information spreads through social networks fast, so someone outside your immediate circle might see it and help."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "In my hometown, ___ are ___ ___, and there's a ___ ___ ___ ___, so you can ___ ___ you ___ ___ ___ your keys or ___ ___ your house ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "neighbors",
+            "pretty",
+            "close",
+            "strong",
+            "sense",
+            "of",
+            "community",
+            "find",
+            "someone",
+            "trust",
+            "to",
+            "hold",
+            "check",
+            "on",
+            "while",
+            "you're",
+            "away"
+          ],
+          "full_sentence": "In my hometown, neighbors are pretty close, and there's a strong sense of community, so you can find someone you trust to hold your keys or check on your house while you're away."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "In a ___ city ___ Hanoi, ___, you ___ ___ ___ know ___ ___ ___ ___, ___ I'd be ___ ___.",
+          "cues": [],
+          "answers": [
+            "big",
+            "like",
+            "though",
+            "might",
+            "not",
+            "even",
+            "who",
+            "lives",
+            "next",
+            "door",
+            "so",
+            "more",
+            "reluctant"
+          ],
+          "full_sentence": "In a big city like Hanoi, though, you might not even know who lives next door, so I'd be more reluctant."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "keep track of [something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Managing monthly spending",
+              "prompt": "Say you use a simple spreadsheet to monitor every bill each month.",
+              "answer": "I use a simple spreadsheet so I can keep track of every bill I pay each month."
+            },
+            {
+              "label": "B",
+              "context": "Studying multiple subjects",
+              "prompt": "Say a wall calendar helps you remember assignment deadlines.",
+              "answer": "A wall calendar above my desk helps me keep track of all my assignment deadlines."
+            },
+            {
+              "label": "C",
+              "context": "Traveling in a group",
+              "prompt": "Say it is hard to monitor everyone's bags at a busy airport.",
+              "answer": "When you travel with a big group, it's exhausting trying to keep track of everyone's bags."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "somewhere discreet",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Carrying backup cash",
+              "prompt": "Say you tuck an emergency bill in a hidden pocket of your backpack.",
+              "answer": "I always tuck a little emergency cash somewhere discreet inside my backpack."
+            },
+            {
+              "label": "B",
+              "context": "Writing a sensitive message",
+              "prompt": "Say you keep your personal journal hidden in a drawer.",
+              "answer": "I leave my personal journal somewhere discreet in my bottom drawer."
+            },
+            {
+              "label": "C",
+              "context": "Taking a private phone call",
+              "prompt": "Say you stepped into a quiet corner to take a call from your boss.",
+              "answer": "I walked over somewhere discreet by the stairwell so I could take the call privately."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "not anymore, but I used to",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Drinking late-night coffee",
+              "prompt": "Say you no longer drink coffee at night, though you did in college.",
+              "answer": "Not anymore, but I used to drink iced coffee past midnight all the time in college."
+            },
+            {
+              "label": "B",
+              "context": "Arriving late to class",
+              "prompt": "Say you are punctual now, though you were always late before.",
+              "answer": "Not anymore, but I used to show up ten minutes late to almost every morning lecture."
+            },
+            {
+              "label": "C",
+              "context": "Skipping breakfast",
+              "prompt": "Say you eat breakfast daily now, unlike a couple of years ago.",
+              "answer": "Not anymore, but I used to skip breakfast completely and regret it by eleven."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "come up with a fix",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A noisy apartment door",
+              "prompt": "Say you and your roommates finally found a solution to a squeaky door.",
+              "answer": "After a week of listening to it creak, we finally came up with a fix using a bit of oil."
+            },
+            {
+              "label": "B",
+              "context": "A slow laptop",
+              "prompt": "Say clearing old files solved your laptop's lag.",
+              "answer": "My laptop kept freezing during class, so I came up with a fix by moving old videos to a drive."
+            },
+            {
+              "label": "C",
+              "context": "Splitting chores fairly",
+              "prompt": "Say your family invented a simple schedule for washing dishes.",
+              "answer": "We kept arguing about the dishes until we came up with a fix: alternating nights."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "lock [myself] out",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Taking out the trash",
+              "prompt": "Say the front door clicked shut behind you while taking out the trash.",
+              "answer": "I stepped into the hallway to drop off the trash and accidentally locked myself out."
+            },
+            {
+              "label": "B",
+              "context": "Online banking",
+              "prompt": "Say you typed the wrong password three times and got blocked from your account.",
+              "answer": "I typed the wrong password three times and ended up locking myself out of my banking app."
+            },
+            {
+              "label": "C",
+              "context": "Hotel stay",
+              "prompt": "Say you left your key card inside the hotel room before grabbing coffee.",
+              "answer": "I left my key card on the nightstand and locked myself out right before breakfast."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "must've [left] it at [place]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Missing umbrella",
+              "prompt": "Say you guess you accidentally abandoned your umbrella at the cafe.",
+              "answer": "I can't find my umbrella anywhere, so I must've left it at the coffee shop."
+            },
+            {
+              "label": "B",
+              "context": "Missing notebook",
+              "prompt": "Say you think your notebook is still on the library desk.",
+              "answer": "My notebook isn't in my bag, so I must've left it at the library counter."
+            },
+            {
+              "label": "C",
+              "context": "Missing charger",
+              "prompt": "Say you assume your phone charger stayed plugged in at your friend's house.",
+              "answer": "I'm missing my fast charger, so I must've left it at my friend's apartment last night."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "run into each other",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Running errands",
+              "prompt": "Say you bumped into an old high school friend at the grocery store.",
+              "answer": "I went to grab milk and randomly ran into my old high school friend in the produce aisle."
+            },
+            {
+              "label": "B",
+              "context": "Morning commute",
+              "prompt": "Say you and your coworker happened to catch the same bus.",
+              "answer": "We ran into each other at the bus stop on Monday morning without planning it."
+            },
+            {
+              "label": "C",
+              "context": "Campus life",
+              "prompt": "Say you often bump into your roommate outside the library.",
+              "answer": "My roommate and I run into each other near the library stairs almost every afternoon."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "in plain sight",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Looking for sunglasses",
+              "prompt": "Say you wasted five minutes searching for sunglasses sitting right on your desk.",
+              "answer": "I searched the whole room before noticing my glasses were sitting in plain sight on my desk."
+            },
+            {
+              "label": "B",
+              "context": "Parking a bike",
+              "prompt": "Say you avoid leaving your helmet visible on your motorbike.",
+              "answer": "I never leave my nice helmet out in plain sight on my bike overnight."
+            },
+            {
+              "label": "C",
+              "context": "Keeping valuables at a cafe",
+              "prompt": "Say you do not leave your phone on the edge of the table near the street.",
+              "answer": "I put my phone back in my bag instead of leaving it in plain sight near the sidewalk."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "your immediate circle",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Sharing big news",
+              "prompt": "Say you told only your close family and best friends before posting online.",
+              "answer": "I told my immediate circle first and waited a few days before posting anything online."
+            },
+            {
+              "label": "B",
+              "context": "Looking for a job",
+              "prompt": "Say referrals often come from people outside your close group of friends.",
+              "answer": "Sometimes the best job leads come from someone outside your immediate circle."
+            },
+            {
+              "label": "C",
+              "context": "Asking for advice",
+              "prompt": "Say you trust honest feedback from people who know you best.",
+              "answer": "When I make a big decision, I usually ask people in my immediate circle for honest advice."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "a strong sense of community",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Neighborhood living",
+              "prompt": "Say people in your alley greet each other and share home-cooked food.",
+              "answer": "Our little alley has a strong sense of community, so neighbors regularly share fruit and snacks."
+            },
+            {
+              "label": "B",
+              "context": "Joining a club",
+              "prompt": "Say your weekend running club feels welcoming and supportive.",
+              "answer": "I stuck with the running club mostly because it has such a strong sense of community."
+            },
+            {
+              "label": "C",
+              "context": "Student dormitory",
+              "prompt": "Say living together during exams brought your dorm floor closer.",
+              "answer": "Exam season actually built a strong sense of community on our dorm floor."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "check on [someone/something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Going on vacation",
+              "prompt": "Say your aunt visits every other day to water your plants.",
+              "answer": "While we're away, my aunt drops by to check on the plants and the mail."
+            },
+            {
+              "label": "B",
+              "context": "Cooking dinner",
+              "prompt": "Say you need to walk into the kitchen to make sure the soup is not boiling over.",
+              "answer": "Hold on a second, I need to check on the soup before it boils over."
+            },
+            {
+              "label": "C",
+              "context": "Caring for a sick friend",
+              "prompt": "Say you texted your roommate to make sure she felt better.",
+              "answer": "I sent her a quick text after class just to check on her."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Anything more is just something else to keep track on.",
+          "corrected": "Anything more is just something else to keep track of.",
+          "focus": "fixed preposition: 'keep track of' (not 'keep track on')"
+        },
+        {
+          "id": "e2",
+          "flawed": "I only carry what I need, that is usually one or two keys.",
+          "corrected": "I only carry what I need, which is usually one or two keys.",
+          "focus": "non-defining relative clause after a comma uses 'which' (not 'that')"
+        },
+        {
+          "id": "e3",
+          "flawed": "I'd forget my key, get back to my dorm, and realize I couldn't get on.",
+          "corrected": "I'd forget my key, get back to my dorm, and realize I couldn't get in.",
+          "focus": "phrasal verb particle: 'get in' to enter a room (not 'get on')"
+        },
+        {
+          "id": "e4",
+          "flawed": "Eventually, we came up a fix for the shared spare key.",
+          "corrected": "Eventually, we came up with a fix for the shared spare key.",
+          "focus": "missing preposition: 'come up with a fix' (not 'come up a fix')"
+        },
+        {
+          "id": "e5",
+          "flawed": "I haven't lock myself out since we hid the spare key.",
+          "corrected": "I haven't locked myself out since we hid the spare key.",
+          "focus": "present perfect requires past participle: 'haven't locked' (not 'haven't lock')"
+        },
+        {
+          "id": "e6",
+          "flawed": "I must've leave it at the registration table.",
+          "corrected": "I must've left it at the registration table.",
+          "focus": "modal perfect requires past participle: 'must've left' (not 'must've leave')"
+        },
+        {
+          "id": "e7",
+          "flawed": "Luckily, a volunteer had already found it and was looking me.",
+          "corrected": "Luckily, a volunteer had already found it and was looking for me.",
+          "focus": "missing preposition: 'looking for me' (not 'looking me')"
+        },
+        {
+          "id": "e8",
+          "flawed": "I'd rather keep the phone safe than leaving it out in plain sight.",
+          "corrected": "I'd rather keep the phone safe than leave it out in plain sight.",
+          "focus": "parallel bare infinitives with 'would rather... than...': 'keep... than leave'"
+        },
+        {
+          "id": "e9",
+          "flawed": "Social media is probably the most effective way for find lost belongings.",
+          "corrected": "Social media is probably the most effective way to find lost belongings.",
+          "focus": "infinitive of purpose/pattern: 'the most effective way to find' (not 'for find')"
+        },
+        {
+          "id": "e10",
+          "flawed": "I've seen quite a few posts from people looking for things they misplace last week.",
+          "corrected": "I've seen quite a few posts from people looking for things they misplaced last week.",
+          "focus": "past time marker 'last week' requires simple past: 'misplaced' (not 'misplace')"
+        },
+        {
+          "id": "e11",
+          "flawed": "Someone you trust can check in your house while you're away.",
+          "corrected": "Someone you trust can check on your house while you're away.",
+          "focus": "phrasal verb preposition: 'check on your house' (monitor/inspect), not 'check in'"
+        },
+        {
+          "id": "e12",
+          "flawed": "In a big city, you might not even know who live next door.",
+          "corrected": "In a big city, you might not even know who lives next door.",
+          "focus": "singular subject agreement with 'who' referring to one neighbor: 'who lives'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "the four of us",
+            "share one key",
+            "somewhere discreet",
+            "outside the room",
+            "a separate spare"
+          ],
+          "answer": "Basically, the four of us share one key that we keep somewhere discreet outside the room, and I have a separate spare."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "only carry",
+            "what I need",
+            "which is usually",
+            "one or two keys"
+          ],
+          "answer": "I only carry what I need, which is usually one or two keys."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "Anything more",
+            "something else",
+            "to keep track of"
+          ],
+          "answer": "Anything more is just something else to keep track of."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "I'd forget",
+            "lose it",
+            "get back to my dorm",
+            "realize",
+            "couldn't get in"
+          ],
+          "answer": "I'd forget my key or lose it, get back to my dorm, and realize I couldn't get in."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "Eventually",
+            "came up with a fix",
+            "shared spare key",
+            "hidden somewhere discreet",
+            "outside the room"
+          ],
+          "answer": "Eventually, we came up with a fix: we have a shared spare key hidden somewhere discreet outside the room."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "even if",
+            "someone forgets theirs",
+            "still get in"
+          ],
+          "answer": "Now, even if someone forgets theirs, they can still get in."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "must've left it",
+            "registration table",
+            "rushed back",
+            "it was gone"
+          ],
+          "answer": "I must've left it at the registration table, and when I rushed back, it was gone."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "Luckily",
+            "a volunteer",
+            "had already found it",
+            "was looking for me"
+          ],
+          "answer": "Luckily, a volunteer had already found it and was looking for me."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "ran into each other",
+            "halfway",
+            "so relieved"
+          ],
+          "answer": "We ran into each other halfway, and I was so relieved."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "post on social media",
+            "local community group",
+            "reach a lot of people",
+            "somewhere safe",
+            "rather than",
+            "in plain sight",
+            "might grab it"
+          ],
+          "answer": "I'd post on social media or in a local community group, since those posts can reach a lot of people in Vietnam, and I'd keep the phone somewhere safe rather than leave it out in plain sight where someone else might grab it."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "Social media",
+            "the most effective way",
+            "lost belongings",
+            "in Vietnam"
+          ],
+          "answer": "Social media is probably the most effective way to find lost belongings in Vietnam."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "quite a few posts",
+            "looking for things",
+            "they misplaced",
+            "got them back"
+          ],
+          "answer": "I've seen quite a few posts from people looking for things they misplaced, and some actually got them back."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "It works because",
+            "spreads through social networks",
+            "outside your immediate circle",
+            "might see it and help"
+          ],
+          "answer": "It works because information spreads through social networks fast, so someone outside your immediate circle might see it and help."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "In my hometown",
+            "strong sense of community",
+            "someone you trust",
+            "hold your keys",
+            "check on your house",
+            "while you're away"
+          ],
+          "answer": "In my hometown, neighbors are pretty close, and there's a strong sense of community, so you can find someone you trust to hold your keys or check on your house while you're away."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "In a big city",
+            "though",
+            "even know",
+            "who lives next door",
+            "more reluctant"
+          ],
+          "answer": "In a big city like Hanoi, though, you might not even know who lives next door, so I'd be more reluctant."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Where do you put your keys at home?",
+          "target_phrases": [
+            "break into my dorm",
+            "share one key",
+            "somewhere discreet",
+            "a separate spare"
+          ],
+          "model_answer": "I'd tell you, but then you could break into my dorm! Just kidding. Basically, the four of us share one key that we keep somewhere discreet outside the room, and I have a separate spare. I've never needed the spare.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you always bring a lot of keys with you?",
+          "target_phrases": [
+            "only carry what I need",
+            "something else to keep track of"
+          ],
+          "model_answer": "Nope. I only carry what I need, which is usually one or two keys. Anything more is just something else to keep track of.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you often forget your keys and lock yourself out?",
+          "target_phrases": [
+            "not anymore, but I used to",
+            "get back to my dorm",
+            "get in",
+            "come up with a fix",
+            "a shared spare key",
+            "lock myself out"
+          ],
+          "model_answer": "Not anymore, but I used to. I'd forget my key or lose it, get back to my dorm, and realize I couldn't get in. Then I'd have to sit there until one of my roommates came home. Eventually, we came up with a fix: we have a shared spare key hidden somewhere discreet outside the room. Now, even if someone forgets theirs, they can still get in. I haven't locked myself out since.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Have you ever lost something that was found by a stranger?",
+          "target_phrases": [
+            "must've left it at",
+            "registration table",
+            "rushed back",
+            "was looking for me",
+            "ran into each other halfway",
+            "so relieved"
+          ],
+          "model_answer": "Yes! I once lost my ID card while donating blood. I must've left it at the registration table, and when I rushed back, it was gone. Luckily, a volunteer had already found it and was looking for me. We ran into each other halfway, and I was so relieved.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "What would you do if you found something valuable, such as a phone?",
+          "target_phrases": [
+            "post on social media",
+            "local community group",
+            "reach a lot of people",
+            "somewhere safe",
+            "in plain sight"
+          ],
+          "model_answer": "I'd try to find the owner. I'd post on social media or in a local community group, since those posts can reach a lot of people in Vietnam, and I'd keep the phone somewhere safe rather than leave it out in plain sight where someone else might grab it.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "Would you ask for help on social media to find something you've lost?",
+          "target_phrases": [
+            "the most effective way",
+            "lost belongings",
+            "quite a few posts",
+            "got them back",
+            "spreads through social networks",
+            "immediate circle"
+          ],
+          "model_answer": "Definitely. Social media is probably the most effective way to find lost belongings in Vietnam. I've seen quite a few posts from people looking for things they misplaced, and some actually got them back. It works because information spreads through social networks fast, so someone outside your immediate circle might see it and help.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q7",
+          "question": "Do you think it's a good idea to leave your keys with a neighbor?",
+          "target_phrases": [
+            "a strong sense of community",
+            "hold your keys",
+            "check on your house",
+            "lives next door",
+            "more reluctant"
+          ],
+          "model_answer": "In a small community, yes. In my hometown, neighbors are pretty close, and there's a strong sense of community, so you can find someone you trust to hold your keys or check on your house while you're away. In a big city like Hanoi, though, you might not even know who lives next door, so I'd be more reluctant.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

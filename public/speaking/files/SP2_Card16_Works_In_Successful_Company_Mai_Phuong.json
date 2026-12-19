@@ -1,0 +1,1889 @@
+{
+  "card_id": "sp2_card16_mai_phuong_kpmg",
+  "card_number": 16,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "Describe a person who works in a successful company",
+  "subject": "Mai Phương (KPMG)",
+  "cue_points": [
+    "Who this person is",
+    "What company he/she works for",
+    "What he/she does there",
+    "And explain how you feel about this person"
+  ],
+  "source_question_bank_id": "C025",
+  "word_count": 281,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 21,
+    "core_sentences": 13,
+    "gap_fill_items_total": 39,
+    "pass1_total_blanks": 44,
+    "pass2_total_blanks": 73,
+    "pass3_total_blanks": 190,
+    "reconstruction_items": 13,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 13
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Introduction, Internship, and Company Background",
+      "summary": "Introduce Mai Phương, her recent KPMG audit internship and full-time offer, and KPMG's global standing.",
+      "sentence_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "p1_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "well-established company",
+              "meaning": "a respected organization with a long, stable track record"
+            },
+            {
+              "id": "p1_m2",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "wrapped up",
+              "meaning": "successfully finished or completed"
+            },
+            {
+              "id": "p1_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "full-time offer",
+              "meaning": "a formal invitation to join permanently with regular hours"
+            },
+            {
+              "id": "p1_m4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "major presence",
+              "meaning": "a large, influential operation in a market or field"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar words (prepositions, articles, pronouns, auxiliaries, linkers) without hints.",
+          "items": [
+            {
+              "id": "p1_g1_s1",
+              "sentence_id": "s1",
+              "prompt": "If ___ someone I know ___ works ___ a major, well-established company, ___ my university friend, Mai Phương.",
+              "cues": [],
+              "answers": [
+                "there's",
+                "who",
+                "for",
+                "it's"
+              ],
+              "full_sentence": "If there's someone I know who works for a major, well-established company, it's my university friend, Mai Phương."
+            },
+            {
+              "id": "p1_g1_s2",
+              "sentence_id": "s2",
+              "prompt": "She recently wrapped up an audit internship ___ KPMG ___ Da Nang and received a full-time offer ___ the firm, ___ she's starting very soon.",
+              "cues": [],
+              "answers": [
+                "at",
+                "in",
+                "from",
+                "which"
+              ],
+              "full_sentence": "She recently wrapped up an audit internship at KPMG in Da Nang and received a full-time offer from the firm, which she's starting very soon."
+            },
+            {
+              "id": "p1_g1_s3",
+              "sentence_id": "s3",
+              "prompt": "KPMG is actually ___ the Big Four accounting firms worldwide, ___ a major presence ___ audit, tax, ___ consulting.",
+              "cues": [],
+              "answers": [
+                "one of",
+                "with",
+                "in",
+                "and"
+              ],
+              "full_sentence": "KPMG is actually one of the Big Four accounting firms worldwide, with a major presence in audit, tax, and consulting."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the bracketed function or meaning cues to restore key grammar and natural collocations.",
+          "items": [
+            {
+              "id": "p1_g2_s1",
+              "sentence_id": "s1",
+              "prompt": "___ there's ___ I know ___ works for a ___, ___ company, it's my ___, Mai Phương.",
+              "cues": [
+                "conditional opener",
+                "a person",
+                "relative pron for person",
+                "large and significant",
+                "long-standing and respected",
+                "college peer"
+              ],
+              "answers": [
+                "If",
+                "someone",
+                "who",
+                "major",
+                "well-established",
+                "university friend"
+              ],
+              "full_sentence": "If there's someone I know who works for a major, well-established company, it's my university friend, Mai Phương."
+            },
+            {
+              "id": "p1_g2_s2",
+              "sentence_id": "s2",
+              "prompt": "She ___ ___ an ___ at KPMG in Da Nang and ___ a ___ from ___, which she's starting ___.",
+              "cues": [
+                "not long ago",
+                "finished; completed",
+                "temporary accounting review role",
+                "was given",
+                "permanent job contract",
+                "the professional company",
+                "shortly"
+              ],
+              "answers": [
+                "recently",
+                "wrapped up",
+                "audit internship",
+                "received",
+                "full-time offer",
+                "the firm",
+                "very soon"
+              ],
+              "full_sentence": "She recently wrapped up an audit internship at KPMG in Da Nang and received a full-time offer from the firm, which she's starting very soon."
+            },
+            {
+              "id": "p1_g2_s3",
+              "sentence_id": "s3",
+              "prompt": "KPMG is ___ ___ Big Four ___ ___, with a ___ in audit, tax, and ___.",
+              "cues": [
+                "in fact",
+                "part of a group",
+                "financial service companies",
+                "across the globe",
+                "strong footprint",
+                "professional advisory work"
+              ],
+              "answers": [
+                "actually",
+                "one of the",
+                "accounting firms",
+                "worldwide",
+                "major presence",
+                "consulting"
+              ],
+              "full_sentence": "KPMG is actually one of the Big Four accounting firms worldwide, with a major presence in audit, tax, and consulting."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "p1_g3_s1",
+              "sentence_id": "s1",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ ___, ___ ___, ___ ___ ___ ___, Mai Phương.",
+              "cues": [],
+              "answers": [
+                "If",
+                "there's",
+                "someone",
+                "I",
+                "know",
+                "who",
+                "works",
+                "for",
+                "a",
+                "major",
+                "well-established",
+                "company",
+                "it's",
+                "my",
+                "university",
+                "friend"
+              ],
+              "full_sentence": "If there's someone I know who works for a major, well-established company, it's my university friend, Mai Phương."
+            },
+            {
+              "id": "p1_g3_s2",
+              "sentence_id": "s2",
+              "prompt": "She ___ ___ ___ ___ ___ ___ ___ ___ in Da Nang and ___ ___ ___ ___ ___ ___ ___, ___ ___ ___ very soon.",
+              "cues": [],
+              "answers": [
+                "recently",
+                "wrapped",
+                "up",
+                "an",
+                "audit",
+                "internship",
+                "at",
+                "KPMG",
+                "received",
+                "a",
+                "full-time",
+                "offer",
+                "from",
+                "the",
+                "firm",
+                "which",
+                "she's",
+                "starting"
+              ],
+              "full_sentence": "She recently wrapped up an audit internship at KPMG in Da Nang and received a full-time offer from the firm, which she's starting very soon."
+            },
+            {
+              "id": "p1_g3_s3",
+              "sentence_id": "s3",
+              "prompt": "KPMG is ___ ___ ___ ___ ___ ___ ___ ___ ___, ___ ___ ___ ___ ___ ___, ___, and ___.",
+              "cues": [],
+              "answers": [
+                "actually",
+                "one",
+                "of",
+                "the",
+                "Big",
+                "Four",
+                "accounting",
+                "firms",
+                "worldwide",
+                "with",
+                "a",
+                "major",
+                "presence",
+                "in",
+                "audit",
+                "tax",
+                "consulting"
+              ],
+              "full_sentence": "KPMG is actually one of the Big Four accounting firms worldwide, with a major presence in audit, tax, and consulting."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete sentence accurately.",
+          "items": [
+            {
+              "id": "p1_rc_s1",
+              "sentence_id": "s1",
+              "cues": [
+                "conditional opener",
+                "large respected firm",
+                "college peer",
+                "Mai Phương"
+              ],
+              "answer": "If there's someone I know who works for a major, well-established company, it's my university friend, Mai Phương."
+            },
+            {
+              "id": "p1_rc_s2",
+              "sentence_id": "s2",
+              "cues": [
+                "just finished",
+                "accounting review placement / Da Nang",
+                "got permanent contract",
+                "beginning shortly"
+              ],
+              "answer": "She recently wrapped up an audit internship at KPMG in Da Nang and received a full-time offer from the firm, which she's starting very soon."
+            },
+            {
+              "id": "p1_rc_s3",
+              "sentence_id": "s3",
+              "cues": [
+                "in fact",
+                "top four global finance groups",
+                "strong footprint",
+                "three service lines"
+              ],
+              "answer": "KPMG is actually one of the Big Four accounting firms worldwide, with a major presence in audit, tax, and consulting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Internship Demands and Career Significance",
+      "summary": "Describe the exhausting busy season workload and explain why landing a Big Four internship is such a strong career step.",
+      "sentence_ids": [
+        "s4",
+        "s5"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "p2_m1",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "brutal",
+              "meaning": "extremely tough, exhausting, or demanding"
+            },
+            {
+              "id": "p2_m2",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "busy season",
+              "meaning": "the peak period of intense workload in a profession"
+            },
+            {
+              "id": "p2_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "irregular working hours",
+              "meaning": "unpredictable shifts outside a normal daily schedule"
+            },
+            {
+              "id": "p2_m4",
+              "round": 2,
+              "type": "noun_phrase",
+              "phrase": "stepping stones",
+              "meaning": "stages that help you advance toward a bigger goal"
+            },
+            {
+              "id": "p2_m5",
+              "round": 2,
+              "type": "expression",
+              "phrase": "huge kudos to her",
+              "meaning": "great praise and admiration for her achievement"
+            },
+            {
+              "id": "p2_m6",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "getting her foot in the door",
+              "meaning": "securing an initial entry opportunity in a competitive field"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar words (prepositions, articles, pronouns, auxiliaries, linkers) without hints.",
+          "items": [
+            {
+              "id": "p2_g1_s4",
+              "sentence_id": "s4",
+              "prompt": "To be honest, her internship was brutal ___ it took place right ___ busy season ___ auditors, ___ meant endless spreadsheets, late nights, weekend shifts, and long, irregular working hours.",
+              "cues": [],
+              "answers": [
+                "because",
+                "in the middle of",
+                "for",
+                "which"
+              ],
+              "full_sentence": "To be honest, her internship was brutal because it took place right in the middle of busy season for auditors, which meant endless spreadsheets, late nights, weekend shifts, and long, irregular working hours."
+            },
+            {
+              "id": "p2_g1_s5",
+              "sentence_id": "s5",
+              "prompt": "Still, a Big Four audit internship is ___ the most competitive and prestigious stepping stones you can get in Vietnam, ___ huge kudos to her ___ surviv___g it and getting her foot in the door so early in her career.",
+              "cues": [],
+              "answers": [
+                "one of",
+                "so",
+                "for",
+                "in"
+              ],
+              "full_sentence": "Still, a Big Four audit internship is one of the most competitive and prestigious stepping stones you can get in Vietnam, so huge kudos to her for surviving it and getting her foot in the door so early in her career."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the bracketed function or meaning cues to restore key grammar and natural collocations.",
+          "items": [
+            {
+              "id": "p2_g2_s4",
+              "sentence_id": "s4",
+              "prompt": "___, her internship was ___ because it ___ ___ the middle of ___ for auditors, which meant ___ spreadsheets, late nights, ___, and long, ___ working hours.",
+              "cues": [
+                "speaking frankly",
+                "harsh and exhausting",
+                "happened; occurred",
+                "precisely at",
+                "peak workload period",
+                "seemingly never-ending",
+                "Sat/Sun work periods",
+                "uneven; unpredictable"
+              ],
+              "answers": [
+                "To be honest",
+                "brutal",
+                "took place",
+                "right in",
+                "busy season",
+                "endless",
+                "weekend shifts",
+                "irregular"
+              ],
+              "full_sentence": "To be honest, her internship was brutal because it took place right in the middle of busy season for auditors, which meant endless spreadsheets, late nights, weekend shifts, and long, irregular working hours."
+            },
+            {
+              "id": "p2_g2_s5",
+              "sentence_id": "s5",
+              "prompt": "___, a Big Four audit internship is one of the most ___ and ___ ___ you can get in Vietnam, so ___ to her for ___ and ___ ___ in her career.",
+              "cues": [
+                "nevertheless; even so",
+                "hard to win",
+                "highly respected",
+                "career-building stages",
+                "major praise",
+                "making it through",
+                "earning an early entry chance",
+                "at a very young stage"
+              ],
+              "answers": [
+                "Still",
+                "competitive",
+                "prestigious",
+                "stepping stones",
+                "huge kudos",
+                "surviving it",
+                "getting her foot in the door",
+                "so early"
+              ],
+              "full_sentence": "Still, a Big Four audit internship is one of the most competitive and prestigious stepping stones you can get in Vietnam, so huge kudos to her for surviving it and getting her foot in the door so early in her career."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "p2_g3_s4",
+              "sentence_id": "s4",
+              "prompt": "To be ___, her ___ ___ ___ because it ___ ___ ___ in the ___ of ___ ___ for ___, which ___ ___ ___, ___ ___, ___ ___, and long, ___ working hours.",
+              "cues": [],
+              "answers": [
+                "honest",
+                "internship",
+                "was",
+                "brutal",
+                "took",
+                "place",
+                "right",
+                "middle",
+                "busy",
+                "season",
+                "auditors",
+                "meant",
+                "endless",
+                "spreadsheets",
+                "late",
+                "nights",
+                "weekend",
+                "shifts",
+                "irregular"
+              ],
+              "full_sentence": "To be honest, her internship was brutal because it took place right in the middle of busy season for auditors, which meant endless spreadsheets, late nights, weekend shifts, and long, irregular working hours."
+            },
+            {
+              "id": "p2_g3_s5",
+              "sentence_id": "s5",
+              "prompt": "___, a Big Four ___ ___ is one of the ___ ___ and ___ ___ ___ you can get in ___, so ___ ___ to her for ___ it and ___ her ___ in the ___ so ___ in her ___.",
+              "cues": [],
+              "answers": [
+                "Still",
+                "audit",
+                "internship",
+                "most",
+                "competitive",
+                "prestigious",
+                "stepping",
+                "stones",
+                "Vietnam",
+                "huge",
+                "kudos",
+                "surviving",
+                "getting",
+                "foot",
+                "door",
+                "early",
+                "career"
+              ],
+              "full_sentence": "Still, a Big Four audit internship is one of the most competitive and prestigious stepping stones you can get in Vietnam, so huge kudos to her for surviving it and getting her foot in the door so early in her career."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete sentence accurately.",
+          "items": [
+            {
+              "id": "p2_rc_s4",
+              "sentence_id": "s4",
+              "cues": [
+                "frankly / exhausting placement",
+                "peak auditor period",
+                "nonstop files / late evenings / Sat-Sun",
+                "unpredictable schedule"
+              ],
+              "answer": "To be honest, her internship was brutal because it took place right in the middle of busy season for auditors, which meant endless spreadsheets, late nights, weekend shifts, and long, irregular working hours."
+            },
+            {
+              "id": "p2_rc_s5",
+              "sentence_id": "s5",
+              "cues": [
+                "nevertheless",
+                "fiercely sought / respected launchpad",
+                "big praise for enduring",
+                "entering industry early"
+              ],
+              "answer": "Still, a Big Four audit internship is one of the most competitive and prestigious stepping stones you can get in Vietnam, so huge kudos to her for surviving it and getting her foot in the door so early in her career."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Focus, Goal-Setting, and Financial Habits",
+      "summary": "Highlight her conscientiousness, deliberate career planning, and disciplined money management.",
+      "sentence_ids": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "p3_m1",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "focused and conscientious",
+              "meaning": "concentrated and careful about doing things thoroughly"
+            },
+            {
+              "id": "p3_m2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "deliberate",
+              "meaning": "intentional, planned, and thoughtful"
+            },
+            {
+              "id": "p3_m3",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "financially responsible",
+              "meaning": "careful and sensible about handling money"
+            },
+            {
+              "id": "p3_m4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "keeps track of her spending",
+              "meaning": "monitors and records where her money goes"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar words (prepositions, articles, pronouns, auxiliaries, linkers) without hints.",
+          "items": [
+            {
+              "id": "p3_g1_s6",
+              "sentence_id": "s6",
+              "prompt": "I'm not surprised she succeeded, ___, ___ she's incredibly focused and conscientious ___ ___ she manages her life.",
+              "cues": [],
+              "answers": [
+                "though",
+                "because",
+                "about",
+                "the way"
+              ],
+              "full_sentence": "I'm not surprised she succeeded, though, because she's incredibly focused and conscientious about the way she manages her life."
+            },
+            {
+              "id": "p3_g1_s7",
+              "sentence_id": "s7",
+              "prompt": "She's very deliberate ___ her career goals.",
+              "cues": [],
+              "answers": [
+                "about"
+              ],
+              "full_sentence": "She's very deliberate about her career goals."
+            },
+            {
+              "id": "p3_g1_s8",
+              "sentence_id": "s8",
+              "prompt": "She's also really financially responsible ___ she keeps track ___ her spending and seems ___ have a clear idea of what she wants to save ___.",
+              "cues": [],
+              "answers": [
+                "because",
+                "of",
+                "to",
+                "for"
+              ],
+              "full_sentence": "She's also really financially responsible because she keeps track of her spending and seems to have a clear idea of what she wants to save for."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the bracketed function or meaning cues to restore key grammar and natural collocations.",
+          "items": [
+            {
+              "id": "p3_g2_s6",
+              "sentence_id": "s6",
+              "prompt": "I'm ___ she ___, though, because she's ___ ___ and ___ about the way she ___ her life.",
+              "cues": [
+                "expected this result",
+                "achieved her goal",
+                "remarkably; extremely",
+                "deeply concentrated",
+                "diligent and thorough",
+                "organizes and runs"
+              ],
+              "answers": [
+                "not surprised",
+                "succeeded",
+                "incredibly",
+                "focused",
+                "conscientious",
+                "manages"
+              ],
+              "full_sentence": "I'm not surprised she succeeded, though, because she's incredibly focused and conscientious about the way she manages her life."
+            },
+            {
+              "id": "p3_g2_s7",
+              "sentence_id": "s7",
+              "prompt": "She's very ___ about her ___.",
+              "cues": [
+                "intentional; purposeful",
+                "long-term work aims"
+              ],
+              "answers": [
+                "deliberate",
+                "career goals"
+              ],
+              "full_sentence": "She's very deliberate about her career goals."
+            },
+            {
+              "id": "p3_g2_s8",
+              "sentence_id": "s8",
+              "prompt": "She's also really ___ because she ___ her ___ and ___ have a ___ of what she wants to ___.",
+              "cues": [
+                "sensible with money",
+                "monitors carefully",
+                "outgoing expenses",
+                "appears to",
+                "definite understanding",
+                "put money aside toward"
+              ],
+              "answers": [
+                "financially responsible",
+                "keeps track of",
+                "spending",
+                "seems to",
+                "clear idea",
+                "save for"
+              ],
+              "full_sentence": "She's also really financially responsible because she keeps track of her spending and seems to have a clear idea of what she wants to save for."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "p3_g3_s6",
+              "sentence_id": "s6",
+              "prompt": "___ ___ ___ ___ ___, ___, ___ she's ___ ___ and ___ ___ ___ ___ she ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "I'm",
+                "not",
+                "surprised",
+                "she",
+                "succeeded",
+                "though",
+                "because",
+                "incredibly",
+                "focused",
+                "conscientious",
+                "about",
+                "the",
+                "way",
+                "manages",
+                "her",
+                "life"
+              ],
+              "full_sentence": "I'm not surprised she succeeded, though, because she's incredibly focused and conscientious about the way she manages her life."
+            },
+            {
+              "id": "p3_g3_s7",
+              "sentence_id": "s7",
+              "prompt": "___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "She's",
+                "very",
+                "deliberate",
+                "about",
+                "her",
+                "career",
+                "goals"
+              ],
+              "full_sentence": "She's very deliberate about her career goals."
+            },
+            {
+              "id": "p3_g3_s8",
+              "sentence_id": "s8",
+              "prompt": "She's ___ ___ ___ ___ ___ she ___ ___ ___ her ___ and ___ to have a ___ ___ of ___ she ___ to ___ ___.",
+              "cues": [],
+              "answers": [
+                "also",
+                "really",
+                "financially",
+                "responsible",
+                "because",
+                "keeps",
+                "track",
+                "of",
+                "spending",
+                "seems",
+                "clear",
+                "idea",
+                "what",
+                "wants",
+                "save",
+                "for"
+              ],
+              "full_sentence": "She's also really financially responsible because she keeps track of her spending and seems to have a clear idea of what she wants to save for."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete sentence accurately.",
+          "items": [
+            {
+              "id": "p3_rc_s6",
+              "sentence_id": "s6",
+              "cues": [
+                "expected her success",
+                "remarkably / diligent and thorough",
+                "how she runs life"
+              ],
+              "answer": "I'm not surprised she succeeded, though, because she's incredibly focused and conscientious about the way she manages her life."
+            },
+            {
+              "id": "p3_rc_s7",
+              "sentence_id": "s7",
+              "cues": [
+                "very intentional",
+                "about / work aims"
+              ],
+              "answer": "She's very deliberate about her career goals."
+            },
+            {
+              "id": "p3_rc_s8",
+              "sentence_id": "s8",
+              "cues": [
+                "sensible with money",
+                "monitors expenses",
+                "definite plan for savings"
+              ],
+              "answer": "She's also really financially responsible because she keeps track of her spending and seems to have a clear idea of what she wants to save for."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Privacy, Superstition, and Worry",
+      "summary": "Show balance by discussing her private, superstitious side and tendency to worry about uncontrollable outcomes.",
+      "sentence_ids": [
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "p4_m1",
+              "round": 1,
+              "type": "discourse_marker",
+              "phrase": "At the same time",
+              "meaning": "introducing a contrasting point about the same person"
+            },
+            {
+              "id": "p4_m2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "when it comes to",
+              "meaning": "regarding or concerning a specific topic"
+            },
+            {
+              "id": "p4_m3",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "superstitious",
+              "meaning": "believing in luck, omens, or unscientific causes"
+            },
+            {
+              "id": "p4_m4",
+              "round": 1,
+              "type": "verb",
+              "phrase": "jinx",
+              "meaning": "bring bad luck to something by talking about it too soon"
+            },
+            {
+              "id": "p4_m5",
+              "round": 2,
+              "type": "discourse_marker",
+              "phrase": "That said",
+              "meaning": "even after mentioning that, here is another caveat"
+            },
+            {
+              "id": "p4_m6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "beyond her control",
+              "meaning": "impossible for her to influence or prevent"
+            },
+            {
+              "id": "p4_m7",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "keeps important details to herself",
+              "meaning": "chooses not to share significant facts with others"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete the core grammar words (prepositions, articles, pronouns, auxiliaries, linkers) without hints.",
+          "items": [
+            {
+              "id": "p4_g1_s9",
+              "sentence_id": "s9",
+              "prompt": "___, she's pretty private.",
+              "cues": [],
+              "answers": [
+                "At the same time"
+              ],
+              "full_sentence": "At the same time, she's pretty private."
+            },
+            {
+              "id": "p4_g1_s10",
+              "sentence_id": "s10",
+              "prompt": "She's rather reserved ___ it comes ___ discussing her personal life because she's a little superstitious ___ sharing her plans: she worries that ___ she talks openly about something, she might somehow jinx it.",
+              "cues": [],
+              "answers": [
+                "when",
+                "to",
+                "about",
+                "if"
+              ],
+              "full_sentence": "She's rather reserved when it comes to discussing her personal life because she's a little superstitious about sharing her plans: she worries that if she talks openly about something, she might somehow jinx it."
+            },
+            {
+              "id": "p4_g1_s11",
+              "sentence_id": "s11",
+              "prompt": "That said, she tends ___ worry ___ things ___ her control.",
+              "cues": [],
+              "answers": [
+                "to",
+                "about",
+                "beyond"
+              ],
+              "full_sentence": "That said, she tends to worry about things beyond her control."
+            },
+            {
+              "id": "p4_g1_s12",
+              "sentence_id": "s12",
+              "prompt": "To be honest, there are times ___ that annoys me ___ she keeps important details ___ herself but worries endlessly about things ___ are unlikely to happen.",
+              "cues": [],
+              "answers": [
+                "when",
+                "because",
+                "to",
+                "that"
+              ],
+              "full_sentence": "To be honest, there are times when that annoys me because she keeps important details to herself but worries endlessly about things that are unlikely to happen."
+            },
+            {
+              "id": "p4_g1_s13",
+              "sentence_id": "s13",
+              "prompt": "But I suppose that also comes ___ ___ seriously she takes ___ responsibilities.",
+              "cues": [],
+              "answers": [
+                "from",
+                "how",
+                "her"
+              ],
+              "full_sentence": "But I suppose that also comes from how seriously she takes her responsibilities."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the bracketed function or meaning cues to restore key grammar and natural collocations.",
+          "items": [
+            {
+              "id": "p4_g2_s9",
+              "sentence_id": "s9",
+              "prompt": "At the same time, she's ___ ___.",
+              "cues": [
+                "fairly; quite",
+                "guarded about personal matters"
+              ],
+              "answers": [
+                "pretty",
+                "private"
+              ],
+              "full_sentence": "At the same time, she's pretty private."
+            },
+            {
+              "id": "p4_g2_s10",
+              "sentence_id": "s10",
+              "prompt": "She's ___ ___ ___ her personal life because she's a little ___ about sharing her plans: she worries that if she ___ about something, she might ___ ___ it.",
+              "cues": [
+                "somewhat quiet and guarded",
+                "regarding the topic of",
+                "talking over",
+                "believing in luck or omens",
+                "speaks candidly",
+                "in a mysterious manner",
+                "bring bad luck to"
+              ],
+              "answers": [
+                "rather reserved",
+                "when it comes to",
+                "discussing",
+                "superstitious",
+                "talks openly",
+                "somehow",
+                "jinx"
+              ],
+              "full_sentence": "She's rather reserved when it comes to discussing her personal life because she's a little superstitious about sharing her plans: she worries that if she talks openly about something, she might somehow jinx it."
+            },
+            {
+              "id": "p4_g2_s11",
+              "sentence_id": "s11",
+              "prompt": "___, she ___ ___ about things ___.",
+              "cues": [
+                "even so; nevertheless",
+                "is prone to",
+                "feel anxious",
+                "outside her influence"
+              ],
+              "answers": [
+                "That said",
+                "tends to",
+                "worry",
+                "beyond her control"
+              ],
+              "full_sentence": "That said, she tends to worry about things beyond her control."
+            },
+            {
+              "id": "p4_g2_s12",
+              "sentence_id": "s12",
+              "prompt": "To be honest, ___ when that ___ because she ___ important details ___ but worries ___ about things that are ___ to happen.",
+              "cues": [
+                "occasions exist",
+                "irritates me",
+                "holds back",
+                "unshared; private",
+                "without stopping",
+                "improbable"
+              ],
+              "answers": [
+                "there are times",
+                "annoys me",
+                "keeps",
+                "to herself",
+                "endlessly",
+                "unlikely"
+              ],
+              "full_sentence": "To be honest, there are times when that annoys me because she keeps important details to herself but worries endlessly about things that are unlikely to happen."
+            },
+            {
+              "id": "p4_g2_s13",
+              "sentence_id": "s13",
+              "prompt": "But ___ that also ___ how ___ she ___ her ___.",
+              "cues": [
+                "I guess; probably",
+                "stems or originates in",
+                "with great gravity",
+                "treats or handles",
+                "duties and obligations"
+              ],
+              "answers": [
+                "I suppose",
+                "comes from",
+                "seriously",
+                "takes",
+                "responsibilities"
+              ],
+              "full_sentence": "But I suppose that also comes from how seriously she takes her responsibilities."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "p4_g3_s9",
+              "sentence_id": "s9",
+              "prompt": "___ ___ ___ ___, ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "At",
+                "the",
+                "same",
+                "time",
+                "she's",
+                "pretty",
+                "private"
+              ],
+              "full_sentence": "At the same time, she's pretty private."
+            },
+            {
+              "id": "p4_g3_s10",
+              "sentence_id": "s10",
+              "prompt": "She's ___ ___ ___ ___ ___ ___ ___ her ___ ___ because she's a ___ ___ about ___ her ___: she worries that if she ___ ___ about something, she might ___ ___ it.",
+              "cues": [],
+              "answers": [
+                "rather",
+                "reserved",
+                "when",
+                "it",
+                "comes",
+                "to",
+                "discussing",
+                "personal",
+                "life",
+                "little",
+                "superstitious",
+                "sharing",
+                "plans",
+                "talks",
+                "openly",
+                "somehow",
+                "jinx"
+              ],
+              "full_sentence": "She's rather reserved when it comes to discussing her personal life because she's a little superstitious about sharing her plans: she worries that if she talks openly about something, she might somehow jinx it."
+            },
+            {
+              "id": "p4_g3_s11",
+              "sentence_id": "s11",
+              "prompt": "___ ___, ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "That",
+                "said",
+                "she",
+                "tends",
+                "to",
+                "worry",
+                "about",
+                "things",
+                "beyond",
+                "her",
+                "control"
+              ],
+              "full_sentence": "That said, she tends to worry about things beyond her control."
+            },
+            {
+              "id": "p4_g3_s12",
+              "sentence_id": "s12",
+              "prompt": "___ ___ ___, there are ___ ___ that ___ me because she ___ ___ ___ ___ ___ but ___ ___ about ___ that are ___ to ___.",
+              "cues": [],
+              "answers": [
+                "To",
+                "be",
+                "honest",
+                "times",
+                "when",
+                "annoys",
+                "keeps",
+                "important",
+                "details",
+                "to",
+                "herself",
+                "worries",
+                "endlessly",
+                "things",
+                "unlikely",
+                "happen"
+              ],
+              "full_sentence": "To be honest, there are times when that annoys me because she keeps important details to herself but worries endlessly about things that are unlikely to happen."
+            },
+            {
+              "id": "p4_g3_s13",
+              "sentence_id": "s13",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "But",
+                "I",
+                "suppose",
+                "that",
+                "also",
+                "comes",
+                "from",
+                "how",
+                "seriously",
+                "she",
+                "takes",
+                "her",
+                "responsibilities"
+              ],
+              "full_sentence": "But I suppose that also comes from how seriously she takes her responsibilities."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the ordered keyword cues to say or write the complete sentence accurately.",
+          "items": [
+            {
+              "id": "p4_rc_s9",
+              "sentence_id": "s9",
+              "cues": [
+                "simultaneously",
+                "fairly guarded"
+              ],
+              "answer": "At the same time, she's pretty private."
+            },
+            {
+              "id": "p4_rc_s10",
+              "sentence_id": "s10",
+              "cues": [
+                "guarded about private life",
+                "belief about bad luck",
+                "speaking candidly / curse it"
+              ],
+              "answer": "She's rather reserved when it comes to discussing her personal life because she's a little superstitious about sharing her plans: she worries that if she talks openly about something, she might somehow jinx it."
+            },
+            {
+              "id": "p4_rc_s11",
+              "sentence_id": "s11",
+              "cues": [
+                "even so",
+                "prone to anxiety",
+                "outside her influence"
+              ],
+              "answer": "That said, she tends to worry about things beyond her control."
+            },
+            {
+              "id": "p4_rc_s12",
+              "sentence_id": "s12",
+              "cues": [
+                "frankly / sometimes irritates me",
+                "hides key facts",
+                "anxious nonstop / improbable events"
+              ],
+              "answer": "To be honest, there are times when that annoys me because she keeps important details to herself but worries endlessly about things that are unlikely to happen."
+            },
+            {
+              "id": "p4_rc_s13",
+              "sentence_id": "s13",
+              "cues": [
+                "probably stems from",
+                "how earnestly she treats duties"
+              ],
+              "answer": "But I suppose that also comes from how seriously she takes her responsibilities."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Each sentence contains one clear grammar or collocation error. Identify and rewrite it accurately.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "part_1",
+          "flawed": "If there's someone I know which works for a major, well-established company, it's Mai Phương.",
+          "corrected": "If there's someone I know who works for a major, well-established company, it's my university friend, Mai Phương.",
+          "focus": "Use relative pronoun 'who' (not 'which') for a person."
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "part_1",
+          "flawed": "She recently wrapped up an audit internship and received a full-time offer from the firm, that she's starting very soon.",
+          "corrected": "She recently wrapped up an audit internship and received a full-time offer from the firm, which she's starting very soon.",
+          "focus": "Non-defining relative clauses after a comma take 'which', not 'that'."
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "part_1",
+          "flawed": "KPMG is one of the Big Four accounting firm worldwide.",
+          "corrected": "KPMG is actually one of the Big Four accounting firms worldwide.",
+          "focus": "'One of the' must be followed by a plural noun ('firms')."
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "part_2",
+          "flawed": "Her internship was brutal because it took place right on the middle of busy season.",
+          "corrected": "Her internship was brutal because it took place right in the middle of busy season.",
+          "focus": "Fixed prepositional phrase is 'in the middle of', not 'on'."
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "part_2",
+          "flawed": "It is one of the most competitive and prestigious stepping stone you can get in Vietnam.",
+          "corrected": "It is one of the most competitive and prestigious stepping stones you can get in Vietnam.",
+          "focus": "'One of the most + adjective' requires a plural noun ('stepping stones')."
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "part_2",
+          "flawed": "Huge kudos to her for survive it and getting her foot in the door so early.",
+          "corrected": "Huge kudos to her for surviving it and getting her foot in the door so early in her career.",
+          "focus": "Preposition 'for' must be followed by a gerund ('surviving'), not base verb."
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "part_3",
+          "flawed": "She's incredibly focused and conscientious about the way she manage her life.",
+          "corrected": "She's incredibly focused and conscientious about the way she manages her life.",
+          "focus": "Third-person singular present tense requires 'manages'."
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "part_3",
+          "flawed": "She keeps track her spending carefully every single month.",
+          "corrected": "She keeps track of her spending carefully every single month.",
+          "focus": "Missing required preposition 'of' in 'keep track of'."
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "part_3",
+          "flawed": "She seems have a clear idea of what she wants to save for.",
+          "corrected": "She seems to have a clear idea of what she wants to save for.",
+          "focus": "Verb 'seem' requires the full infinitive 'to have'."
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "part_4",
+          "flawed": "She's rather reserved when it comes to discuss her personal life.",
+          "corrected": "She's rather reserved when it comes to discussing her personal life.",
+          "focus": "In 'when it comes to', 'to' is a preposition and takes a gerund ('discussing')."
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "part_4",
+          "flawed": "She tends to worry about things beyond her control, and she keeps important details to her.",
+          "corrected": "She tends to worry about things beyond her control, and she keeps important details to herself.",
+          "focus": "Reflexive pronoun 'herself' is required in 'keep something to oneself'."
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "part_4",
+          "flawed": "That also comes from how serious she takes her responsibilities.",
+          "corrected": "But I suppose that also comes from how seriously she takes her responsibilities.",
+          "focus": "Adverb 'seriously' is needed to modify the verb 'takes', not adjective 'serious'."
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each target frame from the model answer to answer three related IELTS questions across Parts 1, 2, and 3.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "part_1",
+          "target_frame": "works for a major, well-established company ... with a major presence in ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0163",
+              "ielts_question": "Do you prefer to buy things from a small business or large company?",
+              "context": "Comparing company scale and reliability",
+              "prompt": "Explain why people trust a well-established firm.",
+              "sample_response": "When buying electronics, I prefer a major, well-established company with a major presence in customer service and warranties."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Opening a corporate profile",
+              "prompt": "Introduce someone working in a prominent organization.",
+              "sample_response": "Someone I know who works for a major, well-established company is my cousin, who joined a firm with a major presence in logistics."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0518",
+              "ielts_question": "Are big companies better than small companies? Why?",
+              "context": "Evaluating advantages of scale",
+              "prompt": "Use the phrase to highlight global reach.",
+              "sample_response": "A major, well-established company with a major presence in several markets can offer more career stability than a tiny startup."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "part_1",
+          "target_frame": "recently wrapped up ... and received a full-time offer from ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0056",
+              "ielts_question": "Is your hometown a good place for young people to pursue their careers?",
+              "context": "Early-career opportunities",
+              "prompt": "Use an example of a friend finishing an internship.",
+              "sample_response": "It's getting better. A friend of mine recently wrapped up a marketing internship here and received a full-time offer from a local tech firm."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Describing someone's strong track record",
+              "prompt": "Explain why you admire this person's recent milestone.",
+              "sample_response": "She recently wrapped up her thesis project and received a full-time offer from a leading design studio."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C027",
+              "ielts_question": "Describe a person who does a job useful to society",
+              "context": "Starting a meaningful career",
+              "prompt": "Adapt the frame to a medical or public-service role.",
+              "sample_response": "He recently wrapped up his clinical residency and received a full-time offer from a public hospital."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "part_2",
+          "target_frame": "right in the middle of busy season ... long, irregular working hours",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0161",
+              "ielts_question": "Are there many small businesses in the place where you live?",
+              "context": "Demands of neighborhood shops",
+              "prompt": "Note how small owners also face peak-season stress.",
+              "sample_response": "Yes, plenty of family shops, and right in the middle of busy season they work long, irregular working hours."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "ielts_question": "Describe a person you know who runs a family business",
+              "context": "Describing tough business periods",
+              "prompt": "Show how demanding peak holidays are for a family shop.",
+              "sample_response": "Right in the middle of busy season before Tet, my uncle faces endless orders and long, irregular working hours."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0245",
+              "ielts_question": "Should companies employ older workers?",
+              "context": "Adjusting workloads fairly",
+              "prompt": "Connect shift intensity to workforce inclusion.",
+              "sample_response": "Companies should avoid forcing older staff into long, irregular working hours during busy season unless they offer flexible shifts."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "part_2",
+          "target_frame": "one of the most competitive and prestigious stepping stones you can get",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0056",
+              "ielts_question": "Is your hometown a good place for young people to pursue their careers?",
+              "context": "Evaluating local job markets",
+              "prompt": "Mention whether your hometown offers top launchpads.",
+              "sample_response": "Big hubs like Ho Chi Minh City still have more of the most competitive and prestigious stepping stones you can get."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Explaining career momentum",
+              "prompt": "Frame a role or program as a major career launchpad.",
+              "sample_response": "Joining that management trainee program is one of the most competitive and prestigious stepping stones you can get in Vietnam."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0518",
+              "ielts_question": "Are big companies better than small companies? Why?",
+              "context": "Resume value of large firms",
+              "prompt": "Argue why early experience at a major firm matters.",
+              "sample_response": "For young graduates, a big company can be one of the most competitive and prestigious stepping stones for later leadership roles."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "part_2",
+          "target_frame": "huge kudos to her for surviving it and getting her foot in the door so early",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Admiring a peer's resilience",
+              "prompt": "Praise a colleague or classmate for breaking into a tough field.",
+              "sample_response": "Huge kudos to him for surviving that intense training year and getting his foot in the door so early in his career."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Acknowledging a relative's effort",
+              "prompt": "Celebrate a sibling or cousin who earned a tough entry role.",
+              "sample_response": "Huge kudos to my sister for surviving the brutal probation period and getting her foot in the door at a top agency."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0497",
+              "ielts_question": "How do leaders get along with their subordinates?",
+              "context": "Recognizing junior effort",
+              "prompt": "Tie praise and appreciation to healthy management.",
+              "sample_response": "Good leaders give huge kudos to junior staff when they survive tough deadlines and get their foot in the door on major projects."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "part_3",
+          "target_frame": "incredibly focused and conscientious about the way she manages ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Reasons to collaborate with a relative",
+              "prompt": "Describe why a family member is reliable at work.",
+              "sample_response": "I'd love to team up with my brother because he's incredibly focused and conscientious about the way he manages projects."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C027",
+              "ielts_question": "Describe a person who does a job useful to society",
+              "context": "Qualities needed in high-stakes work",
+              "prompt": "Highlight diligence in a socially vital profession.",
+              "sample_response": "As a nurse, she has to be incredibly focused and conscientious about the way she manages every patient's chart."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0245",
+              "ielts_question": "Should companies employ older workers?",
+              "context": "Strengths of experienced employees",
+              "prompt": "Point out discipline and attention to detail in senior workers.",
+              "sample_response": "Many older employees are incredibly focused and conscientious about the way they manage routine responsibilities."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "part_3",
+          "target_frame": "very deliberate about her career goals",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0056",
+              "ielts_question": "Is your hometown a good place for young people to pursue their careers?",
+              "context": "Strategic choices by graduates",
+              "prompt": "Describe how young people plan where to move.",
+              "sample_response": "Graduates who are very deliberate about their career goals often relocate to larger cities for stronger training."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Shared ambition with a study partner",
+              "prompt": "Explain what makes this person inspiring to collaborate with.",
+              "sample_response": "What I admire most is that she's very deliberate about her career goals and never wastes time on random distractions."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0512",
+              "ielts_question": "Why do big companies introduce new products frequently?",
+              "context": "Strategic planning in business",
+              "prompt": "Adapt 'deliberate about' to corporate product roadmaps.",
+              "sample_response": "Large firms are very deliberate about their product launches because they want to stay ahead of rivals every quarter."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "part_3",
+          "target_frame": "financially responsible because she keeps track of her spending",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0164",
+              "ielts_question": "Do you prefer buying things from big companies or small businesses?",
+              "context": "Smart budgeting as a consumer",
+              "prompt": "Link price comparison to personal money habits.",
+              "sample_response": "I try to be financially responsible by keeping track of my spending and comparing prices between big chains and local shops."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "ielts_question": "Describe a person you know who runs a family business",
+              "context": "Financial discipline in a small shop",
+              "prompt": "Show how careful bookkeeping keeps a family business healthy.",
+              "sample_response": "My aunt is really financially responsible because she keeps track of every expense and cash inflow daily."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0518",
+              "ielts_question": "Are big companies better than small companies? Why?",
+              "context": "Financial controls across company sizes",
+              "prompt": "Mention budgeting discipline as a strength of well-run firms.",
+              "sample_response": "Whether big or small, a successful company has to be financially responsible and keep track of its spending carefully."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "part_4",
+          "target_frame": "rather reserved when it comes to discussing her personal life",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Professional boundaries with family",
+              "prompt": "Describe someone who keeps work and personal talk separate.",
+              "sample_response": "Even at home, my dad is rather reserved when it comes to discussing office politics or personal stress."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C027",
+              "ielts_question": "Describe a person who does a job useful to society",
+              "context": "Balancing empathy with privacy",
+              "prompt": "Explain a modest, private personality in a service role.",
+              "sample_response": "Outside the clinic, he's rather reserved when it comes to discussing his personal life, though he listens carefully to patients."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0497",
+              "ielts_question": "How do leaders get along with their subordinates?",
+              "context": "Respecting privacy at work",
+              "prompt": "Note how good managers handle quieter employees.",
+              "sample_response": "Effective leaders respect staff who are rather reserved when it comes to discussing their personal life."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "part_4",
+          "target_frame": "tends to worry about things beyond her control ... comes from how seriously she takes her responsibilities",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "ielts_question": "Describe a person you know who runs a family business",
+              "context": "Empathizing with an owner's stress",
+              "prompt": "Connect over-worrying to a deep sense of duty.",
+              "sample_response": "My father tends to worry about market changes beyond his control, but that comes from how seriously he takes his responsibilities."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0497",
+              "ielts_question": "How do leaders get along with their subordinates?",
+              "context": "Understanding conscientious employees",
+              "prompt": "Explain how managers can reassure anxious high-performers.",
+              "sample_response": "Sometimes top performers worry about outcomes beyond their control, simply because of how seriously they take their responsibilities."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0512",
+              "ielts_question": "Why do big companies introduce new products frequently?",
+              "context": "Corporate anxiety over competition",
+              "prompt": "Adapt the frame to how firms anticipate market shifts.",
+              "sample_response": "Big firms worry about shifts beyond their control, which comes from how seriously they take their responsibility to shareholders."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Use the outline and target phrases to deliver a fluent 2-minute response, then compare your delivery with the full model answer.",
+      "items": [
+        {
+          "id": "sp_1",
+          "question": "Describe a person who works in a successful company",
+          "cue_points": [
+            "Who this person is",
+            "What company he/she works for",
+            "What he/she does there",
+            "And explain how you feel about this person"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Introduction, Internship, and Company Background",
+              "goal": "Name Mai Phương, her KPMG audit internship/offer, and KPMG's Big Four status.",
+              "keywords": [
+                "well-established company",
+                "wrapped up",
+                "full-time offer",
+                "Big Four",
+                "major presence"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Internship Demands and Career Significance",
+              "goal": "Describe the tough busy season and praise her for breaking in early.",
+              "keywords": [
+                "brutal",
+                "busy season",
+                "irregular working hours",
+                "stepping stones",
+                "huge kudos",
+                "foot in the door"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Focus, Goal-Setting, and Financial Habits",
+              "goal": "Explain her conscientious character, deliberate goals, and budgeting discipline.",
+              "keywords": [
+                "focused and conscientious",
+                "deliberate",
+                "financially responsible",
+                "keeps track of her spending"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Privacy, Superstition, and Worry",
+              "goal": "Give a nuanced ending noting her guarded, superstitious side and strong sense of duty.",
+              "keywords": [
+                "pretty private",
+                "when it comes to",
+                "superstitious",
+                "jinx it",
+                "beyond her control",
+                "takes her responsibilities"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0056",
+              "text": "Is your hometown a good place for young people to pursue their careers?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0161",
+              "text": "Are there many small businesses in the place where you live?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0163",
+              "text": "Do you prefer to buy things from a small business or large company?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0164",
+              "text": "Do you prefer buying things from big companies or small businesses?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "text": "Describe a person who runs or works in a successful business"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "text": "Describe a person you met whom you want to work or study with"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "text": "Describe a family member you would like to work with in the future"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C027",
+              "text": "Describe a person who does a job useful to society"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "text": "Describe a person you know who runs a family business"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0518",
+              "text": "Are big companies better than small companies? Why?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0512",
+              "text": "Why do big companies introduce new products frequently?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0245",
+              "text": "Should companies employ older workers?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0497",
+              "text": "How do leaders get along with their subordinates?"
+            }
+          ],
+          "target_phrases": [
+            "well-established company",
+            "wrapped up",
+            "full-time offer",
+            "major presence",
+            "busy season",
+            "irregular working hours",
+            "stepping stones",
+            "huge kudos to her",
+            "getting her foot in the door",
+            "focused and conscientious",
+            "deliberate about her career goals",
+            "financially responsible",
+            "keeps track of her spending",
+            "when it comes to",
+            "jinx it",
+            "beyond her control"
+          ],
+          "model_answer": "If there's someone I know who works for a major, well-established company, it's my university friend, Mai Phương. She recently wrapped up an audit internship at KPMG in Da Nang and received a full-time offer from the firm, which she's starting very soon. KPMG is actually one of the Big Four accounting firms worldwide, with a major presence in audit, tax, and consulting.\n\nTo be honest, her internship was brutal because it took place right in the middle of busy season for auditors, which meant endless spreadsheets, late nights, weekend shifts, and long, irregular working hours. Still, a Big Four audit internship is one of the most competitive and prestigious stepping stones you can get in Vietnam, so huge kudos to her for surviving it and getting her foot in the door so early in her career.\n\nI'm not surprised she succeeded, though, because she's incredibly focused and conscientious about the way she manages her life. She's very deliberate about her career goals. She's also really financially responsible because she keeps track of her spending and seems to have a clear idea of what she wants to save for.\n\nAt the same time, she's pretty private. She's rather reserved when it comes to discussing her personal life because she's a little superstitious about sharing her plans: she worries that if she talks openly about something, she might somehow jinx it. That said, she tends to worry about things beyond her control. To be honest, there are times when that annoys me because she keeps important details to herself but worries endlessly about things that are unlikely to happen. But I suppose that also comes from how seriously she takes her responsibilities."
+        }
+      ]
+    }
+  ]
+}

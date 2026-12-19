@@ -91,7 +91,7 @@ export function TopicsPage({ topics, onOpenTopic }: TopicsPageProps) {
           return (
             <article
               key={topic.topic_id}
-              className="topic-card"
+              className="topic-card surface-writing"
               onClick={() => onOpenTopic(topic.topic_id)}
             >
               <div

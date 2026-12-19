@@ -1,0 +1,2389 @@
+{
+  "card_id": "sp2_card02_famous_person_local_area_tang_duy_tan",
+  "card_number": 2,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "Describe a famous person in your local area",
+  "subject": "Tăng Duy Tân",
+  "cue_points": [
+    "Who this person is",
+    "What he/she has done",
+    "Why he/she is popular",
+    "And explain how you feel about this person"
+  ],
+  "source_question_bank_id": "C001",
+  "word_count": 288,
+  "stats": {
+    "parts_count": 5,
+    "matching_phrases": 35,
+    "core_sentences": 16,
+    "gap_fill_items_total": 48,
+    "pass1_total_blanks": 74,
+    "pass2_total_blanks": 137,
+    "pass3_total_blanks": 224,
+    "reconstruction_items": 16,
+    "error_correction_items": 14,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Introduction & Local Pride",
+      "summary": "Open naturally by naming the person, framing why he immediately came to mind, and expressing local pride.",
+      "sentence_ids": [
+        "s1",
+        "s2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural spoken phrase or frame from this section with its closest meaning before moving to the gap-fills.",
+          "items": [
+            {
+              "id": "p1_m1",
+              "round": 1,
+              "type": "discourse_frame",
+              "phrase": "When I first saw this prompt",
+              "meaning": "opening frame introducing an immediate reaction to a cue card"
+            },
+            {
+              "id": "p1_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "immediately thought of [someone]",
+              "meaning": "recalled someone right away without hesitating"
+            },
+            {
+              "id": "p1_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "a well-known singer-songwriter",
+              "meaning": "a widely recognized artist who both writes and performs music"
+            },
+            {
+              "id": "p1_m4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "a local figure",
+              "meaning": "a notable person known mainly within one town or region"
+            },
+            {
+              "id": "p1_m5",
+              "round": 1,
+              "type": "grammar_frame",
+              "phrase": "couldn't help + V-ing",
+              "meaning": "felt unable to stop oneself from doing something"
+            },
+            {
+              "id": "p1_m6",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "the biggest star from our area",
+              "meaning": "the most famous celebrity who comes from one's hometown region"
+            },
+            {
+              "id": "p1_m7",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "super proud of [someone]",
+              "meaning": "feeling strong admiration and pride for someone in casual speech"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammatical words, prepositions, articles, auxiliaries, and verb forms. Say each completed sentence aloud.",
+          "items": [
+            {
+              "id": "p1_g1",
+              "sentence_id": "s1",
+              "prompt": "When I first ___ this prompt, I immediately thought ___ Tăng Duy Tân, ___ well-known singer-songwriter ___ Vietnam.",
+              "cues": [],
+              "answers": [
+                "saw",
+                "of",
+                "a",
+                "in"
+              ],
+              "full_sentence": "When I first saw this prompt, I immediately thought of Tăng Duy Tân, a well-known singer-songwriter in Vietnam."
+            },
+            {
+              "id": "p1_g2",
+              "sentence_id": "s2",
+              "prompt": "I know this topic could just ___ about ___ local figure, but I couldn't help ___ him, because he's literally ___ biggest star ___ our area, and we're super proud ___ him.",
+              "cues": [],
+              "answers": [
+                "be",
+                "a",
+                "picking",
+                "the",
+                "from",
+                "of"
+              ],
+              "full_sentence": "I know this topic could just be about a local figure, but I couldn't help picking him, because he's literally the biggest star from our area, and we're super proud of him."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Retrieve both the key collocations and grammar words using the cues provided. Speak each full sentence smoothly.",
+          "items": [
+            {
+              "id": "p1_c1",
+              "sentence_id": "s1",
+              "prompt": "When I ___ ___ this ___, I ___ ___ ___ Tăng Duy Tân, a ___ ___ in Vietnam.",
+              "cues": [
+                "initial time",
+                "noticed (past)",
+                "cue card topic",
+                "right away",
+                "recalled (past)",
+                "prep.",
+                "widely recognized",
+                "artist who writes and performs"
+              ],
+              "answers": [
+                "first",
+                "saw",
+                "prompt",
+                "immediately",
+                "thought",
+                "of",
+                "well-known",
+                "singer-songwriter"
+              ],
+              "full_sentence": "When I first saw this prompt, I immediately thought of Tăng Duy Tân, a well-known singer-songwriter in Vietnam."
+            },
+            {
+              "id": "p1_c2",
+              "sentence_id": "s2",
+              "prompt": "I know this topic ___ just be about a ___ ___, but I ___ ___ ___ him, because he's ___ the ___ ___ from our area, and we're ___ ___ ___ him.",
+              "cues": [
+                "modal",
+                "regional",
+                "notable person",
+                "unable (contraction)",
+                "resist",
+                "choosing (-ing)",
+                "truly/genuinely (emphatic)",
+                "largest/top",
+                "celebrity",
+                "very (casual)",
+                "admiring deeply",
+                "prep."
+              ],
+              "answers": [
+                "could",
+                "local",
+                "figure",
+                "couldn't",
+                "help",
+                "picking",
+                "literally",
+                "biggest",
+                "star",
+                "super",
+                "proud",
+                "of"
+              ],
+              "full_sentence": "I know this topic could just be about a local figure, but I couldn't help picking him, because he's literally the biggest star from our area, and we're super proud of him."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Reconstruct the sentence from memory with no cues. Focus on natural phrasing, articles, prepositions, and tense accuracy.",
+          "items": [
+            {
+              "id": "p1_x1",
+              "sentence_id": "s1",
+              "prompt": "___ I ___ ___ this ___, I ___ ___ ___ Tăng Duy Tân, ___ ___ ___ ___ Vietnam.",
+              "cues": [],
+              "answers": [
+                "When",
+                "first",
+                "saw",
+                "prompt",
+                "immediately",
+                "thought",
+                "of",
+                "a",
+                "well-known",
+                "singer-songwriter",
+                "in"
+              ],
+              "full_sentence": "When I first saw this prompt, I immediately thought of Tăng Duy Tân, a well-known singer-songwriter in Vietnam."
+            },
+            {
+              "id": "p1_x2",
+              "sentence_id": "s2",
+              "prompt": "I ___ this ___ ___ ___ ___ ___ ___ ___ ___, but I ___ ___ ___ him, ___ he's ___ ___ ___ ___ ___ our ___, and we're ___ ___ ___ him.",
+              "cues": [],
+              "answers": [
+                "know",
+                "topic",
+                "could",
+                "just",
+                "be",
+                "about",
+                "a",
+                "local",
+                "figure",
+                "couldn't",
+                "help",
+                "picking",
+                "because",
+                "literally",
+                "the",
+                "biggest",
+                "star",
+                "from",
+                "area",
+                "super",
+                "proud",
+                "of"
+              ],
+              "full_sentence": "I know this topic could just be about a local figure, but I couldn't help picking him, because he's literally the biggest star from our area, and we're super proud of him."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use only the keyword prompts to rebuild each sentence from this section aloud in natural spoken English.",
+          "items": [
+            {
+              "id": "p1_r1",
+              "sentence_id": "s1",
+              "cues": [
+                "first saw prompt",
+                "immediately thought of",
+                "Tăng Duy Tân",
+                "well-known singer-songwriter",
+                "Vietnam"
+              ],
+              "answer": "When I first saw this prompt, I immediately thought of Tăng Duy Tân, a well-known singer-songwriter in Vietnam."
+            },
+            {
+              "id": "p1_r2",
+              "sentence_id": "s2",
+              "cues": [
+                "topic / local figure",
+                "couldn't help picking",
+                "literally biggest star",
+                "our area",
+                "super proud"
+              ],
+              "answer": "I know this topic could just be about a local figure, but I couldn't help picking him, because he's literally the biggest star from our area, and we're super proud of him."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Music & Chart Success",
+      "summary": "Qualify his level of fame accurately and explain why almost everyone recognizes his songs.",
+      "sentence_ids": [
+        "s3",
+        "s4"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural spoken phrase or frame from this section with its closest meaning before moving to the gap-fills.",
+          "items": [
+            {
+              "id": "p2_m1",
+              "round": 1,
+              "type": "hedge_frame",
+              "phrase": "not necessarily [noun]",
+              "meaning": "not automatically or strictly true, used to qualify a claim"
+            },
+            {
+              "id": "p2_m2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "a household name",
+              "meaning": "a person or brand that almost everyone knows by name"
+            },
+            {
+              "id": "p2_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "familiar to a lot of people",
+              "meaning": "widely recognized by a large audience"
+            },
+            {
+              "id": "p2_m4",
+              "round": 1,
+              "type": "time_frame",
+              "phrase": "over the past few years",
+              "meaning": "during the recent span of years leading up to now"
+            },
+            {
+              "id": "p2_m5",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "consistently topped the charts",
+              "meaning": "repeatedly reached the number-one spot in music rankings"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammatical words, prepositions, articles, auxiliaries, and verb forms. Say each completed sentence aloud.",
+          "items": [
+            {
+              "id": "p2_g1",
+              "sentence_id": "s3",
+              "prompt": "He's not necessarily ___ household name, but his music is certainly familiar ___ ___ lot ___ people.",
+              "cues": [],
+              "answers": [
+                "a",
+                "to",
+                "a",
+                "of"
+              ],
+              "full_sentence": "He's not necessarily a household name, but his music is certainly familiar to a lot of people."
+            },
+            {
+              "id": "p2_g2",
+              "sentence_id": "s4",
+              "prompt": "If you've ___ ___ in Vietnam ___ the past few years, I'm sure you've ___ one ___ his songs, because they've consistently topped ___ charts.",
+              "cues": [],
+              "answers": [
+                "been",
+                "living",
+                "over",
+                "heard",
+                "of",
+                "the"
+              ],
+              "full_sentence": "If you've been living in Vietnam over the past few years, I'm sure you've heard one of his songs, because they've consistently topped the charts."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Retrieve both the key collocations and grammar words using the cues provided. Speak each full sentence smoothly.",
+          "items": [
+            {
+              "id": "p2_c1",
+              "sentence_id": "s3",
+              "prompt": "He's not ___ a ___ ___, but his music is ___ ___ ___ a lot of people.",
+              "cues": [
+                "strictly/automatically",
+                "everyday/domestic",
+                "famous label",
+                "definitely",
+                "recognizable",
+                "prep."
+              ],
+              "answers": [
+                "necessarily",
+                "household",
+                "name",
+                "certainly",
+                "familiar",
+                "to"
+              ],
+              "full_sentence": "He's not necessarily a household name, but his music is certainly familiar to a lot of people."
+            },
+            {
+              "id": "p2_c2",
+              "sentence_id": "s4",
+              "prompt": "If you've ___ ___ in Vietnam ___ the ___ ___ years, I'm ___ you've ___ one of his songs, because they've ___ ___ ___ ___.",
+              "cues": [
+                "aux. (p.p.)",
+                "residing (-ing)",
+                "prep. (duration)",
+                "recent",
+                "small number",
+                "certain",
+                "listened to (p.p.)",
+                "repeatedly/steadily",
+                "reached #1 on (p.p.)",
+                "article",
+                "music rankings"
+              ],
+              "answers": [
+                "been",
+                "living",
+                "over",
+                "past",
+                "few",
+                "sure",
+                "heard",
+                "consistently",
+                "topped",
+                "the",
+                "charts"
+              ],
+              "full_sentence": "If you've been living in Vietnam over the past few years, I'm sure you've heard one of his songs, because they've consistently topped the charts."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Reconstruct the sentence from memory with no cues. Focus on natural phrasing, articles, prepositions, and tense accuracy.",
+          "items": [
+            {
+              "id": "p2_x1",
+              "sentence_id": "s3",
+              "prompt": "He's ___ ___ ___ ___ ___, but his ___ is ___ ___ ___ ___ ___ ___ people.",
+              "cues": [],
+              "answers": [
+                "not",
+                "necessarily",
+                "a",
+                "household",
+                "name",
+                "music",
+                "certainly",
+                "familiar",
+                "to",
+                "a",
+                "lot",
+                "of"
+              ],
+              "full_sentence": "He's not necessarily a household name, but his music is certainly familiar to a lot of people."
+            },
+            {
+              "id": "p2_x2",
+              "sentence_id": "s4",
+              "prompt": "If ___ ___ ___ in Vietnam ___ ___ ___ ___ ___, I'm ___ ___ ___ ___ ___ his songs, ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "you've",
+                "been",
+                "living",
+                "over",
+                "the",
+                "past",
+                "few",
+                "years",
+                "sure",
+                "you've",
+                "heard",
+                "one",
+                "of",
+                "because",
+                "they've",
+                "consistently",
+                "topped",
+                "the",
+                "charts"
+              ],
+              "full_sentence": "If you've been living in Vietnam over the past few years, I'm sure you've heard one of his songs, because they've consistently topped the charts."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use only the keyword prompts to rebuild each sentence from this section aloud in natural spoken English.",
+          "items": [
+            {
+              "id": "p2_r1",
+              "sentence_id": "s3",
+              "cues": [
+                "not necessarily",
+                "household name",
+                "music",
+                "certainly familiar to",
+                "lot of people"
+              ],
+              "answer": "He's not necessarily a household name, but his music is certainly familiar to a lot of people."
+            },
+            {
+              "id": "p2_r2",
+              "sentence_id": "s4",
+              "cues": [
+                "living in Vietnam",
+                "over past few years",
+                "heard one of his songs",
+                "consistently topped the charts"
+              ],
+              "answer": "If you've been living in Vietnam over the past few years, I'm sure you've heard one of his songs, because they've consistently topped the charts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Working His Way Up",
+      "summary": "Explain his self-made rise in the industry using contrast, cleft timing, and concise storytelling.",
+      "sentence_ids": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural spoken phrase or frame from this section with its closest meaning before moving to the gap-fills.",
+          "items": [
+            {
+              "id": "p3_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "have a successful career in [field]",
+              "meaning": "achieve strong professional standing in a particular industry"
+            },
+            {
+              "id": "p3_m2",
+              "round": 1,
+              "type": "discourse_frame",
+              "phrase": "as far as I know",
+              "meaning": "to the best of my knowledge; based on what I have heard"
+            },
+            {
+              "id": "p3_m3",
+              "round": 1,
+              "type": "time_frame",
+              "phrase": "in his early days",
+              "meaning": "during the beginning stage of his career"
+            },
+            {
+              "id": "p3_m4",
+              "round": 1,
+              "type": "grammar_frame",
+              "phrase": "It wasn't until [past event] that...",
+              "meaning": "cleft structure emphasizing that something happened only after a specific point"
+            },
+            {
+              "id": "p3_m5",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "gain some recognition",
+              "meaning": "start receiving public attention and credit for one's work"
+            },
+            {
+              "id": "p3_m6",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "reach out",
+              "meaning": "make contact with someone to offer help, connect, or collaborate"
+            },
+            {
+              "id": "p3_m7",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "work one's way up from nothing",
+              "meaning": "build success gradually through effort starting without advantages"
+            },
+            {
+              "id": "p3_m8",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "release one hit after another",
+              "meaning": "put out a continuous streak of very popular songs"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammatical words, prepositions, articles, auxiliaries, and verb forms. Say each completed sentence aloud.",
+          "items": [
+            {
+              "id": "p3_g1",
+              "sentence_id": "s5",
+              "prompt": "He actually has a relative ___ has a successful career ___ music ___ well, but ___ far ___ I know, that person didn't help him ___ his early days.",
+              "cues": [],
+              "answers": [
+                "who",
+                "in",
+                "as",
+                "as",
+                "as",
+                "in"
+              ],
+              "full_sentence": "He actually has a relative who has a successful career in music as well, but as far as I know, that person didn't help him in his early days."
+            },
+            {
+              "id": "p3_g2",
+              "sentence_id": "s6",
+              "prompt": "It wasn't ___ he ___ gained some recognition ___ this relative reached ___, and that's ___ we started seeing the two ___ them work together.",
+              "cues": [],
+              "answers": [
+                "until",
+                "had",
+                "that",
+                "out",
+                "when",
+                "of"
+              ],
+              "full_sentence": "It wasn't until he had gained some recognition that this relative reached out, and that's when we started seeing the two of them work together."
+            },
+            {
+              "id": "p3_g3",
+              "sentence_id": "s7",
+              "prompt": "So he really worked ___ way ___ ___ nothing, ___ one hit ___ another.",
+              "cues": [],
+              "answers": [
+                "his",
+                "up",
+                "from",
+                "releasing",
+                "after"
+              ],
+              "full_sentence": "So he really worked his way up from nothing, releasing one hit after another."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Retrieve both the key collocations and grammar words using the cues provided. Speak each full sentence smoothly.",
+          "items": [
+            {
+              "id": "p3_c1",
+              "sentence_id": "s5",
+              "prompt": "He actually has a ___ who has a ___ ___ ___ music as well, but ___ ___ ___ I know, that person didn't help him ___ his ___ ___.",
+              "cues": [
+                "family member",
+                "thriving",
+                "profession",
+                "prep.",
+                "conj. (extent)",
+                "distance word",
+                "conj. (extent)",
+                "prep.",
+                "initial",
+                "period/years"
+              ],
+              "answers": [
+                "relative",
+                "successful",
+                "career",
+                "in",
+                "as",
+                "far",
+                "as",
+                "in",
+                "early",
+                "days"
+              ],
+              "full_sentence": "He actually has a relative who has a successful career in music as well, but as far as I know, that person didn't help him in his early days."
+            },
+            {
+              "id": "p3_c2",
+              "sentence_id": "s6",
+              "prompt": "It ___ ___ he ___ ___ some ___ ___ this relative ___ ___, and that's ___ we started ___ the two of them ___ ___.",
+              "cues": [
+                "past neg. contraction",
+                "up to the point",
+                "past perf. aux.",
+                "earned (p.p.)",
+                "public credit",
+                "cleft conj.",
+                "made contact (past)",
+                "particle",
+                "time conj.",
+                "noticing (-ing)",
+                "collaborate (bare inf.)",
+                "jointly"
+              ],
+              "answers": [
+                "wasn't",
+                "until",
+                "had",
+                "gained",
+                "recognition",
+                "that",
+                "reached",
+                "out",
+                "when",
+                "seeing",
+                "work",
+                "together"
+              ],
+              "full_sentence": "It wasn't until he had gained some recognition that this relative reached out, and that's when we started seeing the two of them work together."
+            },
+            {
+              "id": "p3_c3",
+              "sentence_id": "s7",
+              "prompt": "So he really ___ ___ ___ ___ ___ ___, ___ one ___ ___ ___.",
+              "cues": [
+                "progressed (past)",
+                "possessive",
+                "path/route",
+                "upward particle",
+                "prep.",
+                "zero/scratch",
+                "putting out (-ing)",
+                "chart-topping song",
+                "following",
+                "one more"
+              ],
+              "answers": [
+                "worked",
+                "his",
+                "way",
+                "up",
+                "from",
+                "nothing",
+                "releasing",
+                "hit",
+                "after",
+                "another"
+              ],
+              "full_sentence": "So he really worked his way up from nothing, releasing one hit after another."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Reconstruct the sentence from memory with no cues. Focus on natural phrasing, articles, prepositions, and tense accuracy.",
+          "items": [
+            {
+              "id": "p3_x1",
+              "sentence_id": "s5",
+              "prompt": "He ___ has a ___ ___ has ___ ___ ___ ___ music ___ ___, but ___ ___ ___ I ___, that person ___ ___ him ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "actually",
+                "relative",
+                "who",
+                "a",
+                "successful",
+                "career",
+                "in",
+                "as",
+                "well",
+                "as",
+                "far",
+                "as",
+                "know",
+                "didn't",
+                "help",
+                "in",
+                "his",
+                "early",
+                "days"
+              ],
+              "full_sentence": "He actually has a relative who has a successful career in music as well, but as far as I know, that person didn't help him in his early days."
+            },
+            {
+              "id": "p3_x2",
+              "sentence_id": "s6",
+              "prompt": "___ ___ ___ he ___ ___ ___ ___ ___ this ___ ___ ___, and ___ ___ we ___ ___ ___ ___ ___ them ___ ___.",
+              "cues": [],
+              "answers": [
+                "It",
+                "wasn't",
+                "until",
+                "had",
+                "gained",
+                "some",
+                "recognition",
+                "that",
+                "relative",
+                "reached",
+                "out",
+                "that's",
+                "when",
+                "started",
+                "seeing",
+                "the",
+                "two",
+                "of",
+                "work",
+                "together"
+              ],
+              "full_sentence": "It wasn't until he had gained some recognition that this relative reached out, and that's when we started seeing the two of them work together."
+            },
+            {
+              "id": "p3_x3",
+              "sentence_id": "s7",
+              "prompt": "So he ___ ___ ___ ___ ___ ___ ___, ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "really",
+                "worked",
+                "his",
+                "way",
+                "up",
+                "from",
+                "nothing",
+                "releasing",
+                "one",
+                "hit",
+                "after",
+                "another"
+              ],
+              "full_sentence": "So he really worked his way up from nothing, releasing one hit after another."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use only the keyword prompts to rebuild each sentence from this section aloud in natural spoken English.",
+          "items": [
+            {
+              "id": "p3_r1",
+              "sentence_id": "s5",
+              "cues": [
+                "relative",
+                "successful career in music",
+                "as far as I know",
+                "didn't help",
+                "early days"
+              ],
+              "answer": "He actually has a relative who has a successful career in music as well, but as far as I know, that person didn't help him in his early days."
+            },
+            {
+              "id": "p3_r2",
+              "sentence_id": "s6",
+              "cues": [
+                "wasn't until",
+                "gained some recognition",
+                "relative reached out",
+                "started seeing",
+                "work together"
+              ],
+              "answer": "It wasn't until he had gained some recognition that this relative reached out, and that's when we started seeing the two of them work together."
+            },
+            {
+              "id": "p3_r3",
+              "sentence_id": "s7",
+              "cues": [
+                "worked his way up",
+                "from nothing",
+                "releasing",
+                "one hit after another"
+              ],
+              "answer": "So he really worked his way up from nothing, releasing one hit after another."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Personality & Humility",
+      "summary": "Highlight his grounded personality with vivid concrete evidence instead of generic adjectives.",
+      "sentence_ids": [
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural spoken phrase or frame from this section with its closest meaning before moving to the gap-fills.",
+          "items": [
+            {
+              "id": "p4_m1",
+              "round": 1,
+              "type": "discourse_frame",
+              "phrase": "What really stands out about [someone] is...",
+              "meaning": "cleft frame spotlighting a person's most noticeable quality"
+            },
+            {
+              "id": "p4_m2",
+              "round": 1,
+              "type": "vocabulary",
+              "phrase": "grounded",
+              "meaning": "humble, practical, and unchanged by fame or success"
+            },
+            {
+              "id": "p4_m3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "physically demanding work",
+              "meaning": "labor that requires heavy bodily effort and stamina"
+            },
+            {
+              "id": "p4_m4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "a viral photo",
+              "meaning": "an image that spreads rapidly across social media"
+            },
+            {
+              "id": "p4_m5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "under the scorching sun",
+              "meaning": "outdoors in intensely hot, burning sunlight"
+            },
+            {
+              "id": "p4_m6",
+              "round": 2,
+              "type": "vocabulary",
+              "phrase": "flashy",
+              "meaning": "showing off wealth or status in a loud, ostentatious way"
+            },
+            {
+              "id": "p4_m7",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "be involved in controversies or scandals",
+              "meaning": "be connected to public disputes or damaging celebrity drama"
+            },
+            {
+              "id": "p4_m8",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "do charity work",
+              "meaning": "contribute time, money, or effort to help people in need"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammatical words, prepositions, articles, auxiliaries, and verb forms. Say each completed sentence aloud.",
+          "items": [
+            {
+              "id": "p4_g1",
+              "sentence_id": "s8",
+              "prompt": "___ really stands ___ ___ him, though, is ___ grounded he is.",
+              "cues": [],
+              "answers": [
+                "What",
+                "out",
+                "about",
+                "how"
+              ],
+              "full_sentence": "What really stands out about him, though, is how grounded he is."
+            },
+            {
+              "id": "p4_g2",
+              "sentence_id": "s9",
+              "prompt": "___ though he's a star now, people still see him ___ physically demanding work, ___ construction, when he comes ___ home.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "doing",
+                "like",
+                "back"
+              ],
+              "full_sentence": "Even though he's a star now, people still see him doing physically demanding work, like construction, when he comes back home."
+            },
+            {
+              "id": "p4_g3",
+              "sentence_id": "s10",
+              "prompt": "___ fact, there's even ___ viral photo ___ him shirtless, ___ under ___ scorching sun ___ central Vietnam.",
+              "cues": [],
+              "answers": [
+                "In",
+                "a",
+                "of",
+                "working",
+                "the",
+                "of"
+              ],
+              "full_sentence": "In fact, there's even a viral photo of him shirtless, working under the scorching sun of central Vietnam."
+            },
+            {
+              "id": "p4_g4",
+              "sentence_id": "s11",
+              "prompt": "He ___ seem flashy, ___.",
+              "cues": [],
+              "answers": [
+                "doesn't",
+                "either"
+              ],
+              "full_sentence": "He doesn't seem flashy, either."
+            },
+            {
+              "id": "p4_g5",
+              "sentence_id": "s12",
+              "prompt": "He's never ___ involved ___ ___ controversies or scandals, and he ___ a lot ___ charity work ___ my hometown.",
+              "cues": [],
+              "answers": [
+                "been",
+                "in",
+                "any",
+                "does",
+                "of",
+                "in"
+              ],
+              "full_sentence": "He's never been involved in any controversies or scandals, and he does a lot of charity work in my hometown."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Retrieve both the key collocations and grammar words using the cues provided. Speak each full sentence smoothly.",
+          "items": [
+            {
+              "id": "p4_c1",
+              "sentence_id": "s8",
+              "prompt": "___ really ___ ___ ___ him, ___, is ___ ___ he is.",
+              "cues": [
+                "cleft pronoun",
+                "is noticeable (verb)",
+                "particle",
+                "prep.",
+                "contrast marker",
+                "degree word",
+                "humble/down-to-earth"
+              ],
+              "answers": [
+                "What",
+                "stands",
+                "out",
+                "about",
+                "though",
+                "how",
+                "grounded"
+              ],
+              "full_sentence": "What really stands out about him, though, is how grounded he is."
+            },
+            {
+              "id": "p4_c2",
+              "sentence_id": "s9",
+              "prompt": "___ ___ he's a star now, people still see him ___ ___ ___ ___, like ___, when he ___ ___ home.",
+              "cues": [
+                "concession adv.",
+                "concession conj.",
+                "performing (-ing)",
+                "with the body (adv.)",
+                "strenuous",
+                "uncountable labor",
+                "building trade",
+                "returns (verb)",
+                "return particle"
+              ],
+              "answers": [
+                "Even",
+                "though",
+                "doing",
+                "physically",
+                "demanding",
+                "work",
+                "construction",
+                "comes",
+                "back"
+              ],
+              "full_sentence": "Even though he's a star now, people still see him doing physically demanding work, like construction, when he comes back home."
+            },
+            {
+              "id": "p4_c3",
+              "sentence_id": "s10",
+              "prompt": "___ ___, there's even a ___ ___ of him ___, ___ ___ the ___ ___ of ___ Vietnam.",
+              "cues": [
+                "prep.",
+                "reinforcement noun",
+                "widely shared online",
+                "picture",
+                "bare-chested",
+                "laboring (-ing)",
+                "beneath",
+                "blistering hot",
+                "daylight star",
+                "middle region"
+              ],
+              "answers": [
+                "In",
+                "fact",
+                "viral",
+                "photo",
+                "shirtless",
+                "working",
+                "under",
+                "scorching",
+                "sun",
+                "central"
+              ],
+              "full_sentence": "In fact, there's even a viral photo of him shirtless, working under the scorching sun of central Vietnam."
+            },
+            {
+              "id": "p4_c4",
+              "sentence_id": "s11",
+              "prompt": "He ___ ___ ___, ___.",
+              "cues": [
+                "neg. aux. contraction",
+                "appear",
+                "showy/ostentatious",
+                "negative 'also'"
+              ],
+              "answers": [
+                "doesn't",
+                "seem",
+                "flashy",
+                "either"
+              ],
+              "full_sentence": "He doesn't seem flashy, either."
+            },
+            {
+              "id": "p4_c5",
+              "sentence_id": "s12",
+              "prompt": "He's never ___ ___ ___ any ___ or ___, and he ___ a lot of ___ ___ in my ___.",
+              "cues": [
+                "p.p. of be",
+                "caught up (adj.)",
+                "prep.",
+                "public disputes",
+                "reputation-damaging events",
+                "performs (verb)",
+                "philanthropic",
+                "uncountable effort",
+                "native place"
+              ],
+              "answers": [
+                "been",
+                "involved",
+                "in",
+                "controversies",
+                "scandals",
+                "does",
+                "charity",
+                "work",
+                "hometown"
+              ],
+              "full_sentence": "He's never been involved in any controversies or scandals, and he does a lot of charity work in my hometown."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Reconstruct the sentence from memory with no cues. Focus on natural phrasing, articles, prepositions, and tense accuracy.",
+          "items": [
+            {
+              "id": "p4_x1",
+              "sentence_id": "s8",
+              "prompt": "___ ___ ___ ___ ___ him, ___, ___ ___ ___ he ___.",
+              "cues": [],
+              "answers": [
+                "What",
+                "really",
+                "stands",
+                "out",
+                "about",
+                "though",
+                "is",
+                "how",
+                "grounded",
+                "is"
+              ],
+              "full_sentence": "What really stands out about him, though, is how grounded he is."
+            },
+            {
+              "id": "p4_x2",
+              "sentence_id": "s9",
+              "prompt": "___ ___ ___ ___ ___ now, people ___ ___ him ___ ___ ___ ___, ___ ___, ___ he ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "though",
+                "he's",
+                "a",
+                "star",
+                "still",
+                "see",
+                "doing",
+                "physically",
+                "demanding",
+                "work",
+                "like",
+                "construction",
+                "when",
+                "comes",
+                "back",
+                "home"
+              ],
+              "full_sentence": "Even though he's a star now, people still see him doing physically demanding work, like construction, when he comes back home."
+            },
+            {
+              "id": "p4_x3",
+              "sentence_id": "s10",
+              "prompt": "___ ___, ___ ___ ___ ___ ___ ___ him ___, ___ ___ ___ ___ ___ ___ ___ Vietnam.",
+              "cues": [],
+              "answers": [
+                "In",
+                "fact",
+                "there's",
+                "even",
+                "a",
+                "viral",
+                "photo",
+                "of",
+                "shirtless",
+                "working",
+                "under",
+                "the",
+                "scorching",
+                "sun",
+                "of",
+                "central"
+              ],
+              "full_sentence": "In fact, there's even a viral photo of him shirtless, working under the scorching sun of central Vietnam."
+            },
+            {
+              "id": "p4_x4",
+              "sentence_id": "s11",
+              "prompt": "___ ___ ___ ___, ___.",
+              "cues": [],
+              "answers": [
+                "He",
+                "doesn't",
+                "seem",
+                "flashy",
+                "either"
+              ],
+              "full_sentence": "He doesn't seem flashy, either."
+            },
+            {
+              "id": "p4_x5",
+              "sentence_id": "s12",
+              "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___, and he ___ ___ ___ ___ ___ ___ ___ my ___.",
+              "cues": [],
+              "answers": [
+                "He's",
+                "never",
+                "been",
+                "involved",
+                "in",
+                "any",
+                "controversies",
+                "or",
+                "scandals",
+                "does",
+                "a",
+                "lot",
+                "of",
+                "charity",
+                "work",
+                "in",
+                "hometown"
+              ],
+              "full_sentence": "He's never been involved in any controversies or scandals, and he does a lot of charity work in my hometown."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use only the keyword prompts to rebuild each sentence from this section aloud in natural spoken English.",
+          "items": [
+            {
+              "id": "p4_r1",
+              "sentence_id": "s8",
+              "cues": [
+                "what really stands out",
+                "though",
+                "how grounded he is"
+              ],
+              "answer": "What really stands out about him, though, is how grounded he is."
+            },
+            {
+              "id": "p4_r2",
+              "sentence_id": "s9",
+              "cues": [
+                "even though star now",
+                "see him doing",
+                "physically demanding work",
+                "construction",
+                "comes back home"
+              ],
+              "answer": "Even though he's a star now, people still see him doing physically demanding work, like construction, when he comes back home."
+            },
+            {
+              "id": "p4_r3",
+              "sentence_id": "s10",
+              "cues": [
+                "in fact",
+                "viral photo shirtless",
+                "working under",
+                "scorching sun",
+                "central Vietnam"
+              ],
+              "answer": "In fact, there's even a viral photo of him shirtless, working under the scorching sun of central Vietnam."
+            },
+            {
+              "id": "p4_r4",
+              "sentence_id": "s11",
+              "cues": [
+                "doesn't seem flashy",
+                "either"
+              ],
+              "answer": "He doesn't seem flashy, either."
+            },
+            {
+              "id": "p4_r5",
+              "sentence_id": "s12",
+              "cues": [
+                "never involved in",
+                "controversies or scandals",
+                "does a lot of charity work",
+                "hometown"
+              ],
+              "answer": "He's never been involved in any controversies or scandals, and he does a lot of charity work in my hometown."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "part_id": "part_5",
+      "title": "Personal Reflection & Inspiration",
+      "summary": "Close with a personal takeaway connecting his journey to your own ambitions.",
+      "sentence_ids": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 5 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each natural spoken phrase or frame from this section with its closest meaning before moving to the gap-fills.",
+          "items": [
+            {
+              "id": "p5_m1",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "look up to [someone]",
+              "meaning": "admire and respect someone as a role model"
+            },
+            {
+              "id": "p5_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "from a humble background",
+              "meaning": "growing up in modest, ordinary circumstances without privilege"
+            },
+            {
+              "id": "p5_m3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "make it big",
+              "meaning": "achieve major success and recognition"
+            },
+            {
+              "id": "p5_m4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "incredibly inspiring",
+              "meaning": "deeply motivating and encouraging to witness"
+            },
+            {
+              "id": "p5_m5",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "lose sight of who you are",
+              "meaning": "forget your core identity, roots, or values after changing circumstances"
+            },
+            {
+              "id": "p5_m6",
+              "round": 1,
+              "type": "grammar_frame",
+              "phrase": "be just as successful in + V-ing",
+              "meaning": "reach the same level of achievement in doing something"
+            },
+            {
+              "id": "p5_m7",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "pursue one's own dream",
+              "meaning": "actively work toward a personal long-term goal"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 5 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammatical words, prepositions, articles, auxiliaries, and verb forms. Say each completed sentence aloud.",
+          "items": [
+            {
+              "id": "p5_g1",
+              "sentence_id": "s13",
+              "prompt": "Honestly, I really look ___ ___ him.",
+              "cues": [],
+              "answers": [
+                "up",
+                "to"
+              ],
+              "full_sentence": "Honestly, I really look up to him."
+            },
+            {
+              "id": "p5_g2",
+              "sentence_id": "s14",
+              "prompt": "___ someone from ___ ___ humble background, especially someone from my hometown, ___ it big ___ incredibly inspiring.",
+              "cues": [],
+              "answers": [
+                "Seeing",
+                "such",
+                "a",
+                "make",
+                "is"
+              ],
+              "full_sentence": "Seeing someone from such a humble background, especially someone from my hometown, make it big is incredibly inspiring."
+            },
+            {
+              "id": "p5_g3",
+              "sentence_id": "s15",
+              "prompt": "I admire ___ he hasn't ___ sight ___ ___ he is.",
+              "cues": [],
+              "answers": [
+                "how",
+                "lost",
+                "of",
+                "who"
+              ],
+              "full_sentence": "I admire how he hasn't lost sight of who he is."
+            },
+            {
+              "id": "p5_g4",
+              "sentence_id": "s16",
+              "prompt": "And I hope ___ someday I can be just ___ successful ___ ___ my own dream.",
+              "cues": [],
+              "answers": [
+                "that",
+                "as",
+                "in",
+                "pursuing"
+              ],
+              "full_sentence": "And I hope that someday I can be just as successful in pursuing my own dream."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 5 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Retrieve both the key collocations and grammar words using the cues provided. Speak each full sentence smoothly.",
+          "items": [
+            {
+              "id": "p5_c1",
+              "sentence_id": "s13",
+              "prompt": "___, I really ___ ___ ___ him.",
+              "cues": [
+                "candidly/truly",
+                "admire (verb)",
+                "upward particle",
+                "prep. (direction)"
+              ],
+              "answers": [
+                "Honestly",
+                "look",
+                "up",
+                "to"
+              ],
+              "full_sentence": "Honestly, I really look up to him."
+            },
+            {
+              "id": "p5_c2",
+              "sentence_id": "s14",
+              "prompt": "___ someone from ___ a ___ ___, especially someone from my ___, ___ ___ ___ is ___ ___.",
+              "cues": [
+                "witnessing (-ing)",
+                "intensifier before 'a'",
+                "modest/ordinary",
+                "upbringing/origins",
+                "native place",
+                "achieve (bare inf.)",
+                "pronoun (idiom)",
+                "huge (idiom)",
+                "extremely",
+                "motivating"
+              ],
+              "answers": [
+                "Seeing",
+                "such",
+                "humble",
+                "background",
+                "hometown",
+                "make",
+                "it",
+                "big",
+                "incredibly",
+                "inspiring"
+              ],
+              "full_sentence": "Seeing someone from such a humble background, especially someone from my hometown, make it big is incredibly inspiring."
+            },
+            {
+              "id": "p5_c3",
+              "sentence_id": "s15",
+              "prompt": "I ___ ___ he ___ ___ ___ ___ ___ he is.",
+              "cues": [
+                "respect deeply",
+                "conj. (manner)",
+                "pres. perf. neg.",
+                "misplaced (p.p.)",
+                "vision/awareness",
+                "prep.",
+                "identity pronoun"
+              ],
+              "answers": [
+                "admire",
+                "how",
+                "hasn't",
+                "lost",
+                "sight",
+                "of",
+                "who"
+              ],
+              "full_sentence": "I admire how he hasn't lost sight of who he is."
+            },
+            {
+              "id": "p5_c4",
+              "sentence_id": "s16",
+              "prompt": "And I hope that ___ I can be ___ ___ ___ ___ ___ my ___ ___.",
+              "cues": [
+                "in the future",
+                "exact-degree adv.",
+                "comparison word",
+                "accomplished",
+                "prep.",
+                "chasing (-ing)",
+                "personal",
+                "ambition/goal"
+              ],
+              "answers": [
+                "someday",
+                "just",
+                "as",
+                "successful",
+                "in",
+                "pursuing",
+                "own",
+                "dream"
+              ],
+              "full_sentence": "And I hope that someday I can be just as successful in pursuing my own dream."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 5 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Reconstruct the sentence from memory with no cues. Focus on natural phrasing, articles, prepositions, and tense accuracy.",
+          "items": [
+            {
+              "id": "p5_x1",
+              "sentence_id": "s13",
+              "prompt": "___, I ___ ___ ___ ___ him.",
+              "cues": [],
+              "answers": [
+                "Honestly",
+                "really",
+                "look",
+                "up",
+                "to"
+              ],
+              "full_sentence": "Honestly, I really look up to him."
+            },
+            {
+              "id": "p5_x2",
+              "sentence_id": "s14",
+              "prompt": "___ ___ ___ ___ ___ ___ ___, ___ ___ ___ my ___, ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Seeing",
+                "someone",
+                "from",
+                "such",
+                "a",
+                "humble",
+                "background",
+                "especially",
+                "someone",
+                "from",
+                "hometown",
+                "make",
+                "it",
+                "big",
+                "is",
+                "incredibly",
+                "inspiring"
+              ],
+              "full_sentence": "Seeing someone from such a humble background, especially someone from my hometown, make it big is incredibly inspiring."
+            },
+            {
+              "id": "p5_x3",
+              "sentence_id": "s15",
+              "prompt": "I ___ ___ he ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "admire",
+                "how",
+                "hasn't",
+                "lost",
+                "sight",
+                "of",
+                "who",
+                "he",
+                "is"
+              ],
+              "full_sentence": "I admire how he hasn't lost sight of who he is."
+            },
+            {
+              "id": "p5_x4",
+              "sentence_id": "s16",
+              "prompt": "And I ___ ___ ___ I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "hope",
+                "that",
+                "someday",
+                "can",
+                "be",
+                "just",
+                "as",
+                "successful",
+                "in",
+                "pursuing",
+                "my",
+                "own",
+                "dream"
+              ],
+              "full_sentence": "And I hope that someday I can be just as successful in pursuing my own dream."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 5 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use only the keyword prompts to rebuild each sentence from this section aloud in natural spoken English.",
+          "items": [
+            {
+              "id": "p5_r1",
+              "sentence_id": "s13",
+              "cues": [
+                "honestly",
+                "really look up to him"
+              ],
+              "answer": "Honestly, I really look up to him."
+            },
+            {
+              "id": "p5_r2",
+              "sentence_id": "s14",
+              "cues": [
+                "seeing someone",
+                "humble background",
+                "my hometown",
+                "make it big",
+                "incredibly inspiring"
+              ],
+              "answer": "Seeing someone from such a humble background, especially someone from my hometown, make it big is incredibly inspiring."
+            },
+            {
+              "id": "p5_r3",
+              "sentence_id": "s15",
+              "cues": [
+                "admire how",
+                "hasn't lost sight of",
+                "who he is"
+              ],
+              "answer": "I admire how he hasn't lost sight of who he is."
+            },
+            {
+              "id": "p5_r4",
+              "sentence_id": "s16",
+              "cues": [
+                "hope someday",
+                "just as successful in",
+                "pursuing my own dream"
+              ],
+              "answer": "And I hope that someday I can be just as successful in pursuing my own dream."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot and correct the grammar, preposition, article, or collocation slip in each sentence from across the five parts.",
+      "items": [
+        {
+          "id": "e1",
+          "part_ref": 1,
+          "flawed": "I couldn't help to pick him because he's literally the biggest star from our area.",
+          "corrected": "I couldn't help picking him because he's literally the biggest star from our area.",
+          "focus": "couldn't help + V-ing (not infinitive)"
+        },
+        {
+          "id": "e2",
+          "part_ref": 1,
+          "flawed": "When I first saw this prompt, I immediately thought about Tăng Duy Tân, a well-known singer-songwriter.",
+          "corrected": "When I first saw this prompt, I immediately thought of Tăng Duy Tân, a well-known singer-songwriter.",
+          "focus": "think of [someone] (recall) vs think about (consider)"
+        },
+        {
+          "id": "e3",
+          "part_ref": 2,
+          "flawed": "His music is certainly familiar with a lot of people across Vietnam.",
+          "corrected": "His music is certainly familiar to a lot of people across Vietnam.",
+          "focus": "[thing] is familiar to [person] (not familiar with)"
+        },
+        {
+          "id": "e4",
+          "part_ref": 2,
+          "flawed": "If you are living in Vietnam over the past few years, I'm sure you've heard one of his songs.",
+          "corrected": "If you've been living in Vietnam over the past few years, I'm sure you've heard one of his songs.",
+          "focus": "present perfect continuous with 'over the past few years'"
+        },
+        {
+          "id": "e5",
+          "part_ref": 2,
+          "flawed": "You've probably heard one of his song because they've consistently topped the charts.",
+          "corrected": "You've probably heard one of his songs because they've consistently topped the charts.",
+          "focus": "one of + plural noun (one of his songs)"
+        },
+        {
+          "id": "e6",
+          "part_ref": 3,
+          "flawed": "It wasn't until he had gained some recognition when this relative reached out.",
+          "corrected": "It wasn't until he had gained some recognition that this relative reached out.",
+          "focus": "It wasn't until ... that (not when)"
+        },
+        {
+          "id": "e7",
+          "part_ref": 3,
+          "flawed": "That's when we started seeing the two of them to work together.",
+          "corrected": "That's when we started seeing the two of them work together.",
+          "focus": "see + object + bare infinitive (not to-infinitive)"
+        },
+        {
+          "id": "e8",
+          "part_ref": 3,
+          "flawed": "So he really worked his way from nothing, releasing one hit after another.",
+          "corrected": "So he really worked his way up from nothing, releasing one hit after another.",
+          "focus": "missing particle in idiom: work one's way up"
+        },
+        {
+          "id": "e9",
+          "part_ref": 4,
+          "flawed": "People still see him doing physically demanding works, like construction, when he comes back home.",
+          "corrected": "People still see him doing physically demanding work, like construction, when he comes back home.",
+          "focus": "uncountable noun: work (not works)"
+        },
+        {
+          "id": "e10",
+          "part_ref": 4,
+          "flawed": "He doesn't seem flashy, too.",
+          "corrected": "He doesn't seem flashy, either.",
+          "focus": "negative agreement: either (not too)"
+        },
+        {
+          "id": "e11",
+          "part_ref": 4,
+          "flawed": "He's never been involved into any controversies or scandals, and he does a lot of charity works.",
+          "corrected": "He's never been involved in any controversies or scandals, and he does a lot of charity work.",
+          "focus": "be involved in (not into) + uncountable charity work"
+        },
+        {
+          "id": "e12",
+          "part_ref": 5,
+          "flawed": "Seeing someone from such humble background make it big is incredibly inspiring.",
+          "corrected": "Seeing someone from such a humble background make it big is incredibly inspiring.",
+          "focus": "such a + adjective + singular countable noun"
+        },
+        {
+          "id": "e13",
+          "part_ref": 5,
+          "flawed": "I admire how he hasn't lost sight about who he is.",
+          "corrected": "I admire how he hasn't lost sight of who he is.",
+          "focus": "fixed idiom preposition: lose sight of"
+        },
+        {
+          "id": "e14",
+          "part_ref": 5,
+          "flawed": "I hope that someday I can be just as successful in pursue my own dream.",
+          "corrected": "I hope that someday I can be just as successful in pursuing my own dream.",
+          "focus": "preposition + gerund: successful in + V-ing"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Apply each reusable frame from this card to real IELTS Part 1, Part 2, and Part 3 questions from your question bank. Speak your own version before checking the sample.",
+      "items": [
+        {
+          "id": "t1",
+          "part_ref": 1,
+          "target_frame": "When I first saw/heard this, I immediately thought of [X] ... I couldn't help picking [X]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0053",
+              "ielts_question": "Do you know any famous people in your area?",
+              "context": "Famous local person (Part 1)",
+              "prompt": "Answer briefly by naming a well-known figure from your area and saying you couldn't resist picking them.",
+              "sample_response": "When I hear that question, I immediately think of Tăng Duy Tân, and I honestly can't help picking him because he's the biggest star from our area."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C150",
+              "ielts_question": "Describe a creative person (artist, musician) you admire",
+              "context": "Creative person you admire (Part 2 opening)",
+              "prompt": "Open a Part 2 answer about a creative artist or filmmaker you immediately thought of.",
+              "sample_response": "When I first saw this prompt, I immediately thought of Christopher Nolan, and I couldn't help picking him because his filmmaking completely changed how I watch movies."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "ielts_question": "Describe a famous person you would like to meet",
+              "context": "Famous person you would like to meet (Part 2 opening)",
+              "prompt": "Open a Part 2 talk about a celebrity or public figure you'd love to meet.",
+              "sample_response": "When I first saw this prompt, I immediately thought of an astrophysicist I follow online, and I couldn't help picking her because I'd love to ask how she got into science communication."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "part_ref": 2,
+          "target_frame": "not necessarily a household name, but [X] is certainly familiar to a lot of people",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0059",
+              "ielts_question": "What's your hometown famous for?",
+              "context": "What your hometown is famous for (Part 1)",
+              "prompt": "Describe a local craft or specialty from your hometown that isn't globally famous but is well recognized locally.",
+              "sample_response": "My village's handmade sedge baskets aren't necessarily a household name nationwide, but they're certainly familiar to a lot of people around central Vietnam."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C154",
+              "ielts_question": "Describe a singer/artist you want to watch perform live",
+              "context": "Singer/artist you want to watch live (Part 2)",
+              "prompt": "Describe an indie singer whose name isn't universally known, though many people know their songs.",
+              "sample_response": "She's not necessarily a household name, but her songs are certainly familiar to a lot of people who listen to indie playlists."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1599",
+              "ielts_question": "What kinds of people are popular?",
+              "context": "What kinds of people are popular (Part 3)",
+              "prompt": "Explain how niche creators can have recognizable work without being traditional mainstream celebrities.",
+              "sample_response": "Nowadays, some creators aren't necessarily household names, yet their videos or music are certainly familiar to a lot of people online."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "part_ref": 2,
+          "target_frame": "over the past few years ... consistently [verb]ed",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0583",
+              "ielts_question": "Is there any music concert that you want to go to?",
+              "context": "Music concert you want to go to (Part 1)",
+              "prompt": "Mention an artist whose live shows or tracks have been consistently great over the past few years.",
+              "sample_response": "I'd love to see his live concert because over the past few years he's consistently put out songs that sound even better with a full band."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0429",
+              "ielts_question": "What's the most popular social media in Vietnam? Why?",
+              "context": "Most popular social media in Vietnam (Part 1)",
+              "prompt": "Explain a platform that has consistently stayed at the top over the past few years.",
+              "sample_response": "Over the past few years, Facebook and TikTok have consistently dominated how people in Vietnam follow news and entertainment."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1587",
+              "ielts_question": "Can you explain why some people (actors) are popular (or famous) for many years while others are only popular (or famous) for a short time?",
+              "context": "Long-term vs short-term fame (Part 3)",
+              "prompt": "Contrast lasting artists with viral stars by talking about consistent quality over the past few years.",
+              "sample_response": "The performers who stay relevant are usually the ones who have consistently delivered strong work over the past few years rather than relying on one viral clip."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "part_ref": 3,
+          "target_frame": "as far as I know, [clause] in his/her early days",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C004",
+              "ielts_question": "Describe a person who achieved something difficult or is successful",
+              "context": "Person who achieved something difficult (Part 2)",
+              "prompt": "Note that a successful person had very little support at the start of their career.",
+              "sample_response": "As far as I know, she didn't have any major connections in her early days, so every opportunity she got came from her own persistence."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Person who runs a successful business (Part 2)",
+              "prompt": "Describe a local business owner who struggled when first starting out.",
+              "sample_response": "As far as I know, he ran everything out of a tiny rented room in his early days before the business finally took off."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0001",
+              "ielts_question": "Do people become famous because of their talent?",
+              "context": "Do people become famous because of talent (Part 3)",
+              "prompt": "Mention that many talented artists still struggle in their early days.",
+              "sample_response": "As far as I know, even genuinely gifted musicians rarely get noticed in their early days without a bit of timing and smart promotion."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "part_ref": 3,
+          "target_frame": "It wasn't until [past event] that [main clause]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0590",
+              "ielts_question": "Has the music that you listen to changed since you were young?",
+              "context": "How your music taste changed (Part 1)",
+              "prompt": "Say when you first started appreciating a certain genre of music.",
+              "sample_response": "It wasn't until I started college that I really began appreciating instrumental soundtracks and acoustic music."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C007",
+              "ielts_question": "Describe a person who inspired you to do something interesting",
+              "context": "Person who inspired you to do something interesting (Part 2)",
+              "prompt": "Highlight the turning point when someone's advice or work finally pushed you to try something new.",
+              "sample_response": "It wasn't until I watched her explain color theory in a simple, practical way that I actually started paying attention to lighting and composition."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C004",
+              "ielts_question": "Describe a person who achieved something difficult or is successful",
+              "context": "Person who achieved something difficult (Part 2)",
+              "prompt": "Emphasize that recognition only came after years of quiet work.",
+              "sample_response": "It wasn't until he had failed twice and rebuilt the whole project that investors finally reached out to him."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "part_ref": 3,
+          "target_frame": "work one's way up from nothing",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Person who runs a successful business (Part 2)",
+              "prompt": "Describe an entrepreneur who built a company from scratch.",
+              "sample_response": "What I respect most is that she worked her way up from nothing, starting with a small online shop and turning it into a respected brand."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C174",
+              "ielts_question": "Describe a successful sportsperson you admire",
+              "context": "Successful sportsperson you admire (Part 2)",
+              "prompt": "Describe an athlete who rose from a small local club to the national team.",
+              "sample_response": "He really worked his way up from nothing, training on worn-out local fields before earning a spot on the national roster."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0001",
+              "ielts_question": "Do people become famous because of their talent?",
+              "context": "Fame and talent (Part 3)",
+              "prompt": "Explain why audiences admire public figures who earned their success themselves.",
+              "sample_response": "People tend to respect celebrities far more when they can see that those artists worked their way up from nothing instead of buying their way in."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "part_ref": 4,
+          "target_frame": "What really stands out about [someone] is how grounded [he/she] is",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "ielts_question": "Describe a popular or famous person in your country/area",
+              "context": "Popular or famous person in your country (Part 2)",
+              "prompt": "Highlight humility as the main quality that sets a celebrity apart.",
+              "sample_response": "What really stands out about him, though, is how grounded he is even after becoming famous nationwide."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C226",
+              "ielts_question": "Describe someone who is older than you that you admire",
+              "context": "Older person you admire (Part 2)",
+              "prompt": "Describe a respected older mentor or relative who stays humble.",
+              "sample_response": "What really stands out about her is how grounded she is; she never talks down to younger people despite everything she's accomplished."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1599",
+              "ielts_question": "What kinds of people are popular?",
+              "context": "What kinds of people are popular (Part 3)",
+              "prompt": "Explain why down-to-earth public figures keep long-term public affection.",
+              "sample_response": "I think what really stands out about the most beloved public figures is how grounded they stay once the cameras are off."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "part_ref": 4,
+          "target_frame": "never been involved in any controversies or scandals, and [does] a lot of charity work",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1138",
+              "ielts_question": "Do you ever give money to charity?",
+              "context": "Giving money to charity (Part 1)",
+              "prompt": "Talk about preferring quiet, practical charity work over publicity.",
+              "sample_response": "I try to chip in when I can, and I really respect public figures who do a lot of charity work quietly without turning it into a publicity stunt."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C212",
+              "ielts_question": "Describe a person you know who often helps others",
+              "context": "Person who often helps others (Part 2)",
+              "prompt": "Describe someone who consistently supports their local community without seeking drama or attention.",
+              "sample_response": "She's never been involved in any controversies or drama, and she does a lot of charity work for families in our neighborhood."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1590",
+              "ielts_question": "Do you agree that famous people have more responsibilities than ordinary people?",
+              "context": "Do famous people have more responsibilities (Part 3)",
+              "prompt": "Connect celebrity responsibility to avoiding scandals and giving back.",
+              "sample_response": "Because young fans copy them, famous people do have extra responsibility to stay out of reckless scandals and use their platform for meaningful charity work."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "part_ref": 5,
+          "target_frame": "Seeing someone from such a humble background make it big is incredibly inspiring",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0056",
+              "ielts_question": "Is your hometown a good place for young people to pursue their careers?",
+              "context": "Is your hometown good for young people's careers (Part 1)",
+              "prompt": "Acknowledge limited local opportunities while mentioning how inspiring local success stories are.",
+              "sample_response": "There aren't many big companies in my hometown, so seeing someone from such a humble background make it big is incredibly inspiring for young people there."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C007",
+              "ielts_question": "Describe a person who inspired you to do something interesting",
+              "context": "Person who inspired you (Part 2 closing)",
+              "prompt": "Close a Part 2 answer by reflecting on why someone's rise motivated you.",
+              "sample_response": "Seeing someone from such a humble background make it big through pure discipline is incredibly inspiring to me."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1765",
+              "ielts_question": "What happens when young people lack good role models?",
+              "context": "When young people lack good role models (Part 3)",
+              "prompt": "Explain why relatable role models matter for young people from modest backgrounds.",
+              "sample_response": "When young people don't see anyone from a humble background make it big honestly, it's much harder for them to believe their own effort will pay off."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "part_ref": 5,
+          "target_frame": "hasn't lost sight of who [he/she] is ... be just as successful in pursuing my own dream",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q1091",
+              "ielts_question": "What are your career ambitions or goals?",
+              "context": "Career ambitions or goals (Part 1)",
+              "prompt": "Share your career goal while emphasizing staying true to your values.",
+              "sample_response": "Right now I'm focused on becoming a really strong English teacher, and I hope I can be successful in pursuing my own dream without losing sight of who I am."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0621",
+              "ielts_question": "Do you want to be a singer?",
+              "context": "Do you want to be a singer (Part 1)",
+              "prompt": "Decline wanting to be a singer while keeping your admiration for artists pursuing their dream.",
+              "sample_response": "I definitely don't want to be a singer myself, though I admire artists who are successful in pursuing their own dream without letting fame change them."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "ielts_question": "Describe a famous person you would like to meet",
+              "context": "Famous person you would like to meet (Part 2 closing)",
+              "prompt": "Close by explaining why you'd want to ask them how they stay grounded while chasing big goals.",
+              "sample_response": "I admire how he hasn't lost sight of who he is, and if I ever met him, I'd love to ask what helped him stay steady while pursuing his dream."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver the full 2-minute talk aloud using only the 5-part keyword outline first. Reveal the verbatim model answer last to check phrasing, flow, and transitions.",
+      "items": [
+        {
+          "id": "sp2_c02_full",
+          "question": "Describe a famous person in your local area",
+          "cue_points": [
+            "Who this person is",
+            "What he/she has done",
+            "Why he/she is popular",
+            "And explain how you feel about this person"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Introduction & Local Pride",
+              "goal": "Name Tăng Duy Tân right away and explain why he was the obvious choice from your area.",
+              "keywords": [
+                "first saw prompt",
+                "Tăng Duy Tân",
+                "singer-songwriter",
+                "local figure",
+                "couldn't help picking",
+                "biggest star / super proud"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Music & Chart Success",
+              "goal": "Qualify his name recognition and highlight his consistent chart-topping songs.",
+              "keywords": [
+                "not necessarily household name",
+                "music certainly familiar",
+                "living in Vietnam / past few years",
+                "consistently topped the charts"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Working His Way Up",
+              "goal": "Contrast his famous relative with his self-made early struggle and streak of hits.",
+              "keywords": [
+                "relative / career in music",
+                "as far as I know / early days",
+                "wasn't until / gained recognition",
+                "reached out / work together",
+                "worked his way up from nothing",
+                "one hit after another"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Personality & Humility",
+              "goal": "Prove how grounded he is with vivid examples and a clean public image.",
+              "keywords": [
+                "what really stands out / grounded",
+                "physically demanding work / construction",
+                "viral photo shirtless / scorching sun",
+                "not flashy either",
+                "no controversies or scandals",
+                "charity work in hometown"
+              ]
+            },
+            {
+              "part_number": 5,
+              "title": "Personal Reflection & Inspiration",
+              "goal": "Wrap up with genuine admiration and connect his story to your own dream.",
+              "keywords": [
+                "really look up to him",
+                "humble background / make it big",
+                "incredibly inspiring",
+                "hasn't lost sight of who he is",
+                "successful in pursuing my own dream"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 2",
+              "source_id": "C001",
+              "text": "Describe a popular or famous person in your country/area"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C002",
+              "text": "Describe a famous person you would like to meet"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C004",
+              "text": "Describe a person who achieved something difficult or is successful"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C007",
+              "text": "Describe a person who inspired you to do something interesting"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C150",
+              "text": "Describe a creative person (artist, musician) you admire"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C154",
+              "text": "Describe a singer/artist you want to watch perform live"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C212",
+              "text": "Describe a person you know who often helps others"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0053",
+              "text": "Do you know any famous people in your area?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0059",
+              "text": "What's your hometown famous for?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0001",
+              "text": "Do people become famous because of their talent?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1587",
+              "text": "Can you explain why some people (actors) are popular (or famous) for many years while others are only popular (or famous) for a short time?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1590",
+              "text": "Do you agree that famous people have more responsibilities than ordinary people?"
+            }
+          ],
+          "target_phrases": [
+            "couldn't help picking him",
+            "not necessarily a household name",
+            "consistently topped the charts",
+            "in his early days",
+            "It wasn't until he had gained some recognition that...",
+            "worked his way up from nothing",
+            "one hit after another",
+            "how grounded he is",
+            "physically demanding work",
+            "under the scorching sun",
+            "never been involved in any controversies or scandals",
+            "charity work",
+            "from such a humble background",
+            "make it big",
+            "hasn't lost sight of who he is",
+            "successful in pursuing my own dream"
+          ],
+          "model_answer": "When I first saw this prompt, I immediately thought of Tăng Duy Tân, a well-known singer-songwriter in Vietnam. I know this topic could just be about a local figure, but I couldn't help picking him, because he's literally the biggest star from our area, and we're super proud of him.\n\nHe's not necessarily a household name, but his music is certainly familiar to a lot of people. If you've been living in Vietnam over the past few years, I'm sure you've heard one of his songs, because they've consistently topped the charts.\n\nHe actually has a relative who has a successful career in music as well, but as far as I know, that person didn't help him in his early days. It wasn't until he had gained some recognition that this relative reached out, and that's when we started seeing the two of them work together. So he really worked his way up from nothing, releasing one hit after another.\n\nWhat really stands out about him, though, is how grounded he is. Even though he's a star now, people still see him doing physically demanding work, like construction, when he comes back home. In fact, there's even a viral photo of him shirtless, working under the scorching sun of central Vietnam. He doesn't seem flashy, either. He's never been involved in any controversies or scandals, and he does a lot of charity work in my hometown.\n\nHonestly, I really look up to him. Seeing someone from such a humble background, especially someone from my hometown, make it big is incredibly inspiring. I admire how he hasn't lost sight of who he is. And I hope that someday I can be just as successful in pursuing my own dream."
+        }
+      ]
+    }
+  ]
+}

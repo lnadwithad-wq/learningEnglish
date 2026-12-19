@@ -1,0 +1,1939 @@
+{
+  "card_id": "sp2_card35_health_article_online",
+  "card_number": 35,
+  "part": "Speaking Part 2",
+  "category": "Objects, Websites & Technology",
+  "prompt": "An article about health you read online",
+  "subject": "Sleep & Metabolism Article",
+  "cue_points": [
+    "Where you found the article and what it was about",
+    "Why it caught your attention at that time",
+    "What you learned from it and how you checked the claims",
+    "And explain how it changed the way you think about health"
+  ],
+  "source_question_bank_id": "C166",
+  "word_count": 268,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 26,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 53,
+    "pass2_total_blanks": 79,
+    "pass3_total_blanks": 191,
+    "reconstruction_items": 12,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 18
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Reading Habits and Skepticism Toward Blogs",
+      "summary": "Set up your usual preference for peer-reviewed papers and explain why you stay skeptical of casual online health posts.",
+      "sentence_ids": [
+        "s1",
+        "s2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m1_1",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "research papers",
+              "meaning": "formal academic studies presenting tested evidence"
+            },
+            {
+              "id": "m1_2",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "look up",
+              "meaning": "search for specific information in a source or online"
+            },
+            {
+              "id": "m1_3",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "take health pretty seriously",
+              "meaning": "care carefully about physical well-being"
+            },
+            {
+              "id": "m1_4",
+              "round": 2,
+              "type": "verb",
+              "phrase": "spin scientific findings",
+              "meaning": "present study results in an exaggerated or biased way"
+            },
+            {
+              "id": "m1_5",
+              "round": 2,
+              "type": "noun",
+              "phrase": "clickbait",
+              "meaning": "sensational content designed purely to get clicks"
+            },
+            {
+              "id": "m1_6",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "take with a grain of salt",
+              "meaning": "view a claim skeptically without accepting it fully"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s1_p1",
+              "sentence_id": "s1",
+              "prompt": "Normally, I prefer reading actual research papers ___ I look ___ health topics, ___ I take health pretty seriously and ___ always trust ___ casual blogs spin scientific findings.",
+              "cues": [],
+              "answers": [
+                "when",
+                "up",
+                "because",
+                "don't",
+                "how"
+              ],
+              "full_sentence": "Normally, I prefer reading actual research papers when I look up health topics, because I take health pretty seriously and don't always trust how casual blogs spin scientific findings."
+            },
+            {
+              "id": "s2_p1",
+              "sentence_id": "s2",
+              "prompt": "A lot ___ health articles online are basically clickbait, ___ I take them ___ a grain ___ salt.",
+              "cues": [],
+              "answers": [
+                "of",
+                "so",
+                "with",
+                "of"
+              ],
+              "full_sentence": "A lot of health articles online are basically clickbait, so I take them with a grain of salt."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s1_p2",
+              "sentence_id": "s1",
+              "prompt": "___, I prefer reading actual ___ papers when I ___ ___ health topics, because I take health pretty ___ and don't always trust how casual blogs ___ scientific ___.",
+              "cues": [
+                "adv: as a habit",
+                "noun: academic study",
+                "verb: search for",
+                "prep: particle for searching",
+                "adv: earnestly",
+                "verb: twist/distort",
+                "noun: study results (pl.)"
+              ],
+              "answers": [
+                "Normally",
+                "research",
+                "look",
+                "up",
+                "seriously",
+                "spin",
+                "findings"
+              ],
+              "full_sentence": "Normally, I prefer reading actual research papers when I look up health topics, because I take health pretty seriously and don't always trust how casual blogs spin scientific findings."
+            },
+            {
+              "id": "s2_p2",
+              "sentence_id": "s2",
+              "prompt": "A lot of health articles online are ___ ___, so I ___ them ___ a ___ of ___.",
+              "cues": [
+                "adv: essentially",
+                "noun: sensational link-bait",
+                "verb: idiom verb (view skeptically)",
+                "prep: accompanied by",
+                "noun: tiny speck",
+                "noun: mineral seasoning"
+              ],
+              "answers": [
+                "basically",
+                "clickbait",
+                "take",
+                "with",
+                "grain",
+                "salt"
+              ],
+              "full_sentence": "A lot of health articles online are basically clickbait, so I take them with a grain of salt."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s1_p3",
+              "sentence_id": "s1",
+              "prompt": "___, I ___ ___ actual ___ ___ when I ___ ___ ___ ___, ___ I ___ ___ pretty ___ and ___ always ___ ___ ___ blogs ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Normally",
+                "prefer",
+                "reading",
+                "research",
+                "papers",
+                "look",
+                "up",
+                "health",
+                "topics",
+                "because",
+                "take",
+                "health",
+                "seriously",
+                "don't",
+                "trust",
+                "how",
+                "casual",
+                "spin",
+                "scientific",
+                "findings"
+              ],
+              "full_sentence": "Normally, I prefer reading actual research papers when I look up health topics, because I take health pretty seriously and don't always trust how casual blogs spin scientific findings."
+            },
+            {
+              "id": "s2_p3",
+              "sentence_id": "s2",
+              "prompt": "A ___ of ___ ___ ___ are ___ ___, ___ I ___ ___ ___ a ___ of ___.",
+              "cues": [],
+              "answers": [
+                "lot",
+                "health",
+                "articles",
+                "online",
+                "basically",
+                "clickbait",
+                "so",
+                "take",
+                "them",
+                "with",
+                "grain",
+                "salt"
+              ],
+              "full_sentence": "A lot of health articles online are basically clickbait, so I take them with a grain of salt."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s1_rc",
+              "sentence_id": "s1",
+              "cues": [
+                "Normally, I prefer reading",
+                "actual research papers",
+                "look up health topics",
+                "take health pretty seriously",
+                "casual blogs spin scientific findings"
+              ],
+              "answer": "Normally, I prefer reading actual research papers when I look up health topics, because I take health pretty seriously and don't always trust how casual blogs spin scientific findings."
+            },
+            {
+              "id": "s2_rc",
+              "sentence_id": "s2",
+              "cues": [
+                "A lot of health articles",
+                "basically clickbait",
+                "take them with",
+                "a grain of salt"
+              ],
+              "answer": "A lot of health articles online are basically clickbait, so I take them with a grain of salt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "The Sleep Article and Its Main Takeaway",
+      "summary": "Introduce the specific Facebook post about sleep and state its core message about metabolism and weight.",
+      "sentence_ids": [
+        "s3",
+        "s4"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m2_1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "came across",
+              "meaning": "found or noticed something by chance"
+            },
+            {
+              "id": "m2_2",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "stuck with me",
+              "meaning": "remained memorable in my mind"
+            },
+            {
+              "id": "m2_3",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "the exact title escapes me",
+              "meaning": "I cannot recall the precise heading right now"
+            },
+            {
+              "id": "m2_4",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "main takeaway",
+              "meaning": "the key lesson or central point of something"
+            },
+            {
+              "id": "m2_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "messes with",
+              "meaning": "interferes with or disrupts a normal process"
+            },
+            {
+              "id": "m2_6",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "watching what you eat",
+              "meaning": "paying close attention to your diet"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s3_p1",
+              "sentence_id": "s3",
+              "prompt": "That said, I once came ___ an article ___ sleep ___ Facebook ___ genuinely stuck ___ me, even ___ the exact title escapes me now.",
+              "cues": [],
+              "answers": [
+                "across",
+                "about",
+                "on",
+                "that",
+                "with",
+                "though"
+              ],
+              "full_sentence": "That said, I once came across an article about sleep on Facebook that genuinely stuck with me, even though the exact title escapes me now."
+            },
+            {
+              "id": "s4_p1",
+              "sentence_id": "s4",
+              "prompt": "The main takeaway was pretty simple: not getting enough sleep messes ___ your metabolism and makes ___ way harder ___ manage your weight, even ___ you're watching ___ you eat.",
+              "cues": [],
+              "answers": [
+                "with",
+                "it",
+                "to",
+                "if",
+                "what"
+              ],
+              "full_sentence": "The main takeaway was pretty simple: not getting enough sleep messes with your metabolism and makes it way harder to manage your weight, even if you're watching what you eat."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s3_p2",
+              "sentence_id": "s3",
+              "prompt": "___ said, I once ___ ___ an article about sleep on Facebook that ___ ___ ___ me, even though the ___ title ___ me now.",
+              "cues": [
+                "det: referring to prior point",
+                "verb: encountered (past)",
+                "prep: by chance",
+                "adv: truly/sincerely",
+                "verb: stayed firmly (past)",
+                "prep: alongside/in mind of",
+                "adj: precise",
+                "verb: slips away from memory"
+              ],
+              "answers": [
+                "That",
+                "came",
+                "across",
+                "genuinely",
+                "stuck",
+                "with",
+                "exact",
+                "escapes"
+              ],
+              "full_sentence": "That said, I once came across an article about sleep on Facebook that genuinely stuck with me, even though the exact title escapes me now."
+            },
+            {
+              "id": "s4_p2",
+              "sentence_id": "s4",
+              "prompt": "The main ___ was pretty simple: not getting ___ sleep ___ with your ___ and makes it way harder to ___ your ___, even if you're ___ what you eat.",
+              "cues": [
+                "noun: key lesson",
+                "det: sufficient",
+                "verb: disrupts (3rd sg.)",
+                "noun: body's energy-burning system",
+                "verb: control/handle",
+                "noun: body mass",
+                "v-ing: monitoring closely"
+              ],
+              "answers": [
+                "takeaway",
+                "enough",
+                "messes",
+                "metabolism",
+                "manage",
+                "weight",
+                "watching"
+              ],
+              "full_sentence": "The main takeaway was pretty simple: not getting enough sleep messes with your metabolism and makes it way harder to manage your weight, even if you're watching what you eat."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s3_p3",
+              "sentence_id": "s3",
+              "prompt": "___ ___, I once ___ ___ an ___ ___ ___ on Facebook ___ ___ ___ ___ me, ___ ___ the ___ ___ ___ me ___.",
+              "cues": [],
+              "answers": [
+                "That",
+                "said",
+                "came",
+                "across",
+                "article",
+                "about",
+                "sleep",
+                "that",
+                "genuinely",
+                "stuck",
+                "with",
+                "even",
+                "though",
+                "exact",
+                "title",
+                "escapes",
+                "now"
+              ],
+              "full_sentence": "That said, I once came across an article about sleep on Facebook that genuinely stuck with me, even though the exact title escapes me now."
+            },
+            {
+              "id": "s4_p3",
+              "sentence_id": "s4",
+              "prompt": "The ___ ___ was ___ ___: not ___ ___ ___ ___ ___ your ___ and ___ ___ ___ ___ to ___ your ___, ___ ___ you're ___ ___ you ___.",
+              "cues": [],
+              "answers": [
+                "main",
+                "takeaway",
+                "pretty",
+                "simple",
+                "getting",
+                "enough",
+                "sleep",
+                "messes",
+                "with",
+                "metabolism",
+                "makes",
+                "it",
+                "way",
+                "harder",
+                "manage",
+                "weight",
+                "even",
+                "if",
+                "watching",
+                "what",
+                "eat"
+              ],
+              "full_sentence": "The main takeaway was pretty simple: not getting enough sleep messes with your metabolism and makes it way harder to manage your weight, even if you're watching what you eat."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s3_rc",
+              "sentence_id": "s3",
+              "cues": [
+                "That said, I once",
+                "came across an article",
+                "about sleep on Facebook",
+                "genuinely stuck with me",
+                "exact title escapes me now"
+              ],
+              "answer": "That said, I once came across an article about sleep on Facebook that genuinely stuck with me, even though the exact title escapes me now."
+            },
+            {
+              "id": "s4_rc",
+              "sentence_id": "s4",
+              "cues": [
+                "The main takeaway",
+                "not getting enough sleep",
+                "messes with your metabolism",
+                "way harder to manage your weight",
+                "even if you're watching what you eat"
+              ],
+              "answer": "The main takeaway was pretty simple: not getting enough sleep messes with your metabolism and makes it way harder to manage your weight, even if you're watching what you eat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Personal Context and Researching Further",
+      "summary": "Connect the article to your teenage fitness efforts and describe how you later verified the science in real studies.",
+      "sentence_ids": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m3_1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "strict diets and workout routines",
+              "meaning": "tightly controlled eating plans and regular exercise schedules"
+            },
+            {
+              "id": "m3_2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "hyper-focused on",
+              "meaning": "obsessively concentrating on only one detail"
+            },
+            {
+              "id": "m3_3",
+              "round": 1,
+              "type": "verb phrase",
+              "phrase": "hadn't even occurred to me",
+              "meaning": "had never crossed my mind at all"
+            },
+            {
+              "id": "m3_4",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "the missing piece",
+              "meaning": "the overlooked factor needed to solve a puzzle"
+            },
+            {
+              "id": "m3_5",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "dug into",
+              "meaning": "investigated deeply by reading or checking details"
+            },
+            {
+              "id": "m3_6",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "backing up",
+              "meaning": "supporting or confirming a claim with proof"
+            },
+            {
+              "id": "m3_7",
+              "round": 2,
+              "type": "phrasal verb",
+              "phrase": "throws off",
+              "meaning": "knocks out of balance or disrupts"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s5_p1",
+              "sentence_id": "s5",
+              "prompt": "Back ___ I read it, I was a teenager trying ___ lose weight ___ strict diets and workout routines, ___ I wasn't seeing the results I expected.",
+              "cues": [],
+              "answers": [
+                "when",
+                "to",
+                "through",
+                "yet"
+              ],
+              "full_sentence": "Back when I read it, I was a teenager trying to lose weight through strict diets and workout routines, yet I wasn't seeing the results I expected."
+            },
+            {
+              "id": "s6_p1",
+              "sentence_id": "s6",
+              "prompt": "___ been hyper-focused ___ calories and exercise, ___ it hadn't even occurred ___ me ___ sleep could be the missing piece.",
+              "cues": [],
+              "answers": [
+                "I'd",
+                "on",
+                "so",
+                "to",
+                "that"
+              ],
+              "full_sentence": "I'd been hyper-focused on calories and exercise, so it hadn't even occurred to me that sleep could be the missing piece."
+            },
+            {
+              "id": "s7_p1",
+              "sentence_id": "s7",
+              "prompt": "Later ___, I dug ___ actual studies and saw plenty ___ research backing ___ ___ sleep deprivation throws ___ your hormones and metabolic rate.",
+              "cues": [],
+              "answers": [
+                "on",
+                "into",
+                "of",
+                "up",
+                "how",
+                "off"
+              ],
+              "full_sentence": "Later on, I dug into actual studies and saw plenty of research backing up how sleep deprivation throws off your hormones and metabolic rate."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s5_p2",
+              "sentence_id": "s5",
+              "prompt": "Back when I read it, I was a ___ trying to ___ weight ___ ___ diets and ___ ___, yet I wasn't seeing the ___ I expected.",
+              "cues": [
+                "noun: adolescent",
+                "verb: drop/shed",
+                "prep: by means of",
+                "adj: rigid/disciplined",
+                "noun: gym/exercise session",
+                "noun: repeated schedules (pl.)",
+                "noun: outcomes (pl.)"
+              ],
+              "answers": [
+                "teenager",
+                "lose",
+                "through",
+                "strict",
+                "workout",
+                "routines",
+                "results"
+              ],
+              "full_sentence": "Back when I read it, I was a teenager trying to lose weight through strict diets and workout routines, yet I wasn't seeing the results I expected."
+            },
+            {
+              "id": "s6_p2",
+              "sentence_id": "s6",
+              "prompt": "I'd been ___-___ on ___ and exercise, so it ___ even ___ to me that sleep could be the ___ ___.",
+              "cues": [
+                "prefix: overly/excessively",
+                "adj: locked in/concentrated",
+                "noun: energy units in food (pl.)",
+                "aux: neg. past perfect",
+                "verb: come to mind (past part.)",
+                "adj: absent/overlooked",
+                "noun: puzzle component"
+              ],
+              "answers": [
+                "hyper",
+                "focused",
+                "calories",
+                "hadn't",
+                "occurred",
+                "missing",
+                "piece"
+              ],
+              "full_sentence": "I'd been hyper-focused on calories and exercise, so it hadn't even occurred to me that sleep could be the missing piece."
+            },
+            {
+              "id": "s7_p2",
+              "sentence_id": "s7",
+              "prompt": "Later on, I ___ ___ actual ___ and saw ___ of research ___ ___ how sleep ___ ___ off your ___ and ___ rate.",
+              "cues": [
+                "verb: investigated (past)",
+                "prep: deeply inside",
+                "noun: formal investigations (pl.)",
+                "quantifier: a lot/abundance",
+                "v-ing: confirming/supporting",
+                "prep: particle for confirming",
+                "noun: chronic lack",
+                "verb: knocks out of balance",
+                "noun: chemical messengers (pl.)",
+                "adj: relating to energy burn"
+              ],
+              "answers": [
+                "dug",
+                "into",
+                "studies",
+                "plenty",
+                "backing",
+                "up",
+                "deprivation",
+                "throws",
+                "hormones",
+                "metabolic"
+              ],
+              "full_sentence": "Later on, I dug into actual studies and saw plenty of research backing up how sleep deprivation throws off your hormones and metabolic rate."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s5_p3",
+              "sentence_id": "s5",
+              "prompt": "___ ___ I ___ it, I was a ___ ___ to ___ ___ ___ ___ ___ and ___ ___, ___ I ___ ___ the ___ I ___.",
+              "cues": [],
+              "answers": [
+                "Back",
+                "when",
+                "read",
+                "teenager",
+                "trying",
+                "lose",
+                "weight",
+                "through",
+                "strict",
+                "diets",
+                "workout",
+                "routines",
+                "yet",
+                "wasn't",
+                "seeing",
+                "results",
+                "expected"
+              ],
+              "full_sentence": "Back when I read it, I was a teenager trying to lose weight through strict diets and workout routines, yet I wasn't seeing the results I expected."
+            },
+            {
+              "id": "s6_p3",
+              "sentence_id": "s6",
+              "prompt": "___ ___ ___-___ ___ ___ and ___, ___ it ___ ___ ___ ___ me ___ ___ ___ be the ___ ___.",
+              "cues": [],
+              "answers": [
+                "I'd",
+                "been",
+                "hyper",
+                "focused",
+                "on",
+                "calories",
+                "exercise",
+                "so",
+                "hadn't",
+                "even",
+                "occurred",
+                "to",
+                "that",
+                "sleep",
+                "could",
+                "missing",
+                "piece"
+              ],
+              "full_sentence": "I'd been hyper-focused on calories and exercise, so it hadn't even occurred to me that sleep could be the missing piece."
+            },
+            {
+              "id": "s7_p3",
+              "sentence_id": "s7",
+              "prompt": "___ ___, I ___ ___ ___ ___ and ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ your ___ and ___ ___.",
+              "cues": [],
+              "answers": [
+                "Later",
+                "on",
+                "dug",
+                "into",
+                "actual",
+                "studies",
+                "saw",
+                "plenty",
+                "of",
+                "research",
+                "backing",
+                "up",
+                "how",
+                "sleep",
+                "deprivation",
+                "throws",
+                "off",
+                "hormones",
+                "metabolic",
+                "rate"
+              ],
+              "full_sentence": "Later on, I dug into actual studies and saw plenty of research backing up how sleep deprivation throws off your hormones and metabolic rate."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s5_rc",
+              "sentence_id": "s5",
+              "cues": [
+                "Back when I read it",
+                "a teenager trying to lose weight",
+                "strict diets and workout routines",
+                "wasn't seeing the results I expected"
+              ],
+              "answer": "Back when I read it, I was a teenager trying to lose weight through strict diets and workout routines, yet I wasn't seeing the results I expected."
+            },
+            {
+              "id": "s6_rc",
+              "sentence_id": "s6",
+              "cues": [
+                "hyper-focused on calories and exercise",
+                "hadn't even occurred to me",
+                "sleep could be",
+                "the missing piece"
+              ],
+              "answer": "I'd been hyper-focused on calories and exercise, so it hadn't even occurred to me that sleep could be the missing piece."
+            },
+            {
+              "id": "s7_rc",
+              "sentence_id": "s7",
+              "cues": [
+                "Later on, I dug into",
+                "actual studies",
+                "plenty of research backing up",
+                "sleep deprivation throws off",
+                "hormones and metabolic rate"
+              ],
+              "answer": "Later on, I dug into actual studies and saw plenty of research backing up how sleep deprivation throws off your hormones and metabolic rate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "How I Found It and Lasting Impact",
+      "summary": "Wrap up with the accidental discovery, your realistic habit changes, and the broader lesson about viewing health holistically.",
+      "sentence_ids": [
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each phrase from this part of the answer with its clearest meaning.",
+          "items": [
+            {
+              "id": "m4_1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "popped up",
+              "meaning": "appeared suddenly on a screen or feed"
+            },
+            {
+              "id": "m4_2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "caught my eye",
+              "meaning": "grabbed my attention immediately"
+            },
+            {
+              "id": "m4_3",
+              "round": 1,
+              "type": "phrase",
+              "phrase": "out of curiosity",
+              "meaning": "simply because I wanted to know more"
+            },
+            {
+              "id": "m4_4",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "overhaul my habits overnight",
+              "meaning": "completely revamp my daily routines instantly"
+            },
+            {
+              "id": "m4_5",
+              "round": 2,
+              "type": "verb phrase",
+              "phrase": "pay for it the next day",
+              "meaning": "suffer the tired consequences the following morning"
+            },
+            {
+              "id": "m4_6",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "look at the bigger picture",
+              "meaning": "consider the whole situation instead of one narrow detail"
+            },
+            {
+              "id": "m4_7",
+              "round": 2,
+              "type": "prepositional phrase",
+              "phrase": "in isolation",
+              "meaning": "completely separately from everything else"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, auxiliaries, pronouns, and linkers).",
+          "items": [
+            {
+              "id": "s8_p1",
+              "sentence_id": "s8",
+              "prompt": "___ funny is I wasn't even searching ___ it.",
+              "cues": [],
+              "answers": [
+                "What's",
+                "for"
+              ],
+              "full_sentence": "What's funny is I wasn't even searching for it."
+            },
+            {
+              "id": "s9_p1",
+              "sentence_id": "s9",
+              "prompt": "It just popped ___ ___ I was scrolling, the headline caught my eye, and I clicked ___ ___ curiosity.",
+              "cues": [],
+              "answers": [
+                "up",
+                "while",
+                "out",
+                "of"
+              ],
+              "full_sentence": "It just popped up while I was scrolling, the headline caught my eye, and I clicked out of curiosity."
+            },
+            {
+              "id": "s10_p1",
+              "sentence_id": "s10",
+              "prompt": "I didn't overhaul my habits overnight, ___ course, ___ it definitely made ___ take sleep way more seriously.",
+              "cues": [],
+              "answers": [
+                "of",
+                "but",
+                "me"
+              ],
+              "full_sentence": "I didn't overhaul my habits overnight, of course, but it definitely made me take sleep way more seriously."
+            },
+            {
+              "id": "s11_p1",
+              "sentence_id": "s11",
+              "prompt": "Even now, I still have stretches ___ I stay ___ way too late finishing assignments, and I always pay ___ it the next day.",
+              "cues": [],
+              "answers": [
+                "where",
+                "up",
+                "for"
+              ],
+              "full_sentence": "Even now, I still have stretches where I stay up way too late finishing assignments, and I always pay for it the next day."
+            },
+            {
+              "id": "s12_p1",
+              "sentence_id": "s12",
+              "prompt": "That article really shifted ___ I think ___ health, reminding me ___ look ___ the bigger picture instead ___ just one habit ___ isolation.",
+              "cues": [],
+              "answers": [
+                "how",
+                "about",
+                "to",
+                "at",
+                "of",
+                "in"
+              ],
+              "full_sentence": "That article really shifted how I think about health, reminding me to look at the bigger picture instead of just one habit in isolation."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the short hints to recall both grammar items and key collocations from this part.",
+          "items": [
+            {
+              "id": "s8_p2",
+              "sentence_id": "s8",
+              "prompt": "What's ___ is I wasn't ___ ___ for it.",
+              "cues": [
+                "adj: ironic/amusing",
+                "adv: at all (emphasis)",
+                "v-ing: actively hunting"
+              ],
+              "answers": [
+                "funny",
+                "even",
+                "searching"
+              ],
+              "full_sentence": "What's funny is I wasn't even searching for it."
+            },
+            {
+              "id": "s9_p2",
+              "sentence_id": "s9",
+              "prompt": "It just ___ ___ while I was ___, the ___ ___ my eye, and I ___ out of ___.",
+              "cues": [
+                "verb: appeared suddenly (past)",
+                "prep: onto view",
+                "v-ing: swiping through a feed",
+                "noun: bold article title",
+                "verb: grabbed (past)",
+                "verb: tapped with mouse (past)",
+                "noun: wanting to know"
+              ],
+              "answers": [
+                "popped",
+                "up",
+                "scrolling",
+                "headline",
+                "caught",
+                "clicked",
+                "curiosity"
+              ],
+              "full_sentence": "It just popped up while I was scrolling, the headline caught my eye, and I clicked out of curiosity."
+            },
+            {
+              "id": "s10_p2",
+              "sentence_id": "s10",
+              "prompt": "I didn't ___ my ___ ___, of course, but it ___ made me take sleep way more ___.",
+              "cues": [
+                "verb: completely revamp",
+                "noun: daily routines (pl.)",
+                "adv: in a single night",
+                "adv: certainly",
+                "adv: earnestly"
+              ],
+              "answers": [
+                "overhaul",
+                "habits",
+                "overnight",
+                "definitely",
+                "seriously"
+              ],
+              "full_sentence": "I didn't overhaul my habits overnight, of course, but it definitely made me take sleep way more seriously."
+            },
+            {
+              "id": "s11_p2",
+              "sentence_id": "s11",
+              "prompt": "Even now, I still have ___ where I ___ ___ way too late finishing ___, and I always ___ for it the next day.",
+              "cues": [
+                "noun: periods of time (pl.)",
+                "verb: remain awake",
+                "prep: out of bed",
+                "noun: school tasks (pl.)",
+                "verb: suffer the cost"
+              ],
+              "answers": [
+                "stretches",
+                "stay",
+                "up",
+                "assignments",
+                "pay"
+              ],
+              "full_sentence": "Even now, I still have stretches where I stay up way too late finishing assignments, and I always pay for it the next day."
+            },
+            {
+              "id": "s12_p2",
+              "sentence_id": "s12",
+              "prompt": "That article really ___ how I think about health, ___ me to ___ at the ___ ___ ___ of just one habit in ___.",
+              "cues": [
+                "verb: changed direction (past)",
+                "v-ing: prompting me to recall",
+                "verb: direct eyes/attention",
+                "adj: broader (comp.)",
+                "noun: overall view",
+                "adv: rather than (with 'of')",
+                "noun: being cut off alone"
+              ],
+              "answers": [
+                "shifted",
+                "reminding",
+                "look",
+                "bigger",
+                "picture",
+                "instead",
+                "isolation"
+              ],
+              "full_sentence": "That article really shifted how I think about health, reminding me to look at the bigger picture instead of just one habit in isolation."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Rebuild each sentence without hints by filling in both grammar and key vocabulary blanks.",
+          "items": [
+            {
+              "id": "s8_p3",
+              "sentence_id": "s8",
+              "prompt": "___ ___ is I ___ ___ ___ ___ it.",
+              "cues": [],
+              "answers": [
+                "What's",
+                "funny",
+                "wasn't",
+                "even",
+                "searching",
+                "for"
+              ],
+              "full_sentence": "What's funny is I wasn't even searching for it."
+            },
+            {
+              "id": "s9_p3",
+              "sentence_id": "s9",
+              "prompt": "It ___ ___ ___ ___ I ___ ___, the ___ ___ my ___, and I ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "just",
+                "popped",
+                "up",
+                "while",
+                "was",
+                "scrolling",
+                "headline",
+                "caught",
+                "eye",
+                "clicked",
+                "out",
+                "of",
+                "curiosity"
+              ],
+              "full_sentence": "It just popped up while I was scrolling, the headline caught my eye, and I clicked out of curiosity."
+            },
+            {
+              "id": "s10_p3",
+              "sentence_id": "s10",
+              "prompt": "I ___ ___ my ___ ___, of ___, ___ it ___ ___ me ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "didn't",
+                "overhaul",
+                "habits",
+                "overnight",
+                "course",
+                "but",
+                "definitely",
+                "made",
+                "take",
+                "sleep",
+                "way",
+                "more",
+                "seriously"
+              ],
+              "full_sentence": "I didn't overhaul my habits overnight, of course, but it definitely made me take sleep way more seriously."
+            },
+            {
+              "id": "s11_p3",
+              "sentence_id": "s11",
+              "prompt": "___ ___, I ___ ___ ___ ___ I ___ ___ ___ ___ ___ ___ ___, and I ___ ___ ___ it the ___ ___.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "now",
+                "still",
+                "have",
+                "stretches",
+                "where",
+                "stay",
+                "up",
+                "way",
+                "too",
+                "late",
+                "finishing",
+                "assignments",
+                "always",
+                "pay",
+                "for",
+                "next",
+                "day"
+              ],
+              "full_sentence": "Even now, I still have stretches where I stay up way too late finishing assignments, and I always pay for it the next day."
+            },
+            {
+              "id": "s12_p3",
+              "sentence_id": "s12",
+              "prompt": "That ___ ___ ___ ___ I ___ ___ ___, ___ me to ___ at the ___ ___ ___ ___ ___ ___ ___ in ___.",
+              "cues": [],
+              "answers": [
+                "article",
+                "really",
+                "shifted",
+                "how",
+                "think",
+                "about",
+                "health",
+                "reminding",
+                "look",
+                "bigger",
+                "picture",
+                "instead",
+                "of",
+                "just",
+                "one",
+                "habit",
+                "isolation"
+              ],
+              "full_sentence": "That article really shifted how I think about health, reminding me to look at the bigger picture instead of just one habit in isolation."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the cue chunks in order to say or write the full natural sentence from memory.",
+          "items": [
+            {
+              "id": "s8_rc",
+              "sentence_id": "s8",
+              "cues": [
+                "What's funny is",
+                "wasn't even searching for it"
+              ],
+              "answer": "What's funny is I wasn't even searching for it."
+            },
+            {
+              "id": "s9_rc",
+              "sentence_id": "s9",
+              "cues": [
+                "popped up while I was scrolling",
+                "the headline caught my eye",
+                "clicked out of curiosity"
+              ],
+              "answer": "It just popped up while I was scrolling, the headline caught my eye, and I clicked out of curiosity."
+            },
+            {
+              "id": "s10_rc",
+              "sentence_id": "s10",
+              "cues": [
+                "didn't overhaul my habits overnight",
+                "of course",
+                "definitely made me",
+                "take sleep way more seriously"
+              ],
+              "answer": "I didn't overhaul my habits overnight, of course, but it definitely made me take sleep way more seriously."
+            },
+            {
+              "id": "s11_rc",
+              "sentence_id": "s11",
+              "cues": [
+                "Even now, I still have stretches",
+                "stay up way too late",
+                "finishing assignments",
+                "always pay for it the next day"
+              ],
+              "answer": "Even now, I still have stretches where I stay up way too late finishing assignments, and I always pay for it the next day."
+            },
+            {
+              "id": "s12_rc",
+              "sentence_id": "s12",
+              "cues": [
+                "really shifted how I think about health",
+                "reminding me to look at",
+                "the bigger picture",
+                "just one habit in isolation"
+              ],
+              "answer": "That article really shifted how I think about health, reminding me to look at the bigger picture instead of just one habit in isolation."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "ec_1",
+          "part_ref": "Part 1",
+          "flawed": "Normally, I prefer to reading actual research papers when I look up health topics.",
+          "corrected": "Normally, I prefer reading actual research papers when I look up health topics.",
+          "focus": "gerund after 'prefer' without 'to' ('prefer reading')"
+        },
+        {
+          "id": "ec_2",
+          "part_ref": "Part 1",
+          "flawed": "A lot of health articles online are basically clickbait, so I take them with a grain of salts.",
+          "corrected": "A lot of health articles online are basically clickbait, so I take them with a grain of salt.",
+          "focus": "fixed uncountable idiom noun ('a grain of salt')"
+        },
+        {
+          "id": "ec_3",
+          "part_ref": "Part 2",
+          "flawed": "I once came across an article about sleep on Facebook that genuinely stick with me.",
+          "corrected": "I once came across an article about sleep on Facebook that genuinely stuck with me.",
+          "focus": "past tense verb agreement ('stuck with me')"
+        },
+        {
+          "id": "ec_4",
+          "part_ref": "Part 2",
+          "flawed": "Even though the exact title escape me now, I still remember the main point.",
+          "corrected": "Even though the exact title escapes me now, I still remember the main point.",
+          "focus": "third-person singular present tense ('escapes')"
+        },
+        {
+          "id": "ec_5",
+          "part_ref": "Part 2",
+          "flawed": "Not getting enough sleep mess with your metabolism and makes it harder to manage weight.",
+          "corrected": "Not getting enough sleep messes with your metabolism and makes it harder to manage weight.",
+          "focus": "gerund subject takes singular verb ('messes')"
+        },
+        {
+          "id": "ec_6",
+          "part_ref": "Part 3",
+          "flawed": "I was a teenager trying to lose weight through strict diets, yet I wasn't seeing the results I expect.",
+          "corrected": "I was a teenager trying to lose weight through strict diets, yet I wasn't seeing the results I expected.",
+          "focus": "past narrative tense consistency ('expected')"
+        },
+        {
+          "id": "ec_7",
+          "part_ref": "Part 3",
+          "flawed": "I'd been hyper-focused in calories and exercise, so I overlooked my sleep.",
+          "corrected": "I'd been hyper-focused on calories and exercise, so I overlooked my sleep.",
+          "focus": "dependent preposition after adjective ('focused on')"
+        },
+        {
+          "id": "ec_8",
+          "part_ref": "Part 3",
+          "flawed": "It hadn't even occur to me that sleep could be the missing piece.",
+          "corrected": "It hadn't even occurred to me that sleep could be the missing piece.",
+          "focus": "past participle after 'hadn't' ('occurred')"
+        },
+        {
+          "id": "ec_9",
+          "part_ref": "Part 3",
+          "flawed": "Later on, I dug into actual studies and saw plenty of research backing up how sleep deprivation throw off your hormones.",
+          "corrected": "Later on, I dug into actual studies and saw plenty of research backing up how sleep deprivation throws off your hormones.",
+          "focus": "singular subject-verb agreement ('deprivation throws off')"
+        },
+        {
+          "id": "ec_10",
+          "part_ref": "Part 4",
+          "flawed": "It just popped up while I was scrolling, the headline caught my eyes, and I clicked out of curiosity.",
+          "corrected": "It just popped up while I was scrolling, the headline caught my eye, and I clicked out of curiosity.",
+          "focus": "fixed singular idiom ('caught my eye')"
+        },
+        {
+          "id": "ec_11",
+          "part_ref": "Part 4",
+          "flawed": "I didn't overhauled my habits overnight, but it made me take sleep more seriously.",
+          "corrected": "I didn't overhaul my habits overnight, but it made me take sleep more seriously.",
+          "focus": "bare infinitive after 'didn't' ('didn't overhaul')"
+        },
+        {
+          "id": "ec_12",
+          "part_ref": "Part 4",
+          "flawed": "That article really shifted how I think about health, reminding me to look at the bigger picture instead of one habit in isolating.",
+          "corrected": "That article really shifted how I think about health, reminding me to look at the bigger picture instead of one habit in isolation.",
+          "focus": "noun form in fixed prepositional phrase ('in isolation')"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each reusable sentence frame to answer related IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "Normally, I prefer [source A] when I look up [topic], because I don't always trust how [source B] spin [info].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0157",
+              "ielts_question": "How do you learn about science in daily life?",
+              "context": "Learning science daily",
+              "prompt": "Explain which source you trust for science news.",
+              "sample_response": "Normally, I prefer reading actual research summaries when I look up science topics, because I don't always trust how social media accounts spin early findings."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C127",
+              "ielts_question": "Describe a website you often visit",
+              "context": "Favorite website",
+              "prompt": "Explain why you stick to reliable websites.",
+              "sample_response": "Normally, I prefer peer-reviewed databases when I look up health topics, because I don't always trust how casual blogs spin complex studies."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0080",
+              "ielts_question": "How do you get to know about scientific news?",
+              "context": "Getting scientific news",
+              "prompt": "Describe how you verify scientific news.",
+              "sample_response": "Normally, I prefer checking original university releases when I look up scientific news, because I don't always trust how lifestyle outlets spin the data."
+            }
+          ]
+        },
+        {
+          "id": "ct_2",
+          "part_ref": "Part 1",
+          "target_frame": "A lot of [content] online is/are basically clickbait, so I take it/them with a grain of salt.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0425",
+              "ielts_question": "Do you think people in your country find social media useful?",
+              "context": "Usefulness of social media",
+              "prompt": "Add a note of caution about social media posts.",
+              "sample_response": "Social media is useful for quick updates, sure, but a lot of advice posts online are basically clickbait, so I take them with a grain of salt."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C124",
+              "ielts_question": "Describe an interesting or educational online video/social media post",
+              "context": "Online video or post",
+              "prompt": "Contrast your chosen post with typical online junk.",
+              "sample_response": "A lot of educational clips online are basically clickbait, so I usually take them with a grain of salt until I check the sources."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0723",
+              "ielts_question": "Why do some people not trust information on the internet?",
+              "context": "Distrusting online info",
+              "prompt": "Explain why people are skeptical of the internet.",
+              "sample_response": "A lot of viral articles online are basically clickbait, so readers have learned to take them with a grain of salt."
+            }
+          ]
+        },
+        {
+          "id": "ct_3",
+          "part_ref": "Part 2",
+          "target_frame": "I once came across [item] that genuinely stuck with me, even though the exact [detail] escapes me now.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0464",
+              "ielts_question": "What kinds of websites do you use most often? (Why/Why not?)",
+              "context": "Websites used often",
+              "prompt": "Mention a memorable article from a site you browse.",
+              "sample_response": "I once came across a long-form piece on Medium that genuinely stuck with me, even though the exact author's name escapes me now."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C166",
+              "ielts_question": "Describe an article on health you read online or in a magazine",
+              "context": "Health article",
+              "prompt": "Open your answer about a memorable health article.",
+              "sample_response": "I once came across an article about nutrition and sleep that genuinely stuck with me, even though the exact headline escapes me now."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0092",
+              "ielts_question": "What channels do you use to learn about scientific research news?",
+              "context": "Scientific research news",
+              "prompt": "Give an example of encountering useful research.",
+              "sample_response": "Most people have come across a science post that genuinely stuck with them, even if the exact journal name escapes them later."
+            }
+          ]
+        },
+        {
+          "id": "ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "The main takeaway was pretty simple: [habit] messes with your [system] and makes it way harder to [goal].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0305",
+              "ielts_question": "What does it feel like the next morning if you stay up late?",
+              "context": "Staying up late",
+              "prompt": "Explain the next-day effect of losing sleep.",
+              "sample_response": "The main takeaway from my own week is pretty simple: staying up past two messes with my focus and makes it way harder to finish morning work."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C195",
+              "ielts_question": "Describe something you do to keep fit and healthy",
+              "context": "Keeping fit and healthy",
+              "prompt": "Summarize the core lesson behind your health routine.",
+              "sample_response": "The main takeaway was pretty simple: skipping recovery messes with your energy and makes it way harder to stay consistent with workouts."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0101",
+              "ielts_question": "Do schools have the responsibility to provide health education?",
+              "context": "Health education in schools",
+              "prompt": "State what basic health class should teach.",
+              "sample_response": "The main takeaway for students should be pretty simple: poor sleep messes with your mood and makes it way harder to retain what you study."
+            }
+          ]
+        },
+        {
+          "id": "ct_5",
+          "part_ref": "Part 3",
+          "target_frame": "I'd been hyper-focused on [factor A], so it hadn't even occurred to me that [factor B] could be the missing piece.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0298",
+              "ielts_question": "Do you often stay up late at night? (Why/Why not?)",
+              "context": "Staying up late at night",
+              "prompt": "Reflect on why you ignored sleep before.",
+              "sample_response": "I'd been hyper-focused on finishing tasks on time, so it hadn't even occurred to me that cutting sleep was the missing piece behind my sluggish afternoons."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C012",
+              "ielts_question": "Describe a friend who has a good habit",
+              "context": "Friend with a good habit",
+              "prompt": "Describe what you noticed from a friend's routine.",
+              "sample_response": "I'd been hyper-focused on heavy cardio, so it hadn't even occurred to me that simple daily walks could be the missing piece."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0226",
+              "ielts_question": "Do young people and older people have different sleeping habits?",
+              "context": "Sleeping habits by age",
+              "prompt": "Compare how priorities shift with age.",
+              "sample_response": "A lot of young adults are hyper-focused on productivity, so it doesn't even occur to them that steady sleep might be the missing piece."
+            }
+          ]
+        },
+        {
+          "id": "ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "Later on, I dug into actual studies and saw plenty of research backing up how [cause] throws off [effect].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0159",
+              "ielts_question": "How does knowing about science help you in your everyday life?",
+              "context": "Science in everyday life",
+              "prompt": "Show how you apply science practically.",
+              "sample_response": "Later on, I dug into actual studies and saw plenty of research backing up how late-night screen glare throws off your body clock."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C166",
+              "ielts_question": "Describe an article on health you read online or in a magazine",
+              "context": "Health article",
+              "prompt": "Explain how you verified what you read online.",
+              "sample_response": "Later on, I dug into actual studies and saw plenty of research backing up how chronic stress throws off your appetite and recovery."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0698",
+              "ielts_question": "Do people trust the information online?",
+              "context": "Trusting online information",
+              "prompt": "Explain how informed readers handle bold claims.",
+              "sample_response": "Careful readers dig into actual studies to see if there's plenty of research backing up how a trend claims to fix or throw off your body."
+            }
+          ]
+        },
+        {
+          "id": "ct_7",
+          "part_ref": "Part 4",
+          "target_frame": "It just popped up while I was scrolling, the headline caught my eye, and I clicked out of curiosity.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0421",
+              "ielts_question": "Do you like to use social media?",
+              "context": "Using social media",
+              "prompt": "Describe how you normally discover content.",
+              "sample_response": "Half the useful things I read just pop up while I'm scrolling, catch my eye, and get clicked out of pure curiosity."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C124",
+              "ielts_question": "Describe an interesting or educational online video/social media post",
+              "context": "Online video or post",
+              "prompt": "Describe how you stumbled onto that video or post.",
+              "sample_response": "I wasn't even looking for it; it just popped up while I was scrolling, the thumbnail caught my eye, and I clicked out of curiosity."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0703",
+              "ielts_question": "How healthy is it for young people to spend a lot of time online?",
+              "context": "Time online for youth",
+              "prompt": "Mention how algorithms draw young users in.",
+              "sample_response": "A video just pops up while they're scrolling, the headline catches their eye, and an hour vanishes out of curiosity."
+            }
+          ]
+        },
+        {
+          "id": "ct_8",
+          "part_ref": "Part 4",
+          "target_frame": "I didn't overhaul my habits overnight, of course, but it definitely made me take [topic] way more seriously.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0296",
+              "ielts_question": "Do you go to sleep early or stay up late?",
+              "context": "Early sleeper or night owl",
+              "prompt": "Explain your gradual shift in sleep habits.",
+              "sample_response": "I didn't overhaul my habits overnight, of course, but that rough exam week definitely made me take getting to bed earlier way more seriously."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C195",
+              "ielts_question": "Describe something you do to keep fit and healthy",
+              "context": "Keeping fit and healthy",
+              "prompt": "Keep your health improvement realistic.",
+              "sample_response": "I didn't overhaul my habits overnight, of course, but starting small definitely made me take consistency way more seriously."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0450",
+              "ielts_question": "What can parents do to help improve their children's health awareness?",
+              "context": "Parents raising health awareness",
+              "prompt": "Suggest realistic habit-building for kids.",
+              "sample_response": "Families shouldn't expect kids to overhaul habits overnight, because small daily routines are what make them take health way more seriously."
+            }
+          ]
+        },
+        {
+          "id": "ct_9",
+          "part_ref": "Part 4",
+          "target_frame": "Even now, I still have stretches where I [bad habit], and I always pay for it the next day.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0298",
+              "ielts_question": "Do you often stay up late at night? (Why/Why not?)",
+              "context": "Staying up late at night",
+              "prompt": "Be honest about occasional late nights.",
+              "sample_response": "Even now, I still have stretches where I stay up past midnight wrapping up work, and I always pay for it the next day."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C012",
+              "ielts_question": "Describe a friend who has a good habit",
+              "context": "Friend with a good habit",
+              "prompt": "Contrast yourself with a disciplined friend.",
+              "sample_response": "Even now, I still have stretches where I skip sleep during deadlines, and I always pay for it the next day, unlike my friend."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0226",
+              "ielts_question": "Do young people and older people have different sleeping habits?",
+              "context": "Sleeping habits by age",
+              "prompt": "Explain why younger people burn the midnight oil.",
+              "sample_response": "Students still have stretches where they pull late nights for assignments, even though they know they'll pay for it the next day."
+            }
+          ]
+        },
+        {
+          "id": "ct_10",
+          "part_ref": "Part 4",
+          "target_frame": "That [experience] really shifted how I think about [topic], reminding me to look at the bigger picture instead of just one habit in isolation.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0159",
+              "ielts_question": "How does knowing about science help you in your everyday life?",
+              "context": "Science in everyday life",
+              "prompt": "Close with how scientific thinking shapes choices.",
+              "sample_response": "Learning basic biology really shifted how I think about health, reminding me to look at the bigger picture instead of just one habit in isolation."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C166",
+              "ielts_question": "Describe an article on health you read online or in a magazine",
+              "context": "Health article",
+              "prompt": "Deliver a polished closing sentence for the cue card.",
+              "sample_response": "That article really shifted how I think about wellness, reminding me to look at the bigger picture instead of just one habit in isolation."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0101",
+              "ielts_question": "Do schools have the responsibility to provide health education?",
+              "context": "Health education in schools",
+              "prompt": "Argue for holistic health education.",
+              "sample_response": "Good health education shifts how students think about their bodies, reminding them to look at the bigger picture instead of one habit in isolation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a full 2-minute answer using the outline and target phrases, then compare with the model script.",
+      "items": [
+        {
+          "id": "sp_35",
+          "question": "An article about health you read online",
+          "cue_points": [
+            "Where you found the article and what it was about",
+            "Why it caught your attention at that time",
+            "What you learned from it and how you checked the claims",
+            "And explain how it changed the way you think about health"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Reading Habits and Skepticism Toward Blogs",
+              "goal": "State your preference for real research papers and explain why you distrust clickbait health blogs.",
+              "keywords": [
+                "research papers",
+                "look up",
+                "spin scientific findings",
+                "clickbait",
+                "grain of salt"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "The Sleep Article and Its Main Takeaway",
+              "goal": "Introduce the Facebook article about sleep and state how lack of sleep affects metabolism and weight.",
+              "keywords": [
+                "came across",
+                "stuck with me",
+                "exact title escapes me",
+                "main takeaway",
+                "messes with your metabolism"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Personal Context and Researching Further",
+              "goal": "Link the post to your teenage weight-loss efforts and explain how you later verified the science.",
+              "keywords": [
+                "strict diets",
+                "hyper-focused",
+                "missing piece",
+                "dug into actual studies",
+                "sleep deprivation"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "How I Found It and Lasting Impact",
+              "goal": "Describe scrolling past the headline, admit you still have late nights, and close with the bigger-picture lesson.",
+              "keywords": [
+                "popped up",
+                "caught my eye",
+                "overhaul my habits",
+                "pay for it",
+                "bigger picture",
+                "in isolation"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0157",
+              "text": "How do you learn about science in daily life?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0159",
+              "text": "How does knowing about science help you in your everyday life?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0296",
+              "text": "Do you go to sleep early or stay up late?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0298",
+              "text": "Do you often stay up late at night? (Why/Why not?)"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0305",
+              "text": "What does it feel like the next morning if you stay up late?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0421",
+              "text": "Do you like to use social media?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0425",
+              "text": "Do you think people in your country find social media useful?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0464",
+              "text": "What kinds of websites do you use most often? (Why/Why not?)"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C166",
+              "text": "Describe an article on health you read online or in a magazine"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C195",
+              "text": "Describe something you do to keep fit and healthy"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C124",
+              "text": "Describe an interesting or educational online video/social media post"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C012",
+              "text": "Describe a friend who has a good habit"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0080",
+              "text": "How do you get to know about scientific news?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0092",
+              "text": "What channels do you use to learn about scientific research news?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0101",
+              "text": "Do schools have the responsibility to provide health education?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0226",
+              "text": "Do young people and older people have different sleeping habits?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0698",
+              "text": "Do people trust the information online?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0723",
+              "text": "Why do some people not trust information on the internet?"
+            }
+          ],
+          "target_phrases": [
+            "take health pretty seriously",
+            "spin scientific findings",
+            "take them with a grain of salt",
+            "genuinely stuck with me",
+            "the exact title escapes me",
+            "messes with your metabolism",
+            "hyper-focused on",
+            "the missing piece",
+            "dug into actual studies",
+            "the headline caught my eye",
+            "overhaul my habits overnight",
+            "look at the bigger picture"
+          ],
+          "model_answer": "Normally, I prefer reading actual research papers when I look up health topics, because I take health pretty seriously and don't always trust how casual blogs spin scientific findings. A lot of health articles online are basically clickbait, so I take them with a grain of salt.\n\nThat said, I once came across an article about sleep on Facebook that genuinely stuck with me, even though the exact title escapes me now. The main takeaway was pretty simple: not getting enough sleep messes with your metabolism and makes it way harder to manage your weight, even if you're watching what you eat.\n\nBack when I read it, I was a teenager trying to lose weight through strict diets and workout routines, yet I wasn't seeing the results I expected. I'd been hyper-focused on calories and exercise, so it hadn't even occurred to me that sleep could be the missing piece. Later on, I dug into actual studies and saw plenty of research backing up how sleep deprivation throws off your hormones and metabolic rate.\n\nWhat's funny is I wasn't even searching for it. It just popped up while I was scrolling, the headline caught my eye, and I clicked out of curiosity. I didn't overhaul my habits overnight, of course, but it definitely made me take sleep way more seriously.\n\nEven now, I still have stretches where I stay up way too late finishing assignments, and I always pay for it the next day. That article really shifted how I think about health, reminding me to look at the bigger picture instead of just one habit in isolation."
+        }
+      ]
+    }
+  ]
+}

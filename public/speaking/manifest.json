@@ -1,0 +1,2449 @@
+{
+  "part1": [
+    {
+      "id": "sp1_01",
+      "kind": "sp1",
+      "number": 1,
+      "title": "Art, drawing and galleries",
+      "file": "SP1_Topic01_Art_Drawing_and_Galleries.json",
+      "stats": {
+        "matching_phrases": 36,
+        "matching_rounds": 3,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 52,
+        "pass2_total_blanks": 95,
+        "pass3_total_blanks": 135,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 12,
+        "reconstruction_items": 13,
+        "speaking_questions": 5
+      }
+    },
+    {
+      "id": "sp1_02",
+      "kind": "sp1",
+      "number": 2,
+      "title": "Books and reading",
+      "file": "SP1_Topic02_Books_and_Reading.json",
+      "stats": {
+        "matching_phrases": 60,
+        "matching_rounds": 5,
+        "core_sentences": 21,
+        "gap_fill_items_total": 63,
+        "pass1_total_blanks": 85,
+        "pass2_total_blanks": 188,
+        "pass3_total_blanks": 282,
+        "context_transfer_prompts": 42,
+        "error_correction_items": 16,
+        "reconstruction_items": 21,
+        "speaking_questions": 8
+      }
+    },
+    {
+      "id": "sp1_03",
+      "kind": "sp1",
+      "number": 3,
+      "title": "Collecting and keeping things",
+      "file": "SP1_Topic03_Collecting_and_Keeping_Things.json",
+      "stats": {
+        "matching_phrases": 30,
+        "matching_rounds": 3,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 52,
+        "pass2_total_blanks": 93,
+        "pass3_total_blanks": 137,
+        "context_transfer_prompts": 27,
+        "error_correction_items": 12,
+        "reconstruction_items": 12,
+        "speaking_questions": 3
+      }
+    },
+    {
+      "id": "sp1_04",
+      "kind": "sp1",
+      "number": 4,
+      "title": "Colors and aesthetics",
+      "file": "SP1_Topic04_Colors_and_Aesthetics.json",
+      "stats": {
+        "matching_phrases": 32,
+        "matching_rounds": 3,
+        "core_sentences": 10,
+        "gap_fill_items_total": 30,
+        "pass1_total_blanks": 39,
+        "pass2_total_blanks": 74,
+        "pass3_total_blanks": 114,
+        "context_transfer_prompts": 24,
+        "error_correction_items": 12,
+        "reconstruction_items": 10,
+        "speaking_questions": 3
+      }
+    },
+    {
+      "id": "sp1_05",
+      "kind": "sp1",
+      "number": 5,
+      "title": "Movies, movie theaters and TV shows",
+      "file": "SP1_Topic05_Movies_and_TV_Shows.json",
+      "stats": {
+        "matching_phrases": 52,
+        "matching_rounds": 4,
+        "core_sentences": 20,
+        "gap_fill_items_total": 60,
+        "pass1_total_blanks": 85,
+        "pass2_total_blanks": 171,
+        "pass3_total_blanks": 238,
+        "context_transfer_prompts": 36,
+        "error_correction_items": 15,
+        "reconstruction_items": 20,
+        "speaking_questions": 7
+      }
+    },
+    {
+      "id": "sp1_06",
+      "kind": "sp1",
+      "number": 6,
+      "title": "Fish and fishing",
+      "file": "SP1_Topic06_Fish_and_Fishing.json",
+      "stats": {
+        "matching_phrases": 36,
+        "matching_rounds": 3,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 64,
+        "pass2_total_blanks": 125,
+        "pass3_total_blanks": 183,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 13,
+        "reconstruction_items": 16,
+        "speaking_questions": 5
+      }
+    },
+    {
+      "id": "sp1_07",
+      "kind": "sp1",
+      "number": 7,
+      "title": "Jokes & Comedies",
+      "file": "SP1_Topic07_Jokes_and_Comedies.json",
+      "stats": {
+        "matching_phrases": 36,
+        "matching_rounds": 3,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 52,
+        "pass2_total_blanks": 97,
+        "pass3_total_blanks": 128,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 12,
+        "reconstruction_items": 13,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_08",
+      "kind": "sp1",
+      "number": 8,
+      "title": "History",
+      "file": "SP1_Topic08_History.json",
+      "stats": {
+        "matching_phrases": 33,
+        "matching_rounds": 3,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 47,
+        "pass2_total_blanks": 101,
+        "pass3_total_blanks": 146,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 12,
+        "reconstruction_items": 13,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_09",
+      "kind": "sp1",
+      "number": 9,
+      "title": "Views & Scenery",
+      "file": "SP1_Topic09_Views_and_Scenery.json",
+      "stats": {
+        "matching_phrases": 34,
+        "matching_rounds": 3,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 51,
+        "pass2_total_blanks": 103,
+        "pass3_total_blanks": 140,
+        "context_transfer_prompts": 27,
+        "error_correction_items": 12,
+        "reconstruction_items": 12,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_10",
+      "kind": "sp1",
+      "number": 10,
+      "title": "Praise & Encouragement",
+      "file": "SP1_Topic10_Praise_and_Encouragement.json",
+      "stats": {
+        "matching_phrases": 38,
+        "matching_rounds": 4,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 60,
+        "pass2_total_blanks": 142,
+        "pass3_total_blanks": 189,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 13,
+        "reconstruction_items": 16,
+        "speaking_questions": 5
+      }
+    },
+    {
+      "id": "sp1_11",
+      "kind": "sp1",
+      "number": 11,
+      "title": "Patience",
+      "file": "SP1_Topic11_Patience.json",
+      "stats": {
+        "matching_phrases": 36,
+        "matching_rounds": 3,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 57,
+        "pass2_total_blanks": 104,
+        "pass3_total_blanks": 146,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 12,
+        "reconstruction_items": 14,
+        "speaking_questions": 5
+      }
+    },
+    {
+      "id": "sp1_12",
+      "kind": "sp1",
+      "number": 12,
+      "title": "Geography",
+      "file": "SP1_Topic12_Geography.json",
+      "stats": {
+        "matching_phrases": 36,
+        "matching_rounds": 3,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 52,
+        "pass2_total_blanks": 94,
+        "pass3_total_blanks": 127,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 13,
+        "reconstruction_items": 12,
+        "speaking_questions": 5
+      }
+    },
+    {
+      "id": "sp1_13",
+      "kind": "sp1",
+      "number": 13,
+      "title": "Helping Others & Volunteering",
+      "file": "SP1_Topic13_Helping_Others_and_Volunteering.json",
+      "stats": {
+        "matching_phrases": 52,
+        "matching_rounds": 5,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 59,
+        "pass2_total_blanks": 134,
+        "pass3_total_blanks": 194,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 13,
+        "reconstruction_items": 16,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_14",
+      "kind": "sp1",
+      "number": 14,
+      "title": "Memory & Remembering",
+      "file": "SP1_Topic14_Memory_and_Remembering.json",
+      "stats": {
+        "matching_phrases": 40,
+        "matching_rounds": 4,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 55,
+        "pass2_total_blanks": 105,
+        "pass3_total_blanks": 154,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 13,
+        "reconstruction_items": 16,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_15",
+      "kind": "sp1",
+      "number": 15,
+      "title": "Sharing, Borrowing & Lending",
+      "file": "SP1_Topic15_Sharing_Borrowing_and_Lending.json",
+      "stats": {
+        "matching_phrases": 50,
+        "matching_rounds": 5,
+        "core_sentences": 17,
+        "gap_fill_items_total": 51,
+        "pass1_total_blanks": 69,
+        "pass2_total_blanks": 141,
+        "pass3_total_blanks": 205,
+        "context_transfer_prompts": 33,
+        "error_correction_items": 14,
+        "reconstruction_items": 17,
+        "speaking_questions": 5
+      }
+    },
+    {
+      "id": "sp1_16",
+      "kind": "sp1",
+      "number": 16,
+      "title": "Concentration",
+      "file": "SP1_Topic16_Concentration.json",
+      "stats": {
+        "matching_phrases": 36,
+        "matching_rounds": 3,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 52,
+        "pass2_total_blanks": 109,
+        "pass3_total_blanks": 149,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 12,
+        "reconstruction_items": 12,
+        "speaking_questions": 3
+      }
+    },
+    {
+      "id": "sp1_17",
+      "kind": "sp1",
+      "number": 17,
+      "title": "Pets & Animals",
+      "file": "SP1_Topic17_Pets_and_Animals.json",
+      "stats": {
+        "matching_phrases": 72,
+        "matching_rounds": 6,
+        "core_sentences": 24,
+        "gap_fill_items_total": 72,
+        "pass1_total_blanks": 98,
+        "pass2_total_blanks": 212,
+        "pass3_total_blanks": 325,
+        "context_transfer_prompts": 42,
+        "error_correction_items": 18,
+        "reconstruction_items": 24,
+        "speaking_questions": 10
+      }
+    },
+    {
+      "id": "sp1_18",
+      "kind": "sp1",
+      "number": 18,
+      "title": "Outer Space & Stars",
+      "file": "SP1_Topic18_Outer_Space_and_Stars.json",
+      "stats": {
+        "matching_phrases": 48,
+        "matching_rounds": 4,
+        "core_sentences": 17,
+        "gap_fill_items_total": 51,
+        "pass1_total_blanks": 69,
+        "pass2_total_blanks": 137,
+        "pass3_total_blanks": 200,
+        "context_transfer_prompts": 36,
+        "error_correction_items": 15,
+        "reconstruction_items": 17,
+        "speaking_questions": 6
+      }
+    },
+    {
+      "id": "sp1_19",
+      "kind": "sp1",
+      "number": 19,
+      "title": "Plants, Flowers & Gardening",
+      "file": "SP1_Topic19_Plants_Flowers_and_Gardening.json",
+      "stats": {
+        "matching_phrases": 48,
+        "matching_rounds": 4,
+        "core_sentences": 18,
+        "gap_fill_items_total": 54,
+        "pass1_total_blanks": 64,
+        "pass2_total_blanks": 145,
+        "pass3_total_blanks": 204,
+        "context_transfer_prompts": 36,
+        "error_correction_items": 15,
+        "reconstruction_items": 18,
+        "speaking_questions": 7
+      }
+    },
+    {
+      "id": "sp1_20",
+      "kind": "sp1",
+      "number": 20,
+      "title": "Recycling & the Environment",
+      "file": "SP1_Topic20_Recycling_and_the_Environment.json",
+      "stats": {
+        "matching_phrases": 36,
+        "matching_rounds": 3,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 47,
+        "pass2_total_blanks": 81,
+        "pass3_total_blanks": 123,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 13,
+        "reconstruction_items": 13,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_21",
+      "kind": "sp1",
+      "number": 21,
+      "title": "Weather & Rain",
+      "file": "SP1_Topic21_Weather_and_Rain.json",
+      "stats": {
+        "matching_phrases": 60,
+        "matching_rounds": 5,
+        "core_sentences": 20,
+        "gap_fill_items_total": 60,
+        "pass1_total_blanks": 81,
+        "pass2_total_blanks": 166,
+        "pass3_total_blanks": 240,
+        "context_transfer_prompts": 39,
+        "error_correction_items": 16,
+        "reconstruction_items": 20,
+        "speaking_questions": 8
+      }
+    },
+    {
+      "id": "sp1_22",
+      "kind": "sp1",
+      "number": 22,
+      "title": "Dreams",
+      "file": "SP1_Topic22_Dreams.json",
+      "stats": {
+        "matching_phrases": 48,
+        "matching_rounds": 4,
+        "core_sentences": 18,
+        "gap_fill_items_total": 54,
+        "pass1_total_blanks": 66,
+        "pass2_total_blanks": 144,
+        "pass3_total_blanks": 211,
+        "context_transfer_prompts": 36,
+        "error_correction_items": 15,
+        "reconstruction_items": 18,
+        "speaking_questions": 7
+      }
+    },
+    {
+      "id": "sp1_23",
+      "kind": "sp1",
+      "number": 23,
+      "title": "Boredom & Happiness",
+      "file": "SP1_Topic23_Boredom_and_Happiness.json",
+      "stats": {
+        "matching_phrases": 48,
+        "matching_rounds": 4,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 67,
+        "pass2_total_blanks": 134,
+        "pass3_total_blanks": 187,
+        "context_transfer_prompts": 36,
+        "error_correction_items": 14,
+        "reconstruction_items": 16,
+        "speaking_questions": 5
+      }
+    },
+    {
+      "id": "sp1_24",
+      "kind": "sp1",
+      "number": 24,
+      "title": "Household Machines",
+      "file": "SP1_Topic24_Household_Machines.json",
+      "stats": {
+        "matching_phrases": 36,
+        "matching_rounds": 3,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 58,
+        "pass2_total_blanks": 122,
+        "pass3_total_blanks": 180,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 14,
+        "reconstruction_items": 14,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_25",
+      "kind": "sp1",
+      "number": 25,
+      "title": "Technology",
+      "file": "SP1_Topic25_Technology.json",
+      "stats": {
+        "matching_phrases": 48,
+        "matching_rounds": 4,
+        "core_sentences": 18,
+        "gap_fill_items_total": 54,
+        "pass1_total_blanks": 66,
+        "pass2_total_blanks": 127,
+        "pass3_total_blanks": 213,
+        "context_transfer_prompts": 33,
+        "error_correction_items": 14,
+        "reconstruction_items": 18,
+        "speaking_questions": 6
+      }
+    },
+    {
+      "id": "sp1_26",
+      "kind": "sp1",
+      "number": 26,
+      "title": "Elderly People, Teenagers & Aging",
+      "file": "SP1_Topic26_Elderly_People_Teenagers_and_Aging.json",
+      "stats": {
+        "matching_phrases": 48,
+        "matching_rounds": 4,
+        "core_sentences": 18,
+        "gap_fill_items_total": 54,
+        "pass1_total_blanks": 69,
+        "pass2_total_blanks": 140,
+        "pass3_total_blanks": 206,
+        "context_transfer_prompts": 36,
+        "error_correction_items": 14,
+        "reconstruction_items": 18,
+        "speaking_questions": 6
+      }
+    },
+    {
+      "id": "sp1_27",
+      "kind": "sp1",
+      "number": 27,
+      "title": "Friends, First Impressions & Family",
+      "file": "SP1_Topic27_Friends_First_Impressions_and_Family.json",
+      "stats": {
+        "matching_phrases": 48,
+        "matching_rounds": 4,
+        "core_sentences": 18,
+        "gap_fill_items_total": 54,
+        "pass1_total_blanks": 68,
+        "pass2_total_blanks": 127,
+        "pass3_total_blanks": 190,
+        "context_transfer_prompts": 36,
+        "error_correction_items": 14,
+        "reconstruction_items": 18,
+        "speaking_questions": 6
+      }
+    },
+    {
+      "id": "sp1_28",
+      "kind": "sp1",
+      "number": 28,
+      "title": "Advertisements",
+      "file": "SP1_Topic28_Advertisements.json",
+      "stats": {
+        "matching_phrases": 48,
+        "matching_rounds": 4,
+        "core_sentences": 20,
+        "gap_fill_items_total": 60,
+        "pass1_total_blanks": 78,
+        "pass2_total_blanks": 153,
+        "pass3_total_blanks": 230,
+        "context_transfer_prompts": 39,
+        "error_correction_items": 16,
+        "reconstruction_items": 20,
+        "speaking_questions": 8
+      }
+    },
+    {
+      "id": "sp1_29",
+      "kind": "sp1",
+      "number": 29,
+      "title": "Apps",
+      "file": "SP1_Topic29_Apps.json",
+      "stats": {
+        "matching_phrases": 36,
+        "matching_rounds": 3,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 52,
+        "pass2_total_blanks": 113,
+        "pass3_total_blanks": 182,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 13,
+        "reconstruction_items": 14,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_30",
+      "kind": "sp1",
+      "number": 30,
+      "title": "Typing, Writing & Keeping Diaries",
+      "file": "SP1_Topic30_Typing_Writing_and_Keeping_Diaries.json",
+      "stats": {
+        "matching_phrases": 60,
+        "matching_rounds": 5,
+        "core_sentences": 23,
+        "gap_fill_items_total": 69,
+        "pass1_total_blanks": 103,
+        "pass2_total_blanks": 201,
+        "pass3_total_blanks": 263,
+        "context_transfer_prompts": 42,
+        "error_correction_items": 18,
+        "reconstruction_items": 23,
+        "speaking_questions": 9
+      }
+    },
+    {
+      "id": "sp1_31",
+      "kind": "sp1",
+      "number": 31,
+      "title": "Public Transportation and Car Driving",
+      "file": "SP1_Topic31_Public_Transportation_and_Car_Driving.json",
+      "stats": {
+        "matching_phrases": 40,
+        "matching_rounds": 4,
+        "core_sentences": 18,
+        "gap_fill_items_total": 54,
+        "pass1_total_blanks": 76,
+        "pass2_total_blanks": 166,
+        "pass3_total_blanks": 288,
+        "context_transfer_prompts": 36,
+        "error_correction_items": 14,
+        "reconstruction_items": 18,
+        "speaking_questions": 9
+      }
+    },
+    {
+      "id": "sp1_32",
+      "kind": "sp1",
+      "number": 32,
+      "title": "Riding a Bike",
+      "file": "SP1_Topic32_Riding_a_Bike.json",
+      "stats": {
+        "matching_phrases": 20,
+        "matching_rounds": 2,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 48,
+        "pass2_total_blanks": 93,
+        "pass3_total_blanks": 156,
+        "context_transfer_prompts": 24,
+        "error_correction_items": 10,
+        "reconstruction_items": 12,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_33",
+      "kind": "sp1",
+      "number": 33,
+      "title": "Travel and Vacations",
+      "file": "SP1_Topic33_Travel_and_Vacations.json",
+      "stats": {
+        "matching_phrases": 22,
+        "matching_rounds": 2,
+        "core_sentences": 11,
+        "gap_fill_items_total": 33,
+        "pass1_total_blanks": 35,
+        "pass2_total_blanks": 75,
+        "pass3_total_blanks": 118,
+        "context_transfer_prompts": 24,
+        "error_correction_items": 10,
+        "reconstruction_items": 11,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_34",
+      "kind": "sp1",
+      "number": 34,
+      "title": "Streets, Roads, and Traffic",
+      "file": "SP1_Topic34_Streets_Roads_and_Traffic.json",
+      "stats": {
+        "matching_phrases": 22,
+        "matching_rounds": 2,
+        "core_sentences": 11,
+        "gap_fill_items_total": 33,
+        "pass1_total_blanks": 37,
+        "pass2_total_blanks": 76,
+        "pass3_total_blanks": 112,
+        "context_transfer_prompts": 24,
+        "error_correction_items": 10,
+        "reconstruction_items": 11,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_35",
+      "kind": "sp1",
+      "number": 35,
+      "title": "Bags and Carrying Things",
+      "file": "SP1_Topic35_Bags_and_Carrying_Things.json",
+      "stats": {
+        "matching_phrases": 26,
+        "matching_rounds": 3,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 48,
+        "pass2_total_blanks": 100,
+        "pass3_total_blanks": 129,
+        "context_transfer_prompts": 27,
+        "error_correction_items": 12,
+        "reconstruction_items": 13,
+        "speaking_questions": 5
+      }
+    },
+    {
+      "id": "sp1_36",
+      "kind": "sp1",
+      "number": 36,
+      "title": "Cash, Coins, and Banking",
+      "file": "SP1_Topic36_Cash_Coins_and_Banking.json",
+      "stats": {
+        "matching_phrases": 33,
+        "matching_rounds": 3,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 65,
+        "pass2_total_blanks": 150,
+        "pass3_total_blanks": 190,
+        "context_transfer_prompts": 33,
+        "error_correction_items": 14,
+        "reconstruction_items": 16,
+        "speaking_questions": 7
+      }
+    },
+    {
+      "id": "sp1_37",
+      "kind": "sp1",
+      "number": 37,
+      "title": "Clothes and Fashion",
+      "file": "SP1_Topic37_Clothes_and_Fashion.json",
+      "stats": {
+        "matching_phrases": 24,
+        "matching_rounds": 2,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 37,
+        "pass2_total_blanks": 76,
+        "pass3_total_blanks": 112,
+        "context_transfer_prompts": 27,
+        "error_correction_items": 12,
+        "reconstruction_items": 12,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_38",
+      "kind": "sp1",
+      "number": 38,
+      "title": "Gifts",
+      "file": "SP1_Topic38_Gifts.json",
+      "stats": {
+        "matching_phrases": 24,
+        "matching_rounds": 2,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 34,
+        "pass2_total_blanks": 72,
+        "pass3_total_blanks": 108,
+        "context_transfer_prompts": 27,
+        "error_correction_items": 12,
+        "reconstruction_items": 12,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_40",
+      "kind": "sp1",
+      "number": 40,
+      "title": "Watches",
+      "file": "SP1_Topic40_Watches.json",
+      "stats": {
+        "matching_phrases": 22,
+        "matching_rounds": 2,
+        "core_sentences": 11,
+        "gap_fill_items_total": 33,
+        "pass1_total_blanks": 32,
+        "pass2_total_blanks": 79,
+        "pass3_total_blanks": 136,
+        "context_transfer_prompts": 27,
+        "error_correction_items": 11,
+        "reconstruction_items": 11,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_42",
+      "kind": "sp1",
+      "number": 42,
+      "title": "T-Shirts",
+      "file": "SP1_Topic42_T_Shirts.json",
+      "stats": {
+        "matching_phrases": 24,
+        "matching_rounds": 2,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 42,
+        "pass2_total_blanks": 87,
+        "pass3_total_blanks": 124,
+        "context_transfer_prompts": 24,
+        "error_correction_items": 10,
+        "reconstruction_items": 13,
+        "speaking_questions": 5
+      }
+    },
+    {
+      "id": "sp1_43",
+      "kind": "sp1",
+      "number": 43,
+      "title": "Keys and Losing Things",
+      "file": "SP1_Topic43_Keys_and_Losing_Things.json",
+      "stats": {
+        "matching_phrases": 30,
+        "matching_rounds": 3,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 49,
+        "pass2_total_blanks": 119,
+        "pass3_total_blanks": 175,
+        "context_transfer_prompts": 33,
+        "error_correction_items": 12,
+        "reconstruction_items": 15,
+        "speaking_questions": 7
+      }
+    },
+    {
+      "id": "sp1_44",
+      "kind": "sp1",
+      "number": 44,
+      "title": "Sunglasses and Shoes",
+      "file": "SP1_Topic44_Sunglasses_and_Shoes.json",
+      "stats": {
+        "matching_phrases": 26,
+        "matching_rounds": 3,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 36,
+        "pass2_total_blanks": 94,
+        "pass3_total_blanks": 150,
+        "context_transfer_prompts": 27,
+        "error_correction_items": 11,
+        "reconstruction_items": 12,
+        "speaking_questions": 5
+      }
+    },
+    {
+      "id": "sp1_45",
+      "kind": "sp1",
+      "number": 45,
+      "title": "Perfume",
+      "file": "SP1_Topic45_Perfume.json",
+      "stats": {
+        "matching_phrases": 20,
+        "matching_rounds": 2,
+        "core_sentences": 11,
+        "gap_fill_items_total": 33,
+        "pass1_total_blanks": 30,
+        "pass2_total_blanks": 80,
+        "pass3_total_blanks": 125,
+        "context_transfer_prompts": 24,
+        "error_correction_items": 11,
+        "reconstruction_items": 11,
+        "speaking_questions": 3
+      }
+    },
+    {
+      "id": "sp1_46",
+      "kind": "sp1",
+      "number": 46,
+      "title": "Mirrors",
+      "file": "SP1_Topic46_Mirrors.json",
+      "stats": {
+        "matching_phrases": 24,
+        "matching_rounds": 2,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 38,
+        "pass2_total_blanks": 100,
+        "pass3_total_blanks": 149,
+        "context_transfer_prompts": 27,
+        "error_correction_items": 12,
+        "reconstruction_items": 12,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_47",
+      "kind": "sp1",
+      "number": 47,
+      "title": "Buildings and Architecture",
+      "file": "SP1_Topic47_Buildings_and_Architecture.json",
+      "stats": {
+        "matching_phrases": 27,
+        "matching_rounds": 3,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 50,
+        "pass2_total_blanks": 112,
+        "pass3_total_blanks": 194,
+        "context_transfer_prompts": 30,
+        "error_correction_items": 12,
+        "reconstruction_items": 15,
+        "speaking_questions": 5
+      }
+    },
+    {
+      "id": "sp1_48",
+      "kind": "sp1",
+      "number": 48,
+      "title": "Neighbors",
+      "file": "SP1_Topic48_Neighbors.json",
+      "stats": {
+        "matching_phrases": 20,
+        "matching_rounds": 2,
+        "core_sentences": 10,
+        "gap_fill_items_total": 30,
+        "pass1_total_blanks": 32,
+        "pass2_total_blanks": 83,
+        "pass3_total_blanks": 130,
+        "context_transfer_prompts": 24,
+        "error_correction_items": 12,
+        "reconstruction_items": 10,
+        "speaking_questions": 3
+      }
+    },
+    {
+      "id": "sp1_49",
+      "kind": "sp1",
+      "number": 49,
+      "title": "School Rules",
+      "file": "SP1_Topic49_School_Rules.json",
+      "stats": {
+        "matching_phrases": 14,
+        "matching_rounds": 2,
+        "core_sentences": 8,
+        "gap_fill_items_total": 24,
+        "pass1_total_blanks": 21,
+        "pass2_total_blanks": 46,
+        "pass3_total_blanks": 69,
+        "context_transfer_prompts": 21,
+        "error_correction_items": 9,
+        "reconstruction_items": 8,
+        "speaking_questions": 2
+      }
+    },
+    {
+      "id": "sp1_50",
+      "kind": "sp1",
+      "number": 50,
+      "title": "Teachers",
+      "file": "SP1_Topic50_Teachers.json",
+      "stats": {
+        "matching_phrases": 24,
+        "matching_rounds": 2,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 32,
+        "pass2_total_blanks": 90,
+        "pass3_total_blanks": 125,
+        "context_transfer_prompts": 27,
+        "error_correction_items": 12,
+        "reconstruction_items": 13,
+        "speaking_questions": 4
+      }
+    },
+    {
+      "id": "sp1_51",
+      "kind": "sp1",
+      "number": 51,
+      "title": "Sports",
+      "file": "SP1_Topic51_Sports.json",
+      "stats": {
+        "matching_phrases": 30,
+        "matching_rounds": 3,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 52,
+        "pass2_total_blanks": 104,
+        "pass3_total_blanks": 138,
+        "context_transfer_prompts": 33,
+        "error_correction_items": 13,
+        "reconstruction_items": 15,
+        "speaking_questions": 6
+      }
+    },
+    {
+      "id": "sp1_52",
+      "kind": "sp1",
+      "number": 52,
+      "title": "Food and Meals",
+      "file": "SP1_Topic52_Food_and_Meals.json",
+      "stats": {
+        "matching_phrases": 18,
+        "matching_rounds": 2,
+        "core_sentences": 10,
+        "gap_fill_items_total": 30,
+        "pass1_total_blanks": 30,
+        "pass2_total_blanks": 63,
+        "pass3_total_blanks": 93,
+        "context_transfer_prompts": 24,
+        "error_correction_items": 10,
+        "reconstruction_items": 10,
+        "speaking_questions": 3
+      }
+    },
+    {
+      "id": "sp1_53",
+      "kind": "sp1",
+      "number": 53,
+      "title": "Fixing Things",
+      "file": "SP1_Topic53_Fixing_Things.json",
+      "stats": {
+        "matching_phrases": 36,
+        "matching_rounds": 3,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 57,
+        "pass2_total_blanks": 134,
+        "pass3_total_blanks": 187,
+        "context_transfer_prompts": 33,
+        "error_correction_items": 14,
+        "reconstruction_items": 16,
+        "speaking_questions": 8
+      }
+    }
+  ],
+  "part2": [
+    {
+      "id": "sp2_card02_famous_person_local_area_tang_duy_tan",
+      "kind": "sp2",
+      "number": 2,
+      "title": "Describe a famous person in your local area",
+      "subject": "Tăng Duy Tân",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "What he/she has done",
+        "Why he/she is popular",
+        "And explain how you feel about this person"
+      ],
+      "file": "SP2_Card02_Famous_Person_Local_Area_Tang_Duy_Tan.json",
+      "stats": {
+        "parts_count": 5,
+        "matching_phrases": 35,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 74,
+        "pass2_total_blanks": 137,
+        "pass3_total_blanks": 224,
+        "reconstruction_items": 16,
+        "error_correction_items": 14,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card03_did_something_difficult_bao",
+      "kind": "sp2",
+      "number": 3,
+      "title": "Describe a person you know who did something difficult and was successful",
+      "subject": "Bảo",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "What difficult thing this person did",
+        "Why this person was successful",
+        "And explain how you feel about this person"
+      ],
+      "file": "SP2_Card03_Did_Something_Difficult_Bao.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 19,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 20,
+        "pass2_total_blanks": 89,
+        "pass3_total_blanks": 167,
+        "reconstruction_items": 14,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 14
+      }
+    },
+    {
+      "id": "sp2_card04_likes_taking_photos_khoi",
+      "kind": "sp2",
+      "number": 4,
+      "title": "Describe a person you know who really likes taking photos",
+      "subject": "Khôi",
+      "category": "People",
+      "cue_points": [
+        "Who the person is",
+        "When and how you got to know him/her",
+        "Where he/she takes photos",
+        "And explain how you feel about him/her"
+      ],
+      "file": "SP2_Card04_Likes_Taking_Photos_Khoi.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 20,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 21,
+        "pass2_total_blanks": 103,
+        "pass3_total_blanks": 185,
+        "reconstruction_items": 16,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 14
+      }
+    },
+    {
+      "id": "sp2_card05_very_organized_mom",
+      "kind": "sp2",
+      "number": 5,
+      "title": "Describe a person you know who is very organized",
+      "subject": "Mom",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "What this person usually does to stay organized",
+        "In what situations you have noticed this quality",
+        "And explain why you think being organized is important to him/her"
+      ],
+      "file": "SP2_Card05_Very_Organized_Mom.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 24,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 29,
+        "pass2_total_blanks": 58,
+        "pass3_total_blanks": 112,
+        "reconstruction_items": 16,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 13
+      }
+    },
+    {
+      "id": "sp2_card06_interview_finance_professor",
+      "kind": "sp2",
+      "number": 6,
+      "title": "Describe a time when you interviewed a famous person",
+      "subject": "University finance professor",
+      "category": "People",
+      "cue_points": [
+        "Who the famous person was",
+        "When and where you interviewed this person",
+        "What you talked about during the interview",
+        "And explain how you feel about the experience"
+      ],
+      "file": "SP2_Card06_Interviewed_Famous_Person_Finance_Professor.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 24,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 33,
+        "pass2_total_blanks": 60,
+        "pass3_total_blanks": 117,
+        "reconstruction_items": 16,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 13
+      }
+    },
+    {
+      "id": "sp2_card07_happy_person_nephew",
+      "kind": "sp2",
+      "number": 7,
+      "title": "Describe a happy person you know",
+      "subject": "Nephew",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "What he/she is like",
+        "How he/she shows happiness",
+        "And explain why you think he/she is a happy person"
+      ],
+      "file": "SP2_Card07_Happy_Person_Nephew.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 22,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 48,
+        "pass2_total_blanks": 65,
+        "pass3_total_blanks": 85,
+        "reconstruction_items": 16,
+        "error_correction_items": 14,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 8
+      }
+    },
+    {
+      "id": "sp2_card08_history_lover_sister",
+      "kind": "sp2",
+      "number": 8,
+      "title": "Describe a person who learns history and loves history",
+      "subject": "Youngest sister",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "How he/she learns history",
+        "Why he/she loves history",
+        "And explain how you feel about him/her"
+      ],
+      "file": "SP2_Card08_Loves_History_Youngest_Sister.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 21,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 44,
+        "pass2_total_blanks": 59,
+        "pass3_total_blanks": 76,
+        "reconstruction_items": 15,
+        "error_correction_items": 14,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 8
+      }
+    },
+    {
+      "id": "sp2_card09_making_things_by_hand_mom",
+      "kind": "sp2",
+      "number": 9,
+      "title": "Describe a person who is good at making things by hand",
+      "subject": "Mom",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "What he/she makes",
+        "What materials or technologies he/she uses",
+        "And why you think this person is good at making things by hand"
+      ],
+      "file": "SP2_Card09_Making_Things_By_Hand_Mom.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 20,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 17,
+        "pass2_total_blanks": 32,
+        "pass3_total_blanks": 51,
+        "reconstruction_items": 12,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card10_older_person_admire_david",
+      "kind": "sp2",
+      "number": 10,
+      "title": "Describe someone who is older than you that you admire",
+      "subject": "David (CELTA tutor)",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "How you knew this person",
+        "What kinds of things you like to do together",
+        "And explain how you feel about this person"
+      ],
+      "file": "SP2_Card10_Older_Person_Admire_David_CELTA.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 17,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 15,
+        "pass2_total_blanks": 30,
+        "pass3_total_blanks": 51,
+        "reconstruction_items": 12,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 11
+      }
+    },
+    {
+      "id": "sp2_card11_learning_languages_thao",
+      "kind": "sp2",
+      "number": 11,
+      "title": "Describe a person who is good at learning and speaking new languages",
+      "subject": "Thảo",
+      "category": "People",
+      "cue_points": [
+        "How you got to know him/her",
+        "How he/she learns a new language",
+        "What languages he/she can speak",
+        "And explain how you feel about him/her"
+      ],
+      "file": "SP2_Card11_Good_At_Learning_Languages_Thao.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 18,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 19,
+        "pass2_total_blanks": 32,
+        "pass3_total_blanks": 60,
+        "reconstruction_items": 12,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 13
+      }
+    },
+    {
+      "id": "sp2_card12_medical_career_anh_kiet",
+      "kind": "sp2",
+      "number": 12,
+      "title": "Describe a person you know who would like to choose a career in the medical field",
+      "subject": "Anh Kiệt",
+      "category": "People",
+      "cue_points": [
+        "When you knew him/her",
+        "When he/she started to think about that",
+        "What he/she would like to do",
+        "And explain why he/she would like to choose this career"
+      ],
+      "file": "SP2_Card12_Medical_Field_Career_Anh_Kiet.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 17,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 19,
+        "pass2_total_blanks": 32,
+        "pass3_total_blanks": 56,
+        "reconstruction_items": 12,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 13
+      }
+    },
+    {
+      "id": "sp2_card13_successful_business_bao",
+      "kind": "sp2",
+      "number": 13,
+      "title": "Describe a person you know who has a successful business",
+      "subject": "Bảo",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "How you got to know him/her",
+        "Why and how he/she started the business",
+        "What business he/she does",
+        "And explain why you think the business is successful"
+      ],
+      "file": "SP2_Card13_Successful_Business_Bao.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 24,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 45,
+        "pass2_total_blanks": 85,
+        "pass3_total_blanks": 190,
+        "reconstruction_items": 12,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 7
+      }
+    },
+    {
+      "id": "sp2_card14_loves_growing_plants_dad",
+      "kind": "sp2",
+      "number": 14,
+      "title": "Describe a person who loves to grow plants at home or in the garden",
+      "subject": "Dad",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "What plants he/she grows",
+        "How he/she grows the plants",
+        "And explain why he/she loves growing plants"
+      ],
+      "file": "SP2_Card14_Loves_Growing_Plants_Dad.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 23,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 47,
+        "pass2_total_blanks": 93,
+        "pass3_total_blanks": 241,
+        "reconstruction_items": 14,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 7
+      }
+    },
+    {
+      "id": "sp2_card15_childhood_friend_mai",
+      "kind": "sp2",
+      "number": 15,
+      "title": "Describe a friend from your childhood",
+      "subject": "Mai",
+      "category": "People",
+      "cue_points": [
+        "Who he/she is",
+        "Where and how you met each other",
+        "What you often did together",
+        "And explain what made you like him/her"
+      ],
+      "file": "SP2_Card15_Childhood_Friend_Mai.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 26,
+        "core_sentences": 19,
+        "gap_fill_items_total": 57,
+        "pass1_total_blanks": 60,
+        "pass2_total_blanks": 95,
+        "pass3_total_blanks": 215,
+        "reconstruction_items": 19,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card16_mai_phuong_kpmg",
+      "kind": "sp2",
+      "number": 16,
+      "title": "Describe a person who works in a successful company",
+      "subject": "Mai Phương (KPMG)",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "What company he/she works for",
+        "What he/she does there",
+        "And explain how you feel about this person"
+      ],
+      "file": "SP2_Card16_Works_In_Successful_Company_Mai_Phuong.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 21,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 44,
+        "pass2_total_blanks": 73,
+        "pass3_total_blanks": 190,
+        "reconstruction_items": 13,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 13
+      }
+    },
+    {
+      "id": "sp2_card17_tall_building_bitexco",
+      "kind": "sp2",
+      "number": 17,
+      "title": "Describe a tall building that you like",
+      "subject": "Bitexco Financial Tower",
+      "category": "Places",
+      "cue_points": [
+        "Where this building is and when you first saw it",
+        "What it looks like on the outside",
+        "What the building is used for",
+        "And explain why you like it so much"
+      ],
+      "file": "SP2_Card17_Tall_Building_Bitexco_Tower.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 24,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 59,
+        "pass2_total_blanks": 131,
+        "pass3_total_blanks": 205,
+        "reconstruction_items": 14,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 13
+      }
+    },
+    {
+      "id": "sp2_card18_foreign_country_usa",
+      "kind": "sp2",
+      "number": 18,
+      "title": "Describe a foreign country where you would like to stay or work for a short period",
+      "subject": "The United States",
+      "category": "Places",
+      "cue_points": [
+        "Which country you would choose",
+        "What you would like to do there",
+        "What attracts you to its culture and geography",
+        "And explain why you want to live or work there temporarily"
+      ],
+      "file": "SP2_Card18_Foreign_Country_Work_United_States.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 23,
+        "core_sentences": 11,
+        "gap_fill_items_total": 33,
+        "pass1_total_blanks": 51,
+        "pass2_total_blanks": 100,
+        "pass3_total_blanks": 185,
+        "reconstruction_items": 11,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card19_dislike_music_thanh_do",
+      "kind": "sp2",
+      "number": 19,
+      "title": "Describe a place where you don't like the music they play",
+      "subject": "Thanh Do Supermarket",
+      "category": "Places",
+      "cue_points": [
+        "Where this place is and how often you go there",
+        "What kind of music they play",
+        "Why you dislike the music there",
+        "And explain why you still visit this place despite the music"
+      ],
+      "file": "SP2_Card19_Dislike_Music_Thanh_Do_Supermarket.json",
+      "stats": {
+        "parts_count": 3,
+        "matching_phrases": 24,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 52,
+        "pass2_total_blanks": 89,
+        "pass3_total_blanks": 143,
+        "reconstruction_items": 13,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 6
+      }
+    },
+    {
+      "id": "sp2_card20_quiet_place_family_farmland",
+      "kind": "sp2",
+      "number": 20,
+      "title": "Describe a quiet place you would love to go to",
+      "subject": "Family farmland",
+      "category": "Places",
+      "cue_points": [
+        "Where this place is",
+        "What it looks like and what is around it",
+        "What you would like to do there",
+        "And explain why you find this place so peaceful"
+      ],
+      "file": "SP2_Card20_Quiet_Place_Family_Farmland.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 24,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 62,
+        "pass2_total_blanks": 89,
+        "pass3_total_blanks": 145,
+        "reconstruction_items": 14,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 6
+      }
+    },
+    {
+      "id": "sp2_card21_place_with_trees_woodland",
+      "kind": "sp2",
+      "number": 21,
+      "title": "Describe a place with a lot of trees that you would like to visit",
+      "subject": "Woodland around reservoir in hometown",
+      "category": "Places",
+      "cue_points": [
+        "Where this place is and how you know about it",
+        "What kinds of trees and plants grow there",
+        "What you would like to do when you visit",
+        "And explain why you would like to visit this place"
+      ],
+      "file": "SP2_Card21_Place_With_Trees_Woodland_Reservoir.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 22,
+        "core_sentences": 11,
+        "gap_fill_items_total": 33,
+        "pass1_total_blanks": 42,
+        "pass2_total_blanks": 82,
+        "pass3_total_blanks": 152,
+        "reconstruction_items": 11,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card22_favorite_place_home_balcony",
+      "kind": "sp2",
+      "number": 22,
+      "title": "Describe your favorite place in your house where you can relax",
+      "subject": "Upper-level balcony/mezzanine",
+      "category": "Places",
+      "cue_points": [
+        "Where it is in your house",
+        "What it looks like",
+        "What you enjoy doing there",
+        "And explain why you feel relaxed in this place"
+      ],
+      "file": "SP2_Card22_Favorite_Place_Relax_Balcony.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 19,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 47,
+        "pass2_total_blanks": 79,
+        "pass3_total_blanks": 166,
+        "reconstruction_items": 14,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 13
+      }
+    },
+    {
+      "id": "sp2_card23_shop_enjoy_visiting_uniqlo",
+      "kind": "sp2",
+      "number": 23,
+      "title": "Describe a shop or store you enjoy visiting",
+      "subject": "UNIQLO Vincom Center Pham Ngoc Thach",
+      "category": "Places",
+      "cue_points": [
+        "Where the shop is located",
+        "What kinds of products it sells",
+        "What the shopping experience is like inside",
+        "And explain why you enjoy visiting this store"
+      ],
+      "file": "SP2_Card23_Shop_Enjoy_Visiting_UNIQLO.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 32,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 45,
+        "pass2_total_blanks": 95,
+        "pass3_total_blanks": 174,
+        "reconstruction_items": 14,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 10
+      }
+    },
+    {
+      "id": "sp2_card24_place_recommend_visitors_hue",
+      "kind": "sp2",
+      "number": 24,
+      "title": "Describe a place in your country that you would recommend to visitors",
+      "subject": "Huế",
+      "category": "Places",
+      "cue_points": [
+        "Where this place is and how to get there",
+        "What visitors can see and do there",
+        "What kind of food or local culture they can experience",
+        "And explain why you would recommend this place"
+      ],
+      "file": "SP2_Card24_Place_Recommend_Visitors_Hue.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 28,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 50,
+        "pass2_total_blanks": 92,
+        "pass3_total_blanks": 159,
+        "reconstruction_items": 14,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card25_ideal_place_live_countryside",
+      "kind": "sp2",
+      "number": 25,
+      "title": "Describe an ideal place where you would like to live",
+      "subject": "Countryside home",
+      "category": "Places",
+      "cue_points": [
+        "Where this place would be",
+        "What type of house it would be",
+        "What features it would have inside and outside",
+        "And explain why this place would make you feel happy"
+      ],
+      "file": "SP2_Card25_Ideal_Place_Live_Countryside.json",
+      "stats": {
+        "parts_count": 3,
+        "matching_phrases": 19,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 63,
+        "pass2_total_blanks": 98,
+        "pass3_total_blanks": 239,
+        "reconstruction_items": 16,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card26_place_visit_future_antarctica",
+      "kind": "sp2",
+      "number": 26,
+      "title": "Describe a place you would like to visit in the future",
+      "subject": "Antarctica",
+      "category": "Places",
+      "cue_points": [
+        "Where this place is and how you know about it",
+        "How you would travel there",
+        "What you would like to see and do there",
+        "And explain why you haven't visited it yet"
+      ],
+      "file": "SP2_Card26_Place_Visit_Future_Antarctica.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 22,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 55,
+        "pass2_total_blanks": 90,
+        "pass3_total_blanks": 247,
+        "reconstruction_items": 15,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card27_crowded_place_handicrafts_fair",
+      "kind": "sp2",
+      "number": 27,
+      "title": "Describe a crowded place you went to",
+      "subject": "Traditional handicrafts fair in Hue",
+      "category": "Places",
+      "cue_points": [
+        "Where this place was and when you went there",
+        "Why you went there and who you went with",
+        "What people were doing there",
+        "And explain how you felt about being in such a crowded place"
+      ],
+      "file": "SP2_Card27_Crowded_Place_Handicrafts_Fair.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 26,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 49,
+        "pass2_total_blanks": 90,
+        "pass3_total_blanks": 189,
+        "reconstruction_items": 13,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card28_old_person_grandpa",
+      "kind": "sp2",
+      "number": 28,
+      "title": "An old person with an interesting life",
+      "subject": "Grandpa",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "How you know him/her",
+        "What he/she has done in his/her life",
+        "And explain why you think his/her life is interesting"
+      ],
+      "file": "SP2_Card28_Old_Person_Interesting_Life_Grandpa.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 24,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 53,
+        "pass2_total_blanks": 85,
+        "pass3_total_blanks": 212,
+        "reconstruction_items": 15,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 11
+      }
+    },
+    {
+      "id": "sp2_card29_protect_environment_grandpa",
+      "kind": "sp2",
+      "number": 29,
+      "title": "A person who helps protect the environment",
+      "subject": "Grandpa",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "How he/she helps protect the environment",
+        "What difficulties he/she faces or how others react",
+        "And explain how you feel about this person"
+      ],
+      "file": "SP2_Card29_Helps_Protect_Environment_Grandpa.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 24,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 55,
+        "pass2_total_blanks": 114,
+        "pass3_total_blanks": 217,
+        "reconstruction_items": 15,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 11
+      }
+    },
+    {
+      "id": "sp2_card30_famous_person_meng_ziyi",
+      "kind": "sp2",
+      "number": 30,
+      "title": "A famous person you would like to meet (Meng Ziyi)",
+      "subject": "Meng Ziyi",
+      "category": "People",
+      "cue_points": [
+        "Who this person is",
+        "How you knew about him/her",
+        "What you would like to do or talk about if you met",
+        "And explain why you would like to meet this person"
+      ],
+      "file": "SP2_Card30_Famous_Person_Meet_Meng_Ziyi.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 22,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 40,
+        "pass2_total_blanks": 99,
+        "pass3_total_blanks": 193,
+        "reconstruction_items": 14,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 10
+      }
+    },
+    {
+      "id": "sp2_card31_grandparents_job_farming",
+      "kind": "sp2",
+      "number": 31,
+      "title": "One of your grandparents' jobs",
+      "subject": "Grandpa's farming",
+      "category": "Objects, Websites & Technology",
+      "cue_points": [
+        "What the job was",
+        "Where and how he/she did it",
+        "What was difficult about the job",
+        "And explain how you feel about this job"
+      ],
+      "file": "SP2_Card31_Grandparents_Job_Farming.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 27,
+        "core_sentences": 17,
+        "gap_fill_items_total": 51,
+        "pass1_total_blanks": 71,
+        "pass2_total_blanks": 111,
+        "pass3_total_blanks": 216,
+        "reconstruction_items": 17,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 11
+      }
+    },
+    {
+      "id": "sp2_card32_advertisement_gap_katseye",
+      "kind": "sp2",
+      "number": 32,
+      "title": "An advertisement you saw for a well-known product",
+      "subject": "Gap x KATSEYE campaign",
+      "category": "Objects, Websites & Technology",
+      "cue_points": [
+        "What the advertisement was for",
+        "Where you saw it",
+        "What happened in the advertisement",
+        "And explain why you remember it"
+      ],
+      "file": "SP2_Card32_Advertisement_Well_Known_Product_Gap_KATSEYE.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 23,
+        "core_sentences": 16,
+        "gap_fill_items_total": 48,
+        "pass1_total_blanks": 67,
+        "pass2_total_blanks": 93,
+        "pass3_total_blanks": 199,
+        "reconstruction_items": 16,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 11
+      }
+    },
+    {
+      "id": "sp2_card33_secondhand_website_cellphones",
+      "kind": "sp2",
+      "number": 33,
+      "title": "A website that sells second-hand items",
+      "subject": "Cellphone S",
+      "category": "Objects, Websites & Technology",
+      "cue_points": [
+        "What website it is and what it sells",
+        "How the website looks and how easy it is to use",
+        "What concerns you usually have when buying second-hand items online",
+        "And explain your experience buying something from it"
+      ],
+      "file": "SP2_Card33_Secondhand_Website_CellphoneS.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 28,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 68,
+        "pass2_total_blanks": 99,
+        "pass3_total_blanks": 214,
+        "reconstruction_items": 14,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card34_website_often_visit_learning_website",
+      "kind": "sp2",
+      "number": 34,
+      "title": "A website you often visit (My own learning website)",
+      "subject": "My own learning website",
+      "category": "Objects, Websites & Technology",
+      "cue_points": [
+        "What the website is and how you created it",
+        "What it looks like and how it is organized",
+        "What content and study features you use most",
+        "And explain why you visit it often and your future plans for it"
+      ],
+      "file": "SP2_Card34_Website_Often_Visit_Learning_Website.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 27,
+        "core_sentences": 11,
+        "gap_fill_items_total": 33,
+        "pass1_total_blanks": 72,
+        "pass2_total_blanks": 91,
+        "pass3_total_blanks": 206,
+        "reconstruction_items": 11,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card35_health_article_online",
+      "kind": "sp2",
+      "number": 35,
+      "title": "An article about health you read online",
+      "subject": "Sleep & Metabolism Article",
+      "category": "Objects, Websites & Technology",
+      "cue_points": [
+        "Where you found the article and what it was about",
+        "Why it caught your attention at that time",
+        "What you learned from it and how you checked the claims",
+        "And explain how it changed the way you think about health"
+      ],
+      "file": "SP2_Card35_Health_Article_Online.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 26,
+        "core_sentences": 12,
+        "gap_fill_items_total": 36,
+        "pass1_total_blanks": 53,
+        "pass2_total_blanks": 79,
+        "pass3_total_blanks": 191,
+        "reconstruction_items": 12,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 18
+      }
+    },
+    {
+      "id": "sp2_card37_outdoor_activity_thong_nhat_park",
+      "kind": "sp2",
+      "number": 37,
+      "title": "A place you went to and an outdoor activity you did there",
+      "subject": "Thống Nhất Park (Morning Run)",
+      "category": "Places",
+      "cue_points": [
+        "Where this place is and what it looks like",
+        "Why you decided to go there and do this activity",
+        "What actually happened during the activity",
+        "And explain what you learned or how you felt afterward"
+      ],
+      "file": "SP2_Card37_Outdoor_Activity_Thong_Nhat_Park.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 24,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 52,
+        "pass2_total_blanks": 75,
+        "pass3_total_blanks": 139,
+        "reconstruction_items": 14,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card38_city_visit_again_da_lat",
+      "kind": "sp2",
+      "number": 38,
+      "title": "A city you have visited and would like to visit again",
+      "subject": "Đà Lạt",
+      "category": "Places",
+      "cue_points": [
+        "Which city it is and when you visited it",
+        "What the weather and scenery are like there",
+        "What you would like to do there next time",
+        "And explain why you want to visit this city again"
+      ],
+      "file": "SP2_Card38_City_Visit_Again_Da_Lat.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 24,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 36,
+        "pass2_total_blanks": 73,
+        "pass3_total_blanks": 143,
+        "reconstruction_items": 13,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card39_unusual_building_prenn_pass_da_lat",
+      "kind": "sp2",
+      "number": 39,
+      "title": "An unusual but interesting building you would like to visit",
+      "subject": "Abandoned \"Ghost House\" on Prenn Pass (Đà Lạt)",
+      "category": "Places",
+      "cue_points": [
+        "Where this unusual building is",
+        "How you know about it and what it looks like",
+        "What stories or atmosphere surround it",
+        "And explain why you would like to visit it"
+      ],
+      "file": "SP2_Card39_Unusual_Building_Prenn_Pass_Da_Lat.json",
+      "stats": {
+        "parts_count": 5,
+        "matching_phrases": 26,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 53,
+        "pass2_total_blanks": 81,
+        "pass3_total_blanks": 185,
+        "reconstruction_items": 13,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card40_noisy_place",
+      "kind": "sp2",
+      "number": 40,
+      "title": "A noisy place you have been to",
+      "subject": "Local Holiday Fair in Huế",
+      "category": "Places",
+      "cue_points": [
+        "Where this noisy place is",
+        "When you went there and who you went with",
+        "What you did and heard there",
+        "And explain why you felt it was a noisy place"
+      ],
+      "file": "SP2_Card40_Noisy_Place.json",
+      "stats": {
+        "parts_count": 5,
+        "matching_phrases": 20,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 50,
+        "pass2_total_blanks": 83,
+        "pass3_total_blanks": 195,
+        "reconstruction_items": 15,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card41_unusual_sky_military_helicopters",
+      "kind": "sp2",
+      "number": 41,
+      "title": "A time when you saw something unusual in the sky",
+      "subject": "Two military helicopters over Hanoi",
+      "category": "Events & Experiences",
+      "cue_points": [
+        "What you saw in the sky and where you were",
+        "What you were doing when it happened",
+        "How you reacted at first and what you later realized",
+        "And explain why you still remember this moment"
+      ],
+      "file": "SP2_Card41_Unusual_Sky_Military_Helicopters.json",
+      "stats": {
+        "parts_count": 5,
+        "matching_phrases": 25,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 48,
+        "pass2_total_blanks": 95,
+        "pass3_total_blanks": 186,
+        "reconstruction_items": 15,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 14
+      }
+    },
+    {
+      "id": "sp2_card42_outdoor_sport_swimming",
+      "kind": "sp2",
+      "number": 42,
+      "title": "An outdoor sport you would like to try for the first time",
+      "subject": "Swimming",
+      "category": "Events & Experiences",
+      "cue_points": [
+        "What outdoor sport it is and your background with it",
+        "What you can currently do and what you have tried so far",
+        "Why you want to learn it now (practical and social reasons)",
+        "And explain what has stopped you so far and your plan"
+      ],
+      "file": "SP2_Card42_Outdoor_Sport_Swimming.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 22,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 57,
+        "pass2_total_blanks": 82,
+        "pass3_total_blanks": 194,
+        "reconstruction_items": 14,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 14
+      }
+    },
+    {
+      "id": "sp2_card43_someone_persuaded_you_morning_run",
+      "kind": "sp2",
+      "number": 43,
+      "title": "A time when someone persuaded you to do something and you were happy about it",
+      "subject": "Early morning run at Thống Nhất Park",
+      "category": "Events & Experiences",
+      "cue_points": [
+        "Who persuaded you and what they wanted you to do",
+        "How they convinced you to agree",
+        "What actually happened when you did it",
+        "And explain why you were happy about it in the end"
+      ],
+      "file": "SP2_Card43_Someone_Persuaded_You_Morning_Run.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 24,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 51,
+        "pass2_total_blanks": 77,
+        "pass3_total_blanks": 196,
+        "reconstruction_items": 14,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card44_made_plan_with_others_finance_project",
+      "kind": "sp2",
+      "number": 44,
+      "title": "A time when you and other people made a plan to do an activity",
+      "subject": "University finance project on the U.S. dollar",
+      "category": "Events & Experiences",
+      "cue_points": [
+        "What the activity or project was and who was involved",
+        "How you and the others planned it out",
+        "Any problems or disagreements that came up during the process",
+        "And explain how it turned out and what you learned from it"
+      ],
+      "file": "SP2_Card44_Made_Plan_With_Others_Finance_Project.json",
+      "stats": {
+        "parts_count": 5,
+        "matching_phrases": 26,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 45,
+        "pass2_total_blanks": 84,
+        "pass3_total_blanks": 211,
+        "reconstruction_items": 14,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card45_group_activity_finance_project",
+      "kind": "sp2",
+      "number": 45,
+      "title": "Something you did with a group of people",
+      "subject": "Sophomore-year U.S. dollar forecast finance project",
+      "category": "Events & Experiences",
+      "cue_points": [
+        "What the group activity was and when it happened",
+        "Who you did it with and what your role was",
+        "What challenges or disagreements came up along the way",
+        "And explain what you learned from the experience"
+      ],
+      "file": "SP2_Card45_Group_Activity_Finance_Project.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 28,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 54,
+        "pass2_total_blanks": 99,
+        "pass3_total_blanks": 190,
+        "reconstruction_items": 15,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card46_someone_gave_you_university_support",
+      "kind": "sp2",
+      "number": 46,
+      "title": "A time when someone gave you something you really wanted",
+      "subject": "Four-year university tuition financial support",
+      "category": "Events & Experiences",
+      "cue_points": [
+        "What you were given and when it happened",
+        "Who gave it to you and why you wanted it",
+        "What happened after you received it",
+        "And explain how you feel about it looking back"
+      ],
+      "file": "SP2_Card46_Someone_Gave_You_University_Support.json",
+      "stats": {
+        "parts_count": 5,
+        "matching_phrases": 26,
+        "core_sentences": 18,
+        "gap_fill_items_total": 54,
+        "pass1_total_blanks": 62,
+        "pass2_total_blanks": 107,
+        "pass3_total_blanks": 213,
+        "reconstruction_items": 18,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card47_first_day_at_school_pho_trach",
+      "kind": "sp2",
+      "number": 47,
+      "title": "Your first day at school that you remember",
+      "subject": "Phò Trạch Primary School",
+      "category": "Events & Experiences",
+      "cue_points": [
+        "When it happened",
+        "Where the school is",
+        "How you felt about the experience",
+        "And explain why you still remember the experience"
+      ],
+      "file": "SP2_Card47_First_Day_At_School_Pho_Trach.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 23,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 49,
+        "pass2_total_blanks": 94,
+        "pass3_total_blanks": 224,
+        "reconstruction_items": 14,
+        "error_correction_items": 12,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card48_late_for_meeting_part_time_job",
+      "kind": "sp2",
+      "number": 48,
+      "title": "A time when you were late for an important meeting or event",
+      "subject": "Part-Time Job Team Meeting",
+      "category": "Events & Experiences",
+      "cue_points": [
+        "When and where it happened",
+        "What the appointment was for",
+        "What happened when you missed it",
+        "And explain how you felt about this experience"
+      ],
+      "file": "SP2_Card48_Late_For_Meeting_Part_Time_Job.json",
+      "stats": {
+        "parts_count": 5,
+        "matching_phrases": 26,
+        "core_sentences": 14,
+        "gap_fill_items_total": 42,
+        "pass1_total_blanks": 46,
+        "pass2_total_blanks": 82,
+        "pass3_total_blanks": 215,
+        "reconstruction_items": 14,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    },
+    {
+      "id": "sp2_card49_made_a_promise_morning_run",
+      "kind": "sp2",
+      "number": 49,
+      "title": "A time you made a promise to someone",
+      "subject": "Early morning run at Thống Nhất Park",
+      "category": "Events & Experiences",
+      "cue_points": [
+        "What the promise was and who you made it to",
+        "Why you were initially hesitant to agree",
+        "What happened when you followed through",
+        "And explain how you felt about keeping this promise"
+      ],
+      "file": "SP2_Card49_Made_A_Promise_Morning_Run.json",
+      "stats": {
+        "parts_count": 5,
+        "matching_phrases": 22,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 53,
+        "pass2_total_blanks": 76,
+        "pass3_total_blanks": 201,
+        "reconstruction_items": 15,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 15
+      }
+    },
+    {
+      "id": "sp2_card50_interesting_discussion_group_project",
+      "kind": "sp2",
+      "number": 50,
+      "title": "An interesting discussion you had with a friend",
+      "subject": "USD/VND forecasting and tariff debate in a sophomore group project",
+      "category": "Events & Experiences",
+      "cue_points": [
+        "What the discussion was about and who was involved",
+        "What different viewpoints came up during the conversation",
+        "How the discussion developed and felt",
+        "And explain why you found it interesting or memorable"
+      ],
+      "file": "SP2_Card50_Interesting_Discussion_Group_Project.json",
+      "stats": {
+        "parts_count": 4,
+        "matching_phrases": 18,
+        "core_sentences": 15,
+        "gap_fill_items_total": 45,
+        "pass1_total_blanks": 50,
+        "pass2_total_blanks": 73,
+        "pass3_total_blanks": 197,
+        "reconstruction_items": 15,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 15
+      }
+    },
+    {
+      "id": "sp2_card51_foreign_food_kimbap",
+      "kind": "sp2",
+      "number": 51,
+      "title": "A foreign food you like and have tried (kimbap)",
+      "subject": "Kimbap",
+      "category": "Events & Experiences",
+      "cue_points": [
+        "What the food is and where it comes from",
+        "How often you eat it and how it is prepared",
+        "What ingredients or flavors you usually include",
+        "And explain why you like it and would love to try it in its home country"
+      ],
+      "file": "SP2_Card51_Foreign_Food_Kimbap.json",
+      "stats": {
+        "parts_count": 5,
+        "matching_phrases": 30,
+        "core_sentences": 13,
+        "gap_fill_items_total": 39,
+        "pass1_total_blanks": 49,
+        "pass2_total_blanks": 102,
+        "pass3_total_blanks": 197,
+        "reconstruction_items": 13,
+        "error_correction_items": 13,
+        "context_transfer_frames": 10,
+        "context_transfer_prompts": 30,
+        "reusable_ielts_targets": 12
+      }
+    }
+  ],
+  "generatedAt": "2026-12-19T15:40:41.876Z"
+}

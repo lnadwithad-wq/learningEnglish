@@ -1,0 +1,1963 @@
+{
+  "card_id": "sp2_card27_crowded_place_handicrafts_fair",
+  "card_number": 27,
+  "part": "Speaking Part 2",
+  "category": "Places",
+  "prompt": "Describe a crowded place you went to",
+  "subject": "Traditional handicrafts fair in Hue",
+  "cue_points": [
+    "Where this place was and when you went there",
+    "Why you went there and who you went with",
+    "What people were doing there",
+    "And explain how you felt about being in such a crowded place"
+  ],
+  "source_question_bank_id": "C062",
+  "word_count": 294,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 26,
+    "core_sentences": 13,
+    "gap_fill_items_total": 39,
+    "pass1_total_blanks": 49,
+    "pass2_total_blanks": 90,
+    "pass3_total_blanks": 189,
+    "reconstruction_items": 13,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 12
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Introducing the Fair and the Backstory",
+      "summary": "Set the scene at the traditional handicrafts fair in Hue and explain what upset you the day before.",
+      "sentence_ids": [
+        "c27_s01",
+        "c27_s02",
+        "c27_s03"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "c27_m01",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "look back on",
+              "meaning": "to remember and think about a past experience"
+            },
+            {
+              "id": "c27_m02",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "super fondly",
+              "meaning": "with very warm, happy feelings"
+            },
+            {
+              "id": "c27_m03",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "traditional handicrafts fair",
+              "meaning": "an outdoor market showcasing handmade local goods"
+            },
+            {
+              "id": "c27_m04",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "a pretty funny backstory",
+              "meaning": "an amusing set of events explaining how something happened"
+            },
+            {
+              "id": "c27_m05",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "ended up going",
+              "meaning": "finally went there, often unexpectedly"
+            },
+            {
+              "id": "c27_m06",
+              "round": 2,
+              "type": "adj_phrase",
+              "phrase": "petty and mean",
+              "meaning": "unkind over small, trivial things"
+            },
+            {
+              "id": "c27_m07",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "an awful day at school",
+              "meaning": "a very bad, upsetting school day"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words without hints to restore each sentence accurately.",
+          "items": [
+            {
+              "id": "part_1_p1_01",
+              "sentence_id": "c27_s01",
+              "prompt": "One crowded place ___ I look back ___ super fondly is a big traditional handicrafts fair held right ___ front of the Imperial City ___ my hometown of Hue.",
+              "cues": [],
+              "answers": [
+                "that",
+                "on",
+                "in",
+                "in"
+              ],
+              "full_sentence": "One crowded place that I look back on super fondly is a big traditional handicrafts fair held right in front of the Imperial City in my hometown of Hue."
+            },
+            {
+              "id": "part_1_p1_02",
+              "sentence_id": "c27_s02",
+              "prompt": "I went there a ___ years ago, and there's actually a pretty funny backstory ___ how I ended ___ going.",
+              "cues": [],
+              "answers": [
+                "few",
+                "to",
+                "up"
+              ],
+              "full_sentence": "I went there a few years ago, and there's actually a pretty funny backstory to how I ended up going."
+            },
+            {
+              "id": "part_1_p1_03",
+              "sentence_id": "c27_s03",
+              "prompt": "The day before, I'd had ___ awful day ___ school because some of my classmates ___ being really petty and mean ___ an achievement of mine, and I actually ended up crying ___ class.",
+              "cues": [],
+              "answers": [
+                "an",
+                "at",
+                "were",
+                "about",
+                "in"
+              ],
+              "full_sentence": "The day before, I'd had an awful day at school because some of my classmates were being really petty and mean about an achievement of mine, and I actually ended up crying in class."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill in both key vocabulary and grammar structures.",
+          "items": [
+            {
+              "id": "part_1_p2_01",
+              "sentence_id": "c27_s01",
+              "prompt": "One crowded place ___ I ___ back ___ super ___ is a big traditional handicrafts fair ___ right in ___ of the Imperial City in my ___ of Hue.",
+              "cues": [
+                "relative marker",
+                "verb of seeing",
+                "prep: phrasal particle (reflect upon)",
+                "adv: warmly",
+                "past participle: staged",
+                "noun: forward position",
+                "noun: native city"
+              ],
+              "answers": [
+                "that",
+                "look",
+                "on",
+                "fondly",
+                "held",
+                "front",
+                "hometown"
+              ],
+              "full_sentence": "One crowded place that I look back on super fondly is a big traditional handicrafts fair held right in front of the Imperial City in my hometown of Hue."
+            },
+            {
+              "id": "part_1_p2_02",
+              "sentence_id": "c27_s02",
+              "prompt": "I ___ there a ___ years ago, and there's actually a ___ ___ ___ to how I ___ ___ going.",
+              "cues": [
+                "past verb: traveled",
+                "determiner: small number",
+                "adv: quite",
+                "adj: amusing",
+                "noun: origin tale",
+                "past phrasal verb",
+                "particle: finish unexpectedly (end ___)"
+              ],
+              "answers": [
+                "went",
+                "few",
+                "pretty",
+                "funny",
+                "backstory",
+                "ended",
+                "up"
+              ],
+              "full_sentence": "I went there a few years ago, and there's actually a pretty funny backstory to how I ended up going."
+            },
+            {
+              "id": "part_1_p2_03",
+              "sentence_id": "c27_s03",
+              "prompt": "The day before, ___ ___ an ___ day at school because some of my classmates were being really ___ and ___ about an ___ of mine, and I actually ___ ___ ___ in class.",
+              "cues": [
+                "contraction: I had",
+                "past aux verb: experienced",
+                "adj: terrible",
+                "adj: small-minded",
+                "adj: unkind",
+                "noun: accomplishment",
+                "past phrasal verb",
+                "particle: finish unexpectedly (end ___)",
+                "gerund: shedding tears"
+              ],
+              "answers": [
+                "I'd",
+                "had",
+                "awful",
+                "petty",
+                "mean",
+                "achievement",
+                "ended",
+                "up",
+                "crying"
+              ],
+              "full_sentence": "The day before, I'd had an awful day at school because some of my classmates were being really petty and mean about an achievement of mine, and I actually ended up crying in class."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues provided.",
+          "items": [
+            {
+              "id": "part_1_p3_01",
+              "sentence_id": "c27_s01",
+              "prompt": "One ___ place ___ I ___ ___ ___ ___ ___ is a big ___ handicrafts fair ___ ___ in ___ of the Imperial City ___ my ___ of Hue.",
+              "cues": [],
+              "answers": [
+                "crowded",
+                "that",
+                "look",
+                "back",
+                "on",
+                "super",
+                "fondly",
+                "traditional",
+                "held",
+                "right",
+                "front",
+                "in",
+                "hometown"
+              ],
+              "full_sentence": "One crowded place that I look back on super fondly is a big traditional handicrafts fair held right in front of the Imperial City in my hometown of Hue."
+            },
+            {
+              "id": "part_1_p3_02",
+              "sentence_id": "c27_s02",
+              "prompt": "I ___ ___ a ___ years ___, and ___ actually a ___ ___ ___ ___ ___ I ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "went",
+                "there",
+                "few",
+                "ago",
+                "there's",
+                "pretty",
+                "funny",
+                "backstory",
+                "to",
+                "how",
+                "ended",
+                "up",
+                "going"
+              ],
+              "full_sentence": "I went there a few years ago, and there's actually a pretty funny backstory to how I ended up going."
+            },
+            {
+              "id": "part_1_p3_03",
+              "sentence_id": "c27_s03",
+              "prompt": "The day ___, ___ ___ ___ ___ day ___ school ___ ___ of my classmates ___ ___ ___ ___ and ___ ___ an ___ ___ mine, and I actually ___ ___ ___ ___ class.",
+              "cues": [],
+              "answers": [
+                "before",
+                "I'd",
+                "had",
+                "an",
+                "awful",
+                "at",
+                "because",
+                "some",
+                "were",
+                "being",
+                "really",
+                "petty",
+                "mean",
+                "about",
+                "achievement",
+                "of",
+                "ended",
+                "up",
+                "crying",
+                "in"
+              ],
+              "full_sentence": "The day before, I'd had an awful day at school because some of my classmates were being really petty and mean about an achievement of mine, and I actually ended up crying in class."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence aloud or in writing using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "part_1_rc_01",
+              "sentence_id": "c27_s01",
+              "cues": [
+                "crowded place",
+                "look back on",
+                "super fondly",
+                "traditional handicrafts fair",
+                "Imperial City",
+                "hometown of Hue"
+              ],
+              "answer": "One crowded place that I look back on super fondly is a big traditional handicrafts fair held right in front of the Imperial City in my hometown of Hue."
+            },
+            {
+              "id": "part_1_rc_02",
+              "sentence_id": "c27_s02",
+              "cues": [
+                "went there",
+                "few years ago",
+                "pretty funny backstory",
+                "how I ended up going"
+              ],
+              "answer": "I went there a few years ago, and there's actually a pretty funny backstory to how I ended up going."
+            },
+            {
+              "id": "part_1_rc_03",
+              "sentence_id": "c27_s03",
+              "cues": [
+                "day before",
+                "awful day at school",
+                "classmates petty and mean",
+                "achievement of mine",
+                "ended up crying"
+              ],
+              "answer": "The day before, I'd had an awful day at school because some of my classmates were being really petty and mean about an achievement of mine, and I actually ended up crying in class."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Heading Home and Joining Parents",
+      "summary": "Describe taking the bus home and skipping school to join your parents the next morning.",
+      "sentence_ids": [
+        "c27_s04",
+        "c27_s05"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "c27_m08",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "hopped on a bus",
+              "meaning": "got onto a bus quickly and spontaneously"
+            },
+            {
+              "id": "c27_m09",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "play hooky",
+              "meaning": "to skip school without permission"
+            },
+            {
+              "id": "c27_m10",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "tag along with",
+              "meaning": "to go somewhere together with someone else"
+            },
+            {
+              "id": "c27_m11",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "check out this fair",
+              "meaning": "to visit and look around an event"
+            },
+            {
+              "id": "c27_m12",
+              "round": 2,
+              "type": "conjunction",
+              "phrase": "even though",
+              "meaning": "despite the fact that"
+            },
+            {
+              "id": "c27_m13",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "drive into the city center",
+              "meaning": "to travel by car into the downtown area"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words without hints to restore each sentence accurately.",
+          "items": [
+            {
+              "id": "part_2_p1_01",
+              "sentence_id": "c27_s04",
+              "prompt": "I was ___ upset ___ I hopped ___ a bus and rode fourteen kilometers back home, ___ though I had school ___ next day.",
+              "cues": [],
+              "answers": [
+                "so",
+                "that",
+                "on",
+                "even",
+                "the"
+              ],
+              "full_sentence": "I was so upset that I hopped on a bus and rode fourteen kilometers back home, even though I had school the next day."
+            },
+            {
+              "id": "part_2_p1_02",
+              "sentence_id": "c27_s05",
+              "prompt": "Luckily, my parents ___ planning ___ drive into the city center the next morning ___ check out this fair, so I decided to play hooky ___ the morning and tag along ___ them.",
+              "cues": [],
+              "answers": [
+                "were",
+                "to",
+                "to",
+                "for",
+                "with"
+              ],
+              "full_sentence": "Luckily, my parents were planning to drive into the city center the next morning to check out this fair, so I decided to play hooky for the morning and tag along with them."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill in both key vocabulary and grammar structures.",
+          "items": [
+            {
+              "id": "part_2_p2_01",
+              "sentence_id": "c27_s04",
+              "prompt": "I was so ___ that I ___ ___ a bus and ___ fourteen kilometers ___ home, ___ ___ I had school the next day.",
+              "cues": [
+                "adj: distressed",
+                "past verb: jumped",
+                "prep: board a vehicle",
+                "past verb: traveled",
+                "adv: returning",
+                "adv: despite",
+                "conj: contrast (even ___)"
+              ],
+              "answers": [
+                "upset",
+                "hopped",
+                "on",
+                "rode",
+                "back",
+                "even",
+                "though"
+              ],
+              "full_sentence": "I was so upset that I hopped on a bus and rode fourteen kilometers back home, even though I had school the next day."
+            },
+            {
+              "id": "part_2_p2_02",
+              "sentence_id": "c27_s05",
+              "prompt": "___, my parents were ___ to drive into the city ___ the next morning to ___ ___ this fair, so I decided to ___ ___ for the morning and ___ ___ with them.",
+              "cues": [
+                "adv: fortunately",
+                "verb-ing: intending",
+                "noun: downtown core",
+                "verb: inspect",
+                "adv particle: inspect/visit (check ___)",
+                "verb: skip",
+                "noun: truancy slang",
+                "verb: join",
+                "adv particle: accompany (tag ___)"
+              ],
+              "answers": [
+                "Luckily",
+                "planning",
+                "center",
+                "check",
+                "out",
+                "play",
+                "hooky",
+                "tag",
+                "along"
+              ],
+              "full_sentence": "Luckily, my parents were planning to drive into the city center the next morning to check out this fair, so I decided to play hooky for the morning and tag along with them."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues provided.",
+          "items": [
+            {
+              "id": "part_2_p3_01",
+              "sentence_id": "c27_s04",
+              "prompt": "I was ___ ___ ___ I ___ ___ a bus and ___ ___ kilometers ___ ___, ___ ___ I ___ school ___ ___ day.",
+              "cues": [],
+              "answers": [
+                "so",
+                "upset",
+                "that",
+                "hopped",
+                "on",
+                "rode",
+                "fourteen",
+                "back",
+                "home",
+                "even",
+                "though",
+                "had",
+                "the",
+                "next"
+              ],
+              "full_sentence": "I was so upset that I hopped on a bus and rode fourteen kilometers back home, even though I had school the next day."
+            },
+            {
+              "id": "part_2_p3_02",
+              "sentence_id": "c27_s05",
+              "prompt": "___, my parents ___ ___ ___ drive ___ the city ___ ___ next morning ___ ___ ___ this fair, so I ___ ___ ___ ___ ___ the morning and ___ ___ ___ them.",
+              "cues": [],
+              "answers": [
+                "Luckily",
+                "were",
+                "planning",
+                "to",
+                "into",
+                "center",
+                "the",
+                "to",
+                "check",
+                "out",
+                "decided",
+                "to",
+                "play",
+                "hooky",
+                "for",
+                "tag",
+                "along",
+                "with"
+              ],
+              "full_sentence": "Luckily, my parents were planning to drive into the city center the next morning to check out this fair, so I decided to play hooky for the morning and tag along with them."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence aloud or in writing using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "part_2_rc_01",
+              "sentence_id": "c27_s04",
+              "cues": [
+                "so upset",
+                "hopped on a bus",
+                "rode fourteen kilometers",
+                "back home",
+                "even though school next day"
+              ],
+              "answer": "I was so upset that I hopped on a bus and rode fourteen kilometers back home, even though I had school the next day."
+            },
+            {
+              "id": "part_2_rc_02",
+              "sentence_id": "c27_s05",
+              "cues": [
+                "Luckily parents planning",
+                "drive into city center",
+                "check out fair",
+                "play hooky",
+                "tag along with them"
+              ],
+              "answer": "Luckily, my parents were planning to drive into the city center the next morning to check out this fair, so I decided to play hooky for the morning and tag along with them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "The Venue and Traditional Crafts",
+      "summary": "Explain where the fair was held, what it showcased, and why your mom loved visiting the booths.",
+      "sentence_ids": [
+        "c27_s06",
+        "c27_s07",
+        "c27_s08"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "c27_m14",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "set the fair up",
+              "meaning": "to organize and build the event site"
+            },
+            {
+              "id": "c27_m15",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "cost the organizers a fortune",
+              "meaning": "required a huge amount of money to pay for"
+            },
+            {
+              "id": "c27_m16",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "historic citadel",
+              "meaning": "an old fortified royal complex"
+            },
+            {
+              "id": "c27_m17",
+              "round": 2,
+              "type": "verb",
+              "phrase": "showcased",
+              "meaning": "displayed proudly for the public to see"
+            },
+            {
+              "id": "c27_m18",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "weaving sedge handicrafts",
+              "meaning": "making traditional woven goods from marsh grass"
+            },
+            {
+              "id": "c27_m19",
+              "round": 2,
+              "type": "noun",
+              "phrase": "local artisans",
+              "meaning": "skilled craftspeople from the surrounding area"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words without hints to restore each sentence accurately.",
+          "items": [
+            {
+              "id": "part_3_p1_01",
+              "sentence_id": "c27_s06",
+              "prompt": "They set the fair ___ right outside the historic citadel, ___ honestly must ___ cost the organizers a fortune ___ rent.",
+              "cues": [],
+              "answers": [
+                "up",
+                "which",
+                "have",
+                "to"
+              ],
+              "full_sentence": "They set the fair up right outside the historic citadel, which honestly must have cost the organizers a fortune to rent."
+            },
+            {
+              "id": "part_3_p1_02",
+              "sentence_id": "c27_s07",
+              "prompt": "The whole event showcased traditional crafts ___ local villages ___ Hue.",
+              "cues": [],
+              "answers": [
+                "from",
+                "around"
+              ],
+              "full_sentence": "The whole event showcased traditional crafts from local villages around Hue."
+            },
+            {
+              "id": "part_3_p1_03",
+              "sentence_id": "c27_s08",
+              "prompt": "My mom was especially excited ___ check out the booths because she's ___ expert ___ weaving sedge handicrafts and loved seeing ___ other local artisans ___ making.",
+              "cues": [],
+              "answers": [
+                "to",
+                "an",
+                "at",
+                "what",
+                "were"
+              ],
+              "full_sentence": "My mom was especially excited to check out the booths because she's an expert at weaving sedge handicrafts and loved seeing what other local artisans were making."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill in both key vocabulary and grammar structures.",
+          "items": [
+            {
+              "id": "part_3_p2_01",
+              "sentence_id": "c27_s06",
+              "prompt": "They ___ the fair ___ right ___ the ___ citadel, which ___ must have ___ the organizers a ___ to ___.",
+              "cues": [
+                "past verb: arranged",
+                "adv particle: assemble/organize (set ___)",
+                "prep: beyond",
+                "adj: ancient",
+                "adv: frankly",
+                "past verb: required",
+                "noun: large sum",
+                "verb: lease"
+              ],
+              "answers": [
+                "set",
+                "up",
+                "outside",
+                "historic",
+                "honestly",
+                "cost",
+                "fortune",
+                "rent"
+              ],
+              "full_sentence": "They set the fair up right outside the historic citadel, which honestly must have cost the organizers a fortune to rent."
+            },
+            {
+              "id": "part_3_p2_02",
+              "sentence_id": "c27_s07",
+              "prompt": "The ___ event ___ ___ crafts from ___ villages ___ Hue.",
+              "cues": [
+                "adj: entire",
+                "past verb: displayed",
+                "adj: heritage",
+                "adj: nearby",
+                "prep: surrounding"
+              ],
+              "answers": [
+                "whole",
+                "showcased",
+                "traditional",
+                "local",
+                "around"
+              ],
+              "full_sentence": "The whole event showcased traditional crafts from local villages around Hue."
+            },
+            {
+              "id": "part_3_p2_03",
+              "sentence_id": "c27_s08",
+              "prompt": "My mom was ___ excited to check out the ___ because she's an ___ at ___ sedge handicrafts and ___ seeing what other local ___ were ___.",
+              "cues": [
+                "adv: particularly",
+                "noun: stalls",
+                "noun: specialist",
+                "gerund: interlacing",
+                "past verb: adored",
+                "noun: craftspeople",
+                "verb-ing: crafting"
+              ],
+              "answers": [
+                "especially",
+                "booths",
+                "expert",
+                "weaving",
+                "loved",
+                "artisans",
+                "making"
+              ],
+              "full_sentence": "My mom was especially excited to check out the booths because she's an expert at weaving sedge handicrafts and loved seeing what other local artisans were making."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues provided.",
+          "items": [
+            {
+              "id": "part_3_p3_01",
+              "sentence_id": "c27_s06",
+              "prompt": "They ___ the fair ___ ___ ___ the ___ citadel, ___ ___ ___ ___ ___ the organizers ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "set",
+                "up",
+                "right",
+                "outside",
+                "historic",
+                "which",
+                "honestly",
+                "must",
+                "have",
+                "cost",
+                "a",
+                "fortune",
+                "to",
+                "rent"
+              ],
+              "full_sentence": "They set the fair up right outside the historic citadel, which honestly must have cost the organizers a fortune to rent."
+            },
+            {
+              "id": "part_3_p3_02",
+              "sentence_id": "c27_s07",
+              "prompt": "___ ___ event ___ ___ ___ ___ ___ villages ___ Hue.",
+              "cues": [],
+              "answers": [
+                "The",
+                "whole",
+                "showcased",
+                "traditional",
+                "crafts",
+                "from",
+                "local",
+                "around"
+              ],
+              "full_sentence": "The whole event showcased traditional crafts from local villages around Hue."
+            },
+            {
+              "id": "part_3_p3_03",
+              "sentence_id": "c27_s08",
+              "prompt": "My mom was ___ ___ ___ ___ ___ the ___ because ___ ___ ___ ___ ___ sedge handicrafts and ___ ___ ___ other ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "especially",
+                "excited",
+                "to",
+                "check",
+                "out",
+                "booths",
+                "she's",
+                "an",
+                "expert",
+                "at",
+                "weaving",
+                "loved",
+                "seeing",
+                "what",
+                "local",
+                "artisans",
+                "were",
+                "making"
+              ],
+              "full_sentence": "My mom was especially excited to check out the booths because she's an expert at weaving sedge handicrafts and loved seeing what other local artisans were making."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence aloud or in writing using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "part_3_rc_01",
+              "sentence_id": "c27_s06",
+              "cues": [
+                "set the fair up",
+                "right outside historic citadel",
+                "honestly must have cost",
+                "a fortune to rent"
+              ],
+              "answer": "They set the fair up right outside the historic citadel, which honestly must have cost the organizers a fortune to rent."
+            },
+            {
+              "id": "part_3_rc_02",
+              "sentence_id": "c27_s07",
+              "cues": [
+                "whole event showcased",
+                "traditional crafts",
+                "local villages around Hue"
+              ],
+              "answer": "The whole event showcased traditional crafts from local villages around Hue."
+            },
+            {
+              "id": "part_3_rc_03",
+              "sentence_id": "c27_s08",
+              "cues": [
+                "mom especially excited",
+                "check out booths",
+                "expert at weaving sedge handicrafts",
+                "local artisans were making"
+              ],
+              "answer": "My mom was especially excited to check out the booths because she's an expert at weaving sedge handicrafts and loved seeing what other local artisans were making."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "The Crowd, Atmosphere, and Ending",
+      "summary": "Paint the packed atmosphere, why you still enjoyed it, and how it improved your mood.",
+      "sentence_ids": [
+        "c27_s09",
+        "c27_s10",
+        "c27_s11",
+        "c27_s12",
+        "c27_s13"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this part with its clearest meaning.",
+          "items": [
+            {
+              "id": "c27_m20",
+              "round": 1,
+              "type": "adj_phrase",
+              "phrase": "absolutely packed",
+              "meaning": "completely full of people with very little space"
+            },
+            {
+              "id": "c27_m21",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "squeeze through the crowd",
+              "meaning": "to push carefully past many people in a tight space"
+            },
+            {
+              "id": "c27_m22",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "stress me out",
+              "meaning": "to make me feel anxious or overwhelmed"
+            },
+            {
+              "id": "c27_m23",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "lively vibe",
+              "meaning": "an energetic and cheerful atmosphere"
+            },
+            {
+              "id": "c27_m24",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "a total blast",
+              "meaning": "a really fun, enjoyable experience"
+            },
+            {
+              "id": "c27_m25",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "turned my mood around",
+              "meaning": "changed my feelings from sad to happy"
+            },
+            {
+              "id": "c27_m26",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "felt like myself again",
+              "meaning": "recovered my normal, comfortable state of mind"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill in the missing grammar words without hints to restore each sentence accurately.",
+          "items": [
+            {
+              "id": "part_4_p1_01",
+              "sentence_id": "c27_s09",
+              "prompt": "The place ___ absolutely packed.",
+              "cues": [],
+              "answers": [
+                "was"
+              ],
+              "full_sentence": "The place was absolutely packed."
+            },
+            {
+              "id": "part_4_p1_02",
+              "sentence_id": "c27_s10",
+              "prompt": "___ were stalls everywhere selling pottery, ceramics, handmade crafts, ___ street food.",
+              "cues": [],
+              "answers": [
+                "There",
+                "and"
+              ],
+              "full_sentence": "There were stalls everywhere selling pottery, ceramics, handmade crafts, and street food."
+            },
+            {
+              "id": "part_4_p1_03",
+              "sentence_id": "c27_s11",
+              "prompt": "It was ___ jammed ___ I had ___ say \"excuse me\" every two seconds just ___ squeeze through the crowd.",
+              "cues": [],
+              "answers": [
+                "so",
+                "that",
+                "to",
+                "to"
+              ],
+              "full_sentence": "It was so jammed that I had to say \"excuse me\" every two seconds just to squeeze through the crowd."
+            },
+            {
+              "id": "part_4_p1_04",
+              "sentence_id": "c27_s12",
+              "prompt": "Normally that would stress me ___, ___ the crisp, fresh air and lively vibe made it a total blast, especially ___ I got ___ snack ___ tons of free food samples.",
+              "cues": [],
+              "answers": [
+                "out",
+                "but",
+                "since",
+                "to",
+                "on"
+              ],
+              "full_sentence": "Normally that would stress me out, but the crisp, fresh air and lively vibe made it a total blast, especially since I got to snack on tons of free food samples."
+            },
+            {
+              "id": "part_4_p1_05",
+              "sentence_id": "c27_s13",
+              "prompt": "Hanging out ___ my parents there completely turned my mood around, and ___ the time I headed back ___ school that afternoon, I felt ___ myself again.",
+              "cues": [],
+              "answers": [
+                "with",
+                "by",
+                "to",
+                "like"
+              ],
+              "full_sentence": "Hanging out with my parents there completely turned my mood around, and by the time I headed back to school that afternoon, I felt like myself again."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill in both key vocabulary and grammar structures.",
+          "items": [
+            {
+              "id": "part_4_p2_01",
+              "sentence_id": "c27_s09",
+              "prompt": "The place was ___ ___.",
+              "cues": [
+                "adv: completely",
+                "adj: crowded"
+              ],
+              "answers": [
+                "absolutely",
+                "packed"
+              ],
+              "full_sentence": "The place was absolutely packed."
+            },
+            {
+              "id": "part_4_p2_02",
+              "sentence_id": "c27_s10",
+              "prompt": "There were ___ ___ ___ pottery, ceramics, ___ crafts, and street food.",
+              "cues": [
+                "noun: booths",
+                "adv: all around",
+                "verb-ing: vending",
+                "adj: artisanal"
+              ],
+              "answers": [
+                "stalls",
+                "everywhere",
+                "selling",
+                "handmade"
+              ],
+              "full_sentence": "There were stalls everywhere selling pottery, ceramics, handmade crafts, and street food."
+            },
+            {
+              "id": "part_4_p2_03",
+              "sentence_id": "c27_s11",
+              "prompt": "It was so ___ that I had to ___ \"excuse me\" ___ two seconds just to ___ ___ the ___.",
+              "cues": [
+                "adj: overcrowded",
+                "verb: utter",
+                "determiner: each",
+                "verb: press",
+                "prep: across",
+                "noun: throng"
+              ],
+              "answers": [
+                "jammed",
+                "say",
+                "every",
+                "squeeze",
+                "through",
+                "crowd"
+              ],
+              "full_sentence": "It was so jammed that I had to say \"excuse me\" every two seconds just to squeeze through the crowd."
+            },
+            {
+              "id": "part_4_p2_04",
+              "sentence_id": "c27_s12",
+              "prompt": "___ that would ___ me out, but the ___, fresh air and ___ ___ made it a total ___, especially since I got to ___ on ___ of free food ___.",
+              "cues": [
+                "adv: usually",
+                "verb: pressure",
+                "adj: cool",
+                "adj: energetic",
+                "noun: feel",
+                "noun: fun time",
+                "verb: nibble",
+                "noun: heaps",
+                "noun: tasters"
+              ],
+              "answers": [
+                "Normally",
+                "stress",
+                "crisp",
+                "lively",
+                "vibe",
+                "blast",
+                "snack",
+                "tons",
+                "samples"
+              ],
+              "full_sentence": "Normally that would stress me out, but the crisp, fresh air and lively vibe made it a total blast, especially since I got to snack on tons of free food samples."
+            },
+            {
+              "id": "part_4_p2_05",
+              "sentence_id": "c27_s13",
+              "prompt": "___ ___ with my parents there ___ ___ my ___ ___, and by the time I ___ ___ to school that afternoon, I ___ like ___ again.",
+              "cues": [
+                "gerund: spending time",
+                "adv particle: spend time (hang ___)",
+                "adv: totally",
+                "past verb: flipped",
+                "noun: spirits",
+                "adv: reverse",
+                "past verb: traveled",
+                "adv: returning",
+                "past verb: sensed",
+                "pronoun: my own self"
+              ],
+              "answers": [
+                "Hanging",
+                "out",
+                "completely",
+                "turned",
+                "mood",
+                "around",
+                "headed",
+                "back",
+                "felt",
+                "myself"
+              ],
+              "full_sentence": "Hanging out with my parents there completely turned my mood around, and by the time I headed back to school that afternoon, I felt like myself again."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues provided.",
+          "items": [
+            {
+              "id": "part_4_p3_01",
+              "sentence_id": "c27_s09",
+              "prompt": "___ place ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "The",
+                "was",
+                "absolutely",
+                "packed"
+              ],
+              "full_sentence": "The place was absolutely packed."
+            },
+            {
+              "id": "part_4_p3_02",
+              "sentence_id": "c27_s10",
+              "prompt": "___ ___ ___ ___ ___ pottery, ___, ___ crafts, ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "There",
+                "were",
+                "stalls",
+                "everywhere",
+                "selling",
+                "ceramics",
+                "handmade",
+                "and",
+                "street",
+                "food"
+              ],
+              "full_sentence": "There were stalls everywhere selling pottery, ceramics, handmade crafts, and street food."
+            },
+            {
+              "id": "part_4_p3_03",
+              "sentence_id": "c27_s11",
+              "prompt": "It ___ ___ ___ ___ I ___ ___ ___ \"excuse me\" ___ ___ ___ ___ ___ ___ ___ ___ crowd.",
+              "cues": [],
+              "answers": [
+                "was",
+                "so",
+                "jammed",
+                "that",
+                "had",
+                "to",
+                "say",
+                "every",
+                "two",
+                "seconds",
+                "just",
+                "to",
+                "squeeze",
+                "through",
+                "the"
+              ],
+              "full_sentence": "It was so jammed that I had to say \"excuse me\" every two seconds just to squeeze through the crowd."
+            },
+            {
+              "id": "part_4_p3_04",
+              "sentence_id": "c27_s12",
+              "prompt": "___ ___ ___ ___ me ___, ___ the ___, ___ air and ___ ___ ___ it a ___ ___, ___ ___ I ___ ___ ___ ___ ___ of ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Normally",
+                "that",
+                "would",
+                "stress",
+                "out",
+                "but",
+                "crisp",
+                "fresh",
+                "lively",
+                "vibe",
+                "made",
+                "total",
+                "blast",
+                "especially",
+                "since",
+                "got",
+                "to",
+                "snack",
+                "on",
+                "tons",
+                "free",
+                "food",
+                "samples"
+              ],
+              "full_sentence": "Normally that would stress me out, but the crisp, fresh air and lively vibe made it a total blast, especially since I got to snack on tons of free food samples."
+            },
+            {
+              "id": "part_4_p3_05",
+              "sentence_id": "c27_s13",
+              "prompt": "___ ___ ___ my parents ___ ___ ___ my ___ ___, and ___ ___ ___ I ___ ___ ___ school ___ afternoon, I ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Hanging",
+                "out",
+                "with",
+                "there",
+                "completely",
+                "turned",
+                "mood",
+                "around",
+                "by",
+                "the",
+                "time",
+                "headed",
+                "back",
+                "to",
+                "that",
+                "felt",
+                "like",
+                "myself",
+                "again"
+              ],
+              "full_sentence": "Hanging out with my parents there completely turned my mood around, and by the time I headed back to school that afternoon, I felt like myself again."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Rebuild the complete sentence aloud or in writing using the ordered keyword cues.",
+          "items": [
+            {
+              "id": "part_4_rc_01",
+              "sentence_id": "c27_s09",
+              "cues": [
+                "place",
+                "absolutely packed"
+              ],
+              "answer": "The place was absolutely packed."
+            },
+            {
+              "id": "part_4_rc_02",
+              "sentence_id": "c27_s10",
+              "cues": [
+                "stalls everywhere",
+                "selling pottery ceramics",
+                "handmade crafts",
+                "street food"
+              ],
+              "answer": "There were stalls everywhere selling pottery, ceramics, handmade crafts, and street food."
+            },
+            {
+              "id": "part_4_rc_03",
+              "sentence_id": "c27_s11",
+              "cues": [
+                "so jammed",
+                "say excuse me",
+                "every two seconds",
+                "squeeze through the crowd"
+              ],
+              "answer": "It was so jammed that I had to say \"excuse me\" every two seconds just to squeeze through the crowd."
+            },
+            {
+              "id": "part_4_rc_04",
+              "sentence_id": "c27_s12",
+              "cues": [
+                "Normally stress me out",
+                "crisp fresh air",
+                "lively vibe",
+                "total blast",
+                "snack on free food samples"
+              ],
+              "answer": "Normally that would stress me out, but the crisp, fresh air and lively vibe made it a total blast, especially since I got to snack on tons of free food samples."
+            },
+            {
+              "id": "part_4_rc_05",
+              "sentence_id": "c27_s13",
+              "cues": [
+                "Hanging out with parents",
+                "turned my mood around",
+                "by the time headed back",
+                "felt like myself again"
+              ],
+              "answer": "Hanging out with my parents there completely turned my mood around, and by the time I headed back to school that afternoon, I felt like myself again."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify and fix the single grammar, preposition, or collocation error in each sentence.",
+      "items": [
+        {
+          "id": "c27_ec01",
+          "part_ref": "part_1",
+          "flawed": "One crowded place that I look back on super fondly are a big traditional handicrafts fair.",
+          "corrected": "One crowded place that I look back on super fondly is a big traditional handicrafts fair.",
+          "focus": "Subject-verb agreement with 'One crowded place'"
+        },
+        {
+          "id": "c27_ec02",
+          "part_ref": "part_1",
+          "flawed": "I look back into that day super fondly because it cheered me up.",
+          "corrected": "I look back on that day super fondly because it cheered me up.",
+          "focus": "Phrasal verb preposition: look back on (not 'into')"
+        },
+        {
+          "id": "c27_ec03",
+          "part_ref": "part_1",
+          "flawed": "There is actually a pretty funny backstory of how I ended up going.",
+          "corrected": "There is actually a pretty funny backstory to how I ended up going.",
+          "focus": "Preposition after backstory: backstory to"
+        },
+        {
+          "id": "c27_ec04",
+          "part_ref": "part_1",
+          "flawed": "I actually ended up to cry in class because they were so mean.",
+          "corrected": "I actually ended up crying in class because they were so mean.",
+          "focus": "Gerund after end up: ended up crying"
+        },
+        {
+          "id": "c27_ec05",
+          "part_ref": "part_2",
+          "flawed": "I was so upset that I hopped on a bus and ride fourteen kilometers back home.",
+          "corrected": "I was so upset that I hopped on a bus and rode fourteen kilometers back home.",
+          "focus": "Past simple consistency: rode"
+        },
+        {
+          "id": "c27_ec06",
+          "part_ref": "part_2",
+          "flawed": "I hopped on a bus even though I had school in the next day.",
+          "corrected": "I hopped on a bus even though I had school the next day.",
+          "focus": "Time expression without extra preposition"
+        },
+        {
+          "id": "c27_ec07",
+          "part_ref": "part_2",
+          "flawed": "I decided to play hooky for the morning and tag along to them.",
+          "corrected": "I decided to play hooky for the morning and tag along with them.",
+          "focus": "Collocation preposition: tag along with"
+        },
+        {
+          "id": "c27_ec08",
+          "part_ref": "part_3",
+          "flawed": "They set the fair up outside the citadel, which must have costed a fortune to rent.",
+          "corrected": "They set the fair up outside the citadel, which must have cost a fortune to rent.",
+          "focus": "Irregular past participle of cost is cost"
+        },
+        {
+          "id": "c27_ec09",
+          "part_ref": "part_3",
+          "flawed": "She is an expert at weave sedge handicrafts from local villages.",
+          "corrected": "She is an expert at weaving sedge handicrafts from local villages.",
+          "focus": "Gerund after preposition at"
+        },
+        {
+          "id": "c27_ec10",
+          "part_ref": "part_4",
+          "flawed": "It was so jammed that I had to say excuse me just for squeeze through the crowd.",
+          "corrected": "It was so jammed that I had to say excuse me just to squeeze through the crowd.",
+          "focus": "Infinitive of purpose: to squeeze"
+        },
+        {
+          "id": "c27_ec11",
+          "part_ref": "part_4",
+          "flawed": "The fresh air and lively vibe made it a total blast, so I got to snack in free samples.",
+          "corrected": "The fresh air and lively vibe made it a total blast, so I got to snack on free samples.",
+          "focus": "Preposition after snack: snack on"
+        },
+        {
+          "id": "c27_ec12",
+          "part_ref": "part_4",
+          "flawed": "By the time I headed back to school that afternoon, I feel like myself again.",
+          "corrected": "By the time I headed back to school that afternoon, I felt like myself again.",
+          "focus": "Past narrative tense consistency: felt"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Practice reusing each high-value sentence frame across three different IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "c27_ct01",
+          "part_ref": "part_1",
+          "target_frame": "One [place/event] that I look back on super fondly is...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0017",
+              "ielts_question": "Is there a crowded place near where you live?",
+              "context": "Talk about a local market or square you enjoy remembering.",
+              "prompt": "Answer using 'look back on super fondly' for a nearby crowded spot.",
+              "sample_response": "Yes, there's a night market right near my place, and one visit I look back on super fondly is a weekend lantern festival they hosted last autumn."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C112",
+              "ielts_question": "Describe a traditional product made in your country that you like",
+              "context": "Introduce a handmade item with warm personal memories.",
+              "prompt": "Start your answer by framing the traditional product with 'look back on super fondly'.",
+              "sample_response": "One traditional product I look back on super fondly is handwoven sedge mats from local workshops, because my family used them every summer."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1049",
+              "ielts_question": "What do you think of national identity?",
+              "context": "Connect shared memories of public events to cultural identity.",
+              "prompt": "Use the frame to illustrate how cultural places shape identity.",
+              "sample_response": "I think national identity is shaped by shared traditions. For example, one event many locals look back on super fondly is our hometown heritage fair."
+            }
+          ]
+        },
+        {
+          "id": "c27_ct02",
+          "part_ref": "part_1",
+          "target_frame": "there's actually a pretty funny backstory to how I ended up...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0021",
+              "ielts_question": "When was the last time you were in a crowded place?",
+              "context": "Explain an unexpected reason you visited a busy spot.",
+              "prompt": "Describe the last crowded place you visited using 'a pretty funny backstory to how I ended up'.",
+              "sample_response": "It was last Sunday at a book fair, and there's actually a pretty funny backstory to how I ended up going because I originally boarded the wrong bus."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C139",
+              "ielts_question": "Describe a time when you organized or prepared for a happy event",
+              "context": "Introduce how you got involved in planning an event.",
+              "prompt": "Use the frame to explain how you took on an organizing role.",
+              "sample_response": "There's actually a pretty funny backstory to how I ended up coordinating our class reunion: I only offered to make a group chat and suddenly became the planner."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C062",
+              "ielts_question": "Describe a crowded place you went to",
+              "context": "Practice a fresh opening twist for the same cue card.",
+              "prompt": "Open a short story about a crowded concert using the backstory frame.",
+              "sample_response": "There's actually a pretty funny backstory to how I ended up at that packed street concert: my friend won two free tickets five minutes before the show."
+            }
+          ]
+        },
+        {
+          "id": "c27_ct03",
+          "part_ref": "part_2",
+          "target_frame": "I was so [emotion] that I [action], even though...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0018",
+              "ielts_question": "Do you like crowded places?",
+              "context": "Describe a time you braved a crowd despite a drawback.",
+              "prompt": "Use 'so... that..., even though...' to explain your choice.",
+              "sample_response": "Usually no, but once I was so excited to try a new festival that I stayed for three hours, even though it was pouring rain."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C139",
+              "ielts_question": "Describe a time when you organized or prepared for a happy event",
+              "context": "Highlight determination while preparing for an event.",
+              "prompt": "Apply the frame to describe a late-night preparation effort.",
+              "sample_response": "I was so determined to make my sister's party memorable that I stayed up baking, even though I had an early lecture the next morning."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0845",
+              "ielts_question": "People behave differently in crowded places, why do you think this happens?",
+              "context": "Illustrate how strong emotions override hesitation in crowds.",
+              "prompt": "Give a behavioral example using 'so... that..., even though...'.",
+              "sample_response": "Sometimes people get so caught up in the energy that they cheer loudly with strangers, even though they would normally be shy."
+            }
+          ]
+        },
+        {
+          "id": "c27_ct04",
+          "part_ref": "part_2",
+          "target_frame": "check out [event/place] and tag along with [people]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0016",
+              "ielts_question": "Is the city where you live crowded?",
+              "context": "Talk about joining friends to explore busy city spots.",
+              "prompt": "Use 'check out' and 'tag along with' in your answer.",
+              "sample_response": "Yes, especially on weekends, when people love to check out new cafes and tag along with friends in the central district."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0021",
+              "ielts_question": "When was the last time you were in a crowded place?",
+              "context": "Describe going somewhere spontaneously with family.",
+              "prompt": "Mention who you tagged along with and what you checked out.",
+              "sample_response": "Just last week I decided to tag along with my cousins to check out a night food market downtown."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C062",
+              "ielts_question": "Describe a crowded place you went to",
+              "context": "Explain your motivation for visiting the crowded venue.",
+              "prompt": "Link your parents' or friends' plan to your decision using both phrasal verbs.",
+              "sample_response": "My friends wanted to check out the annual book fair, so I happily tagged along with them on Saturday morning."
+            }
+          ]
+        },
+        {
+          "id": "c27_ct05",
+          "part_ref": "part_3",
+          "target_frame": "which honestly must have cost [someone] a fortune to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C139",
+              "ielts_question": "Describe a time when you organized or prepared for a happy event",
+              "context": "Comment on the impressive scale or budget of an event.",
+              "prompt": "Describe an event setup using 'must have cost ... a fortune to'.",
+              "sample_response": "They rented a huge hall with live lighting, which honestly must have cost the committee a fortune to set up."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_1052",
+              "ielts_question": "Is traditional craftsmanship important to the country's industry?",
+              "context": "Discuss the financial cost of preserving heritage workshops.",
+              "prompt": "Use the frame to evaluate investment in craft exhibitions.",
+              "sample_response": "Yes, though hosting major craft expos right in city centers must honestly cost organizers a fortune to rent."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0991",
+              "ielts_question": "What are the differences between traditional and modern agriculture?",
+              "context": "Compare equipment costs in modern farming.",
+              "prompt": "Apply the frame to explain modern farm machinery expenses.",
+              "sample_response": "Modern farms rely on automated harvesters, which honestly must cost smaller growers a fortune to buy and maintain."
+            }
+          ]
+        },
+        {
+          "id": "c27_ct06",
+          "part_ref": "part_3",
+          "target_frame": "showcased traditional [noun] from local villages around [place]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C112",
+              "ielts_question": "Describe a traditional product made in your country that you like",
+              "context": "Explain where you first saw authentic handmade goods.",
+              "prompt": "Use 'showcased traditional ... from local villages' in one sentence.",
+              "sample_response": "I first discovered it at a spring market that showcased traditional ceramics from local villages around the river."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_1052",
+              "ielts_question": "Is traditional craftsmanship important to the country's industry?",
+              "context": "Show how craft fairs promote regional economies.",
+              "prompt": "Describe how festivals support village artisans using the frame.",
+              "sample_response": "It is vital for tourism; events that showcase traditional crafts from local villages around major cities bring real income to rural makers."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C168",
+              "ielts_question": "Describe an interesting traditional story",
+              "context": "Connect folklore performances to local village traditions.",
+              "prompt": "Adapt the frame to a cultural storytelling festival.",
+              "sample_response": "I learned this legend at a heritage night that showcased traditional puppetry from local villages around northern Vietnam."
+            }
+          ]
+        },
+        {
+          "id": "c27_ct07",
+          "part_ref": "part_3",
+          "target_frame": "an expert at [gerund] and loved seeing what other local [people] were making",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C112",
+              "ielts_question": "Describe a traditional product made in your country that you like",
+              "context": "Highlight a family member's admiration for fellow makers.",
+              "prompt": "Use 'an expert at ... and loved seeing what other' for a craftsperson.",
+              "sample_response": "My aunt is an expert at embroidering silk scarves and loved seeing what other local designers were making."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_1052",
+              "ielts_question": "Is traditional craftsmanship important to the country's industry?",
+              "context": "Explain how artisans learn from one another at trade fairs.",
+              "prompt": "Use the frame to show peer learning in traditional crafts.",
+              "sample_response": "Master weavers who are experts at working with bamboo still love seeing what other local artisans are making to spark new ideas."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0991",
+              "ielts_question": "What are the differences between traditional and modern agriculture?",
+              "context": "Compare community knowledge sharing among farmers.",
+              "prompt": "Adapt the frame to traditional growers at a harvest market.",
+              "sample_response": "Older farmers who are experts at reading the seasons often love seeing what other local growers are experimenting with."
+            }
+          ]
+        },
+        {
+          "id": "c27_ct08",
+          "part_ref": "part_4",
+          "target_frame": "It was so jammed that I had to ... just to squeeze through the crowd",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0016",
+              "ielts_question": "Is the city where you live crowded?",
+              "context": "Describe rush-hour density in your hometown.",
+              "prompt": "Use 'so jammed that' and 'squeeze through the crowd'.",
+              "sample_response": "During festival nights, the main street gets so jammed that you have to walk sideways just to squeeze through the crowd."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0017",
+              "ielts_question": "Is there a crowded place near where you live?",
+              "context": "Paint a vivid picture of peak hours at a nearby spot.",
+              "prompt": "Describe how busy it gets using the frame.",
+              "sample_response": "The train station near my home is always busy, and on Mondays it's so jammed that I have to rush just to squeeze through the crowd."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0845",
+              "ielts_question": "People behave differently in crowded places, why do you think this happens?",
+              "context": "Explain how physical tightness changes manners.",
+              "prompt": "Use the frame to lead into a point about politeness in tight spaces.",
+              "sample_response": "When a venue is so jammed that you have to repeat \"excuse me\" just to squeeze through the crowd, some people become extra polite while others get impatient."
+            }
+          ]
+        },
+        {
+          "id": "c27_ct09",
+          "part_ref": "part_4",
+          "target_frame": "Normally that would stress me out, but the [noun phrase] made it a total blast",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0018",
+              "ielts_question": "Do you like crowded places?",
+              "context": "Give a nuanced answer showing when crowds feel fun.",
+              "prompt": "Contrast your usual reaction with an enjoyable crowded memory.",
+              "sample_response": "Normally crowds stress me out, but the lively music and friendly energy at our street fair made it a total blast."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C062",
+              "ielts_question": "Describe a crowded place you went to",
+              "context": "Explain why you enjoyed a packed venue despite the noise.",
+              "prompt": "Use the full contrast frame for the feeling cue point.",
+              "sample_response": "Normally that kind of density would stress me out, but the crisp evening air and great street food made it a total blast."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C139",
+              "ielts_question": "Describe a time when you organized or prepared for a happy event",
+              "context": "Show how event energy overcame pre-event pressure.",
+              "prompt": "Apply the frame to describe hosting a busy celebration.",
+              "sample_response": "Normally managing fifty guests would stress me out, but everyone's laughter and warm vibe made it a total blast."
+            }
+          ]
+        },
+        {
+          "id": "c27_ct10",
+          "part_ref": "part_4",
+          "target_frame": "completely turned my mood around, and by the time I ..., I felt like myself again",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0021",
+              "ielts_question": "When was the last time you were in a crowded place?",
+              "context": "Finish a short anecdote with an emotional recovery.",
+              "prompt": "Close your answer using 'turned my mood around' and 'felt like myself again'.",
+              "sample_response": "Walking through the buzzing market completely turned my mood around, and by the time I got home, I felt like myself again."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C168",
+              "ielts_question": "Describe an interesting traditional story",
+              "context": "Describe the comforting effect of hearing a familiar story.",
+              "prompt": "Use the frame to explain how the story lifted your spirits.",
+              "sample_response": "Listening to my grandma tell that tale completely turned my mood around, and by the time she finished, I felt like myself again."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_1049",
+              "ielts_question": "What do you think of national identity?",
+              "context": "Explain why cultural belonging brings emotional comfort.",
+              "prompt": "Adapt the frame to describe reconnecting with local heritage.",
+              "sample_response": "Being back around familiar food and festivals can completely turn a person's mood around and help them feel like themselves again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Plan your talk for 1 minute using the four-part outline, speak for 2 minutes, then compare your delivery with the full model answer.",
+      "items": [
+        {
+          "id": "c27_sp01",
+          "question": "Describe a crowded place you went to",
+          "cue_points": [
+            "Where this place was and when you went there",
+            "Why you went there and who you went with",
+            "What people were doing there",
+            "And explain how you felt about being in such a crowded place"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Introducing the Fair and the Backstory",
+              "goal": "Name the location and hook the listener with the school backstory.",
+              "keywords": [
+                "super fondly",
+                "Imperial City",
+                "backstory",
+                "petty and mean"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Heading Home and Joining Parents",
+              "goal": "Explain how you ended up attending with your parents.",
+              "keywords": [
+                "hopped on a bus",
+                "city center",
+                "play hooky",
+                "tag along with"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "The Venue and Traditional Crafts",
+              "goal": "Describe the citadel setting and your mom's interest in local artisans.",
+              "keywords": [
+                "historic citadel",
+                "cost a fortune",
+                "weaving sedge",
+                "local artisans"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "The Crowd, Atmosphere, and Ending",
+              "goal": "Contrast the tight crowd with the lively vibe and improved mood.",
+              "keywords": [
+                "absolutely packed",
+                "squeeze through",
+                "total blast",
+                "turned my mood around"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0016",
+              "text": "Is the city where you live crowded?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0017",
+              "text": "Is there a crowded place near where you live?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0018",
+              "text": "Do you like crowded places?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0021",
+              "text": "When was the last time you were in a crowded place?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C062",
+              "text": "Describe a crowded place you went to"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C112",
+              "text": "Describe a traditional product made in your country that you like"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C139",
+              "text": "Describe a time when you organized or prepared for a happy event"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C168",
+              "text": "Describe an interesting traditional story"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0845",
+              "text": "People behave differently in crowded places, why do you think this happens?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1052",
+              "text": "Is traditional craftsmanship important to the country's industry?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_1049",
+              "text": "What do you think of national identity?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0991",
+              "text": "What are the differences between traditional and modern agriculture?"
+            }
+          ],
+          "target_phrases": [
+            "look back on super fondly",
+            "a pretty funny backstory",
+            "ended up crying",
+            "hopped on a bus",
+            "play hooky",
+            "tag along with",
+            "cost the organizers a fortune",
+            "weaving sedge handicrafts",
+            "absolutely packed",
+            "squeeze through the crowd",
+            "a total blast",
+            "turned my mood around",
+            "felt like myself again"
+          ],
+          "model_answer": "One crowded place that I look back on super fondly is a big traditional handicrafts fair held right in front of the Imperial City in my hometown of Hue.\n\nI went there a few years ago, and there's actually a pretty funny backstory to how I ended up going. The day before, I'd had an awful day at school because some of my classmates were being really petty and mean about an achievement of mine, and I actually ended up crying in class. I was so upset that I hopped on a bus and rode fourteen kilometers back home, even though I had school the next day. Luckily, my parents were planning to drive into the city center the next morning to check out this fair, so I decided to play hooky for the morning and tag along with them.\n\nThey set the fair up right outside the historic citadel, which honestly must have cost the organizers a fortune to rent. The whole event showcased traditional crafts from local villages around Hue. My mom was especially excited to check out the booths because she's an expert at weaving sedge handicrafts and loved seeing what other local artisans were making.\n\nThe place was absolutely packed. There were stalls everywhere selling pottery, ceramics, handmade crafts, and street food. It was so jammed that I had to say \"excuse me\" every two seconds just to squeeze through the crowd. Normally that would stress me out, but the crisp, fresh air and lively vibe made it a total blast, especially since I got to snack on tons of free food samples. Hanging out with my parents there completely turned my mood around, and by the time I headed back to school that afternoon, I felt like myself again."
+        }
+      ]
+    }
+  ]
+}

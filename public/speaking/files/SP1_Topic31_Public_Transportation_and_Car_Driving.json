@@ -1,0 +1,2292 @@
+{
+  "topic_id": 31,
+  "topic": "Public Transportation and Car Driving",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 40,
+    "matching_rounds": 4,
+    "core_sentences": 18,
+    "gap_fill_items_total": 54,
+    "pass1_total_blanks": 76,
+    "pass2_total_blanks": 166,
+    "pass3_total_blanks": 288,
+    "context_transfer_prompts": 36,
+    "error_correction_items": 14,
+    "reconstruction_items": 18,
+    "speaking_questions": 9
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "pretty underdeveloped",
+          "meaning": "noticeably lacking modern infrastructure or investment"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "invest in [public transit]",
+          "meaning": "put money and effort into improving a system"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "rush hour is unbearable",
+          "meaning": "peak commuting traffic is too stressful or congested to tolerate"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a pretty remote area",
+          "meaning": "a countryside or isolated region far from major hubs"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "basically nonexistent",
+          "meaning": "almost completely absent or unavailable"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "hop on [a motorbike]",
+          "meaning": "get onto a bike, bus, or vehicle quickly and casually"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "structure",
+          "phrase": "you either [A] or [B]",
+          "meaning": "showing there are only two realistic choices available"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "beg someone to drive you",
+          "meaning": "ask persistently for a ride from someone who owns a vehicle"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "structure",
+          "phrase": "it really depends on [noun]",
+          "meaning": "used to show an answer changes based on a key condition"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "rival [planes]",
+          "meaning": "compete closely with something in quality or speed"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "skip all the [airport] hassle",
+          "meaning": "avoid the annoying steps, queues, or extra effort"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "a different story",
+          "meaning": "a completely contrasting situation or reality"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "win on time",
+          "meaning": "be the better option specifically when speed matters"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "structure",
+          "phrase": "then again",
+          "meaning": "used to introduce a contrasting point after making a claim"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "way outside [the city center]",
+          "meaning": "located very far from the central area"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "less of a hassle",
+          "meaning": "simpler and less annoying to deal with"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "there's no getting around [it]",
+          "meaning": "something cannot be avoided or bypassed"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "sit tight",
+          "meaning": "stay where you are and wait patiently without reacting"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "bumper-to-bumper",
+          "meaning": "so congested that cars are nearly touching each other"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "barely move an inch",
+          "meaning": "make almost zero physical forward progress"
+        },
+        {
+          "id": "m21",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "end up in [the same situation]",
+          "meaning": "finally find yourself in a place or outcome unintentionally"
+        },
+        {
+          "id": "m22",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "make financial sense",
+          "meaning": "be smart and practical in terms of money"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "compared with [local incomes]",
+          "meaning": "measured side by side against another standard"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a luxury, not a necessity",
+          "meaning": "something nice to have rather than essential for daily life"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "go for [an electric SUV]",
+          "meaning": "choose or pick a specific option"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "save on [gas money]",
+          "meaning": "spend less money on a particular recurring expense"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "factor in [feng shui]",
+          "meaning": "include a specific detail when making a decision"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "practical factors come first",
+          "meaning": "useful, real-world considerations take top priority"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a finishing touch",
+          "meaning": "a small final detail added after the main decisions"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a deciding factor",
+          "meaning": "the key reason that determines the final choice"
+        },
+        {
+          "id": "m31",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "neutral and understated",
+          "meaning": "subtle, calm, and not overly bright or flashy"
+        },
+        {
+          "id": "m32",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "keep a low profile",
+          "meaning": "avoid drawing unwanted attention to yourself"
+        },
+        {
+          "id": "m33",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "the last thing on my mind",
+          "meaning": "the least important thing you are thinking about"
+        },
+        {
+          "id": "m34",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "running costs",
+          "meaning": "the ongoing expenses needed to keep operating something"
+        },
+        {
+          "id": "m35",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "feel like a special treat",
+          "meaning": "seem like a rare, enjoyable reward or privilege"
+        },
+        {
+          "id": "m36",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "get motion sick",
+          "meaning": "feel dizzy or nauseous while riding in a moving vehicle"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "hands down",
+          "meaning": "easily and without any serious competition"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "put other people in danger",
+          "meaning": "create a risk of harm or injury for others"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "a ton of practice",
+          "meaning": "a large amount of repeated training and experience"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "leave [the driving] to [someone]",
+          "meaning": "let another person handle a task instead of doing it yourself"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "Most people ___ Vietnam still ride motorbikes ___ electric bikes, since public transportation ___ pretty underdeveloped ___ major cities.",
+          "cues": [],
+          "answers": [
+            "in",
+            "or",
+            "is",
+            "outside"
+          ],
+          "full_sentence": "Most people in Vietnam still ride motorbikes or electric bikes, since public transportation is pretty underdeveloped outside major cities.",
+          "note": "in Vietnam | since + clause | outside major cities"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "Hanoi and Ho Chi Minh City ___ investing ___ it because rush hour is unbearable, but ___ now, motorbikes and Grab are just ___ convenient.",
+          "cues": [],
+          "answers": [
+            "are",
+            "in",
+            "for",
+            "more"
+          ],
+          "full_sentence": "Hanoi and Ho Chi Minh City are investing in it because rush hour is unbearable, but for now, motorbikes and Grab are just more convenient.",
+          "note": "invest in + noun | for now | more convenient"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "I grew ___ ___ a pretty remote area ___ public transportation ___ basically nonexistent, and honestly, there still aren't many buses ___ my hometown.",
+          "cues": [],
+          "answers": [
+            "up",
+            "in",
+            "where",
+            "was",
+            "in"
+          ],
+          "full_sentence": "I grew up in a pretty remote area where public transportation was basically nonexistent, and honestly, there still aren't many buses in my hometown.",
+          "note": "grow up in | area where | there still aren't many"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "If you wanted ___ get ___ a bigger city, or even just somewhere ___ your neighborhood, you either hopped ___ a motorbike or begged someone ___ drive you.",
+          "cues": [],
+          "answers": [
+            "to",
+            "to",
+            "outside",
+            "on",
+            "to"
+          ],
+          "full_sentence": "If you wanted to get to a bigger city, or even just somewhere outside your neighborhood, you either hopped on a motorbike or begged someone to drive you.",
+          "note": "get to a city | either ... or | hop on | beg someone to + V"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "High-speed trains ___, say, China ___ actually rival planes, because you skip ___ ___ check-in and airport hassle.",
+          "cues": [],
+          "answers": [
+            "in",
+            "can",
+            "all",
+            "the"
+          ],
+          "full_sentence": "High-speed trains in, say, China can actually rival planes, because you skip all the check-in and airport hassle.",
+          "note": "rival + noun | skip all the + noun"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Personally, I take trains ___ short ___ medium trips because they're cheaper and less ___ ___ hassle.",
+          "cues": [],
+          "answers": [
+            "for",
+            "and",
+            "of",
+            "a"
+          ],
+          "full_sentence": "Personally, I take trains for short and medium trips because they're cheaper and less of a hassle.",
+          "note": "take trains for + trips | less of a hassle"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "I try ___ avoid rush hour altogether, ___ sometimes there's just ___ getting ___ it.",
+          "cues": [],
+          "answers": [
+            "to",
+            "but",
+            "no",
+            "around"
+          ],
+          "full_sentence": "I try to avoid rush hour altogether, but sometimes there's just no getting around it.",
+          "note": "try to avoid | no getting around + it"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "It's bumper-to-bumper, you ___ barely move ___ inch, ___ everyone just waits.",
+          "cues": [],
+          "answers": [
+            "can",
+            "an",
+            "and"
+          ],
+          "full_sentence": "It's bumper-to-bumper, you can barely move an inch, and everyone just waits.",
+          "note": "bumper-to-bumper | barely move an inch"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "It just doesn't make financial sense ___ Vietnam, since cars are ___ expensive compared ___ local incomes, and I'd barely use ___.",
+          "cues": [],
+          "answers": [
+            "in",
+            "so",
+            "with",
+            "one"
+          ],
+          "full_sentence": "It just doesn't make financial sense in Vietnam, since cars are so expensive compared with local incomes, and I'd barely use one.",
+          "note": "make financial sense | compared with + noun"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "But ___ you asked, if I ever made such ___ purchase, I think I'd go ___ ___ electric SUV to save ___ gas money.",
+          "cues": [],
+          "answers": [
+            "since",
+            "a",
+            "for",
+            "an",
+            "on"
+          ],
+          "full_sentence": "But since you asked, if I ever made such a purchase, I think I'd go for an electric SUV to save on gas money.",
+          "note": "such a + singular noun | go for | save on gas money"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "Color is ___ way ___ show your personality, and some people even factor ___ feng shui, so it's not always ___ looks.",
+          "cues": [],
+          "answers": [
+            "a",
+            "to",
+            "in",
+            "about"
+          ],
+          "full_sentence": "Color is a way to show your personality, and some people even factor in feng shui, so it's not always about looks.",
+          "note": "way to + V | factor in + noun | about looks"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "But cars are ___ expensive in Vietnam ___ practical factors come first, so color ends ___ being more ___ a finishing touch ___ a deciding factor.",
+          "cues": [],
+          "answers": [
+            "so",
+            "that",
+            "up",
+            "of",
+            "than"
+          ],
+          "full_sentence": "But cars are so expensive in Vietnam that practical factors come first, so color ends up being more of a finishing touch than a deciding factor.",
+          "note": "so ... that | end up + V-ing | more of a ... than a ..."
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "I'd probably go ___ something neutral ___ understated rather ___ ___ flashy color.",
+          "cues": [],
+          "answers": [
+            "for",
+            "and",
+            "than",
+            "a"
+          ],
+          "full_sentence": "I'd probably go for something neutral and understated rather than a flashy color.",
+          "note": "go for | rather than + noun"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "Honestly, if I ___ buying a car, color ___ be ___ last thing ___ my mind.",
+          "cues": [],
+          "answers": [
+            "were",
+            "would",
+            "the",
+            "on"
+          ],
+          "full_sentence": "Honestly, if I were buying a car, color would be the last thing on my mind.",
+          "note": "second conditional 'if I were + V-ing, ... would' | on my mind"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "It was ___ relatively poor area, and there weren't many ___, so any car ride felt ___ ___ special treat.",
+          "cues": [],
+          "answers": [
+            "a",
+            "around",
+            "like",
+            "a"
+          ],
+          "full_sentence": "It was a relatively poor area, and there weren't many around, so any car ride felt like a special treat.",
+          "note": "there weren't many around | feel like a special treat"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "It helps ___ I've never gotten motion sick, so I could just sit ___ and relax instead ___ dealing ___ the wind, the cold, and the discomfort ___ a motorbike.",
+          "cues": [],
+          "answers": [
+            "that",
+            "back",
+            "of",
+            "with",
+            "of"
+          ],
+          "full_sentence": "It helps that I've never gotten motion sick, so I could just sit back and relax instead of dealing with the wind, the cold, and the discomfort of a motorbike.",
+          "note": "get motion sick | sit back and relax | instead of + V-ing | deal with"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "Even ___ I did get a license, traffic ___ Vietnam is chaos, so I'd need a ton ___ practice ___ I felt comfortable.",
+          "cues": [],
+          "answers": [
+            "if",
+            "in",
+            "of",
+            "before"
+          ],
+          "full_sentence": "Even if I did get a license, traffic in Vietnam is chaos, so I'd need a ton of practice before I felt comfortable.",
+          "note": "Even if + past | a ton of practice | before I felt comfortable"
+        },
+        {
+          "id": "g18",
+          "sentence_id": "s18",
+          "prompt": "I'd much ___ leave ___ driving ___ someone ___ experienced.",
+          "cues": [],
+          "answers": [
+            "rather",
+            "the",
+            "to",
+            "more"
+          ],
+          "full_sentence": "I'd much rather leave the driving to someone more experienced.",
+          "note": "would much rather + base verb | leave X to someone"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "Most people ___ Vietnam still ride motorbikes ___ electric bikes, since ___ ___ ___ ___ ___ ___ major cities.",
+          "cues": [
+            "prep.",
+            "conj.",
+            "shared/civic",
+            "mass travel",
+            "aux.",
+            "fairly",
+            "lacking growth",
+            "beyond"
+          ],
+          "answers": [
+            "in",
+            "or",
+            "public",
+            "transportation",
+            "is",
+            "pretty",
+            "underdeveloped",
+            "outside"
+          ],
+          "full_sentence": "Most people in Vietnam still ride motorbikes or electric bikes, since public transportation is pretty underdeveloped outside major cities."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "Hanoi and Ho Chi Minh City ___ ___ ___ it because ___ hour ___ ___, but ___ ___, motorbikes and Grab are just ___ ___.",
+          "cues": [
+            "aux.",
+            "funding (V-ing)",
+            "prep.",
+            "peak",
+            "aux.",
+            "too awful to endure",
+            "prep.",
+            "the present",
+            "comparative",
+            "handy/easy"
+          ],
+          "answers": [
+            "are",
+            "investing",
+            "in",
+            "rush",
+            "is",
+            "unbearable",
+            "for",
+            "now",
+            "more",
+            "convenient"
+          ],
+          "full_sentence": "Hanoi and Ho Chi Minh City are investing in it because rush hour is unbearable, but for now, motorbikes and Grab are just more convenient."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "I ___ ___ ___ a pretty ___ area ___ public transportation ___ ___ ___, and honestly, there still aren't ___ buses ___ my hometown.",
+          "cues": [
+            "raised past",
+            "particle",
+            "prep.",
+            "isolated",
+            "rel. adverb",
+            "aux.",
+            "pretty much",
+            "absent",
+            "a lot of",
+            "prep."
+          ],
+          "answers": [
+            "grew",
+            "up",
+            "in",
+            "remote",
+            "where",
+            "was",
+            "basically",
+            "nonexistent",
+            "many",
+            "in"
+          ],
+          "full_sentence": "I grew up in a pretty remote area where public transportation was basically nonexistent, and honestly, there still aren't many buses in my hometown."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "If you ___ ___ ___ ___ a bigger city, or even just somewhere ___ your neighborhood, you ___ ___ ___ a motorbike or ___ someone ___ drive you.",
+          "cues": [
+            "desired past",
+            "infinitive",
+            "reach",
+            "prep.",
+            "beyond",
+            "one of two",
+            "jumped past",
+            "prep.",
+            "pleaded past",
+            "infinitive"
+          ],
+          "answers": [
+            "wanted",
+            "to",
+            "get",
+            "to",
+            "outside",
+            "either",
+            "hopped",
+            "on",
+            "begged",
+            "to"
+          ],
+          "full_sentence": "If you wanted to get to a bigger city, or even just somewhere outside your neighborhood, you either hopped on a motorbike or begged someone to drive you."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "High-speed trains ___, say, China ___ ___ ___ planes, because you ___ ___ ___ check-in and airport ___.",
+          "cues": [
+            "prep.",
+            "modal",
+            "in fact",
+            "match/compete with",
+            "bypass/avoid",
+            "every bit of",
+            "article",
+            "annoyance/trouble"
+          ],
+          "answers": [
+            "in",
+            "can",
+            "actually",
+            "rival",
+            "skip",
+            "all",
+            "the",
+            "hassle"
+          ],
+          "full_sentence": "High-speed trains in, say, China can actually rival planes, because you skip all the check-in and airport hassle."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Personally, I ___ trains ___ ___ ___ ___ trips because they're ___ and ___ ___ ___ ___.",
+          "cues": [
+            "ride/use",
+            "prep.",
+            "brief",
+            "conj.",
+            "mid-range",
+            "lower cost",
+            "reduced amount",
+            "prep.",
+            "article",
+            "nuisance"
+          ],
+          "answers": [
+            "take",
+            "for",
+            "short",
+            "and",
+            "medium",
+            "cheaper",
+            "less",
+            "of",
+            "a",
+            "hassle"
+          ],
+          "full_sentence": "Personally, I take trains for short and medium trips because they're cheaper and less of a hassle."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "I ___ ___ ___ rush hour ___, ___ sometimes there's just ___ ___ ___ it.",
+          "cues": [
+            "attempt",
+            "infinitive",
+            "dodge/evade",
+            "completely",
+            "contrast conj.",
+            "negation",
+            "moving (V-ing)",
+            "particle"
+          ],
+          "answers": [
+            "try",
+            "to",
+            "avoid",
+            "altogether",
+            "but",
+            "no",
+            "getting",
+            "around"
+          ],
+          "full_sentence": "I try to avoid rush hour altogether, but sometimes there's just no getting around it."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "It's ___, you ___ ___ ___ ___ ___, and everyone just ___.",
+          "cues": [
+            "nose-to-tail",
+            "modal",
+            "hardly",
+            "budge",
+            "article",
+            "tiny distance",
+            "stays put"
+          ],
+          "answers": [
+            "bumper-to-bumper",
+            "can",
+            "barely",
+            "move",
+            "an",
+            "inch",
+            "waits"
+          ],
+          "full_sentence": "It's bumper-to-bumper, you can barely move an inch, and everyone just waits."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "It just doesn't ___ ___ ___ ___ Vietnam, since cars are so ___ ___ ___ ___ ___, and I'd ___ use one.",
+          "cues": [
+            "produce",
+            "monetary",
+            "logic",
+            "prep.",
+            "pricey",
+            "measured past",
+            "prep.",
+            "domestic",
+            "earnings",
+            "hardly"
+          ],
+          "answers": [
+            "make",
+            "financial",
+            "sense",
+            "in",
+            "expensive",
+            "compared",
+            "with",
+            "local",
+            "incomes",
+            "barely"
+          ],
+          "full_sentence": "It just doesn't make financial sense in Vietnam, since cars are so expensive compared with local incomes, and I'd barely use one."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "But ___ you asked, if I ever ___ ___ a ___, I think I'd ___ ___ ___ electric SUV to ___ ___ ___ money.",
+          "cues": [
+            "because conj.",
+            "completed past",
+            "that kind of",
+            "buy noun",
+            "opt verb",
+            "prep.",
+            "article",
+            "cut back",
+            "prep.",
+            "fuel"
+          ],
+          "answers": [
+            "since",
+            "made",
+            "such",
+            "purchase",
+            "go",
+            "for",
+            "an",
+            "save",
+            "on",
+            "gas"
+          ],
+          "full_sentence": "But since you asked, if I ever made such a purchase, I think I'd go for an electric SUV to save on gas money."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "Color is a ___ ___ ___ your ___, and some people even ___ ___ feng shui, so it's not ___ ___ ___.",
+          "cues": [
+            "method",
+            "infinitive",
+            "display",
+            "character",
+            "weigh verb",
+            "particle",
+            "every time",
+            "prep.",
+            "appearance"
+          ],
+          "answers": [
+            "way",
+            "to",
+            "show",
+            "personality",
+            "factor",
+            "in",
+            "always",
+            "about",
+            "looks"
+          ],
+          "full_sentence": "Color is a way to show your personality, and some people even factor in feng shui, so it's not always about looks."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "But cars are ___ expensive in Vietnam ___ ___ factors ___ ___, so color ___ ___ ___ more of a ___ ___ than a ___ factor.",
+          "cues": [
+            "degree adv.",
+            "result conj.",
+            "sensible",
+            "arrive",
+            "top spot",
+            "turns out",
+            "particle",
+            "existing (V-ing)",
+            "final",
+            "detail",
+            "pivotal"
+          ],
+          "answers": [
+            "so",
+            "that",
+            "practical",
+            "come",
+            "first",
+            "ends",
+            "up",
+            "being",
+            "finishing",
+            "touch",
+            "deciding"
+          ],
+          "full_sentence": "But cars are so expensive in Vietnam that practical factors come first, so color ends up being more of a finishing touch than a deciding factor."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "I'd ___ ___ ___ something ___ and ___ ___ ___ a ___ color.",
+          "cues": [
+            "likely",
+            "pick verb",
+            "prep.",
+            "muted/plain",
+            "subtle",
+            "instead",
+            "conj.",
+            "loud/showy"
+          ],
+          "answers": [
+            "probably",
+            "go",
+            "for",
+            "neutral",
+            "understated",
+            "rather",
+            "than",
+            "flashy"
+          ],
+          "full_sentence": "I'd probably go for something neutral and understated rather than a flashy color."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "Honestly, ___ I ___ ___ a car, color ___ be the ___ ___ ___ my ___.",
+          "cues": [
+            "conditional",
+            "subjunctive be",
+            "purchasing (V-ing)",
+            "modal",
+            "final",
+            "item",
+            "prep.",
+            "thoughts"
+          ],
+          "answers": [
+            "if",
+            "were",
+            "buying",
+            "would",
+            "last",
+            "thing",
+            "on",
+            "mind"
+          ],
+          "full_sentence": "Honestly, if I were buying a car, color would be the last thing on my mind."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "It was a ___ ___ ___, and there weren't ___ ___, so any car ride ___ ___ a ___ ___.",
+          "cues": [
+            "fairly",
+            "low-income",
+            "region",
+            "plenty",
+            "nearby",
+            "seemed past",
+            "prep.",
+            "rare/extra",
+            "delight/reward"
+          ],
+          "answers": [
+            "relatively",
+            "poor",
+            "area",
+            "many",
+            "around",
+            "felt",
+            "like",
+            "special",
+            "treat"
+          ],
+          "full_sentence": "It was a relatively poor area, and there weren't many around, so any car ride felt like a special treat."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "It ___ that I've ___ ___ ___ ___, so I could just ___ ___ and ___ ___ of ___ ___ the wind, the cold, and the ___ of a motorbike.",
+          "cues": [
+            "aids",
+            "not once",
+            "become past part.",
+            "travel movement",
+            "ill",
+            "lean verb",
+            "particle",
+            "unwind",
+            "in place",
+            "coping (V-ing)",
+            "prep.",
+            "unease"
+          ],
+          "answers": [
+            "helps",
+            "never",
+            "gotten",
+            "motion",
+            "sick",
+            "sit",
+            "back",
+            "relax",
+            "instead",
+            "dealing",
+            "with",
+            "discomfort"
+          ],
+          "full_sentence": "It helps that I've never gotten motion sick, so I could just sit back and relax instead of dealing with the wind, the cold, and the discomfort of a motorbike."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "___ ___ I did get a ___, traffic in Vietnam is ___, so I'd need a ___ ___ ___ ___ I ___ ___.",
+          "cues": [
+            "emphatic adv.",
+            "conditional",
+            "permit",
+            "total disorder",
+            "huge amount",
+            "prep.",
+            "training",
+            "prior to",
+            "sensed past",
+            "at ease"
+          ],
+          "answers": [
+            "Even",
+            "if",
+            "license",
+            "chaos",
+            "ton",
+            "of",
+            "practice",
+            "before",
+            "felt",
+            "comfortable"
+          ],
+          "full_sentence": "Even if I did get a license, traffic in Vietnam is chaos, so I'd need a ton of practice before I felt comfortable."
+        },
+        {
+          "id": "c18",
+          "sentence_id": "s18",
+          "prompt": "I'd ___ ___ ___ ___ driving ___ ___ ___ ___.",
+          "cues": [
+            "far",
+            "prefer adv.",
+            "hand over",
+            "article",
+            "prep.",
+            "a person",
+            "comparative",
+            "seasoned"
+          ],
+          "answers": [
+            "much",
+            "rather",
+            "leave",
+            "the",
+            "to",
+            "someone",
+            "more",
+            "experienced"
+          ],
+          "full_sentence": "I'd much rather leave the driving to someone more experienced."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___ people ___ Vietnam ___ ___ motorbikes ___ electric bikes, ___ ___ ___ ___ ___ ___ ___ ___ cities.",
+          "cues": [],
+          "answers": [
+            "Most",
+            "in",
+            "still",
+            "ride",
+            "or",
+            "since",
+            "public",
+            "transportation",
+            "is",
+            "pretty",
+            "underdeveloped",
+            "outside",
+            "major"
+          ],
+          "full_sentence": "Most people in Vietnam still ride motorbikes or electric bikes, since public transportation is pretty underdeveloped outside major cities."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "Hanoi and Ho Chi Minh City ___ ___ ___ ___ ___ ___ ___ ___ ___, ___ ___ ___, motorbikes and Grab ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "are",
+            "investing",
+            "in",
+            "it",
+            "because",
+            "rush",
+            "hour",
+            "is",
+            "unbearable",
+            "but",
+            "for",
+            "now",
+            "are",
+            "just",
+            "more",
+            "convenient"
+          ],
+          "full_sentence": "Hanoi and Ho Chi Minh City are investing in it because rush hour is unbearable, but for now, motorbikes and Grab are just more convenient."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___, and honestly, ___ ___ aren't ___ buses ___ my hometown.",
+          "cues": [],
+          "answers": [
+            "grew",
+            "up",
+            "in",
+            "a",
+            "pretty",
+            "remote",
+            "area",
+            "where",
+            "public",
+            "transportation",
+            "was",
+            "basically",
+            "nonexistent",
+            "there",
+            "still",
+            "many",
+            "in"
+          ],
+          "full_sentence": "I grew up in a pretty remote area where public transportation was basically nonexistent, and honestly, there still aren't many buses in my hometown."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "___ you ___ ___ ___ ___ ___ ___ city, ___ even just somewhere ___ your neighborhood, you ___ ___ ___ ___ motorbike ___ ___ ___ ___ ___ you.",
+          "cues": [],
+          "answers": [
+            "If",
+            "wanted",
+            "to",
+            "get",
+            "to",
+            "a",
+            "bigger",
+            "or",
+            "outside",
+            "either",
+            "hopped",
+            "on",
+            "a",
+            "or",
+            "begged",
+            "someone",
+            "to",
+            "drive"
+          ],
+          "full_sentence": "If you wanted to get to a bigger city, or even just somewhere outside your neighborhood, you either hopped on a motorbike or begged someone to drive you."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ trains ___, say, China ___ ___ ___ ___, ___ you ___ ___ ___ ___ ___ airport ___.",
+          "cues": [],
+          "answers": [
+            "High-speed",
+            "in",
+            "can",
+            "actually",
+            "rival",
+            "planes",
+            "because",
+            "skip",
+            "all",
+            "the",
+            "check-in",
+            "and",
+            "hassle"
+          ],
+          "full_sentence": "High-speed trains in, say, China can actually rival planes, because you skip all the check-in and airport hassle."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___, I ___ ___ ___ ___ ___ ___ ___ ___ they're ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Personally",
+            "take",
+            "trains",
+            "for",
+            "short",
+            "and",
+            "medium",
+            "trips",
+            "because",
+            "cheaper",
+            "and",
+            "less",
+            "of",
+            "a",
+            "hassle"
+          ],
+          "full_sentence": "Personally, I take trains for short and medium trips because they're cheaper and less of a hassle."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "I ___ ___ ___ ___ ___ ___, ___ ___ there's ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "try",
+            "to",
+            "avoid",
+            "rush",
+            "hour",
+            "altogether",
+            "but",
+            "sometimes",
+            "just",
+            "no",
+            "getting",
+            "around",
+            "it"
+          ],
+          "full_sentence": "I try to avoid rush hour altogether, but sometimes there's just no getting around it."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "___ ___, ___ ___ ___ ___ ___ ___, ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "It's",
+            "bumper-to-bumper",
+            "you",
+            "can",
+            "barely",
+            "move",
+            "an",
+            "inch",
+            "and",
+            "everyone",
+            "just",
+            "waits"
+          ],
+          "full_sentence": "It's bumper-to-bumper, you can barely move an inch, and everyone just waits."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "It just ___ ___ ___ ___ ___ Vietnam, ___ ___ ___ ___ ___ ___ ___ ___ ___, and I'd ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "doesn't",
+            "make",
+            "financial",
+            "sense",
+            "in",
+            "since",
+            "cars",
+            "are",
+            "so",
+            "expensive",
+            "compared",
+            "with",
+            "local",
+            "incomes",
+            "barely",
+            "use",
+            "one"
+          ],
+          "full_sentence": "It just doesn't make financial sense in Vietnam, since cars are so expensive compared with local incomes, and I'd barely use one."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "But ___ you ___, ___ I ___ ___ ___ ___ ___, I think ___ ___ ___ ___ ___ SUV ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "since",
+            "asked",
+            "if",
+            "ever",
+            "made",
+            "such",
+            "a",
+            "purchase",
+            "I'd",
+            "go",
+            "for",
+            "an",
+            "electric",
+            "to",
+            "save",
+            "on",
+            "gas",
+            "money"
+          ],
+          "full_sentence": "But since you asked, if I ever made such a purchase, I think I'd go for an electric SUV to save on gas money."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "___ ___ ___ ___ ___ ___ ___ ___, and some people ___ ___ ___ ___ ___, so it's ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Color",
+            "is",
+            "a",
+            "way",
+            "to",
+            "show",
+            "your",
+            "personality",
+            "even",
+            "factor",
+            "in",
+            "feng",
+            "shui",
+            "not",
+            "always",
+            "about",
+            "looks"
+          ],
+          "full_sentence": "Color is a way to show your personality, and some people even factor in feng shui, so it's not always about looks."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "But ___ ___ ___ ___ in Vietnam ___ ___ ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "cars",
+            "are",
+            "so",
+            "expensive",
+            "that",
+            "practical",
+            "factors",
+            "come",
+            "first",
+            "so",
+            "color",
+            "ends",
+            "up",
+            "being",
+            "more",
+            "of",
+            "a",
+            "finishing",
+            "touch",
+            "than",
+            "a",
+            "deciding",
+            "factor"
+          ],
+          "full_sentence": "But cars are so expensive in Vietnam that practical factors come first, so color ends up being more of a finishing touch than a deciding factor."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "I'd",
+            "probably",
+            "go",
+            "for",
+            "something",
+            "neutral",
+            "and",
+            "understated",
+            "rather",
+            "than",
+            "a",
+            "flashy",
+            "color"
+          ],
+          "full_sentence": "I'd probably go for something neutral and understated rather than a flashy color."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "___, ___ I ___ ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Honestly",
+            "if",
+            "were",
+            "buying",
+            "a",
+            "car",
+            "color",
+            "would",
+            "be",
+            "the",
+            "last",
+            "thing",
+            "on",
+            "my",
+            "mind"
+          ],
+          "full_sentence": "Honestly, if I were buying a car, color would be the last thing on my mind."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "___ ___ ___ ___ ___ ___, and there ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "It",
+            "was",
+            "a",
+            "relatively",
+            "poor",
+            "area",
+            "weren't",
+            "many",
+            "around",
+            "so",
+            "any",
+            "car",
+            "ride",
+            "felt",
+            "like",
+            "a",
+            "special",
+            "treat"
+          ],
+          "full_sentence": "It was a relatively poor area, and there weren't many around, so any car ride felt like a special treat."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "It ___ ___ I've ___ ___ ___ ___, so I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___, the ___, ___ the ___ of a motorbike.",
+          "cues": [],
+          "answers": [
+            "helps",
+            "that",
+            "never",
+            "gotten",
+            "motion",
+            "sick",
+            "could",
+            "just",
+            "sit",
+            "back",
+            "and",
+            "relax",
+            "instead",
+            "of",
+            "dealing",
+            "with",
+            "the",
+            "wind",
+            "cold",
+            "and",
+            "discomfort"
+          ],
+          "full_sentence": "It helps that I've never gotten motion sick, so I could just sit back and relax instead of dealing with the wind, the cold, and the discomfort of a motorbike."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "___ ___ I ___ ___ ___ ___, ___ ___ Vietnam ___ ___, ___ I'd ___ ___ ___ ___ ___ ___ I ___ ___.",
+          "cues": [],
+          "answers": [
+            "Even",
+            "if",
+            "did",
+            "get",
+            "a",
+            "license",
+            "traffic",
+            "in",
+            "is",
+            "chaos",
+            "so",
+            "need",
+            "a",
+            "ton",
+            "of",
+            "practice",
+            "before",
+            "felt",
+            "comfortable"
+          ],
+          "full_sentence": "Even if I did get a license, traffic in Vietnam is chaos, so I'd need a ton of practice before I felt comfortable."
+        },
+        {
+          "id": "x18",
+          "sentence_id": "s18",
+          "prompt": "___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "I'd",
+            "much",
+            "rather",
+            "leave",
+            "the",
+            "driving",
+            "to",
+            "someone",
+            "more",
+            "experienced"
+          ],
+          "full_sentence": "I'd much rather leave the driving to someone more experienced."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "is pretty underdeveloped outside [major cities]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "High-speed internet",
+              "prompt": "Say fiber internet is still weak beyond big urban centers.",
+              "answer": "High-speed fiber internet is pretty underdeveloped outside major cities in my region."
+            },
+            {
+              "label": "B",
+              "context": "Healthcare clinics",
+              "prompt": "Say specialized hospitals are hard to find away from the capital.",
+              "answer": "Specialized healthcare is pretty underdeveloped outside the main metropolitan areas."
+            },
+            {
+              "label": "C",
+              "context": "EV charging stations",
+              "prompt": "Say electric car chargers are rare outside big cities.",
+              "answer": "EV charging infrastructure is still pretty underdeveloped outside major cities."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "you either [A] or [B]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Working from home",
+              "prompt": "Say on rainy days you either order delivery or cook noodles at home.",
+              "answer": "When it pours all evening, you either order delivery or cook instant noodles at home."
+            },
+            {
+              "label": "B",
+              "context": "Small towns",
+              "prompt": "Say in a tiny town you either leave for college or stay and join the family shop.",
+              "answer": "Growing up there, you either moved away for university or worked in a family business."
+            },
+            {
+              "label": "C",
+              "context": "Tight deadlines",
+              "prompt": "Say before a big exam you either pull an all-nighter or accept losing a few points.",
+              "answer": "At that point, you either pull an all-nighter or accept turning in something rough."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "skip all the [noun] hassle",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Online shopping",
+              "prompt": "Say you buy groceries online to avoid parking and checkout lines.",
+              "answer": "I order groceries online so I can skip all the parking and checkout hassle."
+            },
+            {
+              "label": "B",
+              "context": "Digital banking",
+              "prompt": "Say QR payments let you avoid dealing with cash and change.",
+              "answer": "Paying by QR code lets you skip all the cash and exact-change hassle."
+            },
+            {
+              "label": "C",
+              "context": "Direct flights",
+              "prompt": "Say you pay extra for nonstop flights to avoid layovers.",
+              "answer": "I'll gladly pay a little more for a nonstop flight just to skip all the layover hassle."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "there's just no getting around [noun/V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Exam prep",
+              "prompt": "Say if you want a high score, daily practice is unavoidable.",
+              "answer": "If you want a solid score, there's just no getting around daily practice."
+            },
+            {
+              "label": "B",
+              "context": "Taxes and bills",
+              "prompt": "Say living alone means paying utility bills every month.",
+              "answer": "When you live on your own, there's just no getting around monthly utility bills."
+            },
+            {
+              "label": "C",
+              "context": "Commuting in rain",
+              "prompt": "Say during monsoon season you cannot avoid getting a little wet.",
+              "answer": "In September, there's just no getting around getting caught in the rain once in a while."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "bumper-to-bumper / barely move an inch",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Friday evening highway",
+              "prompt": "Say traffic leaving the city on Friday is completely jammed.",
+              "answer": "Every Friday at six, the highway out of town is bumper-to-bumper and you can barely move an inch."
+            },
+            {
+              "label": "B",
+              "context": "Festival night",
+              "prompt": "Say the street around the lake was packed during fireworks.",
+              "answer": "After the fireworks, the whole intersection was bumper-to-bumper and we could barely move an inch."
+            },
+            {
+              "label": "C",
+              "context": "Rainy Monday morning",
+              "prompt": "Say a morning downpour slows the entire commute to a crawl.",
+              "answer": "Whenever it rains on Monday morning, it's bumper-to-bumper and everyone can barely move an inch."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "make financial sense",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Cooking at home",
+              "prompt": "Say ordering takeout every day wastes money.",
+              "answer": "Ordering delivery twice a day just doesn't make financial sense on a student budget."
+            },
+            {
+              "label": "B",
+              "context": "Renting near work",
+              "prompt": "Say living closer to work saves so much commute time and fuel that it pays off.",
+              "answer": "Paying slightly higher rent to walk to work actually makes financial sense in the long run."
+            },
+            {
+              "label": "C",
+              "context": "Gym membership",
+              "prompt": "Say buying an annual pass only works out if you actually go.",
+              "answer": "An expensive gym membership doesn't make financial sense if you only show up twice a month."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "a luxury, not a necessity",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Dishwashers",
+              "prompt": "Say for a small apartment, a dishwasher is nice but not essential.",
+              "answer": "In a tiny one-bedroom apartment, a dishwasher is a luxury, not a necessity."
+            },
+            {
+              "label": "B",
+              "context": "Business class seats",
+              "prompt": "Say upgrading to business class on a short hop is unnecessary.",
+              "answer": "On a two-hour flight, business class is purely a luxury, not a necessity."
+            },
+            {
+              "label": "C",
+              "context": "Designer coffee",
+              "prompt": "Say expensive cafe lattes are optional treats.",
+              "answer": "For me, a six-dollar cafe latte is definitely a luxury, not a necessity."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "ends up being more of [A] than [B]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Phone upgrades",
+              "prompt": "Say a new phone feels more like a nice extra than a real need.",
+              "answer": "Upgrading every year ends up being more of a status symbol than a real need."
+            },
+            {
+              "label": "B",
+              "context": "Group dinners",
+              "prompt": "Say long dinners are really about catching up rather than eating.",
+              "answer": "Going out for hotpot ends up being more of a social catch-up than a meal."
+            },
+            {
+              "label": "C",
+              "context": "Packaging",
+              "prompt": "Say fancy gift wrapping is a bonus rather than what matters.",
+              "answer": "Nice wrapping ends up being more of a bonus than the thing people actually remember."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "keep a low profile",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Social media",
+              "prompt": "Say you rarely post online because you prefer privacy.",
+              "answer": "I barely post on social media because I like keeping a low profile."
+            },
+            {
+              "label": "B",
+              "context": "Fashion",
+              "prompt": "Say you dress in plain colors instead of loud logos.",
+              "answer": "I usually wear dark, simple outfits since I prefer keeping a low profile at work."
+            },
+            {
+              "label": "C",
+              "context": "A new workplace",
+              "prompt": "Say during your first week at a job you observe quietly.",
+              "answer": "In the first week at a new office, I try to keep a low profile and just learn how things work."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "the last thing on my mind",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Moving apartments",
+              "prompt": "Say while hauling boxes you do not care about wall decor.",
+              "answer": "When I'm moving boxes all day, picking curtains is the last thing on my mind."
+            },
+            {
+              "label": "B",
+              "context": "Running late",
+              "prompt": "Say when you are rushing to the airport you ignore outfits.",
+              "answer": "When I'm late for a flight, matching my outfit is the last thing on my mind."
+            },
+            {
+              "label": "C",
+              "context": "Exam week",
+              "prompt": "Say during finals week video games do not even cross your mind.",
+              "answer": "During finals week, keeping up with new TV shows is the last thing on my mind."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "sit back and relax instead of dealing with [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Taking the train",
+              "prompt": "Say on a train you can unwind instead of fighting traffic.",
+              "answer": "On a train, I can just sit back and relax instead of dealing with highway traffic."
+            },
+            {
+              "label": "B",
+              "context": "All-inclusive tour",
+              "prompt": "Say booking a guide lets you unwind instead of planning logistics.",
+              "answer": "With a local guide, we can sit back and relax instead of dealing with ticket lines."
+            },
+            {
+              "label": "C",
+              "context": "Hiring movers",
+              "prompt": "Say paying movers lets you rest instead of carrying furniture.",
+              "answer": "Hiring movers meant we could sit back and relax instead of dealing with heavy stairs."
+            }
+          ]
+        },
+        {
+          "id": "t12",
+          "target_frame": "I'd much rather leave [noun] to someone more experienced",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Electrical repairs",
+              "prompt": "Say you never fix wiring yourself; you call an electrician.",
+              "answer": "When it comes to home wiring, I'd much rather leave it to someone more experienced."
+            },
+            {
+              "label": "B",
+              "context": "Tax filings",
+              "prompt": "Say you hire an accountant to handle tricky tax rules.",
+              "answer": "Taxes stress me out, so I'd much rather leave the paperwork to someone more experienced."
+            },
+            {
+              "label": "C",
+              "context": "Baking wedding cakes",
+              "prompt": "Say you would never bake a tiered cake for a big party yourself.",
+              "answer": "For a huge event, I'd much rather leave the baking to someone more experienced."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Hanoi and Ho Chi Minh City are investing on public transit because rush hour is unbearable.",
+          "corrected": "Hanoi and Ho Chi Minh City are investing in public transit because rush hour is unbearable.",
+          "focus": "verb preposition: 'invest in' (not 'invest on')"
+        },
+        {
+          "id": "e2",
+          "flawed": "I grew up in a remote area which public transportation was basically nonexistent.",
+          "corrected": "I grew up in a remote area where public transportation was basically nonexistent.",
+          "focus": "relative adverb for location: 'area where' (not bare 'which')"
+        },
+        {
+          "id": "e3",
+          "flawed": "You either hopped on a motorbike or begged someone driving you.",
+          "corrected": "You either hopped on a motorbike or begged someone to drive you.",
+          "focus": "verb pattern: 'beg someone to + base verb' (not V-ing)"
+        },
+        {
+          "id": "e4",
+          "flawed": "I take trains for short trips because they're cheaper and less of hassle.",
+          "corrected": "I take trains for short trips because they're cheaper and less of a hassle.",
+          "focus": "fixed phrase requires indefinite article: 'less of a hassle'"
+        },
+        {
+          "id": "e5",
+          "flawed": "Sometimes there's just no getting around to it when traffic gets bad.",
+          "corrected": "Sometimes there's just no getting around it when traffic gets bad.",
+          "focus": "idiom 'get around something' (avoid); 'get around to' means finally doing a task"
+        },
+        {
+          "id": "e6",
+          "flawed": "Cars are so expensive compared to local income that it don't make financial sense.",
+          "corrected": "Cars are so expensive compared to local income that it doesn't make financial sense.",
+          "focus": "third-person singular agreement: 'it doesn't' (not 'it don't')"
+        },
+        {
+          "id": "e7",
+          "flawed": "If I ever made such purchase, I'd go for an electric SUV.",
+          "corrected": "If I ever made such a purchase, I'd go for an electric SUV.",
+          "focus": "countable singular noun requires 'a': 'such a purchase'"
+        },
+        {
+          "id": "e8",
+          "flawed": "I'd go for an electric SUV to save on the gas moneys.",
+          "corrected": "I'd go for an electric SUV to save on gas money.",
+          "focus": "uncountable noun 'money' (never plural 'moneys' here; drop 'the')"
+        },
+        {
+          "id": "e9",
+          "flawed": "Color ends up to be more of a finishing touch than a deciding factor.",
+          "corrected": "Color ends up being more of a finishing touch than a deciding factor.",
+          "focus": "verb pattern: 'end up + V-ing' (not 'end up to be')"
+        },
+        {
+          "id": "e10",
+          "flawed": "Cars are so expensive that practical factors come at first.",
+          "corrected": "Cars are so expensive that practical factors come first.",
+          "focus": "fixed idiom: 'come first' (no preposition 'at')"
+        },
+        {
+          "id": "e11",
+          "flawed": "If I were to buy a car, color would be the last thing in my mind.",
+          "corrected": "If I were to buy a car, color would be the last thing on my mind.",
+          "focus": "fixed idiom preposition: 'on my mind' (not 'in my mind')"
+        },
+        {
+          "id": "e12",
+          "flawed": "I can sit back and relax instead of deal with the wind and the cold.",
+          "corrected": "I can sit back and relax instead of dealing with the wind and the cold.",
+          "focus": "preposition + gerund: 'instead of dealing' (not bare infinitive)"
+        },
+        {
+          "id": "e13",
+          "flawed": "Even if I did get a license, I'd need a ton of practices before I felt comfortable.",
+          "corrected": "Even if I did get a license, I'd need a ton of practice before I felt comfortable.",
+          "focus": "uncountable noun 'practice' (no plural -s)"
+        },
+        {
+          "id": "e14",
+          "flawed": "I'd much rather leaving the driving to someone more experienced.",
+          "corrected": "I'd much rather leave the driving to someone more experienced.",
+          "focus": "modal idiom: 'would rather + bare infinitive' (never V-ing)"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "Most people in Vietnam",
+            "ride motorbikes",
+            "public transportation",
+            "pretty underdeveloped",
+            "outside major cities"
+          ],
+          "answer": "Most people in Vietnam still ride motorbikes or electric bikes, since public transportation is pretty underdeveloped outside major cities."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "Hanoi and Ho Chi Minh City",
+            "investing in it",
+            "rush hour is unbearable",
+            "for now",
+            "just more convenient"
+          ],
+          "answer": "Hanoi and Ho Chi Minh City are investing in it because rush hour is unbearable, but for now, motorbikes and Grab are just more convenient."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "grew up",
+            "pretty remote area",
+            "public transportation",
+            "basically nonexistent",
+            "still aren't many buses"
+          ],
+          "answer": "I grew up in a pretty remote area where public transportation was basically nonexistent, and honestly, there still aren't many buses in my hometown."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "get to a bigger city",
+            "outside your neighborhood",
+            "either ... or",
+            "hopped on a motorbike",
+            "begged someone to drive you"
+          ],
+          "answer": "If you wanted to get to a bigger city, or even just somewhere outside your neighborhood, you either hopped on a motorbike or begged someone to drive you."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "High-speed trains",
+            "in, say, China",
+            "rival planes",
+            "skip all the check-in",
+            "airport hassle"
+          ],
+          "answer": "High-speed trains in, say, China can actually rival planes, because you skip all the check-in and airport hassle."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "Personally",
+            "take trains",
+            "short and medium trips",
+            "cheaper",
+            "less of a hassle"
+          ],
+          "answer": "Personally, I take trains for short and medium trips because they're cheaper and less of a hassle."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "try to avoid",
+            "rush hour altogether",
+            "sometimes",
+            "no getting around it"
+          ],
+          "answer": "I try to avoid rush hour altogether, but sometimes there's just no getting around it."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "bumper-to-bumper",
+            "barely move an inch",
+            "everyone just waits"
+          ],
+          "answer": "It's bumper-to-bumper, you can barely move an inch, and everyone just waits."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "make financial sense",
+            "so expensive",
+            "compared with local incomes",
+            "barely use one"
+          ],
+          "answer": "It just doesn't make financial sense in Vietnam, since cars are so expensive compared with local incomes, and I'd barely use one."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "since you asked",
+            "if I ever made such a purchase",
+            "go for an electric SUV",
+            "save on gas money"
+          ],
+          "answer": "But since you asked, if I ever made such a purchase, I think I'd go for an electric SUV to save on gas money."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "way to show your personality",
+            "even factor in feng shui",
+            "not always about looks"
+          ],
+          "answer": "Color is a way to show your personality, and some people even factor in feng shui, so it's not always about looks."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "so expensive ... that",
+            "practical factors come first",
+            "ends up being",
+            "more of a finishing touch",
+            "than a deciding factor"
+          ],
+          "answer": "But cars are so expensive in Vietnam that practical factors come first, so color ends up being more of a finishing touch than a deciding factor."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "probably go for",
+            "neutral and understated",
+            "rather than",
+            "flashy color"
+          ],
+          "answer": "I'd probably go for something neutral and understated rather than a flashy color."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "if I were buying a car",
+            "color would be",
+            "the last thing on my mind"
+          ],
+          "answer": "Honestly, if I were buying a car, color would be the last thing on my mind."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "relatively poor area",
+            "weren't many around",
+            "any car ride",
+            "felt like a special treat"
+          ],
+          "answer": "It was a relatively poor area, and there weren't many around, so any car ride felt like a special treat."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "never gotten motion sick",
+            "sit back and relax",
+            "instead of dealing with",
+            "wind, cold, and discomfort"
+          ],
+          "answer": "It helps that I've never gotten motion sick, so I could just sit back and relax instead of dealing with the wind, the cold, and the discomfort of a motorbike."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "Even if I did get a license",
+            "traffic ... is chaos",
+            "a ton of practice",
+            "before I felt comfortable"
+          ],
+          "answer": "Even if I did get a license, traffic in Vietnam is chaos, so I'd need a ton of practice before I felt comfortable."
+        },
+        {
+          "id": "r18",
+          "sentence_id": "s18",
+          "cues": [
+            "I'd much rather",
+            "leave the driving to",
+            "someone more experienced"
+          ],
+          "answer": "I'd much rather leave the driving to someone more experienced."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do most people prefer public transportation in your country?",
+          "target_phrases": [
+            "pretty underdeveloped",
+            "invest in it",
+            "rush hour is unbearable",
+            "for now",
+            "more convenient"
+          ],
+          "model_answer": "Not really. Most people in Vietnam still ride motorbikes or electric bikes, since public transportation is pretty underdeveloped outside major cities. Hanoi and Ho Chi Minh City are investing in it because rush hour is unbearable, but for now, motorbikes and Grab are just more convenient.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Did you use public transportation when you were a child?",
+          "target_phrases": [
+            "grew up in a pretty remote area",
+            "basically nonexistent",
+            "get to a bigger city",
+            "hopped on a motorbike",
+            "begged someone to drive you"
+          ],
+          "model_answer": "Not really. I grew up in a pretty remote area where public transportation was basically nonexistent, and honestly, there still aren't many buses in my hometown. If you wanted to get to a bigger city, or even just somewhere outside your neighborhood, you either hopped on a motorbike or begged someone to drive you.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Can you compare the advantages of planes and trains?",
+          "target_phrases": [
+            "it really depends on",
+            "rival planes",
+            "skip all the check-in and airport hassle",
+            "a different story",
+            "wins on time",
+            "then again",
+            "less of a hassle"
+          ],
+          "model_answer": "It really depends on the country. High-speed trains in, say, China can actually rival planes, because you skip all the check-in and airport hassle. Vietnam is a different story. Our railway system is old-fashioned and trains are kind of slow, so flying wins on time. Then again, flights get delayed and airports are way outside the city centers. Personally, I take trains for short and medium trips because they're cheaper and less of a hassle. But Ho Chi Minh City to Hanoi by train? Absolutely not. I'd fly.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "What do you usually do when there's a traffic jam?",
+          "target_phrases": [
+            "avoid rush hour altogether",
+            "no getting around it",
+            "sit tight",
+            "bumper-to-bumper",
+            "barely move an inch",
+            "end up in the same situation"
+          ],
+          "model_answer": "I try to avoid rush hour altogether, but sometimes there's just no getting around it. Once I'm stuck, there's not much I can do except sit tight. It's bumper-to-bumper, you can barely move an inch, and everyone just waits. Mostly I'm thinking about how to get home as fast as possible and, more importantly, how to never end up in the same situation again.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "What type of car would you like to have in the future?",
+          "target_phrases": [
+            "make financial sense",
+            "compared with local incomes",
+            "a luxury, not a necessity",
+            "such a purchase",
+            "go for an electric SUV",
+            "save on gas money"
+          ],
+          "model_answer": "Honestly, I don't think I'll ever own a car. It just doesn't make financial sense in Vietnam, since cars are so expensive compared with local incomes, and I'd barely use one. So when I need to go far, I'd rather hire a car with a driver. They know the local traffic better than I ever will. For me, a car is a luxury, not a necessity. But since you asked, if I ever made such a purchase, I think I'd go for an electric SUV to save on gas money.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "Do you think car colors are important?",
+          "target_phrases": [
+            "show your personality",
+            "factor in feng shui",
+            "practical factors come first",
+            "ends up being",
+            "a finishing touch",
+            "a deciding factor"
+          ],
+          "model_answer": "Kind of, yeah. Color is a way to show your personality, and some people even factor in feng shui, so it's not always about looks. But cars are so expensive in Vietnam that practical factors come first, so color ends up being more of a finishing touch than a deciding factor.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q7",
+          "question": "How important is the color of a car to you?",
+          "target_phrases": [
+            "neutral and understated",
+            "flashy color",
+            "keeping a low profile",
+            "the last thing on my mind",
+            "running costs"
+          ],
+          "model_answer": "Not very. I'd probably go for something neutral and understated rather than a flashy color. I like keeping a low profile on the road, and I save the expressive choices for other parts of my life. Honestly, if I were buying a car, color would be the last thing on my mind. I'd be worrying about the price, the running costs, and whether I even needed one.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q8",
+          "question": "Did you enjoy traveling by car when you were a child?",
+          "target_phrases": [
+            "a real luxury",
+            "felt like a special treat",
+            "gotten motion sick",
+            "sit back and relax",
+            "dealing with the wind"
+          ],
+          "model_answer": "Oh, definitely. Cars were a real luxury where I grew up. It was a relatively poor area, and there weren't many around, so any car ride felt like a special treat. It helps that I've never gotten motion sick, so I could just sit back and relax instead of dealing with the wind, the cold, and the discomfort of a motorbike.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q9",
+          "question": "Would you generally prefer to be the driver or a passenger?",
+          "target_phrases": [
+            "hands down",
+            "putting other people in danger",
+            "traffic in Vietnam is chaos",
+            "a ton of practice",
+            "leave the driving to someone more experienced"
+          ],
+          "model_answer": "Passenger, hands down. I don't even have a license yet, and honestly, I don't trust myself on the road. I'd be the one putting other people in danger. Even if I did get a license, traffic in Vietnam is chaos, so I'd need a ton of practice before I felt comfortable. I'd much rather leave the driving to someone more experienced. I'm a very happy passenger, though.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

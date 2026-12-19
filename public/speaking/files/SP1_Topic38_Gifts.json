@@ -1,0 +1,1361 @@
+{
+  "topic_id": 38,
+  "topic": "Gifts",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 24,
+    "matching_rounds": 2,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 34,
+    "pass2_total_blanks": 72,
+    "pass3_total_blanks": 108,
+    "context_transfer_prompts": 27,
+    "error_correction_items": 12,
+    "reconstruction_items": 12,
+    "speaking_questions": 4
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "picky about [what I buy]",
+          "meaning": "fussy and hard to please when making choices"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "hold [gifts] to the same standard",
+          "meaning": "judge something by the exact same high expectations"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "gather dust in a cupboard",
+          "meaning": "sit unused and forgotten for a long time"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "know [someone] inside out",
+          "meaning": "know every detail of a person's tastes, habits, and character"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a good addition",
+          "meaning": "a useful or welcome item that fits nicely with what someone has"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "practical needs",
+          "meaning": "useful, everyday requirements rather than purely decorative wants"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "something redundant",
+          "meaning": "an unnecessary extra item that duplicates what someone already owns"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "turn into [a full-fledged research project]",
+          "meaning": "gradually grow or transform into a major, involved task"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a full-fledged research project",
+          "meaning": "a complete, serious effort involving lots of checking and comparing"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "genuinely appreciate",
+          "meaning": "truly value and feel thankful for something"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "unfold into [layers]",
+          "meaning": "open flat piece by piece to reveal separate sections inside"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "personal messages",
+          "meaning": "custom notes written specifically for one recipient"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "take ages",
+          "meaning": "require a very long time to finish"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "handmade gifts",
+          "meaning": "presents crafted by hand rather than bought in a store"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "structure",
+          "phrase": "what makes [handmade gifts] special is that [clause]",
+          "meaning": "a cleft frame highlighting the exact reason something stands out"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "spend [your] time and effort on [something]",
+          "meaning": "invest hours and hard work into creating or doing something"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "lean toward [handmade gifts]",
+          "meaning": "slightly favor or prefer one option over another"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "the price tag",
+          "meaning": "the monetary cost or sticker value of an item"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "mean more than [the price tag]",
+          "meaning": "carry greater emotional worth than financial cost"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "luxury gifts",
+          "meaning": "expensive, high-end designer or prestige presents"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "kind of risky",
+          "meaning": "somewhat uncertain or likely to go wrong"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "feel obliged to reciprocate",
+          "meaning": "feel pressured to return a favor or give something of equal value"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "gift-giving",
+          "meaning": "the social custom or practice of giving presents"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a financial transaction",
+          "meaning": "a cold exchange of money or value instead of genuine warmth"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I'm picky ___ what I buy ___ myself, so I hold gifts ___ the same standard, and I hate the idea ___ something gathering dust ___ a cupboard.",
+          "cues": [],
+          "answers": [
+            "about",
+            "for",
+            "to",
+            "of",
+            "in"
+          ],
+          "full_sentence": "I'm picky about what I buy for myself, so I hold gifts to the same standard, and I hate the idea of something gathering dust in a cupboard.",
+          "note": "picky about | hold X to the same standard | idea of + V-ing | in a cupboard"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "I'm much better ___ people I know inside ___, like my family and best friends.",
+          "cues": [],
+          "answers": [
+            "with",
+            "out"
+          ],
+          "full_sentence": "I'm much better with people I know inside out, like my family and best friends.",
+          "note": "better with people | know someone inside out"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "Then I know ___ they own, what they need, and what ___ actually be ___ good addition.",
+          "cues": [],
+          "answers": [
+            "what",
+            "would",
+            "a"
+          ],
+          "full_sentence": "Then I know what they own, what they need, and what would actually be a good addition.",
+          "note": "parallel noun clauses: what they own/need/would be | a good addition"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "Their personality, interests, practical needs, and ___ they already own, ___ I don't buy something redundant.",
+          "cues": [],
+          "answers": [
+            "what",
+            "so"
+          ],
+          "full_sentence": "Their personality, interests, practical needs, and what they already own, so I don't buy something redundant.",
+          "note": "what they already own | so (purpose/result)"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I'm picky, so it turns ___ ___ full-fledged research project, but I want it ___ ___ something they'll genuinely appreciate.",
+          "cues": [],
+          "answers": [
+            "into",
+            "a",
+            "to",
+            "be"
+          ],
+          "full_sentence": "I'm picky, so it turns into a full-fledged research project, but I want it to be something they'll genuinely appreciate.",
+          "note": "turn into | want it to be"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "A few years ago, I made ___ explosion box ___ my best friend.",
+          "cues": [],
+          "answers": [
+            "an",
+            "for"
+          ],
+          "full_sentence": "A few years ago, I made an explosion box for my best friend.",
+          "note": "an (before vowel sound) | made X for someone"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "It's a decorative box ___ unfolds ___ layers when you open it, ___ photos, patterns, little decorations, and personal messages inside.",
+          "cues": [],
+          "answers": [
+            "that",
+            "into",
+            "with"
+          ],
+          "full_sentence": "It's a decorative box that unfolds into layers when you open it, with photos, patterns, little decorations, and personal messages inside.",
+          "note": "relative 'that' | unfold into | with + noun list"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I remember ___ took ages, but I loved it ___ much.",
+          "cues": [],
+          "answers": [
+            "it",
+            "so"
+          ],
+          "full_sentence": "I remember it took ages, but I loved it so much.",
+          "note": "take ages | loved it so much"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "I suppose ___ makes handmade gifts special ___ that you spend your time and effort ___ something made ___ that one person.",
+          "cues": [],
+          "answers": [
+            "what",
+            "is",
+            "on",
+            "for"
+          ],
+          "full_sentence": "I suppose what makes handmade gifts special is that you spend your time and effort on something made for that one person.",
+          "note": "cleft 'what makes X special is that' | spend time and effort on | made for"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "They're more personal, and the effort ___ mean more ___ the price tag.",
+          "cues": [],
+          "answers": [
+            "can",
+            "than"
+          ],
+          "full_sentence": "They're more personal, and the effort can mean more than the price tag.",
+          "note": "modal 'can' | comparative 'more than'"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "Luxury gifts are kind ___ risky, and they can make ___ other person feel obliged ___ reciprocate.",
+          "cues": [],
+          "answers": [
+            "of",
+            "the",
+            "to"
+          ],
+          "full_sentence": "Luxury gifts are kind of risky, and they can make the other person feel obliged to reciprocate.",
+          "note": "kind of | make someone feel + adj | obliged to + V"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I don't want gift-giving ___ become ___ financial transaction.",
+          "cues": [],
+          "answers": [
+            "to",
+            "a"
+          ],
+          "full_sentence": "I don't want gift-giving to become a financial transaction.",
+          "note": "want X to become | article 'a'"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I'm ___ ___ what I buy ___ myself, so I ___ gifts ___ the same ___, and I hate the idea ___ something ___ ___ ___ a cupboard.",
+          "cues": [
+            "fussy",
+            "prep.",
+            "prep.",
+            "keep/apply",
+            "prep.",
+            "bar/level",
+            "prep.",
+            "collecting",
+            "grime",
+            "prep."
+          ],
+          "answers": [
+            "picky",
+            "about",
+            "for",
+            "hold",
+            "to",
+            "standard",
+            "of",
+            "gathering",
+            "dust",
+            "in"
+          ],
+          "full_sentence": "I'm picky about what I buy for myself, so I hold gifts to the same standard, and I hate the idea of something gathering dust in a cupboard."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "I'm ___ better ___ people I ___ ___ ___, like my family and best friends.",
+          "cues": [
+            "far",
+            "prep.",
+            "verb",
+            "adverb",
+            "particle"
+          ],
+          "answers": [
+            "much",
+            "with",
+            "know",
+            "inside",
+            "out"
+          ],
+          "full_sentence": "I'm much better with people I know inside out, like my family and best friends."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "Then I know ___ they ___, what they need, and what ___ ___ be ___ good ___.",
+          "cues": [
+            "pronoun",
+            "possess",
+            "modal",
+            "really",
+            "article",
+            "extra item"
+          ],
+          "answers": [
+            "what",
+            "own",
+            "would",
+            "actually",
+            "a",
+            "addition"
+          ],
+          "full_sentence": "Then I know what they own, what they need, and what would actually be a good addition."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "Their personality, interests, ___ ___, and ___ they already own, ___ I don't buy something ___.",
+          "cues": [
+            "useful",
+            "wants/reqs",
+            "pronoun",
+            "conj.",
+            "unnecessary"
+          ],
+          "answers": [
+            "practical",
+            "needs",
+            "what",
+            "so",
+            "redundant"
+          ],
+          "full_sentence": "Their personality, interests, practical needs, and what they already own, so I don't buy something redundant."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I'm picky, so it ___ ___ a ___ research ___, but I want it ___ be something they'll ___ ___.",
+          "cues": [
+            "shifts",
+            "prep.",
+            "complete",
+            "task",
+            "infinitive",
+            "truly",
+            "value"
+          ],
+          "answers": [
+            "turns",
+            "into",
+            "full-fledged",
+            "project",
+            "to",
+            "genuinely",
+            "appreciate"
+          ],
+          "full_sentence": "I'm picky, so it turns into a full-fledged research project, but I want it to be something they'll genuinely appreciate."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "A ___ years ago, I ___ ___ explosion box ___ my best friend.",
+          "cues": [
+            "couple/several",
+            "crafted",
+            "article",
+            "prep."
+          ],
+          "answers": [
+            "few",
+            "made",
+            "an",
+            "for"
+          ],
+          "full_sentence": "A few years ago, I made an explosion box for my best friend."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "It's a ___ box ___ ___ ___ ___ when you open it, ___ photos, patterns, little decorations, and personal ___ inside.",
+          "cues": [
+            "ornamental",
+            "rel. pronoun",
+            "opens out",
+            "prep.",
+            "tiers/levels",
+            "prep.",
+            "notes"
+          ],
+          "answers": [
+            "decorative",
+            "that",
+            "unfolds",
+            "into",
+            "layers",
+            "with",
+            "messages"
+          ],
+          "full_sentence": "It's a decorative box that unfolds into layers when you open it, with photos, patterns, little decorations, and personal messages inside."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I ___ it ___ ___, but I loved it ___ much.",
+          "cues": [
+            "recall",
+            "verb",
+            "forever",
+            "adverb"
+          ],
+          "answers": [
+            "remember",
+            "took",
+            "ages",
+            "so"
+          ],
+          "full_sentence": "I remember it took ages, but I loved it so much."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "I ___ ___ makes handmade gifts special ___ that you ___ your time and ___ ___ something ___ ___ that one person.",
+          "cues": [
+            "guess",
+            "pronoun",
+            "verb",
+            "invest",
+            "work/energy",
+            "prep.",
+            "crafted",
+            "prep."
+          ],
+          "answers": [
+            "suppose",
+            "what",
+            "is",
+            "spend",
+            "effort",
+            "on",
+            "made",
+            "for"
+          ],
+          "full_sentence": "I suppose what makes handmade gifts special is that you spend your time and effort on something made for that one person."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "They're more ___, and the ___ ___ mean more ___ the price ___.",
+          "cues": [
+            "intimate/custom",
+            "hard work",
+            "modal",
+            "conj.",
+            "label"
+          ],
+          "answers": [
+            "personal",
+            "effort",
+            "can",
+            "than",
+            "tag"
+          ],
+          "full_sentence": "They're more personal, and the effort can mean more than the price tag."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "Luxury gifts are kind ___ ___, and they can ___ the ___ person feel ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "chancy",
+            "verb",
+            "det.",
+            "pressured",
+            "infinitive",
+            "return the favor"
+          ],
+          "answers": [
+            "of",
+            "risky",
+            "make",
+            "other",
+            "obliged",
+            "to",
+            "reciprocate"
+          ],
+          "full_sentence": "Luxury gifts are kind of risky, and they can make the other person feel obliged to reciprocate."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I don't want gift-giving ___ ___ a ___ ___.",
+          "cues": [
+            "infinitive",
+            "turn into",
+            "monetary",
+            "deal/exchange"
+          ],
+          "answers": [
+            "to",
+            "become",
+            "financial",
+            "transaction"
+          ],
+          "full_sentence": "I don't want gift-giving to become a financial transaction."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I'm ___ ___ what I buy ___ ___, so I ___ gifts ___ the ___ ___, and I hate the ___ ___ something ___ ___ ___ a ___.",
+          "cues": [],
+          "answers": [
+            "picky",
+            "about",
+            "for",
+            "myself",
+            "hold",
+            "to",
+            "same",
+            "standard",
+            "idea",
+            "of",
+            "gathering",
+            "dust",
+            "in",
+            "cupboard"
+          ],
+          "full_sentence": "I'm picky about what I buy for myself, so I hold gifts to the same standard, and I hate the idea of something gathering dust in a cupboard."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "I'm ___ ___ ___ ___ I ___ ___ ___, like my family and best friends.",
+          "cues": [],
+          "answers": [
+            "much",
+            "better",
+            "with",
+            "people",
+            "know",
+            "inside",
+            "out"
+          ],
+          "full_sentence": "I'm much better with people I know inside out, like my family and best friends."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "Then I know ___ they ___, ___ they ___, and ___ ___ ___ be ___ good ___.",
+          "cues": [],
+          "answers": [
+            "what",
+            "own",
+            "what",
+            "need",
+            "what",
+            "would",
+            "actually",
+            "a",
+            "addition"
+          ],
+          "full_sentence": "Then I know what they own, what they need, and what would actually be a good addition."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "Their ___, interests, ___ ___, and ___ they ___ ___, ___ I don't buy something ___.",
+          "cues": [],
+          "answers": [
+            "personality",
+            "practical",
+            "needs",
+            "what",
+            "already",
+            "own",
+            "so",
+            "redundant"
+          ],
+          "full_sentence": "Their personality, interests, practical needs, and what they already own, so I don't buy something redundant."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I'm ___, so it ___ ___ ___ ___ ___ ___, but I want it ___ ___ something they'll ___ ___.",
+          "cues": [],
+          "answers": [
+            "picky",
+            "turns",
+            "into",
+            "a",
+            "full-fledged",
+            "research",
+            "project",
+            "to",
+            "be",
+            "genuinely",
+            "appreciate"
+          ],
+          "full_sentence": "I'm picky, so it turns into a full-fledged research project, but I want it to be something they'll genuinely appreciate."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "A ___ years ___, I ___ ___ ___ box ___ my best friend.",
+          "cues": [],
+          "answers": [
+            "few",
+            "ago",
+            "made",
+            "an",
+            "explosion",
+            "for"
+          ],
+          "full_sentence": "A few years ago, I made an explosion box for my best friend."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "It's a ___ box ___ ___ ___ ___ when you ___ it, ___ photos, ___, little decorations, and ___ ___ inside.",
+          "cues": [],
+          "answers": [
+            "decorative",
+            "that",
+            "unfolds",
+            "into",
+            "layers",
+            "open",
+            "with",
+            "patterns",
+            "personal",
+            "messages"
+          ],
+          "full_sentence": "It's a decorative box that unfolds into layers when you open it, with photos, patterns, little decorations, and personal messages inside."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I ___ it ___ ___, but I ___ it ___ ___.",
+          "cues": [],
+          "answers": [
+            "remember",
+            "took",
+            "ages",
+            "loved",
+            "so",
+            "much"
+          ],
+          "full_sentence": "I remember it took ages, but I loved it so much."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "I ___ ___ ___ ___ gifts special ___ ___ you ___ your ___ and ___ ___ something ___ ___ that one person.",
+          "cues": [],
+          "answers": [
+            "suppose",
+            "what",
+            "makes",
+            "handmade",
+            "is",
+            "that",
+            "spend",
+            "time",
+            "effort",
+            "on",
+            "made",
+            "for"
+          ],
+          "full_sentence": "I suppose what makes handmade gifts special is that you spend your time and effort on something made for that one person."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "They're ___ ___, and the ___ ___ ___ more ___ the ___ ___.",
+          "cues": [],
+          "answers": [
+            "more",
+            "personal",
+            "effort",
+            "can",
+            "mean",
+            "than",
+            "price",
+            "tag"
+          ],
+          "full_sentence": "They're more personal, and the effort can mean more than the price tag."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "Luxury gifts are ___ ___ ___, and they ___ ___ the ___ person ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "kind",
+            "of",
+            "risky",
+            "can",
+            "make",
+            "other",
+            "feel",
+            "obliged",
+            "to",
+            "reciprocate"
+          ],
+          "full_sentence": "Luxury gifts are kind of risky, and they can make the other person feel obliged to reciprocate."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "I don't ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "want",
+            "gift-giving",
+            "to",
+            "become",
+            "a",
+            "financial",
+            "transaction"
+          ],
+          "full_sentence": "I don't want gift-giving to become a financial transaction."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "hold [gifts] to the same standard",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Dining out",
+              "prompt": "Say you judge cafe meals by the quality of your home cooking.",
+              "answer": "Because I bake at home, I tend to hold cafe pastries to the same high standard."
+            },
+            {
+              "label": "B",
+              "context": "Teamwork",
+              "prompt": "Say a good manager expects the same reliability from everyone.",
+              "answer": "Our team lead is fair because she holds every single person to the same standard."
+            },
+            {
+              "label": "C",
+              "context": "Buying electronics",
+              "prompt": "Say you expect a new budget phone to work as smoothly as your old one.",
+              "answer": "Even on a tight budget, I still hold phones to the same standard for battery life."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "gather dust in a cupboard",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Kitchen gadgets",
+              "prompt": "Say an air fryer you rarely use just sits on the shelf.",
+              "answer": "I skipped the waffle maker because I knew it would just gather dust in a cupboard."
+            },
+            {
+              "label": "B",
+              "context": "Board games",
+              "prompt": "Say complicated games often stay unopened after game night.",
+              "answer": "We bought a huge strategy board game last year, and now it's just gathering dust in a cupboard."
+            },
+            {
+              "label": "C",
+              "context": "Old textbooks",
+              "prompt": "Say finished course books sit untouched for years.",
+              "answer": "All my freshman textbooks are still gathering dust in a cupboard back at my parents' house."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "know [someone] inside out",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Childhood friend",
+              "prompt": "Say you understand your closest friend's moods instantly.",
+              "answer": "We've been friends since elementary school, so I know her inside out."
+            },
+            {
+              "label": "B",
+              "context": "Neighborhood",
+              "prompt": "Say you are familiar with every alley and cafe where you grew up.",
+              "answer": "After living in the same district for twenty years, I know every street corner inside out."
+            },
+            {
+              "label": "C",
+              "context": "Favorite software",
+              "prompt": "Say you know every shortcut in a tool you use daily.",
+              "answer": "I use that spreadsheet app every day at work, so I know the shortcuts inside out."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "turn into [a full-fledged research project]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Buying a mattress",
+              "prompt": "Say a quick online search turned into hours of comparing specs.",
+              "answer": "Shopping for a new pillow somehow turned into a full-fledged research project."
+            },
+            {
+              "label": "B",
+              "context": "Planning a weekend trip",
+              "prompt": "Say picking a lunch spot led to an entire spreadsheet.",
+              "answer": "Booking a two-day beach trip turned into a full-fledged research project once we started reading reviews."
+            },
+            {
+              "label": "C",
+              "context": "Fixing a bike",
+              "prompt": "Say tightening one bolt turned into watching dozens of videos.",
+              "answer": "What should have been a quick bike tune-up turned into a full-fledged research project."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "take ages",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Commuting in traffic",
+              "prompt": "Say getting across town in the rain is painfully slow.",
+              "answer": "Getting across town during rush hour always takes ages when it rains."
+            },
+            {
+              "label": "B",
+              "context": "Slow checkout",
+              "prompt": "Say updating your laptop right before a call takes forever.",
+              "answer": "My laptop decided to install updates right before class, and it took ages to restart."
+            },
+            {
+              "label": "C",
+              "context": "Learning a song",
+              "prompt": "Say mastering one tricky guitar chord took weeks.",
+              "answer": "Learning to play that guitar intro cleanly took ages, but it finally clicked."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "spend [your] time and effort on [something]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Home renovation",
+              "prompt": "Say painting a bedroom properly takes patience.",
+              "answer": "I'd rather spend my time and effort on prepping the walls properly than fixing sloppy paint later."
+            },
+            {
+              "label": "B",
+              "context": "Exam prep",
+              "prompt": "Say focus on weak topics instead of re-reading easy notes.",
+              "answer": "You should spend your time and effort on the chapters that actually confuse you."
+            },
+            {
+              "label": "C",
+              "context": "Cooking for guests",
+              "prompt": "Say making one great homemade dessert feels rewarding.",
+              "answer": "I love spending my time and effort on a homemade dish when friends come over for dinner."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "lean toward [handmade gifts]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Vacation style",
+              "prompt": "Say you usually pick quiet mountain towns over crowded beaches.",
+              "answer": "When I plan a holiday, I usually lean toward quiet mountain towns rather than busy resorts."
+            },
+            {
+              "label": "B",
+              "context": "Reading format",
+              "prompt": "Say you slightly prefer printed books over e-readers.",
+              "answer": "I use an e-reader on flights, but at home I still lean toward physical books."
+            },
+            {
+              "label": "C",
+              "context": "Work hours",
+              "prompt": "Say you favor early mornings over late nights.",
+              "answer": "Given the choice, I lean toward starting work early so my evenings stay free."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "mean more than [the price tag]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Handwritten card",
+              "prompt": "Say a thoughtful note outweighs the cost of a present.",
+              "answer": "A sincere handwritten card on my birthday always means more than the price tag on a box."
+            },
+            {
+              "label": "B",
+              "context": "Showing up",
+              "prompt": "Say a friend making time for you matters more than fancy dinners.",
+              "answer": "Just having a friend check in after a rough week means more than any expensive dinner."
+            },
+            {
+              "label": "C",
+              "context": "Family heirloom",
+              "prompt": "Say an old watch carries memories beyond its resale value.",
+              "answer": "My grandfather's old watch isn't worth much money, yet it means more than the price tag."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "feel obliged to reciprocate",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Coworker favors",
+              "prompt": "Say you feel pressured to buy lunch back after someone treats you.",
+              "answer": "When a coworker covers my coffee three times in a row, I feel obliged to reciprocate."
+            },
+            {
+              "label": "B",
+              "context": "Holiday cards",
+              "prompt": "Say getting a surprise card makes you rush to send one back.",
+              "answer": "If a neighbor drops off homemade cookies, I immediately feel obliged to reciprocate somehow."
+            },
+            {
+              "label": "C",
+              "context": "Dinner invitations",
+              "prompt": "Say after friends host you twice, you feel you should host next.",
+              "answer": "After going to their house for dinner twice, I felt obliged to reciprocate and host game night."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I'm picky about what I buy for me, so I hold gifts to the same standard.",
+          "corrected": "I'm picky about what I buy for myself, so I hold gifts to the same standard.",
+          "focus": "reflexive pronoun: 'buy for myself' (same subject and object)"
+        },
+        {
+          "id": "e2",
+          "flawed": "I hate the idea of something gather dust in a cupboard.",
+          "corrected": "I hate the idea of something gathering dust in a cupboard.",
+          "focus": "gerund/participle after 'of': 'gathering dust' (not bare 'gather')"
+        },
+        {
+          "id": "e3",
+          "flawed": "I'm much better with people I know inside and outside.",
+          "corrected": "I'm much better with people I know inside out.",
+          "focus": "fixed idiom: 'know someone inside out' (not 'inside and outside')"
+        },
+        {
+          "id": "e4",
+          "flawed": "I consider their practical needs so I don't buy something redundantly.",
+          "corrected": "I consider their practical needs so I don't buy something redundant.",
+          "focus": "adjective after 'something': 'something redundant' (not adverb)"
+        },
+        {
+          "id": "e5",
+          "flawed": "It turns to a full-fledged research project every time.",
+          "corrected": "It turns into a full-fledged research project every time.",
+          "focus": "phrasal verb: 'turn into' (transformation into a new state)"
+        },
+        {
+          "id": "e6",
+          "flawed": "I want it to be something they'll genuine appreciate.",
+          "corrected": "I want it to be something they'll genuinely appreciate.",
+          "focus": "adverb modifying verb: 'genuinely appreciate' (not adjective)"
+        },
+        {
+          "id": "e7",
+          "flawed": "A few years ago, I made a explosion box for my best friend.",
+          "corrected": "A few years ago, I made an explosion box for my best friend.",
+          "focus": "indefinite article before vowel sound: 'an explosion box'"
+        },
+        {
+          "id": "e8",
+          "flawed": "It's a decorative box that unfolds to layers when you open it.",
+          "corrected": "It's a decorative box that unfolds into layers when you open it.",
+          "focus": "preposition with 'unfold': 'unfolds into layers' (not 'to')"
+        },
+        {
+          "id": "e9",
+          "flawed": "I remember it took age, but I loved it so much.",
+          "corrected": "I remember it took ages, but I loved it so much.",
+          "focus": "fixed plural idiom: 'took ages' (not singular 'age')"
+        },
+        {
+          "id": "e10",
+          "flawed": "You spend your time and effort in something made for that one person.",
+          "corrected": "You spend your time and effort on something made for that one person.",
+          "focus": "preposition: 'spend time and effort on' (not 'in')"
+        },
+        {
+          "id": "e11",
+          "flawed": "I lean to handmade gifts because they're more personal.",
+          "corrected": "I lean toward handmade gifts because they're more personal.",
+          "focus": "phrasal verb: 'lean toward' (not 'lean to')"
+        },
+        {
+          "id": "e12",
+          "flawed": "Luxury gifts can make the other person feel obliged reciprocating.",
+          "corrected": "Luxury gifts can make the other person feel obliged to reciprocate.",
+          "focus": "infinitive after 'obliged': 'obliged to reciprocate' (not gerund)"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "picky about",
+            "hold gifts to the same standard",
+            "hate the idea of",
+            "gathering dust in a cupboard"
+          ],
+          "answer": "I'm picky about what I buy for myself, so I hold gifts to the same standard, and I hate the idea of something gathering dust in a cupboard."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "much better with",
+            "know inside out",
+            "family and best friends"
+          ],
+          "answer": "I'm much better with people I know inside out, like my family and best friends."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "what they own",
+            "what they need",
+            "a good addition"
+          ],
+          "answer": "Then I know what they own, what they need, and what would actually be a good addition."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "personality and interests",
+            "practical needs",
+            "what they already own",
+            "something redundant"
+          ],
+          "answer": "Their personality, interests, practical needs, and what they already own, so I don't buy something redundant."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "turns into",
+            "full-fledged research project",
+            "want it to be",
+            "genuinely appreciate"
+          ],
+          "answer": "I'm picky, so it turns into a full-fledged research project, but I want it to be something they'll genuinely appreciate."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "a few years ago",
+            "explosion box",
+            "for my best friend"
+          ],
+          "answer": "A few years ago, I made an explosion box for my best friend."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "decorative box",
+            "unfolds into layers",
+            "photos and patterns",
+            "personal messages inside"
+          ],
+          "answer": "It's a decorative box that unfolds into layers when you open it, with photos, patterns, little decorations, and personal messages inside."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "remember",
+            "took ages",
+            "loved it so much"
+          ],
+          "answer": "I remember it took ages, but I loved it so much."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "what makes handmade gifts special",
+            "spend your time and effort on",
+            "made for that one person"
+          ],
+          "answer": "I suppose what makes handmade gifts special is that you spend your time and effort on something made for that one person."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "more personal",
+            "the effort",
+            "mean more than",
+            "the price tag"
+          ],
+          "answer": "They're more personal, and the effort can mean more than the price tag."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "kind of risky",
+            "make the other person feel",
+            "obliged to reciprocate"
+          ],
+          "answer": "Luxury gifts are kind of risky, and they can make the other person feel obliged to reciprocate."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "don't want gift-giving",
+            "to become",
+            "a financial transaction"
+          ],
+          "answer": "I don't want gift-giving to become a financial transaction."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you think you're good at choosing gifts?",
+          "target_phrases": [
+            "picky about what I buy",
+            "hold gifts to the same standard",
+            "gathering dust in a cupboard",
+            "know inside out",
+            "a good addition"
+          ],
+          "model_answer": "Honestly, no. I'm picky about what I buy for myself, so I hold gifts to the same standard, and I hate the idea of something gathering dust in a cupboard. I'm much better with people I know inside out, like my family and best friends. Then I know what they own, what they need, and what would actually be a good addition.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "What do you consider when choosing a gift?",
+          "target_phrases": [
+            "practical needs",
+            "what they already own",
+            "something redundant",
+            "turns into a full-fledged research project",
+            "genuinely appreciate"
+          ],
+          "model_answer": "A lot, actually. Their personality, interests, practical needs, and what they already own, so I don't buy something redundant. I'm picky, so it turns into a full-fledged research project, but I want it to be something they'll genuinely appreciate.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Have you ever given handmade gifts to others?",
+          "target_phrases": [
+            "unfolds into layers",
+            "personal messages",
+            "took ages",
+            "what makes handmade gifts special",
+            "spend your time and effort on"
+          ],
+          "model_answer": "Yes, plenty. A few years ago, I made an explosion box for my best friend. It's a decorative box that unfolds into layers when you open it, with photos, patterns, little decorations, and personal messages inside. I remember it took ages, but I loved it so much. I've also crocheted little things for people. I suppose what makes handmade gifts special is that you spend your time and effort on something made for that one person.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Do you prefer giving luxury gifts or handmade gifts?",
+          "target_phrases": [
+            "lean toward handmade gifts",
+            "mean more than the price tag",
+            "kind of risky",
+            "feel obliged to reciprocate",
+            "a financial transaction"
+          ],
+          "model_answer": "I lean toward handmade gifts. They're more personal, and the effort can mean more than the price tag. Luxury gifts are kind of risky, and they can make the other person feel obliged to reciprocate. I don't want gift-giving to become a financial transaction.",
+          "short_version_20_25s": "",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

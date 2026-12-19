@@ -1,0 +1,1927 @@
+{
+  "topic_id": 10,
+  "topic": "Praise & Encouragement",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 38,
+    "matching_rounds": 4,
+    "core_sentences": 16,
+    "gap_fill_items_total": 48,
+    "pass1_total_blanks": 60,
+    "pass2_total_blanks": 142,
+    "pass3_total_blanks": 189,
+    "context_transfer_prompts": 30,
+    "error_correction_items": 13,
+    "reconstruction_items": 16,
+    "speaking_questions": 5
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "come out of [a difficult period]",
+          "meaning": "emerge from and move beyond a tough stretch of life"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "for the longest time",
+          "meaning": "for a very long period, often longer than expected"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "barely feel like myself",
+          "meaning": "feel disconnected from your normal identity or energy"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "lose my ability to concentrate",
+          "meaning": "become unable to stay focused on tasks"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a sense of direction",
+          "meaning": "a clear feeling of purpose and where your life is heading"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "get back on my feet",
+          "meaning": "recover stability and confidence after a setback or hard time"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "be incredibly proud of [something]",
+          "meaning": "feel deep satisfaction and pride in an accomplishment"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "complete [a course] with a Pass A",
+          "meaning": "finish a qualification at the highest grade level"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "structure",
+          "phrase": "despite coming from [a finance background]",
+          "meaning": "even though your prior training or career was in a different field"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "find my footing again",
+          "meaning": "regain balance, confidence, and steadiness after uncertainty"
+        },
+        {
+          "id": "m11",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "settle on [a career path]",
+          "meaning": "decide firmly on a long-term direction after weighing options"
+        },
+        {
+          "id": "m12",
+          "round": 2,
+          "type": "structure",
+          "phrase": "see myself pursuing [something] for the rest of my life",
+          "meaning": "imagine staying committed to a path long-term"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "struggle quite a bit with [something]",
+          "meaning": "have noticeable ongoing difficulty dealing with a problem"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "impostor syndrome",
+          "meaning": "persistent self-doubt where you feel you do not deserve your success"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "question [someone's] achievements",
+          "meaning": "express doubt about whether someone truly earned their success"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "make [someone] feel like a fraud",
+          "meaning": "cause someone to feel fake or undeserving despite real ability"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "largely move past [something]",
+          "meaning": "mostly recover from and leave behind an old feeling or pattern"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "give myself credit for [something]",
+          "meaning": "acknowledge and value my own effort or accomplishment"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "genuinely earn [something]",
+          "meaning": "deserve something through real work and merit"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "structure",
+          "phrase": "as long as [it's genuine]",
+          "meaning": "only on the condition that something is sincere and real"
+        },
+        {
+          "id": "m21",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "figure out who they are",
+          "meaning": "gradually discover their own identity, values, and strengths"
+        },
+        {
+          "id": "m22",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "consistent encouragement",
+          "meaning": "steady, reliable support offered regularly over time"
+        },
+        {
+          "id": "m23",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "develop a healthy sense of self",
+          "meaning": "build a stable, balanced understanding of your own worth"
+        },
+        {
+          "id": "m24",
+          "round": 3,
+          "type": "structure",
+          "phrase": "it's less about [X] and more about [Y]",
+          "meaning": "reframe an issue by shifting focus from a surface point to the real one"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "acknowledge [someone's] efforts",
+          "meaning": "openly notice and validate the hard work someone puts in"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "recognize [one's] own progress",
+          "meaning": "see and appreciate how much one has improved over time"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "[the exact time] escapes me",
+          "meaning": "I cannot remember the specific moment right now"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "come to appreciate [how much...]",
+          "meaning": "gradually develop a deeper respect or understanding for something"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "make a difference to [someone's mindset]",
+          "meaning": "have a meaningful positive impact on how someone thinks or feels"
+        },
+        {
+          "id": "m30",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "make a point of [V-ing]",
+          "meaning": "intentionally make sure to do something regularly"
+        },
+        {
+          "id": "m31",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "give credit where credit is due",
+          "meaning": "openly praise or acknowledge someone whenever they genuinely deserve it"
+        },
+        {
+          "id": "m32",
+          "round": 4,
+          "type": "structure",
+          "phrase": "not much growing up, no",
+          "meaning": "a natural spoken way to soften a negative answer about childhood"
+        },
+        {
+          "id": "m33",
+          "round": 4,
+          "type": "structure",
+          "phrase": "if anything, [clause]",
+          "meaning": "used to suggest the reality was actually the opposite or even stronger"
+        },
+        {
+          "id": "m34",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "experience quite the opposite",
+          "meaning": "go through the exact reverse of what was asked or expected"
+        },
+        {
+          "id": "m35",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "deal with [intense bullying]",
+          "meaning": "have to cope with and endure a difficult or hostile situation"
+        },
+        {
+          "id": "m36",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "fly under the radar",
+          "meaning": "stay quiet and avoid drawing attention to yourself"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "structure",
+          "phrase": "that's partly why [clause]",
+          "meaning": "introduce one key reason behind a current habit or attitude"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "make a conscious effort to [verb]",
+          "meaning": "deliberately and thoughtfully try to do something"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I'd say my biggest achievement ___ finally coming ___ ___ a really difficult period ___ my life.",
+          "cues": [],
+          "answers": [
+            "is",
+            "out",
+            "of",
+            "in"
+          ],
+          "full_sentence": "I'd say my biggest achievement is finally coming out of a really difficult period in my life.",
+          "note": "achievement is + V-ing | come out of | a period in my life"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "For ___ longest time, I barely felt ___ myself, and I'd lost my ability ___ concentrate and my sense ___ direction.",
+          "cues": [],
+          "answers": [
+            "the",
+            "like",
+            "to",
+            "of"
+          ],
+          "full_sentence": "For the longest time, I barely felt like myself, and I'd lost my ability to concentrate and my sense of direction.",
+          "note": "for the longest time | feel like myself | ability to + V | sense of direction"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "But I've gradually gotten back ___ my feet, ___ I'm incredibly proud ___.",
+          "cues": [],
+          "answers": [
+            "on",
+            "which",
+            "of"
+          ],
+          "full_sentence": "But I've gradually gotten back on my feet, which I'm incredibly proud of.",
+          "note": "get back on my feet | non-defining 'which' | proud of"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "First, I completed my CELTA course ___ ___ Pass A, ___ coming ___ a finance background.",
+          "cues": [],
+          "answers": [
+            "with",
+            "a",
+            "despite",
+            "from"
+          ],
+          "full_sentence": "First, I completed my CELTA course with a Pass A, despite coming from a finance background.",
+          "note": "complete with a Pass A | despite + V-ing (no 'of') | come from"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "I feel ___ I've found my footing again, and I've finally settled ___ a career path I could see ___ pursuing ___ the rest of my life.",
+          "cues": [],
+          "answers": [
+            "like",
+            "on",
+            "myself",
+            "for"
+          ],
+          "full_sentence": "I feel like I've found my footing again, and I've finally settled on a career path I could see myself pursuing for the rest of my life.",
+          "note": "feel like + clause | settle on | see myself + V-ing | for the rest of"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "It feels great now, ___ I used ___ struggle quite ___ bit ___ impostor syndrome.",
+          "cues": [],
+          "answers": [
+            "but",
+            "to",
+            "a",
+            "with"
+          ],
+          "full_sentence": "It feels great now, but I used to struggle quite a bit with impostor syndrome.",
+          "note": "used to + base verb | quite a bit | struggle with"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "Growing ___, people often questioned my achievements, ___ praise sometimes made me feel ___ ___ fraud.",
+          "cues": [],
+          "answers": [
+            "up",
+            "so",
+            "like",
+            "a"
+          ],
+          "full_sentence": "Growing up, people often questioned my achievements, so praise sometimes made me feel like a fraud.",
+          "note": "growing up | make + object + bare verb | feel like a fraud"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "I've largely moved ___ that, though, and I can finally give ___ credit ___ things I've genuinely earned.",
+          "cues": [],
+          "answers": [
+            "past",
+            "myself",
+            "for"
+          ],
+          "full_sentence": "I've largely moved past that, though, and I can finally give myself credit for things I've genuinely earned.",
+          "note": "move past (not 'pass') | give myself credit for"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Children are still figuring ___ ___ they are, and consistent encouragement helps them develop ___ healthy sense ___ self.",
+          "cues": [],
+          "answers": [
+            "out",
+            "who",
+            "a",
+            "of"
+          ],
+          "full_sentence": "Children are still figuring out who they are, and consistent encouragement helps them develop a healthy sense of self.",
+          "note": "figure out who they are | help + obj + base V | a healthy sense of self"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "It's less ___ constantly telling them ___ amazing they are and more ___ acknowledging their efforts and helping them recognize ___ own progress.",
+          "cues": [],
+          "answers": [
+            "about",
+            "how",
+            "about",
+            "their"
+          ],
+          "full_sentence": "It's less about constantly telling them how amazing they are and more about acknowledging their efforts and helping them recognize their own progress.",
+          "note": "less about + V-ing ... more about + V-ing | how amazing | their own progress"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "The exact time escapes ___ ___ I do it quite often, especially ___ I'm teaching.",
+          "cues": [],
+          "answers": [
+            "me",
+            "because",
+            "when"
+          ],
+          "full_sentence": "The exact time escapes me because I do it quite often, especially when I'm teaching.",
+          "note": "escapes me (no preposition) | especially when + clause"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "I've come ___ appreciate how much ___ ___ difference even a little encouragement can make ___ someone's mindset.",
+          "cues": [],
+          "answers": [
+            "to",
+            "of",
+            "a",
+            "to"
+          ],
+          "full_sentence": "I've come to appreciate how much of a difference even a little encouragement can make to someone's mindset.",
+          "note": "come to + V | how much of a difference | make a difference to"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "So I make ___ point ___ giving credit ___ credit ___ due.",
+          "cues": [],
+          "answers": [
+            "a",
+            "of",
+            "where",
+            "is"
+          ],
+          "full_sentence": "So I make a point of giving credit where credit is due.",
+          "note": "make a point of + V-ing | where credit is due"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "Not much growing ___, no; ___ anything, I experienced quite ___ opposite.",
+          "cues": [],
+          "answers": [
+            "up",
+            "if",
+            "the"
+          ],
+          "full_sentence": "Not much growing up, no; if anything, I experienced quite the opposite.",
+          "note": "growing up | if anything | quite the opposite"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "I dealt ___ some pretty intense bullying ___ teachers, and ___ high school, I mostly just flew ___ the radar.",
+          "cues": [],
+          "answers": [
+            "with",
+            "from",
+            "by",
+            "under"
+          ],
+          "full_sentence": "I dealt with some pretty intense bullying from teachers, and by high school, I mostly just flew under the radar.",
+          "note": "deal with | bullying from | by high school | fly under the radar"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "I think that's partly ___ I make ___ conscious effort ___ encourage my ___ students.",
+          "cues": [],
+          "answers": [
+            "why",
+            "a",
+            "to",
+            "own"
+          ],
+          "full_sentence": "I think that's partly why I make a conscious effort to encourage my own students.",
+          "note": "that's partly why | make a conscious effort to + V | my own"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I'd say my biggest ___ ___ finally ___ ___ ___ a really ___ ___ ___ my life.",
+          "cues": [
+            "accomplishment",
+            "verb",
+            "emerging (V-ing)",
+            "particle",
+            "prep.",
+            "hard/tough",
+            "stretch of time",
+            "prep."
+          ],
+          "answers": [
+            "achievement",
+            "is",
+            "coming",
+            "out",
+            "of",
+            "difficult",
+            "period",
+            "in"
+          ],
+          "full_sentence": "I'd say my biggest achievement is finally coming out of a really difficult period in my life."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "For ___ ___ time, I ___ felt ___ ___, and I'd lost my ___ ___ ___ and my ___ ___ ___.",
+          "cues": [
+            "article",
+            "superlative adj.",
+            "hardly",
+            "prep.",
+            "reflexive",
+            "capacity",
+            "infinitive",
+            "stay focused",
+            "feeling",
+            "prep.",
+            "life purpose"
+          ],
+          "answers": [
+            "the",
+            "longest",
+            "barely",
+            "like",
+            "myself",
+            "ability",
+            "to",
+            "concentrate",
+            "sense",
+            "of",
+            "direction"
+          ],
+          "full_sentence": "For the longest time, I barely felt like myself, and I'd lost my ability to concentrate and my sense of direction."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "But I've ___ ___ back ___ my ___, ___ I'm ___ ___ ___.",
+          "cues": [
+            "step by step",
+            "recovered (p.p.)",
+            "prep.",
+            "stability idiom",
+            "rel. pronoun",
+            "deeply",
+            "satisfied/pleased",
+            "prep."
+          ],
+          "answers": [
+            "gradually",
+            "gotten",
+            "on",
+            "feet",
+            "which",
+            "incredibly",
+            "proud",
+            "of"
+          ],
+          "full_sentence": "But I've gradually gotten back on my feet, which I'm incredibly proud of."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "First, I ___ my CELTA course ___ ___ Pass A, ___ ___ ___ a finance ___.",
+          "cues": [
+            "finished",
+            "prep.",
+            "article",
+            "contrast prep.",
+            "originating (V-ing)",
+            "prep.",
+            "prior field/training"
+          ],
+          "answers": [
+            "completed",
+            "with",
+            "a",
+            "despite",
+            "coming",
+            "from",
+            "background"
+          ],
+          "full_sentence": "First, I completed my CELTA course with a Pass A, despite coming from a finance background."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "I feel ___ I've ___ my ___ again, and I've finally ___ ___ a career ___ I could see ___ ___ ___ the rest of my life.",
+          "cues": [
+            "prep.",
+            "discovered/regained",
+            "balance/steadiness",
+            "decided firmly",
+            "prep.",
+            "direction/track",
+            "reflexive",
+            "following (V-ing)",
+            "prep."
+          ],
+          "answers": [
+            "like",
+            "found",
+            "footing",
+            "settled",
+            "on",
+            "path",
+            "myself",
+            "pursuing",
+            "for"
+          ],
+          "full_sentence": "I feel like I've found my footing again, and I've finally settled on a career path I could see myself pursuing for the rest of my life."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "It feels great now, ___ I ___ ___ ___ quite ___ bit ___ ___ ___.",
+          "cues": [
+            "conj.",
+            "past habit",
+            "infinitive",
+            "have a hard time",
+            "article",
+            "prep.",
+            "self-doubt noun 1",
+            "self-doubt noun 2"
+          ],
+          "answers": [
+            "but",
+            "used",
+            "to",
+            "struggle",
+            "a",
+            "with",
+            "impostor",
+            "syndrome"
+          ],
+          "full_sentence": "It feels great now, but I used to struggle quite a bit with impostor syndrome."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "___ ___, people often ___ my ___, ___ praise sometimes made me ___ ___ ___ ___.",
+          "cues": [
+            "during childhood",
+            "particle",
+            "doubted",
+            "accomplishments",
+            "conj.",
+            "sense/experience",
+            "prep.",
+            "article",
+            "fake/impostor"
+          ],
+          "answers": [
+            "Growing",
+            "up",
+            "questioned",
+            "achievements",
+            "so",
+            "feel",
+            "like",
+            "a",
+            "fraud"
+          ],
+          "full_sentence": "Growing up, people often questioned my achievements, so praise sometimes made me feel like a fraud."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "I've ___ ___ ___ that, though, and I can finally ___ ___ ___ ___ things I've ___ ___.",
+          "cues": [
+            "mostly",
+            "progressed (p.p.)",
+            "prep.",
+            "grant/allow",
+            "reflexive",
+            "acknowledgment",
+            "prep.",
+            "truly",
+            "deserved (p.p.)"
+          ],
+          "answers": [
+            "largely",
+            "moved",
+            "past",
+            "give",
+            "myself",
+            "credit",
+            "for",
+            "genuinely",
+            "earned"
+          ],
+          "full_sentence": "I've largely moved past that, though, and I can finally give myself credit for things I've genuinely earned."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Children are still ___ ___ ___ they are, and ___ ___ helps them ___ ___ ___ ___ ___ ___.",
+          "cues": [
+            "working out (V-ing)",
+            "particle",
+            "question word",
+            "steady/regular",
+            "support",
+            "build",
+            "article",
+            "balanced/strong",
+            "feeling",
+            "prep.",
+            "identity"
+          ],
+          "answers": [
+            "figuring",
+            "out",
+            "who",
+            "consistent",
+            "encouragement",
+            "develop",
+            "a",
+            "healthy",
+            "sense",
+            "of",
+            "self"
+          ],
+          "full_sentence": "Children are still figuring out who they are, and consistent encouragement helps them develop a healthy sense of self."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "It's ___ ___ constantly telling them ___ amazing they are and ___ ___ ___ their ___ and helping them ___ ___ own ___.",
+          "cues": [
+            "comparative",
+            "prep.",
+            "degree word",
+            "comparative",
+            "prep.",
+            "validating (V-ing)",
+            "hard work",
+            "notice/see",
+            "possessive",
+            "improvement"
+          ],
+          "answers": [
+            "less",
+            "about",
+            "how",
+            "more",
+            "about",
+            "acknowledging",
+            "efforts",
+            "recognize",
+            "their",
+            "progress"
+          ],
+          "full_sentence": "It's less about constantly telling them how amazing they are and more about acknowledging their efforts and helping them recognize their own progress."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "The ___ time ___ ___ ___ I do it ___ ___, ___ ___ I'm teaching.",
+          "cues": [
+            "specific",
+            "slips my mind",
+            "pronoun",
+            "conj.",
+            "fairly",
+            "frequently",
+            "particularly",
+            "conj."
+          ],
+          "answers": [
+            "exact",
+            "escapes",
+            "me",
+            "because",
+            "quite",
+            "often",
+            "especially",
+            "when"
+          ],
+          "full_sentence": "The exact time escapes me because I do it quite often, especially when I'm teaching."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "I've ___ ___ ___ how much ___ ___ ___ even a little ___ can make ___ someone's ___.",
+          "cues": [
+            "gradually reached",
+            "infinitive",
+            "value/understand",
+            "prep.",
+            "article",
+            "impact",
+            "support",
+            "prep.",
+            "mental outlook"
+          ],
+          "answers": [
+            "come",
+            "to",
+            "appreciate",
+            "of",
+            "a",
+            "difference",
+            "encouragement",
+            "to",
+            "mindset"
+          ],
+          "full_sentence": "I've come to appreciate how much of a difference even a little encouragement can make to someone's mindset."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "So I ___ ___ ___ ___ ___ ___ ___ credit ___ ___.",
+          "cues": [
+            "verb",
+            "article",
+            "deliberate habit",
+            "prep.",
+            "offering (V-ing)",
+            "acknowledgment",
+            "conj.",
+            "verb",
+            "deserved"
+          ],
+          "answers": [
+            "make",
+            "a",
+            "point",
+            "of",
+            "giving",
+            "credit",
+            "where",
+            "is",
+            "due"
+          ],
+          "full_sentence": "So I make a point of giving credit where credit is due."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "Not ___ ___ ___, no; ___ anything, I ___ ___ ___ ___.",
+          "cues": [
+            "quantifier",
+            "childhood (V-ing)",
+            "particle",
+            "cond. conj.",
+            "went through",
+            "rather/very",
+            "article",
+            "exact reverse"
+          ],
+          "answers": [
+            "much",
+            "growing",
+            "up",
+            "if",
+            "experienced",
+            "quite",
+            "the",
+            "opposite"
+          ],
+          "full_sentence": "Not much growing up, no; if anything, I experienced quite the opposite."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "I ___ ___ some pretty ___ ___ ___ teachers, and ___ high school, I mostly just ___ ___ the ___.",
+          "cues": [
+            "coped (past)",
+            "prep.",
+            "severe",
+            "harassment",
+            "prep.",
+            "prep.",
+            "stayed unnoticed (past)",
+            "prep.",
+            "detection metaphor"
+          ],
+          "answers": [
+            "dealt",
+            "with",
+            "intense",
+            "bullying",
+            "from",
+            "by",
+            "flew",
+            "under",
+            "radar"
+          ],
+          "full_sentence": "I dealt with some pretty intense bullying from teachers, and by high school, I mostly just flew under the radar."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "I think that's ___ ___ I ___ ___ ___ ___ ___ ___ my ___ students.",
+          "cues": [
+            "to some extent",
+            "reason word",
+            "verb",
+            "article",
+            "deliberate",
+            "attempt",
+            "infinitive",
+            "support/motivate",
+            "personal"
+          ],
+          "answers": [
+            "partly",
+            "why",
+            "make",
+            "a",
+            "conscious",
+            "effort",
+            "to",
+            "encourage",
+            "own"
+          ],
+          "full_sentence": "I think that's partly why I make a conscious effort to encourage my own students."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I'd say my ___ ___ ___ ___ ___ ___ ___ a ___ ___ ___ ___ my life.",
+          "cues": [],
+          "answers": [
+            "biggest",
+            "achievement",
+            "is",
+            "finally",
+            "coming",
+            "out",
+            "of",
+            "really",
+            "difficult",
+            "period",
+            "in"
+          ],
+          "full_sentence": "I'd say my biggest achievement is finally coming out of a really difficult period in my life."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "___ ___ ___ time, I ___ ___ ___ ___, and I'd ___ my ___ ___ ___ and my ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "For",
+            "the",
+            "longest",
+            "barely",
+            "felt",
+            "like",
+            "myself",
+            "lost",
+            "ability",
+            "to",
+            "concentrate",
+            "sense",
+            "of",
+            "direction"
+          ],
+          "full_sentence": "For the longest time, I barely felt like myself, and I'd lost my ability to concentrate and my sense of direction."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "But I've ___ ___ ___ ___ my ___, ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "gradually",
+            "gotten",
+            "back",
+            "on",
+            "feet",
+            "which",
+            "I'm",
+            "incredibly",
+            "proud",
+            "of"
+          ],
+          "full_sentence": "But I've gradually gotten back on my feet, which I'm incredibly proud of."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "First, I ___ my CELTA ___ ___ ___ ___ A, ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "completed",
+            "course",
+            "with",
+            "a",
+            "Pass",
+            "despite",
+            "coming",
+            "from",
+            "a",
+            "finance",
+            "background"
+          ],
+          "full_sentence": "First, I completed my CELTA course with a Pass A, despite coming from a finance background."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "I ___ ___ I've ___ my ___ ___, and I've ___ ___ ___ a ___ ___ I could ___ ___ ___ ___ the ___ of my life.",
+          "cues": [],
+          "answers": [
+            "feel",
+            "like",
+            "found",
+            "footing",
+            "again",
+            "finally",
+            "settled",
+            "on",
+            "career",
+            "path",
+            "see",
+            "myself",
+            "pursuing",
+            "for",
+            "rest"
+          ],
+          "full_sentence": "I feel like I've found my footing again, and I've finally settled on a career path I could see myself pursuing for the rest of my life."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "It ___ ___ now, ___ I ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "feels",
+            "great",
+            "but",
+            "used",
+            "to",
+            "struggle",
+            "quite",
+            "a",
+            "bit",
+            "with",
+            "impostor",
+            "syndrome"
+          ],
+          "full_sentence": "It feels great now, but I used to struggle quite a bit with impostor syndrome."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ ___, people often ___ my ___, ___ ___ sometimes ___ me ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Growing",
+            "up",
+            "questioned",
+            "achievements",
+            "so",
+            "praise",
+            "made",
+            "feel",
+            "like",
+            "a",
+            "fraud"
+          ],
+          "full_sentence": "Growing up, people often questioned my achievements, so praise sometimes made me feel like a fraud."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "I've ___ ___ ___ that, ___, and I can ___ ___ ___ ___ ___ things I've ___ ___.",
+          "cues": [],
+          "answers": [
+            "largely",
+            "moved",
+            "past",
+            "though",
+            "finally",
+            "give",
+            "myself",
+            "credit",
+            "for",
+            "genuinely",
+            "earned"
+          ],
+          "full_sentence": "I've largely moved past that, though, and I can finally give myself credit for things I've genuinely earned."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "Children are ___ ___ ___ ___ they are, and ___ ___ ___ them ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "still",
+            "figuring",
+            "out",
+            "who",
+            "consistent",
+            "encouragement",
+            "helps",
+            "develop",
+            "a",
+            "healthy",
+            "sense",
+            "of",
+            "self"
+          ],
+          "full_sentence": "Children are still figuring out who they are, and consistent encouragement helps them develop a healthy sense of self."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "It's ___ ___ ___ ___ them ___ ___ they are and ___ ___ ___ their ___ and ___ them ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "less",
+            "about",
+            "constantly",
+            "telling",
+            "how",
+            "amazing",
+            "more",
+            "about",
+            "acknowledging",
+            "efforts",
+            "helping",
+            "recognize",
+            "their",
+            "own",
+            "progress"
+          ],
+          "full_sentence": "It's less about constantly telling them how amazing they are and more about acknowledging their efforts and helping them recognize their own progress."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "The ___ ___ ___ ___ ___ I do it ___ ___, ___ ___ I'm ___.",
+          "cues": [],
+          "answers": [
+            "exact",
+            "time",
+            "escapes",
+            "me",
+            "because",
+            "quite",
+            "often",
+            "especially",
+            "when",
+            "teaching"
+          ],
+          "full_sentence": "The exact time escapes me because I do it quite often, especially when I'm teaching."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "I've ___ ___ ___ ___ ___ ___ ___ ___ even a ___ ___ can ___ ___ someone's ___.",
+          "cues": [],
+          "answers": [
+            "come",
+            "to",
+            "appreciate",
+            "how",
+            "much",
+            "of",
+            "a",
+            "difference",
+            "little",
+            "encouragement",
+            "make",
+            "to",
+            "mindset"
+          ],
+          "full_sentence": "I've come to appreciate how much of a difference even a little encouragement can make to someone's mindset."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "So I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "make",
+            "a",
+            "point",
+            "of",
+            "giving",
+            "credit",
+            "where",
+            "credit",
+            "is",
+            "due"
+          ],
+          "full_sentence": "So I make a point of giving credit where credit is due."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "___ ___ ___ ___, no; ___ ___, I ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Not",
+            "much",
+            "growing",
+            "up",
+            "if",
+            "anything",
+            "experienced",
+            "quite",
+            "the",
+            "opposite"
+          ],
+          "full_sentence": "Not much growing up, no; if anything, I experienced quite the opposite."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "I ___ ___ some ___ ___ ___ ___ teachers, and ___ high school, I ___ just ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "dealt",
+            "with",
+            "pretty",
+            "intense",
+            "bullying",
+            "from",
+            "by",
+            "mostly",
+            "flew",
+            "under",
+            "the",
+            "radar"
+          ],
+          "full_sentence": "I dealt with some pretty intense bullying from teachers, and by high school, I mostly just flew under the radar."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "I think ___ ___ ___ I ___ ___ ___ ___ ___ ___ my ___ ___.",
+          "cues": [],
+          "answers": [
+            "that's",
+            "partly",
+            "why",
+            "make",
+            "a",
+            "conscious",
+            "effort",
+            "to",
+            "encourage",
+            "own",
+            "students"
+          ],
+          "full_sentence": "I think that's partly why I make a conscious effort to encourage my own students."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "come out of [a difficult period] + get back on my feet",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Recovering from burnout",
+              "prompt": "Say your biggest win this year was recovering from severe work burnout.",
+              "answer": "Honestly, my biggest win this year was coming out of a really draining period of burnout and finally getting back on my feet."
+            },
+            {
+              "label": "B",
+              "context": "Moving to a new city alone",
+              "prompt": "Say the first few months in a new city were rough, but you feel steady now.",
+              "answer": "My first few months after moving were rough, so coming out of that isolating period and getting back on my feet felt huge."
+            },
+            {
+              "label": "C",
+              "context": "Bouncing back from a failed project",
+              "prompt": "Say a friend recovered well after their small cafe closed down.",
+              "answer": "It took him a while to come out of that stressful period after closing the cafe, but he's gradually gotten back on his feet."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "for the longest time, I barely felt like myself",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A mismatched corporate job",
+              "prompt": "Say working in a rigid office left you feeling disconnected from who you are.",
+              "answer": "For the longest time in that office job, I barely felt like myself because everything was so rigid and draining."
+            },
+            {
+              "label": "B",
+              "context": "A noisy shared apartment",
+              "prompt": "Say lacking quiet personal space wore you down for months.",
+              "answer": "When I had zero quiet space at home, I barely felt like myself for the longest time."
+            },
+            {
+              "label": "C",
+              "context": "Recovering from a lingering illness",
+              "prompt": "Say a long stretch of poor sleep and fatigue made you feel unlike yourself.",
+              "answer": "After weeks of terrible sleep, I barely felt like myself for the longest time, and my concentration completely tanked."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "despite coming from [a ... background] + find my footing",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Switching into tech from humanities",
+              "prompt": "Say a friend learned coding well even though she studied literature.",
+              "answer": "She's really found her footing in software engineering, despite coming from a literature background."
+            },
+            {
+              "label": "B",
+              "context": "Starting a small design studio",
+              "prompt": "Say you figured out client work even without formal business training.",
+              "answer": "Despite coming from a non-business background, I feel like I've finally found my footing running my own projects."
+            },
+            {
+              "label": "C",
+              "context": "Teaching adults for the first time",
+              "prompt": "Say you got comfortable teaching adult learners even though you used to work in finance.",
+              "answer": "Despite coming from a corporate background, I found my footing in the classroom faster than I expected."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "settle on [a path/plan] I could see myself pursuing for the rest of my life",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing a creative craft",
+              "prompt": "Say you want a hobby you will still enjoy decades from now.",
+              "answer": "I'd love to settle on a creative craft, like oil painting, that I could see myself pursuing for the rest of my life."
+            },
+            {
+              "label": "B",
+              "context": "Picking a graduate research focus",
+              "prompt": "Say you took your time choosing a field you will not outgrow.",
+              "answer": "It took a few detours, but I finally settled on a research area I could see myself pursuing for the rest of my life."
+            },
+            {
+              "label": "C",
+              "context": "Designing a long-term teaching career",
+              "prompt": "Say it feels grounding to commit to work that actually fits you.",
+              "answer": "It's such a relief to settle on a line of work I could genuinely see myself pursuing for the rest of my life."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "struggle quite a bit with [noun] + largely move past it + give myself credit for [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Public speaking nerves",
+              "prompt": "Say you used to dread speaking in front of groups, but you handle it well now.",
+              "answer": "I used to struggle quite a bit with public speaking, but I've largely moved past that and can finally give myself credit for staying calm under pressure."
+            },
+            {
+              "label": "B",
+              "context": "Perfectionism in writing",
+              "prompt": "Say perfectionism used to paralyze your writing, though you are kinder to yourself now.",
+              "answer": "I used to struggle quite a bit with perfectionism, but I've largely moved past it and give myself credit for finishing solid drafts."
+            },
+            {
+              "label": "C",
+              "context": "Comparing yourself to peers",
+              "prompt": "Say you stopped obsessing over other people's timelines and value your own work.",
+              "answer": "I used to struggle quite a bit with comparing my pace to everyone else's, though I've largely moved past that and give myself credit for the progress I've made."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "it's less about [V-ing] and more about [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning a foreign language",
+              "prompt": "Say language fluency depends more on daily use than memorizing word lists.",
+              "answer": "With language learning, it's less about memorizing endless vocabulary lists and more about actually using the phrases in real conversations."
+            },
+            {
+              "label": "B",
+              "context": "Building a fitness routine",
+              "prompt": "Say staying fit is more about showing up consistently than doing intense workouts.",
+              "answer": "Staying in shape is less about pushing yourself to exhaustion once a week and more about showing up consistently."
+            },
+            {
+              "label": "C",
+              "context": "Giving helpful feedback at work",
+              "prompt": "Say good feedback focuses on clear next steps rather than listing flaws.",
+              "answer": "Good feedback is less about pointing out every tiny flaw and more about showing someone what to refine next."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "consistent [noun] helps [someone] develop a healthy sense of [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Clear boundaries at work",
+              "prompt": "Say fair, predictable expectations help junior staff feel confident.",
+              "answer": "Consistent feedback from a manager helps junior staff develop a healthy sense of confidence in their own judgment."
+            },
+            {
+              "label": "B",
+              "context": "Giving teenagers real responsibilities",
+              "prompt": "Say trusting teens with small responsibilities builds independence.",
+              "answer": "Consistent trust from parents helps teenagers develop a healthy sense of independence before they leave home."
+            },
+            {
+              "label": "C",
+              "context": "Honest coaching in sports",
+              "prompt": "Say steady coaching helps young athletes handle losses well.",
+              "answer": "Consistent support from a coach helps young athletes develop a healthy sense of resilience when they lose."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "come to appreciate how much of a difference [noun] can make to [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Getting proper sleep",
+              "prompt": "Say you now realize how strongly good sleep affects your mood and focus.",
+              "answer": "I've come to appreciate how much of a difference a full eight hours of sleep can make to my focus and patience."
+            },
+            {
+              "label": "B",
+              "context": "Good lighting in a room",
+              "prompt": "Say warm lighting completely changes how a workspace feels.",
+              "answer": "I've come to appreciate how much of a difference warm lighting can make to the whole mood of a workspace."
+            },
+            {
+              "label": "C",
+              "context": "A short walk without a phone",
+              "prompt": "Say a twenty-minute walk clears your head more than scrolling ever does.",
+              "answer": "I've come to appreciate how much of a difference even a short phone-free walk can make to my clarity for the rest of the day."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "make a point of giving credit where credit is due",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Presenting a team project",
+              "prompt": "Say you always name the teammates who did the behind-the-scenes work.",
+              "answer": "Whenever I present a group project, I make a point of giving credit where credit is due so the behind-the-scenes work doesn't go unnoticed."
+            },
+            {
+              "label": "B",
+              "context": "Supporting local small businesses",
+              "prompt": "Say you leave thoughtful reviews when a small cafe or tailor does great work.",
+              "answer": "If a small local shop goes above and beyond, I make a point of giving credit where credit is due and leaving a genuine review."
+            },
+            {
+              "label": "C",
+              "context": "Debating someone you disagree with",
+              "prompt": "Say you acknowledge a strong point even when you disagree overall.",
+              "answer": "Even when I disagree with someone's conclusion, I make a point of giving credit where credit is due if they raise a solid argument."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "if anything, [clause] + fly under the radar + make a conscious effort to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A loud office culture",
+              "prompt": "Say you kept a low profile at a noisy company, which is why you now value calm communication.",
+              "answer": "I didn't enjoy the loud office culture; if anything, I mostly flew under the radar, so now I make a conscious effort to keep my work environment calm and respectful."
+            },
+            {
+              "label": "B",
+              "context": "Large networking events",
+              "prompt": "Say you stay low-key at big mixers but deliberately have one or two real conversations.",
+              "answer": "I'm not big on working a room; if anything, I prefer to fly under the radar, so I make a conscious effort to have just two genuine conversations instead."
+            },
+            {
+              "label": "C",
+              "context": "Quiet students in a seminar",
+              "prompt": "Say you were a quiet student yourself, so you deliberately invite quieter voices in class.",
+              "answer": "In university seminars I mostly flew under the radar, and if anything, I hated being put on the spot, so now I make a conscious effort to invite quieter students in gently."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "My biggest achievement is finally coming out from a really difficult period and getting back to my feet.",
+          "corrected": "My biggest achievement is finally coming out of a really difficult period and getting back on my feet.",
+          "focus": "come out of (not 'from'); get back on my feet (not 'to')"
+        },
+        {
+          "id": "e2",
+          "flawed": "For a longest time, I barely felt like me and lost my sense of directions.",
+          "corrected": "For the longest time, I barely felt like myself and lost my sense of direction.",
+          "focus": "for the longest time (definite 'the'); reflexive 'myself'; uncountable 'sense of direction'"
+        },
+        {
+          "id": "e3",
+          "flawed": "I completed my CELTA course with Pass A, despite of coming from finance background.",
+          "corrected": "I completed my CELTA course with a Pass A, despite coming from a finance background.",
+          "focus": "singular articles 'a Pass A' and 'a finance background'; despite + V-ing (no 'of')"
+        },
+        {
+          "id": "e4",
+          "flawed": "I've finally settled in a career path I could see myself to pursue for the rest of my life.",
+          "corrected": "I've finally settled on a career path I could see myself pursuing for the rest of my life.",
+          "focus": "settle on (choose) vs. settle in (get comfortable); see myself + V-ing (not 'to + V')"
+        },
+        {
+          "id": "e5",
+          "flawed": "It feels great now, but I used to struggling quite a bit about impostor syndrome.",
+          "corrected": "It feels great now, but I used to struggle quite a bit with impostor syndrome.",
+          "focus": "used to + base verb (past habit); struggle with (not 'about')"
+        },
+        {
+          "id": "e6",
+          "flawed": "People often questioned my achievements, so praise sometimes made me to feel like fraud.",
+          "corrected": "People often questioned my achievements, so praise sometimes made me feel like a fraud.",
+          "focus": "make someone + bare infinitive (no 'to'); countable 'a fraud'"
+        },
+        {
+          "id": "e7",
+          "flawed": "I've largely moved pass that, though, and I can finally give myself credit about things I've genuinely earned.",
+          "corrected": "I've largely moved past that, though, and I can finally give myself credit for things I've genuinely earned.",
+          "focus": "move past (preposition 'past', not verb 'pass'); give myself credit for (not 'about')"
+        },
+        {
+          "id": "e8",
+          "flawed": "Parents should encourage their kids as long as it will be genuine, because children are still figuring out who are they.",
+          "corrected": "Parents should encourage their kids as long as it's genuine, because children are still figuring out who they are.",
+          "focus": "as long as + present simple (not 'will'); embedded question word order 'who they are'"
+        },
+        {
+          "id": "e9",
+          "flawed": "Consistent encouragements help them developing a healthy sense of themselves.",
+          "corrected": "Consistent encouragement helps them develop a healthy sense of self.",
+          "focus": "uncountable 'encouragement' + singular verb 'helps'; help + obj + bare verb; 'sense of self'"
+        },
+        {
+          "id": "e10",
+          "flawed": "It's less about constantly tell them how amazing they are and more about acknowledge their efforts.",
+          "corrected": "It's less about constantly telling them how amazing they are and more about acknowledging their efforts.",
+          "focus": "about + V-ing (gerund required in both parallel clauses)"
+        },
+        {
+          "id": "e11",
+          "flawed": "The exact time escapes from me, but I've come to appreciate how much difference even a little encouragement can make for someone's mindset.",
+          "corrected": "The exact time escapes me, but I've come to appreciate how much of a difference even a little encouragement can make to someone's mindset.",
+          "focus": "escapes me (transitive, no 'from'); how much of a difference; make a difference to"
+        },
+        {
+          "id": "e12",
+          "flawed": "I make a point to giving credit where credit is owed.",
+          "corrected": "I make a point of giving credit where credit is due.",
+          "focus": "make a point of + V-ing; fixed idiom 'give credit where credit is due'"
+        },
+        {
+          "id": "e13",
+          "flawed": "I dealt about some intense bullying from teachers, so I mostly flew behind the radar and now make conscious effort to encourage my students.",
+          "corrected": "I dealt with some intense bullying from teachers, so I mostly flew under the radar and now make a conscious effort to encourage my students.",
+          "focus": "deal with (not 'about'); fly under the radar (not 'behind'); singular article 'a conscious effort'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "biggest achievement",
+            "finally",
+            "coming out of",
+            "really difficult period",
+            "in my life"
+          ],
+          "answer": "I'd say my biggest achievement is finally coming out of a really difficult period in my life."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "for the longest time",
+            "barely felt like myself",
+            "lost my ability to concentrate",
+            "sense of direction"
+          ],
+          "answer": "For the longest time, I barely felt like myself, and I'd lost my ability to concentrate and my sense of direction."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "gradually",
+            "gotten back on my feet",
+            "which",
+            "incredibly proud of"
+          ],
+          "answer": "But I've gradually gotten back on my feet, which I'm incredibly proud of."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "first",
+            "completed my CELTA course",
+            "with a Pass A",
+            "despite coming from",
+            "finance background"
+          ],
+          "answer": "First, I completed my CELTA course with a Pass A, despite coming from a finance background."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "found my footing again",
+            "finally settled on",
+            "career path",
+            "see myself pursuing",
+            "rest of my life"
+          ],
+          "answer": "I feel like I've found my footing again, and I've finally settled on a career path I could see myself pursuing for the rest of my life."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "feels great now",
+            "used to struggle",
+            "quite a bit",
+            "impostor syndrome"
+          ],
+          "answer": "It feels great now, but I used to struggle quite a bit with impostor syndrome."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "growing up",
+            "questioned my achievements",
+            "praise",
+            "made me feel like a fraud"
+          ],
+          "answer": "Growing up, people often questioned my achievements, so praise sometimes made me feel like a fraud."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "largely moved past that",
+            "though",
+            "give myself credit for",
+            "genuinely earned"
+          ],
+          "answer": "I've largely moved past that, though, and I can finally give myself credit for things I've genuinely earned."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "figuring out who they are",
+            "consistent encouragement",
+            "develop",
+            "healthy sense of self"
+          ],
+          "answer": "Children are still figuring out who they are, and consistent encouragement helps them develop a healthy sense of self."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "less about constantly telling them",
+            "more about",
+            "acknowledging their efforts",
+            "recognize their own progress"
+          ],
+          "answer": "It's less about constantly telling them how amazing they are and more about acknowledging their efforts and helping them recognize their own progress."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "exact time",
+            "escapes me",
+            "quite often",
+            "especially when I'm teaching"
+          ],
+          "answer": "The exact time escapes me because I do it quite often, especially when I'm teaching."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "come to appreciate",
+            "how much of a difference",
+            "even a little encouragement",
+            "someone's mindset"
+          ],
+          "answer": "I've come to appreciate how much of a difference even a little encouragement can make to someone's mindset."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "make a point of",
+            "giving credit",
+            "where credit is due"
+          ],
+          "answer": "So I make a point of giving credit where credit is due."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "not much growing up, no",
+            "if anything",
+            "experienced",
+            "quite the opposite"
+          ],
+          "answer": "Not much growing up, no; if anything, I experienced quite the opposite."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "dealt with",
+            "pretty intense bullying",
+            "by high school",
+            "flew under the radar"
+          ],
+          "answer": "I dealt with some pretty intense bullying from teachers, and by high school, I mostly just flew under the radar."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "that's partly why",
+            "make a conscious effort",
+            "encourage",
+            "my own students"
+          ],
+          "answer": "I think that's partly why I make a conscious effort to encourage my own students."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Have you had any achievements recently?",
+          "target_phrases": [
+            "coming out of a really difficult period",
+            "for the longest time",
+            "barely felt like myself",
+            "sense of direction",
+            "gotten back on my feet",
+            "incredibly proud of",
+            "completed my CELTA course with a Pass A",
+            "found my footing again",
+            "settled on a career path"
+          ],
+          "model_answer": "I'd say my biggest achievement is finally coming out of a really difficult period in my life. For the longest time, I barely felt like myself. I'd lost my ability to concentrate and my sense of direction. But I've gradually gotten back on my feet, which I'm incredibly proud of.",
+          "additional_sentences": [
+            "Future rehearsal (post-CELTA): I'd say I've had two major achievements. First, I completed my CELTA course with a Pass A, despite coming from a finance background. Second, I've finally gotten back on my feet after a really difficult period in my life. I feel like I've found my footing again. I've finally settled on a career path I could see myself pursuing for the rest of my life."
+          ]
+        },
+        {
+          "id": "q2",
+          "question": "How do you feel when you are praised?",
+          "target_phrases": [
+            "struggle quite a bit with",
+            "impostor syndrome",
+            "questioned my achievements",
+            "feel like a fraud",
+            "largely moved past that",
+            "give myself credit for",
+            "genuinely earned"
+          ],
+          "model_answer": "It feels great now, but I used to struggle quite a bit with impostor syndrome. Growing up, people often questioned my achievements, so praise sometimes made me feel like a fraud. I've largely moved past that, though. I can finally give myself credit for things I've genuinely earned.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you think parents should often praise and encourage their children?",
+          "target_phrases": [
+            "as long as it's genuine",
+            "figuring out who they are",
+            "consistent encouragement",
+            "develop a healthy sense of self",
+            "less about ... and more about",
+            "acknowledging their efforts",
+            "recognize their own progress"
+          ],
+          "model_answer": "Absolutely, as long as it's genuine. Children are still figuring out who they are, and consistent encouragement helps them develop a healthy sense of self. It's less about constantly telling them how amazing they are and more about acknowledging their efforts and helping them recognize their own progress.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "When was the last time you praised someone?",
+          "target_phrases": [
+            "escapes me",
+            "come to appreciate",
+            "how much of a difference",
+            "someone's mindset",
+            "make a point of",
+            "giving credit where credit is due"
+          ],
+          "model_answer": "The exact time escapes me because I do it quite often, especially when I'm teaching. I've come to appreciate how much of a difference even a little encouragement can make to someone's mindset. So I make a point of giving credit where credit is due.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Have you ever been praised or encouraged by your teacher?",
+          "target_phrases": [
+            "not much growing up, no",
+            "if anything",
+            "experienced quite the opposite",
+            "dealt with",
+            "flew under the radar",
+            "that's partly why",
+            "make a conscious effort to"
+          ],
+          "model_answer": "Not much growing up, no. If anything, I experienced quite the opposite. I dealt with some pretty intense bullying from teachers, and by high school, I mostly just flew under the radar. I think that's partly why I make a conscious effort to encourage my own students.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

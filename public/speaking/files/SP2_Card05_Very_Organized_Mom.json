@@ -1,0 +1,1901 @@
+{
+  "card_id": "sp2_card05_very_organized_mom",
+  "card_number": 5,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "Describe a person you know who is very organized",
+  "subject": "Mom",
+  "cue_points": [
+    "Who this person is",
+    "What this person usually does to stay organized",
+    "In what situations you have noticed this quality",
+    "And explain why you think being organized is important to him/her"
+  ],
+  "source_question_bank_id": "C029",
+  "word_count": 265,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 24,
+    "core_sentences": 16,
+    "gap_fill_items_total": 48,
+    "pass1_total_blanks": 29,
+    "pass2_total_blanks": 58,
+    "pass3_total_blanks": 112,
+    "reconstruction_items": 16,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 13
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Attention to Detail & Order",
+      "summary": "Identify your mother immediately and describe her meticulous habits around the home.",
+      "sentence_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s4b"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful word or expression from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p1_m_1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "associate with",
+              "meaning": "mentally connect a person or thing to a particular quality"
+            },
+            {
+              "id": "p1_m_2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "meticulous",
+              "meaning": "extremely careful and exact about every small detail"
+            },
+            {
+              "id": "p1_m_3",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "methodical",
+              "meaning": "done in a calm, orderly, step-by-step way"
+            },
+            {
+              "id": "p1_m_4",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "detail-oriented",
+              "meaning": "focused on noticing and getting small particulars right"
+            },
+            {
+              "id": "p1_m_5",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "have a place of its own",
+              "meaning": "belong in one fixed, designated spot"
+            },
+            {
+              "id": "p1_m_6",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "put things back",
+              "meaning": "return items to where they were originally kept"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence with the exact missing grammar words (prepositions, articles, auxiliaries, or linkers).",
+          "items": [
+            {
+              "id": "p1_g1_1",
+              "sentence_id": "s1",
+              "prompt": "If there's one person I associate ___ being super organized, it's my mother.",
+              "cues": [],
+              "answers": [
+                "with"
+              ],
+              "full_sentence": "If there's one person I associate with being super organized, it's my mother."
+            },
+            {
+              "id": "p1_g1_2",
+              "sentence_id": "s2",
+              "prompt": "___ incredibly meticulous, methodical, ___ detail-oriented.",
+              "cues": [],
+              "answers": [
+                "She's",
+                "and"
+              ],
+              "full_sentence": "She's incredibly meticulous, methodical, and detail-oriented."
+            },
+            {
+              "id": "p1_g1_3",
+              "sentence_id": "s3",
+              "prompt": "She likes everything ___ have a place of its own, and she always reminds us ___ put things back where they belong.",
+              "cues": [],
+              "answers": [
+                "to",
+                "to"
+              ],
+              "full_sentence": "She likes everything to have a place of its own, and she always reminds us to put things back where they belong."
+            },
+            {
+              "id": "p1_g1_4",
+              "sentence_id": "s4",
+              "prompt": "Even something as ordinary as the way the slippers around the house ___ arranged is something she pays attention ___.",
+              "cues": [],
+              "answers": [
+                "are",
+                "to"
+              ],
+              "full_sentence": "Even something as ordinary as the way the slippers around the house are arranged is something she pays attention to."
+            },
+            {
+              "id": "p1_g1_4b",
+              "sentence_id": "s4b",
+              "prompt": "Sometimes I feel like that's ___ bit exhausting, but I think it's just who she is and what she ___.",
+              "cues": [],
+              "answers": [
+                "a",
+                "wants"
+              ],
+              "full_sentence": "Sometimes I feel like that's a bit exhausting, but I think it's just who she is and what she wants."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning cues provided below each sentence.",
+          "items": [
+            {
+              "id": "p1_g2_1",
+              "sentence_id": "s1",
+              "prompt": "If there's one person I ___ ___ ___ super organized, it's my mother.",
+              "cues": [
+                "link mentally",
+                "preposition",
+                "gerund of be"
+              ],
+              "answers": [
+                "associate",
+                "with",
+                "being"
+              ],
+              "full_sentence": "If there's one person I associate with being super organized, it's my mother."
+            },
+            {
+              "id": "p1_g2_2",
+              "sentence_id": "s2",
+              "prompt": "She's ___ ___, methodical, and ___.",
+              "cues": [
+                "adverb for very",
+                "careful about tiny points",
+                "focused on small aspects"
+              ],
+              "answers": [
+                "incredibly",
+                "meticulous",
+                "detail-oriented"
+              ],
+              "full_sentence": "She's incredibly meticulous, methodical, and detail-oriented."
+            },
+            {
+              "id": "p1_g2_3",
+              "sentence_id": "s3",
+              "prompt": "She likes everything to have a ___ of its ___, and she always reminds us to ___ things back where they ___.",
+              "cues": [
+                "fixed spot",
+                "singular possession",
+                "return verb",
+                "rightfully stay"
+              ],
+              "answers": [
+                "place",
+                "own",
+                "put",
+                "belong"
+              ],
+              "full_sentence": "She likes everything to have a place of its own, and she always reminds us to put things back where they belong."
+            },
+            {
+              "id": "p1_g2_4",
+              "sentence_id": "s4",
+              "prompt": "Even something as ___ as the way the slippers around the house are ___ is something she ___ attention ___.",
+              "cues": [
+                "everyday, common",
+                "lined up neatly",
+                "verb for focus",
+                "preposition"
+              ],
+              "answers": [
+                "ordinary",
+                "arranged",
+                "pays",
+                "to"
+              ],
+              "full_sentence": "Even something as ordinary as the way the slippers around the house are arranged is something she pays attention to."
+            },
+            {
+              "id": "p1_g2_4b",
+              "sentence_id": "s4b",
+              "prompt": "Sometimes I ___ like that's a bit ___, but I think it's just ___ she is and what she ___.",
+              "cues": [
+                "verb: sense or believe",
+                "adj: draining and tiring",
+                "pronoun: which person",
+                "3rd sg verb: desires"
+              ],
+              "answers": [
+                "feel",
+                "exhausting",
+                "who",
+                "wants"
+              ],
+              "full_sentence": "Sometimes I feel like that's a bit exhausting, but I think it's just who she is and what she wants."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall all missing collocations, key vocabulary, and grammar words without cues.",
+          "items": [
+            {
+              "id": "p1_g3_1",
+              "sentence_id": "s1",
+              "prompt": "If there's one person I ___ ___ ___ super organized, ___ my mother.",
+              "cues": [],
+              "answers": [
+                "associate",
+                "with",
+                "being",
+                "it's"
+              ],
+              "full_sentence": "If there's one person I associate with being super organized, it's my mother."
+            },
+            {
+              "id": "p1_g3_2",
+              "sentence_id": "s2",
+              "prompt": "She's ___ ___, ___, ___ ___.",
+              "cues": [],
+              "answers": [
+                "incredibly",
+                "meticulous",
+                "methodical",
+                "and",
+                "detail-oriented"
+              ],
+              "full_sentence": "She's incredibly meticulous, methodical, and detail-oriented."
+            },
+            {
+              "id": "p1_g3_3",
+              "sentence_id": "s3",
+              "prompt": "She likes everything to have a ___ of its ___, and she always ___ us to ___ things ___ where they ___.",
+              "cues": [],
+              "answers": [
+                "place",
+                "own",
+                "reminds",
+                "put",
+                "back",
+                "belong"
+              ],
+              "full_sentence": "She likes everything to have a place of its own, and she always reminds us to put things back where they belong."
+            },
+            {
+              "id": "p1_g3_4",
+              "sentence_id": "s4",
+              "prompt": "Even something ___ ___ ___ the way the slippers around the house ___ ___ is something she ___ attention ___.",
+              "cues": [],
+              "answers": [
+                "as",
+                "ordinary",
+                "as",
+                "are",
+                "arranged",
+                "pays",
+                "to"
+              ],
+              "full_sentence": "Even something as ordinary as the way the slippers around the house are arranged is something she pays attention to."
+            },
+            {
+              "id": "p1_g3_4b",
+              "sentence_id": "s4b",
+              "prompt": "Sometimes I ___ ___ ___ a bit ___, but I ___ it's just ___ she ___ and ___ she ___.",
+              "cues": [],
+              "answers": [
+                "feel",
+                "like",
+                "that's",
+                "exhausting",
+                "think",
+                "who",
+                "is",
+                "what",
+                "wants"
+              ],
+              "full_sentence": "Sometimes I feel like that's a bit exhausting, but I think it's just who she is and what she wants."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the prompt cues to rebuild each full sentence accurately in natural spoken English.",
+          "items": [
+            {
+              "id": "p1_r_1",
+              "sentence_id": "s1",
+              "cues": [
+                "one person",
+                "link to super tidy",
+                "my mom"
+              ],
+              "answer": "If there's one person I associate with being super organized, it's my mother."
+            },
+            {
+              "id": "p1_r_2",
+              "sentence_id": "s2",
+              "cues": [
+                "three adjectives",
+                "very careful",
+                "systematic",
+                "focused on fine points"
+              ],
+              "answer": "She's incredibly meticulous, methodical, and detail-oriented."
+            },
+            {
+              "id": "p1_r_3",
+              "sentence_id": "s3",
+              "cues": [
+                "everything fixed spot",
+                "reminds us",
+                "return items properly"
+              ],
+              "answer": "She likes everything to have a place of its own, and she always reminds us to put things back where they belong."
+            },
+            {
+              "id": "p1_r_4",
+              "sentence_id": "s4",
+              "cues": [
+                "even ordinary thing",
+                "house slippers",
+                "lined up",
+                "she notices"
+              ],
+              "answer": "Even something as ordinary as the way the slippers around the house are arranged is something she pays attention to."
+            },
+            {
+              "id": "p1_r_4b",
+              "sentence_id": "s4b",
+              "cues": [
+                "feels slightly tiring",
+                "just her nature",
+                "what she prefers"
+              ],
+              "answer": "Sometimes I feel like that's a bit exhausting, but I think it's just who she is and what she wants."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Time Management & Workload",
+      "summary": "Explain how her organizational skills appear in her demanding daily work across farming and weaving.",
+      "sentence_ids": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful word or expression from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p2_m_1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "organizational skills shine",
+              "meaning": "someone's ability to plan stands out clearly"
+            },
+            {
+              "id": "p2_m_2",
+              "round": 1,
+              "type": "expression",
+              "phrase": "by trade",
+              "meaning": "as a regular occupation or profession"
+            },
+            {
+              "id": "p2_m_3",
+              "round": 1,
+              "type": "noun_phrase",
+              "phrase": "traditional handicrafts",
+              "meaning": "handmade cultural items produced using classic techniques"
+            },
+            {
+              "id": "p2_m_4",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "have a lot on her plate",
+              "meaning": "have many tasks and duties to handle at once"
+            },
+            {
+              "id": "p2_m_5",
+              "round": 2,
+              "type": "verb",
+              "phrase": "juggling",
+              "meaning": "managing several demanding activities simultaneously"
+            },
+            {
+              "id": "p2_m_6",
+              "round": 2,
+              "type": "phrasal_verb",
+              "phrase": "help people out",
+              "meaning": "assist others with tasks when they need support"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence with the exact missing grammar words (prepositions, articles, auxiliaries, or linkers).",
+          "items": [
+            {
+              "id": "p2_g1_1",
+              "sentence_id": "s5",
+              "prompt": "Where her organizational skills really shine, though, is ___ the way she manages her time.",
+              "cues": [],
+              "answers": [
+                "in"
+              ],
+              "full_sentence": "Where her organizational skills really shine, though, is in the way she manages her time."
+            },
+            {
+              "id": "p2_g1_2",
+              "sentence_id": "s6",
+              "prompt": "So, ___ context, she's a farmer ___ trade, and she also weaves traditional handicrafts ___ extra income.",
+              "cues": [],
+              "answers": [
+                "for",
+                "by",
+                "for"
+              ],
+              "full_sentence": "So, for context, she's a farmer by trade, and she also weaves traditional handicrafts for extra income."
+            },
+            {
+              "id": "p2_g1_3",
+              "sentence_id": "s7",
+              "prompt": "That means she has a lot ___ her plate, juggling housework, farm work, weaving, attending community events, and helping people ___ around the village.",
+              "cues": [],
+              "answers": [
+                "on",
+                "out"
+              ],
+              "full_sentence": "That means she has a lot on her plate, juggling housework, farm work, weaving, attending community events, and helping people out around the village."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning cues provided below each sentence.",
+          "items": [
+            {
+              "id": "p2_g2_1",
+              "sentence_id": "s5",
+              "prompt": "Where her organizational skills really ___, though, is in the ___ she ___ her time.",
+              "cues": [
+                "stand out brightly",
+                "method or manner",
+                "controls daily schedule"
+              ],
+              "answers": [
+                "shine",
+                "way",
+                "manages"
+              ],
+              "full_sentence": "Where her organizational skills really shine, though, is in the way she manages her time."
+            },
+            {
+              "id": "p2_g2_2",
+              "sentence_id": "s6",
+              "prompt": "So, for ___, she's a farmer by ___, and she also ___ traditional ___ for extra income.",
+              "cues": [
+                "background info",
+                "main job",
+                "interlaces threads",
+                "artisan goods"
+              ],
+              "answers": [
+                "context",
+                "trade",
+                "weaves",
+                "handicrafts"
+              ],
+              "full_sentence": "So, for context, she's a farmer by trade, and she also weaves traditional handicrafts for extra income."
+            },
+            {
+              "id": "p2_g2_3",
+              "sentence_id": "s7",
+              "prompt": "That means she has a lot on her ___, ___ housework, farm work, weaving, ___ community events, and helping people out around the ___.",
+              "cues": [
+                "dish idiom for workload",
+                "managing several jobs",
+                "going to gatherings",
+                "small rural town"
+              ],
+              "answers": [
+                "plate",
+                "juggling",
+                "attending",
+                "village"
+              ],
+              "full_sentence": "That means she has a lot on her plate, juggling housework, farm work, weaving, attending community events, and helping people out around the village."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall all missing collocations, key vocabulary, and grammar words without cues.",
+          "items": [
+            {
+              "id": "p2_g3_1",
+              "sentence_id": "s5",
+              "prompt": "Where her ___ skills really ___, though, is ___ the ___ she ___ her ___.",
+              "cues": [],
+              "answers": [
+                "organizational",
+                "shine",
+                "in",
+                "way",
+                "manages",
+                "time"
+              ],
+              "full_sentence": "Where her organizational skills really shine, though, is in the way she manages her time."
+            },
+            {
+              "id": "p2_g3_2",
+              "sentence_id": "s6",
+              "prompt": "So, ___ ___, she's a farmer ___ ___, and she also ___ traditional ___ ___ extra ___.",
+              "cues": [],
+              "answers": [
+                "for",
+                "context",
+                "by",
+                "trade",
+                "weaves",
+                "handicrafts",
+                "for",
+                "income"
+              ],
+              "full_sentence": "So, for context, she's a farmer by trade, and she also weaves traditional handicrafts for extra income."
+            },
+            {
+              "id": "p2_g3_3",
+              "sentence_id": "s7",
+              "prompt": "That means she has ___ ___ on her ___, ___ housework, farm work, weaving, ___ community events, and ___ people ___ around the ___.",
+              "cues": [],
+              "answers": [
+                "a",
+                "lot",
+                "plate",
+                "juggling",
+                "attending",
+                "helping",
+                "out",
+                "village"
+              ],
+              "full_sentence": "That means she has a lot on her plate, juggling housework, farm work, weaving, attending community events, and helping people out around the village."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the prompt cues to rebuild each full sentence accurately in natural spoken English.",
+          "items": [
+            {
+              "id": "p2_r_1",
+              "sentence_id": "s5",
+              "cues": [
+                "skills stand out",
+                "however",
+                "handles her schedule"
+              ],
+              "answer": "Where her organizational skills really shine, though, is in the way she manages her time."
+            },
+            {
+              "id": "p2_r_2",
+              "sentence_id": "s6",
+              "cues": [
+                "background",
+                "farmer profession",
+                "makes woven goods",
+                "additional money"
+              ],
+              "answer": "So, for context, she's a farmer by trade, and she also weaves traditional handicrafts for extra income."
+            },
+            {
+              "id": "p2_r_3",
+              "sentence_id": "s7",
+              "cues": [
+                "busy idiom",
+                "handling chores",
+                "farming + weaving",
+                "local gatherings",
+                "assisting neighbors"
+              ],
+              "answer": "That means she has a lot on her plate, juggling housework, farm work, weaving, attending community events, and helping people out around the village."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Staying on Top of Things",
+      "summary": "Highlight how remarkably well she stays in control despite being human and occasionally feeling tired.",
+      "sentence_ids": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful word or expression from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p3_m_1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "stay on top of things",
+              "meaning": "keep tasks fully managed without falling behind"
+            },
+            {
+              "id": "p3_m_2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "demanding",
+              "meaning": "requiring a great deal of effort, energy, or attention"
+            },
+            {
+              "id": "p3_m_3",
+              "round": 1,
+              "type": "expression",
+              "phrase": "after all",
+              "meaning": "used to give a basic reason or reminder"
+            },
+            {
+              "id": "p3_m_4",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "only human",
+              "meaning": "having normal limits and imperfections like anyone else"
+            },
+            {
+              "id": "p3_m_5",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "keep everything under control",
+              "meaning": "ensure all duties remain orderly and manageable"
+            },
+            {
+              "id": "p3_m_6",
+              "round": 2,
+              "type": "expression",
+              "phrase": "in and of itself",
+              "meaning": "considered alone, even without other reasons"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence with the exact missing grammar words (prepositions, articles, auxiliaries, or linkers).",
+          "items": [
+            {
+              "id": "p3_g1_1",
+              "sentence_id": "s8",
+              "prompt": "___ having so many responsibilities, she always seems ___ stay on top of things.",
+              "cues": [],
+              "answers": [
+                "Despite",
+                "to"
+              ],
+              "full_sentence": "Despite having so many responsibilities, she always seems to stay on top of things."
+            },
+            {
+              "id": "p3_g1_2",
+              "sentence_id": "s9",
+              "prompt": "Of course, she occasionally complains ___ how demanding it all is ___, after all, she's only human.",
+              "cues": [],
+              "answers": [
+                "about",
+                "because"
+              ],
+              "full_sentence": "Of course, she occasionally complains about how demanding it all is because, after all, she's only human."
+            },
+            {
+              "id": "p3_g1_3",
+              "sentence_id": "s10",
+              "prompt": "But I think the fact ___ she manages to keep everything ___ control is impressive in and of itself.",
+              "cues": [],
+              "answers": [
+                "that",
+                "under"
+              ],
+              "full_sentence": "But I think the fact that she manages to keep everything under control is impressive in and of itself."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning cues provided below each sentence.",
+          "items": [
+            {
+              "id": "p3_g2_1",
+              "sentence_id": "s8",
+              "prompt": "Despite ___ so many ___, she always seems to stay on ___ of ___.",
+              "cues": [
+                "gerund for owning",
+                "daily obligations",
+                "upper surface idiom",
+                "matters in general"
+              ],
+              "answers": [
+                "having",
+                "responsibilities",
+                "top",
+                "things"
+              ],
+              "full_sentence": "Despite having so many responsibilities, she always seems to stay on top of things."
+            },
+            {
+              "id": "p3_g2_2",
+              "sentence_id": "s9",
+              "prompt": "Of course, she ___ complains about how ___ it all is because, after ___, she's only ___.",
+              "cues": [
+                "from time to time",
+                "hard and exhausting",
+                "whole amount",
+                "mortal person"
+              ],
+              "answers": [
+                "occasionally",
+                "demanding",
+                "all",
+                "human"
+              ],
+              "full_sentence": "Of course, she occasionally complains about how demanding it all is because, after all, she's only human."
+            },
+            {
+              "id": "p3_g2_3",
+              "sentence_id": "s10",
+              "prompt": "But I think the fact that she ___ to keep everything under ___ is ___ in and of ___.",
+              "cues": [
+                "succeeds in doing",
+                "steady order",
+                "admirable, remarkable",
+                "reflexive pronoun"
+              ],
+              "answers": [
+                "manages",
+                "control",
+                "impressive",
+                "itself"
+              ],
+              "full_sentence": "But I think the fact that she manages to keep everything under control is impressive in and of itself."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall all missing collocations, key vocabulary, and grammar words without cues.",
+          "items": [
+            {
+              "id": "p3_g3_1",
+              "sentence_id": "s8",
+              "prompt": "___ ___ so many ___, she always seems ___ stay ___ ___ ___ things.",
+              "cues": [],
+              "answers": [
+                "Despite",
+                "having",
+                "responsibilities",
+                "to",
+                "on",
+                "top",
+                "of"
+              ],
+              "full_sentence": "Despite having so many responsibilities, she always seems to stay on top of things."
+            },
+            {
+              "id": "p3_g3_2",
+              "sentence_id": "s9",
+              "prompt": "Of course, she ___ complains ___ how ___ it all is because, ___ ___, she's ___ ___.",
+              "cues": [],
+              "answers": [
+                "occasionally",
+                "about",
+                "demanding",
+                "after",
+                "all",
+                "only",
+                "human"
+              ],
+              "full_sentence": "Of course, she occasionally complains about how demanding it all is because, after all, she's only human."
+            },
+            {
+              "id": "p3_g3_3",
+              "sentence_id": "s10",
+              "prompt": "But I think the fact ___ she ___ to ___ everything ___ ___ is ___ in ___ ___ itself.",
+              "cues": [],
+              "answers": [
+                "that",
+                "manages",
+                "keep",
+                "under",
+                "control",
+                "impressive",
+                "and",
+                "of"
+              ],
+              "full_sentence": "But I think the fact that she manages to keep everything under control is impressive in and of itself."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the prompt cues to rebuild each full sentence accurately in natural spoken English.",
+          "items": [
+            {
+              "id": "p3_r_1",
+              "sentence_id": "s8",
+              "cues": [
+                "even with many duties",
+                "appears to",
+                "manage everything well"
+              ],
+              "answer": "Despite having so many responsibilities, she always seems to stay on top of things."
+            },
+            {
+              "id": "p3_r_2",
+              "sentence_id": "s9",
+              "cues": [
+                "sometimes expresses frustration",
+                "tough workload",
+                "natural limits"
+              ],
+              "answer": "Of course, she occasionally complains about how demanding it all is because, after all, she's only human."
+            },
+            {
+              "id": "p3_r_3",
+              "sentence_id": "s10",
+              "cues": [
+                "fact that she succeeds",
+                "keeps all steady",
+                "remarkable alone"
+              ],
+              "answer": "But I think the fact that she manages to keep everything under control is impressive in and of itself."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Why Organization Matters",
+      "summary": "Wrap up with the two reasons organization matters to her and why you admire her practical routine.",
+      "sentence_ids": [
+        "s11",
+        "s11b",
+        "s11c",
+        "s12",
+        "s13"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful word or expression from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "p4_m_1",
+              "round": 1,
+              "type": "expression",
+              "phrase": "wired into her personality",
+              "meaning": "deeply built into her natural character"
+            },
+            {
+              "id": "p4_m_2",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "get out of hand",
+              "meaning": "become chaotic and impossible to manage"
+            },
+            {
+              "id": "p4_m_3",
+              "round": 1,
+              "type": "noun",
+              "phrase": "workload",
+              "meaning": "the total amount of work a person has to finish"
+            },
+            {
+              "id": "p4_m_4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "practical routine",
+              "meaning": "a realistic, effective set of daily habits"
+            },
+            {
+              "id": "p4_m_5",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "day-to-day",
+              "meaning": "happening regularly each ordinary day"
+            },
+            {
+              "id": "p4_m_6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "truly admire",
+              "meaning": "genuinely respect and look up to someone"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence with the exact missing grammar words (prepositions, articles, auxiliaries, or linkers).",
+          "items": [
+            {
+              "id": "p4_g1_1",
+              "sentence_id": "s11",
+              "prompt": "Well, I think ___ organized is very important ___ her for a couple of reasons.",
+              "cues": [],
+              "answers": [
+                "being",
+                "to"
+              ],
+              "full_sentence": "Well, I think being organized is very important to her for a couple of reasons."
+            },
+            {
+              "id": "p4_g1_11b",
+              "sentence_id": "s11b",
+              "prompt": "First, it's simply wired ___ her personality.",
+              "cues": [],
+              "answers": [
+                "into"
+              ],
+              "full_sentence": "First, it's simply wired into her personality."
+            },
+            {
+              "id": "p4_g1_11c",
+              "sentence_id": "s11c",
+              "prompt": "She's naturally meticulous and likes to feel ___ control.",
+              "cues": [],
+              "answers": [
+                "in"
+              ],
+              "full_sentence": "She's naturally meticulous and likes to feel in control."
+            },
+            {
+              "id": "p4_g1_2",
+              "sentence_id": "s12",
+              "prompt": "Second, with her workload, if she ___ have a system like hers, things ___ get out of hand really fast.",
+              "cues": [],
+              "answers": [
+                "didn't",
+                "would"
+              ],
+              "full_sentence": "Second, with her workload, if she didn't have a system like hers, things would get out of hand really fast."
+            },
+            {
+              "id": "p4_g1_3",
+              "sentence_id": "s13",
+              "prompt": "Over the years, she's built a really practical routine ___ managing her day-to-day responsibilities, and that's something I truly admire ___ her.",
+              "cues": [],
+              "answers": [
+                "for",
+                "about"
+              ],
+              "full_sentence": "Over the years, she's built a really practical routine for managing her day-to-day responsibilities, and that's something I truly admire about her."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Fill in the blanks using the meaning cues provided below each sentence.",
+          "items": [
+            {
+              "id": "p4_g2_1",
+              "sentence_id": "s11",
+              "prompt": "Well, I think being ___ is very important to her for a ___ of ___.",
+              "cues": [
+                "neat and orderly",
+                "pair, two",
+                "explanations"
+              ],
+              "answers": [
+                "organized",
+                "couple",
+                "reasons"
+              ],
+              "full_sentence": "Well, I think being organized is very important to her for a couple of reasons."
+            },
+            {
+              "id": "p4_g2_11b",
+              "sentence_id": "s11b",
+              "prompt": "First, it's ___ ___ into her ___.",
+              "cues": [
+                "adv: just, plainly",
+                "past participle: built in",
+                "noun: character traits"
+              ],
+              "answers": [
+                "simply",
+                "wired",
+                "personality"
+              ],
+              "full_sentence": "First, it's simply wired into her personality."
+            },
+            {
+              "id": "p4_g2_11c",
+              "sentence_id": "s11c",
+              "prompt": "She's ___ ___ and likes to feel in ___.",
+              "cues": [
+                "adv: by birth",
+                "adj: careful about tiny details",
+                "noun: steady command"
+              ],
+              "answers": [
+                "naturally",
+                "meticulous",
+                "control"
+              ],
+              "full_sentence": "She's naturally meticulous and likes to feel in control."
+            },
+            {
+              "id": "p4_g2_2",
+              "sentence_id": "s12",
+              "prompt": "Second, with her ___, if she didn't have a ___ like hers, things would get ___ of ___ really fast.",
+              "cues": [
+                "amount of duties",
+                "structured method",
+                "away from",
+                "body part idiom"
+              ],
+              "answers": [
+                "workload",
+                "system",
+                "out",
+                "hand"
+              ],
+              "full_sentence": "Second, with her workload, if she didn't have a system like hers, things would get out of hand really fast."
+            },
+            {
+              "id": "p4_g2_3",
+              "sentence_id": "s13",
+              "prompt": "Over the years, she's built a really ___ ___ for managing her ___ responsibilities, and that's something I truly ___ about her.",
+              "cues": [
+                "useful and realistic",
+                "fixed daily habit",
+                "every single day",
+                "respect deeply"
+              ],
+              "answers": [
+                "practical",
+                "routine",
+                "day-to-day",
+                "admire"
+              ],
+              "full_sentence": "Over the years, she's built a really practical routine for managing her day-to-day responsibilities, and that's something I truly admire about her."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Recall all missing collocations, key vocabulary, and grammar words without cues.",
+          "items": [
+            {
+              "id": "p4_g3_1",
+              "sentence_id": "s11",
+              "prompt": "Well, I think ___ ___ is very ___ ___ her ___ a ___ of ___.",
+              "cues": [],
+              "answers": [
+                "being",
+                "organized",
+                "important",
+                "to",
+                "for",
+                "couple",
+                "reasons"
+              ],
+              "full_sentence": "Well, I think being organized is very important to her for a couple of reasons."
+            },
+            {
+              "id": "p4_g3_11b",
+              "sentence_id": "s11b",
+              "prompt": "First, ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "it's",
+                "simply",
+                "wired",
+                "into",
+                "her",
+                "personality"
+              ],
+              "full_sentence": "First, it's simply wired into her personality."
+            },
+            {
+              "id": "p4_g3_11c",
+              "sentence_id": "s11c",
+              "prompt": "She's ___ ___ and ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "naturally",
+                "meticulous",
+                "likes",
+                "to",
+                "feel",
+                "in",
+                "control"
+              ],
+              "full_sentence": "She's naturally meticulous and likes to feel in control."
+            },
+            {
+              "id": "p4_g3_2",
+              "sentence_id": "s12",
+              "prompt": "Second, ___ her ___, if she ___ have a ___ like hers, things ___ get ___ ___ ___ really fast.",
+              "cues": [],
+              "answers": [
+                "with",
+                "workload",
+                "didn't",
+                "system",
+                "would",
+                "out",
+                "of",
+                "hand"
+              ],
+              "full_sentence": "Second, with her workload, if she didn't have a system like hers, things would get out of hand really fast."
+            },
+            {
+              "id": "p4_g3_3",
+              "sentence_id": "s13",
+              "prompt": "Over the ___, she's built a really ___ ___ ___ managing her ___ ___, and that's something I ___ ___ ___ her.",
+              "cues": [],
+              "answers": [
+                "years",
+                "practical",
+                "routine",
+                "for",
+                "day-to-day",
+                "responsibilities",
+                "truly",
+                "admire",
+                "about"
+              ],
+              "full_sentence": "Over the years, she's built a really practical routine for managing her day-to-day responsibilities, and that's something I truly admire about her."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the prompt cues to rebuild each full sentence accurately in natural spoken English.",
+          "items": [
+            {
+              "id": "p4_r_1",
+              "sentence_id": "s11",
+              "cues": [
+                "being tidy matters",
+                "to her",
+                "two explanations"
+              ],
+              "answer": "Well, I think being organized is very important to her for a couple of reasons."
+            },
+            {
+              "id": "p4_r_11b",
+              "sentence_id": "s11b",
+              "cues": [
+                "first reason",
+                "deeply built into",
+                "her character"
+              ],
+              "answer": "First, it's simply wired into her personality."
+            },
+            {
+              "id": "p4_r_11c",
+              "sentence_id": "s11c",
+              "cues": [
+                "by nature careful",
+                "likes steady command"
+              ],
+              "answer": "She's naturally meticulous and likes to feel in control."
+            },
+            {
+              "id": "p4_r_2",
+              "sentence_id": "s12",
+              "cues": [
+                "second reason",
+                "without her method",
+                "turn chaotic quickly"
+              ],
+              "answer": "Second, with her workload, if she didn't have a system like hers, things would get out of hand really fast."
+            },
+            {
+              "id": "p4_r_3",
+              "sentence_id": "s13",
+              "cues": [
+                "over time",
+                "useful habit",
+                "daily duties",
+                "what I respect"
+              ],
+              "answer": "Over the years, she's built a really practical routine for managing her day-to-day responsibilities, and that's something I truly admire about her."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Find and fix the grammar error in each sentence to match natural, accurate IELTS Speaking English.",
+      "items": [
+        {
+          "id": "ec1",
+          "part_ref": "part_1",
+          "flawed": "If there's one person I associate to being super organized, it's my mother.",
+          "corrected": "If there's one person I associate with being super organized, it's my mother.",
+          "focus": "Preposition after 'associate'"
+        },
+        {
+          "id": "ec2",
+          "part_ref": "part_1",
+          "flawed": "She likes everything having a place of its own.",
+          "corrected": "She likes everything to have a place of its own.",
+          "focus": "Verb pattern 'like + object + to-infinitive'"
+        },
+        {
+          "id": "ec3",
+          "part_ref": "part_1",
+          "flawed": "She always reminds us putting things back where they belong.",
+          "corrected": "She always reminds us to put things back where they belong.",
+          "focus": "Verb pattern 'remind someone to do something'"
+        },
+        {
+          "id": "ec4",
+          "part_ref": "part_1",
+          "flawed": "Even the way the slippers around the house is arranged matters to her.",
+          "corrected": "Even the way the slippers around the house are arranged matters to her.",
+          "focus": "Subject-verb agreement with plural 'slippers'"
+        },
+        {
+          "id": "ec5",
+          "part_ref": "part_2",
+          "flawed": "Where her organizational skills really shines is in the way she manages her time.",
+          "corrected": "Where her organizational skills really shine is in the way she manages her time.",
+          "focus": "Subject-verb agreement with plural 'skills'"
+        },
+        {
+          "id": "ec6",
+          "part_ref": "part_2",
+          "flawed": "She's a farmer by the trade and weaves handicrafts for extra income.",
+          "corrected": "She's a farmer by trade and weaves handicrafts for extra income.",
+          "focus": "Zero article in fixed phrase 'by trade'"
+        },
+        {
+          "id": "ec7",
+          "part_ref": "part_2",
+          "flawed": "She has a lot on her plate, juggle housework, farm work, and weaving.",
+          "corrected": "She has a lot on her plate, juggling housework, farm work, and weaving.",
+          "focus": "Participle '-ing' clause for simultaneous actions"
+        },
+        {
+          "id": "ec8",
+          "part_ref": "part_3",
+          "flawed": "Despite of having so many responsibilities, she always stays organized.",
+          "corrected": "Despite having so many responsibilities, she always stays organized.",
+          "focus": "No 'of' after 'despite'"
+        },
+        {
+          "id": "ec9",
+          "part_ref": "part_3",
+          "flawed": "She occasionally complains about how demanded it all is.",
+          "corrected": "She occasionally complains about how demanding it all is.",
+          "focus": "'-ing' vs '-ed' adjective form"
+        },
+        {
+          "id": "ec10",
+          "part_ref": "part_3",
+          "flawed": "She manages keeping everything under control every single day.",
+          "corrected": "She manages to keep everything under control every single day.",
+          "focus": "Verb pattern 'manage + to-infinitive'"
+        },
+        {
+          "id": "ec11",
+          "part_ref": "part_4",
+          "flawed": "If she doesn't have a system like hers, things would get out of hand fast.",
+          "corrected": "If she didn't have a system like hers, things would get out of hand fast.",
+          "focus": "Second conditional tense consistency"
+        },
+        {
+          "id": "ec12",
+          "part_ref": "part_4",
+          "flawed": "She's built a practical routine for manage her day-to-day responsibilities.",
+          "corrected": "She's built a practical routine for managing her day-to-day responsibilities.",
+          "focus": "Gerund after preposition 'for'"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Reuse each high-value sentence frame from Card 05 across different official IELTS Speaking questions.",
+      "items": [
+        {
+          "id": "ct1",
+          "part_ref": "part_1",
+          "target_frame": "If there's one person I associate with [quality], it's [person].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C024",
+              "ielts_question": "Describe a person who is good at planning things",
+              "context": "Planning skills",
+              "prompt": "Name the person you instantly link with good planning.",
+              "sample_response": "If there's one person I associate with planning trips down to the last detail, it's my older sister."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C018",
+              "ielts_question": "Describe a person you enjoy spending time with",
+              "context": "Enjoying company",
+              "prompt": "Link someone to a positive social trait.",
+              "sample_response": "If there's one person I associate with effortless good humor, it's my cousin Minh."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C029",
+              "ielts_question": "Describe a person you know who is very organized",
+              "context": "Organization",
+              "prompt": "Use the frame directly on a tidy friend or relative.",
+              "sample_response": "If there's one person I associate with keeping every workspace spotless, it's my college roommate."
+            }
+          ]
+        },
+        {
+          "id": "ct2",
+          "part_ref": "part_1",
+          "target_frame": "She/He likes everything to have a place of its own.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0033",
+              "ielts_question": "Which room does your family spend most of the time in?",
+              "context": "Family living room",
+              "prompt": "Describe how a family member keeps the main room tidy.",
+              "sample_response": "My dad likes everything in the living room to have a place of its own, from the remote control to every cushion."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0034",
+              "ielts_question": "What do you like to do in your free time when you're at home?",
+              "context": "Free time at home",
+              "prompt": "Explain how you keep your hobby space neat.",
+              "sample_response": "Before I start reading or drawing, I like everything on my desk to have a place of its own so I can relax."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "ielts_question": "Describe a person you know who runs a family business",
+              "context": "Family business",
+              "prompt": "Apply the habit to a small shop or workshop.",
+              "sample_response": "In our family shop, my aunt likes every tool and box to have a place of its own so nothing goes missing."
+            }
+          ]
+        },
+        {
+          "id": "ct3",
+          "part_ref": "part_1",
+          "target_frame": "Even something as ordinary as [small detail] is something she/he pays attention to.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C024",
+              "ielts_question": "Describe a person who is good at planning things",
+              "context": "Careful planner",
+              "prompt": "Highlight a tiny detail your planner notices.",
+              "sample_response": "Even something as ordinary as the seating order at a family dinner is something she pays attention to."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "ielts_question": "Describe a person you know who runs a family business",
+              "context": "Business owner",
+              "prompt": "Mention a subtle customer-service detail.",
+              "sample_response": "Even something as ordinary as how shopping bags are folded is something my uncle pays attention to."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0033",
+              "ielts_question": "Which room does your family spend most of the time in?",
+              "context": "Home routine",
+              "prompt": "Point out a small household habit.",
+              "sample_response": "Even something as ordinary as how shoes are lined up by the door is something my mom pays attention to."
+            }
+          ]
+        },
+        {
+          "id": "ct4",
+          "part_ref": "part_2",
+          "target_frame": "Where her/his [skill] really shines is in the way she/he [action].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Working with family",
+              "prompt": "Praise a relative's workplace strength.",
+              "sample_response": "Where my brother's calm judgment really shines is in the way he handles frustrated clients."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C024",
+              "ielts_question": "Describe a person who is good at planning things",
+              "context": "Good at planning",
+              "prompt": "Show where a planner stands out most.",
+              "sample_response": "Where her foresight really shines is in the way she builds backup options into every itinerary."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "ielts_question": "Describe a person you know who runs a family business",
+              "context": "Family business",
+              "prompt": "Describe a relative's standout business skill.",
+              "sample_response": "Where his leadership really shines is in the way he motivates younger staff during busy holidays."
+            }
+          ]
+        },
+        {
+          "id": "ct5",
+          "part_ref": "part_2",
+          "target_frame": "She/He has a lot on her/his plate, juggling [A], [B], and [C].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 3",
+              "source_id": "P3_0063",
+              "ielts_question": "Do you think people are born with time management skills or they can develop them?",
+              "context": "Time management",
+              "prompt": "Describe busy people balancing multiple roles.",
+              "sample_response": "Working parents often have a lot on their plate, juggling full-time jobs, school runs, and household chores."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Family member at work",
+              "prompt": "List three duties your relative manages.",
+              "sample_response": "My cousin already has a lot on her plate, juggling supplier calls, bookkeeping, and customer orders."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "ielts_question": "Might it ever be a good idea for retired people to go back to full-time education?",
+              "context": "Retirees studying",
+              "prompt": "Explain what returning students might balance.",
+              "sample_response": "Retired learners may still have a lot on their plate, juggling coursework, family visits, and health appointments."
+            }
+          ]
+        },
+        {
+          "id": "ct6",
+          "part_ref": "part_3",
+          "target_frame": "Despite having so many responsibilities, she/he always seems to stay on top of things.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C029",
+              "ielts_question": "Describe a person you know who is very organized",
+              "context": "Organized person",
+              "prompt": "Sum up reliable control under pressure.",
+              "sample_response": "Despite having so many responsibilities at home and work, she always seems to stay on top of things."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C024",
+              "ielts_question": "Describe a person who is good at planning things",
+              "context": "Great planner",
+              "prompt": "Acknowledge how planning prevents chaos.",
+              "sample_response": "Despite having so many moving parts in every project, he always seems to stay on top of things."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0172",
+              "ielts_question": "What are the benefits of having a routine for kids at school?",
+              "context": "School routines",
+              "prompt": "Adapt to students managing subjects.",
+              "sample_response": "Despite having so many subjects to revise, students with a clear routine stay on top of things much more easily."
+            }
+          ]
+        },
+        {
+          "id": "ct7",
+          "part_ref": "part_3",
+          "target_frame": "The fact that [clause] is impressive in and of itself.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "ielts_question": "Might it ever be a good idea for retired people to go back to full-time education?",
+              "context": "Mature students",
+              "prompt": "Praise retirees who resume study.",
+              "sample_response": "The fact that retired people are willing to go back to full-time study is impressive in and of itself."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "ielts_question": "Describe a person you know who runs a family business",
+              "context": "Family business",
+              "prompt": "Highlight long-term resilience.",
+              "sample_response": "The fact that a small family shop has stayed profitable for twenty years is impressive in and of itself."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Working with a relative",
+              "prompt": "Respect a family member's consistency.",
+              "sample_response": "The fact that she never misses a deadline during peak season is impressive in and of itself."
+            }
+          ]
+        },
+        {
+          "id": "ct8",
+          "part_ref": "part_4",
+          "target_frame": "It's simply wired into her/his personality.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 3",
+              "source_id": "P3_0063",
+              "ielts_question": "Do you think people are born with time management skills or they can develop them?",
+              "context": "Born vs. learned",
+              "prompt": "Address whether time management is innate.",
+              "sample_response": "For some people, punctuality and order are simply wired into their personality from childhood."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0220",
+              "ielts_question": "Do young people change plans more often than older people?",
+              "context": "Changing plans",
+              "prompt": "Explain why some people prefer stability.",
+              "sample_response": "Sticking carefully to a schedule is simply wired into some older people's personality."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C018",
+              "ielts_question": "Describe a person you enjoy spending time with",
+              "context": "Enjoyable companion",
+              "prompt": "Describe a friend's natural warmth.",
+              "sample_response": "Being optimistic around everyone is simply wired into her personality, so spending time with her feels effortless."
+            }
+          ]
+        },
+        {
+          "id": "ct9",
+          "part_ref": "part_4",
+          "target_frame": "If she/he didn't have [system/habit], things would get out of hand really fast.",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 3",
+              "source_id": "P3_0172",
+              "ielts_question": "What are the benefits of having a routine for kids at school?",
+              "context": "School routines",
+              "prompt": "Argue why routines help children.",
+              "sample_response": "If a classroom didn't have a predictable routine, transitions between lessons would get out of hand really fast."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "ielts_question": "Describe a person you know who runs a family business",
+              "context": "Family business",
+              "prompt": "Show the risk of skipping inventory tracking.",
+              "sample_response": "If they didn't have a written tracking system, customer orders would get out of hand really fast."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0220",
+              "ielts_question": "Do young people change plans more often than older people?",
+              "context": "Young people's plans",
+              "prompt": "Point out what happens without basic planning.",
+              "sample_response": "If young adults didn't keep any rough schedule, deadlines and budgets would get out of hand really fast."
+            }
+          ]
+        },
+        {
+          "id": "ct10",
+          "part_ref": "part_4",
+          "target_frame": "Over the years, she/he has built a really practical routine for managing [noun phrase].",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0040",
+              "ielts_question": "Do you plan to live there for a long time?",
+              "context": "Long-term living",
+              "prompt": "Explain how daily habits make staying comfortable.",
+              "sample_response": "Over the years, I've built a really practical routine for managing my commute and errands in this neighborhood."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0066",
+              "ielts_question": "Do you think you will continue to live there for a long time? (Why? Why not?)",
+              "context": "Continuing to live there",
+              "prompt": "Connect routine to settling long term.",
+              "sample_response": "Over the years, my family has built a really practical routine for managing household life here, which makes leaving hard."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0063",
+              "ielts_question": "Do you think people are born with time management skills or they can develop them?",
+              "context": "Developing skills",
+              "prompt": "Show how time management grows over time.",
+              "sample_response": "Over the years, most professionals build a really practical routine for managing emails, meetings, and deep work."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Deliver a natural 2-minute response using the part outline, target phrases, and canonical model answer below.",
+      "items": [
+        {
+          "id": "sp_card05",
+          "question": "Describe a person you know who is very organized",
+          "cue_points": [
+            "Who this person is",
+            "What this person usually does to stay organized",
+            "In what situations you have noticed this quality",
+            "And explain why you think being organized is important to him/her"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Attention to Detail & Order",
+              "goal": "Introduce your mother and show her meticulous habits at home.",
+              "keywords": [
+                "associate with",
+                "meticulous",
+                "methodical",
+                "slippers",
+                "belong"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Time Management & Workload",
+              "goal": "Describe her farming, weaving, and community responsibilities.",
+              "keywords": [
+                "skills shine",
+                "by trade",
+                "handicrafts",
+                "on her plate",
+                "juggling"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Staying on Top of Things",
+              "goal": "Emphasize how steadily she stays in control despite being human.",
+              "keywords": [
+                "despite",
+                "stay on top of things",
+                "demanding",
+                "only human",
+                "under control"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Why Organization Matters",
+              "goal": "Give the two reasons (personality and workload) and close with admiration.",
+              "keywords": [
+                "wired into",
+                "workload",
+                "get out of hand",
+                "practical routine",
+                "truly admire"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0033",
+              "text": "Which room does your family spend most of the time in?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0034",
+              "text": "What do you like to do in your free time when you're at home?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0040",
+              "text": "Do you plan to live there for a long time?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0066",
+              "text": "Do you think you will continue to live there for a long time? (Why? Why not?)"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C029",
+              "text": "Describe a person you know who is very organized"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C024",
+              "text": "Describe a person who is good at planning things"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C018",
+              "text": "Describe a person you enjoy spending time with"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "text": "Describe a family member you would like to work with in the future"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "text": "Describe a person you know who runs a family business"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0063",
+              "text": "Do you think people are born with time management skills or they can develop them?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0172",
+              "text": "What are the benefits of having a routine for kids at school?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0220",
+              "text": "Do young people change plans more often than older people?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "text": "Might it ever be a good idea for retired people to go back to full-time education?"
+            }
+          ],
+          "target_phrases": [
+            "associate with",
+            "meticulous, methodical, and detail-oriented",
+            "have a place of its own",
+            "where her organizational skills really shine",
+            "a farmer by trade",
+            "has a lot on her plate",
+            "stay on top of things",
+            "in and of itself",
+            "wired into her personality",
+            "get out of hand really fast",
+            "practical routine"
+          ],
+          "model_answer": "If there's one person I associate with being super organized, it's my mother. She's incredibly meticulous, methodical, and detail-oriented. She likes everything to have a place of its own, and she always reminds us to put things back where they belong. Even something as ordinary as the way the slippers around the house are arranged is something she pays attention to. Sometimes I feel like that's a bit exhausting, but I think it's just who she is and what she wants.\n\nWhere her organizational skills really shine, though, is in the way she manages her time. So, for context, she's a farmer by trade, and she also weaves traditional handicrafts for extra income. That means she has a lot on her plate, juggling housework, farm work, weaving, attending community events, and helping people out around the village.\n\nDespite having so many responsibilities, she always seems to stay on top of things. Of course, she occasionally complains about how demanding it all is because, after all, she's only human. But I think the fact that she manages to keep everything under control is impressive in and of itself.\n\nWell, I think being organized is very important to her for a couple of reasons. First, it's simply wired into her personality. It's just who she is. She's naturally meticulous and likes to feel in control. Second, with her workload, if she didn't have a system like hers, things would get out of hand really fast. Over the years, she's built a really practical routine for managing her day-to-day responsibilities, and that's something I truly admire about her."
+        }
+      ]
+    }
+  ]
+}

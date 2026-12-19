@@ -1,0 +1,2649 @@
+{
+  "topic_id": 2,
+  "topic": "Books and reading",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 60,
+    "matching_rounds": 5,
+    "core_sentences": 21,
+    "gap_fill_items_total": 63,
+    "pass1_total_blanks": 85,
+    "pass2_total_blanks": 188,
+    "pass3_total_blanks": 282,
+    "context_transfer_prompts": 42,
+    "error_correction_items": 16,
+    "reconstruction_items": 21,
+    "speaking_questions": 8
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "lean toward [reading carefully]",
+          "meaning": "tend to prefer or favor one option over another"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "be a big believer in [V-ing]",
+          "meaning": "strongly support or trust in a principle or habit"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "build a solid foundation of knowledge",
+          "meaning": "establish a strong, reliable base of understanding"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "draw on [knowledge]",
+          "meaning": "use information or experience you already have when needed"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "revolve around [reading]",
+          "meaning": "be centered on or mainly focused on something"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "read for pleasure",
+          "meaning": "read purely for enjoyment rather than work or study"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "downright miserable",
+          "meaning": "completely and undeniably unpleasant or exhausting"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "delve into [something unfamiliar]",
+          "meaning": "explore or study a subject deeply and thoroughly"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "put effort into [understanding]",
+          "meaning": "invest energy and focus into doing something well"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "understand [something] upfront",
+          "meaning": "grasp a concept right at the beginning before moving on"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "make sense of [new information]",
+          "meaning": "understand something that is initially complex or unclear"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "further down the line",
+          "meaning": "later in the future, after some time has passed"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "structure",
+          "phrase": "the more [effort I put in], the easier it becomes",
+          "meaning": "show that increasing one thing directly increases another result"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a web of interconnected knowledge",
+          "meaning": "a network of ideas and facts that link together logically"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a tremendous amount of mental effort",
+          "meaning": "a very large degree of focused thinking and concentration"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "lay [that] foundation",
+          "meaning": "create the essential groundwork for future learning or work"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "absorb new information",
+          "meaning": "take in and understand new facts or ideas effectively"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "fit into the bigger picture",
+          "meaning": "connect to and make sense within the broader context"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "structure",
+          "phrase": "it kind of depends on [how much time I have]",
+          "meaning": "a natural hedge showing the answer varies by situation"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be well-versed in [a topic]",
+          "meaning": "know a subject thoroughly through study or experience"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "structure",
+          "phrase": "there's not much point in [V-ing]",
+          "meaning": "doing something is not worthwhile or necessary"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "go over [every little detail]",
+          "meaning": "review or examine something carefully from start to finish"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "structure",
+          "phrase": "would much rather [take my time]",
+          "meaning": "strongly prefer to do one thing instead of another"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "take my time",
+          "meaning": "do something unhurriedly and carefully without rushing"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "strain [my] eyes",
+          "meaning": "make your eyes tired or sore from prolonged focus"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "mentally wear [me] out",
+          "meaning": "leave you feeling mentally exhausted and drained"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "structure",
+          "phrase": "that said, ...",
+          "meaning": "a smooth spoken transition introducing a counterpoint or caveat"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "structure",
+          "phrase": "neither [environmentally friendly] nor [affordable]",
+          "meaning": "emphatically rule out two options at the same time"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "environmentally friendly",
+          "meaning": "not harmful to the natural environment"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "strike a balance between [A and B]",
+          "meaning": "find a fair, practical middle ground between two extremes"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "practically impossible to [avoid]",
+          "meaning": "almost completely unable to be done in real life"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "avoid [screens] altogether",
+          "meaning": "stay away from something completely, without exception"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "structure",
+          "phrase": "it's less about [X] and more about [Y]",
+          "meaning": "reframe a question by shifting focus to what really matters"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "pretty much [from morning to night]",
+          "meaning": "almost completely or nearly all the time"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "unwind with [a novel]",
+          "meaning": "relax and decompress after a busy day with something enjoyable"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "at different times of the day",
+          "meaning": "across separate periods from morning through night"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "go through a phase where [clause]",
+          "meaning": "experience a temporary period of strong interest or a habit"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "be absolutely obsessed with [a drama]",
+          "meaning": "be intensely fascinated by or hooked on something"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "structure",
+          "phrase": "from [the cinematography] to [the acting]",
+          "meaning": "highlight the full range of elements that make something work"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "top-notch",
+          "meaning": "of the highest possible quality; excellent"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "end up [enjoying it even more]",
+          "meaning": "reach an unexpected or eventual outcome"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "hands down",
+          "meaning": "easily and without any doubt or close competition"
+        },
+        {
+          "id": "m43",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "of all time",
+          "meaning": "compared against every other example ever made"
+        },
+        {
+          "id": "m44",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "long story short",
+          "meaning": "to summarize a complex situation or plot very briefly"
+        },
+        {
+          "id": "m45",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "rebuild [a kingdom] from scratch",
+          "meaning": "construct or restore something completely from nothing"
+        },
+        {
+          "id": "m46",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "get a screen adaptation",
+          "meaning": "be turned from a book into a movie or TV series"
+        },
+        {
+          "id": "m47",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "nothing tops [it]",
+          "meaning": "nothing else is better than or surpasses it"
+        },
+        {
+          "id": "m48",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "keep going back to [it]",
+          "meaning": "return to something repeatedly because you love it"
+        },
+        {
+          "id": "m49",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "in terms of sheer volume",
+          "meaning": "measured purely by total quantity or amount"
+        },
+        {
+          "id": "m50",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "have access to [more material]",
+          "meaning": "be able to easily obtain or use something"
+        },
+        {
+          "id": "m51",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "read intensively",
+          "meaning": "read deeply and with high concentration on difficult material"
+        },
+        {
+          "id": "m52",
+          "round": 5,
+          "type": "structure",
+          "phrase": "given the nature of [the subject]",
+          "meaning": "considering the inherent characteristics of something"
+        },
+        {
+          "id": "m53",
+          "round": 5,
+          "type": "structure",
+          "phrase": "find myself [spending hours]",
+          "meaning": "notice that you naturally or unexpectedly end up doing something"
+        },
+        {
+          "id": "m54",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "work through [material]",
+          "meaning": "study or process difficult content steadily bit by bit"
+        },
+        {
+          "id": "m55",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "be constantly bombarded with [notifications]",
+          "meaning": "be hit nonstop with an overwhelming stream of messages"
+        },
+        {
+          "id": "m56",
+          "round": 5,
+          "type": "idiom",
+          "phrase": "straight-up junk",
+          "meaning": "completely worthless, low-value clutter or spam"
+        },
+        {
+          "id": "m57",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "get into the habit of [V-ing]",
+          "meaning": "gradually develop a regular, automatic behavior"
+        },
+        {
+          "id": "m58",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "tune [them] out",
+          "meaning": "deliberately ignore or stop paying attention to something"
+        },
+        {
+          "id": "m59",
+          "round": 5,
+          "type": "idiom",
+          "phrase": "slip through the cracks",
+          "meaning": "get overlooked or missed by mistake amid busyness"
+        },
+        {
+          "id": "m60",
+          "round": 5,
+          "type": "idiom",
+          "phrase": "have a lot on [their] plate",
+          "meaning": "have many demanding responsibilities or tasks to handle at once"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I'm a big believer ___ ___ a solid foundation ___ knowledge that I can draw ___ later.",
+          "cues": [],
+          "answers": [
+            "in",
+            "building",
+            "of",
+            "on"
+          ],
+          "full_sentence": "I'm a big believer in building a solid foundation of knowledge that I can draw on later.",
+          "note": "believer in + V-ing | foundation of knowledge (uncountable) | draw on"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "A huge part ___ my life revolves ___ reading anyway: I read ___ learn, I read ___ work, and I read ___ pleasure.",
+          "cues": [],
+          "answers": [
+            "of",
+            "around",
+            "to",
+            "for",
+            "for"
+          ],
+          "full_sentence": "A huge part of my life revolves around reading anyway: I read to learn, I read for work, and I read for pleasure.",
+          "note": "part of | revolves around + V-ing | read to + V vs. read for + noun"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "Reading can ___ downright miserable sometimes, especially ___ you're delving ___ something completely unfamiliar.",
+          "cues": [],
+          "answers": [
+            "be",
+            "when",
+            "into"
+          ],
+          "full_sentence": "Reading can be downright miserable sometimes, especially when you're delving into something completely unfamiliar.",
+          "note": "can be | especially when | delve into"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "I feel ___ the more effort I put ___ ___ something upfront, the easier it becomes to make sense ___ new information further down ___ line.",
+          "cues": [],
+          "answers": [
+            "like",
+            "into",
+            "understanding",
+            "of",
+            "the"
+          ],
+          "full_sentence": "I feel like the more effort I put into understanding something upfront, the easier it becomes to make sense of new information further down the line.",
+          "note": "feel like + clause | put effort into + V-ing | make sense of | down the line"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "It takes a tremendous amount ___ mental effort initially, but ___ I've ___ that foundation, I can absorb new information and see how it fits ___ the bigger picture much more quickly.",
+          "cues": [],
+          "answers": [
+            "of",
+            "once",
+            "laid",
+            "into"
+          ],
+          "full_sentence": "It takes a tremendous amount of mental effort initially, but once I've laid that foundation, I can absorb new information and see how it fits into the bigger picture much more quickly.",
+          "note": "amount of | once + present perfect | lay -> laid | fit into"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "It kind ___ depends ___ how much time I have and how familiar I am ___ ___ topic.",
+          "cues": [],
+          "answers": [
+            "of",
+            "on",
+            "with",
+            "the"
+          ],
+          "full_sentence": "It kind of depends on how much time I have and how familiar I am with the topic.",
+          "note": "kind of | depends on | familiar with"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "If I'm already well-versed ___ something, there's not much point ___ ___ ___ every little detail.",
+          "cues": [],
+          "answers": [
+            "in",
+            "in",
+            "going",
+            "over"
+          ],
+          "full_sentence": "If I'm already well-versed in something, there's not much point in going over every little detail.",
+          "note": "well-versed in | not much point in + V-ing | go over"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "But if I'm delving ___ something new, I'd much rather ___ ___ time.",
+          "cues": [],
+          "answers": [
+            "into",
+            "take",
+            "my"
+          ],
+          "full_sentence": "But if I'm delving into something new, I'd much rather take my time.",
+          "note": "delve into | would much rather + base V (no 'to') | take my time"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "Screens can be distracting, and staring ___ one ___ hours strains my eyes and mentally wears me ___.",
+          "cues": [],
+          "answers": [
+            "at",
+            "for",
+            "out"
+          ],
+          "full_sentence": "Screens can be distracting, and staring at one for hours strains my eyes and mentally wears me out.",
+          "note": "stare at | for hours | wear someone out"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "That said, printing absolutely everything ___ is ___ environmentally friendly ___ affordable, so I try to strike a balance ___ the two.",
+          "cues": [],
+          "answers": [
+            "out",
+            "neither",
+            "nor",
+            "between"
+          ],
+          "full_sentence": "That said, printing absolutely everything out is neither environmentally friendly nor affordable, so I try to strike a balance between the two.",
+          "note": "print X out | neither ... nor | balance between"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "Nowadays, it's practically impossible ___ avoid screens altogether ___ so much ___ moved online.",
+          "cues": [],
+          "answers": [
+            "to",
+            "because",
+            "has"
+          ],
+          "full_sentence": "Nowadays, it's practically impossible to avoid screens altogether because so much has moved online.",
+          "note": "impossible to + V | so much + singular verb (has)"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "Well, it's less ___ when I have time ___ read and more ___ what I'm reading ___ different times ___ the day.",
+          "cues": [],
+          "answers": [
+            "about",
+            "to",
+            "about",
+            "at",
+            "of"
+          ],
+          "full_sentence": "Well, it's less about when I have time to read and more about what I'm reading at different times of the day.",
+          "note": "less about X and more about Y | time to + V | at different times of the day"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "I read ___ learn ___ the morning, ___ work later ___, and usually unwind ___ a novel before bed.",
+          "cues": [],
+          "answers": [
+            "to",
+            "in",
+            "for",
+            "on",
+            "with"
+          ],
+          "full_sentence": "I read to learn in the morning, for work later on, and usually unwind with a novel before bed.",
+          "note": "read to learn | in the morning | later on | unwind with"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "I went ___ a phase ___ I was absolutely obsessed ___ this Chinese drama ___ Pursuit of Jade.",
+          "cues": [],
+          "answers": [
+            "through",
+            "where",
+            "with",
+            "called"
+          ],
+          "full_sentence": "I went through a phase where I was absolutely obsessed with this Chinese drama called Pursuit of Jade.",
+          "note": "go through a phase where | obsessed with | called + title"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "Everything about it, ___ the cinematography ___ the acting and storyline, ___ top-notch, so I read the original novel, which I ended ___ ___ even more.",
+          "cues": [],
+          "answers": [
+            "from",
+            "to",
+            "was",
+            "up",
+            "enjoying"
+          ],
+          "full_sentence": "Everything about it, from the cinematography to the acting and storyline, was top-notch, so I read the original novel, which I ended up enjoying even more.",
+          "note": "from X to Y | Everything ... was (singular) | end up + V-ing"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "The protagonist has ___ rebuild her fallen kingdom ___ scratch after her family ___ slaughtered.",
+          "cues": [],
+          "answers": [
+            "to",
+            "from",
+            "is"
+          ],
+          "full_sentence": "The protagonist has to rebuild her fallen kingdom from scratch after her family is slaughtered.",
+          "note": "has to + V | from scratch | present passive for plot summaries (is slaughtered)"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "Apparently, it's getting ___ screen adaptation, too, and honestly, I still ___ found anything ___ tops it.",
+          "cues": [],
+          "answers": [
+            "a",
+            "haven't",
+            "that"
+          ],
+          "full_sentence": "Apparently, it's getting a screen adaptation, too, and honestly, I still haven't found anything that tops it.",
+          "note": "a screen adaptation | still haven't + past part. | anything that tops it"
+        },
+        {
+          "id": "g18",
+          "sentence_id": "s18",
+          "prompt": "___ terms ___ sheer volume, I read more now because I have access ___ much more material thanks ___ the internet and platforms like Perlego.",
+          "cues": [],
+          "answers": [
+            "In",
+            "of",
+            "to",
+            "to"
+          ],
+          "full_sentence": "In terms of sheer volume, I read more now because I have access to much more material thanks to the internet and platforms like Perlego.",
+          "note": "In terms of | have access to | much more material (uncountable) | thanks to"
+        },
+        {
+          "id": "g19",
+          "sentence_id": "s19",
+          "prompt": "Given the nature ___ the subject, I often found ___ ___ hours working ___ very little material ___ a time.",
+          "cues": [],
+          "answers": [
+            "of",
+            "myself",
+            "spending",
+            "through",
+            "at"
+          ],
+          "full_sentence": "Given the nature of the subject, I often found myself spending hours working through very little material at a time.",
+          "note": "Given the nature of | find myself + V-ing | work through | at a time"
+        },
+        {
+          "id": "g20",
+          "sentence_id": "s20",
+          "prompt": "We're constantly bombarded ___ notifications and whatnot, most ___ ___ ___ straight-up junk.",
+          "cues": [],
+          "answers": [
+            "with",
+            "of",
+            "which",
+            "are"
+          ],
+          "full_sentence": "We're constantly bombarded with notifications and whatnot, most of which are straight-up junk.",
+          "note": "bombarded with | most of which (not 'most of them') | plural verb 'are'"
+        },
+        {
+          "id": "g21",
+          "sentence_id": "s21",
+          "prompt": "People get ___ the habit ___ ___ them ___, and occasionally, something important slips ___ the cracks.",
+          "cues": [],
+          "answers": [
+            "into",
+            "of",
+            "tuning",
+            "out",
+            "through"
+          ],
+          "full_sentence": "People get into the habit of tuning them out, and occasionally, something important slips through the cracks.",
+          "note": "get into the habit of + V-ing | tune X out | slip through the cracks"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I'm a big ___ ___ ___ a ___ ___ ___ knowledge that I can ___ ___ later.",
+          "cues": [
+            "supporter",
+            "prep.",
+            "constructing (V-ing)",
+            "strong",
+            "base",
+            "prep.",
+            "pull/use",
+            "particle"
+          ],
+          "answers": [
+            "believer",
+            "in",
+            "building",
+            "solid",
+            "foundation",
+            "of",
+            "draw",
+            "on"
+          ],
+          "full_sentence": "I'm a big believer in building a solid foundation of knowledge that I can draw on later."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "A huge part ___ my life ___ ___ reading anyway: I read ___ ___, I read ___ work, and I read ___ ___.",
+          "cues": [
+            "prep.",
+            "centers",
+            "prep.",
+            "infinitive",
+            "gain knowledge",
+            "prep.",
+            "prep.",
+            "enjoyment"
+          ],
+          "answers": [
+            "of",
+            "revolves",
+            "around",
+            "to",
+            "learn",
+            "for",
+            "for",
+            "pleasure"
+          ],
+          "full_sentence": "A huge part of my life revolves around reading anyway: I read to learn, I read for work, and I read for pleasure."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "Reading can ___ ___ ___ sometimes, especially ___ you're ___ ___ something ___ ___.",
+          "cues": [
+            "verb",
+            "utterly",
+            "unpleasant",
+            "conj.",
+            "digging deeply",
+            "prep.",
+            "totally",
+            "unknown"
+          ],
+          "answers": [
+            "be",
+            "downright",
+            "miserable",
+            "when",
+            "delving",
+            "into",
+            "completely",
+            "unfamiliar"
+          ],
+          "full_sentence": "Reading can be downright miserable sometimes, especially when you're delving into something completely unfamiliar."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "I feel ___ the more ___ I put ___ ___ something ___, the easier it becomes to ___ ___ ___ new information further ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "work/energy",
+            "prep.",
+            "grasping (V-ing)",
+            "at the start",
+            "verb",
+            "meaning",
+            "prep.",
+            "particle",
+            "article",
+            "timeline"
+          ],
+          "answers": [
+            "like",
+            "effort",
+            "into",
+            "understanding",
+            "upfront",
+            "make",
+            "sense",
+            "of",
+            "down",
+            "the",
+            "line"
+          ],
+          "full_sentence": "I feel like the more effort I put into understanding something upfront, the easier it becomes to make sense of new information further down the line."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "It takes a ___ amount ___ ___ effort initially, but ___ I've ___ that ___, I can ___ new information and see how it ___ ___ the ___ ___ much more quickly.",
+          "cues": [
+            "huge",
+            "prep.",
+            "cognitive",
+            "conj.",
+            "established (past part.)",
+            "base",
+            "take in",
+            "connects",
+            "prep.",
+            "broader",
+            "overall view"
+          ],
+          "answers": [
+            "tremendous",
+            "of",
+            "mental",
+            "once",
+            "laid",
+            "foundation",
+            "absorb",
+            "fits",
+            "into",
+            "bigger",
+            "picture"
+          ],
+          "full_sentence": "It takes a tremendous amount of mental effort initially, but once I've laid that foundation, I can absorb new information and see how it fits into the bigger picture much more quickly."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "It ___ ___ ___ ___ how ___ time I have and how ___ I am ___ ___ topic.",
+          "cues": [
+            "hedge",
+            "prep.",
+            "relies",
+            "prep.",
+            "uncountable qty",
+            "acquainted",
+            "prep.",
+            "article"
+          ],
+          "answers": [
+            "kind",
+            "of",
+            "depends",
+            "on",
+            "much",
+            "familiar",
+            "with",
+            "the"
+          ],
+          "full_sentence": "It kind of depends on how much time I have and how familiar I am with the topic."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "If I'm already ___ ___ something, there's not much ___ ___ ___ ___ every ___ ___.",
+          "cues": [
+            "deeply knowledgeable",
+            "prep.",
+            "reason/purpose",
+            "prep.",
+            "reviewing (V-ing)",
+            "particle",
+            "small",
+            "particular"
+          ],
+          "answers": [
+            "well-versed",
+            "in",
+            "point",
+            "in",
+            "going",
+            "over",
+            "little",
+            "detail"
+          ],
+          "full_sentence": "If I'm already well-versed in something, there's not much point in going over every little detail."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "But if I'm ___ ___ something new, I'd ___ ___ ___ ___ ___.",
+          "cues": [
+            "exploring deeply",
+            "prep.",
+            "intensifier",
+            "prefer",
+            "use unhurriedly",
+            "possessive",
+            "duration"
+          ],
+          "answers": [
+            "delving",
+            "into",
+            "much",
+            "rather",
+            "take",
+            "my",
+            "time"
+          ],
+          "full_sentence": "But if I'm delving into something new, I'd much rather take my time."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "Screens can be ___, and ___ ___ one ___ hours ___ my eyes and ___ ___ me ___.",
+          "cues": [
+            "pulling focus",
+            "looking fixedly (V-ing)",
+            "prep.",
+            "prep.",
+            "tires/stresses",
+            "in the mind",
+            "drains",
+            "particle"
+          ],
+          "answers": [
+            "distracting",
+            "staring",
+            "at",
+            "for",
+            "strains",
+            "mentally",
+            "wears",
+            "out"
+          ],
+          "full_sentence": "Screens can be distracting, and staring at one for hours strains my eyes and mentally wears me out."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "That ___, printing absolutely everything ___ is ___ ___ ___ ___ ___, so I try to ___ a ___ ___ the two.",
+          "cues": [
+            "past part.",
+            "particle",
+            "correlative 1",
+            "ecologically",
+            "kind/safe",
+            "correlative 2",
+            "budget-friendly",
+            "reach/find",
+            "middle ground",
+            "prep."
+          ],
+          "answers": [
+            "said",
+            "out",
+            "neither",
+            "environmentally",
+            "friendly",
+            "nor",
+            "affordable",
+            "strike",
+            "balance",
+            "between"
+          ],
+          "full_sentence": "That said, printing absolutely everything out is neither environmentally friendly nor affordable, so I try to strike a balance between the two."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "Nowadays, it's ___ ___ ___ ___ screens ___ ___ so much ___ ___ online.",
+          "cues": [
+            "almost",
+            "cannot be done",
+            "infinitive",
+            "stay away from",
+            "completely",
+            "conj.",
+            "auxiliary",
+            "shifted"
+          ],
+          "answers": [
+            "practically",
+            "impossible",
+            "to",
+            "avoid",
+            "altogether",
+            "because",
+            "has",
+            "moved"
+          ],
+          "full_sentence": "Nowadays, it's practically impossible to avoid screens altogether because so much has moved online."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "Well, it's ___ ___ when I have ___ ___ read and ___ ___ what I'm reading ___ ___ ___ ___ the day.",
+          "cues": [
+            "comparative 1",
+            "prep.",
+            "availability",
+            "infinitive",
+            "comparative 2",
+            "prep.",
+            "prep.",
+            "various",
+            "periods",
+            "prep."
+          ],
+          "answers": [
+            "less",
+            "about",
+            "time",
+            "to",
+            "more",
+            "about",
+            "at",
+            "different",
+            "times",
+            "of"
+          ],
+          "full_sentence": "Well, it's less about when I have time to read and more about what I'm reading at different times of the day."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "I read ___ ___ ___ the morning, ___ work ___ ___, and usually ___ ___ a ___ before bed.",
+          "cues": [
+            "infinitive",
+            "study",
+            "prep.",
+            "prep.",
+            "afterward",
+            "particle",
+            "relax",
+            "prep.",
+            "fiction book"
+          ],
+          "answers": [
+            "to",
+            "learn",
+            "in",
+            "for",
+            "later",
+            "on",
+            "unwind",
+            "with",
+            "novel"
+          ],
+          "full_sentence": "I read to learn in the morning, for work later on, and usually unwind with a novel before bed."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "I ___ ___ a ___ ___ I was ___ ___ ___ this Chinese drama ___ Pursuit of Jade.",
+          "cues": [
+            "experienced (past)",
+            "prep.",
+            "temporary stage",
+            "rel. adverb",
+            "totally",
+            "hooked/fixated",
+            "prep.",
+            "titled"
+          ],
+          "answers": [
+            "went",
+            "through",
+            "phase",
+            "where",
+            "absolutely",
+            "obsessed",
+            "with",
+            "called"
+          ],
+          "full_sentence": "I went through a phase where I was absolutely obsessed with this Chinese drama called Pursuit of Jade."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "Everything about it, ___ the ___ ___ the acting and ___, ___ ___, so I read the ___ novel, which I ___ ___ ___ even more.",
+          "cues": [
+            "prep.",
+            "camera/visual craft",
+            "prep.",
+            "plot",
+            "singular verb",
+            "first-rate",
+            "source",
+            "reached (past)",
+            "particle",
+            "liking (V-ing)"
+          ],
+          "answers": [
+            "from",
+            "cinematography",
+            "to",
+            "storyline",
+            "was",
+            "top-notch",
+            "original",
+            "ended",
+            "up",
+            "enjoying"
+          ],
+          "full_sentence": "Everything about it, from the cinematography to the acting and storyline, was top-notch, so I read the original novel, which I ended up enjoying even more."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "The ___ has ___ ___ her ___ kingdom ___ ___ after her family ___ ___.",
+          "cues": [
+            "main character",
+            "infinitive",
+            "construct again",
+            "ruined/lost",
+            "prep.",
+            "nothing",
+            "passive aux.",
+            "brutally killed"
+          ],
+          "answers": [
+            "protagonist",
+            "to",
+            "rebuild",
+            "fallen",
+            "from",
+            "scratch",
+            "is",
+            "slaughtered"
+          ],
+          "full_sentence": "The protagonist has to rebuild her fallen kingdom from scratch after her family is slaughtered."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "___, it's getting ___ ___ ___, too, and honestly, I still ___ found anything ___ ___ it.",
+          "cues": [
+            "from what I hear",
+            "article",
+            "film/TV",
+            "version",
+            "neg. aux.",
+            "rel. pronoun",
+            "surpasses"
+          ],
+          "answers": [
+            "Apparently",
+            "a",
+            "screen",
+            "adaptation",
+            "haven't",
+            "that",
+            "tops"
+          ],
+          "full_sentence": "Apparently, it's getting a screen adaptation, too, and honestly, I still haven't found anything that tops it."
+        },
+        {
+          "id": "c18",
+          "sentence_id": "s18",
+          "prompt": "___ ___ ___ ___ ___, I read more now because I have ___ ___ much more ___ ___ ___ the internet and platforms like Perlego.",
+          "cues": [
+            "prep.",
+            "measure",
+            "prep.",
+            "pure",
+            "quantity",
+            "availability",
+            "prep.",
+            "reading content",
+            "gratitude",
+            "prep."
+          ],
+          "answers": [
+            "In",
+            "terms",
+            "of",
+            "sheer",
+            "volume",
+            "access",
+            "to",
+            "material",
+            "thanks",
+            "to"
+          ],
+          "full_sentence": "In terms of sheer volume, I read more now because I have access to much more material thanks to the internet and platforms like Perlego."
+        },
+        {
+          "id": "c19",
+          "sentence_id": "s19",
+          "prompt": "___ the ___ ___ the subject, I often ___ ___ ___ hours ___ ___ very ___ ___ ___ a time.",
+          "cues": [
+            "considering",
+            "character",
+            "prep.",
+            "noticed (past)",
+            "reflexive",
+            "passing (V-ing)",
+            "processing (V-ing)",
+            "particle",
+            "small amount",
+            "content",
+            "prep."
+          ],
+          "answers": [
+            "Given",
+            "nature",
+            "of",
+            "found",
+            "myself",
+            "spending",
+            "working",
+            "through",
+            "little",
+            "material",
+            "at"
+          ],
+          "full_sentence": "Given the nature of the subject, I often found myself spending hours working through very little material at a time."
+        },
+        {
+          "id": "c20",
+          "sentence_id": "s20",
+          "prompt": "We're ___ ___ ___ ___ and ___, most ___ ___ ___ ___ ___.",
+          "cues": [
+            "nonstop",
+            "hit heavily",
+            "prep.",
+            "alerts",
+            "similar things",
+            "prep.",
+            "rel. pronoun",
+            "verb",
+            "pure/blunt",
+            "worthless clutter"
+          ],
+          "answers": [
+            "constantly",
+            "bombarded",
+            "with",
+            "notifications",
+            "whatnot",
+            "of",
+            "which",
+            "are",
+            "straight-up",
+            "junk"
+          ],
+          "full_sentence": "We're constantly bombarded with notifications and whatnot, most of which are straight-up junk."
+        },
+        {
+          "id": "c21",
+          "sentence_id": "s21",
+          "prompt": "People ___ ___ the ___ ___ ___ them ___, and ___, something important ___ ___ the ___.",
+          "cues": [
+            "verb",
+            "prep.",
+            "routine",
+            "prep.",
+            "ignoring (V-ing)",
+            "particle",
+            "sometimes",
+            "misses/falls",
+            "prep.",
+            "gaps"
+          ],
+          "answers": [
+            "get",
+            "into",
+            "habit",
+            "of",
+            "tuning",
+            "out",
+            "occasionally",
+            "slips",
+            "through",
+            "cracks"
+          ],
+          "full_sentence": "People get into the habit of tuning them out, and occasionally, something important slips through the cracks."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I'm a ___ ___ ___ ___ a ___ ___ ___ ___ that I can ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "big",
+            "believer",
+            "in",
+            "building",
+            "solid",
+            "foundation",
+            "of",
+            "knowledge",
+            "draw",
+            "on",
+            "later"
+          ],
+          "full_sentence": "I'm a big believer in building a solid foundation of knowledge that I can draw on later."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "A ___ ___ ___ my life ___ ___ ___ anyway: I read ___ ___, I read ___ ___, and I read ___ ___.",
+          "cues": [],
+          "answers": [
+            "huge",
+            "part",
+            "of",
+            "revolves",
+            "around",
+            "reading",
+            "to",
+            "learn",
+            "for",
+            "work",
+            "for",
+            "pleasure"
+          ],
+          "full_sentence": "A huge part of my life revolves around reading anyway: I read to learn, I read for work, and I read for pleasure."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "Reading ___ ___ ___ ___ sometimes, ___ ___ you're ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "can",
+            "be",
+            "downright",
+            "miserable",
+            "especially",
+            "when",
+            "delving",
+            "into",
+            "something",
+            "completely",
+            "unfamiliar"
+          ],
+          "full_sentence": "Reading can be downright miserable sometimes, especially when you're delving into something completely unfamiliar."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "I ___ ___ ___ ___ ___ I ___ ___ ___ something ___, ___ ___ it becomes to ___ ___ ___ new ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "feel",
+            "like",
+            "the",
+            "more",
+            "effort",
+            "put",
+            "into",
+            "understanding",
+            "upfront",
+            "the",
+            "easier",
+            "make",
+            "sense",
+            "of",
+            "information",
+            "further",
+            "down",
+            "the",
+            "line"
+          ],
+          "full_sentence": "I feel like the more effort I put into understanding something upfront, the easier it becomes to make sense of new information further down the line."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "It ___ a ___ ___ ___ ___ ___ initially, but ___ I've ___ that ___, I can ___ new ___ and see how it ___ ___ ___ ___ ___ much more quickly.",
+          "cues": [],
+          "answers": [
+            "takes",
+            "tremendous",
+            "amount",
+            "of",
+            "mental",
+            "effort",
+            "once",
+            "laid",
+            "foundation",
+            "absorb",
+            "information",
+            "fits",
+            "into",
+            "the",
+            "bigger",
+            "picture"
+          ],
+          "full_sentence": "It takes a tremendous amount of mental effort initially, but once I've laid that foundation, I can absorb new information and see how it fits into the bigger picture much more quickly."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "It ___ ___ ___ ___ ___ ___ ___ I have and ___ ___ I ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "kind",
+            "of",
+            "depends",
+            "on",
+            "how",
+            "much",
+            "time",
+            "how",
+            "familiar",
+            "am",
+            "with",
+            "the",
+            "topic"
+          ],
+          "full_sentence": "It kind of depends on how much time I have and how familiar I am with the topic."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "If I'm ___ ___ ___ something, ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "already",
+            "well-versed",
+            "in",
+            "there's",
+            "not",
+            "much",
+            "point",
+            "in",
+            "going",
+            "over",
+            "every",
+            "little",
+            "detail"
+          ],
+          "full_sentence": "If I'm already well-versed in something, there's not much point in going over every little detail."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "But if I'm ___ ___ ___ ___, ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "delving",
+            "into",
+            "something",
+            "new",
+            "I'd",
+            "much",
+            "rather",
+            "take",
+            "my",
+            "time"
+          ],
+          "full_sentence": "But if I'm delving into something new, I'd much rather take my time."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "Screens can be ___, and ___ ___ one ___ ___ ___ my ___ and ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "distracting",
+            "staring",
+            "at",
+            "for",
+            "hours",
+            "strains",
+            "eyes",
+            "mentally",
+            "wears",
+            "me",
+            "out"
+          ],
+          "full_sentence": "Screens can be distracting, and staring at one for hours strains my eyes and mentally wears me out."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___, ___ absolutely everything ___ is ___ ___ ___ ___ ___, so I try to ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "printing",
+            "out",
+            "neither",
+            "environmentally",
+            "friendly",
+            "nor",
+            "affordable",
+            "strike",
+            "a",
+            "balance",
+            "between",
+            "the",
+            "two"
+          ],
+          "full_sentence": "That said, printing absolutely everything out is neither environmentally friendly nor affordable, so I try to strike a balance between the two."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "___, it's ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Nowadays",
+            "practically",
+            "impossible",
+            "to",
+            "avoid",
+            "screens",
+            "altogether",
+            "because",
+            "so",
+            "much",
+            "has",
+            "moved",
+            "online"
+          ],
+          "full_sentence": "Nowadays, it's practically impossible to avoid screens altogether because so much has moved online."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "Well, it's ___ ___ ___ I ___ ___ ___ ___ and ___ ___ ___ I'm ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "less",
+            "about",
+            "when",
+            "have",
+            "time",
+            "to",
+            "read",
+            "more",
+            "about",
+            "what",
+            "reading",
+            "at",
+            "different",
+            "times",
+            "of",
+            "the",
+            "day"
+          ],
+          "full_sentence": "Well, it's less about when I have time to read and more about what I'm reading at different times of the day."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "I read ___ ___ ___ ___ ___, ___ ___ ___ ___, and usually ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "to",
+            "learn",
+            "in",
+            "the",
+            "morning",
+            "for",
+            "work",
+            "later",
+            "on",
+            "unwind",
+            "with",
+            "a",
+            "novel",
+            "before",
+            "bed"
+          ],
+          "full_sentence": "I read to learn in the morning, for work later on, and usually unwind with a novel before bed."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "I ___ ___ ___ ___ ___ I ___ ___ ___ ___ this Chinese drama ___ Pursuit of Jade.",
+          "cues": [],
+          "answers": [
+            "went",
+            "through",
+            "a",
+            "phase",
+            "where",
+            "was",
+            "absolutely",
+            "obsessed",
+            "with",
+            "called"
+          ],
+          "full_sentence": "I went through a phase where I was absolutely obsessed with this Chinese drama called Pursuit of Jade."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "___ about it, ___ the ___ ___ the ___ and ___, ___ ___, so I read the ___ ___, which I ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Everything",
+            "from",
+            "cinematography",
+            "to",
+            "acting",
+            "storyline",
+            "was",
+            "top-notch",
+            "original",
+            "novel",
+            "ended",
+            "up",
+            "enjoying",
+            "even",
+            "more"
+          ],
+          "full_sentence": "Everything about it, from the cinematography to the acting and storyline, was top-notch, so I read the original novel, which I ended up enjoying even more."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "The ___ ___ ___ ___ her ___ ___ ___ ___ ___ her family ___ ___.",
+          "cues": [],
+          "answers": [
+            "protagonist",
+            "has",
+            "to",
+            "rebuild",
+            "fallen",
+            "kingdom",
+            "from",
+            "scratch",
+            "after",
+            "is",
+            "slaughtered"
+          ],
+          "full_sentence": "The protagonist has to rebuild her fallen kingdom from scratch after her family is slaughtered."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "___, it's ___ ___ ___ ___, too, and ___, I ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Apparently",
+            "getting",
+            "a",
+            "screen",
+            "adaptation",
+            "honestly",
+            "still",
+            "haven't",
+            "found",
+            "anything",
+            "that",
+            "tops",
+            "it"
+          ],
+          "full_sentence": "Apparently, it's getting a screen adaptation, too, and honestly, I still haven't found anything that tops it."
+        },
+        {
+          "id": "x18",
+          "sentence_id": "s18",
+          "prompt": "___ ___ ___ ___ ___, I read more now because I ___ ___ ___ ___ ___ ___ ___ ___ the internet and ___ like Perlego.",
+          "cues": [],
+          "answers": [
+            "In",
+            "terms",
+            "of",
+            "sheer",
+            "volume",
+            "have",
+            "access",
+            "to",
+            "much",
+            "more",
+            "material",
+            "thanks",
+            "to",
+            "platforms"
+          ],
+          "full_sentence": "In terms of sheer volume, I read more now because I have access to much more material thanks to the internet and platforms like Perlego."
+        },
+        {
+          "id": "x19",
+          "sentence_id": "s19",
+          "prompt": "___ ___ ___ ___ the subject, I often ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Given",
+            "the",
+            "nature",
+            "of",
+            "found",
+            "myself",
+            "spending",
+            "hours",
+            "working",
+            "through",
+            "very",
+            "little",
+            "material",
+            "at",
+            "a",
+            "time"
+          ],
+          "full_sentence": "Given the nature of the subject, I often found myself spending hours working through very little material at a time."
+        },
+        {
+          "id": "x20",
+          "sentence_id": "s20",
+          "prompt": "We're ___ ___ ___ ___ ___ ___, ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "constantly",
+            "bombarded",
+            "with",
+            "notifications",
+            "and",
+            "whatnot",
+            "most",
+            "of",
+            "which",
+            "are",
+            "straight-up",
+            "junk"
+          ],
+          "full_sentence": "We're constantly bombarded with notifications and whatnot, most of which are straight-up junk."
+        },
+        {
+          "id": "x21",
+          "sentence_id": "s21",
+          "prompt": "People ___ ___ ___ ___ ___ ___ ___ ___, and ___, ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "get",
+            "into",
+            "the",
+            "habit",
+            "of",
+            "tuning",
+            "them",
+            "out",
+            "occasionally",
+            "something",
+            "important",
+            "slips",
+            "through",
+            "the",
+            "cracks"
+          ],
+          "full_sentence": "People get into the habit of tuning them out, and occasionally, something important slips through the cracks."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "be a big believer in [V-ing] that I can draw on later",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Taking travel notes",
+              "prompt": "Say you strongly believe in keeping a list of great local spots you can reuse later.",
+              "answer": "I'm a big believer in keeping a running list of good restaurants and cafes that I can draw on later."
+            },
+            {
+              "label": "B",
+              "context": "Learning cooking basics",
+              "prompt": "Say you believe in mastering core cooking techniques you can apply to any dish.",
+              "answer": "I'm a big believer in mastering basic cooking techniques that I can draw on later without needing a recipe."
+            },
+            {
+              "label": "C",
+              "context": "Building a savings buffer",
+              "prompt": "Say you believe in setting aside emergency savings you can rely on when surprises hit.",
+              "answer": "I'm a big believer in building a solid emergency fund that I can draw on later if something unexpected comes up."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "the more [effort] I put into [V-ing] upfront, the easier it becomes to [verb] further down the line",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Planning a trip",
+              "prompt": "Say researching transit and neighborhoods early makes a trip smoother later.",
+              "answer": "The more effort I put into mapping out transit upfront, the easier it becomes to enjoy the trip further down the line."
+            },
+            {
+              "label": "B",
+              "context": "Organizing digital files",
+              "prompt": "Say setting up clean folders at the start saves time searching later.",
+              "answer": "The more time I put into organizing my files upfront, the easier it becomes to find what I need further down the line."
+            },
+            {
+              "label": "C",
+              "context": "Learning pronunciation",
+              "prompt": "Say practicing pronunciation early makes speaking smoothly much easier later.",
+              "answer": "The more effort I put into getting pronunciation right upfront, the easier it becomes to speak naturally further down the line."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "once I've laid that foundation, I can [verb] and see how it fits into the bigger picture",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Starting a new job",
+              "prompt": "Say once you understand a team's workflow, you can see how each task matters.",
+              "answer": "Once I've laid that foundation, I can pick up new tasks quickly and see how my work fits into the bigger picture."
+            },
+            {
+              "label": "B",
+              "context": "Studying personal finance",
+              "prompt": "Say once you learn the basics of investing, financial news actually makes sense.",
+              "answer": "Once I've laid that foundation, I can follow market news and see how different policies fit into the bigger picture."
+            },
+            {
+              "label": "C",
+              "context": "Learning history",
+              "prompt": "Say knowing the main timeline helps you connect individual historical events.",
+              "answer": "Once I've laid that foundation, I can read about a specific period and see how it fits into the bigger picture."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "if I'm already well-versed in [noun], there's not much point in [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Software tutorials",
+              "prompt": "Say if you already know a tool well, watching beginner walkthroughs is pointless.",
+              "answer": "If I'm already well-versed in a piece of software, there's not much point in sitting through an introductory tutorial."
+            },
+            {
+              "label": "B",
+              "context": "A familiar city",
+              "prompt": "Say if you know a city well, you don't need to follow a strict tourist itinerary.",
+              "answer": "If I'm already well-versed in a city's layout, there's not much point in overplanning every stop."
+            },
+            {
+              "label": "C",
+              "context": "Workout routines",
+              "prompt": "Say if you already know proper gym form, paying for basic coaching isn't necessary.",
+              "answer": "If I'm already well-versed in the basic lifts, there's not much point in paying for a beginner class."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "if I'm delving into something new, I'd much rather take my time",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning a musical instrument",
+              "prompt": "Say when starting a new instrument, you prefer going slowly instead of rushing songs.",
+              "answer": "If I'm delving into a new instrument, I'd much rather take my time and get the fundamentals right."
+            },
+            {
+              "label": "B",
+              "context": "Visiting a new museum",
+              "prompt": "Say when exploring an unfamiliar art movement, you'd rather move slowly.",
+              "answer": "If I'm delving into an unfamiliar period of history at a museum, I'd much rather take my time than rush through every room."
+            },
+            {
+              "label": "C",
+              "context": "Trying a new hobby",
+              "prompt": "Say when starting pottery or painting, you prefer learning at an unhurried pace.",
+              "answer": "If I'm delving into a new craft, I'd much rather take my time than pressure myself to get good overnight."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "that said, [V-ing] is neither [adj] nor [adj], so I try to strike a balance between the two",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Ordering food delivery",
+              "prompt": "Say ordering takeout every day is neither healthy nor cheap, so you balance cooking and delivery.",
+              "answer": "That said, ordering delivery every night is neither healthy nor cheap, so I try to strike a balance between cooking and eating out."
+            },
+            {
+              "label": "B",
+              "context": "Working remotely vs. in person",
+              "prompt": "Say commuting daily is neither quick nor relaxing, so you prefer a hybrid balance.",
+              "answer": "That said, commuting across town every day is neither efficient nor relaxing, so I try to strike a balance between working from home and going in."
+            },
+            {
+              "label": "C",
+              "context": "Buying fast fashion vs. luxury",
+              "prompt": "Say buying designer clothes all the time is neither practical nor affordable, so you mix high and low.",
+              "answer": "That said, buying high-end clothes all the time is neither practical nor affordable, so I try to strike a balance between staple pieces and everyday basics."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "it's less about [X] and more about [Y]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Choosing a coffee shop",
+              "prompt": "Say picking a cafe is less about the decor and more about quiet seating and good coffee.",
+              "answer": "For me, picking a cafe is less about how aesthetic it looks and more about whether I can actually sit there and focus."
+            },
+            {
+              "label": "B",
+              "context": "Gift-giving",
+              "prompt": "Say a good gift is less about price and more about showing you paid attention.",
+              "answer": "A good gift is less about how much you spend and more about proving you actually know the person."
+            },
+            {
+              "label": "C",
+              "context": "Staying productive",
+              "prompt": "Say productivity is less about working long hours and more about protecting deep focus.",
+              "answer": "Getting things done is less about logging long hours and more about protecting a couple of distraction-free blocks."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "go through a phase where I was absolutely obsessed with [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Baking sourdough",
+              "prompt": "Say you had a period where you couldn't stop baking bread.",
+              "answer": "I went through a phase where I was absolutely obsessed with baking sourdough from scratch every weekend."
+            },
+            {
+              "label": "B",
+              "context": "True-crime podcasts",
+              "prompt": "Say you had a phase where you listened to investigative podcasts nonstop.",
+              "answer": "A couple of years ago, I went through a phase where I was absolutely obsessed with investigative journalism podcasts."
+            },
+            {
+              "label": "C",
+              "context": "Specialty matcha",
+              "prompt": "Say you went through a phase of testing every matcha spot in town.",
+              "answer": "Last summer, I went through a phase where I was absolutely obsessed with trying every ceremonial matcha spot in the city."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "everything about it, from [A] to [B], was top-notch, so I ended up [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A boutique hotel",
+              "prompt": "Praise a hotel's design and service, and say you extended your stay.",
+              "answer": "Everything about the hotel, from the lighting to the staff and breakfast, was top-notch, so I ended up extending my stay by two nights."
+            },
+            {
+              "label": "B",
+              "context": "A live concert",
+              "prompt": "Praise a show's sound and stage design, and say you listened to the artist all week.",
+              "answer": "Everything about the concert, from the acoustics to the setlist and stage lighting, was top-notch, so I ended up streaming their whole discography all week."
+            },
+            {
+              "label": "C",
+              "context": "A local restaurant",
+              "prompt": "Praise a restaurant's broth and service, and say you went back twice that week.",
+              "answer": "Everything about that place, from the broth to the fresh herbs and pacing, was top-notch, so I ended up going back twice in the same week."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "hands down my favorite [noun] of all time + keep going back to it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A comfort movie",
+              "prompt": "Say one movie is easily your all-time favorite and you keep rewatching it.",
+              "answer": "Spirited Away is hands down my favorite animated film of all time, and I just keep going back to it whenever I need a reset."
+            },
+            {
+              "label": "B",
+              "context": "A travel destination",
+              "prompt": "Say Kyoto is easily your favorite city and you'd return anytime.",
+              "answer": "Kyoto is hands down my favorite city I've ever visited, and I could easily keep going back to it in different seasons."
+            },
+            {
+              "label": "C",
+              "context": "A notebook brand",
+              "prompt": "Say one pen or notebook is easily your favorite and you never switch.",
+              "answer": "That Japanese fountain pen is hands down my favorite stationery item of all time; I try others, but I always keep going back to it."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "rebuild [noun] from scratch",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A broken website",
+              "prompt": "Say it was faster to rebuild a messy website from nothing than patch it.",
+              "answer": "The old code was such a mess that it was honestly faster to rebuild the entire site from scratch."
+            },
+            {
+              "label": "B",
+              "context": "A daily routine",
+              "prompt": "Say after moving to a new city, you had to build your routine all over again.",
+              "answer": "After moving to a new city, you basically have to rebuild your daily routine and social circle from scratch."
+            },
+            {
+              "label": "C",
+              "context": "A slide deck",
+              "prompt": "Say the client changed direction, so you had to remake the presentation from zero.",
+              "answer": "Once they changed the brief at the last minute, I had to scrap the draft and rebuild the presentation from scratch."
+            }
+          ]
+        },
+        {
+          "id": "t12",
+          "target_frame": "in terms of sheer volume, [clause], thanks to [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Taking photos",
+              "prompt": "Say you take way more photos now because of smartphones.",
+              "answer": "In terms of sheer volume, I take far more photos now than I did ten years ago, thanks to always having a decent camera in my pocket."
+            },
+            {
+              "label": "B",
+              "context": "Listening to music",
+              "prompt": "Say you discover much more music now because of streaming platforms.",
+              "answer": "In terms of sheer volume, I listen to way more artists now, thanks to streaming platforms and curated playlists."
+            },
+            {
+              "label": "C",
+              "context": "Online learning",
+              "prompt": "Say learners have access to vastly more lectures now thanks to open courses.",
+              "answer": "In terms of sheer volume, students have access to way more study material now, thanks to open-access lectures and digital libraries."
+            }
+          ]
+        },
+        {
+          "id": "t13",
+          "target_frame": "given the nature of [noun], I often find myself [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Freelance work",
+              "prompt": "Say because freelancing is unpredictable, you often work odd hours.",
+              "answer": "Given the nature of freelance work, I often find myself adjusting my schedule around client deadlines."
+            },
+            {
+              "label": "B",
+              "context": "Teaching",
+              "prompt": "Say because teaching is interactive, you often rethink explanations on the spot.",
+              "answer": "Given the nature of teaching, I often find myself tweaking an explanation mid-lesson when a student looks confused."
+            },
+            {
+              "label": "C",
+              "context": "City traffic",
+              "prompt": "Say because Hanoi traffic is unpredictable, you often leave fifteen minutes early.",
+              "answer": "Given the nature of rush-hour traffic, I often find myself leaving twenty minutes earlier than the map says I need to."
+            }
+          ]
+        },
+        {
+          "id": "t14",
+          "target_frame": "be constantly bombarded with [noun] + get into the habit of tuning [them] out + slip through the cracks",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Marketing emails",
+              "prompt": "Say people get so many promo emails that real receipts get missed.",
+              "answer": "We're constantly bombarded with promotional emails, so people get into the habit of tuning their inbox out, and actual billing alerts slip through the cracks."
+            },
+            {
+              "label": "B",
+              "context": "Work chat channels",
+              "prompt": "Say nonstop Slack pings make people mute channels and miss key updates.",
+              "answer": "When a team is constantly bombarded with low-priority pings, everyone gets into the habit of tuning them out, and urgent updates slip through the cracks."
+            },
+            {
+              "label": "C",
+              "context": "News alerts",
+              "prompt": "Say constant breaking-news alerts make people ignore headlines and miss important local notices.",
+              "answer": "People are constantly bombarded with sensational news alerts, so they get into the habit of tuning them out, and genuinely useful local notices slip through the cracks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "I lean toward to read things carefully because I'm a big believer in build a solid foundation of knowledges.",
+          "corrected": "I lean toward reading things carefully because I'm a big believer in building a solid foundation of knowledge.",
+          "focus": "lean toward + V-ing; believer in + V-ing; uncountable 'knowledge'"
+        },
+        {
+          "id": "e2",
+          "flawed": "A huge part of my life revolves reading anyway, and I draw my notes later whenever I need them.",
+          "corrected": "A huge part of my life revolves around reading anyway, and I draw on my notes later whenever I need them.",
+          "focus": "revolve around + V-ing; draw on + noun (do not drop particles)"
+        },
+        {
+          "id": "e3",
+          "flawed": "The more effort I put into understand something upfront, the easier it becomes to make sense new informations.",
+          "corrected": "The more effort I put into understanding something upfront, the easier it becomes to make sense of new information.",
+          "focus": "put effort into + V-ing; make sense of; uncountable 'information'"
+        },
+        {
+          "id": "e4",
+          "flawed": "Once I've layed that foundation, I can absorb new informations and see how it fits the bigger picture.",
+          "corrected": "Once I've laid that foundation, I can absorb new information and see how it fits into the bigger picture.",
+          "focus": "irregular past participle 'laid' (not 'layed'); uncountable 'information'; fit into"
+        },
+        {
+          "id": "e5",
+          "flawed": "It kind of depends on how many time I have and how familiar I am to the topic.",
+          "corrected": "It kind of depends on how much time I have and how familiar I am with the topic.",
+          "focus": "how much + uncountable 'time'; familiar with (not 'to')"
+        },
+        {
+          "id": "e6",
+          "flawed": "If I'm already well-versed about something, there's not much point to go over every little details.",
+          "corrected": "If I'm already well-versed in something, there's not much point in going over every little detail.",
+          "focus": "well-versed in; not much point in + V-ing; every + singular 'detail'"
+        },
+        {
+          "id": "e7",
+          "flawed": "If I'm delving something new, I'd much rather to take my time.",
+          "corrected": "If I'm delving into something new, I'd much rather take my time.",
+          "focus": "delve into (needs 'into'); would much rather + base verb (no 'to')"
+        },
+        {
+          "id": "e8",
+          "flawed": "Staring at a screen for hours strain my eyes and mentally wearing me out.",
+          "corrected": "Staring at a screen for hours strains my eyes and mentally wears me out.",
+          "focus": "gerund subject takes singular verbs: 'strains' and 'wears' (parallelism)"
+        },
+        {
+          "id": "e9",
+          "flawed": "Printing everything out is neither environmentally friendly or affordable, so I try to strike balance between the two.",
+          "corrected": "Printing everything out is neither environmentally friendly nor affordable, so I try to strike a balance between the two.",
+          "focus": "neither ... nor (not 'or'); strike a balance (needs 'a')"
+        },
+        {
+          "id": "e10",
+          "flawed": "Nowadays, it's practically impossible avoiding screens altogether because so much have moved online.",
+          "corrected": "Nowadays, it's practically impossible to avoid screens altogether because so much has moved online.",
+          "focus": "impossible to + base verb; 'so much' takes singular 'has'"
+        },
+        {
+          "id": "e11",
+          "flawed": "I read to learn in the morning, for work later on, and usually unwind by a novel before bed.",
+          "corrected": "I read to learn in the morning, for work later on, and usually unwind with a novel before bed.",
+          "focus": "unwind with + noun (not 'by')"
+        },
+        {
+          "id": "e12",
+          "flawed": "I went through a phase which I was absolutely obsessed about this Chinese drama.",
+          "corrected": "I went through a phase where I was absolutely obsessed with this Chinese drama.",
+          "focus": "a phase where (or in which); obsessed with (not 'about')"
+        },
+        {
+          "id": "e13",
+          "flawed": "Everything about it, from the cinematography to the acting and storyline, were top-notch, so I ended up to enjoy the novel even more.",
+          "corrected": "Everything about it, from the cinematography to the acting and storyline, was top-notch, so I ended up enjoying the novel even more.",
+          "focus": "'Everything' takes singular 'was'; end up + V-ing (not 'to + V')"
+        },
+        {
+          "id": "e14",
+          "flawed": "In terms of sheer volume, I have access to many more materials now, and I often found myself to spend hours working very little material.",
+          "corrected": "In terms of sheer volume, I have access to much more material now, and I often found myself spending hours working through very little material.",
+          "focus": "much more material (uncountable); find myself + V-ing; work through"
+        },
+        {
+          "id": "e15",
+          "flawed": "We're constantly bombarded by notifications, most of them are straight-up junks.",
+          "corrected": "We're constantly bombarded with notifications, most of which are straight-up junk.",
+          "focus": "bombarded with; non-defining relative clause 'most of which' (avoids comma splice); uncountable 'junk'"
+        },
+        {
+          "id": "e16",
+          "flawed": "People get into the habit to tune them out, and something important slips through cracks when they have a lot in their plate.",
+          "corrected": "People get into the habit of tuning them out, and something important slips through the cracks when they have a lot on their plate.",
+          "focus": "habit of + V-ing; slip through the cracks (needs 'the'); on their plate (not 'in')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "big believer in",
+            "solid foundation of knowledge",
+            "draw on later"
+          ],
+          "answer": "I'm a big believer in building a solid foundation of knowledge that I can draw on later."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "huge part of my life",
+            "revolves around",
+            "read to learn",
+            "for work",
+            "for pleasure"
+          ],
+          "answer": "A huge part of my life revolves around reading anyway: I read to learn, I read for work, and I read for pleasure."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "downright miserable",
+            "especially when",
+            "delving into",
+            "completely unfamiliar"
+          ],
+          "answer": "Reading can be downright miserable sometimes, especially when you're delving into something completely unfamiliar."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "the more effort",
+            "put into understanding",
+            "upfront",
+            "the easier it becomes",
+            "make sense of",
+            "further down the line"
+          ],
+          "answer": "I feel like the more effort I put into understanding something upfront, the easier it becomes to make sense of new information further down the line."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "tremendous amount of mental effort",
+            "once I've laid that foundation",
+            "absorb new information",
+            "fits into the bigger picture"
+          ],
+          "answer": "It takes a tremendous amount of mental effort initially, but once I've laid that foundation, I can absorb new information and see how it fits into the bigger picture much more quickly."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "kind of depends on",
+            "how much time",
+            "how familiar I am with"
+          ],
+          "answer": "It kind of depends on how much time I have and how familiar I am with the topic."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "already well-versed in",
+            "not much point in",
+            "going over",
+            "every little detail"
+          ],
+          "answer": "If I'm already well-versed in something, there's not much point in going over every little detail."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "delving into",
+            "something new",
+            "would much rather",
+            "take my time"
+          ],
+          "answer": "But if I'm delving into something new, I'd much rather take my time."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "distracting",
+            "staring at one for hours",
+            "strains my eyes",
+            "mentally wears me out"
+          ],
+          "answer": "Screens can be distracting, and staring at one for hours strains my eyes and mentally wears me out."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "That said",
+            "printing everything out",
+            "neither environmentally friendly nor affordable",
+            "strike a balance between the two"
+          ],
+          "answer": "That said, printing absolutely everything out is neither environmentally friendly nor affordable, so I try to strike a balance between the two."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "Nowadays",
+            "practically impossible",
+            "avoid screens altogether",
+            "so much has moved online"
+          ],
+          "answer": "Nowadays, it's practically impossible to avoid screens altogether because so much has moved online."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "less about when I have time",
+            "more about what I'm reading",
+            "at different times of the day"
+          ],
+          "answer": "Well, it's less about when I have time to read and more about what I'm reading at different times of the day."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "read to learn in the morning",
+            "for work later on",
+            "unwind with a novel before bed"
+          ],
+          "answer": "I read to learn in the morning, for work later on, and usually unwind with a novel before bed."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "went through a phase where",
+            "absolutely obsessed with",
+            "Chinese drama called Pursuit of Jade"
+          ],
+          "answer": "I went through a phase where I was absolutely obsessed with this Chinese drama called Pursuit of Jade."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "from the cinematography to the acting and storyline",
+            "top-notch",
+            "original novel",
+            "ended up enjoying even more"
+          ],
+          "answer": "Everything about it, from the cinematography to the acting and storyline, was top-notch, so I read the original novel, which I ended up enjoying even more."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "protagonist",
+            "rebuild her fallen kingdom",
+            "from scratch",
+            "family is slaughtered"
+          ],
+          "answer": "The protagonist has to rebuild her fallen kingdom from scratch after her family is slaughtered."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "Apparently",
+            "getting a screen adaptation",
+            "still haven't found",
+            "anything that tops it"
+          ],
+          "answer": "Apparently, it's getting a screen adaptation, too, and honestly, I still haven't found anything that tops it."
+        },
+        {
+          "id": "r18",
+          "sentence_id": "s18",
+          "cues": [
+            "In terms of sheer volume",
+            "have access to",
+            "much more material",
+            "thanks to",
+            "platforms like Perlego"
+          ],
+          "answer": "In terms of sheer volume, I read more now because I have access to much more material thanks to the internet and platforms like Perlego."
+        },
+        {
+          "id": "r19",
+          "sentence_id": "s19",
+          "cues": [
+            "Given the nature of the subject",
+            "found myself spending hours",
+            "working through",
+            "very little material at a time"
+          ],
+          "answer": "Given the nature of the subject, I often found myself spending hours working through very little material at a time."
+        },
+        {
+          "id": "r20",
+          "sentence_id": "s20",
+          "cues": [
+            "constantly bombarded with",
+            "notifications and whatnot",
+            "most of which",
+            "straight-up junk"
+          ],
+          "answer": "We're constantly bombarded with notifications and whatnot, most of which are straight-up junk."
+        },
+        {
+          "id": "r21",
+          "sentence_id": "s21",
+          "cues": [
+            "get into the habit of",
+            "tuning them out",
+            "occasionally",
+            "slips through the cracks"
+          ],
+          "answer": "People get into the habit of tuning them out, and occasionally, something important slips through the cracks."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Do you like to read things carefully or quickly in daily life?",
+          "target_phrases": [
+            "lean toward reading carefully",
+            "a big believer in",
+            "build a solid foundation of knowledge",
+            "draw on later",
+            "revolves around reading",
+            "read for pleasure",
+            "downright miserable",
+            "delving into something completely unfamiliar",
+            "make sense of new information further down the line",
+            "fits into the bigger picture"
+          ],
+          "model_answer": "I lean toward reading things carefully. I'm a big believer in building a solid foundation of knowledge that I can draw on later. And, well, a huge part of my life revolves around reading anyway. I read to learn, I read for work, and I read for pleasure.",
+          "additional_sentences": [
+            "Reading philosophy: Reading can be downright miserable sometimes, especially when you're delving into something completely unfamiliar. But I feel like the more effort I put into understanding something upfront, the easier it becomes to make sense of new information further down the line.",
+            "Interconnected knowledge: I like to build a web of interconnected knowledge in my head. It takes a tremendous amount of mental effort initially, but once I've laid that foundation, I can absorb new information and see how it fits into the bigger picture much more quickly."
+          ]
+        },
+        {
+          "id": "q2",
+          "question": "Do you prefer scanning or detailed reading?",
+          "target_phrases": [
+            "it kind of depends on",
+            "how familiar I am with the topic",
+            "well-versed in",
+            "there's not much point in",
+            "going over every little detail",
+            "delving into something new",
+            "would much rather take my time"
+          ],
+          "model_answer": "It kind of depends on how much time I have and how familiar I am with the topic. If I'm already well-versed in something, there's not much point in going over every little detail. But if I'm delving into something new, I'd much rather take my time.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you read things more carefully on paper or on a screen?",
+          "target_phrases": [
+            "strains my eyes",
+            "mentally wears me out",
+            "that said",
+            "neither environmentally friendly nor affordable",
+            "strike a balance between the two",
+            "practically impossible to avoid screens altogether"
+          ],
+          "model_answer": "Definitely on paper. Screens can be distracting, and staring at one for hours strains my eyes and mentally wears me out. That said, printing absolutely everything out is neither environmentally friendly nor affordable. So I try to strike a balance between the two.",
+          "additional_sentences": [
+            "Nowadays, it's practically impossible to avoid screens altogether because so much has moved online."
+          ]
+        },
+        {
+          "id": "q4",
+          "question": "When do you have the most time to read?",
+          "target_phrases": [
+            "less about X and more about Y",
+            "at different times of the day",
+            "pretty much from morning to night",
+            "unwind with a novel before bed"
+          ],
+          "model_answer": "Well, it's less about when I have time to read and more about what I'm reading at different times of the day. I read pretty much from morning to night. I read to learn in the morning, for work later on, and usually unwind with a novel before bed.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Would you ever watch a movie and then read the book?",
+          "target_phrases": [
+            "went through a phase where",
+            "absolutely obsessed with",
+            "from the cinematography to the acting and storyline",
+            "top-notch",
+            "ended up enjoying even more"
+          ],
+          "model_answer": "Definitely. I went through a phase where I was absolutely obsessed with this Chinese drama called Pursuit of Jade. Everything about it, from the cinematography to the acting and storyline, was top-notch. So I read the original novel, which I ended up enjoying even more.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "What's your favorite book or novel?",
+          "target_phrases": [
+            "hands down my favorite novel of all time",
+            "long story short",
+            "rebuild her fallen kingdom from scratch",
+            "getting a screen adaptation",
+            "haven't found anything that tops it",
+            "keep going back to it"
+          ],
+          "model_answer": "It's another novel by the author of Pursuit of Jade. It's hands down my favorite novel of all time. Long story short, it's basically Game of Thrones but without the incest or the dragons. The protagonist has to rebuild her fallen kingdom from scratch after her family is slaughtered.",
+          "additional_sentences": [
+            "Apparently, it's getting a screen adaptation, too. And honestly, I still haven't found anything that tops it. I just keep going back to it."
+          ]
+        },
+        {
+          "id": "q7",
+          "question": "Do you read more or less now than when you were younger?",
+          "target_phrases": [
+            "in terms of sheer volume",
+            "have access to much more material",
+            "read more intensively",
+            "revolved around math",
+            "given the nature of the subject",
+            "found myself spending hours working through"
+          ],
+          "model_answer": "In terms of sheer volume, definitely more. I have access to much more material now, thanks to the internet and platforms like Perlego. That said, I read more intensively when I was younger. A lot of my reading revolved around math, so I'd spend hours on a few pages.",
+          "additional_sentences": [
+            "Given the nature of the subject, I often found myself spending hours working through very little material at a time."
+          ]
+        },
+        {
+          "id": "q8",
+          "question": "Why do you think some people don't read messages very carefully?",
+          "target_phrases": [
+            "constantly bombarded with notifications",
+            "most of which are straight-up junk",
+            "get into the habit of tuning them out",
+            "slips through the cracks",
+            "have a lot on their plate",
+            "comes down to several factors"
+          ],
+          "model_answer": "We're constantly bombarded with notifications and whatnot, most of which are straight-up junk. People get into the habit of tuning them out, and occasionally, something important slips through the cracks. Others aren't big texters, would much rather talk in person, or genuinely have a lot on their plate.",
+          "additional_sentences": [
+            "Well, I think it comes down to several factors."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2379 @@
+{
+  "topic_id": 28,
+  "topic": "Advertisements",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 48,
+    "matching_rounds": 4,
+    "core_sentences": 20,
+    "gap_fill_items_total": 60,
+    "pass1_total_blanks": 78,
+    "pass2_total_blanks": 153,
+    "pass3_total_blanks": 230,
+    "context_transfer_prompts": 39,
+    "error_correction_items": 16,
+    "reconstruction_items": 20,
+    "speaking_questions": 8
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "scroll through [social media feeds]",
+          "meaning": "browse continuously down posts or updates on a screen"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "structure",
+          "phrase": "the second you [step outside]",
+          "meaning": "the exact moment you do something; immediately when"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "billboards and posters lining [every street]",
+          "meaning": "large outdoor ads arranged continuously along roads"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "more prevalent than [nature]",
+          "meaning": "occurring more widely or frequently than something else"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "idiom",
+          "phrase": "go right over my head",
+          "meaning": "pass by without being noticed, understood, or remembered"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "pay attention to [something]",
+          "meaning": "focus your notice or interest carefully on something"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "a strong artistic style",
+          "meaning": "a distinctive, well-crafted visual or creative aesthetic"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "put out [impressive commercials]",
+          "meaning": "produce, release, or publish work to the public"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "have a massive budget",
+          "meaning": "be funded with an unusually large amount of money"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "look [them] up",
+          "meaning": "search intentionally for information or media online"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "color theory and pacing",
+          "meaning": "how colors are combined and how fast or slow scenes move"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "structure",
+          "phrase": "other than that",
+          "meaning": "apart from the point or example just mentioned"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "[the song's name] escapes me",
+          "meaning": "I cannot recall the name at this moment"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "super catchy",
+          "meaning": "instantly memorable and easy to get stuck in your head"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "a really sharp [ad] overall",
+          "meaning": "polished, clever, and well-executed as a whole"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "sit through [an ad]",
+          "meaning": "stay and watch something all the way to the end"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "color grading",
+          "meaning": "adjusting colors and tones in video to create a mood"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "top-notch",
+          "meaning": "of the highest possible quality; excellent"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "genuinely useful study material",
+          "meaning": "real-world examples you can actively learn techniques from"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "visually appealing",
+          "meaning": "attractive and pleasing to look at"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "structure",
+          "phrase": "on the other hand",
+          "meaning": "used to introduce an opposite or contrasting point"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "downright awful",
+          "meaning": "completely and unmistakably terrible"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "structure",
+          "phrase": "make sure [I skip every single one]",
+          "meaning": "take deliberate care to ensure something happens"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "phrasal_verb",
+          "phrase": "pick up [editing tricks]",
+          "meaning": "learn useful skills or techniques informally by observing"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "a huge chunk of [the internet]",
+          "meaning": "a very large portion or segment of a group"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be taken seriously",
+          "meaning": "be treated with genuine respect and credibility"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "undermine [all of that progress]",
+          "meaning": "weaken or damage hard-won gains or achievements"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "pop up on [YouTube]",
+          "meaning": "appear suddenly and unexpectedly on a screen"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "skip [it] in time",
+          "meaning": "bypass or stop something before it is too late"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "be open to [it]",
+          "meaning": "be willing to consider or accept an opportunity"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "land [an ad or sponsorship]",
+          "meaning": "succeed in securing a desirable deal, job, or contract"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "earn some extra income",
+          "meaning": "make additional money alongside your main earnings"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "put myself out there",
+          "meaning": "make yourself visible publicly despite possible judgment"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "product placements",
+          "meaning": "branded items deliberately shown inside shows or videos"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "celebrity endorsements",
+          "meaning": "famous people publicly promoting a brand or product"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "you name it",
+          "meaning": "whatever example you can think of, it is included"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "be plastered everywhere",
+          "meaning": "be stuck or displayed thickly across every available surface"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "back in the day",
+          "meaning": "in an earlier era; years ago"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "traditional media",
+          "meaning": "older broadcast and print outlets like TV and newspapers"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "run digital ads",
+          "meaning": "launch and pay for online advertising campaigns"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "match [products] directly to [interested buyers]",
+          "meaning": "automatically pair items with people likely to want them"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "launch a business",
+          "meaning": "start and officially open a new company"
+        },
+        {
+          "id": "m43",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "basically non-negotiable",
+          "meaning": "practically mandatory; something you cannot skip or avoid"
+        },
+        {
+          "id": "m44",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "can't really escape [that route]",
+          "meaning": "cannot realistically avoid taking a certain path"
+        },
+        {
+          "id": "m45",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "hone [their] craft",
+          "meaning": "sharpen and perfect a specialized skill over time"
+        },
+        {
+          "id": "m46",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "pull off [something like an Adobe commercial]",
+          "meaning": "succeed in executing something difficult or ambitious"
+        },
+        {
+          "id": "m47",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "free-ride on [their expertise]",
+          "meaning": "benefit from someone else's hard work without paying the full cost"
+        },
+        {
+          "id": "m48",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "build a bank of ideas to draw on",
+          "meaning": "collect a reserve of inspiration you can pull from later"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "___ home, they're ___ our phones and laptops, while we're watching TV, YouTube, or movies, and nonstop ___ scrolling ___ social media feeds.",
+          "cues": [],
+          "answers": [
+            "At",
+            "on",
+            "while",
+            "through"
+          ],
+          "full_sentence": "At home, they're on our phones and laptops, while we're watching TV, YouTube, or movies, and nonstop while scrolling through social media feeds.",
+          "note": "At home | on our phones | while + V-ing | scroll through"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "And ___ second you step outside, there ___ massive billboards and posters ___ every street.",
+          "cues": [],
+          "answers": [
+            "the",
+            "are",
+            "lining"
+          ],
+          "full_sentence": "And the second you step outside, there are massive billboards and posters lining every street.",
+          "note": "the second you + V | there are + plural | participial 'lining'"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "Honestly, ads feel ___ prevalent ___ nature ___.",
+          "cues": [],
+          "answers": [
+            "more",
+            "than",
+            "nowadays"
+          ],
+          "full_sentence": "Honestly, ads feel more prevalent than nature nowadays.",
+          "note": "more + adj + than | nowadays (time adverb)"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "Most ___ the time, no, they go right ___ my head, though I ___ pay attention ___ ads with a strong artistic style.",
+          "cues": [],
+          "answers": [
+            "of",
+            "over",
+            "do",
+            "to"
+          ],
+          "full_sentence": "Most of the time, no, they go right over my head, though I do pay attention to ads with a strong artistic style.",
+          "note": "most of the time | go over my head | emphatic 'do' | pay attention to"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "Adobe puts ___ some genuinely impressive commercials ___ clearly had a massive budget, and I'll actually look ___ ___ ___ study their color theory and pacing.",
+          "cues": [],
+          "answers": [
+            "out",
+            "that",
+            "them",
+            "up",
+            "to"
+          ],
+          "full_sentence": "Adobe puts out some genuinely impressive commercials that clearly had a massive budget, and I'll actually look them up to study their color theory and pacing.",
+          "note": "put out | relative 'that' | look them up (pronoun between verb and particle) | to + V"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "The song's name escapes ___ right now, but it ___ super catchy, ___ great choreography and just ___ really sharp ad overall.",
+          "cues": [],
+          "answers": [
+            "me",
+            "was",
+            "with",
+            "a"
+          ],
+          "full_sentence": "The song's name escapes me right now, but it was super catchy, with great choreography and just a really sharp ad overall.",
+          "note": "escapes me (no prep) | with + noun | a really sharp ad"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "___ said, I will sit ___ ___ ad if the editing, color grading, visuals, and music ___ top-notch.",
+          "cues": [],
+          "answers": [
+            "That",
+            "through",
+            "an",
+            "are"
+          ],
+          "full_sentence": "That said, I will sit through an ad if the editing, color grading, visuals, and music are top-notch.",
+          "note": "That said | sit through an ad | plural compound subject + are"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "Commercials like Adobe ads are genuinely useful study material ___ me, ___ I'm learning how ___ make my own videos ___ cleaner and more visually appealing.",
+          "cues": [],
+          "answers": [
+            "for",
+            "since",
+            "to",
+            "look"
+          ],
+          "full_sentence": "Commercials like Adobe ads are genuinely useful study material for me, since I'm learning how to make my own videos look cleaner and more visually appealing.",
+          "note": "useful for me | since + clause | how to + V | make + obj + bare verb"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "___ the other hand, ___ cheap AI-generated ads are downright awful, so I make sure I skip every single one ___ ___.",
+          "cues": [],
+          "answers": [
+            "On",
+            "those",
+            "of",
+            "those"
+          ],
+          "full_sentence": "On the other hand, those cheap AI-generated ads are downright awful, so I make sure I skip every single one of those.",
+          "note": "On the other hand | those + plural | every single one of those"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "___ huge chunk ___ the internet ___ furious, and honestly, I get ___.",
+          "cues": [],
+          "answers": [
+            "A",
+            "of",
+            "was",
+            "why"
+          ],
+          "full_sentence": "A huge chunk of the internet was furious, and honestly, I get why.",
+          "note": "A huge chunk of + singular noun + was | I get why"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "Women have fought so hard ___ ___ taken seriously ___ sports, and an ad like that just feels ___ it undermines all ___ that progress.",
+          "cues": [],
+          "answers": [
+            "to",
+            "be",
+            "in",
+            "like",
+            "of"
+          ],
+          "full_sentence": "Women have fought so hard to be taken seriously in sports, and an ad like that just feels like it undermines all of that progress.",
+          "note": "fought to be taken seriously | in sports | feels like + clause | all of that progress"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "Worse, it apparently popped ___ ___ YouTube ___ teachers were playing videos for kids and couldn't skip it ___ time.",
+          "cues": [],
+          "answers": [
+            "up",
+            "on",
+            "while",
+            "in"
+          ],
+          "full_sentence": "Worse, it apparently popped up on YouTube while teachers were playing videos for kids and couldn't skip it in time.",
+          "note": "pop up on | while + past continuous | in time (before too late)"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "I want ___ make YouTube and TikTok videos anyway, so ___ an ad or sponsorship would be ___ great way ___ earn some extra income.",
+          "cues": [],
+          "answers": [
+            "to",
+            "landing",
+            "a",
+            "to"
+          ],
+          "full_sentence": "I want to make YouTube and TikTok videos anyway, so landing an ad or sponsorship would be a great way to earn some extra income.",
+          "note": "want to + V | gerund subject 'landing' | a great way to + V"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "I don't really mind ___ ___ out there ___ social media because, let's be honest, who isn't online ___ days?",
+          "cues": [],
+          "answers": [
+            "putting",
+            "myself",
+            "on",
+            "these"
+          ],
+          "full_sentence": "I don't really mind putting myself out there on social media because, let's be honest, who isn't online these days?",
+          "note": "mind + V-ing | reflexive 'myself' | on social media | these days"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "Product placements, celebrity endorsements, influencer sponsorships, unskippable video ads, pop-ups, ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "you",
+            "name",
+            "it"
+          ],
+          "full_sentence": "Product placements, celebrity endorsements, influencer sponsorships, unskippable video ads, pop-ups, you name it.",
+          "note": "fixed closing idiom: you name it"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "___ second you walk ___ your front door, there ___ billboards plastered everywhere.",
+          "cues": [],
+          "answers": [
+            "The",
+            "out",
+            "are"
+          ],
+          "full_sentence": "The second you walk out your front door, there are billboards plastered everywhere.",
+          "note": "The second you + V | walk out your front door | there are + plural"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "Back ___ ___ day, brands only had TV, newspapers, and traditional media ___ reach people.",
+          "cues": [],
+          "answers": [
+            "in",
+            "the",
+            "to"
+          ],
+          "full_sentence": "Back in the day, brands only had TV, newspapers, and traditional media to reach people.",
+          "note": "Back in the day | media to reach people"
+        },
+        {
+          "id": "g18",
+          "sentence_id": "s18",
+          "prompt": "___ social media, lower costs, and everyone living online, if you launch ___ business today, ___ ads ___ basically non-negotiable.",
+          "cues": [],
+          "answers": [
+            "Between",
+            "a",
+            "running",
+            "is"
+          ],
+          "full_sentence": "Between social media, lower costs, and everyone living online, if you launch a business today, running ads is basically non-negotiable.",
+          "note": "Between A, B, and C | launch a business | gerund subject 'running ads' + singular 'is'"
+        },
+        {
+          "id": "g19",
+          "sentence_id": "s19",
+          "prompt": "Creators and agencies spend years ___ their craft ___ pull ___ something ___ an Adobe commercial, right?",
+          "cues": [],
+          "answers": [
+            "honing",
+            "to",
+            "off",
+            "like"
+          ],
+          "full_sentence": "Creators and agencies spend years honing their craft to pull off something like an Adobe commercial, right?",
+          "note": "spend time + V-ing | to pull off | something like"
+        },
+        {
+          "id": "g20",
+          "sentence_id": "s20",
+          "prompt": "So ___ sitting down and studying strong ads, I feel like I get ___ free-ride ___ their expertise and build a bank ___ ideas to draw ___ for my own projects.",
+          "cues": [],
+          "answers": [
+            "by",
+            "to",
+            "on",
+            "of",
+            "on"
+          ],
+          "full_sentence": "So by sitting down and studying strong ads, I feel like I get to free-ride on their expertise and build a bank of ideas to draw on for my own projects.",
+          "note": "by + V-ing | get to + V | free-ride on | a bank of ideas | draw on"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "___ home, they're ___ our phones and laptops, while we're watching TV, YouTube, or movies, and ___ ___ ___ ___ social media ___.",
+          "cues": [
+            "prep.",
+            "prep.",
+            "without pause",
+            "conj.",
+            "browsing down",
+            "prep.",
+            "timelines/streams"
+          ],
+          "answers": [
+            "At",
+            "on",
+            "nonstop",
+            "while",
+            "scrolling",
+            "through",
+            "feeds"
+          ],
+          "full_sentence": "At home, they're on our phones and laptops, while we're watching TV, YouTube, or movies, and nonstop while scrolling through social media feeds."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "And ___ ___ you ___ outside, there ___ ___ ___ and posters ___ every street.",
+          "cues": [
+            "article",
+            "instant/moment",
+            "walk/go",
+            "verb",
+            "huge",
+            "outdoor signs",
+            "arranged along"
+          ],
+          "answers": [
+            "the",
+            "second",
+            "step",
+            "are",
+            "massive",
+            "billboards",
+            "lining"
+          ],
+          "full_sentence": "And the second you step outside, there are massive billboards and posters lining every street."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "Honestly, ads feel ___ ___ ___ ___ ___.",
+          "cues": [
+            "comparative",
+            "widespread",
+            "comparison word",
+            "the outdoors",
+            "currently"
+          ],
+          "answers": [
+            "more",
+            "prevalent",
+            "than",
+            "nature",
+            "nowadays"
+          ],
+          "full_sentence": "Honestly, ads feel more prevalent than nature nowadays."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "Most ___ the time, no, they go right ___ my ___, though I ___ ___ ___ ___ ads with a strong ___ ___.",
+          "cues": [
+            "prep.",
+            "prep.",
+            "mind/skull",
+            "emphatic aux.",
+            "give/focus",
+            "notice/focus",
+            "prep.",
+            "creative/visual",
+            "aesthetic"
+          ],
+          "answers": [
+            "of",
+            "over",
+            "head",
+            "do",
+            "pay",
+            "attention",
+            "to",
+            "artistic",
+            "style"
+          ],
+          "full_sentence": "Most of the time, no, they go right over my head, though I do pay attention to ads with a strong artistic style."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "Adobe ___ ___ some ___ impressive commercials ___ clearly had a massive ___, and I'll actually ___ ___ ___ ___ study their color ___ and ___.",
+          "cues": [
+            "releases",
+            "particle",
+            "truly",
+            "rel. pronoun",
+            "funding pool",
+            "search",
+            "pronoun",
+            "particle",
+            "infinitive",
+            "principles",
+            "rhythm/tempo"
+          ],
+          "answers": [
+            "puts",
+            "out",
+            "genuinely",
+            "that",
+            "budget",
+            "look",
+            "them",
+            "up",
+            "to",
+            "theory",
+            "pacing"
+          ],
+          "full_sentence": "Adobe puts out some genuinely impressive commercials that clearly had a massive budget, and I'll actually look them up to study their color theory and pacing."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "The song's name ___ ___ right now, but it ___ super ___, ___ great ___ and just ___ really ___ ad overall.",
+          "cues": [
+            "slips from",
+            "pronoun",
+            "past verb",
+            "memorable",
+            "prep.",
+            "dance moves",
+            "article",
+            "crisp/clever"
+          ],
+          "answers": [
+            "escapes",
+            "me",
+            "was",
+            "catchy",
+            "with",
+            "choreography",
+            "a",
+            "sharp"
+          ],
+          "full_sentence": "The song's name escapes me right now, but it was super catchy, with great choreography and just a really sharp ad overall."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "___ said, I will ___ ___ ___ ad if the editing, color ___, visuals, and music ___ ___.",
+          "cues": [
+            "contrast word",
+            "stay/watch",
+            "prep.",
+            "article",
+            "tone-adjusting",
+            "verb",
+            "elite/superb"
+          ],
+          "answers": [
+            "That",
+            "sit",
+            "through",
+            "an",
+            "grading",
+            "are",
+            "top-notch"
+          ],
+          "full_sentence": "That said, I will sit through an ad if the editing, color grading, visuals, and music are top-notch."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "Commercials like Adobe ads are ___ useful study ___ ___ me, ___ I'm learning how ___ make my own videos ___ cleaner and more ___ ___.",
+          "cues": [
+            "truly",
+            "content/examples",
+            "prep.",
+            "conj.",
+            "infinitive",
+            "appear/seem",
+            "to the eye",
+            "attractive"
+          ],
+          "answers": [
+            "genuinely",
+            "material",
+            "for",
+            "since",
+            "to",
+            "look",
+            "visually",
+            "appealing"
+          ],
+          "full_sentence": "Commercials like Adobe ads are genuinely useful study material for me, since I'm learning how to make my own videos look cleaner and more visually appealing."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "___ the other ___, ___ cheap AI-generated ads are ___ ___, so I make ___ I ___ every single one ___ ___.",
+          "cues": [
+            "prep.",
+            "side/contrast",
+            "demonstrative",
+            "utterly/totally",
+            "terrible",
+            "certain",
+            "bypass",
+            "prep.",
+            "demonstrative"
+          ],
+          "answers": [
+            "On",
+            "hand",
+            "those",
+            "downright",
+            "awful",
+            "sure",
+            "skip",
+            "of",
+            "those"
+          ],
+          "full_sentence": "On the other hand, those cheap AI-generated ads are downright awful, so I make sure I skip every single one of those."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ huge ___ ___ the internet ___ ___, and honestly, I ___ ___.",
+          "cues": [
+            "article",
+            "portion",
+            "prep.",
+            "past verb",
+            "outraged",
+            "understand",
+            "reason word"
+          ],
+          "answers": [
+            "A",
+            "chunk",
+            "of",
+            "was",
+            "furious",
+            "get",
+            "why"
+          ],
+          "full_sentence": "A huge chunk of the internet was furious, and honestly, I get why."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "Women have fought so hard ___ ___ ___ ___ ___ sports, and an ad like that just feels ___ it ___ all ___ that ___.",
+          "cues": [
+            "infinitive",
+            "aux.",
+            "treated/regarded",
+            "with respect",
+            "prep.",
+            "prep.",
+            "weakens/damages",
+            "prep.",
+            "hard-won gains"
+          ],
+          "answers": [
+            "to",
+            "be",
+            "taken",
+            "seriously",
+            "in",
+            "like",
+            "undermines",
+            "of",
+            "progress"
+          ],
+          "full_sentence": "Women have fought so hard to be taken seriously in sports, and an ad like that just feels like it undermines all of that progress."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "Worse, it ___ ___ ___ ___ YouTube ___ teachers were playing videos for kids and couldn't ___ it ___ ___.",
+          "cues": [
+            "reportedly",
+            "appeared suddenly",
+            "particle",
+            "prep.",
+            "conj.",
+            "bypass",
+            "prep.",
+            "early enough"
+          ],
+          "answers": [
+            "apparently",
+            "popped",
+            "up",
+            "on",
+            "while",
+            "skip",
+            "in",
+            "time"
+          ],
+          "full_sentence": "Worse, it apparently popped up on YouTube while teachers were playing videos for kids and couldn't skip it in time."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "I want ___ make YouTube and TikTok videos anyway, so ___ an ad or ___ would be ___ great way ___ ___ some extra ___.",
+          "cues": [
+            "infinitive",
+            "securing",
+            "brand deal",
+            "article",
+            "infinitive",
+            "make/bring",
+            "earnings"
+          ],
+          "answers": [
+            "to",
+            "landing",
+            "sponsorship",
+            "a",
+            "to",
+            "earn",
+            "income"
+          ],
+          "full_sentence": "I want to make YouTube and TikTok videos anyway, so landing an ad or sponsorship would be a great way to earn some extra income."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "I don't really ___ ___ ___ ___ there ___ social media because, let's be ___, who isn't online ___ days?",
+          "cues": [
+            "object/care",
+            "placing (V-ing)",
+            "reflexive",
+            "particle",
+            "prep.",
+            "frank/candid",
+            "demonstrative"
+          ],
+          "answers": [
+            "mind",
+            "putting",
+            "myself",
+            "out",
+            "on",
+            "honest",
+            "these"
+          ],
+          "full_sentence": "I don't really mind putting myself out there on social media because, let's be honest, who isn't online these days?"
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "Product ___, celebrity ___, influencer ___, ___ video ads, pop-ups, ___ ___ ___.",
+          "cues": [
+            "in-show plugs",
+            "star promos",
+            "paid partnerships",
+            "forced-watch",
+            "pronoun",
+            "mention/call",
+            "pronoun"
+          ],
+          "answers": [
+            "placements",
+            "endorsements",
+            "sponsorships",
+            "unskippable",
+            "you",
+            "name",
+            "it"
+          ],
+          "full_sentence": "Product placements, celebrity endorsements, influencer sponsorships, unskippable video ads, pop-ups, you name it."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "___ ___ you walk ___ your front door, there ___ ___ ___ everywhere.",
+          "cues": [
+            "article",
+            "instant/moment",
+            "particle",
+            "verb",
+            "outdoor signs",
+            "stuck thickly"
+          ],
+          "answers": [
+            "The",
+            "second",
+            "out",
+            "are",
+            "billboards",
+            "plastered"
+          ],
+          "full_sentence": "The second you walk out your front door, there are billboards plastered everywhere."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "___ ___ ___ ___, brands only had TV, newspapers, and ___ ___ ___ ___ people.",
+          "cues": [
+            "past adverb",
+            "prep.",
+            "article",
+            "era/period",
+            "legacy/old-school",
+            "outlets",
+            "infinitive",
+            "connect with"
+          ],
+          "answers": [
+            "Back",
+            "in",
+            "the",
+            "day",
+            "traditional",
+            "media",
+            "to",
+            "reach"
+          ],
+          "full_sentence": "Back in the day, brands only had TV, newspapers, and traditional media to reach people."
+        },
+        {
+          "id": "c18",
+          "sentence_id": "s18",
+          "prompt": "___ social media, lower costs, and everyone living online, if you ___ ___ business today, ___ ads ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "start/open",
+            "article",
+            "operating (V-ing)",
+            "verb",
+            "practically",
+            "mandatory"
+          ],
+          "answers": [
+            "Between",
+            "launch",
+            "a",
+            "running",
+            "is",
+            "basically",
+            "non-negotiable"
+          ],
+          "full_sentence": "Between social media, lower costs, and everyone living online, if you launch a business today, running ads is basically non-negotiable."
+        },
+        {
+          "id": "c19",
+          "sentence_id": "s19",
+          "prompt": "Creators and ___ spend years ___ their ___ ___ ___ ___ something ___ an Adobe commercial, right?",
+          "cues": [
+            "ad firms",
+            "sharpening",
+            "skill/art",
+            "infinitive",
+            "execute",
+            "particle",
+            "prep."
+          ],
+          "answers": [
+            "agencies",
+            "honing",
+            "craft",
+            "to",
+            "pull",
+            "off",
+            "like"
+          ],
+          "full_sentence": "Creators and agencies spend years honing their craft to pull off something like an Adobe commercial, right?"
+        },
+        {
+          "id": "c20",
+          "sentence_id": "s20",
+          "prompt": "So ___ sitting down and studying strong ads, I feel like I get ___ ___ ___ their ___ and build a ___ ___ ideas to ___ ___ for my own projects.",
+          "cues": [
+            "prep.",
+            "infinitive",
+            "benefit without cost",
+            "prep.",
+            "deep mastery",
+            "reserve/vault",
+            "prep.",
+            "pull/tap",
+            "prep."
+          ],
+          "answers": [
+            "by",
+            "to",
+            "free-ride",
+            "on",
+            "expertise",
+            "bank",
+            "of",
+            "draw",
+            "on"
+          ],
+          "full_sentence": "So by sitting down and studying strong ads, I feel like I get to free-ride on their expertise and build a bank of ideas to draw on for my own projects."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "___ home, they're ___ our phones and laptops, ___ we're ___ TV, YouTube, or movies, and ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "At",
+            "on",
+            "while",
+            "watching",
+            "nonstop",
+            "while",
+            "scrolling",
+            "through",
+            "social",
+            "media",
+            "feeds"
+          ],
+          "full_sentence": "At home, they're on our phones and laptops, while we're watching TV, YouTube, or movies, and nonstop while scrolling through social media feeds."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "And ___ ___ you ___ ___, ___ ___ ___ ___ and ___ ___ every street.",
+          "cues": [],
+          "answers": [
+            "the",
+            "second",
+            "step",
+            "outside",
+            "there",
+            "are",
+            "massive",
+            "billboards",
+            "posters",
+            "lining"
+          ],
+          "full_sentence": "And the second you step outside, there are massive billboards and posters lining every street."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "___, ads ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Honestly",
+            "feel",
+            "more",
+            "prevalent",
+            "than",
+            "nature",
+            "nowadays"
+          ],
+          "full_sentence": "Honestly, ads feel more prevalent than nature nowadays."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "___ ___ the time, no, they ___ ___ ___ my ___, though I ___ ___ ___ ___ ads with a ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Most",
+            "of",
+            "go",
+            "right",
+            "over",
+            "head",
+            "do",
+            "pay",
+            "attention",
+            "to",
+            "strong",
+            "artistic",
+            "style"
+          ],
+          "full_sentence": "Most of the time, no, they go right over my head, though I do pay attention to ads with a strong artistic style."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "Adobe ___ ___ some ___ ___ commercials ___ clearly had a ___ ___, and I'll actually ___ ___ ___ ___ ___ their ___ ___ and ___.",
+          "cues": [],
+          "answers": [
+            "puts",
+            "out",
+            "genuinely",
+            "impressive",
+            "that",
+            "massive",
+            "budget",
+            "look",
+            "them",
+            "up",
+            "to",
+            "study",
+            "color",
+            "theory",
+            "pacing"
+          ],
+          "full_sentence": "Adobe puts out some genuinely impressive commercials that clearly had a massive budget, and I'll actually look them up to study their color theory and pacing."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "The song's name ___ ___ ___ ___, but it ___ ___ ___, ___ great ___ and just ___ really ___ ad ___.",
+          "cues": [],
+          "answers": [
+            "escapes",
+            "me",
+            "right",
+            "now",
+            "was",
+            "super",
+            "catchy",
+            "with",
+            "choreography",
+            "a",
+            "sharp",
+            "overall"
+          ],
+          "full_sentence": "The song's name escapes me right now, but it was super catchy, with great choreography and just a really sharp ad overall."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "___ ___, I will ___ ___ ___ ad if the ___, ___ ___, ___, and music ___ ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "sit",
+            "through",
+            "an",
+            "editing",
+            "color",
+            "grading",
+            "visuals",
+            "are",
+            "top-notch"
+          ],
+          "full_sentence": "That said, I will sit through an ad if the editing, color grading, visuals, and music are top-notch."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "Commercials like Adobe ads are ___ ___ ___ ___ ___ me, ___ I'm learning ___ ___ make my own videos ___ ___ and more ___ ___.",
+          "cues": [],
+          "answers": [
+            "genuinely",
+            "useful",
+            "study",
+            "material",
+            "for",
+            "since",
+            "how",
+            "to",
+            "look",
+            "cleaner",
+            "visually",
+            "appealing"
+          ],
+          "full_sentence": "Commercials like Adobe ads are genuinely useful study material for me, since I'm learning how to make my own videos look cleaner and more visually appealing."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "___ ___ ___ ___, ___ cheap AI-generated ads are ___ ___, so I ___ ___ I ___ ___ ___ one ___ ___.",
+          "cues": [],
+          "answers": [
+            "On",
+            "the",
+            "other",
+            "hand",
+            "those",
+            "downright",
+            "awful",
+            "make",
+            "sure",
+            "skip",
+            "every",
+            "single",
+            "of",
+            "those"
+          ],
+          "full_sentence": "On the other hand, those cheap AI-generated ads are downright awful, so I make sure I skip every single one of those."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___ ___ ___ the internet ___ ___, and ___, I ___ ___.",
+          "cues": [],
+          "answers": [
+            "A",
+            "huge",
+            "chunk",
+            "of",
+            "was",
+            "furious",
+            "honestly",
+            "get",
+            "why"
+          ],
+          "full_sentence": "A huge chunk of the internet was furious, and honestly, I get why."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "Women have ___ so hard ___ ___ ___ ___ ___ sports, and an ad like that just ___ ___ it ___ ___ ___ that ___.",
+          "cues": [],
+          "answers": [
+            "fought",
+            "to",
+            "be",
+            "taken",
+            "seriously",
+            "in",
+            "feels",
+            "like",
+            "undermines",
+            "all",
+            "of",
+            "progress"
+          ],
+          "full_sentence": "Women have fought so hard to be taken seriously in sports, and an ad like that just feels like it undermines all of that progress."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "___, it ___ ___ ___ ___ YouTube ___ teachers ___ ___ videos for kids and couldn't ___ it ___ ___.",
+          "cues": [],
+          "answers": [
+            "Worse",
+            "apparently",
+            "popped",
+            "up",
+            "on",
+            "while",
+            "were",
+            "playing",
+            "skip",
+            "in",
+            "time"
+          ],
+          "full_sentence": "Worse, it apparently popped up on YouTube while teachers were playing videos for kids and couldn't skip it in time."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "I want ___ make YouTube and TikTok videos ___, so ___ an ad or ___ would be ___ ___ ___ ___ ___ some ___ ___.",
+          "cues": [],
+          "answers": [
+            "to",
+            "anyway",
+            "landing",
+            "sponsorship",
+            "a",
+            "great",
+            "way",
+            "to",
+            "earn",
+            "extra",
+            "income"
+          ],
+          "full_sentence": "I want to make YouTube and TikTok videos anyway, so landing an ad or sponsorship would be a great way to earn some extra income."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "I don't really ___ ___ ___ ___ ___ ___ social media because, ___ ___ ___, who isn't online ___ ___?",
+          "cues": [],
+          "answers": [
+            "mind",
+            "putting",
+            "myself",
+            "out",
+            "there",
+            "on",
+            "let's",
+            "be",
+            "honest",
+            "these",
+            "days"
+          ],
+          "full_sentence": "I don't really mind putting myself out there on social media because, let's be honest, who isn't online these days?"
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "___ ___, ___ ___, ___ ___, ___ video ads, ___, ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Product",
+            "placements",
+            "celebrity",
+            "endorsements",
+            "influencer",
+            "sponsorships",
+            "unskippable",
+            "pop-ups",
+            "you",
+            "name",
+            "it"
+          ],
+          "full_sentence": "Product placements, celebrity endorsements, influencer sponsorships, unskippable video ads, pop-ups, you name it."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "___ ___ you ___ ___ your ___ ___, ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "The",
+            "second",
+            "walk",
+            "out",
+            "front",
+            "door",
+            "there",
+            "are",
+            "billboards",
+            "plastered",
+            "everywhere"
+          ],
+          "full_sentence": "The second you walk out your front door, there are billboards plastered everywhere."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "___ ___ ___ ___, ___ only had TV, newspapers, and ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Back",
+            "in",
+            "the",
+            "day",
+            "brands",
+            "traditional",
+            "media",
+            "to",
+            "reach",
+            "people"
+          ],
+          "full_sentence": "Back in the day, brands only had TV, newspapers, and traditional media to reach people."
+        },
+        {
+          "id": "x18",
+          "sentence_id": "s18",
+          "prompt": "___ social media, ___ ___, and everyone ___ online, if you ___ ___ ___ today, ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Between",
+            "lower",
+            "costs",
+            "living",
+            "launch",
+            "a",
+            "business",
+            "running",
+            "ads",
+            "is",
+            "basically",
+            "non-negotiable"
+          ],
+          "full_sentence": "Between social media, lower costs, and everyone living online, if you launch a business today, running ads is basically non-negotiable."
+        },
+        {
+          "id": "x19",
+          "sentence_id": "s19",
+          "prompt": "___ and ___ ___ ___ ___ their ___ ___ ___ ___ something ___ an Adobe commercial, ___?",
+          "cues": [],
+          "answers": [
+            "Creators",
+            "agencies",
+            "spend",
+            "years",
+            "honing",
+            "craft",
+            "to",
+            "pull",
+            "off",
+            "like",
+            "right"
+          ],
+          "full_sentence": "Creators and agencies spend years honing their craft to pull off something like an Adobe commercial, right?"
+        },
+        {
+          "id": "x20",
+          "sentence_id": "s20",
+          "prompt": "So ___ ___ ___ and studying strong ads, I ___ ___ I ___ ___ ___ ___ their ___ and ___ a ___ ___ ___ to ___ ___ for my own projects.",
+          "cues": [],
+          "answers": [
+            "by",
+            "sitting",
+            "down",
+            "feel",
+            "like",
+            "get",
+            "to",
+            "free-ride",
+            "on",
+            "expertise",
+            "build",
+            "bank",
+            "of",
+            "ideas",
+            "draw",
+            "on"
+          ],
+          "full_sentence": "So by sitting down and studying strong ads, I feel like I get to free-ride on their expertise and build a bank of ideas to draw on for my own projects."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "the second you [verb], there are [noun] everywhere",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Summer weather in Hanoi",
+              "prompt": "Say the moment you leave an air-conditioned room, the heat hits you.",
+              "answer": "The second you step out of an air-conditioned room in July, there is oppressive heat everywhere."
+            },
+            {
+              "label": "B",
+              "context": "Tourist hotspots",
+              "prompt": "Say as soon as you exit the train station, you see souvenir stalls on every corner.",
+              "answer": "The second you walk out of the train station, there are souvenir stalls and tour buses everywhere."
+            },
+            {
+              "label": "C",
+              "context": "Holiday season in malls",
+              "prompt": "Say the moment November starts, Christmas decorations take over every shop.",
+              "answer": "The second November starts, there are holiday decorations plastered everywhere in the malls."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "go right over my head, though I do pay attention to [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Sports news",
+              "prompt": "Say you ignore most sports chatter, except major Olympic events.",
+              "answer": "Most sports news goes right over my head, though I do pay attention to major Olympic finals."
+            },
+            {
+              "label": "B",
+              "context": "Celebrity gossip",
+              "prompt": "Say pop-culture drama doesn't register with you, except film festival news.",
+              "answer": "Celebrity gossip usually goes right over my head, though I do pay attention to major film festival announcements."
+            },
+            {
+              "label": "C",
+              "context": "Tech specs",
+              "prompt": "Say hardware jargon flies past you, except camera sensor upgrades.",
+              "answer": "Heavy hardware jargon goes right over my head, though I do pay attention to camera and display upgrades."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "put out [noun] that clearly had a massive budget",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Streaming studios",
+              "prompt": "Say Apple TV+ releases sci-fi shows that obviously cost a fortune to film.",
+              "answer": "Apple TV+ puts out sci-fi series that clearly had a massive budget."
+            },
+            {
+              "label": "B",
+              "context": "K-pop labels",
+              "prompt": "Say big music labels release music videos with huge production value.",
+              "answer": "Major K-pop labels put out music videos that clearly had a massive budget."
+            },
+            {
+              "label": "C",
+              "context": "Game developers",
+              "prompt": "Say certain studios release trailers that look like big-budget movies.",
+              "answer": "A few game studios put out cinematic trailers that clearly had a massive budget."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "that said, I will sit through [noun] if [condition] is top-notch",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Three-hour movies",
+              "prompt": "Say you usually dislike long films, unless the writing and acting are superb.",
+              "answer": "I usually avoid three-hour movies. That said, I will sit through one if the writing and performances are top-notch."
+            },
+            {
+              "label": "B",
+              "context": "Long lectures",
+              "prompt": "Say you'll happily watch a two-hour talk if the speaker's storytelling is great.",
+              "answer": "That said, I will sit through a two-hour lecture if the speaker's delivery and pacing are top-notch."
+            },
+            {
+              "label": "C",
+              "context": "Slow-burn documentaries",
+              "prompt": "Say you don't mind a slow documentary when the cinematography is extraordinary.",
+              "answer": "That said, I will sit through a slow-burn documentary if the cinematography and sound design are top-notch."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "on the other hand, [noun] is downright awful, so I make sure I [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Rush-hour traffic",
+              "prompt": "Say evening traffic is terrible, so you schedule errands for the morning.",
+              "answer": "On the other hand, evening rush-hour traffic is downright awful, so I make sure I run my errands before noon."
+            },
+            {
+              "label": "B",
+              "context": "Clickbait news sites",
+              "prompt": "Say clickbait articles are terrible, so you mute those outlets from your feed.",
+              "answer": "On the other hand, clickbait headlines are downright awful, so I make sure I mute those pages right away."
+            },
+            {
+              "label": "C",
+              "context": "Airport food",
+              "prompt": "Say most terminal snacks are overpriced and bad, so you eat before leaving home.",
+              "answer": "On the other hand, airport terminal food is downright awful, so I make sure I eat a real meal before heading out."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "a huge chunk of [group] was furious, and honestly, I get why",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Software subscription hike",
+              "prompt": "Say many users were angry when an app doubled its price overnight.",
+              "answer": "A huge chunk of the user base was furious when they doubled the subscription price, and honestly, I get why."
+            },
+            {
+              "label": "B",
+              "context": "Canceling a beloved show",
+              "prompt": "Say fans were outraged when a series got canceled on a cliffhanger.",
+              "answer": "A huge chunk of the fanbase was furious when the show got canceled mid-story, and honestly, I get why."
+            },
+            {
+              "label": "C",
+              "context": "Removing a useful feature",
+              "prompt": "Say commuters were mad when the city cut a popular bus route.",
+              "answer": "A huge chunk of the neighborhood was furious when they cut that bus line, and honestly, I get why."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "undermine all of that progress",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Sleep habits",
+              "prompt": "Say staying up until 3 a.m. on weekends ruins a whole week of good sleep.",
+              "answer": "Staying up until three in the morning on weekends just undermines all of that progress."
+            },
+            {
+              "label": "B",
+              "context": "Saving money",
+              "prompt": "Say one reckless impulse buy can wipe out months of careful budgeting.",
+              "answer": "One big impulse purchase can easily undermine all of that progress."
+            },
+            {
+              "label": "C",
+              "context": "Public trust",
+              "prompt": "Say a single dishonest apology can damage years of building customer trust.",
+              "answer": "A tone-deaf response like that undermines all of that progress they spent years building."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "landing [noun] would be a great way to earn some extra income",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Freelance editing",
+              "prompt": "Say getting a steady video editing client would bring in nice side money.",
+              "answer": "Landing a steady freelance editing client would be a great way to earn some extra income."
+            },
+            {
+              "label": "B",
+              "context": "Translation work",
+              "prompt": "Say picking up a subtitle translation gig would pad your savings.",
+              "answer": "Landing a part-time subtitle translation gig would be a great way to earn some extra income."
+            },
+            {
+              "label": "C",
+              "context": "Weekend tutoring",
+              "prompt": "Say getting a couple of weekend speaking students would help your budget.",
+              "answer": "Landing a couple of weekend tutoring slots would be a great way to earn some extra income."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "don't really mind putting myself out there because, let's be honest, [rhetorical question]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Posting writing online",
+              "prompt": "Say you don't mind sharing essays publicly because everyone is figuring things out.",
+              "answer": "I don't really mind putting myself out there with my writing because, let's be honest, who actually gets it perfect on the first try?"
+            },
+            {
+              "label": "B",
+              "context": "Speaking at events",
+              "prompt": "Say you're fine speaking up in workshops because everyone feels nervous anyway.",
+              "answer": "I don't really mind putting myself out there in workshops because, let's be honest, who isn't a little nervous speaking in public?"
+            },
+            {
+              "label": "C",
+              "context": "Networking online",
+              "prompt": "Say you're comfortable messaging creators you admire because the worst they can say is no.",
+              "answer": "I don't really mind putting myself out there and cold-emailing people I admire because, let's be honest, what's the worst that can happen?"
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "[list of items], you name it",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Street food in Vietnam",
+              "prompt": "List several street foods to show how much variety exists.",
+              "answer": "Noodle soups, grilled skewers, sticky rice, iced coffee, sweet desserts, you name it."
+            },
+            {
+              "label": "B",
+              "context": "Productivity apps",
+              "prompt": "List several tools people use to organize their lives.",
+              "answer": "Calendars, habit trackers, note-taking apps, Pomodoro timers, you name it."
+            },
+            {
+              "label": "C",
+              "context": "Weekend hobbies",
+              "prompt": "List different activities people do at the local park.",
+              "answer": "Badminton, jogging, tai chi, sketching, walking dogs, you name it."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "back in the day, [group] only had [noun] to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Learning English",
+              "prompt": "Say students used to rely only on textbooks and cassette tapes to practice listening.",
+              "answer": "Back in the day, students only had thick textbooks and cassette tapes to practice their listening."
+            },
+            {
+              "label": "B",
+              "context": "Navigating a new city",
+              "prompt": "Say travelers used to have only paper maps and guidebooks to find their way.",
+              "answer": "Back in the day, travelers only had fold-out paper maps and guidebooks to navigate a new city."
+            },
+            {
+              "label": "C",
+              "context": "Keeping in touch",
+              "prompt": "Say families abroad used to have only letters and expensive phone calls to stay connected.",
+              "answer": "Back in the day, families only had handwritten letters and pricey international calls to stay in touch."
+            }
+          ]
+        },
+        {
+          "id": "t12",
+          "target_frame": "if you [verb] today, [V-ing] is basically non-negotiable",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Opening a cafe",
+              "prompt": "Say if you open a coffee shop now, having strong Wi-Fi and good lighting is mandatory.",
+              "answer": "If you open a cafe today, having reliable Wi-Fi and decent lighting is basically non-negotiable."
+            },
+            {
+              "label": "B",
+              "context": "Applying for creative jobs",
+              "prompt": "Say if you apply for design roles now, having an online portfolio is mandatory.",
+              "answer": "If you apply for a creative role today, maintaining a clean online portfolio is basically non-negotiable."
+            },
+            {
+              "label": "C",
+              "context": "Working remotely",
+              "prompt": "Say if you work from home now, investing in a solid microphone is mandatory.",
+              "answer": "If you work remotely today, investing in a decent microphone and quiet setup is basically non-negotiable."
+            }
+          ]
+        },
+        {
+          "id": "t13",
+          "target_frame": "spend years honing [possessive] craft to pull off [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Fine-dining chefs",
+              "prompt": "Say chefs train for years to execute a complex tasting menu.",
+              "answer": "Top chefs spend years honing their craft to pull off a tasting menu like that."
+            },
+            {
+              "label": "B",
+              "context": "Film animators",
+              "prompt": "Say animators practice for years to create a single seamless action sequence.",
+              "answer": "Studio animators spend years honing their craft to pull off a single seamless sequence."
+            },
+            {
+              "label": "C",
+              "context": "Stand-up comedians",
+              "prompt": "Say comedians work for years to deliver an hour-long special that feels effortless.",
+              "answer": "Great comedians spend years honing their craft to pull off an hour-long set that feels completely effortless."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "Ads pop up nonstop while scroll social media feeds.",
+          "corrected": "Ads pop up nonstop while scrolling through social media feeds.",
+          "focus": "while + V-ing (not bare verb); scroll through + noun"
+        },
+        {
+          "id": "e2",
+          "flawed": "Second you steps outside, there are billboards lining every street.",
+          "corrected": "The second you step outside, there are billboards lining every street.",
+          "focus": "'The second' needs definite article 'the'; subject-verb agreement 'you step'"
+        },
+        {
+          "id": "e3",
+          "flawed": "Most of the time, they goes right above my head.",
+          "corrected": "Most of the time, they go right over my head.",
+          "focus": "plural agreement 'they go'; idiom 'go over my head' (not 'above')"
+        },
+        {
+          "id": "e4",
+          "flawed": "I do pay attention ads with an strong artistic style.",
+          "corrected": "I do pay attention to ads with a strong artistic style.",
+          "focus": "pay attention to (needs 'to'); 'a' before consonant sound 'strong'"
+        },
+        {
+          "id": "e5",
+          "flawed": "Adobe puts out great commercials, so I actually look up them online.",
+          "corrected": "Adobe puts out great commercials, so I actually look them up online.",
+          "focus": "separable phrasal verb pronoun placement: 'look them up' (never 'look up them')"
+        },
+        {
+          "id": "e6",
+          "flawed": "The song's name escape from me right now, but it was super catchy.",
+          "corrected": "The song's name escapes me right now, but it was super catchy.",
+          "focus": "3rd-person singular 'escapes'; transitive 'escapes me' (no 'from')"
+        },
+        {
+          "id": "e7",
+          "flawed": "I'll sit an ad if it helps me make my own videos to look cleaner.",
+          "corrected": "I'll sit through an ad if it helps me make my own videos look cleaner.",
+          "focus": "sit through + noun; causative 'make + object + bare infinitive' (no 'to')"
+        },
+        {
+          "id": "e8",
+          "flawed": "Those ads are an useful study material for making videos more visual appealing.",
+          "corrected": "Those ads are useful study material for making videos more visually appealing.",
+          "focus": "uncountable 'study material' (no 'an'); adverb 'visually' modifying adjective 'appealing'"
+        },
+        {
+          "id": "e9",
+          "flawed": "Women have fought so hard to be took serious in sports.",
+          "corrected": "Women have fought so hard to be taken seriously in sports.",
+          "focus": "passive past participle 'taken' (not 'took'); adverb 'seriously'"
+        },
+        {
+          "id": "e10",
+          "flawed": "An ad like that feels like it undermine all of those progresses.",
+          "corrected": "An ad like that feels like it undermines all of that progress.",
+          "focus": "3rd-person singular 'undermines'; uncountable 'progress' (never 'progresses')"
+        },
+        {
+          "id": "e11",
+          "flawed": "It popped up while teachers was playing videos and couldn't skipped it in time.",
+          "corrected": "It popped up while teachers were playing videos and couldn't skip it in time.",
+          "focus": "plural agreement 'teachers were'; modal 'couldn't' + base verb 'skip'"
+        },
+        {
+          "id": "e12",
+          "flawed": "I don't really mind to put myself out there on social media.",
+          "corrected": "I don't really mind putting myself out there on social media.",
+          "focus": "mind + gerund 'putting' (never 'mind to + verb')"
+        },
+        {
+          "id": "e13",
+          "flawed": "I'd be open to it because landing a sponsorship is a great way for earn extra income.",
+          "corrected": "I'd be open to it because landing a sponsorship is a great way to earn extra income.",
+          "focus": "a great way to + base verb (not 'for earn')"
+        },
+        {
+          "id": "e14",
+          "flawed": "When you walk out your front door, there is billboards plastering everywhere.",
+          "corrected": "When you walk out your front door, there are billboards plastered everywhere.",
+          "focus": "plural agreement 'there are billboards'; passive participle 'plastered'"
+        },
+        {
+          "id": "e15",
+          "flawed": "If you launch a business today, run digital ads are basically non-negotiable.",
+          "corrected": "If you launch a business today, running digital ads is basically non-negotiable.",
+          "focus": "gerund subject 'running digital ads' takes singular verb 'is'"
+        },
+        {
+          "id": "e16",
+          "flawed": "Agencies spend years to hone their craft, so I get to free-ride on their expertises.",
+          "corrected": "Agencies spend years honing their craft, so I get to free-ride on their expertise.",
+          "focus": "spend time + V-ing ('honing', not 'to hone'); uncountable 'expertise'"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "At home",
+            "phones and laptops",
+            "watching TV, YouTube, or movies",
+            "nonstop",
+            "scrolling through social media feeds"
+          ],
+          "answer": "At home, they're on our phones and laptops, while we're watching TV, YouTube, or movies, and nonstop while scrolling through social media feeds."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "the second you step outside",
+            "massive billboards and posters",
+            "lining every street"
+          ],
+          "answer": "And the second you step outside, there are massive billboards and posters lining every street."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "Honestly",
+            "feel more prevalent than",
+            "nature",
+            "nowadays"
+          ],
+          "answer": "Honestly, ads feel more prevalent than nature nowadays."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "Most of the time",
+            "go right over my head",
+            "do pay attention to",
+            "strong artistic style"
+          ],
+          "answer": "Most of the time, no, they go right over my head, though I do pay attention to ads with a strong artistic style."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "Adobe puts out",
+            "genuinely impressive commercials",
+            "massive budget",
+            "look them up",
+            "color theory and pacing"
+          ],
+          "answer": "Adobe puts out some genuinely impressive commercials that clearly had a massive budget, and I'll actually look them up to study their color theory and pacing."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "song's name escapes me",
+            "super catchy",
+            "great choreography",
+            "really sharp ad overall"
+          ],
+          "answer": "The song's name escapes me right now, but it was super catchy, with great choreography and just a really sharp ad overall."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "That said",
+            "sit through an ad",
+            "editing, color grading, visuals, and music",
+            "top-notch"
+          ],
+          "answer": "That said, I will sit through an ad if the editing, color grading, visuals, and music are top-notch."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "Adobe ads",
+            "genuinely useful study material",
+            "make my own videos look",
+            "cleaner",
+            "visually appealing"
+          ],
+          "answer": "Commercials like Adobe ads are genuinely useful study material for me, since I'm learning how to make my own videos look cleaner and more visually appealing."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "On the other hand",
+            "cheap AI-generated ads",
+            "downright awful",
+            "make sure",
+            "skip every single one"
+          ],
+          "answer": "On the other hand, those cheap AI-generated ads are downright awful, so I make sure I skip every single one of those."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "A huge chunk of",
+            "the internet",
+            "furious",
+            "honestly, I get why"
+          ],
+          "answer": "A huge chunk of the internet was furious, and honestly, I get why."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "fought so hard",
+            "be taken seriously in sports",
+            "feels like",
+            "undermines all of that progress"
+          ],
+          "answer": "Women have fought so hard to be taken seriously in sports, and an ad like that just feels like it undermines all of that progress."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "Worse",
+            "apparently popped up on YouTube",
+            "teachers were playing videos",
+            "couldn't skip it in time"
+          ],
+          "answer": "Worse, it apparently popped up on YouTube while teachers were playing videos for kids and couldn't skip it in time."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "make YouTube and TikTok videos anyway",
+            "landing an ad or sponsorship",
+            "great way to",
+            "earn some extra income"
+          ],
+          "answer": "I want to make YouTube and TikTok videos anyway, so landing an ad or sponsorship would be a great way to earn some extra income."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "don't really mind",
+            "putting myself out there",
+            "on social media",
+            "let's be honest",
+            "who isn't online these days?"
+          ],
+          "answer": "I don't really mind putting myself out there on social media because, let's be honest, who isn't online these days?"
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "Product placements",
+            "celebrity endorsements",
+            "influencer sponsorships",
+            "unskippable video ads",
+            "pop-ups",
+            "you name it"
+          ],
+          "answer": "Product placements, celebrity endorsements, influencer sponsorships, unskippable video ads, pop-ups, you name it."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "The second you walk out",
+            "your front door",
+            "billboards plastered everywhere"
+          ],
+          "answer": "The second you walk out your front door, there are billboards plastered everywhere."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "Back in the day",
+            "brands only had",
+            "TV, newspapers, and traditional media",
+            "reach people"
+          ],
+          "answer": "Back in the day, brands only had TV, newspapers, and traditional media to reach people."
+        },
+        {
+          "id": "r18",
+          "sentence_id": "s18",
+          "cues": [
+            "Between social media, lower costs, and everyone living online",
+            "launch a business today",
+            "running ads",
+            "basically non-negotiable"
+          ],
+          "answer": "Between social media, lower costs, and everyone living online, if you launch a business today, running ads is basically non-negotiable."
+        },
+        {
+          "id": "r19",
+          "sentence_id": "s19",
+          "cues": [
+            "Creators and agencies",
+            "spend years honing their craft",
+            "pull off",
+            "Adobe commercial, right?"
+          ],
+          "answer": "Creators and agencies spend years honing their craft to pull off something like an Adobe commercial, right?"
+        },
+        {
+          "id": "r20",
+          "sentence_id": "s20",
+          "cues": [
+            "by sitting down and studying strong ads",
+            "get to free-ride on their expertise",
+            "build a bank of ideas",
+            "draw on for my own projects"
+          ],
+          "answer": "So by sitting down and studying strong ads, I feel like I get to free-ride on their expertise and build a bank of ideas to draw on for my own projects."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "What are the various places where we see advertisements?",
+          "target_phrases": [
+            "pretty much everywhere",
+            "scrolling through social media feeds",
+            "the second you step outside",
+            "billboards and posters lining every street",
+            "more prevalent than nature"
+          ],
+          "model_answer": "Pretty much everywhere in daily life. At home, they're on our phones and laptops, while we're watching TV, YouTube, or movies, and nonstop while scrolling through social media feeds. And the second you step outside, there are massive billboards and posters lining every street. Honestly, ads feel more prevalent than nature nowadays.",
+          "short_version_20_25s": "Pretty much everywhere. At home, they're all over our phones, laptops, TVs, YouTube, and social media feeds. And the second you step outside, you're hit with massive billboards and posters lining the streets. Honestly, ads feel more prevalent than nature nowadays.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Do you often remember advertisements and commercials that you've seen?",
+          "target_phrases": [
+            "go right over my head",
+            "pay attention to",
+            "a strong artistic style",
+            "puts out",
+            "massive budget",
+            "look them up",
+            "color theory and pacing",
+            "escapes me",
+            "super catchy",
+            "a really sharp ad overall"
+          ],
+          "model_answer": "Most of the time, no, they go right over my head. I do pay attention to ads with a strong artistic style, though, because I'm teaching myself video editing and design. Adobe puts out some genuinely impressive commercials that clearly had a massive budget, and I'll actually look them up to study their color theory and pacing. Other than that, I remember that Gap ad with KATSEYE. The song's name escapes me right now, but it was super catchy, with great choreography and just a really sharp ad overall.",
+          "short_version_20_25s": "Usually no, unless the artistic direction stands out. Since I'm teaching myself video editing, I actually look up Adobe ads to study their color theory and pacing. I also remember that Gap ad with KATSEYE. The song name escapes me right now, but the music and choreography were really sharp.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "What do you usually do when an advertisement comes on TV or the internet?",
+          "target_phrases": [
+            "that said",
+            "sit through an ad",
+            "color grading",
+            "top-notch",
+            "genuinely useful study material",
+            "visually appealing",
+            "on the other hand",
+            "downright awful",
+            "make sure I skip every single one"
+          ],
+          "model_answer": "Skip it, almost immediately. That said, I will sit through an ad if the editing, color grading, visuals, and music are top-notch. Commercials like the Gap and KATSEYE collaboration or Adobe ads are genuinely useful study material for me, since I'm learning how to make my own videos look cleaner and more visually appealing. On the other hand, those cheap AI-generated ads are downright awful, so I make sure I skip every single one of those.",
+          "short_version_20_25s": "Skip it immediately. That said, if the editing, visuals, and music are top-notch, like Adobe commercials or that Gap and KATSEYE ad, I'll actually watch it to pick up editing tricks for my own projects. Cheap AI-generated ads, though? Instant skip, every single time.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Have you ever seen an advertisement that you really didn't like?",
+          "target_phrases": [
+            "a huge chunk of the internet",
+            "be taken seriously",
+            "undermines all of that progress",
+            "popped up on YouTube",
+            "skip it in time"
+          ],
+          "model_answer": "Definitely. The most recent one that really bothered me was a Sydney Sweeney ad for a sports betting company, where she was basically naked with her body covered by sports gear. A huge chunk of the internet was furious, and honestly, I get why. Women have fought so hard to be taken seriously in sports, and an ad like that just feels like it undermines all of that progress. Worse, it apparently popped up on YouTube while teachers were playing videos for kids and couldn't skip it in time. That's just terrible.",
+          "short_version_20_25s": "Definitely. The worst one recently was a sports betting ad with Sydney Sweeney basically naked behind sports gear. A huge part of the internet was furious, and I get why, since women have worked so hard to be respected in sports. Worse, it popped up on YouTube in front of schoolkids.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Would you like to be in an advertisement one day?",
+          "target_phrases": [
+            "be open to it",
+            "landing an ad or sponsorship",
+            "earn some extra income",
+            "putting myself out there",
+            "let's be honest",
+            "these days"
+          ],
+          "model_answer": "Yeah, I'd actually be open to it. I want to make YouTube and TikTok videos anyway, so landing an ad or sponsorship would be a great way to earn some extra income. I don't really mind putting myself out there on social media because, let's be honest, who isn't online these days?",
+          "short_version_20_25s": "Yeah, I'd definitely be open to it. I already plan to make YouTube and TikTok videos, so being in an ad or sponsorship would bring in extra income. I don't mind putting myself out there on social media because, honestly, who isn't online these days?",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "Are there many advertisements in your country?",
+          "target_phrases": [
+            "product placements",
+            "celebrity endorsements",
+            "influencer sponsorships",
+            "unskippable video ads",
+            "you name it",
+            "billboards plastered everywhere"
+          ],
+          "model_answer": "A ton. Product placements, celebrity endorsements, influencer sponsorships, unskippable video ads, pop-ups, you name it. Ads are practically everywhere in daily life. Like I said, I swear I see more ads than trees nowadays. The second you walk out your front door, there are billboards plastered everywhere.",
+          "short_version_20_25s": "Tons, from influencer sponsorships and product placements to unskippable pop-ups. Like I said, I swear I see more ads than trees nowadays. The second you walk out your front door, there are billboards plastered on every corner.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q7",
+          "question": "Why do you think there are so many advertisements now?",
+          "target_phrases": [
+            "back in the day",
+            "traditional media",
+            "running digital ads",
+            "matching products directly to interested buyers",
+            "launch a business",
+            "basically non-negotiable",
+            "can't really escape that route"
+          ],
+          "model_answer": "Mostly because of the internet, right? Back in the day, brands only had TV, newspapers, and traditional media to reach people. Now almost everyone is online, running digital ads is much cheaper, and practically anyone can advertise thanks to platforms like TikTok and its algorithm matching products directly to interested buyers. Between social media, lower costs, and everyone living online, if you launch a business today, running ads is basically non-negotiable. You can't really escape that route.",
+          "short_version_20_25s": "Mostly because of the internet. Back then brands only had TV and newspapers, whereas now everyone's online, ads are much cheaper, and TikTok's algorithm hand-delivers your product straight to your target audience. If you launch a business today, running ads is pretty much non-negotiable.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q8",
+          "question": "How do you feel about advertisements?",
+          "target_phrases": [
+            "downright terrible",
+            "a form of art",
+            "honing their craft",
+            "pull off",
+            "free-ride on their expertise",
+            "build a bank of ideas to draw on"
+          ],
+          "model_answer": "Some are genuinely good, and some are downright terrible. Lately, though, I tend to view the good ones as a form of art I can learn from. Creators and agencies spend years honing their craft to pull off something like an Adobe commercial, right? So by sitting down and studying strong ads, I feel like I get to free-ride on their expertise and build a bank of ideas to draw on for my own projects.",
+          "short_version_20_25s": "It's a mixed bag. Some are great and some are downright terrible. Lately, though, I treat the strong ones, like Adobe commercials, as mini pieces of art I can learn from. People spend years mastering that craft, so studying them feels like getting a free masterclass for my own work.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1873 @@
+{
+  "card_id": "sp2_card13_successful_business_bao",
+  "card_number": 13,
+  "part": "Speaking Part 2",
+  "category": "People",
+  "prompt": "Describe a person you know who has a successful business",
+  "subject": "Bảo",
+  "cue_points": [
+    "Who this person is",
+    "How you got to know him/her",
+    "Why and how he/she started the business",
+    "What business he/she does",
+    "And explain why you think the business is successful"
+  ],
+  "source_question_bank_id": "C025",
+  "word_count": 272,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 24,
+    "core_sentences": 12,
+    "gap_fill_items_total": 36,
+    "pass1_total_blanks": 45,
+    "pass2_total_blanks": 85,
+    "pass3_total_blanks": 190,
+    "reconstruction_items": 12,
+    "error_correction_items": 12,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 7
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Part 1: Business Origin & Exam Focus",
+      "summary": "Introduce when Bảo co-founded the company, what exam it prepares students for, and how widely that exam is used.",
+      "sentence_ids": [
+        "S1",
+        "S2"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful IELTS phrase from Part 1 to its accurate meaning.",
+          "items": [
+            {
+              "id": "c13_m1_1",
+              "round": 1,
+              "type": "verb",
+              "phrase": "co-found a company",
+              "meaning": "start a business jointly with one or more partners"
+            },
+            {
+              "id": "c13_m1_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "specialize in preparing students for",
+              "meaning": "focus specifically on training learners for a particular goal or test"
+            },
+            {
+              "id": "c13_m1_3",
+              "round": 1,
+              "type": "noun phrase",
+              "phrase": "standardized aptitude test",
+              "meaning": "a uniform exam designed to measure reasoning and academic potential"
+            },
+            {
+              "id": "c13_m1_4",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "administered by",
+              "meaning": "officially run, organized, and managed by an institution"
+            },
+            {
+              "id": "c13_m1_5",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "widely used for",
+              "meaning": "commonly accepted and applied across many places for a purpose"
+            },
+            {
+              "id": "c13_m1_6",
+              "round": 2,
+              "type": "noun phrase",
+              "phrase": "university admissions",
+              "meaning": "the official process of selecting applicants to enter higher education"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill each blank with the exact grammar word needed to rebuild the sentence.",
+          "items": [
+            {
+              "id": "c13_p1_g1_s1",
+              "sentence_id": "S1",
+              "prompt": "A few years ___, he co-founded an education company ___ specializes ___ preparing students for a standardized aptitude test, ___ is a major university entrance exam administered ___ a university in Ho Chi Minh City.",
+              "cues": [],
+              "answers": [
+                "ago",
+                "that",
+                "in",
+                "which",
+                "by"
+              ],
+              "full_sentence": "A few years ago, he co-founded an education company that specializes in preparing students for a standardized aptitude test, which is a major university entrance exam administered by a university in Ho Chi Minh City."
+            },
+            {
+              "id": "c13_p1_g1_s2",
+              "sentence_id": "S2",
+              "prompt": "It's ___ widely used ___ university admissions ___ my country.",
+              "cues": [],
+              "answers": [
+                "also",
+                "for",
+                "in"
+              ],
+              "full_sentence": "It's also widely used for university admissions in my country."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill each blank with the exact word or phrase.",
+          "items": [
+            {
+              "id": "c13_p1_g2_s1",
+              "sentence_id": "S1",
+              "prompt": "A few years ___, he ___ an education company that ___ ___ ___ students for a ___ ___ test, which is a major university entrance exam ___ ___ a university in Ho Chi Minh City.",
+              "cues": [
+                "time marker after a duration",
+                "past-tense hyphenated verb: started jointly",
+                "verb: focuses on one niche",
+                "preposition after focuses",
+                "gerund: getting learners ready",
+                "adj: uniform and officially calibrated",
+                "noun: natural ability or reasoning skill",
+                "past participle: officially run",
+                "agent preposition in passive clause"
+              ],
+              "answers": [
+                "ago",
+                "co-founded",
+                "specializes",
+                "in",
+                "preparing",
+                "standardized",
+                "aptitude",
+                "administered",
+                "by"
+              ],
+              "full_sentence": "A few years ago, he co-founded an education company that specializes in preparing students for a standardized aptitude test, which is a major university entrance exam administered by a university in Ho Chi Minh City."
+            },
+            {
+              "id": "c13_p1_g2_s2",
+              "sentence_id": "S2",
+              "prompt": "It's also ___ ___ ___ university ___ in my country.",
+              "cues": [
+                "adverb: broadly across places",
+                "past participle: put into service",
+                "purpose preposition",
+                "plural noun: college entry decisions"
+              ],
+              "answers": [
+                "widely",
+                "used",
+                "for",
+                "admissions"
+              ],
+              "full_sentence": "It's also widely used for university admissions in my country."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "c13_p1_g3_s1",
+              "sentence_id": "S1",
+              "prompt": "A ___ ___ ___, he ___ an ___ ___ ___ ___ ___ ___ ___ ___ a ___ ___ ___, ___ is a ___ university ___ ___ ___ ___ a university in Ho Chi Minh City.",
+              "cues": [],
+              "answers": [
+                "few",
+                "years",
+                "ago",
+                "co-founded",
+                "education",
+                "company",
+                "that",
+                "specializes",
+                "in",
+                "preparing",
+                "students",
+                "for",
+                "standardized",
+                "aptitude",
+                "test",
+                "which",
+                "major",
+                "entrance",
+                "exam",
+                "administered",
+                "by"
+              ],
+              "full_sentence": "A few years ago, he co-founded an education company that specializes in preparing students for a standardized aptitude test, which is a major university entrance exam administered by a university in Ho Chi Minh City."
+            },
+            {
+              "id": "c13_p1_g3_s2",
+              "sentence_id": "S2",
+              "prompt": "It's ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "also",
+                "widely",
+                "used",
+                "for",
+                "university",
+                "admissions",
+                "in",
+                "my",
+                "country"
+              ],
+              "full_sentence": "It's also widely used for university admissions in my country."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the keyword prompts to rebuild each full sentence accurately.",
+          "items": [
+            {
+              "id": "c13_p1_r_s1",
+              "sentence_id": "S1",
+              "cues": [
+                "few years back",
+                "jointly start / education firm",
+                "focus on training learners",
+                "uniform reasoning exam",
+                "major college entry test",
+                "run by university in HCMC"
+              ],
+              "answer": "A few years ago, he co-founded an education company that specializes in preparing students for a standardized aptitude test, which is a major university entrance exam administered by a university in Ho Chi Minh City."
+            },
+            {
+              "id": "c13_p1_r_s2",
+              "sentence_id": "S2",
+              "cues": [
+                "broadly applied",
+                "college entry process",
+                "in Vietnam / homeland"
+              ],
+              "answer": "It's also widely used for university admissions in my country."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Part 2: Scale, Branding & Online Platform",
+      "summary": "Explain what sets the company apart from typical tutoring centers, covering its departments, materials, brand, and testing platform.",
+      "sentence_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful IELTS phrase from Part 2 to its accurate meaning.",
+          "items": [
+            {
+              "id": "c13_m2_1",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "full-fledged company",
+              "meaning": "a completely developed, mature business rather than a small side operation"
+            },
+            {
+              "id": "c13_m2_2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "distinctive brand identity",
+              "meaning": "a recognizable and memorable visual style and image that sets a company apart"
+            },
+            {
+              "id": "c13_m2_3",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "solid curriculum",
+              "meaning": "a well-structured, reliable course plan and syllabus"
+            },
+            {
+              "id": "c13_m2_4",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "sleek",
+              "meaning": "smooth, modern, polished, and stylish in design"
+            },
+            {
+              "id": "c13_m2_5",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "from scratch",
+              "meaning": "from the very beginning using no pre-made parts"
+            },
+            {
+              "id": "c13_m2_6",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "take mock exams",
+              "meaning": "sit practice tests that simulate the real exam conditions"
+            },
+            {
+              "id": "c13_m2_7",
+              "round": 2,
+              "type": "collocation",
+              "phrase": "track their performance",
+              "meaning": "monitor and record progress and results over time"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill each blank with the exact grammar word needed to rebuild the sentence.",
+          "items": [
+            {
+              "id": "c13_p2_g1_s3",
+              "sentence_id": "S3",
+              "prompt": "What's crazy ___ ___ this isn't just another private tutoring center you ___ think ___.",
+              "cues": [],
+              "answers": [
+                "is",
+                "that",
+                "might",
+                "of"
+              ],
+              "full_sentence": "What's crazy is that this isn't just another private tutoring center you might think of."
+            },
+            {
+              "id": "c13_p2_g1_s4",
+              "sentence_id": "S4",
+              "prompt": "It's a full-fledged company ___ multiple departments, original textbooks, a solid curriculum, a distinctive brand identity, ___ a website ___ honestly looks ___ sleek as Apple's, in my opinion.",
+              "cues": [],
+              "answers": [
+                "with",
+                "and",
+                "that",
+                "as"
+              ],
+              "full_sentence": "It's a full-fledged company with multiple departments, original textbooks, a solid curriculum, a distinctive brand identity, and a website that honestly looks as sleek as Apple's, in my opinion."
+            },
+            {
+              "id": "c13_p2_g1_s5",
+              "sentence_id": "S5",
+              "prompt": "They even coded ___ own free online testing platform ___ scratch, ___ students can take mock exams ___ track their performance.",
+              "cues": [],
+              "answers": [
+                "their",
+                "from",
+                "so",
+                "and"
+              ],
+              "full_sentence": "They even coded their own free online testing platform from scratch, so students can take mock exams and track their performance."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill each blank with the exact word or phrase.",
+          "items": [
+            {
+              "id": "c13_p2_g2_s3",
+              "sentence_id": "S3",
+              "prompt": "What's ___ is that this isn't just ___ private ___ center you ___ ___ ___.",
+              "cues": [
+                "informal adj: astonishing",
+                "determiner: one more ordinary example",
+                "noun modifier: extra-class coaching",
+                "modal: could possibly",
+                "verb: bring to mind",
+                "preposition closing the verb phrase"
+              ],
+              "answers": [
+                "crazy",
+                "another",
+                "tutoring",
+                "might",
+                "think",
+                "of"
+              ],
+              "full_sentence": "What's crazy is that this isn't just another private tutoring center you might think of."
+            },
+            {
+              "id": "c13_p2_g2_s4",
+              "sentence_id": "S4",
+              "prompt": "It's a ___ company with ___ departments, ___ textbooks, a ___ curriculum, a ___ ___ identity, and a website that honestly looks ___ ___ as Apple's, in my opinion.",
+              "cues": [
+                "hyphenated adj: completely developed",
+                "adj: several distinct units",
+                "adj: written in-house, not copied",
+                "adj: dependable and well-built",
+                "adj: clearly standing out from rivals",
+                "noun: company image and name",
+                "comparative opener word",
+                "adj: stylish, polished, and minimalist"
+              ],
+              "answers": [
+                "full-fledged",
+                "multiple",
+                "original",
+                "solid",
+                "distinctive",
+                "brand",
+                "as",
+                "sleek"
+              ],
+              "full_sentence": "It's a full-fledged company with multiple departments, original textbooks, a solid curriculum, a distinctive brand identity, and a website that honestly looks as sleek as Apple's, in my opinion."
+            },
+            {
+              "id": "c13_p2_g2_s5",
+              "sentence_id": "S5",
+              "prompt": "They even ___ their own free online ___ platform ___ ___, so students can take ___ ___ and ___ their ___.",
+              "cues": [
+                "past verb: wrote software",
+                "gerund modifier: assessment system",
+                "idiom opener preposition",
+                "idiom noun: the very beginning",
+                "adj: simulated practice tests",
+                "plural noun: formal assessments",
+                "verb: monitor progress over time",
+                "noun: how well someone scores"
+              ],
+              "answers": [
+                "coded",
+                "testing",
+                "from",
+                "scratch",
+                "mock",
+                "exams",
+                "track",
+                "performance"
+              ],
+              "full_sentence": "They even coded their own free online testing platform from scratch, so students can take mock exams and track their performance."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "c13_p2_g3_s3",
+              "sentence_id": "S3",
+              "prompt": "___ ___ ___ ___ ___ isn't ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "What's",
+                "crazy",
+                "is",
+                "that",
+                "this",
+                "just",
+                "another",
+                "private",
+                "tutoring",
+                "center",
+                "you",
+                "might",
+                "think",
+                "of"
+              ],
+              "full_sentence": "What's crazy is that this isn't just another private tutoring center you might think of."
+            },
+            {
+              "id": "c13_p2_g3_s4",
+              "sentence_id": "S4",
+              "prompt": "It's a ___ ___ ___ ___ ___, ___ ___, a ___ ___, a ___ ___ ___, and a ___ ___ ___ ___ ___ ___ ___ Apple's, ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "full-fledged",
+                "company",
+                "with",
+                "multiple",
+                "departments",
+                "original",
+                "textbooks",
+                "solid",
+                "curriculum",
+                "distinctive",
+                "brand",
+                "identity",
+                "website",
+                "that",
+                "honestly",
+                "looks",
+                "as",
+                "sleek",
+                "as",
+                "in",
+                "my",
+                "opinion"
+              ],
+              "full_sentence": "It's a full-fledged company with multiple departments, original textbooks, a solid curriculum, a distinctive brand identity, and a website that honestly looks as sleek as Apple's, in my opinion."
+            },
+            {
+              "id": "c13_p2_g3_s5",
+              "sentence_id": "S5",
+              "prompt": "They ___ ___ ___ ___ ___ ___ ___ ___ ___ ___, ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "even",
+                "coded",
+                "their",
+                "own",
+                "free",
+                "online",
+                "testing",
+                "platform",
+                "from",
+                "scratch",
+                "so",
+                "students",
+                "can",
+                "take",
+                "mock",
+                "exams",
+                "and",
+                "track",
+                "their",
+                "performance"
+              ],
+              "full_sentence": "They even coded their own free online testing platform from scratch, so students can take mock exams and track their performance."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the keyword prompts to rebuild each full sentence accurately.",
+          "items": [
+            {
+              "id": "c13_p2_r_s3",
+              "sentence_id": "S3",
+              "cues": [
+                "astonishing point",
+                "not just one more",
+                "private coaching center",
+                "you might picture"
+              ],
+              "answer": "What's crazy is that this isn't just another private tutoring center you might think of."
+            },
+            {
+              "id": "c13_p2_r_s4",
+              "sentence_id": "S4",
+              "cues": [
+                "mature business",
+                "several teams",
+                "in-house books",
+                "strong syllabus",
+                "standout visual image",
+                "site as polished as Apple's"
+              ],
+              "answer": "It's a full-fledged company with multiple departments, original textbooks, a solid curriculum, a distinctive brand identity, and a website that honestly looks as sleek as Apple's, in my opinion."
+            },
+            {
+              "id": "c13_p2_r_s5",
+              "sentence_id": "S5",
+              "cues": [
+                "built software themselves",
+                "free web assessment tool",
+                "starting at zero",
+                "sit practice tests",
+                "monitor results"
+              ],
+              "answer": "They even coded their own free online testing platform from scratch, so students can take mock exams and track their performance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Part 3: Character, Mindset & Leadership",
+      "summary": "Analyze why Bảo's business succeeded by connecting it to his early clarity of direction, balanced personality, and natural leadership.",
+      "sentence_ids": [
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful IELTS phrase from Part 3 to its accurate meaning.",
+          "items": [
+            {
+              "id": "c13_m3_1",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "take off",
+              "meaning": "suddenly become very successful or popular"
+            },
+            {
+              "id": "c13_m3_2",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "figure out",
+              "meaning": "gradually understand or decide something through thought"
+            },
+            {
+              "id": "c13_m3_3",
+              "round": 1,
+              "type": "expression",
+              "phrase": "where he was headed",
+              "meaning": "the direction or future path someone intends to follow"
+            },
+            {
+              "id": "c13_m3_4",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "super driven",
+              "meaning": "extremely motivated, ambitious, and determined to succeed"
+            },
+            {
+              "id": "c13_m3_5",
+              "round": 2,
+              "type": "adjective",
+              "phrase": "laid-back",
+              "meaning": "relaxed, calm, and easygoing under pressure"
+            },
+            {
+              "id": "c13_m3_6",
+              "round": 2,
+              "type": "idiom",
+              "phrase": "make a big deal out of",
+              "meaning": "treat something minor as overly dramatic or stressful"
+            },
+            {
+              "id": "c13_m3_7",
+              "round": 3,
+              "type": "collocation",
+              "phrase": "natural leader",
+              "meaning": "someone who effortlessly inspires and guides others"
+            },
+            {
+              "id": "c13_m3_8",
+              "round": 3,
+              "type": "idiom",
+              "phrase": "get everyone on board",
+              "meaning": "persuade all team members to agree with and support a plan"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill each blank with the exact grammar word needed to rebuild the sentence.",
+          "items": [
+            {
+              "id": "c13_p3_g1_s6",
+              "sentence_id": "S6",
+              "prompt": "I think his business took ___ ___ ___ who he is ___ a person.",
+              "cues": [],
+              "answers": [
+                "off",
+                "because",
+                "of",
+                "as"
+              ],
+              "full_sentence": "I think his business took off because of who he is as a person."
+            },
+            {
+              "id": "c13_p3_g1_s7",
+              "sentence_id": "S7",
+              "prompt": "Even back in high school, ___ the rest of us were still figuring ___ who we wanted to be ___ what we wanted out of life, he already seemed to know who he was and ___ he was headed, ___ is really impressive.",
+              "cues": [],
+              "answers": [
+                "while",
+                "out",
+                "and",
+                "where",
+                "which"
+              ],
+              "full_sentence": "Even back in high school, while the rest of us were still figuring out who we wanted to be and what we wanted out of life, he already seemed to know who he was and where he was headed, which is really impressive."
+            },
+            {
+              "id": "c13_p3_g1_s8",
+              "sentence_id": "S8",
+              "prompt": "___ course, he's super driven, ___ he's completely laid-back, and he never makes a big deal ___ ___ things.",
+              "cues": [],
+              "answers": [
+                "Of",
+                "yet",
+                "out",
+                "of"
+              ],
+              "full_sentence": "Of course, he's super driven, yet he's completely laid-back, and he never makes a big deal out of things."
+            },
+            {
+              "id": "c13_p3_g1_s9",
+              "sentence_id": "S9",
+              "prompt": "So I feel ___ people are really comfortable working ___ him ___ that reason.",
+              "cues": [],
+              "answers": [
+                "like",
+                "with",
+                "for"
+              ],
+              "full_sentence": "So I feel like people are really comfortable working with him for that reason."
+            },
+            {
+              "id": "c13_p3_g1_s10",
+              "sentence_id": "S10",
+              "prompt": "___ top of that, I think he's a natural leader ___ he has a way ___ getting everyone on board and working ___ the same goal.",
+              "cues": [],
+              "answers": [
+                "On",
+                "because",
+                "of",
+                "toward"
+              ],
+              "full_sentence": "On top of that, I think he's a natural leader because he has a way of getting everyone on board and working toward the same goal."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill each blank with the exact word or phrase.",
+          "items": [
+            {
+              "id": "c13_p3_g2_s6",
+              "sentence_id": "S6",
+              "prompt": "I think his ___ ___ ___ ___ ___ who he is ___ a person.",
+              "cues": [
+                "noun: commercial venture",
+                "past verb: rose rapidly",
+                "particle: became successful",
+                "reason connector first word",
+                "preposition completing reason link",
+                "role preposition"
+              ],
+              "answers": [
+                "business",
+                "took",
+                "off",
+                "because",
+                "of",
+                "as"
+              ],
+              "full_sentence": "I think his business took off because of who he is as a person."
+            },
+            {
+              "id": "c13_p3_g2_s7",
+              "sentence_id": "S7",
+              "prompt": "Even back in high school, ___ the ___ of us were still ___ ___ who we wanted to be and what we wanted ___ ___ life, he already ___ to know who he was and ___ he was ___, which is really ___.",
+              "cues": [
+                "contrast conjunction: at the same time",
+                "noun: the remaining classmates",
+                "gerund: gradually solving",
+                "phrasal particle",
+                "first preposition of idiom",
+                "second preposition completing idiom",
+                "past verb: appeared to",
+                "direction question word",
+                "past participle: moving toward a destination",
+                "adj: deserving admiration"
+              ],
+              "answers": [
+                "while",
+                "rest",
+                "figuring",
+                "out",
+                "out",
+                "of",
+                "seemed",
+                "where",
+                "headed",
+                "impressive"
+              ],
+              "full_sentence": "Even back in high school, while the rest of us were still figuring out who we wanted to be and what we wanted out of life, he already seemed to know who he was and where he was headed, which is really impressive."
+            },
+            {
+              "id": "c13_p3_g2_s8",
+              "sentence_id": "S8",
+              "prompt": "Of course, he's ___ ___, ___ he's ___ ___, and he never makes a ___ ___ ___ ___ things.",
+              "cues": [
+                "informal intensifier",
+                "adj: strongly ambitious",
+                "contrast conj: nevertheless",
+                "adverb: totally",
+                "hyphenated adj: relaxed and calm",
+                "adj: major, exaggerated",
+                "noun: fuss or drama",
+                "first preposition of idiom",
+                "second preposition completing idiom"
+              ],
+              "answers": [
+                "super",
+                "driven",
+                "yet",
+                "completely",
+                "laid-back",
+                "big",
+                "deal",
+                "out",
+                "of"
+              ],
+              "full_sentence": "Of course, he's super driven, yet he's completely laid-back, and he never makes a big deal out of things."
+            },
+            {
+              "id": "c13_p3_g2_s9",
+              "sentence_id": "S9",
+              "prompt": "So I ___ ___ people are really ___ ___ ___ him for that ___.",
+              "cues": [
+                "verb: sense or believe",
+                "informal conj: that",
+                "adj: relaxed and at ease",
+                "gerund: collaborating",
+                "preposition: alongside",
+                "noun: cause or explanation"
+              ],
+              "answers": [
+                "feel",
+                "like",
+                "comfortable",
+                "working",
+                "with",
+                "reason"
+              ],
+              "full_sentence": "So I feel like people are really comfortable working with him for that reason."
+            },
+            {
+              "id": "c13_p3_g2_s10",
+              "sentence_id": "S10",
+              "prompt": "___ ___ ___ that, I think he's a ___ ___ because he has a way of ___ everyone ___ ___ and working ___ the same ___.",
+              "cues": [
+                "opener preposition of linker",
+                "noun in additive linker",
+                "closing preposition in additive linker",
+                "adj: innate, effortless",
+                "noun: person guiding a team",
+                "gerund: persuading people",
+                "preposition in agreement idiom",
+                "noun in agreement idiom",
+                "direction preposition: aiming at",
+                "noun: shared objective"
+              ],
+              "answers": [
+                "On",
+                "top",
+                "of",
+                "natural",
+                "leader",
+                "getting",
+                "on",
+                "board",
+                "toward",
+                "goal"
+              ],
+              "full_sentence": "On top of that, I think he's a natural leader because he has a way of getting everyone on board and working toward the same goal."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "c13_p3_g3_s6",
+              "sentence_id": "S6",
+              "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ a ___.",
+              "cues": [],
+              "answers": [
+                "think",
+                "his",
+                "business",
+                "took",
+                "off",
+                "because",
+                "of",
+                "who",
+                "he",
+                "is",
+                "as",
+                "person"
+              ],
+              "full_sentence": "I think his business took off because of who he is as a person."
+            },
+            {
+              "id": "c13_p3_g3_s7",
+              "sentence_id": "S7",
+              "prompt": "___ ___ in high school, ___ ___ ___ ___ us were still ___ ___ ___ we wanted to be and ___ we wanted ___ ___ life, he ___ ___ ___ ___ ___ he was and ___ he was ___, ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Even",
+                "back",
+                "while",
+                "the",
+                "rest",
+                "of",
+                "figuring",
+                "out",
+                "who",
+                "what",
+                "out",
+                "of",
+                "already",
+                "seemed",
+                "to",
+                "know",
+                "who",
+                "where",
+                "headed",
+                "which",
+                "is",
+                "really",
+                "impressive"
+              ],
+              "full_sentence": "Even back in high school, while the rest of us were still figuring out who we wanted to be and what we wanted out of life, he already seemed to know who he was and where he was headed, which is really impressive."
+            },
+            {
+              "id": "c13_p3_g3_s8",
+              "sentence_id": "S8",
+              "prompt": "___ ___, he's ___ ___, ___ he's ___ ___, ___ he ___ ___ a ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "Of",
+                "course",
+                "super",
+                "driven",
+                "yet",
+                "completely",
+                "laid-back",
+                "and",
+                "never",
+                "makes",
+                "big",
+                "deal",
+                "out",
+                "of",
+                "things"
+              ],
+              "full_sentence": "Of course, he's super driven, yet he's completely laid-back, and he never makes a big deal out of things."
+            },
+            {
+              "id": "c13_p3_g3_s9",
+              "sentence_id": "S9",
+              "prompt": "___ I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "So",
+                "feel",
+                "like",
+                "people",
+                "are",
+                "really",
+                "comfortable",
+                "working",
+                "with",
+                "him",
+                "for",
+                "that",
+                "reason"
+              ],
+              "full_sentence": "So I feel like people are really comfortable working with him for that reason."
+            },
+            {
+              "id": "c13_p3_g3_s10",
+              "sentence_id": "S10",
+              "prompt": "___ ___ ___ ___, I ___ he's a ___ ___ ___ he ___ a ___ ___ ___ ___ ___ ___ and ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "On",
+                "top",
+                "of",
+                "that",
+                "think",
+                "natural",
+                "leader",
+                "because",
+                "has",
+                "way",
+                "of",
+                "getting",
+                "everyone",
+                "on",
+                "board",
+                "working",
+                "toward",
+                "the",
+                "same",
+                "goal"
+              ],
+              "full_sentence": "On top of that, I think he's a natural leader because he has a way of getting everyone on board and working toward the same goal."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the keyword prompts to rebuild each full sentence accurately.",
+          "items": [
+            {
+              "id": "c13_p3_r_s6",
+              "sentence_id": "S6",
+              "cues": [
+                "venture grew rapidly",
+                "due to",
+                "his true character"
+              ],
+              "answer": "I think his business took off because of who he is as a person."
+            },
+            {
+              "id": "c13_p3_r_s7",
+              "sentence_id": "S7",
+              "cues": [
+                "during high school",
+                "peers still unsure of future",
+                "he knew his identity & direction",
+                "admirable clarity"
+              ],
+              "answer": "Even back in high school, while the rest of us were still figuring out who we wanted to be and what we wanted out of life, he already seemed to know who he was and where he was headed, which is really impressive."
+            },
+            {
+              "id": "c13_p3_r_s8",
+              "sentence_id": "S8",
+              "cues": [
+                "extremely ambitious",
+                "contrast: totally relaxed",
+                "never exaggerates problems"
+              ],
+              "answer": "Of course, he's super driven, yet he's completely laid-back, and he never makes a big deal out of things."
+            },
+            {
+              "id": "c13_p3_r_s9",
+              "sentence_id": "S9",
+              "cues": [
+                "therefore I sense",
+                "people at ease",
+                "collaborating with him",
+                "for that cause"
+              ],
+              "answer": "So I feel like people are really comfortable working with him for that reason."
+            },
+            {
+              "id": "c13_p3_r_s10",
+              "sentence_id": "S10",
+              "cues": [
+                "additionally",
+                "innate team guide",
+                "talent for aligning everyone",
+                "shared target"
+              ],
+              "answer": "On top of that, I think he's a natural leader because he has a way of getting everyone on board and working toward the same goal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Part 4: Trust & Personal Respect",
+      "summary": "Conclude by explaining the trust Bảo earns from others and why you admire him both professionally and personally.",
+      "sentence_ids": [
+        "S11",
+        "S12"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful IELTS phrase from Part 4 to its accurate meaning.",
+          "items": [
+            {
+              "id": "c13_m4_1",
+              "round": 1,
+              "type": "grammar frame",
+              "phrase": "that's why",
+              "meaning": "a result clause connector meaning 'for that exact reason'"
+            },
+            {
+              "id": "c13_m4_2",
+              "round": 1,
+              "type": "phrasal verb",
+              "phrase": "look up to someone",
+              "meaning": "admire and respect someone as a positive role model"
+            },
+            {
+              "id": "c13_m4_3",
+              "round": 1,
+              "type": "expression",
+              "phrase": "as both a person and a friend",
+              "meaning": "respecting someone's overall character as well as the personal bond shared"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Fill each blank with the exact grammar word needed to rebuild the sentence.",
+          "items": [
+            {
+              "id": "c13_p4_g1_s11",
+              "sentence_id": "S11",
+              "prompt": "I think ___ why people trust him ___ much.",
+              "cues": [],
+              "answers": [
+                "that's",
+                "so"
+              ],
+              "full_sentence": "I think that's why people trust him so much."
+            },
+            {
+              "id": "c13_p4_g1_s12",
+              "sentence_id": "S12",
+              "prompt": "I really respect him and look ___ ___ him ___ both a person and a friend.",
+              "cues": [],
+              "answers": [
+                "up",
+                "to",
+                "as"
+              ],
+              "full_sentence": "I really respect him and look up to him as both a person and a friend."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Use the semantic and grammar cues to fill each blank with the exact word or phrase.",
+          "items": [
+            {
+              "id": "c13_p4_g2_s11",
+              "sentence_id": "S11",
+              "prompt": "I think ___ ___ people ___ him ___ much.",
+              "cues": [
+                "demonstrative + be contraction",
+                "result question word",
+                "verb: rely on and believe in",
+                "degree adverb before much"
+              ],
+              "answers": [
+                "that's",
+                "why",
+                "trust",
+                "so"
+              ],
+              "full_sentence": "I think that's why people trust him so much."
+            },
+            {
+              "id": "c13_p4_g2_s12",
+              "sentence_id": "S12",
+              "prompt": "I really ___ him and ___ ___ ___ him as ___ a person and a friend.",
+              "cues": [
+                "verb: hold in high esteem",
+                "verb starting admiration phrasal verb",
+                "first particle of admiration phrasal verb",
+                "second preposition of admiration phrasal verb",
+                "correlative pair word matching 'and'"
+              ],
+              "answers": [
+                "respect",
+                "look",
+                "up",
+                "to",
+                "both"
+              ],
+              "full_sentence": "I really respect him and look up to him as both a person and a friend."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete each sentence from memory with no cues.",
+          "items": [
+            {
+              "id": "c13_p4_g3_s11",
+              "sentence_id": "S11",
+              "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "think",
+                "that's",
+                "why",
+                "people",
+                "trust",
+                "him",
+                "so",
+                "much"
+              ],
+              "full_sentence": "I think that's why people trust him so much."
+            },
+            {
+              "id": "c13_p4_g3_s12",
+              "sentence_id": "S12",
+              "prompt": "I ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ a ___ ___ a ___.",
+              "cues": [],
+              "answers": [
+                "really",
+                "respect",
+                "him",
+                "and",
+                "look",
+                "up",
+                "to",
+                "him",
+                "as",
+                "both",
+                "person",
+                "and",
+                "friend"
+              ],
+              "full_sentence": "I really respect him and look up to him as both a person and a friend."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Use the keyword prompts to rebuild each full sentence accurately.",
+          "items": [
+            {
+              "id": "c13_p4_r_s11",
+              "sentence_id": "S11",
+              "cues": [
+                "consequence link",
+                "others rely on him deeply"
+              ],
+              "answer": "I think that's why people trust him so much."
+            },
+            {
+              "id": "c13_p4_r_s12",
+              "sentence_id": "S12",
+              "cues": [
+                "genuinely esteem him",
+                "admire as role model",
+                "both character and friendship"
+              ],
+              "answer": "I really respect him and look up to him as both a person and a friend."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Each sentence contains one clear grammar, preposition, article, or collocation error. Rewrite it correctly.",
+      "items": [
+        {
+          "id": "c13_ec_1",
+          "part_ref": "Part 1",
+          "flawed": "A few years ago, he co-founded an education company that specializes on preparing students for an aptitude test.",
+          "corrected": "A few years ago, he co-founded an education company that specializes in preparing students for an aptitude test.",
+          "focus": "Fixed preposition: specialize in (not on)"
+        },
+        {
+          "id": "c13_ec_2",
+          "part_ref": "Part 1",
+          "flawed": "He co-founded a company that specialize in helping students pass university entrance exams.",
+          "corrected": "He co-founded a company that specializes in helping students pass university entrance exams.",
+          "focus": "Subject-verb agreement in relative clause (company that specializes)"
+        },
+        {
+          "id": "c13_ec_3",
+          "part_ref": "Part 1",
+          "flawed": "It is a major entrance exam administer by a top university in Ho Chi Minh City.",
+          "corrected": "It is a major entrance exam administered by a top university in Ho Chi Minh City.",
+          "focus": "Reduced passive relative clause requires past participle (administered)"
+        },
+        {
+          "id": "c13_ec_4",
+          "part_ref": "Part 1",
+          "flawed": "The test is also widely use for university admissions across my country.",
+          "corrected": "The test is also widely used for university admissions across my country.",
+          "focus": "Passive voice requires past participle (is widely used)"
+        },
+        {
+          "id": "c13_ec_5",
+          "part_ref": "Part 2",
+          "flawed": "It's a full-fledged company with a website that honestly looks as sleek like Apple's.",
+          "corrected": "It's a full-fledged company with a website that honestly looks as sleek as Apple's.",
+          "focus": "Comparative structure: as + adjective + as (not as ... like)"
+        },
+        {
+          "id": "c13_ec_6",
+          "part_ref": "Part 2",
+          "flawed": "They even coded their own online testing platform from the scratch.",
+          "corrected": "They even coded their own online testing platform from scratch.",
+          "focus": "Fixed idiom takes zero article: from scratch"
+        },
+        {
+          "id": "c13_ec_7",
+          "part_ref": "Part 3",
+          "flawed": "I think his business took off because who he is as a person.",
+          "corrected": "I think his business took off because of who he is as a person.",
+          "focus": "Preposition required before noun clause: because of who he is"
+        },
+        {
+          "id": "c13_ec_8",
+          "part_ref": "Part 3",
+          "flawed": "While the rest of us were still figuring out who we wanted to be, he already knew where was he headed.",
+          "corrected": "While the rest of us were still figuring out who we wanted to be, he already knew where he was headed.",
+          "focus": "Embedded question word order: subject before verb (where he was headed)"
+        },
+        {
+          "id": "c13_ec_9",
+          "part_ref": "Part 3",
+          "flawed": "Even back in high school, he was super driven and never made big deal out of small setbacks.",
+          "corrected": "Even back in high school, he was super driven and never made a big deal out of small setbacks.",
+          "focus": "Missing indefinite article in fixed idiom: make a big deal out of"
+        },
+        {
+          "id": "c13_ec_10",
+          "part_ref": "Part 3",
+          "flawed": "I feel like people are really comfortable to working with him for that reason.",
+          "corrected": "I feel like people are really comfortable working with him for that reason.",
+          "focus": "Verb pattern: comfortable + -ing (not comfortable to + -ing)"
+        },
+        {
+          "id": "c13_ec_11",
+          "part_ref": "Part 3",
+          "flawed": "He has a way of get everyone on board and working toward the same goal.",
+          "corrected": "He has a way of getting everyone on board and working toward the same goal.",
+          "focus": "Gerund required after preposition of (of getting)"
+        },
+        {
+          "id": "c13_ec_12",
+          "part_ref": "Part 4",
+          "flawed": "I really respect him and look up him as both a person and a friend.",
+          "corrected": "I really respect him and look up to him as both a person and a friend.",
+          "focus": "Complete three-word phrasal verb: look up to someone"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Adapt each target frame from Card 13 to answer real IELTS Part 1, Part 2, and Part 3 questions.",
+      "items": [
+        {
+          "id": "c13_ct_1",
+          "part_ref": "Part 1",
+          "target_frame": "co-founded ... that specializes in ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0161",
+              "ielts_question": "Are there many small businesses in the place where you live?",
+              "context": "Local small businesses",
+              "prompt": "Describe a small business near your home using 'specializes in'.",
+              "sample_response": "Yes, there are quite a few, including a cozy bakery that was co-founded by two sisters and specializes in handmade sourdough bread."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "ielts_question": "Describe a person you know who runs a family business",
+              "context": "Family business",
+              "prompt": "Introduce what a family business focuses on.",
+              "sample_response": "My uncle runs a family-owned workshop that specializes in repairing vintage motorcycles for collectors across the city."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0056",
+              "ielts_question": "Is your hometown a good place for young people to pursue their careers?",
+              "context": "Career opportunities in hometown",
+              "prompt": "Mention a local startup scene using the frame.",
+              "sample_response": "Definitely, because many young graduates have co-founded tech startups that specialize in mobile apps and digital marketing."
+            }
+          ]
+        },
+        {
+          "id": "c13_ct_2",
+          "part_ref": "Part 1",
+          "target_frame": "It's widely used for ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0056",
+              "ielts_question": "Is your hometown a good place for young people to pursue their careers?",
+              "context": "Local job market",
+              "prompt": "Explain a popular career platform or degree.",
+              "sample_response": "A business degree is widely used for landing entry-level roles in local banks and trading firms."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0512",
+              "ielts_question": "Why do big companies introduce new products frequently?",
+              "context": "Frequent product launches",
+              "prompt": "Describe why companies push updates.",
+              "sample_response": "Constant innovation is widely used for keeping customers engaged and preventing rivals from stealing market share."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Successful business",
+              "prompt": "Summarize the reach of a company's product.",
+              "sample_response": "Their accounting software is widely used for managing invoices at small cafes and retail shops nationwide."
+            }
+          ]
+        },
+        {
+          "id": "c13_ct_3",
+          "part_ref": "Part 2",
+          "target_frame": "This isn't just another ...; it's a full-fledged ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0163",
+              "ielts_question": "Do you prefer to buy things from a small business or large company?",
+              "context": "Small business vs large company",
+              "prompt": "Elevate a standout small business.",
+              "sample_response": "I love a local coffee roaster near me because it isn't just another neighborhood cafe; it's a full-fledged specialty brand with its own sourcing program."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0164",
+              "ielts_question": "Do you prefer buying things from big companies or small businesses?",
+              "context": "Big companies vs small businesses",
+              "prompt": "Contrast an impressive independent shop.",
+              "sample_response": "Some small brands surprise you: they aren't just casual side hustles, they're full-fledged companies with polished customer service."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "ielts_question": "Describe a person you know who runs a family business",
+              "context": "Family business",
+              "prompt": "Show how a family firm has modernized.",
+              "sample_response": "What impresses me is that this isn't just another corner shop; it's a full-fledged wholesale distributor supplying restaurants across the region."
+            }
+          ]
+        },
+        {
+          "id": "c13_ct_4",
+          "part_ref": "Part 2",
+          "target_frame": "built/coded ... from scratch",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C004",
+              "ielts_question": "Describe a person who achieved something difficult or is successful",
+              "context": "Achieving something difficult",
+              "prompt": "Describe an impressive personal or team project.",
+              "sample_response": "What made it so impressive was that she built the entire community library program from scratch with almost no funding."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "ielts_question": "Describe a person who runs or works in a successful business",
+              "context": "Successful business",
+              "prompt": "Highlight self-reliant entrepreneurship.",
+              "sample_response": "They designed their own delivery tracking app from scratch instead of paying expensive licensing fees."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0512",
+              "ielts_question": "Why do big companies introduce new products frequently?",
+              "context": "New products",
+              "prompt": "Explain how big firms develop offerings.",
+              "sample_response": "Most major tech firms rarely start completely from scratch; they refine existing platforms and release targeted upgrades."
+            }
+          ]
+        },
+        {
+          "id": "c13_ct_5",
+          "part_ref": "Part 2",
+          "target_frame": "a distinctive brand identity",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0163",
+              "ielts_question": "Do you prefer to buy things from a small business or large company?",
+              "context": "Small business appeal",
+              "prompt": "Explain why you favor a smaller brand.",
+              "sample_response": "Smaller shops often invest in a distinctive brand identity, so buying from them feels more personal than shopping at a generic chain."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0164",
+              "ielts_question": "Do you prefer buying things from big companies or small businesses?",
+              "context": "Big company strengths",
+              "prompt": "Explain why big brands stand out.",
+              "sample_response": "Large companies usually have a distinctive brand identity that makes consumers trust their quality right away."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0512",
+              "ielts_question": "Why do big companies introduce new products frequently?",
+              "context": "Product launches",
+              "prompt": "Tie frequent releases to branding.",
+              "sample_response": "Launching updated products helps big companies reinforce a distinctive brand identity and stay top of mind."
+            }
+          ]
+        },
+        {
+          "id": "c13_ct_6",
+          "part_ref": "Part 3",
+          "target_frame": "took off because of ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C004",
+              "ielts_question": "Describe a person who achieved something difficult or is successful",
+              "context": "Major achievement",
+              "prompt": "Explain why someone's effort succeeded.",
+              "sample_response": "Her freelance design studio really took off because of her consistency and willingness to listen carefully to clients."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "ielts_question": "Describe a person you know who runs a family business",
+              "context": "Family business",
+              "prompt": "Give the main driver behind a firm's growth.",
+              "sample_response": "Their catering service took off because of word-of-mouth recommendations from satisfied wedding customers."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0161",
+              "ielts_question": "Are there many small businesses in the place where you live?",
+              "context": "Local small businesses",
+              "prompt": "Note a booming neighborhood spot.",
+              "sample_response": "A small noodle shop on my street took off because of its homemade broth and reasonable prices."
+            }
+          ]
+        },
+        {
+          "id": "c13_ct_7",
+          "part_ref": "Part 3",
+          "target_frame": "while the rest of us were still figuring out ..., he/she already knew where ... was headed",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Ideal colleague or study partner",
+              "prompt": "Show why someone stood out early.",
+              "sample_response": "Even in our first year, while the rest of us were still figuring out what career path we wanted, she already knew where she was headed."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Family member to work with",
+              "prompt": "Describe an elder sibling's early clarity.",
+              "sample_response": "When my sister graduated, while the rest of her classmates were still figuring out their next step, she already knew where she was headed."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C004",
+              "ielts_question": "Describe a person who achieved something difficult or is successful",
+              "context": "Successful person",
+              "prompt": "Praise focused ambition.",
+              "sample_response": "While the rest of us were still figuring out our study habits, he already knew where he was headed and stuck to his plan."
+            }
+          ]
+        },
+        {
+          "id": "c13_ct_8",
+          "part_ref": "Part 3",
+          "target_frame": "super driven, yet completely laid-back",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 3",
+              "source_id": "P3_0497",
+              "ielts_question": "How do leaders get along with their subordinates?",
+              "context": "Leaders and subordinates",
+              "prompt": "Describe an approachable leadership style.",
+              "sample_response": "The best managers are super driven, yet completely laid-back, so staff feel motivated without burning out."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Ideal work partner",
+              "prompt": "Highlight a balanced temperament.",
+              "sample_response": "I'd love to work with her because she's super driven, yet completely laid-back when unexpected glitches pop up."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Family member to work with",
+              "prompt": "Describe a calm, ambitious relative.",
+              "sample_response": "My cousin would be a great partner since he's super driven, yet completely laid-back in daily conversations."
+            }
+          ]
+        },
+        {
+          "id": "c13_ct_9",
+          "part_ref": "Part 3",
+          "target_frame": "has a way of getting everyone on board and working toward the same goal",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 3",
+              "source_id": "P3_0497",
+              "ielts_question": "How do leaders get along with their subordinates?",
+              "context": "Leaders and subordinates",
+              "prompt": "Explain how good leaders align teams.",
+              "sample_response": "Strong leaders earn loyalty because they have a way of getting everyone on board and working toward the same goal."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0505",
+              "ielts_question": "Does understanding of law make a good leader?",
+              "context": "Law and leadership",
+              "prompt": "Contrast legal knowledge with people skills.",
+              "sample_response": "Knowing the law prevents costly mistakes, but a real leader still needs a way of getting everyone on board and working toward the same goal."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0245",
+              "ielts_question": "Should companies employ older workers?",
+              "context": "Employing older workers",
+              "prompt": "Show how veteran staff strengthen teams.",
+              "sample_response": "Experienced workers often have a way of getting everyone on board and working toward the same goal during stressful deadlines."
+            }
+          ]
+        },
+        {
+          "id": "c13_ct_10",
+          "part_ref": "Part 4",
+          "target_frame": "look up to ... as both a ... and a ...",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "ielts_question": "Describe a family member you would like to work with in the future",
+              "context": "Family member to work with",
+              "prompt": "Conclude why you admire a relative.",
+              "sample_response": "I've always looked up to my older brother as both a mentor and a dependable partner in everyday life."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "ielts_question": "Describe a person you met whom you want to work or study with",
+              "context": "Ideal study or work partner",
+              "prompt": "Close by explaining lasting admiration.",
+              "sample_response": "Even after our group project ended, I still look up to her as both a sharp thinker and a supportive friend."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0245",
+              "ielts_question": "Should companies employ older workers?",
+              "context": "Older workers",
+              "prompt": "Explain the value of senior mentors.",
+              "sample_response": "Young employees often look up to older colleagues as both experienced professionals and reassuring mentors."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Use the part outline and target phrases to deliver a full 2-minute answer, then compare with the model script.",
+      "items": [
+        {
+          "id": "c13_sp_full",
+          "question": "Describe a person you know who has a successful business",
+          "cue_points": [
+            "Who this person is",
+            "How you got to know him/her",
+            "Why and how he/she started the business",
+            "What business he/she does",
+            "And explain why you think the business is successful"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Part 1: Business Origin & Exam Focus",
+              "goal": "Introduce Bảo, the education company he co-founded, and the standardized aptitude test.",
+              "keywords": [
+                "co-founded",
+                "specializes in",
+                "standardized aptitude test",
+                "administered by",
+                "university admissions"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Part 2: Scale, Branding & Online Platform",
+              "goal": "Contrast the company with typical tutoring centers and highlight its self-built testing platform.",
+              "keywords": [
+                "full-fledged company",
+                "distinctive brand identity",
+                "sleek",
+                "from scratch",
+                "mock exams"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Part 3: Character, Mindset & Leadership",
+              "goal": "Explain how his clarity, drive, calm attitude, and leadership drove the business to take off.",
+              "keywords": [
+                "took off",
+                "figuring out",
+                "super driven",
+                "laid-back",
+                "natural leader",
+                "on board"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Part 4: Trust & Personal Respect",
+              "goal": "Wrap up by explaining why people trust him and why you admire him.",
+              "keywords": [
+                "that's why",
+                "trust him",
+                "respect him",
+                "look up to him"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 2",
+              "source_id": "C025",
+              "text": "Describe a person who runs or works in a successful business"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C004",
+              "text": "Describe a person who achieved something difficult or is successful"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C022",
+              "text": "Describe a person you met whom you want to work or study with"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C026",
+              "text": "Describe a family member you would like to work with in the future"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C030",
+              "text": "Describe a person you know who runs a family business"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0497",
+              "text": "How do leaders get along with their subordinates?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0512",
+              "text": "Why do big companies introduce new products frequently?"
+            }
+          ],
+          "target_phrases": [
+            "co-founded an education company",
+            "specializes in preparing students for",
+            "standardized aptitude test",
+            "full-fledged company",
+            "distinctive brand identity",
+            "from scratch",
+            "take mock exams and track their performance",
+            "took off",
+            "super driven, yet completely laid-back",
+            "never makes a big deal out of things",
+            "natural leader",
+            "getting everyone on board",
+            "look up to him"
+          ],
+          "model_answer": "If I had to talk about someone who built a successful business, I'd definitely pick my former high school classmate, Bảo. A few years ago, he co-founded an education company that specializes in preparing students for a standardized aptitude test, which is a major university entrance exam administered by a university in Ho Chi Minh City. It's also widely used for university admissions in my country.\n\nWhat's crazy is that this isn't just another private tutoring center you might think of. It's a full-fledged company with multiple departments, original textbooks, a solid curriculum, a distinctive brand identity, and a website that honestly looks as sleek as Apple's, in my opinion. They even coded their own free online testing platform from scratch, so students can take mock exams and track their performance.\n\nI think his business took off because of who he is as a person. Even back in high school, while the rest of us were still figuring out who we wanted to be and what we wanted out of life, he already seemed to know who he was and where he was headed, which is really impressive. Of course, he's super driven, yet he's completely laid-back, and he never makes a big deal out of things. So I feel like people are really comfortable working with him for that reason. On top of that, I think he's a natural leader because he has a way of getting everyone on board and working toward the same goal.\n\nI think that's why people trust him so much. I really respect him and look up to him as both a person and a friend."
+        }
+      ]
+    }
+  ]
+}

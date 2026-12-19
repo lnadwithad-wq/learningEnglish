@@ -1,0 +1,1904 @@
+{
+  "card_id": "sp2_card22_favorite_place_home_balcony",
+  "card_number": 22,
+  "part": "Speaking Part 2",
+  "category": "Places",
+  "prompt": "Describe your favorite place in your house where you can relax",
+  "subject": "Upper-level balcony/mezzanine",
+  "cue_points": [
+    "Where it is in your house",
+    "What it looks like",
+    "What you enjoy doing there",
+    "And explain why you feel relaxed in this place"
+  ],
+  "source_question_bank_id": "C051",
+  "word_count": 287,
+  "stats": {
+    "parts_count": 4,
+    "matching_phrases": 19,
+    "core_sentences": 14,
+    "gap_fill_items_total": 42,
+    "pass1_total_blanks": 47,
+    "pass2_total_blanks": 79,
+    "pass3_total_blanks": 166,
+    "reconstruction_items": 14,
+    "error_correction_items": 13,
+    "context_transfer_frames": 10,
+    "context_transfer_prompts": 30,
+    "reusable_ielts_targets": 13
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "part_id": "part_1",
+      "title": "Location and Layout of the Balcony",
+      "summary": "Introduce the cozy upper-level balcony, explain its mezzanine layout, and note the wide rooftop view.",
+      "sentence_ids": [
+        "c22_s01",
+        "c22_s02",
+        "c22_s03"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 1 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "c22_p1_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "spot to unwind",
+              "meaning": "a place where you can relax and let go of stress"
+            },
+            {
+              "id": "c22_p1_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "mezzanine landing",
+              "meaning": "a small half-floor platform positioned between main levels"
+            },
+            {
+              "id": "c22_p1_m3",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "opens out onto",
+              "meaning": "leads directly into a wider or open space"
+            },
+            {
+              "id": "c22_p1_m4",
+              "round": 1,
+              "type": "verb_phrase",
+              "phrase": "overlooking our rooftop",
+              "meaning": "facing downward over the top surface of the house"
+            },
+            {
+              "id": "c22_p1_m5",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "nothing huge",
+              "meaning": "an understated way of saying quite modest in size"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 1 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, articles, linkers, and verb forms).",
+          "items": [
+            {
+              "id": "c22_p1_g1_01",
+              "sentence_id": "c22_s01",
+              "prompt": "My absolute favorite spot ___ unwind ___ home is this cozy little balcony ___ the upper level ___ our house.",
+              "cues": [],
+              "answers": [
+                "to",
+                "at",
+                "on",
+                "of"
+              ],
+              "full_sentence": "My absolute favorite spot to unwind at home is this cozy little balcony on the upper level of our house."
+            },
+            {
+              "id": "c22_p1_g1_02",
+              "sentence_id": "c22_s02",
+              "prompt": "It's not a full second floor, more like a small mezzanine landing ___ the top ___ the stairs ___ opens out ___ a balcony overlooking our rooftop and the rest ___ the neighborhood.",
+              "cues": [],
+              "answers": [
+                "at",
+                "of",
+                "that",
+                "onto",
+                "of"
+              ],
+              "full_sentence": "It's not a full second floor, more like a small mezzanine landing at the top of the stairs that opens out onto a balcony overlooking our rooftop and the rest of the neighborhood."
+            },
+            {
+              "id": "c22_p1_g1_03",
+              "sentence_id": "c22_s03",
+              "prompt": "It's nothing huge, ___ the view ___ up there is great.",
+              "cues": [],
+              "answers": [
+                "but",
+                "from"
+              ],
+              "full_sentence": "It's nothing huge, but the view from up there is great."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 1 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed meaning or grammar cues to recall the exact collocations and structures.",
+          "items": [
+            {
+              "id": "c22_p1_g2_01",
+              "sentence_id": "c22_s01",
+              "prompt": "My ___ favorite spot to ___ at home is this ___ little balcony on the ___ ___ of our house.",
+              "cues": [
+                "complete/total adj.",
+                "relax/destress verb",
+                "warm and snug adj.",
+                "higher adj.",
+                "story/floor noun"
+              ],
+              "answers": [
+                "absolute",
+                "unwind",
+                "cozy",
+                "upper",
+                "level"
+              ],
+              "full_sentence": "My absolute favorite spot to unwind at home is this cozy little balcony on the upper level of our house."
+            },
+            {
+              "id": "c22_p1_g2_02",
+              "sentence_id": "c22_s02",
+              "prompt": "It's not a ___ second floor, more like a small ___ ___ at the top of the stairs that ___ out onto a balcony ___ our ___ and the rest of the ___.",
+              "cues": [
+                "complete adj.",
+                "half-level noun",
+                "stair platform noun",
+                "leads/faces verb",
+                "looking down -ing",
+                "house top noun",
+                "local area noun"
+              ],
+              "answers": [
+                "full",
+                "mezzanine",
+                "landing",
+                "opens",
+                "overlooking",
+                "rooftop",
+                "neighborhood"
+              ],
+              "full_sentence": "It's not a full second floor, more like a small mezzanine landing at the top of the stairs that opens out onto a balcony overlooking our rooftop and the rest of the neighborhood."
+            },
+            {
+              "id": "c22_p1_g2_03",
+              "sentence_id": "c22_s03",
+              "prompt": "It's ___ ___, ___ the ___ from up there is ___.",
+              "cues": [
+                "not anything pron.",
+                "very large adj.",
+                "contrast conj.",
+                "scenery noun",
+                "very good adj."
+              ],
+              "answers": [
+                "nothing",
+                "huge",
+                "but",
+                "view",
+                "great"
+              ],
+              "full_sentence": "It's nothing huge, but the view from up there is great."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 1 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete the full sentence without cues, reconstructing both key vocabulary and grammatical structure from memory.",
+          "items": [
+            {
+              "id": "c22_p1_g3_01",
+              "sentence_id": "c22_s01",
+              "prompt": "My ___ ___ ___ to ___ ___ home is this ___ ___ ___ ___ the ___ ___ of our ___.",
+              "cues": [],
+              "answers": [
+                "absolute",
+                "favorite",
+                "spot",
+                "unwind",
+                "at",
+                "cozy",
+                "little",
+                "balcony",
+                "on",
+                "upper",
+                "level",
+                "house"
+              ],
+              "full_sentence": "My absolute favorite spot to unwind at home is this cozy little balcony on the upper level of our house."
+            },
+            {
+              "id": "c22_p1_g3_02",
+              "sentence_id": "c22_s02",
+              "prompt": "It's not a ___ ___ ___, more ___ a small ___ ___ at the ___ of the ___ ___ ___ ___ ___ a balcony ___ our ___ and the ___ of the ___.",
+              "cues": [],
+              "answers": [
+                "full",
+                "second",
+                "floor",
+                "like",
+                "mezzanine",
+                "landing",
+                "top",
+                "stairs",
+                "that",
+                "opens",
+                "out",
+                "onto",
+                "overlooking",
+                "rooftop",
+                "rest",
+                "neighborhood"
+              ],
+              "full_sentence": "It's not a full second floor, more like a small mezzanine landing at the top of the stairs that opens out onto a balcony overlooking our rooftop and the rest of the neighborhood."
+            },
+            {
+              "id": "c22_p1_g3_03",
+              "sentence_id": "c22_s03",
+              "prompt": "It's ___ ___, ___ the ___ ___ ___ ___ is ___.",
+              "cues": [],
+              "answers": [
+                "nothing",
+                "huge",
+                "but",
+                "view",
+                "from",
+                "up",
+                "there",
+                "great"
+              ],
+              "full_sentence": "It's nothing huge, but the view from up there is great."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 1 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the complete natural spoken sentence from the keyword cues.",
+          "items": [
+            {
+              "id": "c22_p1_rc_01",
+              "sentence_id": "c22_s01",
+              "cues": [
+                "absolute favorite spot",
+                "unwind at home",
+                "cozy little balcony",
+                "upper level"
+              ],
+              "answer": "My absolute favorite spot to unwind at home is this cozy little balcony on the upper level of our house."
+            },
+            {
+              "id": "c22_p1_rc_02",
+              "sentence_id": "c22_s02",
+              "cues": [
+                "mezzanine landing",
+                "top of the stairs",
+                "opens out onto",
+                "overlooking our rooftop"
+              ],
+              "answer": "It's not a full second floor, more like a small mezzanine landing at the top of the stairs that opens out onto a balcony overlooking our rooftop and the rest of the neighborhood."
+            },
+            {
+              "id": "c22_p1_rc_03",
+              "sentence_id": "c22_s03",
+              "cues": [
+                "nothing huge",
+                "view from up there"
+              ],
+              "answer": "It's nothing huge, but the view from up there is great."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "part_id": "part_2",
+      "title": "Stargazing and Night Sky Conditions",
+      "summary": "Introduce stargazing with your brother and contrast clear countryside skies with light-polluted city skies.",
+      "sentence_ids": [
+        "c22_s04",
+        "c22_s05",
+        "c22_s06"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 2 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "c22_p2_m1",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "light pollution",
+              "meaning": "excessive artificial glow at night that hides the stars"
+            },
+            {
+              "id": "c22_p2_m2",
+              "round": 1,
+              "type": "adjective",
+              "phrase": "unreal",
+              "meaning": "informal word meaning amazingly beautiful or hard to believe"
+            },
+            {
+              "id": "c22_p2_m3",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "wash out the sky",
+              "meaning": "make the night sky look pale and hide faint stars"
+            },
+            {
+              "id": "c22_p2_m4",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "pop right out",
+              "meaning": "appear clearly, brightly, and all at once"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 2 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, articles, linkers, and verb forms).",
+          "items": [
+            {
+              "id": "c22_p2_g1_01",
+              "sentence_id": "c22_s04",
+              "prompt": "___ I love doing most out there is stargazing ___ my brother.",
+              "cues": [],
+              "answers": [
+                "What",
+                "with"
+              ],
+              "full_sentence": "What I love doing most out there is stargazing with my brother."
+            },
+            {
+              "id": "c22_p2_g1_02",
+              "sentence_id": "c22_s05",
+              "prompt": "___ our house is out ___ the countryside, there's barely any light pollution, ___ on clear nights, the sky is unreal.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "in",
+                "so"
+              ],
+              "full_sentence": "Since our house is out in the countryside, there's barely any light pollution, so on clear nights, the sky is unreal."
+            },
+            {
+              "id": "c22_p2_g1_03",
+              "sentence_id": "c22_s06",
+              "prompt": "___ you live in a big city, all the streetlights wash ___ the sky and you can barely see a thing, ___ back home, thousands ___ stars just pop right ___.",
+              "cues": [],
+              "answers": [
+                "When",
+                "out",
+                "but",
+                "of",
+                "out"
+              ],
+              "full_sentence": "When you live in a big city, all the streetlights wash out the sky and you can barely see a thing, but back home, thousands of stars just pop right out."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 2 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed meaning or grammar cues to recall the exact collocations and structures.",
+          "items": [
+            {
+              "id": "c22_p2_g2_01",
+              "sentence_id": "c22_s04",
+              "prompt": "___ I love ___ most ___ there is ___ with my ___.",
+              "cues": [
+                "cleft starter pron.",
+                "performing -ing",
+                "outside adv.",
+                "watching night sky -ing",
+                "male sibling noun"
+              ],
+              "answers": [
+                "What",
+                "doing",
+                "out",
+                "stargazing",
+                "brother"
+              ],
+              "full_sentence": "What I love doing most out there is stargazing with my brother."
+            },
+            {
+              "id": "c22_p2_g2_02",
+              "sentence_id": "c22_s05",
+              "prompt": "Since our house is out in the ___, there's ___ any light ___, so on ___ nights, the sky is ___.",
+              "cues": [
+                "rural area noun",
+                "hardly/scarcely adv.",
+                "bright glow problem noun",
+                "cloudless adj.",
+                "amazingly vivid adj."
+              ],
+              "answers": [
+                "countryside",
+                "barely",
+                "pollution",
+                "clear",
+                "unreal"
+              ],
+              "full_sentence": "Since our house is out in the countryside, there's barely any light pollution, so on clear nights, the sky is unreal."
+            },
+            {
+              "id": "c22_p2_g2_03",
+              "sentence_id": "c22_s06",
+              "prompt": "When you live in a big city, all the ___ ___ out the sky and you can ___ see a ___, but back home, ___ of stars just ___ right out.",
+              "cues": [
+                "road lamps noun",
+                "fade/drown verb",
+                "hardly adv.",
+                "object/detail noun",
+                "huge number noun",
+                "appear vividly verb"
+              ],
+              "answers": [
+                "streetlights",
+                "wash",
+                "barely",
+                "thing",
+                "thousands",
+                "pop"
+              ],
+              "full_sentence": "When you live in a big city, all the streetlights wash out the sky and you can barely see a thing, but back home, thousands of stars just pop right out."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 2 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete the full sentence without cues, reconstructing both key vocabulary and grammatical structure from memory.",
+          "items": [
+            {
+              "id": "c22_p2_g3_01",
+              "sentence_id": "c22_s04",
+              "prompt": "___ I ___ ___ ___ ___ ___ is ___ ___ my ___.",
+              "cues": [],
+              "answers": [
+                "What",
+                "love",
+                "doing",
+                "most",
+                "out",
+                "there",
+                "stargazing",
+                "with",
+                "brother"
+              ],
+              "full_sentence": "What I love doing most out there is stargazing with my brother."
+            },
+            {
+              "id": "c22_p2_g3_02",
+              "sentence_id": "c22_s05",
+              "prompt": "___ our ___ is out ___ the ___, there's ___ any ___ ___, ___ on ___ ___, the ___ is ___.",
+              "cues": [],
+              "answers": [
+                "Since",
+                "house",
+                "in",
+                "countryside",
+                "barely",
+                "light",
+                "pollution",
+                "so",
+                "clear",
+                "nights",
+                "sky",
+                "unreal"
+              ],
+              "full_sentence": "Since our house is out in the countryside, there's barely any light pollution, so on clear nights, the sky is unreal."
+            },
+            {
+              "id": "c22_p2_g3_03",
+              "sentence_id": "c22_s06",
+              "prompt": "___ you ___ in a big ___, all the ___ ___ ___ the ___ and you can ___ see a ___, ___ ___ ___, ___ ___ ___ just ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "When",
+                "live",
+                "city",
+                "streetlights",
+                "wash",
+                "out",
+                "sky",
+                "barely",
+                "thing",
+                "but",
+                "back",
+                "home",
+                "thousands",
+                "of",
+                "stars",
+                "pop",
+                "right",
+                "out"
+              ],
+              "full_sentence": "When you live in a big city, all the streetlights wash out the sky and you can barely see a thing, but back home, thousands of stars just pop right out."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 2 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the complete natural spoken sentence from the keyword cues.",
+          "items": [
+            {
+              "id": "c22_p2_rc_01",
+              "sentence_id": "c22_s04",
+              "cues": [
+                "What I love doing most",
+                "stargazing with my brother"
+              ],
+              "answer": "What I love doing most out there is stargazing with my brother."
+            },
+            {
+              "id": "c22_p2_rc_02",
+              "sentence_id": "c22_s05",
+              "cues": [
+                "out in the countryside",
+                "barely any light pollution",
+                "clear nights",
+                "sky is unreal"
+              ],
+              "answer": "Since our house is out in the countryside, there's barely any light pollution, so on clear nights, the sky is unreal."
+            },
+            {
+              "id": "c22_p2_rc_03",
+              "sentence_id": "c22_s06",
+              "cues": [
+                "streetlights wash out the sky",
+                "barely see a thing",
+                "thousands of stars pop right out"
+              ],
+              "answer": "When you live in a big city, all the streetlights wash out the sky and you can barely see a thing, but back home, thousands of stars just pop right out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "part_id": "part_3",
+      "title": "Spotting Stars, Constellations, and Galaxies",
+      "summary": "Describe your shared hobby of astronomy, sitting on the edge, and naming specific stars, constellations, and galaxies.",
+      "sentence_ids": [
+        "c22_s07",
+        "c22_s08",
+        "c22_s09"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 3 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "c22_p3_m1",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "super into astronomy",
+              "meaning": "extremely enthusiastic about studying stars and space"
+            },
+            {
+              "id": "c22_p3_m2",
+              "round": 1,
+              "type": "verb_phrase",
+              "phrase": "dangling our legs over the edge",
+              "meaning": "letting feet hang loosely downward off a high ledge"
+            },
+            {
+              "id": "c22_p3_m3",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "make out",
+              "meaning": "manage to see or recognize something faint with effort"
+            },
+            {
+              "id": "c22_p3_m4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "with the naked eye",
+              "meaning": "directly with your eyes, without binoculars or a telescope"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 3 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, articles, linkers, and verb forms).",
+          "items": [
+            {
+              "id": "c22_p3_g1_01",
+              "sentence_id": "c22_s07",
+              "prompt": "My brother and I are both super ___ astronomy, ___ we love sitting out there, dangling our legs ___ the edge, and trying ___ spot different stars and constellations.",
+              "cues": [],
+              "answers": [
+                "into",
+                "so",
+                "over",
+                "to"
+              ],
+              "full_sentence": "My brother and I are both super into astronomy, so we love sitting out there, dangling our legs over the edge, and trying to spot different stars and constellations."
+            },
+            {
+              "id": "c22_p3_g1_02",
+              "sentence_id": "c22_s08",
+              "prompt": "We'll point ___ Orion, especially bright stars ___ Betelgeuse and Rigel, along ___ Sirius, the Big Dipper, and the Pleiades.",
+              "cues": [],
+              "answers": [
+                "out",
+                "like",
+                "with"
+              ],
+              "full_sentence": "We'll point out Orion, especially bright stars like Betelgeuse and Rigel, along with Sirius, the Big Dipper, and the Pleiades."
+            },
+            {
+              "id": "c22_p3_g1_03",
+              "sentence_id": "c22_s09",
+              "prompt": "___ the conditions are just right, you can even make ___ the cloudy band ___ the Milky Way or the Andromeda Galaxy ___ the naked eye.",
+              "cues": [],
+              "answers": [
+                "If",
+                "out",
+                "of",
+                "with"
+              ],
+              "full_sentence": "If the conditions are just right, you can even make out the cloudy band of the Milky Way or the Andromeda Galaxy with the naked eye."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 3 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed meaning or grammar cues to recall the exact collocations and structures.",
+          "items": [
+            {
+              "id": "c22_p3_g2_01",
+              "sentence_id": "c22_s07",
+              "prompt": "My brother and I are both super into ___, so we love sitting out there, ___ our legs over the ___, and trying to ___ different stars and ___.",
+              "cues": [
+                "study of space noun",
+                "hanging loosely -ing",
+                "rim/border noun",
+                "notice/locate verb",
+                "star patterns noun"
+              ],
+              "answers": [
+                "astronomy",
+                "dangling",
+                "edge",
+                "spot",
+                "constellations"
+              ],
+              "full_sentence": "My brother and I are both super into astronomy, so we love sitting out there, dangling our legs over the edge, and trying to spot different stars and constellations."
+            },
+            {
+              "id": "c22_p3_g2_02",
+              "sentence_id": "c22_s08",
+              "prompt": "We'll ___ out Orion, ___ bright ___ ___ Betelgeuse and Rigel, ___ with Sirius, the Big Dipper, and the Pleiades.",
+              "cues": [
+                "show by finger verb",
+                "in particular adv.",
+                "shining points plural noun",
+                "for example prep",
+                "together adv."
+              ],
+              "answers": [
+                "point",
+                "especially",
+                "stars",
+                "like",
+                "along"
+              ],
+              "full_sentence": "We'll point out Orion, especially bright stars like Betelgeuse and Rigel, along with Sirius, the Big Dipper, and the Pleiades."
+            },
+            {
+              "id": "c22_p3_g2_03",
+              "sentence_id": "c22_s09",
+              "prompt": "If the ___ are just ___, you can even ___ out the ___ ___ of the Milky Way or the Andromeda Galaxy with the ___ ___.",
+              "cues": [
+                "weather/sky state plural noun",
+                "ideal/exact adj.",
+                "manage to see verb",
+                "hazy/misty adj.",
+                "stripe/strip noun",
+                "unaided adj.",
+                "vision organ noun"
+              ],
+              "answers": [
+                "conditions",
+                "right",
+                "make",
+                "cloudy",
+                "band",
+                "naked",
+                "eye"
+              ],
+              "full_sentence": "If the conditions are just right, you can even make out the cloudy band of the Milky Way or the Andromeda Galaxy with the naked eye."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 3 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete the full sentence without cues, reconstructing both key vocabulary and grammatical structure from memory.",
+          "items": [
+            {
+              "id": "c22_p3_g3_01",
+              "sentence_id": "c22_s07",
+              "prompt": "My ___ and I are both ___ ___ ___, ___ we love ___ out ___, ___ our ___ ___ the ___, and ___ to ___ ___ stars and ___.",
+              "cues": [],
+              "answers": [
+                "brother",
+                "super",
+                "into",
+                "astronomy",
+                "so",
+                "sitting",
+                "there",
+                "dangling",
+                "legs",
+                "over",
+                "edge",
+                "trying",
+                "spot",
+                "different",
+                "constellations"
+              ],
+              "full_sentence": "My brother and I are both super into astronomy, so we love sitting out there, dangling our legs over the edge, and trying to spot different stars and constellations."
+            },
+            {
+              "id": "c22_p3_g3_02",
+              "sentence_id": "c22_s08",
+              "prompt": "We'll ___ ___ Orion, ___ ___ ___ ___ Betelgeuse and Rigel, ___ ___ Sirius, the ___ ___, and the Pleiades.",
+              "cues": [],
+              "answers": [
+                "point",
+                "out",
+                "especially",
+                "bright",
+                "stars",
+                "like",
+                "along",
+                "with",
+                "Big",
+                "Dipper"
+              ],
+              "full_sentence": "We'll point out Orion, especially bright stars like Betelgeuse and Rigel, along with Sirius, the Big Dipper, and the Pleiades."
+            },
+            {
+              "id": "c22_p3_g3_03",
+              "sentence_id": "c22_s09",
+              "prompt": "___ the ___ are just ___, you can even ___ ___ the ___ ___ ___ the ___ ___ or the Andromeda Galaxy ___ the ___ ___.",
+              "cues": [],
+              "answers": [
+                "If",
+                "conditions",
+                "right",
+                "make",
+                "out",
+                "cloudy",
+                "band",
+                "of",
+                "Milky",
+                "Way",
+                "with",
+                "naked",
+                "eye"
+              ],
+              "full_sentence": "If the conditions are just right, you can even make out the cloudy band of the Milky Way or the Andromeda Galaxy with the naked eye."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 3 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the complete natural spoken sentence from the keyword cues.",
+          "items": [
+            {
+              "id": "c22_p3_rc_01",
+              "sentence_id": "c22_s07",
+              "cues": [
+                "super into astronomy",
+                "dangling our legs over the edge",
+                "spot different stars and constellations"
+              ],
+              "answer": "My brother and I are both super into astronomy, so we love sitting out there, dangling our legs over the edge, and trying to spot different stars and constellations."
+            },
+            {
+              "id": "c22_p3_rc_02",
+              "sentence_id": "c22_s08",
+              "cues": [
+                "point out Orion",
+                "bright stars",
+                "Betelgeuse and Rigel",
+                "Sirius",
+                "Big Dipper",
+                "Pleiades"
+              ],
+              "answer": "We'll point out Orion, especially bright stars like Betelgeuse and Rigel, along with Sirius, the Big Dipper, and the Pleiades."
+            },
+            {
+              "id": "c22_p3_rc_03",
+              "sentence_id": "c22_s09",
+              "cues": [
+                "conditions are just right",
+                "make out",
+                "cloudy band of the Milky Way",
+                "naked eye"
+              ],
+              "answer": "If the conditions are just right, you can even make out the cloudy band of the Milky Way or the Andromeda Galaxy with the naked eye."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "part_id": "part_4",
+      "title": "Shared Calm and Personal Meaning",
+      "summary": "Capture the mix of excited chatting and comfortable silence that makes the balcony feel pressure-free and deeply peaceful.",
+      "sentence_ids": [
+        "c22_s10",
+        "c22_s11",
+        "c22_s12",
+        "c22_s13",
+        "c22_s14"
+      ],
+      "exercises": [
+        {
+          "order": 1,
+          "title": "Part 4 Phrase Matching",
+          "template": "matching",
+          "instructions": "Match each useful phrase or collocation from this section with its clearest meaning.",
+          "items": [
+            {
+              "id": "c22_p4_m1",
+              "round": 1,
+              "type": "phrasal_verb",
+              "phrase": "geeking out over",
+              "meaning": "talking excitedly and enthusiastically about a niche hobby"
+            },
+            {
+              "id": "c22_p4_m2",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "comfortable silence",
+              "meaning": "a relaxed, natural quietness between people who feel at ease"
+            },
+            {
+              "id": "c22_p4_m3",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "take it all in",
+              "meaning": "fully absorb and enjoy the entire moment or view"
+            },
+            {
+              "id": "c22_p4_m4",
+              "round": 1,
+              "type": "collocation",
+              "phrase": "zero pressure",
+              "meaning": "no stress, expectations, or urgent demands at all"
+            },
+            {
+              "id": "c22_p4_m5",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "clear my head",
+              "meaning": "let go of racing thoughts and feel mentally refreshed"
+            },
+            {
+              "id": "c22_p4_m6",
+              "round": 1,
+              "type": "idiom",
+              "phrase": "appreciate the little things in life",
+              "meaning": "value small, simple everyday moments and pleasures"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Part 4 Grammar Gap-Fill (Pass 1)",
+          "template": "gap_fill",
+          "pass_type": "grammar",
+          "difficulty": "medium",
+          "instructions": "Complete each sentence by filling in the missing grammar words (prepositions, articles, linkers, and verb forms).",
+          "items": [
+            {
+              "id": "c22_p4_g1_01",
+              "sentence_id": "c22_s10",
+              "prompt": "Half the time, we're just geeking ___ ___ what we're looking ___, and the other half, we just sit ___ comfortable silence and take it all ___.",
+              "cues": [],
+              "answers": [
+                "out",
+                "over",
+                "at",
+                "in",
+                "in"
+              ],
+              "full_sentence": "Half the time, we're just geeking out over what we're looking at, and the other half, we just sit in comfortable silence and take it all in."
+            },
+            {
+              "id": "c22_p4_g1_02",
+              "sentence_id": "c22_s11",
+              "prompt": "That's honestly ___ makes that little balcony so special ___ me.",
+              "cues": [],
+              "answers": [
+                "what",
+                "to"
+              ],
+              "full_sentence": "That's honestly what makes that little balcony so special to me."
+            },
+            {
+              "id": "c22_p4_g1_03",
+              "sentence_id": "c22_s12",
+              "prompt": "There's zero pressure, no schedule ___ follow, and ___ distractions.",
+              "cues": [],
+              "answers": [
+                "to",
+                "no"
+              ],
+              "full_sentence": "There's zero pressure, no schedule to follow, and no distractions."
+            },
+            {
+              "id": "c22_p4_g1_04",
+              "sentence_id": "c22_s13",
+              "prompt": "It's just a quiet, simple place ___ I can hang ___ ___ my brother, clear my head, and appreciate the little things ___ life.",
+              "cues": [],
+              "answers": [
+                "where",
+                "out",
+                "with",
+                "in"
+              ],
+              "full_sentence": "It's just a quiet, simple place where I can hang out with my brother, clear my head, and appreciate the little things in life."
+            },
+            {
+              "id": "c22_p4_g1_05",
+              "sentence_id": "c22_s14",
+              "prompt": "___ me, it's easily the most peaceful spot ___ our entire house.",
+              "cues": [],
+              "answers": [
+                "For",
+                "in"
+              ],
+              "full_sentence": "For me, it's easily the most peaceful spot in our entire house."
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Part 4 Collocation & Grammar Gap-Fill (Pass 2)",
+          "template": "gap_fill",
+          "pass_type": "collocation_and_grammar",
+          "difficulty": "medium_high",
+          "instructions": "Complete each sentence using the bracketed meaning or grammar cues to recall the exact collocations and structures.",
+          "items": [
+            {
+              "id": "c22_p4_g2_01",
+              "sentence_id": "c22_s10",
+              "prompt": "___ the ___, we're just ___ out over what we're ___ at, and the other ___, we just sit in ___ ___ and ___ it all in.",
+              "cues": [
+                "fifty percent noun",
+                "period noun",
+                "enthusing -ing",
+                "viewing -ing",
+                "remainder noun",
+                "relaxed/at-ease adj.",
+                "quietness noun",
+                "absorb verb"
+              ],
+              "answers": [
+                "Half",
+                "time",
+                "geeking",
+                "looking",
+                "half",
+                "comfortable",
+                "silence",
+                "take"
+              ],
+              "full_sentence": "Half the time, we're just geeking out over what we're looking at, and the other half, we just sit in comfortable silence and take it all in."
+            },
+            {
+              "id": "c22_p4_g2_02",
+              "sentence_id": "c22_s11",
+              "prompt": "That's ___ what ___ that little ___ so ___ to me.",
+              "cues": [
+                "truly/frankly adv.",
+                "causes verb",
+                "outdoor ledge noun",
+                "meaningful adj."
+              ],
+              "answers": [
+                "honestly",
+                "makes",
+                "balcony",
+                "special"
+              ],
+              "full_sentence": "That's honestly what makes that little balcony so special to me."
+            },
+            {
+              "id": "c22_p4_g2_03",
+              "sentence_id": "c22_s12",
+              "prompt": "There's ___ ___, no ___ to ___, and no ___.",
+              "cues": [
+                "none at all num.",
+                "stress noun",
+                "timetable noun",
+                "obey/keep verb",
+                "interruptions plural noun"
+              ],
+              "answers": [
+                "zero",
+                "pressure",
+                "schedule",
+                "follow",
+                "distractions"
+              ],
+              "full_sentence": "There's zero pressure, no schedule to follow, and no distractions."
+            },
+            {
+              "id": "c22_p4_g2_04",
+              "sentence_id": "c22_s13",
+              "prompt": "It's just a ___, ___ place where I can ___ out with my brother, ___ my ___, and ___ the little things in ___.",
+              "cues": [
+                "calm adj.",
+                "uncomplicated adj.",
+                "spend casual time verb",
+                "empty/refresh verb",
+                "mind noun",
+                "value deeply verb",
+                "existence noun"
+              ],
+              "answers": [
+                "quiet",
+                "simple",
+                "hang",
+                "clear",
+                "head",
+                "appreciate",
+                "life"
+              ],
+              "full_sentence": "It's just a quiet, simple place where I can hang out with my brother, clear my head, and appreciate the little things in life."
+            },
+            {
+              "id": "c22_p4_g2_05",
+              "sentence_id": "c22_s14",
+              "prompt": "For me, it's ___ the most ___ ___ in our ___ ___.",
+              "cues": [
+                "without doubt adv.",
+                "calm/serene adj.",
+                "place noun",
+                "whole adj.",
+                "home building noun"
+              ],
+              "answers": [
+                "easily",
+                "peaceful",
+                "spot",
+                "entire",
+                "house"
+              ],
+              "full_sentence": "For me, it's easily the most peaceful spot in our entire house."
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Part 4 High-Difficulty Mixed Gap-Fill (Pass 3)",
+          "template": "gap_fill",
+          "pass_type": "mixed_high_difficulty",
+          "difficulty": "high",
+          "instructions": "Complete the full sentence without cues, reconstructing both key vocabulary and grammatical structure from memory.",
+          "items": [
+            {
+              "id": "c22_p4_g3_01",
+              "sentence_id": "c22_s10",
+              "prompt": "___ the ___, we're just ___ ___ ___ what we're ___ ___, and the ___ ___, we just ___ in ___ ___ and ___ it ___ ___.",
+              "cues": [],
+              "answers": [
+                "Half",
+                "time",
+                "geeking",
+                "out",
+                "over",
+                "looking",
+                "at",
+                "other",
+                "half",
+                "sit",
+                "comfortable",
+                "silence",
+                "take",
+                "all",
+                "in"
+              ],
+              "full_sentence": "Half the time, we're just geeking out over what we're looking at, and the other half, we just sit in comfortable silence and take it all in."
+            },
+            {
+              "id": "c22_p4_g3_02",
+              "sentence_id": "c22_s11",
+              "prompt": "That's ___ ___ ___ that ___ ___ so ___ ___ me.",
+              "cues": [],
+              "answers": [
+                "honestly",
+                "what",
+                "makes",
+                "little",
+                "balcony",
+                "special",
+                "to"
+              ],
+              "full_sentence": "That's honestly what makes that little balcony so special to me."
+            },
+            {
+              "id": "c22_p4_g3_03",
+              "sentence_id": "c22_s12",
+              "prompt": "There's ___ ___, ___ ___ ___ ___, and ___ ___.",
+              "cues": [],
+              "answers": [
+                "zero",
+                "pressure",
+                "no",
+                "schedule",
+                "to",
+                "follow",
+                "no",
+                "distractions"
+              ],
+              "full_sentence": "There's zero pressure, no schedule to follow, and no distractions."
+            },
+            {
+              "id": "c22_p4_g3_04",
+              "sentence_id": "c22_s13",
+              "prompt": "It's just a ___, ___ ___ ___ I can ___ ___ ___ my ___, ___ my ___, and ___ the ___ ___ ___ ___.",
+              "cues": [],
+              "answers": [
+                "quiet",
+                "simple",
+                "place",
+                "where",
+                "hang",
+                "out",
+                "with",
+                "brother",
+                "clear",
+                "head",
+                "appreciate",
+                "little",
+                "things",
+                "in",
+                "life"
+              ],
+              "full_sentence": "It's just a quiet, simple place where I can hang out with my brother, clear my head, and appreciate the little things in life."
+            },
+            {
+              "id": "c22_p4_g3_05",
+              "sentence_id": "c22_s14",
+              "prompt": "___ me, it's ___ the ___ ___ ___ ___ our ___ ___.",
+              "cues": [],
+              "answers": [
+                "For",
+                "easily",
+                "most",
+                "peaceful",
+                "spot",
+                "in",
+                "entire",
+                "house"
+              ],
+              "full_sentence": "For me, it's easily the most peaceful spot in our entire house."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Part 4 Sentence Reconstruction",
+          "template": "reconstruction",
+          "instructions": "Reconstruct the complete natural spoken sentence from the keyword cues.",
+          "items": [
+            {
+              "id": "c22_p4_rc_01",
+              "sentence_id": "c22_s10",
+              "cues": [
+                "half the time",
+                "geeking out over",
+                "comfortable silence",
+                "take it all in"
+              ],
+              "answer": "Half the time, we're just geeking out over what we're looking at, and the other half, we just sit in comfortable silence and take it all in."
+            },
+            {
+              "id": "c22_p4_rc_02",
+              "sentence_id": "c22_s11",
+              "cues": [
+                "honestly what makes",
+                "little balcony so special"
+              ],
+              "answer": "That's honestly what makes that little balcony so special to me."
+            },
+            {
+              "id": "c22_p4_rc_03",
+              "sentence_id": "c22_s12",
+              "cues": [
+                "zero pressure",
+                "no schedule to follow",
+                "no distractions"
+              ],
+              "answer": "There's zero pressure, no schedule to follow, and no distractions."
+            },
+            {
+              "id": "c22_p4_rc_04",
+              "sentence_id": "c22_s13",
+              "cues": [
+                "quiet, simple place",
+                "hang out with my brother",
+                "clear my head",
+                "appreciate the little things in life"
+              ],
+              "answer": "It's just a quiet, simple place where I can hang out with my brother, clear my head, and appreciate the little things in life."
+            },
+            {
+              "id": "c22_p4_rc_05",
+              "sentence_id": "c22_s14",
+              "cues": [
+                "easily the most peaceful spot",
+                "entire house"
+              ],
+              "answer": "For me, it's easily the most peaceful spot in our entire house."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consolidation_exercises": [
+    {
+      "order": 1,
+      "title": "Targeted Error Correction",
+      "template": "error_correction",
+      "instructions": "Identify and correct the grammatical error in each sentence so that it reads accurately and naturally.",
+      "items": [
+        {
+          "id": "c22_ec_01",
+          "part_ref": "part_1",
+          "flawed": "My absolute favorite spot for unwind at home is this cozy little balcony.",
+          "corrected": "My absolute favorite spot to unwind at home is this cozy little balcony.",
+          "focus": "Infinitive 'to unwind' after 'spot'"
+        },
+        {
+          "id": "c22_ec_02",
+          "part_ref": "part_1",
+          "flawed": "It's a small mezzanine landing that open out onto a balcony overlooking our rooftop.",
+          "corrected": "It's a small mezzanine landing that opens out onto a balcony overlooking our rooftop.",
+          "focus": "Singular verb agreement ('landing that opens')"
+        },
+        {
+          "id": "c22_ec_03",
+          "part_ref": "part_1",
+          "flawed": "It's nothing huge, but the view from up there are great.",
+          "corrected": "It's nothing huge, but the view from up there is great.",
+          "focus": "Singular subject-verb agreement ('view ... is')"
+        },
+        {
+          "id": "c22_ec_04",
+          "part_ref": "part_2",
+          "flawed": "Since our house is in the countryside, there are barely any light pollution.",
+          "corrected": "Since our house is out in the countryside, there's barely any light pollution.",
+          "focus": "Uncountable noun agreement ('there is ... light pollution')"
+        },
+        {
+          "id": "c22_ec_05",
+          "part_ref": "part_2",
+          "flawed": "All the streetlights wash out the sky and you can barely to see a thing.",
+          "corrected": "All the streetlights wash out the sky and you can barely see a thing.",
+          "focus": "Bare infinitive after modal 'can'"
+        },
+        {
+          "id": "c22_ec_06",
+          "part_ref": "part_2",
+          "flawed": "Back home, thousands of star just pop right out on clear nights.",
+          "corrected": "Back home, thousands of stars just pop right out on clear nights.",
+          "focus": "Plural noun after 'thousands of'"
+        },
+        {
+          "id": "c22_ec_07",
+          "part_ref": "part_3",
+          "flawed": "My brother and I are both super into astronomy, so we love sit out there.",
+          "corrected": "My brother and I are both super into astronomy, so we love sitting out there.",
+          "focus": "Gerund pattern ('love sitting')"
+        },
+        {
+          "id": "c22_ec_08",
+          "part_ref": "part_3",
+          "flawed": "We love sitting out there, dangle our legs over the edge, and trying to spot different stars.",
+          "corrected": "We love sitting out there, dangling our legs over the edge, and trying to spot different stars.",
+          "focus": "Parallel participle structure ('dangling ... and trying')"
+        },
+        {
+          "id": "c22_ec_09",
+          "part_ref": "part_3",
+          "flawed": "You can even make out the Milky Way by the naked eye.",
+          "corrected": "You can even make out the Milky Way with the naked eye.",
+          "focus": "Preposition collocation ('with the naked eye')"
+        },
+        {
+          "id": "c22_ec_10",
+          "part_ref": "part_4",
+          "flawed": "Half the time, we're just geek out over what we're looking at.",
+          "corrected": "Half the time, we're just geeking out over what we're looking at.",
+          "focus": "Present continuous participle ('we're ... geeking out')"
+        },
+        {
+          "id": "c22_ec_11",
+          "part_ref": "part_4",
+          "flawed": "That's honestly what make that little balcony so special to me.",
+          "corrected": "That's honestly what makes that little balcony so special to me.",
+          "focus": "Singular verb 'makes' after 'what'"
+        },
+        {
+          "id": "c22_ec_12",
+          "part_ref": "part_4",
+          "flawed": "There's zero pressure, no schedule for follow, and no distractions.",
+          "corrected": "There's zero pressure, no schedule to follow, and no distractions.",
+          "focus": "Infinitive 'to follow' after 'schedule'"
+        },
+        {
+          "id": "c22_ec_13",
+          "part_ref": "part_4",
+          "flawed": "For me, it's easily the most peaceful spot in our entire houses.",
+          "corrected": "For me, it's easily the most peaceful spot in our entire house.",
+          "focus": "Singular noun 'house' after 'our entire'"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Transferable Skills: Cross-Topic IELTS Practice",
+      "template": "context_transfer",
+      "instructions": "Reuse each sentence frame across three different verified IELTS Speaking questions to build flexible fluency.",
+      "items": [
+        {
+          "id": "c22_ct_01",
+          "part_ref": "part_1",
+          "target_frame": "My absolute favorite spot to unwind at home is [space]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C051",
+              "ielts_question": "Describe your favorite place in your house where you can relax",
+              "context": "Upper balcony",
+              "prompt": "Open your Part 2 answer directly.",
+              "sample_response": "My absolute favorite spot to unwind at home is this cozy little balcony on the upper level of our house."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0027",
+              "ielts_question": "Please describe the room you live in.",
+              "context": "Bedroom corner",
+              "prompt": "Highlight the best part of your room.",
+              "sample_response": "My room is simple, and my absolute favorite spot to unwind is the sunny corner desk by the window."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C054",
+              "ielts_question": "Describe a room in someone else's house you enjoyed spending time in",
+              "context": "Friend's sunroom",
+              "prompt": "Introduce the relaxing room you visited.",
+              "sample_response": "At my cousin's house, the absolute best spot to unwind is their bright glass sunroom facing the garden."
+            }
+          ]
+        },
+        {
+          "id": "c22_ct_02",
+          "part_ref": "part_1",
+          "target_frame": "It's not a full [room], more like a [smaller space] overlooking [view]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0024",
+              "ielts_question": "Do you live in a house or an apartment?",
+              "context": "Mezzanine feature",
+              "prompt": "Describe a distinctive part of your home.",
+              "sample_response": "We live in a house with a small mezzanine landing, not a full second floor, overlooking our quiet street."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C049",
+              "ielts_question": "Describe an ideal house or apartment you would like to live in",
+              "context": "Loft idea",
+              "prompt": "Describe a dream upstairs space.",
+              "sample_response": "I'd love a home with a reading nook, not a full extra floor, overlooking a small courtyard."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C052",
+              "ielts_question": "Describe a home you liked visiting but would not want to live in",
+              "context": "Compact layout",
+              "prompt": "Describe an unusual layout you visited.",
+              "sample_response": "The loft wasn't a full second floor, more like a small wooden platform overlooking the living room."
+            }
+          ]
+        },
+        {
+          "id": "c22_ct_03",
+          "part_ref": "part_1",
+          "target_frame": "It's nothing huge, but the view from up there is great",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0027",
+              "ielts_question": "Please describe the room you live in.",
+              "context": "Small room bonus",
+              "prompt": "Balance modest size with a nice view.",
+              "sample_response": "It's nothing huge, but the morning view from my window is genuinely great."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 1",
+              "source_id": "Q0005",
+              "ielts_question": "Do you prefer living in an old building or a modern house?",
+              "context": "Modest home appeal",
+              "prompt": "Explain why size isn't everything.",
+              "sample_response": "Even an older house is often nothing huge, but a well-placed terrace or rooftop view makes it feel special."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C058",
+              "ielts_question": "Describe the home of someone you know well that you often visit",
+              "context": "Relative's balcony",
+              "prompt": "Describe the standout view at their home.",
+              "sample_response": "Their apartment is nothing huge, but the view from their top-floor balcony is great."
+            }
+          ]
+        },
+        {
+          "id": "c22_ct_04",
+          "part_ref": "part_2",
+          "target_frame": "Since [location], there's barely any [problem], so [positive result]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C051",
+              "ielts_question": "Describe your favorite place in your house where you can relax",
+              "context": "Dark rural sky",
+              "prompt": "Explain why the sky looks so clear.",
+              "sample_response": "Since our house is out in the countryside, there's barely any light pollution, so on clear nights, the sky is unreal."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C056",
+              "ielts_question": "Describe a place in your hometown you would like to take parents/friends",
+              "context": "Quiet hometown spot",
+              "prompt": "Explain why guests would enjoy it.",
+              "sample_response": "Since it's away from the main highway, there's barely any traffic noise, so you can actually hear the breeze."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0025",
+              "ielts_question": "How long have you lived there?",
+              "context": "Staying long-term",
+              "prompt": "Give a reason you've enjoyed staying there.",
+              "sample_response": "Since it's on a quiet side street, there's barely any commotion at night, so we've stayed happily for years."
+            }
+          ]
+        },
+        {
+          "id": "c22_ct_05",
+          "part_ref": "part_2",
+          "target_frame": "When you live in a big city, [issue], but back home, [contrast]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C051",
+              "ielts_question": "Describe your favorite place in your house where you can relax",
+              "context": "City streetlights",
+              "prompt": "Contrast urban and rural night skies.",
+              "sample_response": "When you live in a big city, streetlights wash out the sky, but back home, thousands of stars just pop right out."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C056",
+              "ielts_question": "Describe a place in your hometown you would like to take parents/friends",
+              "context": "Pace of life",
+              "prompt": "Contrast city rush with hometown calm.",
+              "sample_response": "When you live in a big city, everything feels rushed, but back home, the evenings slow right down."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0024",
+              "ielts_question": "Do you live in a house or an apartment?",
+              "context": "Space contrast",
+              "prompt": "Compare living environments.",
+              "sample_response": "When you live in a big city, space is super tight, but back home, you have an open balcony and fresh air."
+            }
+          ]
+        },
+        {
+          "id": "c22_ct_06",
+          "part_ref": "part_3",
+          "target_frame": "[Person] and I are both super into [hobby], so we love [shared activity]",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0026",
+              "ielts_question": "Who do you live with?",
+              "context": "Sibling bond",
+              "prompt": "Mention a shared interest with family.",
+              "sample_response": "I live with my family, and my brother and I are both super into astronomy, so we spend clear nights stargazing."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 3",
+              "source_id": "P3_0093",
+              "ielts_question": "Did you ever tell anybody that you are interested in this subject?",
+              "context": "Talking about interests",
+              "prompt": "Explain who you share your passion with.",
+              "sample_response": "Yes, my brother and I are both super into astronomy, so we're always pointing out new stars to each other."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 2",
+              "source_id": "C058",
+              "ielts_question": "Describe the home of someone you know well that you often visit",
+              "context": "Shared hangout",
+              "prompt": "Explain what you do together there.",
+              "sample_response": "My friend and I are both super into board games, so we love sitting around their kitchen table for hours."
+            }
+          ]
+        },
+        {
+          "id": "c22_ct_07",
+          "part_ref": "part_3",
+          "target_frame": "If the conditions are just right, you can even make out [subtle detail] with the naked eye",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C051",
+              "ielts_question": "Describe your favorite place in your house where you can relax",
+              "context": "Milky Way",
+              "prompt": "Describe the best-case stargazing night.",
+              "sample_response": "If the conditions are just right, you can even make out the cloudy band of the Milky Way with the naked eye."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C056",
+              "ielts_question": "Describe a place in your hometown you would like to take parents/friends",
+              "context": "Distant mountains",
+              "prompt": "Describe a rare clear view.",
+              "sample_response": "If the conditions are just right, you can even make out the distant mountain ridge with the naked eye."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0093",
+              "ielts_question": "Did you ever tell anybody that you are interested in this subject?",
+              "context": "Inspiring others",
+              "prompt": "Give an exciting detail you share.",
+              "sample_response": "I always tell friends that if the conditions are just right, you can even make out another galaxy with the naked eye."
+            }
+          ]
+        },
+        {
+          "id": "c22_ct_08",
+          "part_ref": "part_4",
+          "target_frame": "Half the time, we're just geeking out over [topic], and the other half, we sit in comfortable silence",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 1",
+              "source_id": "Q0026",
+              "ielts_question": "Who do you live with?",
+              "context": "Easy companionship",
+              "prompt": "Describe your dynamic with a sibling.",
+              "sample_response": "Half the time, we're just geeking out over constellations, and the other half, we sit in comfortable silence."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C054",
+              "ielts_question": "Describe a room in someone else's house you enjoyed spending time in",
+              "context": "Relaxed visit",
+              "prompt": "Describe the mood in that room.",
+              "sample_response": "Half the time we're chatting about movies, and the other half we just sit in comfortable silence and relax."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "ielts_question": "Might it ever be a good idea for retired people to go back to full-time education?",
+              "context": "Lifelong curiosity",
+              "prompt": "Describe the joy of learning together.",
+              "sample_response": "Older learners often enjoy geeking out over a subject they've always loved without worrying about grades."
+            }
+          ]
+        },
+        {
+          "id": "c22_ct_09",
+          "part_ref": "part_4",
+          "target_frame": "There's zero pressure, no schedule to follow, and no distractions",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C051",
+              "ielts_question": "Describe your favorite place in your house where you can relax",
+              "context": "Stress-free space",
+              "prompt": "Explain why the balcony feels so calm.",
+              "sample_response": "There's zero pressure, no schedule to follow, and no distractions up there."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C049",
+              "ielts_question": "Describe an ideal house or apartment you would like to live in",
+              "context": "Ideal home vibe",
+              "prompt": "Describe how your ideal home should feel.",
+              "sample_response": "My ideal home has a room where there's zero pressure, no schedule to follow, and no distractions."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "ielts_question": "Might it ever be a good idea for retired people to go back to full-time education?",
+              "context": "Relaxed studying",
+              "prompt": "Contrast retirement learning with youthful stress.",
+              "sample_response": "In retirement, learning can feel lighter because there's zero career pressure and no rigid schedule to follow."
+            }
+          ]
+        },
+        {
+          "id": "c22_ct_10",
+          "part_ref": "part_4",
+          "target_frame": "It's just a quiet, simple place where I can [relax], clear my head, and appreciate the little things in life",
+          "transfers": [
+            {
+              "label": "A",
+              "source_part": "Part 2",
+              "source_id": "C051",
+              "ielts_question": "Describe your favorite place in your house where you can relax",
+              "context": "Simple joy",
+              "prompt": "Summarize why it matters to you.",
+              "sample_response": "It's just a quiet, simple place where I can hang out with my brother, clear my head, and appreciate the little things in life."
+            },
+            {
+              "label": "B",
+              "source_part": "Part 2",
+              "source_id": "C058",
+              "ielts_question": "Describe the home of someone you know well that you often visit",
+              "context": "Warm home",
+              "prompt": "Sum up how their home makes you feel.",
+              "sample_response": "It's just a quiet, simple place where I can unwind, clear my head, and appreciate the little things in life."
+            },
+            {
+              "label": "C",
+              "source_part": "Part 1",
+              "source_id": "Q0005",
+              "ielts_question": "Do you prefer living in an old building or a modern house?",
+              "context": "Comfort over luxury",
+              "prompt": "Explain what really makes a house feel right.",
+              "sample_response": "At the end of the day, I just want a quiet, simple place where I can clear my head and appreciate the little things in life."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Full 2-Minute Speaking & Model Answer",
+      "template": "speaking_prompt",
+      "instructions": "Plan a 2-minute talk using the cue points and part outline, then compare your version with the model answer.",
+      "items": [
+        {
+          "id": "c22_sp_01",
+          "question": "Describe your favorite place in your house where you can relax",
+          "cue_points": [
+            "Where it is in your house",
+            "What it looks like",
+            "What you enjoy doing there",
+            "And explain why you feel relaxed in this place"
+          ],
+          "part_outline": [
+            {
+              "part_number": 1,
+              "title": "Location and Layout of the Balcony",
+              "goal": "Introduce the upper-level balcony, its mezzanine layout, and the view over the neighborhood.",
+              "keywords": [
+                "spot to unwind",
+                "mezzanine landing",
+                "opens out onto",
+                "nothing huge"
+              ]
+            },
+            {
+              "part_number": 2,
+              "title": "Stargazing and Night Sky Conditions",
+              "goal": "Contrast dark countryside skies with washed-out city skies.",
+              "keywords": [
+                "stargazing",
+                "light pollution",
+                "wash out the sky",
+                "pop right out"
+              ]
+            },
+            {
+              "part_number": 3,
+              "title": "Spotting Stars, Constellations, and Galaxies",
+              "goal": "Name specific stars, constellations, and faint galaxies visible with the naked eye.",
+              "keywords": [
+                "super into astronomy",
+                "dangling our legs",
+                "point out Orion",
+                "with the naked eye"
+              ]
+            },
+            {
+              "part_number": 4,
+              "title": "Shared Calm and Personal Meaning",
+              "goal": "Describe the balance of excitement and silence that makes the balcony feel pressure-free.",
+              "keywords": [
+                "geeking out over",
+                "comfortable silence",
+                "zero pressure",
+                "clear my head"
+              ]
+            }
+          ],
+          "reusable_for": [
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0024",
+              "text": "Do you live in a house or an apartment?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0025",
+              "text": "How long have you lived there?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0026",
+              "text": "Who do you live with?"
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0027",
+              "text": "Please describe the room you live in."
+            },
+            {
+              "source_part": "Part 1",
+              "source_id": "Q0005",
+              "text": "Do you prefer living in an old building or a modern house?"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C051",
+              "text": "Describe your favorite place in your house where you can relax"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C049",
+              "text": "Describe an ideal house or apartment you would like to live in"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C052",
+              "text": "Describe a home you liked visiting but would not want to live in"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C054",
+              "text": "Describe a room in someone else's house you enjoyed spending time in"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C056",
+              "text": "Describe a place in your hometown you would like to take parents/friends"
+            },
+            {
+              "source_part": "Part 2",
+              "source_id": "C058",
+              "text": "Describe the home of someone you know well that you often visit"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0093",
+              "text": "Did you ever tell anybody that you are interested in this subject?"
+            },
+            {
+              "source_part": "Part 3",
+              "source_id": "P3_0128",
+              "text": "Might it ever be a good idea for retired people to go back to full-time education?"
+            }
+          ],
+          "target_phrases": [
+            "spot to unwind",
+            "mezzanine landing",
+            "light pollution",
+            "wash out the sky",
+            "super into astronomy",
+            "with the naked eye",
+            "geeking out over",
+            "comfortable silence",
+            "zero pressure",
+            "clear my head"
+          ],
+          "model_answer": "My absolute favorite spot to unwind at home is this cozy little balcony on the upper level of our house. It's not a full second floor, more like a small mezzanine landing at the top of the stairs that opens out onto a balcony overlooking our rooftop and the rest of the neighborhood. It's nothing huge, but the view from up there is great.\n\nWhat I love doing most out there is stargazing with my brother. Since our house is out in the countryside, there's barely any light pollution, so on clear nights, the sky is unreal. When you live in a big city, all the streetlights wash out the sky and you can barely see a thing, but back home, thousands of stars just pop right out. My brother and I are both super into astronomy, so we love sitting out there, dangling our legs over the edge, and trying to spot different stars and constellations. We'll point out Orion, especially bright stars like Betelgeuse and Rigel, along with Sirius, the Big Dipper, and the Pleiades. If the conditions are just right, you can even make out the cloudy band of the Milky Way or the Andromeda Galaxy with the naked eye.\n\nHalf the time, we're just geeking out over what we're looking at, and the other half, we just sit in comfortable silence and take it all in. That's honestly what makes that little balcony so special to me. There's zero pressure, no schedule to follow, and no distractions. It's just a quiet, simple place where I can hang out with my brother, clear my head, and appreciate the little things in life. For me, it's easily the most peaceful spot in our entire house."
+        }
+      ]
+    }
+  ]
+}

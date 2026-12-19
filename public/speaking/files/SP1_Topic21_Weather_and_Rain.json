@@ -1,0 +1,2494 @@
+{
+  "topic_id": 21,
+  "topic": "Weather & Rain",
+  "part": "Speaking Part 1",
+  "stats": {
+    "matching_phrases": 60,
+    "matching_rounds": 5,
+    "core_sentences": 20,
+    "gap_fill_items_total": 60,
+    "pass1_total_blanks": 81,
+    "pass2_total_blanks": 166,
+    "pass3_total_blanks": 240,
+    "context_transfer_prompts": 39,
+    "error_correction_items": 16,
+    "reconstruction_items": 20,
+    "speaking_questions": 8
+  },
+  "exercises": [
+    {
+      "order": 1,
+      "title": "Phrase Matching",
+      "template": "matching",
+      "instructions": "Match each phrase or collocation to its meaning. Say the phrase aloud once matched.",
+      "items": [
+        {
+          "id": "m1",
+          "round": 1,
+          "type": "phrasal_verb",
+          "phrase": "sum up [the weather]",
+          "meaning": "summarize the main character of something briefly"
+        },
+        {
+          "id": "m2",
+          "round": 1,
+          "type": "structure",
+          "phrase": "be all about [humidity]",
+          "meaning": "be primarily defined or dominated by one main factor"
+        },
+        {
+          "id": "m3",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "high humidity",
+          "meaning": "a heavy amount of moisture in the air"
+        },
+        {
+          "id": "m4",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "noticeably colder",
+          "meaning": "clearly and distinctly lower in temperature"
+        },
+        {
+          "id": "m5",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "what the thermometer says",
+          "meaning": "the official temperature reading shown on a gauge"
+        },
+        {
+          "id": "m6",
+          "round": 1,
+          "type": "structure",
+          "phrase": "so [intense] it can [give you headaches]",
+          "meaning": "reaching such an extreme level that it causes a specific effect"
+        },
+        {
+          "id": "m7",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "give [someone] headaches",
+          "meaning": "cause physical head pain or intense discomfort"
+        },
+        {
+          "id": "m8",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "heat waves rising",
+          "meaning": "shimmering bands of hot air visible above heated surfaces"
+        },
+        {
+          "id": "m9",
+          "round": 1,
+          "type": "structure",
+          "phrase": "that's pretty much [Hanoi]",
+          "meaning": "a casual wrap-up meaning that accurately captures the whole picture"
+        },
+        {
+          "id": "m10",
+          "round": 1,
+          "type": "structure",
+          "phrase": "compared to the rest of [the country]",
+          "meaning": "when measured against all other parts of a place"
+        },
+        {
+          "id": "m11",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "back in my hometown",
+          "meaning": "referring to the city or town where you grew up"
+        },
+        {
+          "id": "m12",
+          "round": 1,
+          "type": "collocation",
+          "phrase": "terrain and climate",
+          "meaning": "the physical landscape and long-term weather pattern of a region"
+        },
+        {
+          "id": "m13",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "pour nonstop",
+          "meaning": "rain heavily and continuously without a break"
+        },
+        {
+          "id": "m14",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "turn gray and dreary",
+          "meaning": "become dull, overcast, and gloomy in appearance"
+        },
+        {
+          "id": "m15",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "flood constantly",
+          "meaning": "overflow with water repeatedly during storms"
+        },
+        {
+          "id": "m16",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "step into a puddle",
+          "meaning": "accidentally walk directly into a pool of rainwater"
+        },
+        {
+          "id": "m17",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "be splattered with [spots of mud]",
+          "meaning": "get sprayed or dotted with messy droplets of dirt"
+        },
+        {
+          "id": "m18",
+          "round": 2,
+          "type": "idiom",
+          "phrase": "can't stand [something]",
+          "meaning": "strongly dislike or be unable to tolerate something"
+        },
+        {
+          "id": "m19",
+          "round": 2,
+          "type": "structure",
+          "phrase": "way too easy to [catch a cold]",
+          "meaning": "far too likely for something unwanted to happen"
+        },
+        {
+          "id": "m20",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "catch a cold",
+          "meaning": "come down with a mild viral respiratory illness"
+        },
+        {
+          "id": "m21",
+          "round": 2,
+          "type": "structure",
+          "phrase": "much rather [stay indoors]",
+          "meaning": "strongly prefer doing one thing over another"
+        },
+        {
+          "id": "m22",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "dress up and layer",
+          "meaning": "wear stylish outfits by combining multiple pieces of clothing"
+        },
+        {
+          "id": "m23",
+          "round": 2,
+          "type": "collocation",
+          "phrase": "boiling hot",
+          "meaning": "uncomfortably and intensely hot"
+        },
+        {
+          "id": "m24",
+          "round": 2,
+          "type": "structure",
+          "phrase": "that said",
+          "meaning": "however; introducing a contrast or qualification"
+        },
+        {
+          "id": "m25",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "be into [extreme weather]",
+          "meaning": "enjoy or have a strong interest in something"
+        },
+        {
+          "id": "m26",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "extreme weather",
+          "meaning": "unusually severe, harsh, or intense weather conditions"
+        },
+        {
+          "id": "m27",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "crisp and cold",
+          "meaning": "brisk, fresh, and pleasantly chilly"
+        },
+        {
+          "id": "m28",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "the sun is still out",
+          "meaning": "sunshine remains visible in the sky"
+        },
+        {
+          "id": "m29",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "the perfect juxtaposition",
+          "meaning": "an ideal contrast of two different qualities side by side"
+        },
+        {
+          "id": "m30",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "dreaded damp season",
+          "meaning": "a humid period of the year that everyone fears and dislikes"
+        },
+        {
+          "id": "m31",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "feel wet and clammy",
+          "meaning": "feel unpleasantly damp, cool, and sticky"
+        },
+        {
+          "id": "m32",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "refuse to dry",
+          "meaning": "stay stubbornly damp even after hanging for a long time"
+        },
+        {
+          "id": "m33",
+          "round": 3,
+          "type": "phrasal_verb",
+          "phrase": "end up [smelling musty]",
+          "meaning": "eventually reach an unintended or unwanted state"
+        },
+        {
+          "id": "m34",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "smell musty",
+          "meaning": "have a stale, damp odor from lingering moisture"
+        },
+        {
+          "id": "m35",
+          "round": 3,
+          "type": "collocation",
+          "phrase": "stick to your skin",
+          "meaning": "cling uncomfortably to your body because of humidity"
+        },
+        {
+          "id": "m36",
+          "round": 3,
+          "type": "idiom",
+          "phrase": "be in the habit of [V-ing]",
+          "meaning": "do something regularly as an established routine"
+        },
+        {
+          "id": "m37",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "every single day",
+          "meaning": "daily without exception"
+        },
+        {
+          "id": "m38",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "prepare for what's coming",
+          "meaning": "get ready ahead of time for upcoming conditions"
+        },
+        {
+          "id": "m39",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "pick the right layers",
+          "meaning": "choose the appropriate combination of clothing for the weather"
+        },
+        {
+          "id": "m40",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "the last thing I want is to [verb]",
+          "meaning": "the outcome I want to avoid more than anything else"
+        },
+        {
+          "id": "m41",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "get caught in a downpour",
+          "meaning": "be trapped outside when sudden, heavy rain starts"
+        },
+        {
+          "id": "m42",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "be covered in mud",
+          "meaning": "be heavily coated or dirtied with wet soil"
+        },
+        {
+          "id": "m43",
+          "round": 4,
+          "type": "phrasal_verb",
+          "phrase": "check out [New York City]",
+          "meaning": "visit and explore a place out of curiosity"
+        },
+        {
+          "id": "m44",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "gritty and slushy",
+          "meaning": "dirty and messy with half-melted, muddy snow"
+        },
+        {
+          "id": "m45",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "classic Christmas atmosphere",
+          "meaning": "the traditional, cozy holiday look and feeling"
+        },
+        {
+          "id": "m46",
+          "round": 4,
+          "type": "idiom",
+          "phrase": "on my list",
+          "meaning": "included among the places or things I plan to experience"
+        },
+        {
+          "id": "m47",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "erratic weather patterns",
+          "meaning": "unpredictable, irregular shifts in seasonal weather"
+        },
+        {
+          "id": "m48",
+          "round": 4,
+          "type": "collocation",
+          "phrase": "come from a farming family",
+          "meaning": "grow up in a household whose work is agriculture"
+        },
+        {
+          "id": "m49",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "experience [something] firsthand",
+          "meaning": "go through something directly yourself rather than hearing about it"
+        },
+        {
+          "id": "m50",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "a massive flood",
+          "meaning": "an unusually large and destructive overflow of water"
+        },
+        {
+          "id": "m51",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "right in the middle of [summer]",
+          "meaning": "directly at the peak or center of a period"
+        },
+        {
+          "id": "m52",
+          "round": 5,
+          "type": "phrasal_verb",
+          "phrase": "wipe out [most of our crops]",
+          "meaning": "completely destroy or eliminate something"
+        },
+        {
+          "id": "m53",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "with no way to recover",
+          "meaning": "leaving no realistic chance to bounce back from a loss"
+        },
+        {
+          "id": "m54",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "a really tough year",
+          "meaning": "an especially difficult and stressful twelve-month period"
+        },
+        {
+          "id": "m55",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "a brutal heat wave",
+          "meaning": "a dangerously harsh, prolonged stretch of extreme heat"
+        },
+        {
+          "id": "m56",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "rush to [stores]",
+          "meaning": "hurry urgently to a place in large numbers"
+        },
+        {
+          "id": "m57",
+          "round": 5,
+          "type": "structure",
+          "phrase": "even though [clause]",
+          "meaning": "despite the fact that something is true"
+        },
+        {
+          "id": "m58",
+          "round": 5,
+          "type": "structure",
+          "phrase": "used to be [pretty rare]",
+          "meaning": "was previously a certain way in the past, though no longer"
+        },
+        {
+          "id": "m59",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "the clearest sign of [climate change]",
+          "meaning": "the most unmistakable proof or indicator of a trend"
+        },
+        {
+          "id": "m60",
+          "round": 5,
+          "type": "collocation",
+          "phrase": "directly affect people's livelihoods",
+          "meaning": "immediately harm the work and income people rely on to live"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Grammar Gap-Fill (Pass 1)",
+      "template": "gap_fill",
+      "pass_type": "grammar",
+      "difficulty": 1,
+      "instructions": "Read the complete sentence aloud, filling in the missing grammar words (prepositions, particles, articles, auxiliaries, and verb forms).",
+      "items": [
+        {
+          "id": "g1",
+          "sentence_id": "s1",
+          "prompt": "I live ___ Hanoi right now, and if you had ___ sum ___ the weather here, it's all ___ humidity.",
+          "cues": [],
+          "answers": [
+            "in",
+            "to",
+            "up",
+            "about"
+          ],
+          "full_sentence": "I live in Hanoi right now, and if you had to sum up the weather here, it's all about humidity.",
+          "note": "live in + city | had to + V | sum up | all about"
+        },
+        {
+          "id": "g2",
+          "sentence_id": "s2",
+          "prompt": "We get cold winters ___ high humidity, ___ it always feels noticeably colder ___ ___ the thermometer says.",
+          "cues": [],
+          "answers": [
+            "with",
+            "so",
+            "than",
+            "what"
+          ],
+          "full_sentence": "We get cold winters with high humidity, so it always feels noticeably colder than what the thermometer says.",
+          "note": "winters with | so + result | colder than what + clause"
+        },
+        {
+          "id": "g3",
+          "sentence_id": "s3",
+          "prompt": "Then ___ the summer, the humidity gets ___ intense it can literally give you headaches, and it's ___ hot you can practically see heat waves rising ___ front ___ you.",
+          "cues": [],
+          "answers": [
+            "in",
+            "so",
+            "so",
+            "in",
+            "of"
+          ],
+          "full_sentence": "Then in the summer, the humidity gets so intense it can literally give you headaches, and it's so hot you can practically see heat waves rising in front of you.",
+          "note": "in the summer | so + adj + (that) clause | in front of"
+        },
+        {
+          "id": "g4",
+          "sentence_id": "s4",
+          "prompt": "Back ___ my hometown ___ Huế, though, ___ I spent most of my life, it's one ___ the rainiest cities in Vietnam because ___ its terrain and climate.",
+          "cues": [],
+          "answers": [
+            "in",
+            "of",
+            "where",
+            "of",
+            "of"
+          ],
+          "full_sentence": "Back in my hometown of Huế, though, where I spent most of my life, it's one of the rainiest cities in Vietnam because of its terrain and climate.",
+          "note": "back in | hometown of | non-defining where | one of the + superlative | because of"
+        },
+        {
+          "id": "g5",
+          "sentence_id": "s5",
+          "prompt": "___ September ___ November, it ___ pour nonstop.",
+          "cues": [],
+          "answers": [
+            "From",
+            "to",
+            "can"
+          ],
+          "full_sentence": "From September to November, it can pour nonstop.",
+          "note": "From X to Y | modal can + base verb"
+        },
+        {
+          "id": "g6",
+          "sentence_id": "s6",
+          "prompt": "Everything ___ gray ___ dreary, ___ ___ streets flood constantly.",
+          "cues": [],
+          "answers": [
+            "turns",
+            "and",
+            "and",
+            "the"
+          ],
+          "full_sentence": "Everything turns gray and dreary, and the streets flood constantly.",
+          "note": "everything + singular verb turns | definite the streets"
+        },
+        {
+          "id": "g7",
+          "sentence_id": "s7",
+          "prompt": "You step ___ a puddle and suddenly your pants, your skirt, everything ___ splattered ___ spots ___ mud.",
+          "cues": [],
+          "answers": [
+            "into",
+            "is",
+            "with",
+            "of"
+          ],
+          "full_sentence": "You step into a puddle and suddenly your pants, your skirt, everything is splattered with spots of mud.",
+          "note": "step into | everything is (singular) | splattered with | spots of mud"
+        },
+        {
+          "id": "g8",
+          "sentence_id": "s8",
+          "prompt": "Plus, ___ the high humidity and dampness, it's way ___ easy ___ catch ___ cold.",
+          "cues": [],
+          "answers": [
+            "with",
+            "too",
+            "to",
+            "a"
+          ],
+          "full_sentence": "Plus, with the high humidity and dampness, it's way too easy to catch a cold.",
+          "note": "with + noun phrase | too + adj + to + V | catch a cold"
+        },
+        {
+          "id": "g9",
+          "sentence_id": "s9",
+          "prompt": "It's way easier ___ dress ___ and layer ___ it's chilly ___ when it's boiling hot.",
+          "cues": [],
+          "answers": [
+            "to",
+            "up",
+            "when",
+            "than"
+          ],
+          "full_sentence": "It's way easier to dress up and layer when it's chilly than when it's boiling hot.",
+          "note": "easier to + V | dress up | comparative than"
+        },
+        {
+          "id": "g10",
+          "sentence_id": "s10",
+          "prompt": "___ said, I'm not ___ extreme weather ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "into",
+            "either"
+          ],
+          "full_sentence": "That said, I'm not into extreme weather either.",
+          "note": "That said | not into + noun | negative either"
+        },
+        {
+          "id": "g11",
+          "sentence_id": "s11",
+          "prompt": "I like it mild, especially ___ the air ___ crisp and cold ___ the sun is still ___.",
+          "cues": [],
+          "answers": [
+            "when",
+            "is",
+            "but",
+            "out"
+          ],
+          "full_sentence": "I like it mild, especially when the air is crisp and cold but the sun is still out.",
+          "note": "when + clause | air is (uncountable) | the sun is out"
+        },
+        {
+          "id": "g12",
+          "sentence_id": "s12",
+          "prompt": "___ northern Vietnam, we get this dreaded damp season right ___ winter, *mùa nồm*, I don't even know how ___ translate it, ___ everything feels wet and clammy.",
+          "cues": [],
+          "answers": [
+            "In",
+            "after",
+            "to",
+            "where"
+          ],
+          "full_sentence": "In northern Vietnam, we get this dreaded damp season right after winter, *mùa nồm*, I don't even know how to translate it, where everything feels wet and clammy.",
+          "note": "In + region | right after | how to + V | relative where"
+        },
+        {
+          "id": "g13",
+          "sentence_id": "s13",
+          "prompt": "Your clothes refuse ___ dry and end ___ smelling musty, and the air literally sticks ___ ___ skin.",
+          "cues": [],
+          "answers": [
+            "to",
+            "up",
+            "to",
+            "your"
+          ],
+          "full_sentence": "Your clothes refuse to dry and end up smelling musty, and the air literally sticks to your skin.",
+          "note": "refuse to + V | end up + V-ing | stick to your skin"
+        },
+        {
+          "id": "g14",
+          "sentence_id": "s14",
+          "prompt": "Yeah, I check it every single day ___ I can prepare ___ what's coming, ___ that's bringing an umbrella ___ picking the right layers.",
+          "cues": [],
+          "answers": [
+            "so",
+            "for",
+            "whether",
+            "or"
+          ],
+          "full_sentence": "Yeah, I check it every single day so I can prepare for what's coming, whether that's bringing an umbrella or picking the right layers.",
+          "note": "so + purpose clause | prepare for | whether A or B"
+        },
+        {
+          "id": "g15",
+          "sentence_id": "s15",
+          "prompt": "I especially check it ___ deciding what kind ___ pants or shoes to wear, because the last thing I want is ___ get caught ___ a downpour or end up covered ___ mud.",
+          "cues": [],
+          "answers": [
+            "when",
+            "of",
+            "to",
+            "in",
+            "in"
+          ],
+          "full_sentence": "I especially check it when deciding what kind of pants or shoes to wear, because the last thing I want is to get caught in a downpour or end up covered in mud.",
+          "note": "when + V-ing | kind of | is to + V | caught in | covered in"
+        },
+        {
+          "id": "g16",
+          "sentence_id": "s16",
+          "prompt": "I know people say it's pretty gritty and slushy, ___ I really want ___ see real snow and experience ___ classic Christmas atmosphere you always see ___ TV.",
+          "cues": [],
+          "answers": [
+            "but",
+            "to",
+            "that",
+            "on"
+          ],
+          "full_sentence": "I know people say it's pretty gritty and slushy, but I really want to see real snow and experience that classic Christmas atmosphere you always see on TV.",
+          "note": "want to + V | demonstrative that | on TV"
+        },
+        {
+          "id": "g17",
+          "sentence_id": "s17",
+          "prompt": "So yeah, cities ___ that ___ definitely ___ my list.",
+          "cues": [],
+          "answers": [
+            "like",
+            "are",
+            "on"
+          ],
+          "full_sentence": "So yeah, cities like that are definitely on my list.",
+          "note": "cities like that + plural are | on my list"
+        },
+        {
+          "id": "g18",
+          "sentence_id": "s18",
+          "prompt": "Coming ___ ___ farming family, ___ experienced it firsthand.",
+          "cues": [],
+          "answers": [
+            "from",
+            "a",
+            "we've"
+          ],
+          "full_sentence": "Coming from a farming family, we've experienced it firsthand.",
+          "note": "come from a | present perfect we've + V3"
+        },
+        {
+          "id": "g19",
+          "sentence_id": "s19",
+          "prompt": "One year we had a massive flood right ___ the middle ___ summer that wiped ___ most of our crops ___ no way ___ recover, so it was a really tough year for us.",
+          "cues": [],
+          "answers": [
+            "in",
+            "of",
+            "out",
+            "with",
+            "to"
+          ],
+          "full_sentence": "One year we had a massive flood right in the middle of summer that wiped out most of our crops with no way to recover, so it was a really tough year for us.",
+          "note": "in the middle of | wipe out | with no way to + V"
+        },
+        {
+          "id": "g20",
+          "sentence_id": "s20",
+          "prompt": "Last year ___ Europe there was a brutal heat wave and people were rushing ___ stores to buy air conditioners, even ___ AC used ___ ___ pretty rare in European homes.",
+          "cues": [],
+          "answers": [
+            "in",
+            "to",
+            "though",
+            "to",
+            "be"
+          ],
+          "full_sentence": "Last year in Europe there was a brutal heat wave and people were rushing to stores to buy air conditioners, even though AC used to be pretty rare in European homes.",
+          "note": "in Europe | rush to | even though | used to + base verb be"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Collocation & Grammar Gap-Fill (Pass 2)",
+      "template": "gap_fill",
+      "pass_type": "collocation",
+      "difficulty": 2,
+      "instructions": "Read the same sentences aloud with more blanks: retrieve both the collocations and carried-over grammar words using the short cues.",
+      "items": [
+        {
+          "id": "c1",
+          "sentence_id": "s1",
+          "prompt": "I live ___ Hanoi right now, and if you had ___ ___ ___ the weather here, it's ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "infinitive",
+            "boil down",
+            "particle",
+            "completely/wholly",
+            "prep.",
+            "air moisture"
+          ],
+          "answers": [
+            "in",
+            "to",
+            "sum",
+            "up",
+            "all",
+            "about",
+            "humidity"
+          ],
+          "full_sentence": "I live in Hanoi right now, and if you had to sum up the weather here, it's all about humidity."
+        },
+        {
+          "id": "c2",
+          "sentence_id": "s2",
+          "prompt": "We get cold winters ___ ___ ___, ___ it always feels ___ ___ ___ ___ the ___ says.",
+          "cues": [
+            "prep.",
+            "elevated/heavy",
+            "air moisture",
+            "result conj.",
+            "clearly/distinctly",
+            "chillier",
+            "comparison conj.",
+            "pronoun",
+            "temperature gauge"
+          ],
+          "answers": [
+            "with",
+            "high",
+            "humidity",
+            "so",
+            "noticeably",
+            "colder",
+            "than",
+            "what",
+            "thermometer"
+          ],
+          "full_sentence": "We get cold winters with high humidity, so it always feels noticeably colder than what the thermometer says."
+        },
+        {
+          "id": "c3",
+          "sentence_id": "s3",
+          "prompt": "Then ___ the summer, the humidity gets ___ ___ it can literally give you ___, and it's ___ hot you can practically see ___ ___ ___ ___ front ___ you.",
+          "cues": [
+            "prep.",
+            "degree adverb",
+            "severe/extreme",
+            "pounding temples",
+            "degree adverb",
+            "warmth noun",
+            "shimmering ripples",
+            "lifting upward",
+            "prep.",
+            "prep."
+          ],
+          "answers": [
+            "in",
+            "so",
+            "intense",
+            "headaches",
+            "so",
+            "heat",
+            "waves",
+            "rising",
+            "in",
+            "of"
+          ],
+          "full_sentence": "Then in the summer, the humidity gets so intense it can literally give you headaches, and it's so hot you can practically see heat waves rising in front of you."
+        },
+        {
+          "id": "c4",
+          "sentence_id": "s4",
+          "prompt": "Back ___ my ___ ___ Huế, though, ___ I spent most of my life, it's one ___ the ___ cities in Vietnam because ___ its ___ and ___.",
+          "cues": [
+            "prep.",
+            "native city",
+            "prep.",
+            "relative adverb",
+            "prep.",
+            "wettest (superlative)",
+            "prep.",
+            "landscape/geography",
+            "long-term weather"
+          ],
+          "answers": [
+            "in",
+            "hometown",
+            "of",
+            "where",
+            "of",
+            "rainiest",
+            "of",
+            "terrain",
+            "climate"
+          ],
+          "full_sentence": "Back in my hometown of Huế, though, where I spent most of my life, it's one of the rainiest cities in Vietnam because of its terrain and climate."
+        },
+        {
+          "id": "c5",
+          "sentence_id": "s5",
+          "prompt": "___ September ___ November, it ___ ___ ___.",
+          "cues": [
+            "starting prep.",
+            "ending prep.",
+            "modal verb",
+            "rain heavily",
+            "without pausing"
+          ],
+          "answers": [
+            "From",
+            "to",
+            "can",
+            "pour",
+            "nonstop"
+          ],
+          "full_sentence": "From September to November, it can pour nonstop."
+        },
+        {
+          "id": "c6",
+          "sentence_id": "s6",
+          "prompt": "Everything ___ ___ ___ ___, ___ ___ streets ___ ___.",
+          "cues": [
+            "becomes (verb)",
+            "dull silver color",
+            "conj.",
+            "gloomy/bleak",
+            "conj.",
+            "article",
+            "overflow with water",
+            "again and again"
+          ],
+          "answers": [
+            "turns",
+            "gray",
+            "and",
+            "dreary",
+            "and",
+            "the",
+            "flood",
+            "constantly"
+          ],
+          "full_sentence": "Everything turns gray and dreary, and the streets flood constantly."
+        },
+        {
+          "id": "c7",
+          "sentence_id": "s7",
+          "prompt": "You ___ ___ a ___ and suddenly your pants, your skirt, everything ___ ___ ___ ___ ___ ___.",
+          "cues": [
+            "tread/walk",
+            "prep.",
+            "pool of rainwater",
+            "singular verb",
+            "sprayed/dotted",
+            "prep.",
+            "small marks",
+            "prep.",
+            "wet soil"
+          ],
+          "answers": [
+            "step",
+            "into",
+            "puddle",
+            "is",
+            "splattered",
+            "with",
+            "spots",
+            "of",
+            "mud"
+          ],
+          "full_sentence": "You step into a puddle and suddenly your pants, your skirt, everything is splattered with spots of mud."
+        },
+        {
+          "id": "c8",
+          "sentence_id": "s8",
+          "prompt": "Plus, ___ the high ___ and ___, it's way ___ easy ___ ___ ___ ___.",
+          "cues": [
+            "prep.",
+            "air moisture",
+            "wetness/clamminess",
+            "excess adverb",
+            "infinitive",
+            "pick up/contract",
+            "article",
+            "mild viral illness"
+          ],
+          "answers": [
+            "with",
+            "humidity",
+            "dampness",
+            "too",
+            "to",
+            "catch",
+            "a",
+            "cold"
+          ],
+          "full_sentence": "Plus, with the high humidity and dampness, it's way too easy to catch a cold."
+        },
+        {
+          "id": "c9",
+          "sentence_id": "s9",
+          "prompt": "It's way easier ___ ___ ___ and ___ ___ it's ___ ___ when it's ___ hot.",
+          "cues": [
+            "infinitive",
+            "wear nice outfits",
+            "particle",
+            "stack garments",
+            "time conj.",
+            "brisk/cool",
+            "comparison conj.",
+            "scorching/steaming"
+          ],
+          "answers": [
+            "to",
+            "dress",
+            "up",
+            "layer",
+            "when",
+            "chilly",
+            "than",
+            "boiling"
+          ],
+          "full_sentence": "It's way easier to dress up and layer when it's chilly than when it's boiling hot."
+        },
+        {
+          "id": "c10",
+          "sentence_id": "s10",
+          "prompt": "___ ___, I'm not ___ ___ ___ ___.",
+          "cues": [
+            "demonstrative",
+            "spoken (past part.)",
+            "prep. (fond of)",
+            "harsh/severe",
+            "climate conditions",
+            "negative adverb"
+          ],
+          "answers": [
+            "That",
+            "said",
+            "into",
+            "extreme",
+            "weather",
+            "either"
+          ],
+          "full_sentence": "That said, I'm not into extreme weather either."
+        },
+        {
+          "id": "c11",
+          "sentence_id": "s11",
+          "prompt": "I like it ___, especially ___ the air ___ ___ and cold ___ the sun is ___ ___.",
+          "cues": [
+            "gentle/moderate",
+            "time conj.",
+            "singular verb",
+            "brisk and fresh",
+            "contrast conj.",
+            "continuing adverb",
+            "shining/visible"
+          ],
+          "answers": [
+            "mild",
+            "when",
+            "is",
+            "crisp",
+            "but",
+            "still",
+            "out"
+          ],
+          "full_sentence": "I like it mild, especially when the air is crisp and cold but the sun is still out."
+        },
+        {
+          "id": "c12",
+          "sentence_id": "s12",
+          "prompt": "___ northern Vietnam, we get this ___ ___ season right ___ winter, *mùa nồm*, I don't even know how ___ ___ it, ___ everything feels wet and ___.",
+          "cues": [
+            "prep.",
+            "feared/hated",
+            "moist/humid",
+            "prep.",
+            "infinitive",
+            "render into English",
+            "relative adverb",
+            "cool and sticky"
+          ],
+          "answers": [
+            "In",
+            "dreaded",
+            "damp",
+            "after",
+            "to",
+            "translate",
+            "where",
+            "clammy"
+          ],
+          "full_sentence": "In northern Vietnam, we get this dreaded damp season right after winter, *mùa nồm*, I don't even know how to translate it, where everything feels wet and clammy."
+        },
+        {
+          "id": "c13",
+          "sentence_id": "s13",
+          "prompt": "Your clothes ___ ___ ___ and ___ ___ smelling ___, and the air literally ___ ___ ___ ___.",
+          "cues": [
+            "stubbornly decline",
+            "infinitive",
+            "lose moisture",
+            "result verb",
+            "particle",
+            "stale and moldy",
+            "clings",
+            "prep.",
+            "possessive",
+            "body surface"
+          ],
+          "answers": [
+            "refuse",
+            "to",
+            "dry",
+            "end",
+            "up",
+            "musty",
+            "sticks",
+            "to",
+            "your",
+            "skin"
+          ],
+          "full_sentence": "Your clothes refuse to dry and end up smelling musty, and the air literally sticks to your skin."
+        },
+        {
+          "id": "c14",
+          "sentence_id": "s14",
+          "prompt": "Yeah, I check it every ___ day ___ I can ___ ___ what's ___, ___ that's bringing an umbrella ___ ___ the right ___.",
+          "cues": [
+            "individual/unbroken",
+            "purpose conj.",
+            "get ready",
+            "prep.",
+            "approaching (V-ing)",
+            "choice conj.",
+            "alternative conj.",
+            "choosing (V-ing)",
+            "stacked garments"
+          ],
+          "answers": [
+            "single",
+            "so",
+            "prepare",
+            "for",
+            "coming",
+            "whether",
+            "or",
+            "picking",
+            "layers"
+          ],
+          "full_sentence": "Yeah, I check it every single day so I can prepare for what's coming, whether that's bringing an umbrella or picking the right layers."
+        },
+        {
+          "id": "c15",
+          "sentence_id": "s15",
+          "prompt": "I especially check it ___ deciding what kind ___ pants or shoes to wear, because the ___ thing I want is ___ get ___ ___ a ___ or end up ___ ___ mud.",
+          "cues": [
+            "time conj.",
+            "prep.",
+            "final/least desired",
+            "infinitive",
+            "trapped (past part.)",
+            "prep.",
+            "sudden heavy rain",
+            "coated (past part.)",
+            "prep."
+          ],
+          "answers": [
+            "when",
+            "of",
+            "last",
+            "to",
+            "caught",
+            "in",
+            "downpour",
+            "covered",
+            "in"
+          ],
+          "full_sentence": "I especially check it when deciding what kind of pants or shoes to wear, because the last thing I want is to get caught in a downpour or end up covered in mud."
+        },
+        {
+          "id": "c16",
+          "sentence_id": "s16",
+          "prompt": "I know people say it's pretty ___ and ___, ___ I really want ___ see real snow and ___ ___ ___ Christmas ___ you always see ___ TV.",
+          "cues": [
+            "rough and dirty",
+            "messy with wet snow",
+            "contrast conj.",
+            "infinitive",
+            "go through/feel",
+            "demonstrative",
+            "timeless/iconic",
+            "mood/vibe",
+            "prep."
+          ],
+          "answers": [
+            "gritty",
+            "slushy",
+            "but",
+            "to",
+            "experience",
+            "that",
+            "classic",
+            "atmosphere",
+            "on"
+          ],
+          "full_sentence": "I know people say it's pretty gritty and slushy, but I really want to see real snow and experience that classic Christmas atmosphere you always see on TV."
+        },
+        {
+          "id": "c17",
+          "sentence_id": "s17",
+          "prompt": "So yeah, cities ___ that ___ ___ ___ ___ ___.",
+          "cues": [
+            "similar to",
+            "plural verb",
+            "for sure",
+            "prep.",
+            "possessive",
+            "bucket-plan roster"
+          ],
+          "answers": [
+            "like",
+            "are",
+            "definitely",
+            "on",
+            "my",
+            "list"
+          ],
+          "full_sentence": "So yeah, cities like that are definitely on my list."
+        },
+        {
+          "id": "c18",
+          "sentence_id": "s18",
+          "prompt": "___ ___ ___ ___ family, ___ ___ it ___.",
+          "cues": [
+            "originating (V-ing)",
+            "prep.",
+            "article",
+            "agricultural",
+            "contraction (we + aux)",
+            "lived through",
+            "directly/personally"
+          ],
+          "answers": [
+            "Coming",
+            "from",
+            "a",
+            "farming",
+            "we've",
+            "experienced",
+            "firsthand"
+          ],
+          "full_sentence": "Coming from a farming family, we've experienced it firsthand."
+        },
+        {
+          "id": "c19",
+          "sentence_id": "s19",
+          "prompt": "One year we had a ___ ___ right ___ the middle ___ summer that ___ ___ most of our ___ ___ no way ___ ___, so it was a really ___ year for us.",
+          "cues": [
+            "enormous",
+            "water overflow",
+            "prep.",
+            "prep.",
+            "destroyed (past)",
+            "particle",
+            "harvest plants",
+            "prep.",
+            "infinitive",
+            "bounce back",
+            "hard/difficult"
+          ],
+          "answers": [
+            "massive",
+            "flood",
+            "in",
+            "of",
+            "wiped",
+            "out",
+            "crops",
+            "with",
+            "to",
+            "recover",
+            "tough"
+          ],
+          "full_sentence": "One year we had a massive flood right in the middle of summer that wiped out most of our crops with no way to recover, so it was a really tough year for us."
+        },
+        {
+          "id": "c20",
+          "sentence_id": "s20",
+          "prompt": "Last year ___ Europe there was a ___ ___ ___ and people were ___ ___ stores to buy air conditioners, even ___ AC ___ ___ ___ pretty ___ in European homes.",
+          "cues": [
+            "prep.",
+            "harsh/savage",
+            "warmth noun",
+            "prolonged spell",
+            "hurrying (V-ing)",
+            "prep.",
+            "concession conj.",
+            "past-habit verb",
+            "infinitive",
+            "base verb",
+            "uncommon/scarce"
+          ],
+          "answers": [
+            "in",
+            "brutal",
+            "heat",
+            "wave",
+            "rushing",
+            "to",
+            "though",
+            "used",
+            "to",
+            "be",
+            "rare"
+          ],
+          "full_sentence": "Last year in Europe there was a brutal heat wave and people were rushing to stores to buy air conditioners, even though AC used to be pretty rare in European homes."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "High-Difficulty Mixed Gap-Fill (Pass 3)",
+      "template": "gap_fill",
+      "pass_type": "mixed",
+      "difficulty": 3,
+      "instructions": "Read the same sentences aloud a third time at maximum blank density (grammar + vocabulary combined) with no cues.",
+      "items": [
+        {
+          "id": "x1",
+          "sentence_id": "s1",
+          "prompt": "I live ___ Hanoi ___ ___, and if you ___ ___ ___ ___ the weather here, ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "in",
+            "right",
+            "now",
+            "had",
+            "to",
+            "sum",
+            "up",
+            "it's",
+            "all",
+            "about",
+            "humidity"
+          ],
+          "full_sentence": "I live in Hanoi right now, and if you had to sum up the weather here, it's all about humidity."
+        },
+        {
+          "id": "x2",
+          "sentence_id": "s2",
+          "prompt": "We get cold winters ___ ___ ___, ___ it always ___ ___ ___ ___ ___ the ___ ___.",
+          "cues": [],
+          "answers": [
+            "with",
+            "high",
+            "humidity",
+            "so",
+            "feels",
+            "noticeably",
+            "colder",
+            "than",
+            "what",
+            "thermometer",
+            "says"
+          ],
+          "full_sentence": "We get cold winters with high humidity, so it always feels noticeably colder than what the thermometer says."
+        },
+        {
+          "id": "x3",
+          "sentence_id": "s3",
+          "prompt": "Then ___ the summer, the humidity gets ___ ___ it can ___ ___ you ___, and it's ___ ___ you can ___ see ___ ___ ___ ___ ___ ___ you.",
+          "cues": [],
+          "answers": [
+            "in",
+            "so",
+            "intense",
+            "literally",
+            "give",
+            "headaches",
+            "so",
+            "hot",
+            "practically",
+            "heat",
+            "waves",
+            "rising",
+            "in",
+            "front",
+            "of"
+          ],
+          "full_sentence": "Then in the summer, the humidity gets so intense it can literally give you headaches, and it's so hot you can practically see heat waves rising in front of you."
+        },
+        {
+          "id": "x4",
+          "sentence_id": "s4",
+          "prompt": "___ ___ my ___ ___ Huế, though, ___ I ___ most of my life, it's ___ ___ the ___ ___ in Vietnam ___ ___ its ___ and ___.",
+          "cues": [],
+          "answers": [
+            "Back",
+            "in",
+            "hometown",
+            "of",
+            "where",
+            "spent",
+            "one",
+            "of",
+            "rainiest",
+            "cities",
+            "because",
+            "of",
+            "terrain",
+            "climate"
+          ],
+          "full_sentence": "Back in my hometown of Huế, though, where I spent most of my life, it's one of the rainiest cities in Vietnam because of its terrain and climate."
+        },
+        {
+          "id": "x5",
+          "sentence_id": "s5",
+          "prompt": "___ ___ ___ ___, it ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "From",
+            "September",
+            "to",
+            "November",
+            "can",
+            "pour",
+            "nonstop"
+          ],
+          "full_sentence": "From September to November, it can pour nonstop."
+        },
+        {
+          "id": "x6",
+          "sentence_id": "s6",
+          "prompt": "___ ___ ___ ___ ___, ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Everything",
+            "turns",
+            "gray",
+            "and",
+            "dreary",
+            "and",
+            "the",
+            "streets",
+            "flood",
+            "constantly"
+          ],
+          "full_sentence": "Everything turns gray and dreary, and the streets flood constantly."
+        },
+        {
+          "id": "x7",
+          "sentence_id": "s7",
+          "prompt": "You ___ ___ a ___ and ___ your pants, your skirt, ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "step",
+            "into",
+            "puddle",
+            "suddenly",
+            "everything",
+            "is",
+            "splattered",
+            "with",
+            "spots",
+            "of",
+            "mud"
+          ],
+          "full_sentence": "You step into a puddle and suddenly your pants, your skirt, everything is splattered with spots of mud."
+        },
+        {
+          "id": "x8",
+          "sentence_id": "s8",
+          "prompt": "Plus, ___ the ___ ___ and ___, it's ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "with",
+            "high",
+            "humidity",
+            "dampness",
+            "way",
+            "too",
+            "easy",
+            "to",
+            "catch",
+            "a",
+            "cold"
+          ],
+          "full_sentence": "Plus, with the high humidity and dampness, it's way too easy to catch a cold."
+        },
+        {
+          "id": "x9",
+          "sentence_id": "s9",
+          "prompt": "It's ___ ___ ___ ___ ___ and ___ ___ it's ___ ___ ___ it's ___ ___.",
+          "cues": [],
+          "answers": [
+            "way",
+            "easier",
+            "to",
+            "dress",
+            "up",
+            "layer",
+            "when",
+            "chilly",
+            "than",
+            "when",
+            "boiling",
+            "hot"
+          ],
+          "full_sentence": "It's way easier to dress up and layer when it's chilly than when it's boiling hot."
+        },
+        {
+          "id": "x10",
+          "sentence_id": "s10",
+          "prompt": "___ ___, ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "That",
+            "said",
+            "I'm",
+            "not",
+            "into",
+            "extreme",
+            "weather",
+            "either"
+          ],
+          "full_sentence": "That said, I'm not into extreme weather either."
+        },
+        {
+          "id": "x11",
+          "sentence_id": "s11",
+          "prompt": "I like it ___, ___ ___ the ___ ___ ___ and ___ ___ the ___ is ___ ___.",
+          "cues": [],
+          "answers": [
+            "mild",
+            "especially",
+            "when",
+            "air",
+            "is",
+            "crisp",
+            "cold",
+            "but",
+            "sun",
+            "still",
+            "out"
+          ],
+          "full_sentence": "I like it mild, especially when the air is crisp and cold but the sun is still out."
+        },
+        {
+          "id": "x12",
+          "sentence_id": "s12",
+          "prompt": "___ northern Vietnam, we get this ___ ___ ___ ___ ___ winter, *mùa nồm*, I don't even know ___ ___ ___ it, ___ everything ___ ___ and ___.",
+          "cues": [],
+          "answers": [
+            "In",
+            "dreaded",
+            "damp",
+            "season",
+            "right",
+            "after",
+            "how",
+            "to",
+            "translate",
+            "where",
+            "feels",
+            "wet",
+            "clammy"
+          ],
+          "full_sentence": "In northern Vietnam, we get this dreaded damp season right after winter, *mùa nồm*, I don't even know how to translate it, where everything feels wet and clammy."
+        },
+        {
+          "id": "x13",
+          "sentence_id": "s13",
+          "prompt": "Your ___ ___ ___ ___ and ___ ___ ___ ___, and the air ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "clothes",
+            "refuse",
+            "to",
+            "dry",
+            "end",
+            "up",
+            "smelling",
+            "musty",
+            "literally",
+            "sticks",
+            "to",
+            "your",
+            "skin"
+          ],
+          "full_sentence": "Your clothes refuse to dry and end up smelling musty, and the air literally sticks to your skin."
+        },
+        {
+          "id": "x14",
+          "sentence_id": "s14",
+          "prompt": "Yeah, I check it ___ ___ ___ ___ I can ___ ___ ___ ___, ___ that's ___ an umbrella ___ ___ the ___ ___.",
+          "cues": [],
+          "answers": [
+            "every",
+            "single",
+            "day",
+            "so",
+            "prepare",
+            "for",
+            "what's",
+            "coming",
+            "whether",
+            "bringing",
+            "or",
+            "picking",
+            "right",
+            "layers"
+          ],
+          "full_sentence": "Yeah, I check it every single day so I can prepare for what's coming, whether that's bringing an umbrella or picking the right layers."
+        },
+        {
+          "id": "x15",
+          "sentence_id": "s15",
+          "prompt": "I especially check it ___ ___ what ___ ___ pants or shoes to wear, because the ___ ___ I want is ___ ___ ___ ___ a ___ or ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "when",
+            "deciding",
+            "kind",
+            "of",
+            "last",
+            "thing",
+            "to",
+            "get",
+            "caught",
+            "in",
+            "downpour",
+            "end",
+            "up",
+            "covered",
+            "in",
+            "mud"
+          ],
+          "full_sentence": "I especially check it when deciding what kind of pants or shoes to wear, because the last thing I want is to get caught in a downpour or end up covered in mud."
+        },
+        {
+          "id": "x16",
+          "sentence_id": "s16",
+          "prompt": "I know people say it's ___ ___ and ___, ___ I really ___ ___ see ___ ___ and ___ ___ ___ Christmas ___ you always see ___ ___.",
+          "cues": [],
+          "answers": [
+            "pretty",
+            "gritty",
+            "slushy",
+            "but",
+            "want",
+            "to",
+            "real",
+            "snow",
+            "experience",
+            "that",
+            "classic",
+            "atmosphere",
+            "on",
+            "TV"
+          ],
+          "full_sentence": "I know people say it's pretty gritty and slushy, but I really want to see real snow and experience that classic Christmas atmosphere you always see on TV."
+        },
+        {
+          "id": "x17",
+          "sentence_id": "s17",
+          "prompt": "So yeah, ___ ___ ___ ___ ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "cities",
+            "like",
+            "that",
+            "are",
+            "definitely",
+            "on",
+            "my",
+            "list"
+          ],
+          "full_sentence": "So yeah, cities like that are definitely on my list."
+        },
+        {
+          "id": "x18",
+          "sentence_id": "s18",
+          "prompt": "___ ___ ___ ___ ___, ___ ___ ___ ___.",
+          "cues": [],
+          "answers": [
+            "Coming",
+            "from",
+            "a",
+            "farming",
+            "family",
+            "we've",
+            "experienced",
+            "it",
+            "firsthand"
+          ],
+          "full_sentence": "Coming from a farming family, we've experienced it firsthand."
+        },
+        {
+          "id": "x19",
+          "sentence_id": "s19",
+          "prompt": "One year we had a ___ ___ ___ ___ ___ ___ ___ summer that ___ ___ most of our ___ ___ ___ ___ ___ ___, so it was a ___ ___ ___ for us.",
+          "cues": [],
+          "answers": [
+            "massive",
+            "flood",
+            "right",
+            "in",
+            "the",
+            "middle",
+            "of",
+            "wiped",
+            "out",
+            "crops",
+            "with",
+            "no",
+            "way",
+            "to",
+            "recover",
+            "really",
+            "tough",
+            "year"
+          ],
+          "full_sentence": "One year we had a massive flood right in the middle of summer that wiped out most of our crops with no way to recover, so it was a really tough year for us."
+        },
+        {
+          "id": "x20",
+          "sentence_id": "s20",
+          "prompt": "Last year ___ Europe there was a ___ ___ ___ and people were ___ ___ ___ to buy air conditioners, ___ ___ AC ___ ___ ___ ___ ___ in European homes.",
+          "cues": [],
+          "answers": [
+            "in",
+            "brutal",
+            "heat",
+            "wave",
+            "rushing",
+            "to",
+            "stores",
+            "even",
+            "though",
+            "used",
+            "to",
+            "be",
+            "pretty",
+            "rare"
+          ],
+          "full_sentence": "Last year in Europe there was a brutal heat wave and people were rushing to stores to buy air conditioners, even though AC used to be pretty rare in European homes."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Context Transfer",
+      "template": "context_transfer",
+      "instructions": "Use each target frame aloud in three new everyday contexts (A, B, and C), then check the sample answer.",
+      "items": [
+        {
+          "id": "t1",
+          "target_frame": "if you had to sum up [noun], it's all about [noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A favorite restaurant",
+              "prompt": "Say the restaurant is basically defined by its slow-simmered broth.",
+              "answer": "If you had to sum up that place, it's all about the broth."
+            },
+            {
+              "label": "B",
+              "context": "A good study routine",
+              "prompt": "Say effective studying really comes down to consistency.",
+              "answer": "If you had to sum up a good study routine, it's all about consistency."
+            },
+            {
+              "label": "C",
+              "context": "Minimalist interior design",
+              "prompt": "Say minimalist design is mainly about natural light and clean space.",
+              "answer": "If you had to sum up minimalist design, it's all about natural light and breathing room."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "target_frame": "feels noticeably [comparative adj] than [clause/noun]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A renovated apartment",
+              "prompt": "Say your studio feels much brighter after painting the walls white.",
+              "answer": "My apartment feels noticeably brighter than it did before I painted the walls."
+            },
+            {
+              "label": "B",
+              "context": "Morning commute",
+              "prompt": "Say traffic feels much calmer on Friday mornings than on Mondays.",
+              "answer": "My commute feels noticeably calmer on Fridays than what I deal with on Monday mornings."
+            },
+            {
+              "label": "C",
+              "context": "A new laptop",
+              "prompt": "Say your new laptop feels much lighter than your old one.",
+              "answer": "My new laptop feels noticeably lighter than what I used to carry around."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "target_frame": "so [adj] it can literally [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Construction noise outside",
+              "prompt": "Say the drilling next door is so loud it shakes your desk.",
+              "answer": "The drilling next door is so loud it can literally shake my coffee mug on the desk."
+            },
+            {
+              "label": "B",
+              "context": "Strong Vietnamese iced coffee",
+              "prompt": "Say the coffee is so strong it keeps you awake until midnight.",
+              "answer": "The iced coffee at that corner stall is so strong it can literally keep you up past midnight."
+            },
+            {
+              "label": "C",
+              "context": "Overpacked work week",
+              "prompt": "Say a chaotic schedule can make you forget what day it is.",
+              "answer": "My Mondays get so packed they can literally wipe out my sense of time."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "target_frame": "compared to the rest of [place/group]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "A quiet neighborhood",
+              "prompt": "Say your district is peaceful relative to the rest of the city.",
+              "answer": "My neighborhood is pretty quiet compared to the rest of the city."
+            },
+            {
+              "label": "B",
+              "context": "Cost of living",
+              "prompt": "Say groceries are still affordable relative to other big cities.",
+              "answer": "Fresh produce here is still affordable compared to the rest of the region."
+            },
+            {
+              "label": "C",
+              "context": "A calm season at work",
+              "prompt": "Say August is slow relative to the rest of the year.",
+              "answer": "August is surprisingly slow compared to the rest of the year."
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "target_frame": "can't stand [noun/V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Loud phone videos in public",
+              "prompt": "Say you hate when people play videos without headphones in a cafe.",
+              "answer": "I really can't stand people watching videos at full volume in a quiet cafe."
+            },
+            {
+              "label": "B",
+              "context": "Being late",
+              "prompt": "Say you hate rushing out the door five minutes behind schedule.",
+              "answer": "I can't stand feeling rushed right before an appointment."
+            },
+            {
+              "label": "C",
+              "context": "Cluttered desktops",
+              "prompt": "Say you dislike having dozens of random files scattered across your screen.",
+              "answer": "I can't stand a messy laptop desktop covered in unnamed screenshots."
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "target_frame": "it's way too easy to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Scrolling before bed",
+              "prompt": "Say it is far too easy to lose an hour scrolling on your phone at night.",
+              "answer": "When you're tired at night, it's way too easy to lose an hour scrolling."
+            },
+            {
+              "label": "B",
+              "context": "Overspending on food delivery",
+              "prompt": "Say small delivery fees add up fast without you noticing.",
+              "answer": "With delivery apps, it's way too easy to blow through your weekly food budget."
+            },
+            {
+              "label": "C",
+              "context": "Skipping workouts",
+              "prompt": "Say once you skip one gym session, it is easy to drop the habit.",
+              "answer": "If you skip two days in a row, it's way too easy to fall completely off your routine."
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "target_frame": "I'd much rather [bare verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Weekend plans",
+              "prompt": "Say you prefer reading at home over going to a packed club.",
+              "answer": "On a Friday night, I'd much rather stay home with a good book than squeeze into a noisy bar."
+            },
+            {
+              "label": "B",
+              "context": "Cooking vs. ordering",
+              "prompt": "Say you prefer making a quick meal yourself over waiting an hour for delivery.",
+              "answer": "I'd much rather throw together a quick stir-fry than wait an hour for lukewarm delivery."
+            },
+            {
+              "label": "C",
+              "context": "Direct feedback",
+              "prompt": "Say you prefer honest feedback right away over polite silence.",
+              "answer": "I'd much rather hear honest feedback upfront than guess what went wrong later."
+            }
+          ]
+        },
+        {
+          "id": "t8",
+          "target_frame": "not into [noun/V-ing] either",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Sweet drinks",
+              "prompt": "Say you don't like bitter coffee, and you don't like overly sugary drinks either.",
+              "answer": "I don't love super bitter espresso, and I'm not into overly sweet milk tea either."
+            },
+            {
+              "label": "B",
+              "context": "Crowded tourist spots",
+              "prompt": "Say you dislike strict tour schedules and crowded landmarks.",
+              "answer": "I hate strict tour groups, and I'm not into overcrowded tourist traps either."
+            },
+            {
+              "label": "C",
+              "context": "Flashy fashion",
+              "prompt": "Say you don't wear loud logos or super trendy outfits.",
+              "answer": "I skip giant brand logos, and I'm not into chasing fast-fashion trends either."
+            }
+          ]
+        },
+        {
+          "id": "t9",
+          "target_frame": "the perfect juxtaposition",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Hot soup on a cold night",
+              "prompt": "Describe eating steaming pho on a chilly evening.",
+              "answer": "Eating a steaming bowl of pho on a chilly night is just the perfect juxtaposition."
+            },
+            {
+              "label": "B",
+              "context": "Old architecture next to modern cafes",
+              "prompt": "Describe historic yellow walls beside sleek modern coffee shops in Hanoi.",
+              "answer": "Seeing weathered colonial walls right next to minimalist cafes is the perfect juxtaposition."
+            },
+            {
+              "label": "C",
+              "context": "Sweet and salty snacks",
+              "prompt": "Describe salted caramel or sea-salt dark chocolate.",
+              "answer": "Dark chocolate with flaky sea salt is the perfect juxtaposition of bitter and salty."
+            }
+          ]
+        },
+        {
+          "id": "t10",
+          "target_frame": "end up [V-ing]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Quick grocery run",
+              "prompt": "Say you went in for eggs and came out with three bags of snacks.",
+              "answer": "I only went in for eggs and somehow ended up buying three bags of snacks."
+            },
+            {
+              "label": "B",
+              "context": "Staying up late reading",
+              "prompt": "Say you planned to read one chapter and stayed up until 2 a.m.",
+              "answer": "I meant to read one chapter before bed and ended up staying awake until two in the morning."
+            },
+            {
+              "label": "C",
+              "context": "Overpacking for a trip",
+              "prompt": "Say you always pack extra outfits and wear the same two shirts.",
+              "answer": "I pack five outfits for a weekend trip and always end up wearing the same two tees."
+            }
+          ]
+        },
+        {
+          "id": "t11",
+          "target_frame": "the last thing I want is to [verb]",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Airport travel",
+              "prompt": "Say you arrive early because you really do not want to sprint to your gate.",
+              "answer": "I always get to the airport early because the last thing I want is to sprint through security."
+            },
+            {
+              "label": "B",
+              "context": "Giving a presentation",
+              "prompt": "Say you test your slides beforehand so they don't freeze mid-talk.",
+              "answer": "I always double-check my slides because the last thing I want is to freeze up during a talk."
+            },
+            {
+              "label": "C",
+              "context": "Borrowing a friend's item",
+              "prompt": "Say you handle borrowed gear carefully so you don't break it.",
+              "answer": "I'm extra careful with borrowed gear because the last thing I want is to hand it back damaged."
+            }
+          ]
+        },
+        {
+          "id": "t12",
+          "target_frame": "definitely on my list",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Travel destination",
+              "prompt": "Say Kyoto in autumn is high on your travel wish list.",
+              "answer": "Seeing Kyoto during autumn foliage is definitely on my list."
+            },
+            {
+              "label": "B",
+              "context": "A classic novel",
+              "prompt": "Say you haven't read a famous novel yet, but you plan to.",
+              "answer": "I haven't gotten around to that novel yet, but it's definitely on my list."
+            },
+            {
+              "label": "C",
+              "context": "A new neighborhood bakery",
+              "prompt": "Say you heard great things about a sourdough bakery and plan to try it.",
+              "answer": "That new sourdough bakery near the lake is definitely on my list for this weekend."
+            }
+          ]
+        },
+        {
+          "id": "t13",
+          "target_frame": "experience [something] firsthand",
+          "transfers": [
+            {
+              "label": "A",
+              "context": "Living abroad",
+              "prompt": "Say moving to another city teaches you independence directly.",
+              "answer": "You don't really understand how fast you adapt until you experience living on your own firsthand."
+            },
+            {
+              "label": "B",
+              "context": "Teaching a class",
+              "prompt": "Say you learned how hard teaching is by stepping into a classroom yourself.",
+              "answer": "Once I started teaching, I experienced firsthand how much prep goes into a single hour."
+            },
+            {
+              "label": "C",
+              "context": "Running a small project",
+              "prompt": "Say launching your own site taught you the stress of deadlines directly.",
+              "answer": "Building my own project let me experience firsthand how quickly tiny bugs eat up your afternoon."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Error Correction",
+      "template": "error_correction",
+      "instructions": "Spot the grammar or collocation slip and say the corrected sentence aloud.",
+      "items": [
+        {
+          "id": "e1",
+          "flawed": "If you had to sum up the weather here, it's all about the humid.",
+          "corrected": "If you had to sum up the weather here, it's all about humidity.",
+          "focus": "use uncountable noun 'humidity' (not adjective 'humid')"
+        },
+        {
+          "id": "e2",
+          "flawed": "It always feels noticeably more colder than what the thermometer says.",
+          "corrected": "It always feels noticeably colder than what the thermometer says.",
+          "focus": "no double comparative ('colder', never 'more colder')"
+        },
+        {
+          "id": "e3",
+          "flawed": "In the summer, the humidity gets so intense it can literally gives you headaches.",
+          "corrected": "In the summer, the humidity gets so intense it can literally give you headaches.",
+          "focus": "modal 'can' takes base verb 'give' (no third-person -s)"
+        },
+        {
+          "id": "e4",
+          "flawed": "Back in my hometown of Huế, it's one of the rainiest city in Vietnam.",
+          "corrected": "Back in my hometown of Huế, it's one of the rainiest cities in Vietnam.",
+          "focus": "'one of the + superlative' requires plural noun 'cities'"
+        },
+        {
+          "id": "e5",
+          "flawed": "From September to November, it can pouring nonstop and the streets flood constantly.",
+          "corrected": "From September to November, it can pour nonstop and the streets flood constantly.",
+          "focus": "modal 'can' takes bare infinitive 'pour' (not -ing)"
+        },
+        {
+          "id": "e6",
+          "flawed": "You step into a puddle and suddenly everything are splattered with spots of mud.",
+          "corrected": "You step into a puddle and suddenly everything is splattered with spots of mud.",
+          "focus": "indefinite pronoun 'everything' takes singular verb 'is'"
+        },
+        {
+          "id": "e7",
+          "flawed": "With the high humidity and dampness, it's way too easy catching a cold.",
+          "corrected": "With the high humidity and dampness, it's way too easy to catch a cold.",
+          "focus": "'too + adjective + to-infinitive' (to catch, not catching)"
+        },
+        {
+          "id": "e8",
+          "flawed": "I'd much rather to stay indoors when it's pouring outside.",
+          "corrected": "I'd much rather stay indoors when it's pouring outside.",
+          "focus": "'would rather' takes bare infinitive without 'to'"
+        },
+        {
+          "id": "e9",
+          "flawed": "It's way easier to dress up and layer when it's chilly than when it boiling hot.",
+          "corrected": "It's way easier to dress up and layer when it's chilly than when it's boiling hot.",
+          "focus": "missing verb 'is' before adjective phrase 'boiling hot'"
+        },
+        {
+          "id": "e10",
+          "flawed": "Your clothes refuse drying and end up smelling musty.",
+          "corrected": "Your clothes refuse to dry and end up smelling musty.",
+          "focus": "'refuse' takes to-infinitive ('refuse to dry', not gerund)"
+        },
+        {
+          "id": "e11",
+          "flawed": "I'm in the habit of check the weather forecast every single day.",
+          "corrected": "I'm in the habit of checking the weather forecast every single day.",
+          "focus": "preposition 'of' must be followed by gerund 'checking'"
+        },
+        {
+          "id": "e12",
+          "flawed": "The last thing I want is to get caught in a downpour or end up cover in mud.",
+          "corrected": "The last thing I want is to get caught in a downpour or end up covered in mud.",
+          "focus": "past participle 'covered' required as adjective after 'end up'"
+        },
+        {
+          "id": "e13",
+          "flawed": "I'd love to visit other cities that has different climates from where I live.",
+          "corrected": "I'd love to visit other cities that have different climates from where I live.",
+          "focus": "plural antecedent 'cities' requires plural verb 'have'"
+        },
+        {
+          "id": "e14",
+          "flawed": "Coming from a farming family, we've experience erratic weather patterns firsthand.",
+          "corrected": "Coming from a farming family, we've experienced erratic weather patterns firsthand.",
+          "focus": "present perfect 'we've' requires past participle 'experienced'"
+        },
+        {
+          "id": "e15",
+          "flawed": "One year we had a massive flood that wipe out most of our crops with no way to recover.",
+          "corrected": "One year we had a massive flood that wiped out most of our crops with no way to recover.",
+          "focus": "past simple 'wiped' needed to match past-time narrative 'had'"
+        },
+        {
+          "id": "e16",
+          "flawed": "Even though AC used to being pretty rare in European homes, people were rushing to buy air conditioners.",
+          "corrected": "Even though AC used to be pretty rare in European homes, people were rushing to buy air conditioners.",
+          "focus": "'used to' for past states takes base verb 'be' (not 'being')"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Sentence Reconstruction",
+      "template": "reconstruction",
+      "instructions": "Build the full natural sentence aloud from the cues, then verify against the original.",
+      "items": [
+        {
+          "id": "r1",
+          "sentence_id": "s1",
+          "cues": [
+            "live in Hanoi",
+            "had to sum up",
+            "weather here",
+            "all about humidity"
+          ],
+          "answer": "I live in Hanoi right now, and if you had to sum up the weather here, it's all about humidity."
+        },
+        {
+          "id": "r2",
+          "sentence_id": "s2",
+          "cues": [
+            "cold winters",
+            "high humidity",
+            "noticeably colder",
+            "what the thermometer says"
+          ],
+          "answer": "We get cold winters with high humidity, so it always feels noticeably colder than what the thermometer says."
+        },
+        {
+          "id": "r3",
+          "sentence_id": "s3",
+          "cues": [
+            "in the summer",
+            "so intense",
+            "give you headaches",
+            "so hot",
+            "heat waves rising in front of you"
+          ],
+          "answer": "Then in the summer, the humidity gets so intense it can literally give you headaches, and it's so hot you can practically see heat waves rising in front of you."
+        },
+        {
+          "id": "r4",
+          "sentence_id": "s4",
+          "cues": [
+            "back in my hometown of Huế",
+            "spent most of my life",
+            "one of the rainiest cities",
+            "terrain and climate"
+          ],
+          "answer": "Back in my hometown of Huế, though, where I spent most of my life, it's one of the rainiest cities in Vietnam because of its terrain and climate."
+        },
+        {
+          "id": "r5",
+          "sentence_id": "s5",
+          "cues": [
+            "September to November",
+            "pour nonstop"
+          ],
+          "answer": "From September to November, it can pour nonstop."
+        },
+        {
+          "id": "r6",
+          "sentence_id": "s6",
+          "cues": [
+            "everything",
+            "turns gray and dreary",
+            "streets flood constantly"
+          ],
+          "answer": "Everything turns gray and dreary, and the streets flood constantly."
+        },
+        {
+          "id": "r7",
+          "sentence_id": "s7",
+          "cues": [
+            "step into a puddle",
+            "pants, skirt",
+            "splattered with spots of mud"
+          ],
+          "answer": "You step into a puddle and suddenly your pants, your skirt, everything is splattered with spots of mud."
+        },
+        {
+          "id": "r8",
+          "sentence_id": "s8",
+          "cues": [
+            "plus",
+            "high humidity and dampness",
+            "way too easy",
+            "catch a cold"
+          ],
+          "answer": "Plus, with the high humidity and dampness, it's way too easy to catch a cold."
+        },
+        {
+          "id": "r9",
+          "sentence_id": "s9",
+          "cues": [
+            "way easier",
+            "dress up and layer",
+            "chilly",
+            "boiling hot"
+          ],
+          "answer": "It's way easier to dress up and layer when it's chilly than when it's boiling hot."
+        },
+        {
+          "id": "r10",
+          "sentence_id": "s10",
+          "cues": [
+            "that said",
+            "not into",
+            "extreme weather",
+            "either"
+          ],
+          "answer": "That said, I'm not into extreme weather either."
+        },
+        {
+          "id": "r11",
+          "sentence_id": "s11",
+          "cues": [
+            "like it mild",
+            "crisp and cold",
+            "sun is still out"
+          ],
+          "answer": "I like it mild, especially when the air is crisp and cold but the sun is still out."
+        },
+        {
+          "id": "r12",
+          "sentence_id": "s12",
+          "cues": [
+            "northern Vietnam",
+            "dreaded damp season",
+            "right after winter",
+            "*mùa nồm*",
+            "how to translate it",
+            "wet and clammy"
+          ],
+          "answer": "In northern Vietnam, we get this dreaded damp season right after winter, *mùa nồm*, I don't even know how to translate it, where everything feels wet and clammy."
+        },
+        {
+          "id": "r13",
+          "sentence_id": "s13",
+          "cues": [
+            "clothes refuse to dry",
+            "end up smelling musty",
+            "air literally sticks to your skin"
+          ],
+          "answer": "Your clothes refuse to dry and end up smelling musty, and the air literally sticks to your skin."
+        },
+        {
+          "id": "r14",
+          "sentence_id": "s14",
+          "cues": [
+            "every single day",
+            "prepare for what's coming",
+            "whether",
+            "umbrella",
+            "picking the right layers"
+          ],
+          "answer": "Yeah, I check it every single day so I can prepare for what's coming, whether that's bringing an umbrella or picking the right layers."
+        },
+        {
+          "id": "r15",
+          "sentence_id": "s15",
+          "cues": [
+            "deciding what kind of pants or shoes",
+            "last thing I want",
+            "get caught in a downpour",
+            "end up covered in mud"
+          ],
+          "answer": "I especially check it when deciding what kind of pants or shoes to wear, because the last thing I want is to get caught in a downpour or end up covered in mud."
+        },
+        {
+          "id": "r16",
+          "sentence_id": "s16",
+          "cues": [
+            "pretty gritty and slushy",
+            "see real snow",
+            "classic Christmas atmosphere",
+            "always see on TV"
+          ],
+          "answer": "I know people say it's pretty gritty and slushy, but I really want to see real snow and experience that classic Christmas atmosphere you always see on TV."
+        },
+        {
+          "id": "r17",
+          "sentence_id": "s17",
+          "cues": [
+            "so yeah",
+            "cities like that",
+            "definitely on my list"
+          ],
+          "answer": "So yeah, cities like that are definitely on my list."
+        },
+        {
+          "id": "r18",
+          "sentence_id": "s18",
+          "cues": [
+            "coming from",
+            "farming family",
+            "experienced it firsthand"
+          ],
+          "answer": "Coming from a farming family, we've experienced it firsthand."
+        },
+        {
+          "id": "r19",
+          "sentence_id": "s19",
+          "cues": [
+            "massive flood",
+            "right in the middle of summer",
+            "wiped out most of our crops",
+            "no way to recover",
+            "really tough year"
+          ],
+          "answer": "One year we had a massive flood right in the middle of summer that wiped out most of our crops with no way to recover, so it was a really tough year for us."
+        },
+        {
+          "id": "r20",
+          "sentence_id": "s20",
+          "cues": [
+            "last year in Europe",
+            "brutal heat wave",
+            "rushing to stores",
+            "even though",
+            "used to be pretty rare"
+          ],
+          "answer": "Last year in Europe there was a brutal heat wave and people were rushing to stores to buy air conditioners, even though AC used to be pretty rare in European homes."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Part 1 Speaking & Model Answers",
+      "template": "speaking_prompt",
+      "instructions": "Answer each Part 1 question aloud first, then reveal the model answer to compare.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "What's the weather like where you live?",
+          "target_phrases": [
+            "sum up the weather",
+            "all about humidity",
+            "high humidity",
+            "noticeably colder",
+            "what the thermometer says",
+            "give you headaches",
+            "heat waves rising",
+            "that's pretty much Hanoi"
+          ],
+          "model_answer": "I live in Hanoi right now, and if you had to sum up the weather here, it's all about humidity. We get cold winters with high humidity, so it always feels noticeably colder than what the thermometer says. Then in the summer, the humidity gets so intense it can literally give you headaches, and it's so hot you can practically see heat waves rising in front of you. That's pretty much Hanoi.",
+          "short_version_20_25s": "Here in Hanoi, it's all about humidity. The winters are cold and damp, so it always feels way colder than the actual temperature. And in the summer, the humidity is so brutal it can give you headaches, and you can practically see heat waves shimmering in front of you.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q2",
+          "question": "Does it rain much in your city?",
+          "target_phrases": [
+            "compared to the rest of the country",
+            "back in my hometown",
+            "terrain and climate",
+            "pour nonstop",
+            "turns gray and dreary",
+            "flood constantly",
+            "not a fan of"
+          ],
+          "model_answer": "In Hanoi, where I live now, not really compared to the rest of the country. Back in my hometown of Huế, though, where I spent most of my life, it's one of the rainiest cities in Vietnam because of its terrain and climate. From September to November, it can pour nonstop. Everything turns gray and dreary, and the streets flood constantly. To be honest, I'm really not a fan of it. It's just too much rain.",
+          "short_version_20_25s": "Here in Hanoi, not really compared to the rest of Vietnam. Back in my hometown of Huế, though, it's one of the rainiest places in the country. From September to November, it pours nonstop, everything turns dreary, and the streets flood constantly. Honestly, I'm not a fan at all.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q3",
+          "question": "Do you like going out when it's raining?",
+          "target_phrases": [
+            "step into a puddle",
+            "splattered with spots of mud",
+            "can't stand that",
+            "way too easy to catch a cold",
+            "much rather stay indoors"
+          ],
+          "model_answer": "Absolutely not. You step into a puddle and suddenly your pants, your skirt, everything is splattered with spots of mud. I can't stand that. Plus, with the high humidity and dampness, it's way too easy to catch a cold. I'd much rather stay indoors.",
+          "short_version_20_25s": "Absolutely not. You step in one puddle and suddenly your pants and shoes are splattered with mud, which I can't stand. Plus, with the dampness and humidity, it's way too easy to catch a cold. I'd much rather just stay inside.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q4",
+          "question": "Do you prefer cold or hot weather?",
+          "target_phrases": [
+            "dress up and layer",
+            "boiling hot",
+            "that said",
+            "not into extreme weather",
+            "crisp and cold",
+            "the sun is still out",
+            "the perfect juxtaposition"
+          ],
+          "model_answer": "Cold weather, actually, mostly because I love nice clothes. It's way easier to dress up and layer when it's chilly than when it's boiling hot. That said, I'm not into extreme weather either. I like it mild, especially when the air is crisp and cold but the sun is still out. It's just the perfect juxtaposition.",
+          "short_version_20_25s": "Cold weather, hands down, mostly because I love dressing up, and layering is way more fun than sweating in the heat. I'm not into extreme cold, though. My sweet spot is crisp, chilly weather with the sun still out. It's the perfect juxtaposition.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q5",
+          "question": "Do you prefer dry or wet weather?",
+          "target_phrases": [
+            "dreaded damp season",
+            "wet and clammy",
+            "refuse to dry",
+            "end up smelling musty",
+            "sticks to your skin",
+            "really can't stand it"
+          ],
+          "model_answer": "Dry weather, definitely. Honestly, who actually likes wet weather? In northern Vietnam, we get this dreaded damp season right after winter, *mùa nồm*, I don't even know how to translate it, where everything feels wet and clammy. Your clothes refuse to dry and end up smelling musty, and the air literally sticks to your skin. I really can't stand it.",
+          "short_version_20_25s": "Dry weather. Honestly, who actually likes wet weather? Right after winter here, we get this awful damp season called *mùa nồm* where everything feels clammy, your clothes refuse to dry and smell musty, and the air sticks to your skin. I really can't stand it.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q6",
+          "question": "Are you in the habit of checking the weather forecast?",
+          "target_phrases": [
+            "every single day",
+            "prepare for what's coming",
+            "picking the right layers",
+            "the last thing I want",
+            "get caught in a downpour",
+            "end up covered in mud"
+          ],
+          "model_answer": "Isn't everyone? Yeah, I check it every single day so I can prepare for what's coming, whether that's bringing an umbrella or picking the right layers. I especially check it when deciding what kind of pants or shoes to wear, because the last thing I want is to get caught in a downpour or end up covered in mud.",
+          "short_version_20_25s": "Isn't everyone? Yeah, I check it every day so I know what I'm walking into, whether I need an umbrella, what layers to grab, and what pants or shoes to wear so I don't end up drenched or covered in mud.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q7",
+          "question": "Would you like to visit other cities that have different climates from where you live?",
+          "target_phrases": [
+            "check out New York City",
+            "gritty and slushy",
+            "classic Christmas atmosphere",
+            "definitely on my list"
+          ],
+          "model_answer": "Definitely. I'd love to check out New York City in the winter. I know people say it's pretty gritty and slushy, but I really want to see real snow and experience that classic Christmas atmosphere you always see on TV. So yeah, cities like that are definitely on my list.",
+          "short_version_20_25s": "Definitely. I'd love to visit New York City in the winter. I know people say it gets gritty and slushy, but I still want to see real snow and experience that classic, movie-style Christmas vibe you always see on TV.",
+          "additional_sentences": []
+        },
+        {
+          "id": "q8",
+          "question": "What do you think are the effects of climate change in recent years?",
+          "target_phrases": [
+            "erratic weather patterns",
+            "coming from a farming family",
+            "experienced it firsthand",
+            "a massive flood",
+            "wiped out most of our crops",
+            "with no way to recover",
+            "a brutal heat wave",
+            "used to be pretty rare",
+            "the clearest sign of climate change",
+            "directly affecting people's livelihoods"
+          ],
+          "model_answer": "Definitely much more erratic weather patterns. Coming from a farming family, we've experienced it firsthand. One year we had a massive flood right in the middle of summer that wiped out most of our crops with no way to recover, so it was a really tough year for us. And the weather's getting more extreme everywhere. Last year in Europe there was a brutal heat wave and people were rushing to stores to buy air conditioners, even though AC used to be pretty rare in European homes. To me, that's the clearest sign of climate change. It's directly affecting people's livelihoods now.",
+          "short_version_20_25s": "Way more erratic weather patterns. My family farms, and we actually had a freak summer flood wipe out most of our crops one year. You see it everywhere too, like Europeans rushing to buy AC units during last year's heat waves. It's directly hitting people's livelihoods now.",
+          "additional_sentences": []
+        }
+      ]
+    }
+  ]
+}
