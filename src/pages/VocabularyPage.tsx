@@ -353,7 +353,7 @@ export function VocabularyPage({ topics, onOpenUnit }: VocabularyPageProps) {
                               style={{ padding: '5px 10px', fontSize: 12 }}
                               onClick={() => onOpenUnit(cTid, c.unit_id)}
                             >
-                              {c.topic} ({c.unit_id})
+                              {c.topic}
                               <ExternalLink size={12} />
                             </button>
                           );

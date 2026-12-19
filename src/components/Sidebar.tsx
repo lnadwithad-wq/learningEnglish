@@ -9,7 +9,6 @@ import {
   MessageCircle,
   Mic,
   NotebookPen,
-  Radio,
   RotateCcw,
   Sparkles,
   type LucideIcon,
@@ -54,7 +53,8 @@ export function Sidebar({ active, onNavigate, reviewDueCount }: SidebarProps) {
   return (
     <aside className="sidebar" aria-label="Primary navigation">
       <div className="brand-header">
-        <div className="brand-title">Mandy is learning English</div>
+        <div className="brand-title">Mandy's Class</div>
+        <div className="brand-sub">She is learning English.</div>
       </div>
 
       <div className="sidebar-scroll">
@@ -64,7 +64,7 @@ export function Sidebar({ active, onNavigate, reviewDueCount }: SidebarProps) {
 
         <div className="nav-section-label">Speaking</div>
         {renderBtn('speaking_p1', 'Speaking Part 1', Mic)}
-        {renderBtn('speaking_p2', 'Speaking Part 2', Radio)}
+        {renderBtn('speaking_p2', 'Speaking Part 2', Mic)}
         {renderBtn('everyday_spoken', 'Everyday Spoken', MessageCircle)}
         {renderBtn('speaking_inventory', 'Inventory', Sparkles)}
 

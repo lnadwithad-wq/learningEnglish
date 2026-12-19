@@ -2,12 +2,17 @@
  * SpeakingBrowsePage.tsx
  *
  * Aeon-inspired 60%-height photo cover browser for both Speaking Part 1 (51 topics)
- * and Speaking Part 2 (49 cue cards), dressed in ultra-sheer blush-beige tones.
- * Supports search, category filtering (Part 2), and custom cover image upload.
+ * and Speaking Part 2 (49 prompts, numbered sequentially from 01), dressed in
+ * ultra-sheer blush-beige tones with lesson completion progress bars.
  */
 import React, { useMemo, useRef, useState } from 'react';
-import { ImagePlus, Mic, Radio, Search } from 'lucide-react';
+import { ImagePlus, Mic, Search } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
+import {
+  computeSpeakingProgress,
+  normalizeSp2Category,
+  stripParentheticalSubject,
+} from '../data/speakingLoader';
 import type { SpeakingManifestItem } from '../types/speaking';
 
 const SHEER_TINTS = [
@@ -18,6 +23,8 @@ const SHEER_TINTS = [
   'linear-gradient(135deg, #F4EFF3, #ECE4EC)',
 ];
 
+const SP2_CATEGORIES = ['ALL', 'People', 'Places', 'Events', 'Objects'] as const;
+
 interface SpeakingBrowsePageProps {
   kind: 'sp1' | 'sp2';
   items: SpeakingManifestItem[];
@@ -27,32 +34,34 @@ interface SpeakingBrowsePageProps {
 export function SpeakingBrowsePage({ kind, items, onOpenItem }: SpeakingBrowsePageProps) {
   const { snapshot, setTopicCover, showToast } = useLearner();
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('ALL');
+  const [category, setCategory] = useState<(typeof SP2_CATEGORIES)[number]>('ALL');
   const [uploadingId, setUploadingId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const categories = useMemo(() => {
-    if (kind !== 'sp2') return [];
-    const set = new Set<string>();
-    for (const it of items) {
-      if (it.category) set.add(it.category);
-    }
-    return ['ALL', ...Array.from(set).sort()];
-  }, [kind, items]);
+  // Assign clean sequential 01..N display numbers (so Part 2 counts Prompt 01..49, never starting at 02)
+  const indexedItems = useMemo(
+    () =>
+      items.map((item, idx) => ({
+        item,
+        displayNumber: idx + 1,
+        cleanTitle: stripParentheticalSubject(item.title),
+        cleanCategory: kind === 'sp2' ? normalizeSp2Category(item.category) : undefined,
+      })),
+    [items, kind]
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return items.filter((it) => {
-      if (kind === 'sp2' && category !== 'ALL' && it.category !== category) return false;
+    return indexedItems.filter(({ item, displayNumber, cleanTitle, cleanCategory }) => {
+      if (kind === 'sp2' && category !== 'ALL' && cleanCategory !== category) return false;
       if (!q) return true;
       return (
-        it.title.toLowerCase().includes(q) ||
-        (it.subject ?? '').toLowerCase().includes(q) ||
-        (it.category ?? '').toLowerCase().includes(q) ||
-        String(it.number).includes(q)
+        cleanTitle.toLowerCase().includes(q) ||
+        (cleanCategory ?? '').toLowerCase().includes(q) ||
+        String(displayNumber).padStart(2, '0').includes(q)
       );
     });
-  }, [items, kind, category, query]);
+  }, [indexedItems, kind, category, query]);
 
   const triggerUpload = (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
@@ -75,8 +84,6 @@ export function SpeakingBrowsePage({ kind, items, onOpenItem }: SpeakingBrowsePa
     e.target.value = '';
   };
 
-  const CoverIcon = kind === 'sp1' ? Mic : Radio;
-
   return (
     <div className="page-content wide stack-lg">
       <div className="row-between" style={{ gap: 14 }}>
@@ -96,17 +103,15 @@ export function SpeakingBrowsePage({ kind, items, onOpenItem }: SpeakingBrowsePa
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              kind === 'sp1' ? 'Search Part 1 topics...' : 'Search cue cards or subjects...'
-            }
+            placeholder={kind === 'sp1' ? 'Search Part 1 topics...' : 'Search Part 2 prompts...'}
             style={{ width: '100%', paddingLeft: 36 }}
           />
         </div>
       </div>
 
-      {kind === 'sp2' && categories.length > 1 && (
+      {kind === 'sp2' && (
         <div className="segmented" style={{ justifySelf: 'start' }}>
-          {categories.map((cat) => (
+          {SP2_CATEGORIES.map((cat) => (
             <button
               key={cat}
               type="button"
@@ -128,12 +133,10 @@ export function SpeakingBrowsePage({ kind, items, onOpenItem }: SpeakingBrowsePa
       />
 
       <div className="topics-grid">
-        {filtered.map((item, idx) => {
+        {filtered.map(({ item, displayNumber, cleanTitle, cleanCategory }, idx) => {
           const customCover = snapshot.topicCovers[item.id];
           const tint = SHEER_TINTS[idx % SHEER_TINTS.length];
-          const attemptedCount = Object.values(snapshot.attempts).filter(
-            (a) => a.topicId === item.id
-          ).length;
+          const prog = computeSpeakingProgress(item, snapshot);
 
           return (
             <article
@@ -143,10 +146,10 @@ export function SpeakingBrowsePage({ kind, items, onOpenItem }: SpeakingBrowsePa
             >
               <div className="topic-cover" style={{ background: tint }}>
                 {customCover ? (
-                  <img src={customCover} alt={item.title} />
+                  <img src={customCover} alt={cleanTitle} />
                 ) : (
                   <div className="topic-cover-placeholder">
-                    <CoverIcon size={30} strokeWidth={1.6} />
+                    <Mic size={30} strokeWidth={1.6} />
                   </div>
                 )}
                 <button
@@ -165,12 +168,12 @@ export function SpeakingBrowsePage({ kind, items, onOpenItem }: SpeakingBrowsePa
                   <div className="row-between" style={{ gap: 6 }}>
                     <span className="eyebrow">
                       {kind === 'sp1'
-                        ? `Topic ${String(item.number).padStart(2, '0')}`
-                        : `Card ${String(item.number).padStart(2, '0')}`}
+                        ? `Topic ${String(displayNumber).padStart(2, '0')}`
+                        : `Prompt ${String(displayNumber).padStart(2, '0')}`}
                     </span>
-                    {item.category && (
+                    {cleanCategory && (
                       <span className="pill pill-rose" style={{ fontSize: 10.5, padding: '1px 8px' }}>
-                        {item.category}
+                        {cleanCategory}
                       </span>
                     )}
                   </div>
@@ -185,20 +188,19 @@ export function SpeakingBrowsePage({ kind, items, onOpenItem }: SpeakingBrowsePa
                       overflow: 'hidden',
                     }}
                   >
-                    {item.title}
+                    {cleanTitle}
                   </h3>
-                  {item.subject && (
-                    <div className="muted" style={{ fontSize: 12.5, marginTop: 3 }}>
-                      {item.subject}
-                    </div>
-                  )}
                 </div>
 
-                {attemptedCount > 0 && (
-                  <div className="muted" style={{ fontSize: 12 }}>
-                    In progress
+                <div className="stack-sm" style={{ gap: 5 }}>
+                  <div className="row-between" style={{ fontSize: 12 }}>
+                    <span className="muted">Progress</span>
+                    <span className="muted">{prog.pct}%</span>
                   </div>
-                )}
+                  <div className="progress-track">
+                    <div className="progress-fill" style={{ width: `${prog.pct}%` }} />
+                  </div>
+                </div>
               </div>
             </article>
           );

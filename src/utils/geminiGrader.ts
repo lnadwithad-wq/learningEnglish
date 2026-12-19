@@ -1,34 +1,26 @@
 /**
  * geminiGrader.ts
  *
- * Batched client-side Gemini API grader for Speaking `context_transfer` and `speaking_prompt`,
- * implementing the exact prompts, pre-checks, 4 statuses, and strict JSON output schemas
- * from `speaking_grading_guide.md`.
+ * Batched client-side Gemini API grader for Speaking `context_transfer` and `speaking_prompt`.
+ * Uses `import.meta.env.VITE_GEMINI_API_KEY` (loaded from local `.env` in dev and
+ * GitHub Actions Secrets in production — no key input box needed on the website).
  *
- * Security: API key lives privately in the user's browser localStorage (never committed to GitHub).
+ * Supports both Vertex AI Express keys (`AQ....`) and Google AI Studio keys (`AIza...`),
+ * using current `gemini-2.5-flash` with `gemini-2.5-flash-lite` fallback (no deprecated 2.0).
  */
 import type { SpeakingAiFeedback } from '../types/speaking';
 import { isTranscriptMissing } from './speakingLocalGrader';
 
-const API_KEY_STORAGE = 'mandy_gemini_api_key';
 const MODEL_PRIMARY = 'gemini-2.5-flash';
-const MODEL_FALLBACK = 'gemini-2.0-flash';
+const MODEL_FALLBACK = 'gemini-2.5-flash-lite';
 
-export function getSavedGeminiKey(): string {
+export function getGeminiApiKey(): string {
+  const envKey = (import.meta.env.VITE_GEMINI_API_KEY as string | undefined)?.trim();
+  if (envKey) return envKey;
   try {
-    return localStorage.getItem(API_KEY_STORAGE)?.trim() ?? '';
+    return localStorage.getItem('mandy_gemini_api_key')?.trim() ?? '';
   } catch {
     return '';
-  }
-}
-
-export function setSavedGeminiKey(key: string): void {
-  try {
-    const clean = key.trim();
-    if (clean) localStorage.setItem(API_KEY_STORAGE, clean);
-    else localStorage.removeItem(API_KEY_STORAGE);
-  } catch {
-    // ignore storage errors
   }
 }
 
@@ -284,50 +276,59 @@ const SPEAKING_PROMPT_SCHEMA = {
   required: ['results'],
 };
 
+function buildEndpoints(apiKey: string, model: string): string[] {
+  const k = encodeURIComponent(apiKey);
+  const vertexUrl = `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${k}`;
+  const aiStudioUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${k}`;
+  // Vertex AI Express keys start with "AQ."; AI Studio keys start with "AIza"
+  return apiKey.startsWith('AQ.') ? [vertexUrl, aiStudioUrl] : [aiStudioUrl, vertexUrl];
+}
+
 async function callGemini(
   apiKey: string,
   systemPrompt: string,
   payload: unknown,
   responseSchema: unknown
 ): Promise<SpeakingAiFeedback[]> {
-  const tryModel = async (model: string) => {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-      apiKey
-    )}`;
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemPrompt }] },
-        contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
-        generationConfig: {
-          temperature: 0.2,
-          responseMimeType: 'application/json',
-          responseSchema,
-        },
-      }),
-    });
-    if (!res.ok) {
-      const errText = await res.text().catch(() => '');
-      throw new Error(`Gemini API (${model}) returned ${res.status}: ${errText.slice(0, 220)}`);
-    }
-    const json = await res.json();
-    const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) throw new Error('Gemini returned an empty response.');
-    const parsed = JSON.parse(rawText);
-    return (parsed.results || []) as SpeakingAiFeedback[];
-  };
+  const models = [MODEL_PRIMARY, MODEL_FALLBACK];
+  let lastError = 'Could not reach Gemini API.';
 
-  try {
-    return await tryModel(MODEL_PRIMARY);
-  } catch (err) {
-    // Fallback to gemini-2.0-flash if primary model isn't available on the user's key
-    const msg = String(err);
-    if (msg.includes('404') || msg.includes('not found') || msg.includes('overloaded')) {
-      return await tryModel(MODEL_FALLBACK);
+  for (const model of models) {
+    for (const url of buildEndpoints(apiKey, model)) {
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
+            generationConfig: {
+              temperature: 0.2,
+              responseMimeType: 'application/json',
+              responseSchema,
+            },
+          }),
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          lastError = `Gemini API (${model}) returned ${res.status}: ${errText.slice(0, 200)}`;
+          continue;
+        }
+        const json = await res.json();
+        const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) {
+          lastError = 'Gemini returned an empty response.';
+          continue;
+        }
+        const parsed = JSON.parse(rawText);
+        return (parsed.results || []) as SpeakingAiFeedback[];
+      } catch (e) {
+        lastError = String(e instanceof Error ? e.message : e);
+      }
     }
-    throw err;
   }
+
+  throw new Error(lastError);
 }
 
 export interface ContextTransferInput {
@@ -338,8 +339,7 @@ export interface ContextTransferInput {
 }
 
 export async function gradeContextTransferBatch(
-  items: ContextTransferInput[],
-  apiKeyOverride?: string
+  items: ContextTransferInput[]
 ): Promise<SpeakingAiFeedback[]> {
   const localMap = new Map<string, SpeakingAiFeedback>();
   const toSend: ContextTransferInput[] = [];
@@ -353,10 +353,10 @@ export async function gradeContextTransferBatch(
   }
 
   if (toSend.length > 0) {
-    const apiKey = (apiKeyOverride ?? getSavedGeminiKey()).trim();
+    const apiKey = getGeminiApiKey();
     if (!apiKey) {
       throw new Error(
-        'Add your Gemini API key first (click "Gemini API key" above) to grade your spoken answers.'
+        'Missing VITE_GEMINI_API_KEY in .env (or GitHub Actions Secrets for GitHub Pages).'
       );
     }
     const aiResults = await callGemini(
@@ -382,8 +382,7 @@ export interface SpeakingPromptInput {
 
 export async function gradeSpeakingPromptBatch(
   part: 'Speaking Part 1' | 'Speaking Part 2',
-  items: SpeakingPromptInput[],
-  apiKeyOverride?: string
+  items: SpeakingPromptInput[]
 ): Promise<SpeakingAiFeedback[]> {
   const localMap = new Map<string, SpeakingAiFeedback>();
   const toSend: SpeakingPromptInput[] = [];
@@ -397,10 +396,10 @@ export async function gradeSpeakingPromptBatch(
   }
 
   if (toSend.length > 0) {
-    const apiKey = (apiKeyOverride ?? getSavedGeminiKey()).trim();
+    const apiKey = getGeminiApiKey();
     if (!apiKey) {
       throw new Error(
-        'Add your Gemini API key first (click "Gemini API key" above) to grade your spoken answers.'
+        'Missing VITE_GEMINI_API_KEY in .env (or GitHub Actions Secrets for GitHub Pages).'
       );
     }
     const aiResults = await callGemini(

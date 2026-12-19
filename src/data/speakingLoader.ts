@@ -8,9 +8,46 @@ import type {
   Sp2CardData,
   SpeakingInventoryPhrase,
   SpeakingManifest,
+  SpeakingManifestItem,
 } from '../types/speaking';
+import type { LearnerSnapshot } from './learnerDb';
 
 const BASE = `${import.meta.env.BASE_URL}speaking`;
+
+export function normalizeSp2Category(raw?: string): 'People' | 'Places' | 'Events' | 'Objects' {
+  const s = (raw || '').toLowerCase();
+  if (s.includes('people') || s.includes('person')) return 'People';
+  if (s.includes('place') || s.includes('building') || s.includes('city')) return 'Places';
+  if (s.includes('event') || s.includes('experience') || s.includes('activity')) return 'Events';
+  return 'Objects';
+}
+
+export function stripParentheticalSubject(title: string): string {
+  return title.replace(/\s*\([^)]*\)\s*$/, '').trim();
+}
+
+export function computeSpeakingProgress(
+  item: SpeakingManifestItem,
+  snapshot: LearnerSnapshot
+): { done: number; total: number; pct: number } {
+  const st = item.stats || {};
+  const total =
+    (st.matching_phrases || 0) +
+    (st.gap_fill_items_total || 0) +
+    (st.error_correction_items || 0) +
+    (st.reconstruction_items || 0) +
+    (st.context_transfer_prompts || 0) +
+    (item.kind === 'sp1' ? st.speaking_questions || 0 : 1);
+
+  const doneAttempts = Object.values(snapshot.attempts).filter((a) => a.topicId === item.id).length;
+  const safeTotal = Math.max(1, total);
+  const done = Math.min(safeTotal, doneAttempts);
+  return {
+    done,
+    total: safeTotal,
+    pct: Math.min(100, Math.round((done / safeTotal) * 100)),
+  };
+}
 
 let manifestCache: Promise<SpeakingManifest> | null = null;
 let inventoryCache: Promise<SpeakingInventoryPhrase[]> | null = null;

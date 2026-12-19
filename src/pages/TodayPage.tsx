@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
 import { getDailyReviewSummary } from '../data/learnerDb';
+import { computeSpeakingProgress, stripParentheticalSubject } from '../data/speakingLoader';
 import type { TopicMeta } from '../types/curriculum';
 import type { SpeakingManifest, SpeakingManifestItem } from '../types/speaking';
 import type { NavTab } from '../components/Sidebar';
@@ -39,17 +40,27 @@ export function TodayPage({
   const totalStepsInTopic = continueTopic ? continueTopic.counts.units * 4 : 1;
   const topicPct = Math.min(100, Math.round((completedInTopic / totalStepsInTopic) * 100));
 
-  // Latest Speaking location
-  const allSpeaking = useMemo(() => {
-    if (!speakingManifest) return [];
-    return [...speakingManifest.part1, ...speakingManifest.part2];
-  }, [speakingManifest]);
+  // Latest Speaking location + sequential display number + progress %
+  const speakingEntry = useMemo(() => {
+    if (!speakingManifest) return null;
+    const lastSpeaking = snapshot.lastSpeakingLocation;
+    if (lastSpeaking) {
+      const p1Idx = speakingManifest.part1.findIndex((s) => s.id === lastSpeaking.id);
+      if (p1Idx >= 0) {
+        return { item: speakingManifest.part1[p1Idx], displayNum: p1Idx + 1 };
+      }
+      const p2Idx = speakingManifest.part2.findIndex((s) => s.id === lastSpeaking.id);
+      if (p2Idx >= 0) {
+        return { item: speakingManifest.part2[p2Idx], displayNum: p2Idx + 1 };
+      }
+    }
+    const first = speakingManifest.part1[0];
+    return first ? { item: first, displayNum: 1 } : null;
+  }, [speakingManifest, snapshot.lastSpeakingLocation]);
 
-  const lastSpeaking = snapshot.lastSpeakingLocation;
-  const continueSpeaking =
-    (lastSpeaking && allSpeaking.find((s) => s.id === lastSpeaking.id)) ||
-    speakingManifest?.part1[0] ||
-    null;
+  const speakingPct = speakingEntry
+    ? computeSpeakingProgress(speakingEntry.item, snapshot).pct
+    : 0;
 
   const reviewSummary = useMemo(() => getDailyReviewSummary(snapshot), [snapshot]);
 
@@ -75,28 +86,34 @@ export function TodayPage({
         </div>
       </div>
 
-      {/* Continue Learning — BOTH Speaking (sheer blush-beige) & Writing (sheer sage-beige) */}
-      <div className="two-col">
-        {continueSpeaking && (
-          <section className="card surface-speaking stack-md">
-            <div className="eyebrow">Continue speaking</div>
+      {/* Continue Learning — BOTH Speaking & Writing side-by-side with matching progress bars & equal height */}
+      <div className="two-col" style={{ alignItems: 'stretch' }}>
+        {speakingEntry && (
+          <section
+            className="card surface-speaking"
+            style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14 }}
+          >
             <div className="stack-xs">
+              <div className="eyebrow">Continue speaking</div>
               <h2 style={{ fontSize: 18.5 }}>
-                {continueSpeaking.kind === 'sp1' ? 'Part 1' : 'Part 2'} — {continueSpeaking.title}
+                {stripParentheticalSubject(speakingEntry.item.title)}
               </h2>
               <p className="muted" style={{ fontSize: 14 }}>
-                {continueSpeaking.kind === 'sp1'
-                  ? `Topic ${String(continueSpeaking.number).padStart(2, '0')}`
-                  : `Card ${String(continueSpeaking.number).padStart(2, '0')}${
-                      continueSpeaking.subject ? ` — ${continueSpeaking.subject}` : ''
-                    }`}
+                {speakingEntry.item.kind === 'sp1'
+                  ? `Speaking Part 1 — Topic ${String(speakingEntry.displayNum).padStart(2, '0')}`
+                  : `Speaking Part 2 — Prompt ${String(speakingEntry.displayNum).padStart(2, '0')}`}
               </p>
+              <div style={{ marginTop: 6 }}>
+                <div className="progress-track">
+                  <div className="progress-fill" style={{ width: `${speakingPct}%` }} />
+                </div>
+              </div>
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
               <button
                 type="button"
                 className="primary"
-                onClick={() => onOpenSpeaking(continueSpeaking)}
+                onClick={() => onOpenSpeaking(speakingEntry.item)}
               >
                 Continue speaking
                 <ArrowRight size={15} />
@@ -106,16 +123,19 @@ export function TodayPage({
         )}
 
         {continueTopic && (
-          <section className="card surface-writing stack-md">
-            <div className="eyebrow">Continue writing</div>
+          <section
+            className="card surface-writing"
+            style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14 }}
+          >
             <div className="stack-xs">
+              <div className="eyebrow">Continue writing</div>
               <h2 style={{ fontSize: 18.5 }}>{continueTopic.title}</h2>
               <p className="muted" style={{ fontSize: 14 }}>
                 {lastWriting?.unitTitle
                   ? lastWriting.unitTitle
                   : `Unit 01 (${continueTopic.counts.units} units)`}
               </p>
-              <div style={{ marginTop: 4 }}>
+              <div style={{ marginTop: 6 }}>
                 <div className="progress-track">
                   <div className="progress-fill" style={{ width: `${topicPct}%` }} />
                 </div>

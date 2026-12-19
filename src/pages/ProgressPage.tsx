@@ -186,26 +186,36 @@ export function ProgressPage({ topics }: { topics: TopicMeta[] }) {
   for (const m of masteryList) stageCounts[m.stage]++;
 
   const wordsLearned = masteryList.length;
-  const grammarPointsLearned = attemptsList.filter(
-    (a) => a.kind === 'precision' || a.kind === 'grammar_rewrite' || a.kind === 'personal_precision'
+  const speakingPhrasesMatched = attemptsList.filter((a) => a.kind === 'sp_matching').length;
+  const writingDrillsDone = attemptsList.filter(
+    (a) =>
+      a.kind === 'precision' ||
+      a.kind === 'grammar_rewrite' ||
+      a.kind === 'personal_precision' ||
+      a.kind === 'rewrite' ||
+      a.kind === 'source_rewrite' ||
+      a.kind === 'transfer'
   ).length;
-  const rewritesDone = attemptsList.filter(
-    (a) => a.kind === 'rewrite' || a.kind === 'source_rewrite' || a.kind === 'transfer'
+  const speakingDrillsDone = attemptsList.filter(
+    (a) =>
+      a.kind === 'sp_gap_fill' ||
+      a.kind === 'sp_error_correction' ||
+      a.kind === 'sp_reconstruction' ||
+      a.kind === 'sp_context_transfer'
   ).length;
   const paragraphsWritten = snapshot.portfolio.filter((p) => p.kind === 'writing').length;
   const totalWordsWritten = snapshot.portfolio
     .filter((p) => p.kind === 'writing')
     .reduce((sum, p) => sum + (p.wordCount || 0), 0);
   const speakingRecordings = snapshot.portfolio.filter((p) => p.kind === 'speaking').length;
-  const unitsCompleted = new Set(
-    Object.values(snapshot.unitSteps)
-      .filter((s) => s.step === 'summary' && s.completed)
-      .map((s) => s.unitId)
-  ).size;
+  const speakingAiPrompts = attemptsList.filter((a) => a.kind === 'sp_prompt').length;
   const unitsStarted = new Set(
     Object.values(snapshot.unitSteps)
       .filter((s) => s.completed)
       .map((s) => s.unitId)
+  ).size;
+  const speakingLessonsStarted = new Set(
+    attemptsList.filter((a) => a.kind.startsWith('sp_')).map((a) => a.topicId)
   ).size;
 
   // 2. Hexagon Radar Axes (% correct by skill)
@@ -239,8 +249,6 @@ export function ProgressPage({ topics }: { topics: TopicMeta[] }) {
     ],
     [attemptsList]
   );
-
-  const speakingDrillsCompleted = attemptsList.filter((a) => a.kind.startsWith('sp_')).length;
 
   // 3. Streak + Today Study Bar + Weekly Plan vs Actual
   const streak = computeStreak(snapshot.studyLogs);
@@ -309,55 +317,55 @@ export function ProgressPage({ topics }: { topics: TopicMeta[] }) {
         </div>
       </div>
 
-      {/* SECTION 1: EXACT COUNTS */}
+      {/* SECTION 1: EXACT COUNTS (8 UNIFIED WRITING + SPEAKING TILES) */}
       <section className="stat-grid">
           <div className="stat-tile">
-            <span className="eyebrow">Words & expressions</span>
-            <span className="stat-number">{wordsLearned}</span>
+            <span className="eyebrow">Words & phrases</span>
+            <span className="stat-number">{wordsLearned + speakingPhrasesMatched}</span>
             <span className="muted" style={{ fontSize: 12.5 }}>
-              distinct senses tracked
+              writing senses & speaking phrases
             </span>
           </div>
           <div className="stat-tile">
-            <span className="eyebrow">Paragraphs & essays</span>
+            <span className="eyebrow">Writing drafts</span>
             <span className="stat-number">{paragraphsWritten}</span>
             <span className="muted" style={{ fontSize: 12.5 }}>
               {totalWordsWritten.toLocaleString()} words written
             </span>
           </div>
           <div className="stat-tile">
-            <span className="eyebrow">Grammar & precision</span>
-            <span className="stat-number">{grammarPointsLearned}</span>
+            <span className="eyebrow">Writing drills</span>
+            <span className="stat-number">{writingDrillsDone}</span>
             <span className="muted" style={{ fontSize: 12.5 }}>
-              drills completed
+              precision, rewrites & transfers
             </span>
           </div>
           <div className="stat-tile">
-            <span className="eyebrow">Rewrites & transfers</span>
-            <span className="stat-number">{rewritesDone}</span>
+            <span className="eyebrow">Speaking drills</span>
+            <span className="stat-number">{speakingDrillsDone}</span>
             <span className="muted" style={{ fontSize: 12.5 }}>
-              sentences transformed
+              gap-fill, fixes, rebuilds & transfers
             </span>
           </div>
           <div className="stat-tile">
-            <span className="eyebrow">Speaking recordings</span>
-            <span className="stat-number">{speakingRecordings}</span>
+            <span className="eyebrow">Speaking responses</span>
+            <span className="stat-number">{speakingAiPrompts + speakingRecordings}</span>
             <span className="muted" style={{ fontSize: 12.5 }}>
-              saved in Portfolio
+              graded prompts & recordings
             </span>
           </div>
           <div className="stat-tile">
-            <span className="eyebrow">Units started</span>
-            <span className="stat-number">{unitsStarted}</span>
+            <span className="eyebrow">Lessons started</span>
+            <span className="stat-number">{unitsStarted + speakingLessonsStarted}</span>
             <span className="muted" style={{ fontSize: 12.5 }}>
-              {unitsCompleted} fully completed
+              {unitsStarted} writing, {speakingLessonsStarted} speaking
             </span>
           </div>
           <div className="stat-tile">
             <span className="eyebrow">Saved bookmarks</span>
             <span className="stat-number">{Object.keys(snapshot.bookmarks).length}</span>
             <span className="muted" style={{ fontSize: 12.5 }}>
-              in My Collection
+              in Collection
             </span>
           </div>
           <div className="stat-tile">
@@ -523,12 +531,7 @@ export function ProgressPage({ topics }: { topics: TopicMeta[] }) {
         </section>
 
         <section className="card surface-speaking stack-md">
-          <div className="row-between">
-            <div className="eyebrow">Speaking</div>
-            <span className="muted" style={{ fontSize: 12.5 }}>
-              {speakingDrillsCompleted} drills completed
-            </span>
-          </div>
+          <div className="eyebrow">Speaking</div>
           <h2>Speaking Performance</h2>
           <HexagonRadar axes={speakingRadarAxes} fillColor="rgba(216, 134, 154, 0.30)" />
         </section>

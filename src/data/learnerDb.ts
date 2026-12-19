@@ -48,6 +48,8 @@ export interface MasteryRecord {
   wrongCount: number;
   updatedAt: number;
   nextReviewAt: number;
+  /** Local calendar YYYY-MM-DD due date aligned with +0/+1/+3/+7/+14/+30 */
+  nextReviewDate?: string;
 }
 
 export type UnitStepId = 'understand' | 'language' | 'practice' | 'produce' | 'summary' | 'readings';
@@ -87,10 +89,14 @@ export interface AttemptRecord {
   answer: string;
   /** Explicit self-rating for open-ended cards: 'correct' | 'close' | 'revisit' */
   rating?: 'correct' | 'close' | 'revisit';
-  /** Spaced review stage index (0..6 => +0,+1,+3,+7,+14,+30) */
+  /** Spaced review stage index (0..5 => +0,+1,+3,+7,+14,+30; 6 => graduated) */
   reviewStageIndex?: number;
   /** Next due review date (YYYY-MM-DD) for Daily Review exercises */
   nextReviewDate?: string;
+  /** Whether this exercise is actively tracked in spaced repetition review */
+  inReview?: boolean;
+  /** Local YYYY-MM-DD of the most recent review step (prevents same-day double-advance) */
+  lastReviewedDate?: string;
   updatedAt: number;
 }
 
@@ -127,6 +133,7 @@ export interface NoteRecord {
   /** Spaced review scheduling (+0, +1, +3, +7, +14, +30) */
   reviewStageIndex?: number;
   nextReviewDate?: string;
+  lastReviewedDate?: string;
   /** Links a Notebook entry to a "What else I learned today" item so they stay synced */
   linkedSpacedId?: string;
   updatedAt: number;
@@ -251,12 +258,17 @@ export const DEFAULT_WEEKLY_PLAN: WeeklyPlan = {
 };
 
 const REVIEW_INTERVAL_DAYS: Record<MasteryStage, number> = {
-  1: 1,
-  2: 2,
-  3: 4,
-  4: 10,
-  5: 21,
+  1: 1,  // +1d
+  2: 3,  // +3d
+  3: 7,  // +7d
+  4: 14, // +14d
+  5: 30, // +30d
 };
+
+function dateKeyToLocalMidnightMs(dateKey: string): number {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  return new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+}
 
 export async function upsertMastery(params: {
   contextId: string;
@@ -271,6 +283,7 @@ export async function upsertMastery(params: {
   const db = await getDb();
   const existing = await db.get('mastery', params.contextId);
   const now = Date.now();
+  const today = getLocalDateKey();
 
   let stage: MasteryStage = existing?.stage ?? 1;
   if (params.exactStage) {
@@ -287,8 +300,15 @@ export async function upsertMastery(params: {
   if (params.outcome === 'assisted') assistedCount += 1;
   if (params.outcome === 'wrong') wrongCount += 1;
 
-  const days = params.outcome === 'wrong' ? 0.5 : REVIEW_INTERVAL_DAYS[stage];
-  const nextReviewAt = now + days * 24 * 60 * 60 * 1000;
+  // Calendar-day +0 / +1 / +3 / +7 / +14 / +30 scheduling (no 24h clock-hour drift)
+  const days =
+    params.outcome === 'wrong'
+      ? 0
+      : params.outcome === 'assisted'
+      ? 1
+      : REVIEW_INTERVAL_DAYS[stage];
+  const nextReviewDate = addDaysToDateKey(today, days);
+  const nextReviewAt = dateKeyToLocalMidnightMs(nextReviewDate);
 
   const next: MasteryRecord = {
     contextId: params.contextId,
@@ -302,6 +322,7 @@ export async function upsertMastery(params: {
     wrongCount,
     updatedAt: now,
     nextReviewAt,
+    nextReviewDate,
   };
 
   await db.put('mastery', next);
@@ -313,27 +334,61 @@ export async function recordAttempt(attempt: Omit<AttemptRecord, 'updatedAt'>): 
   const existing = await db.get('attempts', attempt.itemId);
   const today = getLocalDateKey();
 
-  // Compute spaced-review scheduling for exercises automatically:
-  // - Missed or marked "Revisit in Review" -> due today (+0d)
-  // - Marked "Close" or assisted -> due tomorrow (+1d)
-  // - Answered correctly -> advance spaced stage (+1, +3, +7, +14, +30)
+  const wasInReview = Boolean(
+    existing &&
+      (existing.inReview ||
+        existing.rating === 'revisit' ||
+        existing.rating === 'close' ||
+        !existing.correct)
+  );
+
   let reviewStageIndex = attempt.reviewStageIndex ?? existing?.reviewStageIndex ?? 0;
   let nextReviewDate = attempt.nextReviewDate;
+  let inReview = existing?.inReview ?? false;
+  let lastReviewedDate = existing?.lastReviewedDate;
 
   if (!nextReviewDate) {
     if (attempt.rating === 'revisit' || !attempt.correct) {
+      // Missed or marked "Revisit in Review" -> reset to +0d (due today)
+      inReview = true;
       reviewStageIndex = 0;
       nextReviewDate = today;
+      lastReviewedDate = today;
     } else if (attempt.rating === 'close' || attempt.assisted) {
-      reviewStageIndex = Math.max(1, reviewStageIndex);
-      nextReviewDate = addDaysToDateKey(today, SR_INTERVALS[Math.min(reviewStageIndex, SR_INTERVALS.length - 1)]);
+      // Marked "Close" or assisted -> schedule +1d (tomorrow)
+      inReview = true;
+      reviewStageIndex = 1;
+      nextReviewDate = addDaysToDateKey(today, SR_INTERVALS[1]);
+      lastReviewedDate = today;
+    } else if (wasInReview) {
+      // Answered correctly while in the review loop -> advance one step (+1 -> +3 -> +7 -> +14 -> +30 -> done)
+      const alreadyAdvancedToday =
+        existing?.lastReviewedDate === today &&
+        Boolean(existing?.correct) &&
+        Boolean(existing?.nextReviewDate && existing.nextReviewDate > today);
+
+      if (alreadyAdvancedToday) {
+        inReview = Boolean(existing?.inReview);
+        reviewStageIndex = existing?.reviewStageIndex ?? 1;
+        nextReviewDate = existing?.nextReviewDate;
+      } else {
+        const nextStage = Math.min(SR_INTERVALS.length, (existing?.reviewStageIndex ?? 0) + 1);
+        reviewStageIndex = nextStage;
+        lastReviewedDate = today;
+        if (nextStage < SR_INTERVALS.length) {
+          inReview = true;
+          nextReviewDate = addDaysToDateKey(today, SR_INTERVALS[nextStage]);
+        } else {
+          // Completed full +0/+1/+3/+7/+14/+30 cycle -> graduated!
+          inReview = false;
+          nextReviewDate = undefined;
+        }
+      }
     } else {
-      const nextStage = Math.min(SR_INTERVALS.length, (existing?.reviewStageIndex ?? 0) + 1);
-      reviewStageIndex = nextStage;
-      nextReviewDate =
-        nextStage < SR_INTERVALS.length
-          ? addDaysToDateKey(today, SR_INTERVALS[nextStage])
-          : addDaysToDateKey(today, 30);
+      // Clean first-try correct answer in unit practice -> no need to flood tomorrow's review queue
+      inReview = false;
+      reviewStageIndex = SR_INTERVALS.length;
+      nextReviewDate = undefined;
     }
   }
 
@@ -341,6 +396,8 @@ export async function recordAttempt(attempt: Omit<AttemptRecord, 'updatedAt'>): 
     ...attempt,
     reviewStageIndex,
     nextReviewDate,
+    inReview,
+    lastReviewedDate,
     updatedAt: Date.now(),
   };
   await db.put('attempts', full);
@@ -417,6 +474,14 @@ export async function markNoteReviewed(id: string): Promise<NoteRecord | null> {
   const existing = await db.get('notes', id);
   if (!existing) return null;
   const today = getLocalDateKey();
+  // Prevent accidental double-click advancing two stages on the exact same day
+  if (
+    existing.lastReviewedDate === today &&
+    existing.nextReviewDate &&
+    existing.nextReviewDate > today
+  ) {
+    return existing;
+  }
   const currStage = existing.reviewStageIndex ?? 0;
   const nextStage = Math.min(SR_INTERVALS.length, currStage + 1);
   const nextDue =
@@ -427,6 +492,7 @@ export async function markNoteReviewed(id: string): Promise<NoteRecord | null> {
     ...existing,
     reviewStageIndex: nextStage,
     nextReviewDate: nextDue,
+    lastReviewedDate: today,
     updatedAt: Date.now(),
   };
   await db.put('notes', updated);
@@ -644,6 +710,7 @@ export function getDailyReviewSummary(snapshot: LearnerSnapshot) {
     if (a.rating === 'revisit') return true;
     if (!a.correct) return true;
     if (
+      a.inReview !== false &&
       a.nextReviewDate &&
       a.nextReviewDate <= todayKey &&
       (a.reviewStageIndex ?? 0) < SR_INTERVALS.length
@@ -653,9 +720,10 @@ export function getDailyReviewSummary(snapshot: LearnerSnapshot) {
     return false;
   });
 
-  const dueVocab = Object.values(snapshot.mastery).filter(
-    (m) => m.nextReviewAt <= now || m.wrongCount > m.correctCount
-  );
+  const dueVocab = Object.values(snapshot.mastery).filter((m) => {
+    if (m.nextReviewDate) return m.nextReviewDate <= todayKey || m.wrongCount > m.correctCount;
+    return m.nextReviewAt <= now || m.wrongCount > m.correctCount;
+  });
 
   const dueSpaced = snapshot.spacedItems.filter(
     (it) => it.stageIndex < SR_INTERVALS.length && it.nextDueDate <= todayKey

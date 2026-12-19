@@ -6,7 +6,7 @@
  */
 import React, { useEffect, useMemo, useState } from 'react';
 import { Bookmark, ExternalLink, Search } from 'lucide-react';
-import { loadSpeakingInventory } from '../data/speakingLoader';
+import { loadSpeakingInventory, stripParentheticalSubject } from '../data/speakingLoader';
 import { useLearner } from '../context/LearnerContext';
 import type { SpeakingInventoryPhrase, SpeakingManifestItem } from '../types/speaking';
 import { SpeakButton } from '../components/SpeakButton';
@@ -45,10 +45,16 @@ export function SpeakingInventoryPage({
     };
   }, []);
 
-  const manifestById = useMemo(
-    () => new Map(manifestItems.map((m) => [m.id, m])),
-    [manifestItems]
-  );
+  const manifestIndexById = useMemo(() => {
+    const map = new Map<string, { item: SpeakingManifestItem; displayNum: number }>();
+    let p1 = 0;
+    let p2 = 0;
+    for (const m of manifestItems) {
+      const displayNum = m.kind === 'sp1' ? ++p1 : ++p2;
+      map.set(m.id, { item: m, displayNum });
+    }
+    return map;
+  }, [manifestItems]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -148,7 +154,8 @@ export function SpeakingInventoryPage({
         <div className="stack-sm">
           {filtered.slice(0, limit).map((item) => {
             const saved = isSaved('vocabulary', item.id);
-            const targetManifest = manifestById.get(item.sourceId);
+            const targetEntry = manifestIndexById.get(item.sourceId);
+            const cleanSourceTitle = stripParentheticalSubject(item.sourceTitle);
             return (
               <article
                 key={item.id}
@@ -164,16 +171,16 @@ export function SpeakingInventoryPage({
                     </span>
                   </div>
                   <div className="row" style={{ gap: 6 }}>
-                    {targetManifest && (
+                    {targetEntry && (
                       <button
                         type="button"
                         className="ghost"
                         style={{ padding: '4px 9px', fontSize: 12 }}
-                        onClick={() => onOpenSpeaking(targetManifest)}
+                        onClick={() => onOpenSpeaking(targetEntry.item)}
                       >
                         {item.kind === 'sp1'
-                          ? `Part 1 #${item.sourceNumber}`
-                          : `Part 2 #${item.sourceNumber}`}
+                          ? `Part 1 #${String(targetEntry.displayNum).padStart(2, '0')}`
+                          : `Prompt ${String(targetEntry.displayNum).padStart(2, '0')}`}
                         <ExternalLink size={12} />
                       </button>
                     )}
@@ -198,7 +205,7 @@ export function SpeakingInventoryPage({
                 </div>
                 <div style={{ fontSize: 14 }}>{item.meaning}</div>
                 <div className="muted" style={{ fontSize: 12 }}>
-                  {item.sourceTitle}
+                  {cleanSourceTitle}
                   {item.partTitle ? ` — ${item.partTitle}` : ''}
                 </div>
               </article>

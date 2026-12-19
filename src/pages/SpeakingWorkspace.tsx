@@ -17,19 +17,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  KeyRound,
   Layers,
   Mic,
   NotebookPen,
   PenLine,
   Plus,
   RotateCcw,
-  Save,
   Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
-import { loadSpeakingFile } from '../data/speakingLoader';
+import { loadSpeakingFile, stripParentheticalSubject } from '../data/speakingLoader';
 import { useLearner } from '../context/LearnerContext';
 import type {
   Sp1TopicData,
@@ -57,10 +55,8 @@ import {
   gradeReconstruction,
 } from '../utils/speakingLocalGrader';
 import {
-  getSavedGeminiKey,
   gradeContextTransferBatch,
   gradeSpeakingPromptBatch,
-  setSavedGeminiKey,
 } from '../utils/geminiGrader';
 import { playCelebration, playCorrect, playScaleNote, playWrong } from '../utils/soundEngine';
 
@@ -449,57 +445,7 @@ function LocalVoiceCard({
 }
 
 /* =========================================================
-   GEMINI API KEY BAR (Private localStorage key, never pushed to GitHub)
-   ========================================================= */
-function GeminiKeyBar() {
-  const [keyInput, setKeyInput] = useState(() => getSavedGeminiKey());
-  const [open, setOpen] = useState(false);
-  const [savedFlag, setSavedFlag] = useState(() => Boolean(getSavedGeminiKey()));
-
-  const handleSave = () => {
-    setSavedGeminiKey(keyInput);
-    setSavedFlag(Boolean(keyInput.trim()));
-    setOpen(false);
-  };
-
-  return (
-    <div className="card-flat stack-xs" style={{ padding: '10px 14px' }}>
-      <div className="row-between" style={{ gap: 8 }}>
-        <div className="row" style={{ gap: 8 }}>
-          <KeyRound size={14} />
-          <span style={{ fontSize: 13, fontWeight: 600 }}>
-            Gemini AI Coach {savedFlag ? '(Key connected)' : '(API key needed for Check All)'}
-          </span>
-        </div>
-        <button
-          type="button"
-          className="ghost"
-          style={{ padding: '4px 10px', fontSize: 12.5 }}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? 'Hide' : savedFlag ? 'Change key' : 'Add Gemini API key'}
-        </button>
-      </div>
-      {open && (
-        <div className="row" style={{ gap: 8, marginTop: 4 }}>
-          <input
-            type="password"
-            value={keyInput}
-            onChange={(e) => setKeyInput(e.target.value)}
-            placeholder="Paste your Gemini API key (saved privately in this browser)..."
-            style={{ flex: 1, fontSize: 13 }}
-          />
-          <button type="button" className="primary" onClick={handleSave}>
-            Save key
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* =========================================================
-   BATCHED CONTEXT TRANSFER SECTION (Gemini AI)
+   BATCHED CONTEXT TRANSFER SECTION (Gemini AI via .env / Secret)
    ========================================================= */
 function ContextTransferBatchSection({
   manifestItem,
@@ -643,14 +589,12 @@ function ContextTransferBatchSection({
 
   return (
     <div className="stack-md">
-      <GeminiKeyBar />
-
       {items.map((block, bIdx) => (
         <div key={block.id} className="card stack-md">
           <div className="row-between">
             <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
               <span className="eyebrow">Frame {bIdx + 1}</span>
-              <span className="keyword-pill">{block.target_frame}</span>
+              <span className="frame-pill-pink">{block.target_frame}</span>
             </div>
             <SpeakButton text={block.target_frame} title="Listen to target frame" />
           </div>
@@ -895,8 +839,6 @@ function SpeakingPromptBatchSection({
 
   return (
     <div className="stack-md">
-      <GeminiKeyBar />
-
       {manifestItem.kind === 'sp2' && (
         <div className="card-flat row-between" style={{ padding: '10px 14px' }}>
           <div className="row" style={{ gap: 8 }}>
@@ -1068,9 +1010,19 @@ interface SpeakingWorkspaceProps {
 interface SidebarSection {
   id: string;
   label: string;
+  heading: string;
+  instructions?: string;
   block?: SpeakingExerciseBlock;
   partLabel?: string;
   isNotes?: boolean;
+}
+
+function getGapFillPassNumber(ex: SpeakingExerciseBlock): number {
+  const m = ex.title.match(/Pass\s*(\d+)/i);
+  if (m) return Number(m[1]);
+  if (ex.pass_type === 'grammar') return 1;
+  if (ex.pass_type === 'collocation_and_grammar') return 2;
+  return 3;
 }
 
 export function SpeakingWorkspace({
@@ -1116,56 +1068,99 @@ export function SpeakingWorkspace({
     };
   }, [activeItem.id, activeItem.file]);
 
-  // Build ordered sidebar sections cleanly for SP1 or SP2
+  const displayNumber = itemIdx + 1;
+  const cleanPromptTitle = stripParentheticalSubject(activeItem.title);
+
+  // Build ordered sidebar sections cleanly with cohesive short titles
   const sections: SidebarSection[] = useMemo(() => {
     if (!data) return [];
     const list: SidebarSection[] = [];
     if (activeItem.kind === 'sp1') {
       const sp1 = data as Sp1TopicData;
       for (const ex of sp1.exercises || []) {
-        const shortLabel =
-          ex.template === 'matching'
-            ? 'Matching'
-            : ex.template === 'gap_fill'
-            ? ex.title.replace(/^.*Pass (\d+).*$/i, 'Gap-Fill Pass $1')
-            : ex.template === 'error_correction'
-            ? 'Error Correction'
-            : ex.template === 'reconstruction'
-            ? 'Reconstruction'
-            : ex.template === 'context_transfer'
-            ? 'Context Transfer'
-            : 'Speaking Prompts';
-        list.push({ id: `ex_${ex.order}`, label: shortLabel, block: ex });
+        let label = ex.title;
+        let heading = ex.title;
+        if (ex.template === 'matching') {
+          label = 'Matching';
+          heading = 'Matching';
+        } else if (ex.template === 'gap_fill') {
+          const passNum = getGapFillPassNumber(ex);
+          label = `Gap-Fill ${passNum}`;
+          heading = `Gap-Fill ${passNum}`;
+        } else if (ex.template === 'error_correction') {
+          label = 'Error Correction';
+          heading = 'Error Correction';
+        } else if (ex.template === 'reconstruction') {
+          label = 'Reconstruction';
+          heading = 'Sentence Reconstruction';
+        } else if (ex.template === 'context_transfer') {
+          label = 'Context Transfer';
+          heading = 'Context Transfer';
+        } else if (ex.template === 'speaking_prompt') {
+          label = 'Speaking Prompts';
+          heading = 'Speaking Prompts';
+        }
+        list.push({
+          id: `ex_${ex.order}`,
+          label,
+          heading,
+          instructions: ex.instructions,
+          block: ex,
+        });
       }
     } else {
       const sp2 = data as Sp2CardData;
       for (const part of sp2.parts || []) {
         for (const ex of part.exercises || []) {
-          const shortType =
-            ex.template === 'matching'
-              ? 'Matching'
-              : ex.template === 'gap_fill'
-              ? ex.title.replace(/^.*Pass (\d+).*$/i, 'Gap-Fill $1')
-              : 'Reconstruction';
+          let shortType = 'Reconstruction';
+          if (ex.template === 'matching') {
+            shortType = 'Matching';
+          } else if (ex.template === 'gap_fill') {
+            shortType = `Gap-Fill ${getGapFillPassNumber(ex)}`;
+          }
           list.push({
             id: `${part.part_id}_ex_${ex.order}`,
             label: `P${part.part_number}: ${shortType}`,
+            heading: `Part ${part.part_number} ${shortType}`,
+            instructions: ex.instructions,
             partLabel: `Part ${part.part_number}: ${part.title}`,
             block: ex,
           });
         }
       }
       for (const ex of sp2.consolidation_exercises || []) {
-        const label =
-          ex.template === 'error_correction'
-            ? 'Error Correction'
-            : ex.template === 'context_transfer'
-            ? 'Context Transfer'
-            : '2-Min Speaking';
-        list.push({ id: `cons_${ex.order}`, label, partLabel: 'Consolidation', block: ex });
+        if (ex.template === 'error_correction') {
+          list.push({
+            id: `cons_${ex.order}`,
+            label: 'Error Correction',
+            heading: 'Error Correction',
+            instructions: ex.instructions,
+            partLabel: 'Consolidation',
+            block: ex,
+          });
+        } else if (ex.template === 'context_transfer') {
+          list.push({
+            id: `cons_${ex.order}`,
+            label: 'Context Transfer',
+            heading: 'Cross-Topic IELTS Practice',
+            instructions: ex.instructions,
+            partLabel: 'Consolidation',
+            block: ex,
+          });
+        } else {
+          list.push({
+            id: `cons_${ex.order}`,
+            label: '2-Minute Speaking',
+            heading: '2-Minute Speaking',
+            instructions:
+              'Deliver the full 2-minute talk aloud using the notes. Then, there is a model answer.',
+            partLabel: 'Consolidation',
+            block: ex,
+          });
+        }
       }
     }
-    list.push({ id: 'speaking_notes', label: 'Notes', isNotes: true });
+    list.push({ id: 'speaking_notes', label: 'Notes', heading: 'Notes', isNotes: true });
     return list;
   }, [data, activeItem.kind]);
 
@@ -1274,9 +1269,10 @@ export function SpeakingWorkspace({
             {activeItem.kind === 'sp1' ? 'Speaking Part 1' : 'Speaking Part 2'}
           </button>
           <span style={{ opacity: 0.5 }}>/</span>
-          <strong style={{ fontSize: 15.5 }}>
-            {activeItem.kind === 'sp1' ? 'Topic' : 'Card'} {String(activeItem.number).padStart(2, '0')}
-            {activeItem.subject ? ` — ${activeItem.subject}` : ''}
+          <strong style={{ fontSize: 15.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {activeItem.kind === 'sp1'
+              ? `Topic ${String(displayNumber).padStart(2, '0')} — ${cleanPromptTitle}`
+              : `Prompt ${String(displayNumber).padStart(2, '0')} — ${cleanPromptTitle}`}
           </strong>
         </div>
         <div />
@@ -1300,8 +1296,8 @@ export function SpeakingWorkspace({
                 <ChevronLeft size={16} />
               </button>
               <span>
-                {activeItem.kind === 'sp1' ? 'Topic' : 'Card'}{' '}
-                {String(activeItem.number).padStart(2, '0')} / {manifestList.length}
+                {activeItem.kind === 'sp1' ? 'Topic' : 'Prompt'}{' '}
+                {String(displayNumber).padStart(2, '0')} / {manifestList.length}
               </span>
               <button
                 type="button"
@@ -1318,7 +1314,7 @@ export function SpeakingWorkspace({
             </div>
 
             <div className="unit-name-box">
-              <div className="unit-title">{activeItem.title}</div>
+              <div className="unit-title">{cleanPromptTitle}</div>
               {activeItem.subject && (
                 <div className="muted" style={{ fontSize: 12, marginTop: 3 }}>
                   {activeItem.subject}
@@ -1427,11 +1423,11 @@ export function SpeakingWorkspace({
             ) : (
               <div className="stack-lg">
                 <div>
-                  <div className="eyebrow">{activeSec.partLabel || activeItem.title}</div>
-                  <h1 style={{ marginTop: 4 }}>{activeSec.block?.title}</h1>
-                  {activeSec.block?.instructions && (
+                  <div className="eyebrow">{activeSec.partLabel || cleanPromptTitle}</div>
+                  <h1 style={{ marginTop: 4 }}>{activeSec.heading}</h1>
+                  {activeSec.instructions && (
                     <p className="muted" style={{ marginTop: 6, fontSize: 14 }}>
-                      {activeSec.block.instructions}
+                      {activeSec.instructions}
                     </p>
                   )}
                 </div>
