@@ -48,6 +48,10 @@ import { SidebarFooter } from '../components/SidebarFooter';
 import { PinkBattery } from '../components/PinkBattery';
 import { SpeakButton } from '../components/SpeakButton';
 import { DictateButton, stopAllDictation } from '../components/DictateButton';
+import {
+  VoiceRecordTranscribeButton,
+  stopAllVoiceRecorders,
+} from '../components/VoiceRecordTranscribeButton';
 import { NoteEditor } from '../components/NoteEditor';
 import { SpeakingFeedbackBox } from '../components/SpeakingFeedbackBox';
 import { TopBarQuickTools } from '../components/TopBarQuickTools';
@@ -579,8 +583,15 @@ function ContextTransferBatchSection({
     return init;
   });
   const [interims, setInterims] = useState<Record<string, string>>({});
+  const [audioBlobs, setAudioBlobs] = useState<Record<string, { blob: Blob; url: string; dur: number }>>({});
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      Object.values(audioBlobs).forEach((a) => URL.revokeObjectURL(a.url));
+    };
+  }, []);
 
   const reviewSet = useMemo(
     () => new Set(snapshot.speakingReviewQueue.map((q) => q.queue_id)),
@@ -589,6 +600,7 @@ function ContextTransferBatchSection({
 
   const handleCheckAll = async () => {
     stopAllDictation();
+    stopAllVoiceRecorders();
     setChecking(true);
     setError(null);
     try {
@@ -661,7 +673,10 @@ function ContextTransferBatchSection({
 
   const handleResetAll = async () => {
     stopAllDictation();
+    stopAllVoiceRecorders();
     await clearSpeakingFeedbackKeys(flatRows.map((r) => r.storageKey));
+    Object.values(audioBlobs).forEach((a) => URL.revokeObjectURL(a.url));
+    setAudioBlobs({});
     setTranscripts({});
   };
 
@@ -717,10 +732,18 @@ function ContextTransferBatchSection({
                     </div>
                   )}
 
+                  {audioBlobs[item_id] && (
+                    <audio
+                      controls
+                      src={audioBlobs[item_id].url}
+                      style={{ width: '100%', height: 36 }}
+                    />
+                  )}
+
                   <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-                    <DictateButton
+                    <VoiceRecordTranscribeButton
                       compact
-                      label="Record"
+                      label={audioBlobs[item_id] ? 'Record again' : 'Record & transcribe'}
                       onInterimChange={(txt) =>
                         setInterims((prev) => ({ ...prev, [item_id]: txt }))
                       }
@@ -732,13 +755,24 @@ function ContextTransferBatchSection({
                             : chunk,
                         }))
                       }
+                      onAudioReady={(blob, dur) => {
+                        setAudioBlobs((prev) => {
+                          if (prev[item_id]) URL.revokeObjectURL(prev[item_id].url);
+                          return {
+                            ...prev,
+                            [item_id]: { blob, url: URL.createObjectURL(blob), dur },
+                          };
+                        });
+                      }}
+                      onError={setError}
                     />
-                    {(transcripts[item_id] ?? '').trim() && (
+                    {((transcripts[item_id] ?? '').trim() || audioBlobs[item_id]) && (
                       <button
                         type="button"
                         className="ghost"
                         onClick={async () => {
                           const txt = (transcripts[item_id] ?? '').trim();
+                          const rec = audioBlobs[item_id];
                           await upsertPortfolio({
                             id: `sp-transfer:${storageKey}`,
                             kind: 'speaking_transfer',
@@ -747,6 +781,9 @@ function ContextTransferBatchSection({
                             topicId: stripParentheticalSubject(manifestItem.title),
                             text: txt,
                             wordCount: txt.split(/\s+/).filter(Boolean).length,
+                            audioBlob: rec?.blob,
+                            audioMime: rec?.blob.type,
+                            durationSec: rec?.dur,
                             selfNotes: modelAns ? `Model: ${modelAns}` : undefined,
                           });
                           playCorrect();
@@ -850,9 +887,16 @@ function SpeakingPromptBatchSection({
     return init;
   });
   const [interims, setInterims] = useState<Record<string, string>>({});
+  const [audioBlobs, setAudioBlobs] = useState<Record<string, { blob: Blob; url: string; dur: number }>>({});
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [countdown, setCountdown] = useState<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      Object.values(audioBlobs).forEach((a) => URL.revokeObjectURL(a.url));
+    };
+  }, []);
 
   useEffect(() => {
     if (countdown === null || countdown <= 0) return;
@@ -945,7 +989,10 @@ function SpeakingPromptBatchSection({
 
   const handleResetAll = async () => {
     stopAllDictation();
+    stopAllVoiceRecorders();
     await clearSpeakingFeedbackKeys(items.map((it) => `${manifestItem.file}::${it.id}`));
+    Object.values(audioBlobs).forEach((a) => URL.revokeObjectURL(a.url));
+    setAudioBlobs({});
     setTranscripts({});
   };
 
@@ -1044,9 +1091,17 @@ function SpeakingPromptBatchSection({
               </div>
             )}
 
+            {audioBlobs[it.id] && (
+              <audio
+                controls
+                src={audioBlobs[it.id].url}
+                style={{ width: '100%', height: 38 }}
+              />
+            )}
+
             <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-              <DictateButton
-                label="Record answer"
+              <VoiceRecordTranscribeButton
+                label={audioBlobs[it.id] ? 'Record again' : 'Record & transcribe'}
                 onInterimChange={(txt) => setInterims((prev) => ({ ...prev, [it.id]: txt }))}
                 onTranscriptCommit={(chunk) =>
                   setTranscripts((prev) => ({
@@ -1054,13 +1109,24 @@ function SpeakingPromptBatchSection({
                     [it.id]: prev[it.id]?.trim() ? `${prev[it.id].trim()} ${chunk}` : chunk,
                   }))
                 }
+                onAudioReady={(blob, dur) => {
+                  setAudioBlobs((prev) => {
+                    if (prev[it.id]) URL.revokeObjectURL(prev[it.id].url);
+                    return {
+                      ...prev,
+                      [it.id]: { blob, url: URL.createObjectURL(blob), dur },
+                    };
+                  });
+                }}
+                onError={setError}
               />
-              {(transcripts[it.id] ?? '').trim() && (
+              {((transcripts[it.id] ?? '').trim() || audioBlobs[it.id]) && (
                 <button
                   type="button"
                   className="ghost"
                   onClick={async () => {
                     const txt = (transcripts[it.id] ?? '').trim();
+                    const rec = audioBlobs[it.id];
                     await upsertPortfolio({
                       id: `sp-prompt:${storageKey}`,
                       kind: 'speaking',
@@ -1069,6 +1135,9 @@ function SpeakingPromptBatchSection({
                       topicId: stripParentheticalSubject(manifestItem.title),
                       text: txt,
                       wordCount: txt.split(/\s+/).filter(Boolean).length,
+                      audioBlob: rec?.blob,
+                      audioMime: rec?.blob.type,
+                      durationSec: rec?.dur,
                       selfNotes: fb?.verdict ? `Feedback: ${fb.verdict}` : undefined,
                     });
                     playCorrect();

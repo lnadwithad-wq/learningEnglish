@@ -1,47 +1,68 @@
 /**
  * AudioRecorder.tsx
  *
- * Browser-native speaking recorder using MediaRecorder.
- * Saves audio Blobs directly into IndexedDB Portfolio — completely offline, no server required.
+ * Upgraded Speaking Practice inside Writing Units:
+ *  - Single-click simultaneous Voice Recording + Live Transcription (`VoiceRecordTranscribeButton`)
+ *  - Instant `<audio controls>` playback so Mandy hears how she sounds
+ *  - Gemini AI Speaking Coach grading (`gradeSpeakingPromptBatch`) with `Save to Notes`
+ *    and Spaced Repetition (`speakingReviewQueue`, advancing to next SR day on every check!)
+ *  - Saves both audio Blob + transcript into IndexedDB Portfolio
  */
-import React, { useEffect, useRef, useState } from 'react';
-import { Mic, Save, Square, Trash2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Save, Sparkles, Trash2 } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
+import { gradeSpeakingPromptBatch } from '../../utils/geminiGrader';
 import { playCorrect } from '../../utils/soundEngine';
-import { DictateButton, stopAllDictation } from '../DictateButton';
+import { SpeakingFeedbackBox } from '../SpeakingFeedbackBox';
+import { SpeakButton } from '../SpeakButton';
+import {
+  VoiceRecordTranscribeButton,
+  stopAllVoiceRecorders,
+} from '../VoiceRecordTranscribeButton';
 
 interface AudioRecorderProps {
   promptId: string;
   topicId?: string;
+  topicTitle?: string;
   unitId?: string;
   eyebrow?: string;
   prompt: string;
+  targetPhrases?: string[];
   onSaved?: () => void;
 }
 
 export function AudioRecorder({
   promptId,
   topicId,
+  topicTitle,
   unitId,
   eyebrow,
   prompt,
+  targetPhrases = [],
   onSaved,
 }: AudioRecorderProps) {
-  const { snapshot, upsertPortfolio, showToast } = useLearner();
-  const existing = snapshot.portfolio.find((p) => p.promptId === promptId && p.kind === 'speaking');
+  const {
+    snapshot,
+    upsertPortfolio,
+    logAttempt,
+    saveSpeakingFeedbackBatch,
+    pushSpeakingReview,
+    removeSpeakingReview,
+    showToast,
+  } = useLearner();
 
-  const [recording, setRecording] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
+  const existing = snapshot.portfolio.find((p) => p.promptId === promptId && p.kind === 'speaking');
+  const storageKey = `writing-sp::${promptId}`;
+  const savedFeedback = snapshot.speakingFeedback?.[storageKey];
+  const inReview = snapshot.speakingReviewQueue.some((q) => q.queue_id === storageKey);
+
   const [blob, setBlob] = useState<Blob | null>(existing?.audioBlob ?? null);
+  const [durationSec, setDurationSec] = useState<number>(existing?.durationSec ?? 0);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [notes, setNotes] = useState(existing?.text ?? '');
   const [interim, setInterim] = useState('');
   const [error, setError] = useState<string | null>(null);
-
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
-  const timerRef = useRef<number | null>(null);
-  const speechRecRef = useRef<{ stop: () => void } | null>(null);
+  const [checking, setChecking] = useState(false);
 
   useEffect(() => {
     if (!blob) {
@@ -53,183 +74,148 @@ export function AudioRecorder({
     return () => URL.revokeObjectURL(url);
   }, [blob]);
 
-  const startRecording = async () => {
+  const handleCheckWithGemini = async () => {
+    stopAllVoiceRecorders();
+    if (!notes.trim()) return;
+    setChecking(true);
     setError(null);
-    if (!navigator.mediaDevices?.getUserMedia) {
-      setError('Microphone recording is not supported in this browser.');
-      return;
-    }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mr = new MediaRecorder(stream);
-      chunksRef.current = [];
-      mr.ondataavailable = (e) => {
-        if (e.data.size > 0) chunksRef.current.push(e.data);
-      };
-      mr.onstop = () => {
-        const nextBlob = new Blob(chunksRef.current, { type: mr.mimeType || 'audio/webm' });
-        setBlob(nextBlob);
-        stream.getTracks().forEach((t) => t.stop());
-      };
-      mr.start();
-      mediaRecorderRef.current = mr;
-      setElapsed(0);
-      setRecording(true);
-      timerRef.current = window.setInterval(() => setElapsed((s) => s + 1), 1000);
-
-      // Start live Chrome speech-to-text transcript alongside audio recording when supported
-      try {
-        const w = window as unknown as {
-          SpeechRecognition?: new () => {
-            continuous: boolean;
-            interimResults: boolean;
-            lang: string;
-            onresult: ((ev: {
-              resultIndex: number;
-              results: { length: number; [i: number]: { isFinal: boolean; [j: number]: { transcript: string } } };
-            }) => void) | null;
-            onerror: (() => void) | null;
-            onend: (() => void) | null;
-            start: () => void;
-            stop: () => void;
-          };
-          webkitSpeechRecognition?: new () => {
-            continuous: boolean;
-            interimResults: boolean;
-            lang: string;
-            onresult: ((ev: {
-              resultIndex: number;
-              results: { length: number; [i: number]: { isFinal: boolean; [j: number]: { transcript: string } } };
-            }) => void) | null;
-            onerror: (() => void) | null;
-            onend: (() => void) | null;
-            start: () => void;
-            stop: () => void;
-          };
-        };
-        const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
-        if (Ctor) {
-          const rec = new Ctor();
-          rec.continuous = true;
-          rec.interimResults = true;
-          rec.lang = 'en-US';
-          rec.onresult = (ev) => {
-            let finalText = '';
-            let interimText = '';
-            for (let i = ev.resultIndex; i < ev.results.length; i++) {
-              const r = ev.results[i];
-              const chunk = r[0]?.transcript ?? '';
-              if (r.isFinal) finalText += chunk;
-              else interimText += chunk;
-            }
-            setInterim(interimText.trim());
-            if (finalText.trim()) {
-              setNotes((prev) => (prev.trim() ? `${prev.trim()} ${finalText.trim()}` : finalText.trim()));
-            }
-          };
-          rec.onerror = () => {};
-          rec.onend = () => setInterim('');
-          rec.start();
-          speechRecRef.current = rec;
+      const results = await gradeSpeakingPromptBatch('Speaking Part 1', [
+        {
+          item_id: promptId,
+          question: prompt,
+          cue_points: [],
+          target_phrases: targetPhrases,
+          model_answer: '',
+          user_transcript: notes,
+        },
+      ]);
+      const res = results[0];
+      if (res) {
+        await saveSpeakingFeedbackBatch({ [storageKey]: res });
+        if (res.status !== 'missing') {
+          await logAttempt({
+            itemId: storageKey,
+            kind: 'sp_prompt',
+            topicId: topicId || 'WRITING',
+            unitId,
+            correct: res.status === 'natural',
+            assisted: res.status === 'works_missing_target',
+            answer: notes,
+            rating:
+              res.status === 'natural'
+                ? 'correct'
+                : res.status === 'works_missing_target'
+                ? 'close'
+                : 'revisit',
+          });
+          await pushSpeakingReview(
+            {
+              queue_id: storageKey,
+              file: 'writing-unit',
+              sourceId: topicId || 'WRITING',
+              kind: 'sp1',
+              topic_title: topicTitle || 'Writing Unit Speaking',
+              template: 'speaking_prompt',
+              item_id: promptId,
+              question: prompt,
+              target: targetPhrases,
+              cue_points: [],
+              model_answer: '',
+              last_status: res.status,
+              saved_feedback: res,
+              pushed_at: new Date().toISOString(),
+            },
+            { advanceToNextSrDay: true }
+          );
+          if (res.status === 'natural') playCorrect();
         }
-      } catch {
-        // Live transcript is best-effort; recording continues unaffected
+        showToast('Speaking feedback ready & saved');
       }
-    } catch {
-      setError('Microphone access was denied. You can still type spoken outline notes below.');
+    } catch (e) {
+      setError(String(e instanceof Error ? e.message : e));
+    } finally {
+      setChecking(false);
     }
-  };
-
-  const stopRecording = () => {
-    if (mediaRecorderRef.current && recording) {
-      mediaRecorderRef.current.stop();
-    }
-    try {
-      speechRecRef.current?.stop();
-    } catch {
-      // ignore
-    }
-    speechRecRef.current = null;
-    setInterim('');
-    if (timerRef.current) window.clearInterval(timerRef.current);
-    setRecording(false);
   };
 
   const handleSave = async () => {
-    stopAllDictation();
+    stopAllVoiceRecorders();
     if (!blob && !notes.trim()) return;
     await upsertPortfolio({
       id: existing?.id ?? `speaking:${promptId}`,
       kind: 'speaking',
       promptId,
       promptText: prompt,
-      topicId,
+      topicId: topicTitle || topicId,
       unitId,
       text: notes.trim(),
       wordCount: notes.trim().split(/\s+/).filter(Boolean).length,
       audioBlob: blob ?? undefined,
       audioMime: blob?.type,
-      durationSec: elapsed || existing?.durationSec || 0,
+      durationSec: durationSec || existing?.durationSec || 0,
+      selfNotes: savedFeedback?.verdict ? `Feedback: ${savedFeedback.verdict}` : undefined,
     });
     playCorrect();
     showToast('Speaking response saved to Portfolio');
     onSaved?.();
   };
 
-  const formatTimer = (sec: number) =>
-    `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-
   return (
     <div className="exercise-box">
       <div className="row-between">
         <span className="eyebrow">{eyebrow || 'Speaking prompt'}</span>
-        {(recording || elapsed > 0) && (
-          <span className={`pill ${recording ? 'pill-rose' : ''}`}>{formatTimer(elapsed)}</span>
-        )}
+        <SpeakButton text={prompt} title="Listen to prompt" />
       </div>
 
       <p style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.45 }}>{prompt}</p>
 
+      {targetPhrases.length > 0 && (
+        <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
+          {targetPhrases.map((tp, i) => (
+            <span key={i} className="pill" style={{ fontSize: 12 }}>
+              {tp}
+            </span>
+          ))}
+        </div>
+      )}
+
       {error && (
-        <div className="card-flat" style={{ background: 'var(--gold)', fontSize: 13 }}>
+        <div className="card-flat" style={{ background: 'var(--rose)', color: '#7a2c3c', fontSize: 13 }}>
           {error}
         </div>
       )}
 
-      <div className="row" style={{ flexWrap: 'wrap' }}>
-        {!recording ? (
-          <button type="button" className="primary" onClick={startRecording}>
-            <Mic size={14} />
-            {blob ? 'Record again' : 'Start recording'}
-          </button>
-        ) : (
-          <button type="button" className="primary" onClick={stopRecording}>
-            <Square size={14} />
-            Stop ({formatTimer(elapsed)})
-          </button>
-        )}
+      <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
+        <VoiceRecordTranscribeButton
+          label={blob ? 'Record again' : 'Record & transcribe'}
+          onInterimChange={setInterim}
+          onTranscriptCommit={(chunk) =>
+            setNotes((prev) => (prev.trim() ? `${prev.trim()} ${chunk}` : chunk))
+          }
+          onAudioReady={(nextBlob, dur) => {
+            setBlob(nextBlob);
+            setDurationSec(dur);
+          }}
+          onError={setError}
+        />
 
-        {!recording && (
-          <DictateButton
-            label="Dictate transcript"
-            onInterimChange={setInterim}
-            onTranscriptCommit={(chunk) =>
-              setNotes((prev) => (prev.trim() ? `${prev.trim()} ${chunk}` : chunk))
-            }
-          />
-        )}
-
-        {blob && !recording && (
-          <button type="button" className="ghost" onClick={() => setBlob(null)}>
+        {blob && (
+          <button
+            type="button"
+            className="ghost"
+            onClick={() => {
+              setBlob(null);
+              setDurationSec(0);
+            }}
+          >
             <Trash2 size={14} />
             Discard audio
           </button>
         )}
       </div>
 
-      {audioUrl && (
-        <audio controls src={audioUrl} style={{ width: '100%', height: 40 }} />
-      )}
+      {audioUrl && <audio controls src={audioUrl} style={{ width: '100%', height: 40 }} />}
 
       {interim && (
         <div className="muted" style={{ fontSize: 12.5, fontStyle: 'italic' }}>
@@ -245,15 +231,60 @@ export function AudioRecorder({
         style={{ width: '100%', resize: 'vertical', fontSize: 14 }}
       />
 
-      <div className="row-between">
+      <div className="row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
         <span className="muted" style={{ fontSize: 12 }}>
-          {existing ? `Saved ${new Date(existing.updatedAt).toLocaleString()}` : 'Stored locally in your browser'}
+          {existing ? `Saved ${new Date(existing.updatedAt).toLocaleString()}` : ''}
         </span>
-        <button type="button" onClick={handleSave} disabled={!blob && !notes.trim()}>
-          <Save size={14} />
-          Save to Portfolio
-        </button>
+        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            disabled={!notes.trim() || checking}
+            onClick={handleCheckWithGemini}
+          >
+            <Sparkles size={14} />
+            {checking ? 'Checking with Gemini...' : 'Check with Gemini'}
+          </button>
+          <button type="button" className="primary" onClick={handleSave} disabled={!blob && !notes.trim()}>
+            <Save size={14} />
+            Save to Portfolio
+          </button>
+        </div>
       </div>
+
+      {savedFeedback && (
+        <SpeakingFeedbackBox
+          feedback={savedFeedback}
+          inReview={inReview}
+          noteContext={{
+            noteId: `sp-fb:${storageKey}`,
+            topicId,
+            title: `${topicTitle || 'Unit'} — Speaking feedback`,
+            question: prompt,
+          }}
+          onToggleReview={() => {
+            if (inReview) {
+              removeSpeakingReview(storageKey);
+            } else {
+              pushSpeakingReview({
+                queue_id: storageKey,
+                file: 'writing-unit',
+                sourceId: topicId || 'WRITING',
+                kind: 'sp1',
+                topic_title: topicTitle || 'Writing Unit Speaking',
+                template: 'speaking_prompt',
+                item_id: promptId,
+                question: prompt,
+                target: targetPhrases,
+                cue_points: [],
+                model_answer: '',
+                last_status: savedFeedback.status,
+                saved_feedback: savedFeedback,
+                pushed_at: new Date().toISOString(),
+              });
+            }
+          }}
+        />
+      )}
     </div>
   );
 }

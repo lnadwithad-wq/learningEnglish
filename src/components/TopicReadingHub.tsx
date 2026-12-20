@@ -27,6 +27,7 @@ import { useLearner } from '../context/LearnerContext';
 import type { NormalizedTopicOverlay, RewriteItem, SourceMiningItem } from '../types/curriculum';
 import { ProseGuideView } from './ProseGuideView';
 import { SentenceEditor } from './exercises/SentenceEditor';
+import { WritingSentenceBatchSection } from './exercises/WritingSentenceBatchSection';
 import { CleanSelect } from './CleanSelect';
 import { SpeakButton } from './SpeakButton';
 import { NoteEditor } from './NoteEditor';
@@ -612,8 +613,13 @@ export function TopicReadingHub({
               <p className="muted">No exercises match this filter.</p>
             </div>
           ) : (
-            <div className="stack-md">
-              {pagedPractice.map((rw, idx) => {
+            <WritingSentenceBatchSection
+              key={`cp-${topicMeta.topic_id}-${safePage}-${sourceFilter}-${modeFilter}-${focusedConstructId || 'all'}`}
+              kind="source_rewrite"
+              topicId={topicMeta.topic_id}
+              topicTitle={topicMeta.title}
+              unitId={`${topicMeta.topic_id}-READING`}
+              items={pagedPractice.map((rw, idx) => {
                 const absoluteIdx = safePage * PAGE_SIZE + idx + 1;
                 const linked = getLinkedConstructs(rw);
                 const primaryConstruct = linked[0];
@@ -624,29 +630,21 @@ export function TopicReadingHub({
                     : '',
                 ].filter(Boolean);
 
-                return (
-                  <SentenceEditor
-                    key={rw.id}
-                    itemId={rw.id}
-                    kind="source_rewrite"
-                    topicId={topicMeta.topic_id}
-                    unitId={`${topicMeta.topic_id}-READING`}
-                    contextId={primaryConstruct?.id}
-                    targetLabel={primaryConstruct?.pattern}
-                    eyebrow={String(absoluteIdx)}
-                    badgeText={primaryConstruct ? shortAuthor(primaryConstruct.sourceLabel) : undefined}
-                    originalPrompt={rw.prompt}
-                    cue={rw.cue}
-                    hideCueByDefault={rw.hideCueByDefault}
-                    modelAnswer={rw.answer}
-                    guidance={guidanceLines.join('\n') || undefined}
-                    answerKind={rw.answerKind}
-                    criteria={rw.assessmentCriteria}
-                    referenceIllustration={rw.referenceFormIllustration}
-                  />
-                );
+                return {
+                  itemId: rw.id,
+                  eyebrow: String(absoluteIdx),
+                  badgeText: primaryConstruct ? shortAuthor(primaryConstruct.sourceLabel) : undefined,
+                  prompt: rw.prompt,
+                  cue: rw.cue,
+                  hideCueByDefault: rw.hideCueByDefault,
+                  modelAnswer: rw.answer,
+                  guidance: guidanceLines.join('\n') || undefined,
+                  criteria: rw.assessmentCriteria,
+                  contextId: primaryConstruct?.id,
+                  targetLabel: primaryConstruct?.pattern,
+                };
               })}
-            </div>
+            />
           )}
 
           {totalPages > 1 && (

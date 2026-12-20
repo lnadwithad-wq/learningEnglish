@@ -172,13 +172,12 @@ export function playScaleNote(stepIndex: number, totalSteps: number, localOverri
   }
 }
 
-/** Enthusiastic applause + sparkling high victory fanfare when completing a set or step */
+/** Clean, sparkling high victory chime arpeggio when completing a set or step (no clapping noise) */
 export function playCelebration(localOverride = true): void {
   if (!localOverride) return;
   const ctx = getCtx();
   if (!ctx) return;
   try {
-    // 1. Bright soaring victory arpeggio peaking at C6
     const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5];
     chord.forEach((freq, i) => {
       const now = ctx.currentTime + i * 0.065;
@@ -187,43 +186,12 @@ export function playCelebration(localOverride = true): void {
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, now);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.15, now + 0.018);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.52);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.48);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.54);
-    });
-
-    // 2. Warm staggered hand-clap applause burst (synthesized filtered noise claps)
-    const bufferSize = Math.floor(ctx.sampleRate * 0.09);
-    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const output = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.022));
-    }
-
-    const clapTimes = [0.12, 0.19, 0.24, 0.31, 0.36, 0.43, 0.49, 0.57, 0.65, 0.74];
-    clapTimes.forEach((offset, idx) => {
-      const start = ctx.currentTime + offset;
-      const src = ctx.createBufferSource();
-      src.buffer = noiseBuffer;
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(1100 + (idx % 4) * 280, start);
-      filter.Q.setValueAtTime(1.4, start);
-
-      const gain = ctx.createGain();
-      const vol = idx < 6 ? 0.14 : 0.14 * (1 - (idx - 5) * 0.18);
-      gain.gain.setValueAtTime(Math.max(0.03, vol), start);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.085);
-
-      src.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      src.start(start);
-      src.stop(start + 0.09);
+      osc.stop(now + 0.5);
     });
   } catch {
     // Ignore

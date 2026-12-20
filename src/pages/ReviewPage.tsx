@@ -25,6 +25,7 @@ import {
   getLocalDateKey,
   type AttemptRecord,
   type ErrorLogEntry,
+  type MasteryRecord,
 } from '../data/learnerDb';
 import type {
   ContextOccurrence,
@@ -46,9 +47,11 @@ import {
   gradeGapFill,
   gradeReconstruction,
 } from '../utils/speakingLocalGrader';
+import type { WritingReviewQueueItem } from '../types/writingAi';
 import { ShortTextExercise } from '../components/exercises/ShortTextExercise';
 import { SentenceEditor } from '../components/exercises/SentenceEditor';
 import { SpeakingReviewCard } from '../components/SpeakingFeedbackBox';
+import { WritingReviewCard } from '../components/WritingFeedbackBox';
 import { SpeakButton } from '../components/SpeakButton';
 import { DictateButton, stopAllDictation } from '../components/DictateButton';
 import { SpacedRepetitionPanel, SpacedReviewCard } from './SpacedRepetitionPage';
@@ -337,12 +340,96 @@ function SpeakingLocalReviewCard({
 }
 
 /* =========================================================
+   FLASHCARD REVIEW FOR SPEAKING PHRASES & CONSTRUCTS (never returns null!)
+   ========================================================= */
+function MasteryFlashcardReview({
+  record,
+  exiting,
+  onGotIt,
+  onResetToday,
+}: {
+  record: MasteryRecord;
+  exiting: boolean;
+  onGotIt: () => void;
+  onResetToday: () => void;
+}) {
+  const [revealed, setRevealed] = useState(false);
+  const isSpeaking = record.contextId.startsWith('sp-phrase:');
+
+  return (
+    <div
+      className={`card ${isSpeaking ? 'surface-speaking' : 'surface-writing'} stack-sm ${
+        exiting ? 'review-card-exiting' : ''
+      }`}
+      style={{ padding: '16px 20px' }}
+    >
+      <div className="row-between" style={{ gap: 8 }}>
+        <span className={`pill ${isSpeaking ? 'pill-rose' : 'pill-green'}`}>
+          {isSpeaking ? 'Speaking phrase' : 'Expression / Construct'}
+        </span>
+        <button
+          type="button"
+          className="ghost"
+          style={{ padding: '5px 10px', fontSize: 12.5 }}
+          onClick={() => setRevealed((v) => !v)}
+        >
+          <Eye size={14} />
+          {revealed ? 'Hide answer' : 'Reveal expression'}
+        </button>
+      </div>
+
+      <p style={{ fontSize: 15.5, fontWeight: 600, lineHeight: 1.5 }}>
+        {record.meaning || 'Recall this studied phrase or construct before revealing.'}
+      </p>
+
+      {revealed && (
+        <div
+          className="card-flat row-between"
+          style={{ padding: '10px 14px', background: 'var(--ivory)', gap: 10 }}
+        >
+          <strong style={{ fontSize: 16 }}>{record.target}</strong>
+          <SpeakButton text={record.target} label="Listen" title="Listen to expression" />
+        </div>
+      )}
+
+      <div className="row" style={{ justifyContent: 'flex-end', gap: 8 }}>
+        <button
+          type="button"
+          className="ghost"
+          style={{ padding: '6px 10px', fontSize: 12.5 }}
+          onClick={() => {
+            playWrong();
+            onResetToday();
+          }}
+        >
+          <RotateCcw size={14} />
+          Still tricky
+        </button>
+        <button
+          type="button"
+          className="primary"
+          style={{ padding: '6px 12px', fontSize: 12.5 }}
+          onClick={() => {
+            playCorrect();
+            onGotIt();
+          }}
+        >
+          <Check size={14} />
+          Got it
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================
    MAIN REVIEW PAGE
    ========================================================= */
 export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
   const {
     snapshot,
     logAttempt,
+    markMastery,
     reviewSpacedItem,
     resetSpacedItem,
     snoozeSpacedItem,
@@ -357,6 +444,9 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
     advanceSpeakingReview,
     resetSpeakingReviewToToday,
     saveSpeakingFeedbackBatch,
+    advanceWritingReview,
+    resetWritingReviewToToday,
+    saveWritingSentenceFeedbackBatch,
   } = useLearner();
 
   const [mode, setMode] = useState<'due' | 'exercises' | 'notes'>('due');
@@ -372,9 +462,12 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
 
   // Smooth 1.2s green-hold exit IDs so cards turn green & stay briefly before gliding out
   const [exitingIds, setExitingIds] = useState<Record<string, boolean>>({});
-  // Keep Speaking AI cards visible right after Re-grade so Mandy can read Gemini's feedback before dismissing
+  // Keep Speaking & Writing AI cards visible right after Re-grade so Mandy can read Gemini's feedback before dismissing
   const [pinnedSpeakingMap, setPinnedSpeakingMap] = useState<
     Record<string, SpeakingReviewQueueItem>
+  >({});
+  const [pinnedWritingMap, setPinnedWritingMap] = useState<
+    Record<string, WritingReviewQueueItem>
   >({});
   const timersRef = useRef<number[]>([]);
 
@@ -861,6 +954,15 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
     return Array.from(map.values());
   }, [summary.dueSpeakingReview, pinnedSpeakingMap]);
 
+  const visibleDueWriting = useMemo(() => {
+    const map = new Map<string, WritingReviewQueueItem>();
+    for (const it of summary.dueWritingReview) map.set(it.queue_id, it);
+    for (const [qid, pinned] of Object.entries(pinnedWritingMap)) {
+      if (!map.has(qid)) map.set(qid, pinned);
+    }
+    return Array.from(map.values());
+  }, [summary.dueWritingReview, pinnedWritingMap]);
+
   const practiceVocabDeck = useMemo(() => {
     const now = Date.now();
     const list = Object.values(snapshot.mastery);
@@ -931,7 +1033,9 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
       {/* TAB 1: UNIFIED DAILY REVIEW (FRESH CARDS + 1.2s GREEN HOLD + WRONG -> +0) */}
       {mode === 'due' && (
         <div className="stack-lg">
-          {summary.totalDue === 0 && visibleDueSpeaking.length === 0 ? (
+          {summary.totalDue === 0 &&
+          visibleDueSpeaking.length === 0 &&
+          visibleDueWriting.length === 0 ? (
             <div className="card stack-sm">
               <h3>You have nothing to review today.</h3>
               <p className="muted" style={{ fontSize: 14.5 }}>
@@ -975,7 +1079,6 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                         }}
                         onUpdatedFeedback={async (updated) => {
                           await saveSpeakingFeedbackBatch({ [item.queue_id]: updated });
-                          // Keep card visible so Mandy can read Gemini's fresh feedback while advancing SR!
                           setPinnedSpeakingMap((prev) => ({
                             ...prev,
                             [item.queue_id]: {
@@ -985,6 +1088,57 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                             },
                           }));
                           await advanceSpeakingReview(item.queue_id, updated);
+                        }}
+                      />
+                    );
+                  })}
+                </section>
+              )}
+
+              {/* 1b. Writing AI Drills (Rewrites / Transfers / Construct Practice) due today */}
+              {visibleDueWriting.length > 0 && (
+                <section className="stack-md">
+                  <div className="eyebrow">Writing drills due today</div>
+                  {visibleDueWriting.map((item) => {
+                    const cardKey = `wrai:${item.queue_id}`;
+                    const wasPinned = Boolean(pinnedWritingMap[item.queue_id]);
+                    return (
+                      <WritingReviewCard
+                        key={item.queue_id}
+                        item={item}
+                        exiting={Boolean(exitingIds[cardKey])}
+                        onGotIt={() => {
+                          triggerDelayedExit(cardKey, async () => {
+                            if (wasPinned) {
+                              setPinnedWritingMap((prev) => {
+                                const next = { ...prev };
+                                delete next[item.queue_id];
+                                return next;
+                              });
+                            } else {
+                              await advanceWritingReview(item.queue_id);
+                            }
+                          });
+                        }}
+                        onResetToday={() => {
+                          setPinnedWritingMap((prev) => {
+                            const next = { ...prev };
+                            delete next[item.queue_id];
+                            return next;
+                          });
+                          resetWritingReviewToToday(item.queue_id);
+                        }}
+                        onUpdatedFeedback={async (updated) => {
+                          await saveWritingSentenceFeedbackBatch({ [item.item_id]: updated });
+                          setPinnedWritingMap((prev) => ({
+                            ...prev,
+                            [item.queue_id]: {
+                              ...item,
+                              last_status: updated.status,
+                              saved_feedback: updated,
+                            },
+                          }));
+                          await advanceWritingReview(item.queue_id, updated);
                         }}
                       />
                     );
@@ -1017,13 +1171,46 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
               )}
 
               {/* 3. Writing, Vocabulary & Speaking Local Exercises due today */}
-              {(dueExerciseCards.length > 0 || dueVocabCards.length > 0) && (
+              {(dueExerciseCards.length > 0 ||
+                dueVocabCards.length > 0 ||
+                summary.dueSpeakingVocab.length > 0) && (
                 <section className="stack-md">
                   <div className="eyebrow">Exercises & vocabulary due today</div>
                   {dueExerciseCards}
                   {dueVocabCards.map((m, idx) => {
                     const occ = contextMap[m.contextId];
-                    if (!occ) return null;
+                    const cardKey = `vocab:${m.contextId}`;
+                    if (!occ) {
+                      return (
+                        <MasteryFlashcardReview
+                          key={`due-m-${m.contextId}-${shuffleSeed}`}
+                          record={m}
+                          exiting={Boolean(exitingIds[cardKey])}
+                          onGotIt={() =>
+                            triggerDelayedExit(cardKey, () =>
+                              markMastery({
+                                contextId: m.contextId,
+                                topicId: m.topicId,
+                                unitId: m.unitId,
+                                target: m.target,
+                                meaning: m.meaning,
+                                outcome: 'correct',
+                              })
+                            )
+                          }
+                          onResetToday={() =>
+                            markMastery({
+                              contextId: m.contextId,
+                              topicId: m.topicId,
+                              unitId: m.unitId,
+                              target: m.target,
+                              meaning: m.meaning,
+                              outcome: 'wrong',
+                            })
+                          }
+                        />
+                      );
+                    }
                     const tid = topicIdByName[occ.topic.toLowerCase()] || m.topicId;
                     const expected = extractExpectedRecallAnswer(
                       occ.example,
@@ -1031,7 +1218,6 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                       occ.surface_answer,
                       occ.target
                     );
-                    const cardKey = `vocab:${m.contextId}`;
                     return (
                       <div
                         key={`due-v-${m.contextId}-${shuffleSeed}`}
@@ -1062,6 +1248,38 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                           bookmarkTitle={occ.target}
                         />
                       </div>
+                    );
+                  })}
+                  {summary.dueSpeakingVocab.map((m) => {
+                    const cardKey = `spv:${m.contextId}`;
+                    return (
+                      <MasteryFlashcardReview
+                        key={`due-spv-${m.contextId}-${shuffleSeed}`}
+                        record={m}
+                        exiting={Boolean(exitingIds[cardKey])}
+                        onGotIt={() =>
+                          triggerDelayedExit(cardKey, () =>
+                            markMastery({
+                              contextId: m.contextId,
+                              topicId: m.topicId,
+                              unitId: m.unitId,
+                              target: m.target,
+                              meaning: m.meaning,
+                              outcome: 'correct',
+                            })
+                          )
+                        }
+                        onResetToday={() =>
+                          markMastery({
+                            contextId: m.contextId,
+                            topicId: m.topicId,
+                            unitId: m.unitId,
+                            target: m.target,
+                            meaning: m.meaning,
+                            outcome: 'wrong',
+                          })
+                        }
+                      />
                     );
                   })}
                 </section>

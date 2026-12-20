@@ -37,6 +37,7 @@ import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { MatchingExercise } from '../components/exercises/MatchingExercise';
 import { ShortTextExercise } from '../components/exercises/ShortTextExercise';
 import { SentenceEditor } from '../components/exercises/SentenceEditor';
+import { WritingSentenceBatchSection } from '../components/exercises/WritingSentenceBatchSection';
 import { LongTextEditor } from '../components/exercises/LongTextEditor';
 import { AudioRecorder } from '../components/exercises/AudioRecorder';
 import { ChoiceExercise } from '../components/exercises/ChoiceAndOrdering';
@@ -1109,59 +1110,56 @@ export function UnitWorkspace({
               )}
 
               {practiceTab === 'rewrites' && (
-                <div className="stack-md">
-                  {unit.rewrites.map((rw, idx) => {
+                <WritingSentenceBatchSection
+                  key={`rw-${unit.id}`}
+                  kind="rewrite"
+                  topicId={topicMeta.topic_id}
+                  topicTitle={topicMeta.title}
+                  unitId={unit.id}
+                  items={unit.rewrites.map((rw, idx) => {
                     const linkedLang = rw.language_id ? languageById[rw.language_id] : undefined;
                     const stageStr = rw.practice_stage || rw.practiceStage || '';
                     const stageBadge = stageStr.toLowerCase().includes('new-context')
                       ? 'New context'
                       : undefined;
-                    return (
-                      <SentenceEditor
-                        key={rw.id}
-                        itemId={rw.id}
-                        kind="rewrite"
-                        topicId={topicMeta.topic_id}
-                        unitId={unit.id}
-                        contextId={rw.language_id}
-                        targetLabel={linkedLang?.target}
-                        eyebrow={String(idx + 1)}
-                        badgeText={stageBadge}
-                        originalPrompt={rw.prompt}
-                        cue={rw.cue}
-                        modelAnswer={rw.answer}
-                        guidance={rw.note}
-                      />
-                    );
+                    return {
+                      itemId: rw.id,
+                      eyebrow: String(idx + 1),
+                      badgeText: stageBadge,
+                      prompt: rw.prompt,
+                      cue: rw.cue,
+                      modelAnswer: rw.answer,
+                      guidance: rw.note,
+                      contextId: rw.language_id,
+                      targetLabel: linkedLang?.target,
+                    };
                   })}
-                </div>
+                />
               )}
 
               {practiceTab === 'transfer' && (
-                <div className="stack-md">
-                  {unitTransfers.map((tr, idx) => {
+                <WritingSentenceBatchSection
+                  key={`tr-${unit.id}`}
+                  kind="transfer"
+                  topicId={topicMeta.topic_id}
+                  topicTitle={topicMeta.title}
+                  unitId={unit.id}
+                  items={unitTransfers.map((tr, idx) => {
                     const targetItem = languageById[tr.target_context_id];
-                    const isUncued = tr.cue_mode === 'uncued';
-                    return (
-                      <SentenceEditor
-                        key={tr.id}
-                        itemId={tr.id}
-                        kind="transfer"
-                        topicId={topicMeta.topic_id}
-                        unitId={unit.id}
-                        contextId={tr.target_context_id}
-                        targetLabel={targetItem?.target}
-                        eyebrow={String(idx + 1)}
-                        badgeText={`New context: ${tr.new_context}`}
-                        originalPrompt={tr.prompt}
-                        cue={tr.optional_cue || targetItem?.target}
-                        hideCueByDefault={isUncued}
-                        modelAnswer={tr.example_answer}
-                        guidance={tr.assessment_guidance}
-                      />
-                    );
+                    return {
+                      itemId: tr.id,
+                      eyebrow: String(idx + 1),
+                      badgeText: `New context: ${tr.new_context}`,
+                      prompt: tr.prompt,
+                      cue: tr.optional_cue || targetItem?.target,
+                      hideCueByDefault: tr.cue_mode === 'uncued',
+                      modelAnswer: tr.example_answer,
+                      guidance: tr.assessment_guidance,
+                      contextId: tr.target_context_id,
+                      targetLabel: targetItem?.target,
+                    };
                   })}
-                </div>
+                />
               )}
 
               {practiceTab === 'meaning' && (
@@ -1308,19 +1306,20 @@ export function UnitWorkspace({
               {unitBridgeTasks.length > 0 && (
                 <section className="stack-md">
                   <h2>Bridge & synthesis</h2>
-                  {unitBridgeTasks.map((bt, idx) => (
-                    <SentenceEditor
-                      key={bt.id}
-                      itemId={bt.id}
-                      kind="transfer"
-                      topicId={topicMeta.topic_id}
-                      unitId={unit.id}
-                      eyebrow={String(idx + 1)}
-                      badgeText={bt.label}
-                      originalPrompt={bt.prompt}
-                      modelAnswer={bt.answer}
-                    />
-                  ))}
+                  <WritingSentenceBatchSection
+                    key={`bt-${unit.id}`}
+                    kind="transfer"
+                    topicId={topicMeta.topic_id}
+                    topicTitle={topicMeta.title}
+                    unitId={unit.id}
+                    items={unitBridgeTasks.map((bt, idx) => ({
+                      itemId: bt.id,
+                      eyebrow: String(idx + 1),
+                      badgeText: bt.label,
+                      prompt: bt.prompt,
+                      modelAnswer: bt.answer,
+                    }))}
+                  />
                 </section>
               )}
 
@@ -1331,9 +1330,11 @@ export function UnitWorkspace({
                     key={s.id}
                     promptId={s.id}
                     topicId={topicMeta.topic_id}
+                    topicTitle={topicMeta.title}
                     unitId={unit.id}
                     eyebrow={String(idx + 1)}
                     prompt={s.prompt}
+                    targetPhrases={unit.language.slice(0, 8).map((l) => l.target)}
                   />
                 ))}
               </section>

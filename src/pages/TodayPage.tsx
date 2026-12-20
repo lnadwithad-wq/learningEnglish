@@ -176,14 +176,19 @@ export function TodayPage({
                     {reviewSummary.dueSpeakingReview.length} speaking
                   </span>
                 )}
+                {reviewSummary.dueWritingReview.length > 0 && (
+                  <span className="pill pill-green">
+                    {reviewSummary.dueWritingReview.length} writing
+                  </span>
+                )}
                 {reviewSummary.dueExercises.length > 0 && (
                   <span className="pill pill-peach">
                     {reviewSummary.dueExercises.length} exercises
                   </span>
                 )}
-                {reviewSummary.dueVocab.length > 0 && (
+                {reviewSummary.dueVocab.length + reviewSummary.dueSpeakingVocab.length > 0 && (
                   <span className="pill pill-blue">
-                    {reviewSummary.dueVocab.length} vocabulary
+                    {reviewSummary.dueVocab.length + reviewSummary.dueSpeakingVocab.length} vocabulary
                   </span>
                 )}
                 {reviewSummary.dueNotes.length + reviewSummary.dueSpaced.length > 0 && (

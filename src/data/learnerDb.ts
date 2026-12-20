@@ -13,6 +13,11 @@
  */
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { SpeakingAiFeedback, SpeakingReviewQueueItem } from '../types/speaking';
+import type {
+  WritingParagraphFeedback,
+  WritingReviewQueueItem,
+  WritingSentenceFeedback,
+} from '../types/writingAi';
 import {
   addDaysToDateKey,
   computeNextReviewTransition,
@@ -937,36 +942,69 @@ export interface LearnerSnapshot {
   lastSpeakingLocation: LastSpeakingLocation | null;
   speakingReviewQueue: SpeakingReviewQueueItem[];
   speakingFeedback: Record<string, SpeakingAiFeedback>;
+  writingReviewQueue: WritingReviewQueueItem[];
+  writingSentenceFeedback: Record<string, WritingSentenceFeedback>;
+  writingParagraphFeedback: Record<string, WritingParagraphFeedback>;
+  writingGradingNotes: Record<string, string>;
 }
+
+const RENDERABLE_EXERCISE_KINDS = new Set<AttemptKind>([
+  'recall',
+  'precision',
+  'rewrite',
+  'transfer',
+  'source_rewrite',
+  'sp_gap_fill',
+  'sp_error_correction',
+  'sp_reconstruction',
+]);
 
 /**
  * Single source of truth for Daily Review due items across Sidebar, Today, and Review.
+ * Every item counted in `totalDue` is guaranteed to have a live renderer in ReviewPage.
  */
 export function getDailyReviewSummary(snapshot: LearnerSnapshot, todayOverride?: string) {
   const todayKey = todayOverride ?? getLocalDateKey();
   const now = Date.now();
 
+  const writingQueueIds = new Set(
+    (snapshot.writingReviewQueue || []).map((q) => q.item_id)
+  );
+
   const dueExercises = Object.values(snapshot.attempts).filter((a) => {
+    if (!RENDERABLE_EXERCISE_KINDS.has(a.kind)) return false;
+    // Avoid double-counting items already managed by the AI Writing Review Queue
     if (
-      a.kind === 'matching' ||
-      a.kind === 'sp_matching' ||
-      a.kind === 'sp_context_transfer' ||
-      a.kind === 'sp_prompt'
+      (a.kind === 'rewrite' || a.kind === 'transfer' || a.kind === 'source_rewrite') &&
+      writingQueueIds.has(a.itemId)
     ) {
       return false;
     }
-    if (a.rating === 'revisit') return true;
-    if (!a.correct) return true;
-    return isSrDueToday(a.reviewStageIndex, a.nextReviewDate, todayKey, a.inReview !== false);
+    if (a.rating === 'revisit' || !a.correct) return true;
+    // Passing attempts are ONLY due if explicitly enrolled in SR with a real calendar due date
+    if (a.inReview !== true || !a.nextReviewDate) return false;
+    return isSrDueToday(a.reviewStageIndex, a.nextReviewDate, todayKey, true);
   });
 
-  const dueVocab = Object.values(snapshot.mastery).filter((m) => {
+  // Deduplicate vocabulary cards against already-due recall exercises for the exact same contextId
+  const dueRecallContextIds = new Set<string>();
+  for (const att of dueExercises) {
+    if (att.kind === 'recall') {
+      dueRecallContextIds.add(att.itemId.replace(/-(RECALL|REV)$/i, ''));
+    }
+  }
+
+  const allDueMastery = Object.values(snapshot.mastery).filter((m) => {
+    if (dueRecallContextIds.has(m.contextId)) return false;
     if (m.reviewStageIndex !== undefined) {
       return isSrDueToday(m.reviewStageIndex, m.nextReviewDate, todayKey, true);
     }
     if (m.nextReviewDate) return m.nextReviewDate <= todayKey;
     return m.nextReviewAt <= now;
   });
+
+  const dueVocab = allDueMastery.filter((m) => !m.contextId.startsWith('sp-phrase:'));
+  const dueSpeakingVocab = allDueMastery.filter((m) => m.contextId.startsWith('sp-phrase:'));
 
   const dueSpaced = snapshot.spacedItems.filter((it) =>
     isSrDueToday(it.stageIndex, it.nextDueDate, todayKey, true)
@@ -986,20 +1024,28 @@ export function getDailyReviewSummary(snapshot: LearnerSnapshot, todayOverride?:
     isSrDueToday(q.reviewStageIndex ?? 0, q.nextReviewDate ?? todayKey, todayKey, true)
   );
 
+  const dueWritingReview = (snapshot.writingReviewQueue || []).filter((q) =>
+    isSrDueToday(q.reviewStageIndex ?? 0, q.nextReviewDate ?? todayKey, todayKey, true)
+  );
+
   return {
     dueExercises,
     dueVocab,
+    dueSpeakingVocab,
     dueSpaced,
     dueNotes,
     dueErrorLogs,
     dueSpeakingReview,
+    dueWritingReview,
     totalDue:
       dueExercises.length +
       dueVocab.length +
+      dueSpeakingVocab.length +
       dueSpaced.length +
       dueNotes.length +
       dueErrorLogs.length +
-      dueSpeakingReview.length,
+      dueSpeakingReview.length +
+      dueWritingReview.length,
   };
 }
 
@@ -1035,6 +1081,10 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     lastSpeakingLocation,
     speakingReviewQueue,
     speakingFeedback,
+    writingReviewQueue,
+    writingSentenceFeedback,
+    writingParagraphFeedback,
+    writingGradingNotes,
   ] = await Promise.all([
     getSetting<WeeklyPlan>('weeklyPlan', DEFAULT_WEEKLY_PLAN),
     getSetting<LastLocation | null>('lastLocation', null),
@@ -1043,6 +1093,10 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     getSetting<LastSpeakingLocation | null>('lastSpeakingLocation', null),
     getSetting<SpeakingReviewQueueItem[]>('speakingReviewQueue', []),
     getSetting<Record<string, SpeakingAiFeedback>>('speakingFeedback', {}),
+    getSetting<WritingReviewQueueItem[]>('writingReviewQueue', []),
+    getSetting<Record<string, WritingSentenceFeedback>>('writingSentenceFeedback', {}),
+    getSetting<Record<string, WritingParagraphFeedback>>('writingParagraphFeedback', {}),
+    getSetting<Record<string, string>>('writingGradingNotes', {}),
   ]);
 
   return {
@@ -1062,6 +1116,10 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     lastSpeakingLocation,
     speakingReviewQueue,
     speakingFeedback,
+    writingReviewQueue,
+    writingSentenceFeedback,
+    writingParagraphFeedback,
+    writingGradingNotes,
   };
 }
 
@@ -1109,4 +1167,12 @@ export async function importLearnerBackup(rawJson: string): Promise<void> {
   if (Array.isArray(parsed.speakingReviewQueue))
     await setSetting('speakingReviewQueue', parsed.speakingReviewQueue);
   if (parsed.speakingFeedback) await setSetting('speakingFeedback', parsed.speakingFeedback);
+  if (Array.isArray(parsed.writingReviewQueue))
+    await setSetting('writingReviewQueue', parsed.writingReviewQueue);
+  if (parsed.writingSentenceFeedback)
+    await setSetting('writingSentenceFeedback', parsed.writingSentenceFeedback);
+  if (parsed.writingParagraphFeedback)
+    await setSetting('writingParagraphFeedback', parsed.writingParagraphFeedback);
+  if (parsed.writingGradingNotes)
+    await setSetting('writingGradingNotes', parsed.writingGradingNotes);
 }

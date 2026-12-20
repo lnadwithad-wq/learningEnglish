@@ -8,9 +8,11 @@
  * ("Observed in production") on save.
  */
 import React, { useMemo, useState } from 'react';
-import { Save } from 'lucide-react';
+import { Save, Sparkles } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
 import type { LanguageItem } from '../../types/curriculum';
+import { gradeWritingParagraph } from '../../utils/writingGrader';
+import { WritingParagraphFeedbackBox } from '../WritingFeedbackBox';
 import { playCorrect } from '../../utils/soundEngine';
 import { DictateButton, stopAllDictation } from '../DictateButton';
 
@@ -178,11 +180,24 @@ export function LongTextEditor({
   suggestedLanguage = [],
   onSaved,
 }: LongTextEditorProps) {
-  const { snapshot, upsertPortfolio, markMastery, showToast } = useLearner();
+  const {
+    snapshot,
+    upsertPortfolio,
+    markMastery,
+    saveWritingParagraphFeedback,
+    saveWritingGradingNote,
+    showToast,
+  } = useLearner();
   const existing = snapshot.portfolio.find((p) => p.promptId === promptId && p.kind === 'writing');
+  const savedFeedback = snapshot.writingParagraphFeedback?.[promptId];
 
   const [text, setText] = useState(existing?.text ?? '');
+  const [gradingNotes, setGradingNotes] = useState(
+    () => snapshot.writingGradingNotes?.[promptId] ?? existing?.selfNotes ?? ''
+  );
   const [interim, setInterim] = useState('');
+  const [grading, setGrading] = useState(false);
+  const [gradeErr, setGradeErr] = useState<string | null>(null);
 
   const wordCount = useMemo(
     () => text.trim().split(/\s+/).filter(Boolean).length,
@@ -194,9 +209,33 @@ export function LongTextEditor({
     [suggestedLanguage, text]
   );
 
+  const handleGrade = async () => {
+    stopAllDictation();
+    if (!text.trim()) return;
+    setGrading(true);
+    setGradeErr(null);
+    try {
+      const result = await gradeWritingParagraph({
+        prompt,
+        operation,
+        extra_guidance: extraGuidance,
+        suggested_language: suggestedLanguage.map((s) => s.target),
+        user_draft: text,
+      });
+      await saveWritingParagraphFeedback(promptId, result);
+      if (result.status === 'strong') playCorrect();
+      showToast('Writing feedback ready');
+    } catch (e) {
+      setGradeErr(String(e instanceof Error ? e.message : e));
+    } finally {
+      setGrading(false);
+    }
+  };
+
   const handleSave = async () => {
     stopAllDictation();
     if (!text.trim()) return;
+    await saveWritingGradingNote(promptId, gradingNotes);
     await upsertPortfolio({
       id: existing?.id ?? `writing:${promptId}`,
       kind: 'writing',
@@ -207,6 +246,7 @@ export function LongTextEditor({
       text: text.trim(),
       wordCount,
       usedLanguageIds: usedItems.map((i) => i.id),
+      selfNotes: gradingNotes.trim() || undefined,
     });
 
     if (topicId && unitId) {
@@ -285,7 +325,7 @@ export function LongTextEditor({
         </div>
       )}
 
-      <div className="row-between">
+      <div className="row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
         <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}>
           <DictateButton
             onInterimChange={setInterim}
@@ -297,10 +337,64 @@ export function LongTextEditor({
             {existing ? `Saved ${new Date(existing.updatedAt).toLocaleString()}` : ''}
           </span>
         </div>
-        <button type="button" className="primary" onClick={handleSave} disabled={!text.trim()}>
-          <Save size={14} />
-          Save to Portfolio
-        </button>
+        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            disabled={!text.trim() || grading}
+            onClick={handleGrade}
+          >
+            <Sparkles size={14} />
+            {grading ? 'Grading with Gemini...' : 'Grade with Gemini'}
+          </button>
+          <button type="button" className="primary" onClick={handleSave} disabled={!text.trim()}>
+            <Save size={14} />
+            Save to Portfolio
+          </button>
+        </div>
+      </div>
+
+      {gradeErr && (
+        <div className="card-flat" style={{ background: 'var(--rose)', color: '#7a2c3c', fontSize: 13 }}>
+          {gradeErr}
+        </div>
+      )}
+
+      {savedFeedback && (
+        <WritingParagraphFeedbackBox
+          feedback={savedFeedback}
+          noteContext={{
+            noteId: `wr-para-fb:${promptId}`,
+            topicId,
+            unitId,
+            title: `${operation || eyebrow || 'Writing'} — Gemini feedback`,
+            prompt,
+          }}
+        />
+      )}
+
+      {/* Personal Grading Notes right on each writing card */}
+      <div className="stack-xs" style={{ marginTop: 4 }}>
+        <div className="row-between">
+          <span className="eyebrow" style={{ fontSize: 10 }}>
+            My grading notes
+          </span>
+          <span className="muted" style={{ fontSize: 11.5 }}>
+            Auto-saved on blur & included in Portfolio
+          </span>
+        </div>
+        <textarea
+          rows={2}
+          value={gradingNotes}
+          onChange={(e) => setGradingNotes(e.target.value)}
+          onBlur={() => saveWritingGradingNote(promptId, gradingNotes)}
+          placeholder="Add your own self-critique, revision checklist, or takeaway notes for this piece..."
+          style={{
+            width: '100%',
+            resize: 'vertical',
+            fontSize: 13.5,
+            background: 'rgba(255, 253, 249, 0.88)',
+          }}
+        />
       </div>
     </div>
   );

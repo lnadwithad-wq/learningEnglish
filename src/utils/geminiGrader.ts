@@ -11,7 +11,7 @@
 import type { SpeakingAiFeedback } from '../types/speaking';
 import { isTranscriptMissing } from './speakingLocalGrader';
 
-const MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'] as const;
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.5-flash'] as const;
 
 export function getGeminiApiKey(): string {
   const envKey = (import.meta.env.VITE_GEMINI_API_KEY as string | undefined)?.trim();

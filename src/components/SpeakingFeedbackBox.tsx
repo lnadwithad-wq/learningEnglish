@@ -14,12 +14,16 @@
  *    NO feedback yet). Clicking "Check yourself" reveals saved_feedback from last
  *    time + model_answer, with "Got it" or optional "Re-grade with AI".
  */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, Eye, NotebookPen, RefreshCw, RotateCcw } from 'lucide-react';
 import type { SpeakingAiFeedback, SpeakingAiStatus, SpeakingReviewQueueItem } from '../types/speaking';
 import { useLearner } from '../context/LearnerContext';
 import { SpeakButton } from './SpeakButton';
-import { DictateButton, stopAllDictation } from './DictateButton';
+import { stopAllDictation } from './DictateButton';
+import {
+  VoiceRecordTranscribeButton,
+  stopAllVoiceRecorders,
+} from './VoiceRecordTranscribeButton';
 import { gradeContextTransferBatch, gradeSpeakingPromptBatch } from '../utils/geminiGrader';
 import { playCorrect } from '../utils/soundEngine';
 
@@ -313,16 +317,24 @@ export function SpeakingReviewCard({
 }) {
   const [freshDraft, setFreshDraft] = useState('');
   const [interim, setInterim] = useState('');
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [flipped, setFlipped] = useState(false);
   const [grading, setGrading] = useState(false);
   const [justGraded, setJustGraded] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [latestFeedback, setLatestFeedback] = useState<SpeakingAiFeedback>(item.saved_feedback);
 
+  useEffect(() => {
+    return () => {
+      if (audioUrl) URL.revokeObjectURL(audioUrl);
+    };
+  }, [audioUrl]);
+
   const meta = STATUS_META[item.last_status] ?? STATUS_META.needs_polish;
 
   const handleRegrade = async () => {
     stopAllDictation();
+    stopAllVoiceRecorders();
     if (!freshDraft.trim()) return;
     setGrading(true);
     setErr(null);
@@ -423,16 +435,23 @@ export function SpeakingReviewCard({
         </div>
       )}
 
+      {audioUrl && <audio controls src={audioUrl} style={{ width: '100%', height: 36 }} />}
+
       {err && <div style={{ fontSize: 13, color: '#9c4545' }}>{err}</div>}
 
       <div className="row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
-        <DictateButton
+        <VoiceRecordTranscribeButton
           compact
-          label="Speak"
+          label={audioUrl ? 'Record again' : 'Record & transcribe'}
           onInterimChange={setInterim}
           onTranscriptCommit={(chunk) =>
             setFreshDraft((prev) => (prev.trim() ? `${prev.trim()} ${chunk}` : chunk))
           }
+          onAudioReady={(blob) => {
+            if (audioUrl) URL.revokeObjectURL(audioUrl);
+            setAudioUrl(URL.createObjectURL(blob));
+          }}
+          onError={setErr}
         />
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           <button

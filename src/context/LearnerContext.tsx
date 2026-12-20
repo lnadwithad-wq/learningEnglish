@@ -55,6 +55,11 @@ import {
   type WeeklyPlan,
 } from '../data/learnerDb';
 import type { SpeakingAiFeedback, SpeakingReviewQueueItem } from '../types/speaking';
+import type {
+  WritingParagraphFeedback,
+  WritingReviewQueueItem,
+  WritingSentenceFeedback,
+} from '../types/writingAi';
 import { setGlobalSoundEnabled } from '../utils/soundEngine';
 
 interface LearnerContextValue {
@@ -127,6 +132,25 @@ interface LearnerContextValue {
   ) => Promise<void>;
   resetSpeakingReviewToToday: (queueId: string) => Promise<void>;
   removeSpeakingReview: (queueId: string) => Promise<void>;
+  saveWritingSentenceFeedbackBatch: (
+    entries: Record<string, WritingSentenceFeedback>
+  ) => Promise<void>;
+  clearWritingSentenceFeedbackKeys: (keys: string[]) => Promise<void>;
+  saveWritingParagraphFeedback: (
+    promptId: string,
+    feedback: WritingParagraphFeedback
+  ) => Promise<void>;
+  saveWritingGradingNote: (promptId: string, note: string) => Promise<void>;
+  pushWritingReview: (
+    item: WritingReviewQueueItem,
+    options?: { advanceToNextSrDay?: boolean }
+  ) => Promise<void>;
+  advanceWritingReview: (
+    queueId: string,
+    updatedFeedback?: WritingSentenceFeedback
+  ) => Promise<void>;
+  resetWritingReviewToToday: (queueId: string) => Promise<void>;
+  removeWritingReview: (queueId: string) => Promise<void>;
   setTopicCover: (topicId: string, dataUrl: string | null) => Promise<void>;
   createSpacedItem: (text: string) => Promise<void>;
   reviewSpacedItem: (id: string) => Promise<void>;
@@ -157,6 +181,10 @@ const EMPTY_SNAPSHOT: LearnerSnapshot = {
   lastSpeakingLocation: null,
   speakingReviewQueue: [],
   speakingFeedback: {},
+  writingReviewQueue: [],
+  writingSentenceFeedback: {},
+  writingParagraphFeedback: {},
+  writingGradingNotes: {},
 };
 
 const LearnerContext = createContext<LearnerContextValue | null>(null);
@@ -765,6 +793,163 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
     [notifyOtherTabs]
   );
 
+  const saveWritingSentenceFeedbackBatch = useCallback(
+    async (entries: Record<string, WritingSentenceFeedback>) => {
+      setSnapshot((prev) => {
+        const next = { ...prev.writingSentenceFeedback, ...entries };
+        setSetting('writingSentenceFeedback', next).then(notifyOtherTabs);
+        return { ...prev, writingSentenceFeedback: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const clearWritingSentenceFeedbackKeys = useCallback(
+    async (keys: string[]) => {
+      if (keys.length === 0) return;
+      setSnapshot((prev) => {
+        const next = { ...prev.writingSentenceFeedback };
+        for (const k of keys) delete next[k];
+        setSetting('writingSentenceFeedback', next).then(notifyOtherTabs);
+        return { ...prev, writingSentenceFeedback: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const saveWritingParagraphFeedback = useCallback(
+    async (promptId: string, feedback: WritingParagraphFeedback) => {
+      setSnapshot((prev) => {
+        const next = { ...prev.writingParagraphFeedback, [promptId]: feedback };
+        setSetting('writingParagraphFeedback', next).then(notifyOtherTabs);
+        return { ...prev, writingParagraphFeedback: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const saveWritingGradingNote = useCallback(
+    async (promptId: string, note: string) => {
+      setSnapshot((prev) => {
+        const next = { ...prev.writingGradingNotes };
+        if (note.trim()) next[promptId] = note;
+        else delete next[promptId];
+        setSetting('writingGradingNotes', next).then(notifyOtherTabs);
+        return { ...prev, writingGradingNotes: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const pushWritingReview = useCallback(
+    async (item: WritingReviewQueueItem, options?: { advanceToNextSrDay?: boolean }) => {
+      const today = getLocalDateKey();
+      setSnapshot((prev) => {
+        const existing = prev.writingReviewQueue.find((q) => q.queue_id === item.queue_id);
+        let reviewStageIndex = item.reviewStageIndex ?? existing?.reviewStageIndex ?? 0;
+        let nextReviewDate: string | undefined =
+          item.nextReviewDate ?? existing?.nextReviewDate ?? today;
+        let lastReviewedDate = item.lastReviewedDate ?? existing?.lastReviewedDate;
+
+        if (options?.advanceToNextSrDay) {
+          const tr = computeNextReviewTransition({
+            currentStage: existing?.reviewStageIndex ?? 0,
+            currentNextReviewDate: existing?.nextReviewDate,
+            lastReviewedDate: existing?.lastReviewedDate,
+            outcome: 'pass',
+            todayKey: today,
+            allowSameDayAdvance: true,
+          });
+          reviewStageIndex = tr.stageIndex;
+          nextReviewDate = tr.nextReviewDate;
+          lastReviewedDate = tr.lastReviewedDate;
+        } else {
+          reviewStageIndex = 0;
+          nextReviewDate = today;
+          lastReviewedDate = undefined;
+        }
+
+        const merged: WritingReviewQueueItem = {
+          ...item,
+          reviewStageIndex,
+          nextReviewDate,
+          lastReviewedDate,
+        };
+        const next = [merged, ...prev.writingReviewQueue.filter((q) => q.queue_id !== item.queue_id)];
+        setSetting('writingReviewQueue', next).then(notifyOtherTabs);
+        return { ...prev, writingReviewQueue: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const advanceWritingReview = useCallback(
+    async (queueId: string, updatedFeedback?: WritingSentenceFeedback) => {
+      const today = getLocalDateKey();
+      setSnapshot((prev) => {
+        const next = prev.writingReviewQueue.map((q) => {
+          if (q.queue_id !== queueId) return q;
+          const tr = computeNextReviewTransition({
+            currentStage: q.reviewStageIndex ?? 0,
+            currentNextReviewDate: q.nextReviewDate,
+            lastReviewedDate: q.lastReviewedDate,
+            outcome: 'pass',
+            todayKey: today,
+            allowSameDayAdvance: Boolean(updatedFeedback),
+          });
+          return {
+            ...q,
+            last_status: updatedFeedback ? updatedFeedback.status : q.last_status,
+            saved_feedback: updatedFeedback ?? q.saved_feedback,
+            reviewStageIndex: tr.stageIndex,
+            nextReviewDate: tr.nextReviewDate,
+            lastReviewedDate: tr.lastReviewedDate,
+          };
+        });
+        setSetting('writingReviewQueue', next).then(notifyOtherTabs);
+        return { ...prev, writingReviewQueue: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const resetWritingReviewToToday = useCallback(
+    async (queueId: string) => {
+      const today = getLocalDateKey();
+      setSnapshot((prev) => {
+        const next = prev.writingReviewQueue.map((q) => {
+          if (q.queue_id !== queueId) return q;
+          const tr = computeNextReviewTransition({
+            currentStage: q.reviewStageIndex ?? 0,
+            outcome: 'wrong',
+            todayKey: today,
+          });
+          return {
+            ...q,
+            reviewStageIndex: tr.stageIndex,
+            nextReviewDate: tr.nextReviewDate,
+            lastReviewedDate: tr.lastReviewedDate,
+          };
+        });
+        setSetting('writingReviewQueue', next).then(notifyOtherTabs);
+        return { ...prev, writingReviewQueue: next };
+      });
+      showToast('Reset to review again today');
+    },
+    [notifyOtherTabs, showToast]
+  );
+
+  const removeWritingReview = useCallback(
+    async (queueId: string) => {
+      setSnapshot((prev) => {
+        const next = prev.writingReviewQueue.filter((q) => q.queue_id !== queueId);
+        setSetting('writingReviewQueue', next).then(notifyOtherTabs);
+        return { ...prev, writingReviewQueue: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
   const setTopicCover = useCallback(
     async (topicId: string, dataUrl: string | null) => {
       setSnapshot((prev) => {
@@ -931,6 +1116,14 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         advanceSpeakingReview,
         resetSpeakingReviewToToday,
         removeSpeakingReview,
+        saveWritingSentenceFeedbackBatch,
+        clearWritingSentenceFeedbackKeys,
+        saveWritingParagraphFeedback,
+        saveWritingGradingNote,
+        pushWritingReview,
+        advanceWritingReview,
+        resetWritingReviewToToday,
+        removeWritingReview,
         setTopicCover,
         createSpacedItem,
         reviewSpacedItem,
