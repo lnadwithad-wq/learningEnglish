@@ -9,11 +9,12 @@
  *  4. Portable JSON Backup & Restore (keeps learner data safe separately from curriculum).
  */
 import React, { useMemo, useRef, useState } from 'react';
-import { Check, Download, Flame, Pause, Play, Plus, Upload } from 'lucide-react';
+import { CalendarDays, Check, Download, Flame, Pause, Play, Plus, Upload } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
 import { getLocalDateKey, MASTERY_LABELS, type AttemptKind, type MasteryStage } from '../data/learnerDb';
 import type { TopicMeta } from '../types/curriculum';
 import { formatDuration } from '../components/Sidebar';
+import { MonthlyStudyCalendarModal } from '../components/MonthlyStudyCalendarModal';
 
 function getCurrentWeekDates(): Array<{ dateKey: string; weekday: number; label: string; isToday: boolean }> {
   const today = new Date();
@@ -176,6 +177,7 @@ export function ProgressPage({ topics: _topics }: { topics: TopicMeta[] }) {
   } = useLearner();
 
   const [editingPlan, setEditingPlan] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
   // 1. Raw Learned Counts (BOTH Writing & Speaking — deduplicated across mastery + legacy sp_matching)
@@ -412,6 +414,9 @@ export function ProgressPage({ topics: _topics }: { topics: TopicMeta[] }) {
             <button type="button" onClick={() => logManualMinutes(30)}>
               <Plus size={14} /> 30m
             </button>
+            <button type="button" onClick={() => setCalendarOpen(true)}>
+              <CalendarDays size={14} /> Monthly calendar
+            </button>
             <button type="button" className="ghost" onClick={() => setEditingPlan((v) => !v)}>
               {editingPlan ? 'Done editing plan' : 'Edit weekly plan'}
             </button>
@@ -578,6 +583,7 @@ export function ProgressPage({ topics: _topics }: { topics: TopicMeta[] }) {
           })}
         </div>
       </section>
+      <MonthlyStudyCalendarModal open={calendarOpen} onClose={() => setCalendarOpen(false)} />
     </div>
   );
 }
