@@ -47,6 +47,15 @@ export function stopSpeaking(): void {
   }
 }
 
+/** Convert base64 encoded audio (WAV/MP3) into a fast Blob ObjectURL (avoids data: URI limits on long answers) */
+function base64ToBlobUrl(base64Data: string, mimeType: string): string {
+  const bin = atob(base64Data);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const blob = new Blob([bytes], { type: mimeType || 'audio/wav' });
+  return URL.createObjectURL(blob);
+}
+
 /** Convert base64 raw 16-bit PCM (24kHz mono) from Gemini TTS into a playable WAV Blob URL */
 function pcmBase64ToWavUrl(base64Pcm: string, sampleRate = 24000): string {
   const bin = atob(base64Pcm);
@@ -142,7 +151,7 @@ async function tryGeminiNeuralTts(text: string): Promise<string | null> {
       if (!inline?.data) continue;
       const mime = String(inline.mimeType || '');
       if (mime.includes('audio/wav') || mime.includes('audio/mp3') || mime.includes('audio/mpeg')) {
-        return `data:${mime};base64,${inline.data}`;
+        return base64ToBlobUrl(inline.data, mime);
       }
       const rateMatch = mime.match(/rate=(\d+)/);
       const rate = rateMatch ? Number(rateMatch[1]) : 24000;

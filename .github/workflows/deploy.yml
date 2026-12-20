@@ -28,7 +28,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build site
-        run: npm run build
+        run: |
+          if [ -z "$VITE_GEMINI_API_KEY" ]; then
+            echo "::warning::VITE_GEMINI_API_KEY secret is empty in GitHub Actions!"
+          else
+            echo "VITE_GEMINI_API_KEY secret detected (length: ${#VITE_GEMINI_API_KEY})."
+          fi
+          npm run build
         env:
           VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
       - name: Upload Pages artifact
