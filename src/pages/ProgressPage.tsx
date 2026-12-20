@@ -162,7 +162,7 @@ function HexagonRadar({
   );
 }
 
-export function ProgressPage({ topics }: { topics: TopicMeta[] }) {
+export function ProgressPage({ topics: _topics }: { topics: TopicMeta[] }) {
   const {
     snapshot,
     timerRunning,
@@ -178,15 +178,27 @@ export function ProgressPage({ topics }: { topics: TopicMeta[] }) {
   const [editingPlan, setEditingPlan] = useState(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
-  // 1. Raw Learned Counts (not %)
+  // 1. Raw Learned Counts (BOTH Writing & Speaking — deduplicated across mastery + legacy sp_matching)
   const masteryList = Object.values(snapshot.mastery);
   const attemptsList = Object.values(snapshot.attempts);
 
+  const trackedSpeakingPhraseIds = new Set(
+    masteryList
+      .filter((m) => m.contextId.startsWith('sp-phrase:'))
+      .map((m) => m.contextId)
+  );
+  // Count any older Speaking matching attempts that were logged before Speaking mastery tracking
+  const legacySpeakingMatched = attemptsList.filter((a) => {
+    if (a.kind !== 'sp_matching' || !a.answer) return false;
+    return !trackedSpeakingPhraseIds.has(`sp-phrase:${a.topicId}:${a.answer}`);
+  });
+
   const stageCounts: Record<MasteryStage, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
   for (const m of masteryList) stageCounts[m.stage]++;
+  stageCounts[2] += legacySpeakingMatched.length;
 
-  const wordsLearned = masteryList.length;
-  const speakingPhrasesMatched = attemptsList.filter((a) => a.kind === 'sp_matching').length;
+  const wordsLearned = masteryList.length + legacySpeakingMatched.length;
+  const speakingPhrasesMatched = 0;
   const writingDrillsDone = attemptsList.filter(
     (a) =>
       a.kind === 'precision' ||
@@ -537,7 +549,7 @@ export function ProgressPage({ topics }: { topics: TopicMeta[] }) {
         </section>
       </div>
 
-      {/* SECTION 4: MASTERY COUNT */}
+      {/* SECTION 4: MASTERY COUNT (Writing + Speaking combined) */}
       <section className="card stack-md">
         <h2>Mastery Count</h2>
         <div className="stack-sm">
@@ -561,38 +573,6 @@ export function ProgressPage({ topics }: { topics: TopicMeta[] }) {
                 <strong style={{ fontSize: 18, fontFamily: 'var(--ui)', flexShrink: 0 }}>
                   {stageCounts[stage]}
                 </strong>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* SECTION 4: PER-TOPIC UNIT COMPLETION COUNTS */}
-      <section className="card stack-md">
-        <div className="eyebrow">Coverage by topic</div>
-        <div className="stack-sm">
-          {topics.map((t) => {
-            const started = new Set(
-              Object.values(snapshot.unitSteps)
-                .filter((s) => s.topicId === t.topic_id && s.completed)
-                .map((s) => s.unitId)
-            ).size;
-            const vocabTracked = masteryList.filter((m) => m.topicId === t.topic_id).length;
-            return (
-              <div key={t.topic_id} className="card-flat row-between" style={{ padding: '11px 15px' }}>
-                <div>
-                  <strong>
-                    {String(t.number).padStart(2, '0')}. {t.title}
-                  </strong>
-                </div>
-                <div className="row" style={{ gap: 12, fontSize: 13 }}>
-                  <span className="pill">
-                    {started} / {t.counts.units} units started
-                  </span>
-                  <span className="pill pill-green">
-                    {vocabTracked} / {t.counts.vocabulary} words tracked
-                  </span>
-                </div>
               </div>
             );
           })}

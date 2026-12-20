@@ -15,12 +15,54 @@
  *    time + model_answer, with "Got it" or optional "Re-grade with AI".
  */
 import React, { useState } from 'react';
-import { Check, ChevronDown, ChevronUp, Eye, RefreshCw, RotateCcw } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Eye, NotebookPen, RefreshCw, RotateCcw } from 'lucide-react';
 import type { SpeakingAiFeedback, SpeakingAiStatus, SpeakingReviewQueueItem } from '../types/speaking';
+import { useLearner } from '../context/LearnerContext';
 import { SpeakButton } from './SpeakButton';
 import { DictateButton, stopAllDictation } from './DictateButton';
 import { gradeContextTransferBatch, gradeSpeakingPromptBatch } from '../utils/geminiGrader';
 import { playCorrect } from '../utils/soundEngine';
+
+function formatFeedbackForNote(feedback: SpeakingAiFeedback, question?: string): string {
+  const lines: string[] = [];
+  if (question) lines.push(`Prompt: ${question}`);
+  if (feedback.verdict) lines.push(`Verdict: ${feedback.verdict}`);
+
+  const grammarFixes = feedback.grammar_fixes || [];
+  if (grammarFixes.length > 0) {
+    lines.push('');
+    lines.push('Grammar fixes:');
+    for (const g of grammarFixes) {
+      lines.push(`• [${g.type.replace(/_/g, ' ')}] "${g.you_said}" → "${g.fix}"${g.note ? ` (${g.note})` : ''}`);
+    }
+  }
+
+  const upgrades = feedback.native_upgrades || [];
+  if (upgrades.length > 0) {
+    lines.push('');
+    lines.push('More natural phrasing:');
+    for (const u of upgrades) {
+      lines.push(`• "${u.you_said}" → "${u.more_natural}"${u.why ? ` (${u.why})` : ''}`);
+    }
+  }
+
+  const missed = feedback.target_check?.missed || [];
+  if (missed.length > 0) {
+    lines.push('');
+    lines.push(`Missed targets: ${missed.join(', ')}`);
+  }
+  if (feedback.target_check?.how_to_fit_it?.trim()) {
+    lines.push(`How to fit it in: ${feedback.target_check.how_to_fit_it.trim()}`);
+  }
+
+  const cueMissed = feedback.cue_points_missed || [];
+  if (cueMissed.length > 0) {
+    lines.push('');
+    lines.push(`Cue points missed: ${cueMissed.join('; ')}`);
+  }
+
+  return lines.join('\n').trim();
+}
 
 const STATUS_META: Record<SpeakingAiStatus, { label: string; cls: string }> = {
   natural: { label: 'Natural', cls: 'ai-badge-natural' },
@@ -34,6 +76,12 @@ interface SpeakingFeedbackBoxProps {
   modelAnswer?: string;
   inReview?: boolean;
   onToggleReview?: () => void;
+  noteContext?: {
+    noteId: string;
+    topicId?: string;
+    title: string;
+    question?: string;
+  };
 }
 
 export function SpeakingFeedbackBox({
@@ -41,7 +89,9 @@ export function SpeakingFeedbackBox({
   modelAnswer,
   inReview = false,
   onToggleReview,
+  noteContext,
 }: SpeakingFeedbackBoxProps) {
+  const { snapshot, upsertNote, showToast } = useLearner();
   const [showModel, setShowModel] = useState(false);
   const meta = STATUS_META[feedback.status] ?? STATUS_META.missing;
 
@@ -52,23 +102,54 @@ export function SpeakingFeedbackBox({
   const missedList = feedback.target_check?.missed || [];
   const howToFit = feedback.target_check?.how_to_fit_it?.trim() || '';
 
+  const resolvedNoteId = noteContext?.noteId || `sp-fb:${feedback.item_id}`;
+  const alreadySavedToNotes = snapshot.notes.some((n) => n.id === resolvedNoteId);
+
+  const handleSaveFeedbackToNotes = async () => {
+    const content = formatFeedbackForNote(feedback, noteContext?.question);
+    if (!content) return;
+    await upsertNote({
+      id: resolvedNoteId,
+      scope: 'speaking',
+      topicId: noteContext?.topicId,
+      title: noteContext?.title || `Gemini Feedback — ${feedback.item_id}`,
+      content,
+    });
+    playCorrect();
+    showToast('Saved feedback to Notebook');
+  };
+
   return (
     <div className="ai-feedback-box">
-      <div className="row-between" style={{ gap: 8 }}>
+      <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
         <span className={`pill ${meta.cls}`} style={{ fontWeight: 700 }}>
           {meta.label}
         </span>
-        {onToggleReview && feedback.status !== 'missing' && (
-          <button
-            type="button"
-            className={inReview ? 'primary' : 'ghost'}
-            style={{ padding: '4px 10px', fontSize: 12 }}
-            onClick={onToggleReview}
-          >
-            <RotateCcw size={12} />
-            {inReview ? 'In Review' : 'Send to Review'}
-          </button>
-        )}
+        <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+          {feedback.status !== 'missing' && (
+            <button
+              type="button"
+              className={alreadySavedToNotes ? 'primary' : 'ghost'}
+              style={{ padding: '4px 10px', fontSize: 12 }}
+              onClick={handleSaveFeedbackToNotes}
+              title="Save Gemini feedback to Notebook"
+            >
+              <NotebookPen size={12} />
+              {alreadySavedToNotes ? 'Saved to Notes' : 'Save to Notes'}
+            </button>
+          )}
+          {onToggleReview && feedback.status !== 'missing' && (
+            <button
+              type="button"
+              className={inReview ? 'primary' : 'ghost'}
+              style={{ padding: '4px 10px', fontSize: 12 }}
+              onClick={onToggleReview}
+            >
+              <RotateCcw size={12} />
+              {inReview ? 'In Review' : 'Send to Review'}
+            </button>
+          )}
+        </div>
       </div>
 
       <p style={{ fontSize: 14.5, lineHeight: 1.55, fontWeight: 600 }}>{feedback.verdict}</p>
@@ -402,7 +483,16 @@ export function SpeakingReviewCard({
       </div>
 
       {flipped && (
-        <SpeakingFeedbackBox feedback={latestFeedback} modelAnswer={item.model_answer} />
+        <SpeakingFeedbackBox
+          feedback={latestFeedback}
+          modelAnswer={item.model_answer}
+          noteContext={{
+            noteId: `sp-fb:${item.queue_id}`,
+            topicId: item.sourceId,
+            title: `${item.topic_title} — Gemini feedback`,
+            question: item.question,
+          }}
+        />
       )}
     </div>
   );

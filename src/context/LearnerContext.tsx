@@ -166,7 +166,11 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot>(EMPTY_SNAPSHOT);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [timerRunning, setTimerRunning] = useState(false);
+  const [tabActive, setTabActive] = useState<boolean>(() =>
+    typeof document === 'undefined' ? true : document.visibilityState === 'visible'
+  );
+  const [manuallyPaused, setManuallyPaused] = useState(false);
+  const timerRunning = tabActive && !manuallyPaused;
   const [sessionSeconds, setSessionSeconds] = useState(0);
   const pendingFlushRef = useRef(0);
   const toastTimerRef = useRef<number | null>(null);
@@ -204,16 +208,41 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
       };
     }
 
-    // Also refresh whenever a background tab becomes visible again
+    // Auto-track active tab presence: pause automatically when switching tabs/apps, resume when returning
     const handleVisibility = () => {
-      if (document.visibilityState === 'visible') {
+      const visible = document.visibilityState === 'visible';
+      setTabActive(visible);
+      if (visible) {
         refresh();
       }
     };
+    const handleWindowFocus = () => {
+      if (document.visibilityState === 'visible') {
+        setTabActive(true);
+      }
+    };
+    const handleWindowBlur = () => {
+      setTabActive(false);
+    };
+    const handlePageHide = () => {
+      setTabActive(false);
+      if (pendingFlushRef.current > 0) {
+        const delta = pendingFlushRef.current;
+        pendingFlushRef.current = 0;
+        addStudySeconds(delta).catch(() => {});
+      }
+    };
+
     document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('focus', handleWindowFocus);
+    window.addEventListener('blur', handleWindowBlur);
+    window.addEventListener('pagehide', handlePageHide);
 
     return () => {
       document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('focus', handleWindowFocus);
+      window.removeEventListener('blur', handleWindowBlur);
+      window.removeEventListener('pagehide', handlePageHide);
       channel?.close();
       if (channelRef.current === channel) channelRef.current = null;
     };
@@ -259,7 +288,11 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
   }, [timerRunning, notifyOtherTabs]);
 
   const toggleTimer = useCallback(() => {
-    setTimerRunning((r) => !r);
+    setManuallyPaused((p) => {
+      const nextPaused = !p;
+      if (!nextPaused) setTabActive(true);
+      return nextPaused;
+    });
   }, []);
 
   const todayKey = getLocalDateKey();

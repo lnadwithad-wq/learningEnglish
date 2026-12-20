@@ -35,6 +35,45 @@ function AppInner() {
   } | null>(null);
   const [activeSpeakingView, setActiveSpeakingView] = useState<SpeakingManifestItem | null>(null);
   const mainAreaRef = useRef<HTMLDivElement | null>(null);
+  const scrollByTabRef = useRef<Partial<Record<NavTab, number>>>({});
+  const restoringScrollRef = useRef(false);
+  const returnTabRef = useRef<NavTab | null>(null);
+
+  const saveCurrentTabScroll = (tab: NavTab) => {
+    if (restoringScrollRef.current) return;
+    const pos = mainAreaRef.current ? mainAreaRef.current.scrollTop : window.scrollY;
+    scrollByTabRef.current[tab] = pos;
+  };
+
+  // Restore saved scroll position whenever returning from a workspace OR switching tabs
+  useEffect(() => {
+    if (activeUnitView || activeSpeakingView) return;
+    const saved = scrollByTabRef.current[activeTab] ?? 0;
+    restoringScrollRef.current = true;
+    const applyScroll = () => {
+      const el = mainAreaRef.current;
+      if (el) {
+        const prevBehavior = el.style.scrollBehavior;
+        el.style.scrollBehavior = 'auto';
+        el.scrollTop = saved;
+        el.style.scrollBehavior = prevBehavior;
+      }
+      if (saved > 0) window.scrollTo({ top: saved, behavior: 'auto' });
+    };
+    applyScroll();
+    const raf1 = window.requestAnimationFrame(applyScroll);
+    const tid1 = window.setTimeout(applyScroll, 60);
+    const tid2 = window.setTimeout(() => {
+      applyScroll();
+      restoringScrollRef.current = false;
+    }, 140);
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.clearTimeout(tid1);
+      window.clearTimeout(tid2);
+      restoringScrollRef.current = false;
+    };
+  }, [activeTab, activeUnitView, activeSpeakingView]);
 
   useEffect(() => {
     Promise.all([loadTopics(), loadSpeakingManifest().catch(() => null)])
@@ -68,16 +107,20 @@ function AppInner() {
 
   const openUnit = (topicId: string, unitId?: string) => {
     stopAllDictation();
+    saveCurrentTabScroll(activeTab);
+    returnTabRef.current = activeTab;
     setActiveSpeakingView(null);
     setActiveUnitView({ topicId, unitId });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const openSpeaking = (item: SpeakingManifestItem) => {
     stopAllDictation();
+    saveCurrentTabScroll(activeTab);
+    returnTabRef.current = activeTab;
     setActiveUnitView(null);
     setActiveSpeakingView(item);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   if (error) {
@@ -109,8 +152,9 @@ function AppInner() {
             initialUnitId={activeUnitView.unitId}
             onExit={() => {
               stopAllDictation();
+              const backTab: NavTab = returnTabRef.current || 'topics';
               setActiveUnitView(null);
-              setActiveTab('topics');
+              setActiveTab(backTab);
             }}
           />
         </div>
@@ -131,8 +175,9 @@ function AppInner() {
             initialItem={activeSpeakingView}
             onExit={() => {
               stopAllDictation();
-              const backTab: NavTab =
+              const fallbackTab: NavTab =
                 activeSpeakingView.kind === 'sp1' ? 'speaking_p1' : 'speaking_p2';
+              const backTab: NavTab = returnTabRef.current || fallbackTab;
               setActiveSpeakingView(null);
               setActiveTab(backTab);
             }}
@@ -154,14 +199,21 @@ function AppInner() {
           active={activeTab}
           onNavigate={(tab) => {
             stopAllDictation();
+            saveCurrentTabScroll(activeTab);
             setActiveTab(tab);
-            mainAreaRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           reviewDueCount={reviewDueCount}
         />
 
-        <div className="main-area" ref={mainAreaRef}>
+        <div
+          className="main-area"
+          ref={mainAreaRef}
+          onScroll={(e) => {
+            if (!restoringScrollRef.current) {
+              scrollByTabRef.current[activeTab] = e.currentTarget.scrollTop;
+            }
+          }}
+        >
           {activeTab === 'today' && (
             <TodayPage
               topics={topics}

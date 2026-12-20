@@ -24,10 +24,8 @@ import {
   Mic,
   NotebookPen,
   PenLine,
-  Plus,
   RotateCcw,
   Sparkles,
-  Trash2,
   X,
 } from 'lucide-react';
 import { loadSpeakingFile, stripParentheticalSubject } from '../data/speakingLoader';
@@ -97,25 +95,26 @@ function SpeakingMatchingBoard({
   topicId,
   scopePrefix,
   items,
+  activeRound,
+  onRoundChange,
 }: {
   topicId: string;
   scopePrefix: string;
   items: SpeakingMatchItem[];
+  activeRound: number;
+  onRoundChange: (round: number) => void;
 }) {
-  const { snapshot, logAttempt, clearAttempts } = useLearner();
+  const { snapshot, logAttempt, clearAttempts, markMastery } = useLearner();
   const rounds = useMemo(() => {
     const rSet = Array.from(new Set(items.map((i) => i.round ?? 1))).sort((a, b) => a - b);
     return rSet;
   }, [items]);
-  const [activeRound, setActiveRound] = useState(rounds[0] ?? 1);
 
-  useEffect(() => {
-    setActiveRound(rounds[0] ?? 1);
-  }, [scopePrefix, rounds]);
+  const effectiveRound = rounds.includes(activeRound) ? activeRound : rounds[0] ?? 1;
 
   const roundItems = useMemo(
-    () => items.filter((i) => (i.round ?? 1) === activeRound),
-    [items, activeRound]
+    () => items.filter((i) => (i.round ?? 1) === effectiveRound),
+    [items, effectiveRound]
   );
 
   const [cols, setCols] = useState(() => buildSpeakingMatchColumns(roundItems));
@@ -130,7 +129,7 @@ function SpeakingMatchingBoard({
     setSelectedRight(null);
     setWrongPair(null);
     setMissedIds({});
-  }, [scopePrefix, activeRound, roundItems]);
+  }, [scopePrefix, effectiveRound, roundItems]);
 
   const matchedMap = useMemo(() => {
     const saved: Array<{ id: string; at: number }> = [];
@@ -160,6 +159,7 @@ function SpeakingMatchingBoard({
       } else {
         playScaleNote(prevCount, roundItems.length);
       }
+      const matchedItem = roundItems.find((r) => r.id === leftId);
       await logAttempt({
         itemId: `${scopePrefix}:match:${leftId}`,
         kind: 'sp_matching',
@@ -169,6 +169,17 @@ function SpeakingMatchingBoard({
         answer: leftId,
         rating: 'correct',
       });
+      if (matchedItem) {
+        await markMastery({
+          contextId: `sp-phrase:${topicId}:${matchedItem.id}`,
+          topicId,
+          unitId: topicId,
+          target: matchedItem.phrase,
+          meaning: matchedItem.meaning,
+          minStage: 2,
+          outcome: missedIds[leftId] ? 'assisted' : 'correct',
+        });
+      }
     } else {
       playWrong();
       setMissedIds((prev) => ({ ...prev, [leftId]: true }));
@@ -196,8 +207,8 @@ function SpeakingMatchingBoard({
               <button
                 key={r}
                 type="button"
-                className={activeRound === r ? 'active' : ''}
-                onClick={() => setActiveRound(r)}
+                className={effectiveRound === r ? 'active' : ''}
+                onClick={() => onRoundChange(r)}
               >
                 Round {r}
               </button>
@@ -753,6 +764,12 @@ function ContextTransferBatchSection({
                       feedback={fb}
                       modelAnswer={modelAns}
                       inReview={inRev}
+                      noteContext={{
+                        noteId: `sp-fb:${storageKey}`,
+                        topicId: manifestItem.id,
+                        title: `${stripParentheticalSubject(manifestItem.title)} — ${block.target_frame}`,
+                        question: tr.prompt,
+                      }}
                       onToggleReview={() => {
                         if (inRev) {
                           removeSpeakingReview(storageKey);
@@ -1069,6 +1086,12 @@ function SpeakingPromptBatchSection({
                 feedback={fb}
                 modelAnswer={it.model_answer}
                 inReview={inRev}
+                noteContext={{
+                  noteId: `sp-fb:${storageKey}`,
+                  topicId: manifestItem.id,
+                  title: `${stripParentheticalSubject(manifestItem.title)} — Question feedback`,
+                  question: it.question,
+                }}
                 onToggleReview={() => {
                   if (inRev) {
                     removeSpeakingReview(storageKey);
@@ -1144,11 +1167,57 @@ function SpeakingLanguageSection({
   phrases: SpeakingLangPhrase[];
   sentences: SpeakingLangSentence[];
 }) {
-  const { snapshot, toggleSaved, isSaved, upsertNote, showToast } = useLearner();
+  const {
+    snapshot,
+    toggleSaved,
+    isSaved,
+    upsertNote,
+    markMastery,
+    completeUnitStep,
+    showToast,
+  } = useLearner();
   const [subTab, setSubTab] = useState<'phrases' | 'sentences'>('phrases');
   const [openNoteId, setOpenNoteId] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState('');
   const cleanTitle = stripParentheticalSubject(manifestItem.title);
+
+  const studiedPhraseCount = phrases.filter(
+    (p) => (snapshot.mastery[`sp-phrase:${manifestItem.id}:${p.id}`]?.stage ?? 0) >= 1
+  ).length;
+  const languageUnderstood =
+    Boolean(snapshot.unitSteps[`${manifestItem.id}:language`]?.completed) ||
+    (phrases.length > 0 && studiedPhraseCount >= phrases.length);
+
+  const handleMarkPhraseUnderstood = async (p: SpeakingLangPhrase) => {
+    await markMastery({
+      contextId: `sp-phrase:${manifestItem.id}:${p.id}`,
+      topicId: manifestItem.id,
+      unitId: manifestItem.id,
+      target: p.phrase,
+      meaning: p.meaning,
+      minStage: 1,
+    });
+    playCorrect();
+  };
+
+  const handleMarkAllUnderstood = async () => {
+    for (const p of phrases) {
+      const ctxId = `sp-phrase:${manifestItem.id}:${p.id}`;
+      if ((snapshot.mastery[ctxId]?.stage ?? 0) < 1) {
+        await markMastery({
+          contextId: ctxId,
+          topicId: manifestItem.id,
+          unitId: manifestItem.id,
+          target: p.phrase,
+          meaning: p.meaning,
+          minStage: 1,
+        });
+      }
+    }
+    await completeUnitStep(manifestItem.id, manifestItem.id, 'language', true);
+    playCelebration();
+    showToast('Marked Language as understood');
+  };
 
   const openNoteFor = (noteId: string) => {
     if (openNoteId === noteId) {
@@ -1206,6 +1275,8 @@ function SpeakingLanguageSection({
             {phrases.map((p) => {
               const bmId = `sp-phrase:${manifestItem.id}:${p.id}`;
               const saved = isSaved('vocabulary', bmId);
+              const masteryRec = snapshot.mastery[bmId];
+              const isStudied = (masteryRec?.stage ?? 0) >= 1;
               const noteId = `sp-lang:${manifestItem.id}:${p.id}`;
               const existingNote = snapshot.notes.find((n) => n.id === noteId);
 
@@ -1231,6 +1302,16 @@ function SpeakingLanguageSection({
                     </div>
 
                     <div className="row" style={{ gap: 4, flexShrink: 0 }}>
+                      <button
+                        type="button"
+                        className={isStudied ? 'pill pill-green' : 'ghost'}
+                        style={{ padding: '4px 9px', fontSize: 12 }}
+                        onClick={() => handleMarkPhraseUnderstood(p)}
+                        title="Mark phrase as understood"
+                      >
+                        <Check size={13} />
+                        {isStudied ? 'Understood' : 'Mark understood'}
+                      </button>
                       <button
                         type="button"
                         className="ghost"
@@ -1394,6 +1475,24 @@ function SpeakingLanguageSection({
           })}
         </div>
       )}
+
+      {/* Bottom Mark Understood bar (syncs Language progress & Mastery Count) */}
+      <div className="card-flat row-between" style={{ padding: '12px 16px', flexWrap: 'wrap', gap: 10 }}>
+        <span className="muted" style={{ fontSize: 13.5 }}>
+          {languageUnderstood
+            ? 'All phrases in this Language section are marked understood.'
+            : 'Finished reading through these phrases and core sentences?'}
+        </span>
+        <button
+          type="button"
+          className={languageUnderstood ? 'pill pill-green' : 'primary'}
+          style={languageUnderstood ? { padding: '7px 14px', fontSize: 13 } : undefined}
+          onClick={handleMarkAllUnderstood}
+        >
+          <Check size={14} />
+          {languageUnderstood ? 'Understood' : 'Mark understood'}
+        </button>
+      </div>
     </div>
   );
 }
@@ -1431,7 +1530,7 @@ export function SpeakingWorkspace({
   initialItem,
   onExit,
 }: SpeakingWorkspaceProps) {
-  const { snapshot, updateLastSpeakingLocation, upsertNote, removeNote, showToast } = useLearner();
+  const { snapshot, updateLastSpeakingLocation } = useLearner();
   const [itemIdx, setItemIdx] = useState(() => {
     const i = manifestList.findIndex((m) => m.id === initialItem.id);
     return i >= 0 ? i : 0;
@@ -1440,13 +1539,31 @@ export function SpeakingWorkspace({
 
   const [data, setData] = useState<Sp1TopicData | Sp2CardData | null>(null);
   const [activeSecId, setActiveSecId] = useState<string>('');
-  const [noteTitle, setNoteTitle] = useState('');
-  const [noteBody, setNoteBody] = useState('');
+  const [activeMatchRound, setActiveMatchRound] = useState<number>(1);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const scrollBySecRef = useRef<Record<string, number>>({});
 
   const scrollTop = () => {
     scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const switchSectionSticky = (targetSecId: string, resetToTop = false) => {
+    stopAllDictation();
+    const curKey = `${activeItem.id}:${activeSecId}`;
+    scrollBySecRef.current[curKey] = scrollRef.current ? scrollRef.current.scrollTop : window.scrollY;
+    setActiveSecId(targetSecId);
+    setActiveMatchRound(1);
+    if (resetToTop) {
+      scrollTop();
+      return;
+    }
+    const nextKey = `${activeItem.id}:${targetSecId}`;
+    const saved = scrollBySecRef.current[nextKey] ?? 0;
+    window.requestAnimationFrame(() => {
+      if (scrollRef.current) scrollRef.current.scrollTop = saved;
+      window.scrollTo({ top: saved, behavior: 'auto' });
+    });
   };
 
   useEffect(() => {
@@ -1650,31 +1767,25 @@ export function SpeakingWorkspace({
         }
       }
     }
-    list.push({ id: 'speaking_notes', label: 'Notes', heading: 'Notes', isNotes: true });
     return list;
   }, [data, activeItem.kind]);
 
   useEffect(() => {
     if (sections.length > 0 && !sections.some((s) => s.id === activeSecId)) {
       setActiveSecId(sections[0].id);
+      setActiveMatchRound(1);
     }
   }, [sections, activeSecId]);
 
   const computeSectionRatio = (sec: SidebarSection): number => {
     if (sec.isLanguage) {
-      const total = speakingLanguage.phrases.length + speakingLanguage.sentences.length;
+      if (snapshot.unitSteps[`${activeItem.id}:language`]?.completed) return 1;
+      const total = speakingLanguage.phrases.length;
       if (total === 0) return 0;
-      const touched =
-        speakingLanguage.phrases.filter((p) =>
-          Boolean(snapshot.bookmarks[`vocabulary:sp-phrase:${activeItem.id}:${p.id}`])
-        ).length +
-        speakingLanguage.sentences.filter((s) =>
-          Boolean(snapshot.bookmarks[`vocabulary:sp-sent:${activeItem.id}:${s.id}`])
-        ).length;
-      return touched > 0 ? Math.min(1, Math.max(0.25, touched / Math.min(total, 6))) : 0;
-    }
-    if (sec.isNotes) {
-      return snapshot.notes.some((n) => n.topicId === activeItem.id && n.content.trim()) ? 1 : 0;
+      const studied = speakingLanguage.phrases.filter(
+        (p) => (snapshot.mastery[`sp-phrase:${activeItem.id}:${p.id}`]?.stage ?? 0) >= 1
+      ).length;
+      return studied / total;
     }
     const block = sec.block;
     if (!block) return 0;
@@ -1736,25 +1847,19 @@ export function SpeakingWorkspace({
   const nextSec =
     activeSecIdx >= 0 && activeSecIdx < sections.length - 1 ? sections[activeSecIdx + 1] : null;
 
-  const topicNotes = useMemo(
-    () => snapshot.notes.filter((n) => n.topicId === activeItem.id && n.content.trim()),
-    [snapshot.notes, activeItem.id]
-  );
+  // If on a multi-round Matching section, find the next matching round before advancing to the next section
+  const activeMatchRounds = useMemo(() => {
+    if (activeSec?.block?.template !== 'matching') return [];
+    const items = (activeSec.block.items as SpeakingMatchItem[]) || [];
+    return Array.from(new Set(items.map((i) => i.round ?? 1))).sort((a, b) => a - b);
+  }, [activeSec]);
 
-  const handleAddSpeakingNote = async () => {
-    if (!noteBody.trim()) return;
-    await upsertNote({
-      id: `spnote:${activeItem.id}:${Date.now()}`,
-      scope: 'speaking',
-      topicId: activeItem.id,
-      title: noteTitle.trim() || activeItem.title,
-      content: noteBody.trim(),
-    });
-    setNoteTitle('');
-    setNoteBody('');
-    playCorrect();
-    showToast('Speaking note saved');
-  };
+  const nextMatchRound = useMemo(() => {
+    if (activeMatchRounds.length <= 1) return null;
+    const idx = activeMatchRounds.indexOf(activeMatchRound);
+    const curIdx = idx >= 0 ? idx : 0;
+    return curIdx < activeMatchRounds.length - 1 ? activeMatchRounds[curIdx + 1] : null;
+  }, [activeMatchRounds, activeMatchRound]);
 
   return (
     <div className="unit-shell speaking-theme">
@@ -1849,11 +1954,7 @@ export function SpeakingWorkspace({
                     key={sec.id}
                     type="button"
                     className={`unit-step-btn ${activeSec?.id === sec.id ? 'active' : ''}`}
-                    onClick={() => {
-                      stopAllDictation();
-                      setActiveSecId(sec.id);
-                      scrollTop();
-                    }}
+                    onClick={() => switchSectionSticky(sec.id, false)}
                   >
                     <Icon size={14} />
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -1890,70 +1991,11 @@ export function SpeakingWorkspace({
                     <button
                       type="button"
                       className="primary"
-                      onClick={() => {
-                        stopAllDictation();
-                        setActiveSecId(nextSec.id);
-                        scrollTop();
-                      }}
+                      onClick={() => switchSectionSticky(nextSec.id, true)}
                     >
                       Up next: {nextSec.label}
                       <ArrowRight size={15} />
                     </button>
-                  </div>
-                )}
-              </div>
-            ) : activeSec.isNotes ? (
-              <div className="stack-lg">
-                <div>
-                  <div className="eyebrow">Speaking Notes</div>
-                  <h1 style={{ marginTop: 4 }}>{activeItem.title}</h1>
-                </div>
-
-                <div className="card stack-sm">
-                  <div className="eyebrow">Add note</div>
-                  <input
-                    type="text"
-                    value={noteTitle}
-                    onChange={(e) => setNoteTitle(e.target.value)}
-                    placeholder="Optional title (e.g., pronunciation reminder, personal story idea)..."
-                  />
-                  <NoteEditor
-                    rows={3}
-                    value={noteBody}
-                    onChange={setNoteBody}
-                    placeholder="Write phrases, personal angles, or notes for this topic..."
-                  />
-                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                    <button
-                      type="button"
-                      className="primary"
-                      disabled={!noteBody.trim()}
-                      onClick={handleAddSpeakingNote}
-                    >
-                      <Plus size={14} />
-                      Add note
-                    </button>
-                  </div>
-                </div>
-
-                {topicNotes.length > 0 && (
-                  <div className="stack-sm">
-                    {topicNotes.map((n) => (
-                      <article key={n.id} className="card stack-xs" style={{ padding: '14px 18px' }}>
-                        <div className="row-between">
-                          <strong>{n.title}</strong>
-                          <button
-                            type="button"
-                            className="ghost"
-                            style={{ padding: 5 }}
-                            onClick={() => removeNote(n.id)}
-                          >
-                            <Trash2 size={14} />
-                          </button>
-                        </div>
-                        <p style={{ whiteSpace: 'pre-wrap', fontSize: 14.5 }}>{n.content}</p>
-                      </article>
-                    ))}
                   </div>
                 )}
               </div>
@@ -1975,6 +2017,11 @@ export function SpeakingWorkspace({
                     topicId={activeItem.id}
                     scopePrefix={`${activeItem.file}:${activeSec.id}`}
                     items={(activeSec.block.items as SpeakingMatchItem[]) || []}
+                    activeRound={activeMatchRound}
+                    onRoundChange={(r) => {
+                      setActiveMatchRound(r);
+                      scrollTop();
+                    }}
                   />
                 )}
 
@@ -2059,20 +2106,33 @@ export function SpeakingWorkspace({
                   />
                 )}
 
-                {nextSec && (
+                {(nextMatchRound !== null || nextSec) && (
                   <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: 6 }}>
-                    <button
-                      type="button"
-                      className="primary"
-                      onClick={() => {
-                        stopAllDictation();
-                        setActiveSecId(nextSec.id);
-                        scrollTop();
-                      }}
-                    >
-                      Up next: {nextSec.label}
-                      <ArrowRight size={15} />
-                    </button>
+                    {nextMatchRound !== null ? (
+                      <button
+                        type="button"
+                        className="primary"
+                        onClick={() => {
+                          stopAllDictation();
+                          setActiveMatchRound(nextMatchRound);
+                          scrollTop();
+                        }}
+                      >
+                        Up next: Round {nextMatchRound}
+                        <ArrowRight size={15} />
+                      </button>
+                    ) : (
+                      nextSec && (
+                        <button
+                          type="button"
+                          className="primary"
+                          onClick={() => switchSectionSticky(nextSec.id, true)}
+                        >
+                          Up next: {nextSec.label}
+                          <ArrowRight size={15} />
+                        </button>
+                      )
+                    )}
                   </div>
                 )}
               </div>

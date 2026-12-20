@@ -108,10 +108,25 @@ export function UnitWorkspace({
   const [newExtraTitle, setNewExtraTitle] = useState('');
   const [newExtraBody, setNewExtraBody] = useState('');
   const scrollAreaRef = useRef<HTMLDivElement | null>(null);
+  const scrollByPanelRef = useRef<Record<string, number>>({});
 
   const scrollUnitTop = () => {
     scrollAreaRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const switchPanelSticky = (targetPanel: WorkspacePanel) => {
+    const curKey = `${unitIndex}:${panel}`;
+    scrollByPanelRef.current[curKey] = scrollAreaRef.current
+      ? scrollAreaRef.current.scrollTop
+      : window.scrollY;
+    setPanel(targetPanel);
+    const nextKey = `${unitIndex}:${targetPanel}`;
+    const saved = scrollByPanelRef.current[nextKey] ?? 0;
+    window.requestAnimationFrame(() => {
+      if (scrollAreaRef.current) scrollAreaRef.current.scrollTop = saved;
+      window.scrollTo({ top: saved, behavior: 'auto' });
+    });
   };
 
   useEffect(() => {
@@ -579,10 +594,7 @@ export function UnitWorkspace({
                     key={id}
                     type="button"
                     className={`unit-step-btn ${panel === id ? 'active' : ''}`}
-                    onClick={() => {
-                      setPanel(id);
-                      scrollUnitTop();
-                    }}
+                    onClick={() => switchPanelSticky(id)}
                   >
                     <Icon size={15} />
                     <span>{label}</span>
@@ -601,10 +613,7 @@ export function UnitWorkspace({
                 <button
                   type="button"
                   className={`unit-step-btn ${panel === 'reading_guide' || panel === 'readings' ? 'active' : ''}`}
-                  onClick={() => {
-                    setPanel('reading_guide');
-                    scrollUnitTop();
-                  }}
+                  onClick={() => switchPanelSticky('reading_guide')}
                 >
                   <BookOpen size={15} />
                   <span>Prose Guide</span>
@@ -613,10 +622,7 @@ export function UnitWorkspace({
                 <button
                   type="button"
                   className={`unit-step-btn ${panel === 'reading_constructs' ? 'active' : ''}`}
-                  onClick={() => {
-                    setPanel('reading_constructs');
-                    scrollUnitTop();
-                  }}
+                  onClick={() => switchPanelSticky('reading_constructs')}
                 >
                   <Layers size={15} />
                   <span>Constructs</span>
@@ -625,10 +631,7 @@ export function UnitWorkspace({
                 <button
                   type="button"
                   className={`unit-step-btn ${panel === 'reading_practice' ? 'active' : ''}`}
-                  onClick={() => {
-                    setPanel('reading_practice');
-                    scrollUnitTop();
-                  }}
+                  onClick={() => switchPanelSticky('reading_practice')}
                 >
                   <Sparkles size={15} />
                   <span>Construct Practice</span>
@@ -646,17 +649,6 @@ export function UnitWorkspace({
                 Resources
               </div>
               <div className="stack-sm" style={{ gap: 4 }}>
-                <button
-                  type="button"
-                  className={`unit-step-btn ${panel === 'unit_notes' ? 'active' : ''}`}
-                  onClick={() => {
-                    setPanel('unit_notes');
-                    scrollUnitTop();
-                  }}
-                >
-                  <NotebookPen size={15} />
-                  <span>Unit notes</span>
-                </button>
                 <button
                   type="button"
                   className={`unit-step-btn ${panel === 'saved_items' ? 'active' : ''}`}

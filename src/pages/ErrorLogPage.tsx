@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AlertCircle, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { AlertCircle, Check, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
 import {
   ERROR_CATEGORIES_SPEAKING,
@@ -8,7 +8,6 @@ import {
   type ErrorLogEntry,
   type ErrorSkill,
 } from '../data/learnerDb';
-import { SpeakButton } from '../components/SpeakButton';
 import { playCorrect } from '../utils/soundEngine';
 
 function formatDateTime(ts: number): string {
@@ -118,7 +117,7 @@ export function ErrorLogPage() {
   }, [snapshot.errorLogs, skillFilter, categoryFilter, query]);
 
   return (
-    <div className="page-content stack-lg error-log-page">
+    <div className="page-content wide stack-lg error-log-page">
       <div className="row-between">
         <div className="row" style={{ gap: 10 }}>
           <AlertCircle size={24} />
@@ -193,7 +192,7 @@ export function ErrorLogPage() {
               The problem
             </div>
             <textarea
-              rows={3}
+              rows={2}
               value={problem}
               onChange={(e) => setProblem(e.target.value)}
               placeholder="Write the exact mistake, awkward phrasing, or slip..."
@@ -204,7 +203,7 @@ export function ErrorLogPage() {
               The fix
             </div>
             <textarea
-              rows={3}
+              rows={2}
               value={fix}
               onChange={(e) => setFix(e.target.value)}
               placeholder="Write the natural, accurate correction..."
@@ -290,7 +289,7 @@ export function ErrorLogPage() {
         </div>
       </div>
 
-      {/* Error Log list */}
+      {/* Error Log Table */}
       {filtered.length === 0 ? (
         <div className="card">
           <p className="muted">
@@ -298,185 +297,165 @@ export function ErrorLogPage() {
           </p>
         </div>
       ) : (
-        <div className="stack-sm">
-          {filtered.map((entry) => {
-            const isEditing = editingId === entry.id;
-            const surfaceClass = entry.skill === 'speaking' ? 'surface-speaking' : 'surface-writing';
+        <div className="card error-log-table-wrap" style={{ padding: 0, overflowX: 'auto' }}>
+          <table className="error-log-table">
+            <thead>
+              <tr>
+                <th style={{ width: '14%' }}>Date</th>
+                <th style={{ width: '14%' }}>Category</th>
+                <th style={{ width: '23%' }}>Problem</th>
+                <th style={{ width: '23%' }}>Fix</th>
+                <th style={{ width: '19%' }}>Takeaway</th>
+                <th style={{ width: '7%', textAlign: 'right' }}>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((entry) => {
+                const isEditing = editingId === entry.id;
+                const rowClass = entry.skill === 'speaking' ? 'row-speaking' : 'row-writing';
 
-            return (
-              <article
-                key={entry.id}
-                className={`card ${surfaceClass} stack-sm`}
-                style={{ padding: '16px 20px' }}
-              >
-                <div className="row-between">
-                  <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-                    <span className="pill pill-accent">
-                      {entry.skill === 'speaking' ? 'Speaking' : 'Writing'}
-                    </span>
-                    <span className="pill">{entry.category}</span>
-                    {entry.contextLabel && (
-                      <span className="muted" style={{ fontSize: 12 }}>
-                        {entry.contextLabel}
-                      </span>
-                    )}
-                  </div>
-                  <div className="row" style={{ gap: 6 }}>
-                    <span className="muted" style={{ fontSize: 12 }}>
-                      {formatDateTime(entry.createdAt)}
-                    </span>
-                    {!isEditing && (
+                if (isEditing) {
+                  return (
+                    <tr key={entry.id} className={rowClass}>
+                      <td colSpan={6} style={{ padding: 14 }}>
+                        <div className="stack-xs">
+                          <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                            <div className="segmented">
+                              <button
+                                type="button"
+                                className={editSkill === 'writing' ? 'active' : ''}
+                                onClick={() => {
+                                  setEditSkill('writing');
+                                  const cats = getErrorCategoriesForSkill('writing');
+                                  if (!cats.includes(editCategory)) setEditCategory(cats[0]);
+                                }}
+                              >
+                                Writing
+                              </button>
+                              <button
+                                type="button"
+                                className={editSkill === 'speaking' ? 'active' : ''}
+                                onClick={() => {
+                                  setEditSkill('speaking');
+                                  const cats = getErrorCategoriesForSkill('speaking');
+                                  if (!cats.includes(editCategory)) setEditCategory(cats[0]);
+                                }}
+                              >
+                                Speaking
+                              </button>
+                            </div>
+                            <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                              {getErrorCategoriesForSkill(editSkill).map((c) => (
+                                <button
+                                  key={c}
+                                  type="button"
+                                  className="pill"
+                                  style={{
+                                    cursor: 'pointer',
+                                    background:
+                                      editCategory === c
+                                        ? 'var(--espresso)'
+                                        : 'rgba(255,255,255,0.9)',
+                                    color: editCategory === c ? 'var(--petal)' : 'var(--espresso)',
+                                    border: '1px solid rgba(62,39,35,0.14)',
+                                  }}
+                                  onClick={() => setEditCategory(c)}
+                                >
+                                  {c}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="two-col" style={{ gap: 10 }}>
+                            <textarea
+                              rows={2}
+                              value={editProblem}
+                              onChange={(e) => setEditProblem(e.target.value)}
+                              placeholder="The problem..."
+                            />
+                            <textarea
+                              rows={2}
+                              value={editFix}
+                              onChange={(e) => setEditFix(e.target.value)}
+                              placeholder="The fix..."
+                            />
+                          </div>
+                          <input
+                            type="text"
+                            value={editTakeaway}
+                            onChange={(e) => setEditTakeaway(e.target.value)}
+                            placeholder="The takeaway..."
+                          />
+                          <div className="row" style={{ justifyContent: 'flex-end', gap: 8 }}>
+                            <button
+                              type="button"
+                              className="ghost"
+                              onClick={() => setEditingId(null)}
+                            >
+                              <X size={14} /> Cancel
+                            </button>
+                            <button
+                              type="button"
+                              className="primary"
+                              onClick={() => handleSaveEdit(entry)}
+                            >
+                              <Check size={14} /> Save
+                            </button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                }
+
+                return (
+                  <tr key={entry.id} className={rowClass}>
+                    <td className="error-cell-date">
+                      <div>{formatDateTime(entry.createdAt)}</div>
+                      {entry.contextLabel && (
+                        <div className="muted" style={{ fontSize: 11.5, marginTop: 3 }}>
+                          {entry.contextLabel}
+                        </div>
+                      )}
+                    </td>
+                    <td>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
+                        <span className={`pill ${entry.skill === 'speaking' ? 'pill-rose' : 'pill-green'}`}>
+                          {entry.skill === 'speaking' ? 'Speaking' : 'Writing'}
+                        </span>
+                        <span className="pill">{entry.category}</span>
+                      </div>
+                    </td>
+                    <td className="error-cell-problem">{entry.problem || '—'}</td>
+                    <td className="error-cell-fix">{entry.fix || '—'}</td>
+                    <td className="error-cell-takeaway">{entry.takeaway || '—'}</td>
+                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
                       <button
                         type="button"
                         className="ghost"
+                        style={{ padding: 5 }}
                         onClick={() => startEdit(entry)}
                         title="Edit"
                         aria-label="Edit error log"
                       >
                         <Pencil size={14} />
                       </button>
-                    )}
-                    <button
-                      type="button"
-                      className="ghost"
-                      onClick={() => removeErrorLog(entry.id)}
-                      title="Delete"
-                      aria-label="Delete error log"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                </div>
-
-                {isEditing ? (
-                  <div className="stack-xs">
-                    <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-                      <div className="segmented">
-                        <button
-                          type="button"
-                          className={editSkill === 'writing' ? 'active' : ''}
-                          onClick={() => {
-                            setEditSkill('writing');
-                            const cats = getErrorCategoriesForSkill('writing');
-                            if (!cats.includes(editCategory)) setEditCategory(cats[0]);
-                          }}
-                        >
-                          Writing
-                        </button>
-                        <button
-                          type="button"
-                          className={editSkill === 'speaking' ? 'active' : ''}
-                          onClick={() => {
-                            setEditSkill('speaking');
-                            const cats = getErrorCategoriesForSkill('speaking');
-                            if (!cats.includes(editCategory)) setEditCategory(cats[0]);
-                          }}
-                        >
-                          Speaking
-                        </button>
-                      </div>
-                      <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-                        {getErrorCategoriesForSkill(editSkill).map((c) => (
-                          <button
-                            key={c}
-                            type="button"
-                            className="pill"
-                            style={{
-                              cursor: 'pointer',
-                              background:
-                                editCategory === c ? 'var(--espresso)' : 'rgba(255,255,255,0.9)',
-                              color: editCategory === c ? 'var(--petal)' : 'var(--espresso)',
-                              border: '1px solid rgba(62,39,35,0.14)',
-                            }}
-                            onClick={() => setEditCategory(c)}
-                          >
-                            {c}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    <textarea
-                      rows={2}
-                      value={editProblem}
-                      onChange={(e) => setEditProblem(e.target.value)}
-                      placeholder="The problem..."
-                    />
-                    <textarea
-                      rows={2}
-                      value={editFix}
-                      onChange={(e) => setEditFix(e.target.value)}
-                      placeholder="The fix..."
-                    />
-                    <input
-                      type="text"
-                      value={editTakeaway}
-                      onChange={(e) => setEditTakeaway(e.target.value)}
-                      placeholder="The takeaway..."
-                    />
-                    <div className="row" style={{ justifyContent: 'flex-end', gap: 8 }}>
                       <button
                         type="button"
                         className="ghost"
-                        onClick={() => setEditingId(null)}
+                        style={{ padding: 5 }}
+                        onClick={() => removeErrorLog(entry.id)}
+                        title="Delete"
+                        aria-label="Delete error log"
                       >
-                        <X size={14} /> Cancel
+                        <Trash2 size={14} />
                       </button>
-                      <button
-                        type="button"
-                        className="primary"
-                        onClick={() => handleSaveEdit(entry)}
-                      >
-                        Save changes
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="stack-xs">
-                    {entry.problem && (
-                      <div className="error-log-block error-log-problem">
-                        <div className="eyebrow" style={{ fontSize: 10 }}>
-                          Problem
-                        </div>
-                        <div style={{ fontSize: 14.5, lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>
-                          {entry.problem}
-                        </div>
-                      </div>
-                    )}
-                    {entry.fix && (
-                      <div className="error-log-block error-log-fix">
-                        <div className="row-between">
-                          <div className="eyebrow" style={{ fontSize: 10 }}>
-                            Fix
-                          </div>
-                          <SpeakButton text={entry.fix} title="Listen to fix" />
-                        </div>
-                        <div
-                          style={{
-                            fontSize: 14.5,
-                            lineHeight: 1.55,
-                            fontWeight: 500,
-                            whiteSpace: 'pre-wrap',
-                          }}
-                        >
-                          {entry.fix}
-                        </div>
-                      </div>
-                    )}
-                    {entry.takeaway && (
-                      <div className="error-log-block error-log-takeaway">
-                        <div className="eyebrow" style={{ fontSize: 10 }}>
-                          Takeaway
-                        </div>
-                        <div style={{ fontSize: 14, lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>
-                          {entry.takeaway}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </article>
-            );
-          })}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

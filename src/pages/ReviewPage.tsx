@@ -125,11 +125,8 @@ function ErrorLogReviewCard({
         <div className="stack-xs">
           {entry.fix && (
             <div className="error-log-block error-log-fix">
-              <div className="row-between">
-                <div className="eyebrow" style={{ fontSize: 10 }}>
-                  Fix
-                </div>
-                <SpeakButton text={entry.fix} title="Listen to fix" />
+              <div className="eyebrow" style={{ fontSize: 10 }}>
+                Fix
               </div>
               <div style={{ fontSize: 14.5, fontWeight: 500, lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>
                 {entry.fix}
@@ -369,6 +366,8 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
   const [speakingFilesByName, setSpeakingFilesByName] = useState<
     Record<string, Sp1TopicData | Sp2CardData>
   >({});
+  const requestedTopicsRef = useRef<Set<string>>(new Set());
+  const requestedSpeakingFilesRef = useRef<Set<string>>(new Set());
   const [shuffleSeed, setShuffleSeed] = useState(0);
 
   // Smooth 1.2s green-hold exit IDs so cards turn green & stay briefly before gliding out
@@ -424,49 +423,65 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
     });
   }, []);
 
-  // Load needed Writing topic overlays for due Writing exercises
+  // Load needed Writing topic overlays for due Writing exercises (guarded against infinite re-fetch loops)
   useEffect(() => {
     const neededTopicIds = new Set<string>();
     for (const att of summary.dueExercises) {
       if (
         att.topicId &&
         !att.kind.startsWith('sp_') &&
-        !overlaysByTopic[att.topicId]
+        !overlaysByTopic[att.topicId] &&
+        !requestedTopicsRef.current.has(att.topicId)
       ) {
         neededTopicIds.add(att.topicId);
       }
     }
     if (neededTopicIds.size === 0) return;
 
-    let cancelled = false;
     const metas = topics.filter((t) => neededTopicIds.has(t.topic_id));
-    Promise.all(metas.map((m) => loadTopicOverlay(m).then((ov) => [m.topic_id, ov] as const))).then(
-      (entries) => {
-        if (cancelled) return;
-        setOverlaysByTopic((prev) => {
-          const next = { ...prev };
-          for (const [tid, ov] of entries) next[tid] = ov;
-          return next;
-        });
-      }
-    );
+    for (const tid of neededTopicIds) requestedTopicsRef.current.add(tid);
+    if (metas.length === 0) return;
+
+    let cancelled = false;
+    Promise.all(
+      metas.map((m) =>
+        loadTopicOverlay(m)
+          .then((ov) => [m.topic_id, ov] as const)
+          .catch(() => null)
+      )
+    ).then((entries) => {
+      if (cancelled) return;
+      const valid = entries.filter((e): e is readonly [string, NormalizedTopicOverlay] => Boolean(e));
+      if (valid.length === 0) return;
+      setOverlaysByTopic((prev) => {
+        const next = { ...prev };
+        for (const [tid, ov] of valid) next[tid] = ov;
+        return next;
+      });
+    });
     return () => {
       cancelled = true;
     };
   }, [summary.dueExercises, topics, overlaysByTopic]);
 
-  // Load needed Speaking JSON files for due Speaking local drills (sp_gap_fill, sp_error_correction, sp_reconstruction)
+  // Load needed Speaking JSON files for due Speaking local drills (guarded against infinite re-fetch loops)
   useEffect(() => {
     const neededFiles = new Set<string>();
     for (const att of summary.dueExercises) {
       if (att.kind.startsWith('sp_')) {
         const fileName = att.itemId.split(':')[0];
-        if (fileName && fileName.endsWith('.json') && !speakingFilesByName[fileName]) {
+        if (
+          fileName &&
+          fileName.endsWith('.json') &&
+          !speakingFilesByName[fileName] &&
+          !requestedSpeakingFilesRef.current.has(fileName)
+        ) {
           neededFiles.add(fileName);
         }
       }
     }
     if (neededFiles.size === 0) return;
+    for (const f of neededFiles) requestedSpeakingFilesRef.current.add(f);
 
     let cancelled = false;
     Promise.all(
@@ -477,11 +492,13 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
       )
     ).then((results) => {
       if (cancelled) return;
+      const valid = results.filter(
+        (r): r is readonly [string, Sp1TopicData | Sp2CardData] => Boolean(r)
+      );
+      if (valid.length === 0) return;
       setSpeakingFilesByName((prev) => {
         const next = { ...prev };
-        for (const row of results) {
-          if (row) next[row[0]] = row[1];
-        }
+        for (const [fname, loaded] of valid) next[fname] = loaded;
         return next;
       });
     });

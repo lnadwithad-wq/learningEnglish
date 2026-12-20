@@ -25,7 +25,7 @@ export function WritingInventoryPage({
   const [subTab, setSubTab] = useState<WritingInventoryTab>(initialTab);
 
   return (
-    <div className="stack-sm">
+    <div className="stack-sm writing-theme">
       <div
         className="page-content"
         style={{ paddingBottom: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}

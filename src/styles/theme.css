@@ -565,9 +565,12 @@ input:focus, textarea:focus, select:focus {
   border-color: rgba(190, 144, 155, 0.16);
 }
 .unit-shell.writing-theme .card,
-.unit-shell.writing-theme .exercise-box {
-  background: rgba(246, 248, 243, 0.78);
-  border-color: rgba(126, 149, 123, 0.15);
+.unit-shell.writing-theme .exercise-box,
+.writing-theme .card,
+.writing-theme .exercise-box {
+  background: rgba(242, 245, 238, 0.72);
+  border-color: rgba(126, 149, 123, 0.17);
+  backdrop-filter: blur(10px);
 }
 
 /* Speaking Gemini AI 4-status badges */
@@ -1360,6 +1363,68 @@ input:focus, textarea:focus, select:focus {
 .error-log-takeaway {
   background: rgba(62, 39, 35, 0.045);
   border: 1px solid rgba(62, 39, 35, 0.08);
+}
+
+.error-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.error-log-table thead th {
+  text-align: left;
+  padding: 12px 14px;
+  font: 700 10.5px var(--ui);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  background: rgba(62, 39, 35, 0.045);
+  border-bottom: 1px solid var(--divider);
+  white-space: nowrap;
+}
+
+.error-log-table tbody td {
+  padding: 12px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(62, 39, 35, 0.07);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.error-log-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.error-log-table tbody tr.row-writing {
+  background: rgba(242, 245, 238, 0.58);
+}
+
+.error-log-table tbody tr.row-speaking {
+  background: rgba(251, 243, 244, 0.58);
+}
+
+.error-log-table tbody tr:hover {
+  filter: brightness(0.985);
+}
+
+.error-cell-date {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: normal;
+}
+
+.error-cell-problem {
+  color: #7d3644;
+}
+
+.error-cell-fix {
+  color: #26542e;
+  font-weight: 600;
+}
+
+.error-cell-takeaway {
+  color: var(--espresso);
 }
 
 .review-card-exiting,

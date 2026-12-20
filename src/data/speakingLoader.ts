@@ -32,7 +32,8 @@ export function computeSpeakingProgress(
   snapshot: LearnerSnapshot
 ): { done: number; total: number; pct: number } {
   const st = item.stats || {};
-  const total =
+  const languageWeight = st.matching_phrases || 0;
+  const exerciseTotal =
     (st.matching_phrases || 0) +
     (st.gap_fill_items_total || 0) +
     (st.error_correction_items || 0) +
@@ -40,9 +41,19 @@ export function computeSpeakingProgress(
     (st.context_transfer_prompts || 0) +
     (item.kind === 'sp1' ? st.speaking_questions || 0 : 1);
 
+  const languageStepCompleted = Boolean(snapshot.unitSteps[`${item.id}:language`]?.completed);
+  const languageStudiedCount = languageStepCompleted
+    ? languageWeight
+    : Math.min(
+        languageWeight,
+        Object.values(snapshot.mastery).filter(
+          (m) => m.topicId === item.id && m.contextId.startsWith(`sp-phrase:${item.id}:`)
+        ).length
+      );
+
   const doneAttempts = Object.values(snapshot.attempts).filter((a) => a.topicId === item.id).length;
-  const safeTotal = Math.max(1, total);
-  const done = Math.min(safeTotal, doneAttempts);
+  const safeTotal = Math.max(1, languageWeight + exerciseTotal);
+  const done = Math.min(safeTotal, languageStudiedCount + Math.min(exerciseTotal, doneAttempts));
   return {
     done,
     total: safeTotal,

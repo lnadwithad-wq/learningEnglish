@@ -298,6 +298,10 @@ export function getDb(): Promise<IDBPDatabase<LearnerDBSchema>> {
         if (!db.objectStoreNames.contains('spacedItems')) db.createObjectStore('spacedItems', { keyPath: 'id' });
         if (!db.objectStoreNames.contains('errorLogs')) db.createObjectStore('errorLogs', { keyPath: 'id' });
       },
+      blocking(_curr, _next, event) {
+        (event.target as IDBDatabase | null)?.close();
+        dbPromise = null;
+      },
     });
   }
   return dbPromise;
