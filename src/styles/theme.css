@@ -1272,16 +1272,18 @@ input:focus, textarea:focus, select:focus {
 .topbar-emoji-btn {
   width: 34px;
   height: 34px;
+  padding: 0;
   border-radius: 10px;
   border: 1px solid rgba(255, 245, 247, 0.24);
   background: rgba(255, 245, 247, 0.12);
+  color: var(--petal);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
-  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .topbar-emoji-btn:hover {
@@ -1292,6 +1294,7 @@ input:focus, textarea:focus, select:focus {
 .topbar-emoji-btn.active {
   background: var(--petal);
   border-color: var(--petal);
+  color: var(--espresso);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
 }
 

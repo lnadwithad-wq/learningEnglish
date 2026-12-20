@@ -130,7 +130,7 @@ async function tryGeminiNeuralTts(text: string): Promise<string | null> {
               role: 'user',
               parts: [
                 {
-                  text: `Read the following English naturally and clearly in a General American accent:\n\n${text}`,
+                  text,
                 },
               ],
             },

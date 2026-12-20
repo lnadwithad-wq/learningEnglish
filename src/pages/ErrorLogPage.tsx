@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { AlertCircle, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
 import {
   ERROR_CATEGORIES_SPEAKING,
@@ -121,9 +121,7 @@ export function ErrorLogPage() {
     <div className="page-content stack-lg error-log-page">
       <div className="row-between">
         <div className="row" style={{ gap: 10 }}>
-          <span aria-hidden="true" style={{ fontSize: 24 }}>
-            🩹
-          </span>
+          <AlertCircle size={24} />
           <h1>Error Log</h1>
         </div>
         <div className="segmented">
@@ -296,7 +294,7 @@ export function ErrorLogPage() {
       {filtered.length === 0 ? (
         <div className="card">
           <p className="muted">
-            No errors logged yet. Capture mistakes here or from the 🩹 button in any lesson's top bar.
+            No errors logged yet. Capture mistakes here or from the Error Log icon in any lesson's top bar.
           </p>
         </div>
       ) : (

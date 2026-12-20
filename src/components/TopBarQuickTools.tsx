@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+import { AlertCircle, NotebookPen, X } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
 import {
   getErrorCategoriesForSkill,
@@ -123,7 +123,7 @@ export function TopBarQuickTools({
         aria-label="Quick note"
         aria-expanded={openPanel === 'note'}
       >
-        <span aria-hidden="true">📝</span>
+        <NotebookPen size={16} />
       </button>
 
       <button
@@ -134,7 +134,7 @@ export function TopBarQuickTools({
         aria-label="Log an error"
         aria-expanded={openPanel === 'error'}
       >
-        <span aria-hidden="true">🩹</span>
+        <AlertCircle size={16} />
       </button>
 
       {openPanel === 'note' &&
@@ -149,9 +149,7 @@ export function TopBarQuickTools({
           >
             <div className="topbar-popover-head">
               <div className="row" style={{ gap: 8 }}>
-                <span aria-hidden="true" style={{ fontSize: 16 }}>
-                  📝
-                </span>
+                <NotebookPen size={16} />
                 <strong>Quick note</strong>
               </div>
               <button
@@ -216,9 +214,7 @@ export function TopBarQuickTools({
           >
             <div className="topbar-popover-head">
               <div className="row" style={{ gap: 8 }}>
-                <span aria-hidden="true" style={{ fontSize: 16 }}>
-                  🩹
-                </span>
+                <AlertCircle size={16} />
                 <strong>Error Log</strong>
               </div>
               <button

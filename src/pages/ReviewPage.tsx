@@ -11,7 +11,7 @@
  *  - Every Writing & Speaking exercise card starts completely BLANK & unrevealed (`freshReviewMode`).
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarArrowUp, Check, Eye, RefreshCw, RotateCcw, X } from 'lucide-react';
+import { AlertCircle, CalendarArrowUp, Check, Eye, RefreshCw, RotateCcw, X } from 'lucide-react';
 import {
   extractExpectedRecallAnswer,
   loadCompleteContextIndex,
@@ -89,7 +89,8 @@ function ErrorLogReviewCard({
       <div className="row-between" style={{ gap: 8 }}>
         <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
           <span className="pill pill-accent">
-            🩹 {entry.skill === 'speaking' ? 'Speaking' : 'Writing'}
+            <AlertCircle size={12} />
+            {entry.skill === 'speaking' ? 'Speaking' : 'Writing'}
           </span>
           <span className="pill">{entry.category}</span>
           {entry.contextLabel && (
