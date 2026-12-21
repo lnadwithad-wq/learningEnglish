@@ -683,26 +683,39 @@ export function UnitWorkspace({
                 <div className="card-flat stack-sm">
                   <div className="row-between">
                     <span className="eyebrow">Topic Opening Essay</span>
-                    <button
-                      type="button"
-                      className="ghost"
-                      onClick={() => setShowTopicIntro((v) => !v)}
-                    >
-                      {showTopicIntro ? 'Hide essay' : 'Read opening essay'}
-                    </button>
+                    <div className="row" style={{ gap: 6 }}>
+                      <SpeakButton text={sectionAMd} label="Listen" title="Listen to opening essay" />
+                      <button
+                        type="button"
+                        className="ghost"
+                        onClick={() => setShowTopicIntro((v) => !v)}
+                      >
+                        {showTopicIntro ? 'Hide essay' : 'Read opening essay'}
+                      </button>
+                    </div>
                   </div>
                   {showTopicIntro && <MarkdownRenderer content={sectionAMd} />}
                 </div>
               )}
 
               <section className="card stack-md">
-                <div className="eyebrow">Core concepts & distinctions</div>
+                <div className="row-between">
+                  <div className="eyebrow">Core concepts & distinctions</div>
+                  <SpeakButton text={unit.knowledge} label="Listen" title="Listen to core concepts" />
+                </div>
                 <p style={{ fontSize: 16.5, lineHeight: 1.78 }}>{unit.knowledge}</p>
               </section>
 
               {unit.argumentsText && (
                 <section className="card stack-md" style={{ background: 'rgba(247, 243, 236, 0.85)' }}>
-                  <div className="eyebrow">Competing arguments & nuanced positions</div>
+                  <div className="row-between">
+                    <div className="eyebrow">Competing arguments & nuanced positions</div>
+                    <SpeakButton
+                      text={unit.argumentsText}
+                      label="Listen"
+                      title="Listen to competing arguments"
+                    />
+                  </div>
                   <p style={{ fontSize: 15.5, lineHeight: 1.72 }}>{unit.argumentsText}</p>
                 </section>
               )}
@@ -714,7 +727,7 @@ export function UnitWorkspace({
                     <SentenceEditor
                       key={kr.id}
                       itemId={kr.id}
-                      kind="transfer"
+                      kind="knowledge_check"
                       topicId={topicMeta.topic_id}
                       unitId={unit.id}
                       eyebrow={String(idx + 1)}
@@ -727,7 +740,16 @@ export function UnitWorkspace({
 
               {(unit.referencesText || resolvedRefs.length > 0) && (
                 <section className="card-flat stack-sm">
-                  <div className="eyebrow">Reference direction</div>
+                  <div className="row-between">
+                    <div className="eyebrow">Reference direction</div>
+                    {unit.referencesText && (
+                      <SpeakButton
+                        text={unit.referencesText}
+                        label="Listen"
+                        title="Listen to reference direction"
+                      />
+                    )}
+                  </div>
                   {unit.referencesText && (
                     <p className="muted" style={{ fontSize: 13.5 }}>
                       {unit.referencesText}
@@ -839,7 +861,7 @@ export function UnitWorkspace({
                               type="button"
                               className="ghost"
                               style={{ fontSize: 12, padding: '4px 9px' }}
-                              onClick={() =>
+                              onClick={() => {
                                 markMastery({
                                   contextId: item.id,
                                   topicId: topicMeta.topic_id,
@@ -847,10 +869,11 @@ export function UnitWorkspace({
                                   target: item.target,
                                   meaning: item.meaning,
                                   minStage: 1,
-                                })
-                              }
+                                });
+                                showToast('Added to Spaced Repetition');
+                              }}
                             >
-                              Mark studied
+                              Mark understood
                             </button>
                           )}
                           <SpeakButton text={item.target} title="Listen to pronunciation" />
@@ -966,11 +989,11 @@ export function UnitWorkspace({
                       }
                       await completeUnitStep(unit.id, topicMeta.topic_id, 'language', true);
                       playCorrect();
-                      showToast('Marked all expressions as Encountered');
+                      showToast('Marked Language as understood & added to Review');
                     }}
                   >
                     <CheckCircle2 size={15} />
-                    Mark all as Encountered
+                    Mark understood
                   </button>
                   <button
                     type="button"

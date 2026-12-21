@@ -98,6 +98,7 @@ export type AttemptKind =
   | 'grammar_rewrite'
   | 'transfer'
   | 'personal_precision'
+  | 'knowledge_check'
   | 'sp_matching'
   | 'sp_gap_fill'
   | 'sp_error_correction'
@@ -971,7 +972,7 @@ export function getDailyReviewSummary(snapshot: LearnerSnapshot, todayOverride?:
     (snapshot.writingReviewQueue || []).map((q) => q.item_id)
   );
 
-  const dueExercises = Object.values(snapshot.attempts).filter((a) => {
+  const rawDueExercises = Object.values(snapshot.attempts).filter((a) => {
     if (!RENDERABLE_EXERCISE_KINDS.has(a.kind)) return false;
     // Avoid double-counting items already managed by the AI Writing Review Queue
     if (
@@ -986,11 +987,23 @@ export function getDailyReviewSummary(snapshot: LearnerSnapshot, todayOverride?:
     return isSrDueToday(a.reviewStageIndex, a.nextReviewDate, todayKey, true);
   });
 
+  // Deduplicate legacy `-REV`, `-RECALL`, and `-R` attempts for the exact same expression (never duplicate/triplicate!)
+  const seenRecallBase = new Set<string>();
+  const dueExercises: AttemptRecord[] = [];
+  for (const att of rawDueExercises.sort((a, b) => b.updatedAt - a.updatedAt)) {
+    if (att.kind === 'recall') {
+      const baseId = att.itemId.replace(/-(RECALL|REV|R)$/i, '');
+      if (seenRecallBase.has(baseId)) continue;
+      seenRecallBase.add(baseId);
+    }
+    dueExercises.push(att);
+  }
+
   // Deduplicate vocabulary cards against already-due recall exercises for the exact same contextId
   const dueRecallContextIds = new Set<string>();
   for (const att of dueExercises) {
     if (att.kind === 'recall') {
-      dueRecallContextIds.add(att.itemId.replace(/-(RECALL|REV)$/i, ''));
+      dueRecallContextIds.add(att.itemId.replace(/-(RECALL|REV|R)$/i, ''));
     }
   }
 

@@ -62,11 +62,27 @@ import type {
 } from '../types/writingAi';
 import { setGlobalSoundEnabled } from '../utils/soundEngine';
 
+export interface ActiveGradingJob {
+  id: string;
+  kind: 'writing' | 'speaking';
+  label: string;
+  progress: number;
+  done: boolean;
+  error?: string;
+}
+
 interface LearnerContextValue {
   ready: boolean;
   snapshot: LearnerSnapshot;
   toastMessage: string | null;
   showToast: (msg: string) => void;
+  activeGradingJobs: ActiveGradingJob[];
+  runGradingJob: <T>(
+    jobId: string,
+    kind: 'writing' | 'speaking',
+    label: string,
+    task: () => Promise<T>
+  ) => Promise<T>;
   timerRunning: boolean;
   sessionSeconds: number;
   todayTotalSeconds: number;
@@ -200,6 +216,7 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
   const [manuallyPaused, setManuallyPaused] = useState(false);
   const timerRunning = tabActive && !manuallyPaused;
   const [sessionSeconds, setSessionSeconds] = useState(0);
+  const [activeGradingJobs, setActiveGradingJobs] = useState<ActiveGradingJob[]>([]);
   const pendingFlushRef = useRef(0);
   const toastTimerRef = useRef<number | null>(null);
   const channelRef = useRef<BroadcastChannel | null>(null);
@@ -281,6 +298,47 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 2600);
   }, []);
+
+  // Background AI grading runner: survives tab switches and drives the cute running bear bars!
+  const runGradingJob = useCallback<LearnerContextValue['runGradingJob']>(
+    async (jobId, kind, label, task) => {
+      setActiveGradingJobs((prev) => [
+        ...prev.filter((j) => j.id !== jobId),
+        { id: jobId, kind, label, progress: 12, done: false },
+      ]);
+
+      const tickId = window.setInterval(() => {
+        setActiveGradingJobs((prev) =>
+          prev.map((j) => {
+            if (j.id !== jobId || j.done) return j;
+            // Smoothly ease toward 92% while waiting on Gemini
+            const step = j.progress < 45 ? 7 : j.progress < 75 ? 4 : 1.5;
+            return { ...j, progress: Math.min(92, j.progress + step) };
+          })
+        );
+      }, 420);
+
+      try {
+        const result = await task();
+        window.clearInterval(tickId);
+        setActiveGradingJobs((prev) =>
+          prev.map((j) =>
+            j.id === jobId ? { ...j, progress: 100, done: true, label: 'Feedback ready' } : j
+          )
+        );
+        window.setTimeout(() => {
+          setActiveGradingJobs((prev) => prev.filter((j) => j.id !== jobId));
+        }, 1600);
+        return result;
+      } catch (err) {
+        window.clearInterval(tickId);
+        setActiveGradingJobs((prev) => prev.filter((j) => j.id !== jobId));
+        showToast('Grading timed out or failed — please try again');
+        throw err;
+      }
+    },
+    [showToast]
+  );
 
   // Flush study timer every 15 seconds while running so time is never lost
   useEffect(() => {
@@ -1083,6 +1141,8 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         snapshot,
         toastMessage,
         showToast,
+        activeGradingJobs,
+        runGradingJob,
         timerRunning,
         sessionSeconds,
         todayTotalSeconds,

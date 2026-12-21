@@ -12,12 +12,13 @@
  *  - Any `needs_polish` or `works_missing_target` item is automatically pushed to `writingReviewQueue`
  *    where it behaves as a fresh-test flip card (just like Speaking Review Cards).
  */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Bookmark, FolderPlus, Lightbulb, RotateCcw, Sparkles } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
 import type { WritingReviewQueueItem, WritingSentenceFeedback } from '../../types/writingAi';
 import { gradeWritingSentenceBatch } from '../../utils/writingGrader';
 import { WritingSentenceFeedbackBox } from '../WritingFeedbackBox';
+import { BearProgressBar } from '../BearProgressBar';
 import { DictateButton, stopAllDictation } from '../DictateButton';
 import { playCorrect } from '../../utils/soundEngine';
 
@@ -62,16 +63,39 @@ export function WritingSentenceBatchSection({
     clearWritingSentenceFeedbackKeys,
     pushWritingReview,
     removeWritingReview,
+    activeGradingJobs,
+    runGradingJob,
     showToast,
   } = useLearner();
 
+  const jobId = `wr-batch:${kind}:${topicId}:${unitId || 'topic'}`;
+  const activeJob = activeGradingJobs.find((j) => j.id === jobId);
+
+  const draftStorageKey = `drafts:${jobId}`;
   const [drafts, setDrafts] = useState<Record<string, string>>(() => {
+    let savedDrafts: Record<string, string> = {};
+    try {
+      const raw = sessionStorage.getItem(draftStorageKey);
+      if (raw) savedDrafts = JSON.parse(raw) || {};
+    } catch {
+      // ignore
+    }
     const init: Record<string, string> = {};
     for (const it of items) {
-      init[it.itemId] = snapshot.attempts[it.itemId]?.answer ?? '';
+      init[it.itemId] = savedDrafts[it.itemId] ?? snapshot.attempts[it.itemId]?.answer ?? '';
     }
     return init;
   });
+
+  useEffect(() => {
+    try {
+      const hasAny = Object.values(drafts).some((v) => v && v.trim().length > 0);
+      if (hasAny) sessionStorage.setItem(draftStorageKey, JSON.stringify(drafts));
+      else sessionStorage.removeItem(draftStorageKey);
+    } catch {
+      // ignore
+    }
+  }, [drafts, draftStorageKey]);
   const [interims, setInterims] = useState<Record<string, string>>({});
   const [revealedCues, setRevealedCues] = useState<Record<string, boolean>>({});
   const [checking, setChecking] = useState(false);
@@ -86,81 +110,91 @@ export function WritingSentenceBatchSection({
     stopAllDictation();
     setChecking(true);
     setError(null);
+    const label =
+      kind === 'transfer'
+        ? 'Grading transfers...'
+        : kind === 'source_rewrite'
+        ? 'Grading constructs...'
+        : 'Grading rewrites...';
+    const snapshotDrafts = { ...drafts };
+    const snapshotCues = { ...revealedCues };
     try {
-      const results = await gradeWritingSentenceBatch(
-        items.map((it) => ({
-          item_id: it.itemId,
-          task_type: kind,
-          prompt: it.prompt,
-          cue: it.cue,
-          new_context: it.badgeText,
-          criteria: it.criteria,
-          model_answer: it.modelAnswer,
-          user_answer: drafts[it.itemId] || '',
-        }))
-      );
+      await runGradingJob(jobId, 'writing', label, async () => {
+        const results = await gradeWritingSentenceBatch(
+          items.map((it) => ({
+            item_id: it.itemId,
+            task_type: kind,
+            prompt: it.prompt,
+            cue: it.cue,
+            new_context: it.badgeText,
+            criteria: it.criteria,
+            model_answer: it.modelAnswer,
+            user_answer: snapshotDrafts[it.itemId] || '',
+          }))
+        );
 
-      const fbMap: Record<string, WritingSentenceFeedback> = {};
-      let accurateCount = 0;
+        const fbMap: Record<string, WritingSentenceFeedback> = {};
+        let accurateCount = 0;
 
-      for (const res of results) {
-        const it = items.find((x) => x.itemId === res.item_id);
-        if (!it) continue;
-        fbMap[it.itemId] = res;
-        if (res.status === 'accurate') accurateCount++;
+        for (const res of results) {
+          const it = items.find((x) => x.itemId === res.item_id);
+          if (!it) continue;
+          fbMap[it.itemId] = res;
+          if (res.status === 'accurate') accurateCount++;
 
-        if (res.status !== 'missing') {
-          const isAccurate = res.status === 'accurate';
-          const isClose = res.status === 'works_missing_target';
-          await logAttempt({
-            itemId: it.itemId,
-            kind,
-            topicId,
-            unitId,
-            correct: isAccurate,
-            assisted: isClose || Boolean(it.hideCueByDefault && revealedCues[it.itemId]),
-            answer: drafts[it.itemId] || '',
-            rating: isAccurate ? 'correct' : isClose ? 'close' : 'revisit',
-          });
-
-          if (it.contextId && unitId) {
-            await markMastery({
-              contextId: it.contextId,
-              topicId,
-              unitId,
-              target: it.targetLabel || it.cue || it.itemId,
-              minStage: isAccurate ? 4 : isClose ? 3 : 2,
-              outcome: isAccurate ? 'correct' : isClose ? 'assisted' : 'wrong',
-            });
-          }
-
-          if (res.status === 'needs_polish' || res.status === 'works_missing_target') {
-            const qItem: WritingReviewQueueItem = {
-              queue_id: `${kind}::${it.itemId}`,
+          if (res.status !== 'missing') {
+            const isAccurate = res.status === 'accurate';
+            const isClose = res.status === 'works_missing_target';
+            await logAttempt({
+              itemId: it.itemId,
               kind,
               topicId,
-              topicTitle,
               unitId,
-              contextId: it.contextId,
-              item_id: it.itemId,
-              prompt: it.prompt,
-              cue: it.cue,
-              badgeText: it.badgeText,
-              guidance: it.guidance,
-              criteria: it.criteria,
-              model_answer: it.modelAnswer,
-              last_status: res.status,
-              saved_feedback: res,
-              pushed_at: new Date().toISOString(),
-            };
-            await pushWritingReview(qItem);
+              correct: isAccurate,
+              assisted: isClose || Boolean(it.hideCueByDefault && snapshotCues[it.itemId]),
+              answer: snapshotDrafts[it.itemId] || '',
+              rating: isAccurate ? 'correct' : isClose ? 'close' : 'revisit',
+            });
+
+            if (it.contextId) {
+              await markMastery({
+                contextId: it.contextId,
+                topicId,
+                unitId: unitId || `${topicId}-READING`,
+                target: it.targetLabel || it.cue || it.itemId,
+                minStage: isAccurate ? 4 : isClose ? 3 : 2,
+                outcome: isAccurate ? 'correct' : isClose ? 'assisted' : 'wrong',
+              });
+            }
+
+            if (res.status === 'needs_polish' || res.status === 'works_missing_target') {
+              const qItem: WritingReviewQueueItem = {
+                queue_id: `${kind}::${it.itemId}`,
+                kind,
+                topicId,
+                topicTitle,
+                unitId,
+                contextId: it.contextId,
+                item_id: it.itemId,
+                prompt: it.prompt,
+                cue: it.cue,
+                badgeText: it.badgeText,
+                guidance: it.guidance,
+                criteria: it.criteria,
+                model_answer: it.modelAnswer,
+                last_status: res.status,
+                saved_feedback: res,
+                pushed_at: new Date().toISOString(),
+              };
+              await pushWritingReview(qItem);
+            }
           }
         }
-      }
 
-      await saveWritingSentenceFeedbackBatch(fbMap);
-      if (accurateCount > 0) playCorrect();
-      showToast('Writing feedback ready & saved');
+        await saveWritingSentenceFeedbackBatch(fbMap);
+        if (accurateCount > 0) playCorrect();
+        showToast('Writing feedback ready & saved');
+      });
     } catch (e) {
       setError(String(e instanceof Error ? e.message : e));
     } finally {
@@ -174,6 +208,11 @@ export function WritingSentenceBatchSection({
     await clearWritingSentenceFeedbackKeys(ids);
     await clearAttempts(ids);
     setDrafts({});
+    try {
+      sessionStorage.removeItem(draftStorageKey);
+    } catch {
+      // ignore
+    }
   };
 
   return (
@@ -358,14 +397,28 @@ export function WritingSentenceBatchSection({
         </div>
       )}
 
+      {activeJob && (
+        <BearProgressBar
+          kind="writing"
+          progress={activeJob.progress}
+          label={activeJob.label}
+          done={activeJob.done}
+        />
+      )}
+
       <div className="row-between">
         <button type="button" className="ghost" onClick={handleResetAll}>
           <RotateCcw size={14} />
           Reset all
         </button>
-        <button type="button" className="primary" disabled={checking} onClick={handleCheckAll}>
+        <button
+          type="button"
+          className="primary"
+          disabled={checking || Boolean(activeJob && !activeJob.done)}
+          onClick={handleCheckAll}
+        >
           <Sparkles size={15} />
-          {checking ? 'Checking all with Gemini...' : 'Check All'}
+          {checking || (activeJob && !activeJob.done) ? 'Grading in background...' : 'Check All'}
         </button>
       </div>
     </div>

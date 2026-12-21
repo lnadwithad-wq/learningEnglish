@@ -8,6 +8,7 @@
 import React from 'react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
+import { BearProgressBar } from './BearProgressBar';
 
 export function formatDuration(seconds: number): string {
   const h = Math.floor(seconds / 3600);
@@ -19,10 +20,31 @@ export function formatDuration(seconds: number): string {
 }
 
 export function SidebarFooter() {
-  const { timerRunning, todayTotalSeconds, toggleTimer, soundEnabled, toggleSound } = useLearner();
+  const {
+    timerRunning,
+    todayTotalSeconds,
+    toggleTimer,
+    soundEnabled,
+    toggleSound,
+    activeGradingJobs,
+  } = useLearner();
 
   return (
     <div className="sidebar-footer">
+      {activeGradingJobs.length > 0 && (
+        <div style={{ display: 'grid', gap: 6 }}>
+          {activeGradingJobs.map((job) => (
+            <BearProgressBar
+              key={job.id}
+              kind={job.kind}
+              progress={job.progress}
+              label={job.label}
+              done={job.done}
+              compact
+            />
+          ))}
+        </div>
+      )}
       <div className={`timer-pill ${timerRunning ? 'running' : ''}`}>
         <div>
           <div

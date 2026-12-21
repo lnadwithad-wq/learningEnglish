@@ -54,6 +54,7 @@ import {
 } from '../components/VoiceRecordTranscribeButton';
 import { NoteEditor } from '../components/NoteEditor';
 import { SpeakingFeedbackBox } from '../components/SpeakingFeedbackBox';
+import { BearProgressBar } from '../components/BearProgressBar';
 import { TopBarQuickTools } from '../components/TopBarQuickTools';
 import {
   gradeErrorCorrection,
@@ -543,8 +544,13 @@ function ContextTransferBatchSection({
     pushSpeakingReview,
     removeSpeakingReview,
     upsertPortfolio,
+    activeGradingJobs,
+    runGradingJob,
     showToast,
   } = useLearner();
+
+  const jobId = `sp-ct:${manifestItem.id}`;
+  const activeJob = activeGradingJobs.find((j) => j.id === jobId);
 
   const flatRows = useMemo(() => {
     const out: Array<{
@@ -575,13 +581,31 @@ function ContextTransferBatchSection({
     return out;
   }, [items, manifestItem.file]);
 
+  const draftStorageKey = `drafts:${jobId}`;
   const [transcripts, setTranscripts] = useState<Record<string, string>>(() => {
+    let savedDrafts: Record<string, string> = {};
+    try {
+      const raw = sessionStorage.getItem(draftStorageKey);
+      if (raw) savedDrafts = JSON.parse(raw) || {};
+    } catch {
+      // ignore
+    }
     const init: Record<string, string> = {};
     for (const row of flatRows) {
-      init[row.item_id] = snapshot.attempts[row.storageKey]?.answer ?? '';
+      init[row.item_id] = savedDrafts[row.item_id] ?? snapshot.attempts[row.storageKey]?.answer ?? '';
     }
     return init;
   });
+
+  useEffect(() => {
+    try {
+      const hasAny = Object.values(transcripts).some((v) => v && v.trim().length > 0);
+      if (hasAny) sessionStorage.setItem(draftStorageKey, JSON.stringify(transcripts));
+      else sessionStorage.removeItem(draftStorageKey);
+    } catch {
+      // ignore
+    }
+  }, [transcripts, draftStorageKey]);
   const [interims, setInterims] = useState<Record<string, string>>({});
   const [audioBlobs, setAudioBlobs] = useState<Record<string, { blob: Blob; url: string; dur: number }>>({});
   const [checking, setChecking] = useState(false);
@@ -603,67 +627,70 @@ function ContextTransferBatchSection({
     stopAllVoiceRecorders();
     setChecking(true);
     setError(null);
+    const snapshotTx = { ...transcripts };
     try {
-      const results = await gradeContextTransferBatch(
-        flatRows.map((row) => ({
-          item_id: row.item_id,
-          target_frame: row.target_frame,
-          question: row.prompt,
-          user_transcript: transcripts[row.item_id] || '',
-        }))
-      );
-
-      const feedbackMap: Record<string, SpeakingAiFeedback> = {};
-      let naturalCount = 0;
-
-      for (const res of results) {
-        const row = flatRows.find((r) => r.item_id === res.item_id);
-        if (!row) continue;
-        feedbackMap[row.storageKey] = res;
-        if (res.status === 'natural') naturalCount++;
-
-        if (res.status !== 'missing') {
-          await logAttempt({
-            itemId: row.storageKey,
-            kind: 'sp_context_transfer',
-            topicId: manifestItem.id,
-            correct: res.status === 'natural',
-            assisted: res.status === 'works_missing_target',
-            answer: transcripts[row.item_id] || '',
-            rating:
-              res.status === 'natural'
-                ? 'correct'
-                : res.status === 'works_missing_target'
-                ? 'close'
-                : 'revisit',
-          });
-        }
-
-        // Auto-push needs_polish and works_missing_target to Review queue
-        if (res.status === 'needs_polish' || res.status === 'works_missing_target') {
-          const qItem: SpeakingReviewQueueItem = {
-            queue_id: row.storageKey,
-            file: manifestItem.file,
-            sourceId: manifestItem.id,
-            kind: manifestItem.kind,
-            topic_title: manifestItem.title,
-            template: 'context_transfer',
+      await runGradingJob(jobId, 'speaking', 'Grading transfers...', async () => {
+        const results = await gradeContextTransferBatch(
+          flatRows.map((row) => ({
             item_id: row.item_id,
+            target_frame: row.target_frame,
             question: row.prompt,
-            target: [row.target_frame],
-            cue_points: [],
-            model_answer: row.modelAnswer,
-            last_status: res.status,
-            saved_feedback: res,
-            pushed_at: new Date().toISOString(),
-          };
-          await pushSpeakingReview(qItem);
-        }
-      }
+            user_transcript: snapshotTx[row.item_id] || '',
+          }))
+        );
 
-      await saveSpeakingFeedbackBatch(feedbackMap);
-      if (naturalCount > 0) playCorrect();
-      showToast('Feedback ready & saved');
+        const feedbackMap: Record<string, SpeakingAiFeedback> = {};
+        let naturalCount = 0;
+
+        for (const res of results) {
+          const row = flatRows.find((r) => r.item_id === res.item_id);
+          if (!row) continue;
+          feedbackMap[row.storageKey] = res;
+          if (res.status === 'natural') naturalCount++;
+
+          if (res.status !== 'missing') {
+            await logAttempt({
+              itemId: row.storageKey,
+              kind: 'sp_context_transfer',
+              topicId: manifestItem.id,
+              correct: res.status === 'natural',
+              assisted: res.status === 'works_missing_target',
+              answer: snapshotTx[row.item_id] || '',
+              rating:
+                res.status === 'natural'
+                  ? 'correct'
+                  : res.status === 'works_missing_target'
+                  ? 'close'
+                  : 'revisit',
+            });
+          }
+
+          // Auto-push needs_polish and works_missing_target to Review queue
+          if (res.status === 'needs_polish' || res.status === 'works_missing_target') {
+            const qItem: SpeakingReviewQueueItem = {
+              queue_id: row.storageKey,
+              file: manifestItem.file,
+              sourceId: manifestItem.id,
+              kind: manifestItem.kind,
+              topic_title: manifestItem.title,
+              template: 'context_transfer',
+              item_id: row.item_id,
+              question: row.prompt,
+              target: [row.target_frame],
+              cue_points: [],
+              model_answer: row.modelAnswer,
+              last_status: res.status,
+              saved_feedback: res,
+              pushed_at: new Date().toISOString(),
+            };
+            await pushSpeakingReview(qItem);
+          }
+        }
+
+        await saveSpeakingFeedbackBatch(feedbackMap);
+        if (naturalCount > 0) playCorrect();
+        showToast('Feedback ready & saved');
+      });
     } catch (e) {
       setError(String(e instanceof Error ? e.message : e));
     } finally {
@@ -678,6 +705,11 @@ function ContextTransferBatchSection({
     Object.values(audioBlobs).forEach((a) => URL.revokeObjectURL(a.url));
     setAudioBlobs({});
     setTranscripts({});
+    try {
+      sessionStorage.removeItem(draftStorageKey);
+    } catch {
+      // ignore
+    }
   };
 
   return (
@@ -844,14 +876,28 @@ function ContextTransferBatchSection({
         </div>
       )}
 
+      {activeJob && (
+        <BearProgressBar
+          kind="speaking"
+          progress={activeJob.progress}
+          label={activeJob.label}
+          done={activeJob.done}
+        />
+      )}
+
       <div className="row-between">
         <button type="button" className="ghost" onClick={handleResetAll}>
           <RotateCcw size={14} />
           Reset all
         </button>
-        <button type="button" className="primary" disabled={checking} onClick={handleCheckAll}>
+        <button
+          type="button"
+          className="primary"
+          disabled={checking || Boolean(activeJob && !activeJob.done)}
+          onClick={handleCheckAll}
+        >
           <Sparkles size={15} />
-          {checking ? 'Checking all with Gemini...' : 'Check All'}
+          {checking || (activeJob && !activeJob.done) ? 'Grading in background...' : 'Check All'}
         </button>
       </div>
     </div>
@@ -876,16 +922,39 @@ function SpeakingPromptBatchSection({
     pushSpeakingReview,
     removeSpeakingReview,
     upsertPortfolio,
+    activeGradingJobs,
+    runGradingJob,
     showToast,
   } = useLearner();
 
+  const jobId = `sp-pr:${manifestItem.id}`;
+  const activeJob = activeGradingJobs.find((j) => j.id === jobId);
+
+  const draftStorageKey = `drafts:${jobId}`;
   const [transcripts, setTranscripts] = useState<Record<string, string>>(() => {
+    let savedDrafts: Record<string, string> = {};
+    try {
+      const raw = sessionStorage.getItem(draftStorageKey);
+      if (raw) savedDrafts = JSON.parse(raw) || {};
+    } catch {
+      // ignore
+    }
     const init: Record<string, string> = {};
     for (const it of items) {
-      init[it.id] = snapshot.attempts[`${manifestItem.file}::${it.id}`]?.answer ?? '';
+      init[it.id] = savedDrafts[it.id] ?? snapshot.attempts[`${manifestItem.file}::${it.id}`]?.answer ?? '';
     }
     return init;
   });
+
+  useEffect(() => {
+    try {
+      const hasAny = Object.values(transcripts).some((v) => v && v.trim().length > 0);
+      if (hasAny) sessionStorage.setItem(draftStorageKey, JSON.stringify(transcripts));
+      else sessionStorage.removeItem(draftStorageKey);
+    } catch {
+      // ignore
+    }
+  }, [transcripts, draftStorageKey]);
   const [interims, setInterims] = useState<Record<string, string>>({});
   const [audioBlobs, setAudioBlobs] = useState<Record<string, { blob: Blob; url: string; dur: number }>>({});
   const [checking, setChecking] = useState(false);
@@ -911,75 +980,79 @@ function SpeakingPromptBatchSection({
 
   const handleCheckAll = async () => {
     stopAllDictation();
+    stopAllVoiceRecorders();
     setChecking(true);
     setError(null);
+    const snapshotTx = { ...transcripts };
     try {
-      const partLabel = manifestItem.kind === 'sp2' ? 'Speaking Part 2' : 'Speaking Part 1';
-      const results = await gradeSpeakingPromptBatch(
-        partLabel,
-        items.map((it) => ({
-          item_id: it.id,
-          question: it.question,
-          cue_points: it.cue_points || [],
-          target_phrases: it.target_phrases || [],
-          model_answer: it.model_answer || '',
-          user_transcript: transcripts[it.id] || '',
-        }))
-      );
+      await runGradingJob(jobId, 'speaking', 'Grading speaking...', async () => {
+        const partLabel = manifestItem.kind === 'sp2' ? 'Speaking Part 2' : 'Speaking Part 1';
+        const results = await gradeSpeakingPromptBatch(
+          partLabel,
+          items.map((it) => ({
+            item_id: it.id,
+            question: it.question,
+            cue_points: it.cue_points || [],
+            target_phrases: it.target_phrases || [],
+            model_answer: it.model_answer || '',
+            user_transcript: snapshotTx[it.id] || '',
+          }))
+        );
 
-      const feedbackMap: Record<string, SpeakingAiFeedback> = {};
-      let anyNatural = false;
+        const feedbackMap: Record<string, SpeakingAiFeedback> = {};
+        let anyNatural = false;
 
-      for (const res of results) {
-        const it = items.find((x) => x.id === res.item_id);
-        if (!it) continue;
-        const storageKey = `${manifestItem.file}::${it.id}`;
-        feedbackMap[storageKey] = res;
-        if (res.status === 'natural') anyNatural = true;
+        for (const res of results) {
+          const it = items.find((x) => x.id === res.item_id);
+          if (!it) continue;
+          const storageKey = `${manifestItem.file}::${it.id}`;
+          feedbackMap[storageKey] = res;
+          if (res.status === 'natural') anyNatural = true;
 
-        if (res.status !== 'missing') {
-          await logAttempt({
-            itemId: storageKey,
-            kind: 'sp_prompt',
-            topicId: manifestItem.id,
-            correct: res.status === 'natural',
-            assisted: res.status === 'works_missing_target',
-            answer: transcripts[it.id] || '',
-            rating:
-              res.status === 'natural'
-                ? 'correct'
-                : res.status === 'works_missing_target'
-                ? 'close'
-                : 'revisit',
-          });
+          if (res.status !== 'missing') {
+            await logAttempt({
+              itemId: storageKey,
+              kind: 'sp_prompt',
+              topicId: manifestItem.id,
+              correct: res.status === 'natural',
+              assisted: res.status === 'works_missing_target',
+              answer: snapshotTx[it.id] || '',
+              rating:
+                res.status === 'natural'
+                  ? 'correct'
+                  : res.status === 'works_missing_target'
+                  ? 'close'
+                  : 'revisit',
+            });
 
-          // SP1 Questions & SP2 2-Minute Speaking are ALWAYS subject to Spaced Repetition:
-          // whatever Gemini returns, save the feedback and move to the next SR day!
-          await pushSpeakingReview(
-            {
-              queue_id: storageKey,
-              file: manifestItem.file,
-              sourceId: manifestItem.id,
-              kind: manifestItem.kind,
-              topic_title: manifestItem.title,
-              template: 'speaking_prompt',
-              item_id: it.id,
-              question: it.question,
-              target: it.target_phrases || [],
-              cue_points: it.cue_points || [],
-              model_answer: it.model_answer || '',
-              last_status: res.status,
-              saved_feedback: res,
-              pushed_at: new Date().toISOString(),
-            },
-            { advanceToNextSrDay: true }
-          );
+            // SP1 Questions & SP2 2-Minute Speaking are ALWAYS subject to Spaced Repetition:
+            // whatever Gemini returns, save the feedback and move to the next SR day!
+            await pushSpeakingReview(
+              {
+                queue_id: storageKey,
+                file: manifestItem.file,
+                sourceId: manifestItem.id,
+                kind: manifestItem.kind,
+                topic_title: manifestItem.title,
+                template: 'speaking_prompt',
+                item_id: it.id,
+                question: it.question,
+                target: it.target_phrases || [],
+                cue_points: it.cue_points || [],
+                model_answer: it.model_answer || '',
+                last_status: res.status,
+                saved_feedback: res,
+                pushed_at: new Date().toISOString(),
+              },
+              { advanceToNextSrDay: true }
+            );
+          }
         }
-      }
 
-      await saveSpeakingFeedbackBatch(feedbackMap);
-      if (anyNatural) playCelebration();
-      showToast('Speaking feedback ready & saved');
+        await saveSpeakingFeedbackBatch(feedbackMap);
+        if (anyNatural) playCelebration();
+        showToast('Speaking feedback ready & saved');
+      });
     } catch (e) {
       setError(String(e instanceof Error ? e.message : e));
     } finally {
@@ -994,6 +1067,11 @@ function SpeakingPromptBatchSection({
     Object.values(audioBlobs).forEach((a) => URL.revokeObjectURL(a.url));
     setAudioBlobs({});
     setTranscripts({});
+    try {
+      sessionStorage.removeItem(draftStorageKey);
+    } catch {
+      // ignore
+    }
   };
 
   return (
@@ -1195,14 +1273,28 @@ function SpeakingPromptBatchSection({
         </div>
       )}
 
+      {activeJob && (
+        <BearProgressBar
+          kind="speaking"
+          progress={activeJob.progress}
+          label={activeJob.label}
+          done={activeJob.done}
+        />
+      )}
+
       <div className="row-between">
         <button type="button" className="ghost" onClick={handleResetAll}>
           <RotateCcw size={14} />
           Reset all
         </button>
-        <button type="button" className="primary" disabled={checking} onClick={handleCheckAll}>
+        <button
+          type="button"
+          className="primary"
+          disabled={checking || Boolean(activeJob && !activeJob.done)}
+          onClick={handleCheckAll}
+        >
           <Sparkles size={15} />
-          {checking ? 'Checking with Gemini...' : 'Check All'}
+          {checking || (activeJob && !activeJob.done) ? 'Grading in background...' : 'Check All'}
         </button>
       </div>
     </div>

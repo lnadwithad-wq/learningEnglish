@@ -13,6 +13,7 @@ import { useLearner } from '../../context/LearnerContext';
 import type { LanguageItem } from '../../types/curriculum';
 import { gradeWritingParagraph } from '../../utils/writingGrader';
 import { WritingParagraphFeedbackBox } from '../WritingFeedbackBox';
+import { BearProgressBar } from '../BearProgressBar';
 import { playCorrect } from '../../utils/soundEngine';
 import { DictateButton, stopAllDictation } from '../DictateButton';
 
@@ -186,10 +187,14 @@ export function LongTextEditor({
     markMastery,
     saveWritingParagraphFeedback,
     saveWritingGradingNote,
+    activeGradingJobs,
+    runGradingJob,
     showToast,
   } = useLearner();
   const existing = snapshot.portfolio.find((p) => p.promptId === promptId && p.kind === 'writing');
   const savedFeedback = snapshot.writingParagraphFeedback?.[promptId];
+  const jobId = `wr-para:${promptId}`;
+  const activeJob = activeGradingJobs.find((j) => j.id === jobId);
 
   const [text, setText] = useState(existing?.text ?? '');
   const [gradingNotes, setGradingNotes] = useState(
@@ -214,17 +219,20 @@ export function LongTextEditor({
     if (!text.trim()) return;
     setGrading(true);
     setGradeErr(null);
+    const draftText = text;
     try {
-      const result = await gradeWritingParagraph({
-        prompt,
-        operation,
-        extra_guidance: extraGuidance,
-        suggested_language: suggestedLanguage.map((s) => s.target),
-        user_draft: text,
+      await runGradingJob(jobId, 'writing', 'Grading paragraph...', async () => {
+        const result = await gradeWritingParagraph({
+          prompt,
+          operation,
+          extra_guidance: extraGuidance,
+          suggested_language: suggestedLanguage.map((s) => s.target),
+          user_draft: draftText,
+        });
+        await saveWritingParagraphFeedback(promptId, result);
+        if (result.status === 'strong') playCorrect();
+        showToast('Writing feedback ready');
       });
-      await saveWritingParagraphFeedback(promptId, result);
-      if (result.status === 'strong') playCorrect();
-      showToast('Writing feedback ready');
     } catch (e) {
       setGradeErr(String(e instanceof Error ? e.message : e));
     } finally {
@@ -340,11 +348,13 @@ export function LongTextEditor({
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           <button
             type="button"
-            disabled={!text.trim() || grading}
+            disabled={!text.trim() || grading || Boolean(activeJob && !activeJob.done)}
             onClick={handleGrade}
           >
             <Sparkles size={14} />
-            {grading ? 'Grading with Gemini...' : 'Grade with Gemini'}
+            {grading || (activeJob && !activeJob.done)
+              ? 'Grading in background...'
+              : 'Grade with Gemini'}
           </button>
           <button type="button" className="primary" onClick={handleSave} disabled={!text.trim()}>
             <Save size={14} />
@@ -352,6 +362,15 @@ export function LongTextEditor({
           </button>
         </div>
       </div>
+
+      {activeJob && (
+        <BearProgressBar
+          kind="writing"
+          progress={activeJob.progress}
+          label={activeJob.label}
+          done={activeJob.done}
+        />
+      )}
 
       {gradeErr && (
         <div className="card-flat" style={{ background: 'var(--rose)', color: '#7a2c3c', fontSize: 13 }}>

@@ -824,7 +824,11 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
 
       for (const u of ov.units) {
         const lang = u.language.find(
-          (l) => (l.recall_id || `${l.id}-RECALL`) === att.itemId || `${l.id}-REV` === att.itemId
+          (l) =>
+            (l.recall_id && l.recall_id === att.itemId) ||
+            `${l.id}-RECALL` === att.itemId ||
+            `${l.id}-R` === att.itemId ||
+            `${l.id}-REV` === att.itemId
         );
         if (lang) {
           const expected = extractExpectedRecallAnswer(
@@ -1227,7 +1231,7 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                         style={{ borderRadius: 16 }}
                       >
                         <ShortTextExercise
-                          itemId={`${m.contextId}-REV`}
+                          itemId={`${m.contextId}-RECALL`}
                           kind="recall"
                           topicId={tid}
                           unitId={occ.unit_id}
@@ -1396,7 +1400,7 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
                 return (
                   <ShortTextExercise
                     key={`ex-v-${m.contextId}-${shuffleSeed}`}
-                    itemId={`${m.contextId}-REV`}
+                    itemId={`${m.contextId}-RECALL`}
                     kind="recall"
                     topicId={tid}
                     unitId={occ.unit_id}

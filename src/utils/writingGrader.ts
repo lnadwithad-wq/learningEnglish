@@ -16,7 +16,14 @@ import type {
 } from '../types/writingAi';
 import { getGeminiApiKey } from './geminiGrader';
 
-const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.5-flash'] as const;
+const MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash-lite',
+  'gemini-3.8-flash',
+  'gemini-3.5-flash',
+] as const;
+
+const REQUEST_TIMEOUT_MS = 22_000;
 
 function isWrittenDraftMissing(raw: string, minWords = 3): boolean {
   const words = (raw || '')
@@ -263,14 +270,21 @@ async function callGeminiJson<T>(
 ): Promise<T> {
   let lastError = 'Could not reach Gemini API.';
 
-  for (const model of MODELS) {
+  for (let i = 0; i < MODELS.length; i++) {
+    const model = MODELS[i];
+    if (i > 0) {
+      await new Promise((r) => setTimeout(r, 900));
+    }
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
       apiKey
     )}`;
+    const controller = new AbortController();
+    const timer = globalThis.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
     try {
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
@@ -281,6 +295,7 @@ async function callGeminiJson<T>(
           },
         }),
       });
+      globalThis.clearTimeout(timer);
       if (!res.ok) {
         const errText = await res.text().catch(() => '');
         lastError = `Gemini API (${model}) returned ${res.status}: ${errText.slice(0, 220)}`;
@@ -294,7 +309,11 @@ async function callGeminiJson<T>(
       }
       return JSON.parse(rawText) as T;
     } catch (e) {
-      lastError = String(e instanceof Error ? e.message : e);
+      globalThis.clearTimeout(timer);
+      const isAbort = e instanceof Error && e.name === 'AbortError';
+      lastError = isAbort
+        ? `Gemini API (${model}) timed out after ${REQUEST_TIMEOUT_MS / 1000}s.`
+        : String(e instanceof Error ? e.message : e);
     }
   }
 

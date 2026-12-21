@@ -14,6 +14,7 @@ import { useLearner } from '../../context/LearnerContext';
 import { gradeSpeakingPromptBatch } from '../../utils/geminiGrader';
 import { playCorrect } from '../../utils/soundEngine';
 import { SpeakingFeedbackBox } from '../SpeakingFeedbackBox';
+import { BearProgressBar } from '../BearProgressBar';
 import { SpeakButton } from '../SpeakButton';
 import {
   VoiceRecordTranscribeButton,
@@ -48,6 +49,8 @@ export function AudioRecorder({
     saveSpeakingFeedbackBatch,
     pushSpeakingReview,
     removeSpeakingReview,
+    activeGradingJobs,
+    runGradingJob,
     showToast,
   } = useLearner();
 
@@ -55,6 +58,8 @@ export function AudioRecorder({
   const storageKey = `writing-sp::${promptId}`;
   const savedFeedback = snapshot.speakingFeedback?.[storageKey];
   const inReview = snapshot.speakingReviewQueue.some((q) => q.queue_id === storageKey);
+  const jobId = `sp-wr:${promptId}`;
+  const activeJob = activeGradingJobs.find((j) => j.id === jobId);
 
   const [blob, setBlob] = useState<Blob | null>(existing?.audioBlob ?? null);
   const [durationSec, setDurationSec] = useState<number>(existing?.durationSec ?? 0);
@@ -79,59 +84,62 @@ export function AudioRecorder({
     if (!notes.trim()) return;
     setChecking(true);
     setError(null);
+    const snapshotNotes = notes;
     try {
-      const results = await gradeSpeakingPromptBatch('Speaking Part 1', [
-        {
-          item_id: promptId,
-          question: prompt,
-          cue_points: [],
-          target_phrases: targetPhrases,
-          model_answer: '',
-          user_transcript: notes,
-        },
-      ]);
-      const res = results[0];
-      if (res) {
-        await saveSpeakingFeedbackBatch({ [storageKey]: res });
-        if (res.status !== 'missing') {
-          await logAttempt({
-            itemId: storageKey,
-            kind: 'sp_prompt',
-            topicId: topicId || 'WRITING',
-            unitId,
-            correct: res.status === 'natural',
-            assisted: res.status === 'works_missing_target',
-            answer: notes,
-            rating:
-              res.status === 'natural'
-                ? 'correct'
-                : res.status === 'works_missing_target'
-                ? 'close'
-                : 'revisit',
-          });
-          await pushSpeakingReview(
-            {
-              queue_id: storageKey,
-              file: 'writing-unit',
-              sourceId: topicId || 'WRITING',
-              kind: 'sp1',
-              topic_title: topicTitle || 'Writing Unit Speaking',
-              template: 'speaking_prompt',
-              item_id: promptId,
-              question: prompt,
-              target: targetPhrases,
-              cue_points: [],
-              model_answer: '',
-              last_status: res.status,
-              saved_feedback: res,
-              pushed_at: new Date().toISOString(),
-            },
-            { advanceToNextSrDay: true }
-          );
-          if (res.status === 'natural') playCorrect();
+      await runGradingJob(jobId, 'speaking', 'Grading speaking...', async () => {
+        const results = await gradeSpeakingPromptBatch('Speaking Part 1', [
+          {
+            item_id: promptId,
+            question: prompt,
+            cue_points: [],
+            target_phrases: targetPhrases,
+            model_answer: '',
+            user_transcript: snapshotNotes,
+          },
+        ]);
+        const res = results[0];
+        if (res) {
+          await saveSpeakingFeedbackBatch({ [storageKey]: res });
+          if (res.status !== 'missing') {
+            await logAttempt({
+              itemId: storageKey,
+              kind: 'sp_prompt',
+              topicId: topicId || 'WRITING',
+              unitId,
+              correct: res.status === 'natural',
+              assisted: res.status === 'works_missing_target',
+              answer: snapshotNotes,
+              rating:
+                res.status === 'natural'
+                  ? 'correct'
+                  : res.status === 'works_missing_target'
+                  ? 'close'
+                  : 'revisit',
+            });
+            await pushSpeakingReview(
+              {
+                queue_id: storageKey,
+                file: 'writing-unit',
+                sourceId: topicId || 'WRITING',
+                kind: 'sp1',
+                topic_title: topicTitle || 'Writing Unit Speaking',
+                template: 'speaking_prompt',
+                item_id: promptId,
+                question: prompt,
+                target: targetPhrases,
+                cue_points: [],
+                model_answer: '',
+                last_status: res.status,
+                saved_feedback: res,
+                pushed_at: new Date().toISOString(),
+              },
+              { advanceToNextSrDay: true }
+            );
+            if (res.status === 'natural') playCorrect();
+          }
+          showToast('Speaking feedback ready & saved');
         }
-        showToast('Speaking feedback ready & saved');
-      }
+      });
     } catch (e) {
       setError(String(e instanceof Error ? e.message : e));
     } finally {
@@ -238,11 +246,13 @@ export function AudioRecorder({
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           <button
             type="button"
-            disabled={!notes.trim() || checking}
+            disabled={!notes.trim() || checking || Boolean(activeJob && !activeJob.done)}
             onClick={handleCheckWithGemini}
           >
             <Sparkles size={14} />
-            {checking ? 'Checking with Gemini...' : 'Check with Gemini'}
+            {checking || (activeJob && !activeJob.done)
+              ? 'Grading in background...'
+              : 'Check with Gemini'}
           </button>
           <button type="button" className="primary" onClick={handleSave} disabled={!blob && !notes.trim()}>
             <Save size={14} />
@@ -250,6 +260,15 @@ export function AudioRecorder({
           </button>
         </div>
       </div>
+
+      {activeJob && (
+        <BearProgressBar
+          kind="speaking"
+          progress={activeJob.progress}
+          label={activeJob.label}
+          done={activeJob.done}
+        />
+      )}
 
       {savedFeedback && (
         <SpeakingFeedbackBox

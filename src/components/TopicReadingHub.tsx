@@ -14,7 +14,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Bookmark,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   NotebookPen,
@@ -212,6 +211,17 @@ export function TopicReadingHub({
       topicId: topicMeta.topic_id,
       content: noteDraft.trim(),
     });
+    // Working with a construct (taking a note) logically enrolls it in Spaced Repetition
+    if ((snapshot.mastery[m.id]?.stage ?? 0) < 1) {
+      await markMastery({
+        contextId: m.id,
+        topicId: topicMeta.topic_id,
+        unitId: `${topicMeta.topic_id}-READING`,
+        target: m.pattern,
+        meaning: m.functionText,
+        minStage: 1,
+      });
+    }
     showToast('Note saved');
     setActiveNoteId(null);
   };
@@ -280,7 +290,7 @@ export function TopicReadingHub({
                 <SentenceEditor
                   key={rq.id}
                   itemId={rq.id}
-                  kind="source_rewrite"
+                  kind="knowledge_check"
                   topicId={topicMeta.topic_id}
                   unitId={`${topicMeta.topic_id}-READING`}
                   eyebrow={String(idx + 1)}
@@ -327,25 +337,6 @@ export function TopicReadingHub({
                 ...essaySources.map((es) => ({ value: es.code, label: es.label })),
               ]}
             />
-            <button
-              type="button"
-              onClick={async () => {
-                for (const m of filteredConstructs) {
-                  await markMastery({
-                    contextId: m.id,
-                    topicId: topicMeta.topic_id,
-                    unitId: `${topicMeta.topic_id}-READING`,
-                    target: m.pattern,
-                    meaning: m.functionText,
-                    minStage: 1,
-                  });
-                }
-                showToast('Marked visible constructs as Encountered');
-              }}
-            >
-              <CheckCircle2 size={15} />
-              Mark all studied
-            </button>
           </div>
 
           <div className="stack-md">
@@ -381,7 +372,7 @@ export function TopicReadingHub({
                           type="button"
                           className="ghost"
                           style={{ fontSize: 12, padding: '4px 9px' }}
-                          onClick={() =>
+                          onClick={() => {
                             markMastery({
                               contextId: m.id,
                               topicId: topicMeta.topic_id,
@@ -389,10 +380,11 @@ export function TopicReadingHub({
                               target: m.pattern,
                               meaning: m.functionText,
                               minStage: 1,
-                            })
-                          }
+                            });
+                            showToast('Construct added to Spaced Repetition');
+                          }}
                         >
-                          Mark studied
+                          Mark understood
                         </button>
                       )}
 
