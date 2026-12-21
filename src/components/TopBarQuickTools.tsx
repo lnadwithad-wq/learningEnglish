@@ -1,13 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AlertCircle, NotebookPen, X } from 'lucide-react';
+import { AlertCircle, BookPlus, NotebookPen, Plus, Sparkles, X } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
 import {
   getErrorCategoriesForSkill,
+  type CustomVocabEntry,
   type ErrorSkill,
   type NoteScope,
 } from '../data/learnerDb';
 import { NoteEditor } from './NoteEditor';
+import { SpeakButton } from './SpeakButton';
+import { BearProgressBar } from './BearProgressBar';
+import { generateLexicalEntry } from '../utils/vocabGenerator';
 import { playCorrect } from '../utils/soundEngine';
 
 interface TopBarQuickToolsProps {
@@ -28,8 +32,16 @@ export function TopBarQuickTools({
   noteScope,
   onNoteSaved,
 }: TopBarQuickToolsProps) {
-  const { upsertNote, upsertErrorLog, showToast } = useLearner();
-  const [openPanel, setOpenPanel] = useState<'note' | 'error' | null>(null);
+  const {
+    upsertNote,
+    upsertErrorLog,
+    upsertCustomVocab,
+    updateCustomVocabNote,
+    activeGradingJobs,
+    runGradingJob,
+    showToast,
+  } = useLearner();
+  const [openPanel, setOpenPanel] = useState<'vocab' | 'note' | 'error' | null>(null);
 
   // Quick Note state
   const [noteTitle, setNoteTitle] = useState('');
@@ -41,6 +53,16 @@ export function TopBarQuickTools({
   const [problem, setProblem] = useState('');
   const [fix, setFix] = useState('');
   const [takeaway, setTakeaway] = useState('');
+
+  // Quick New Vocabulary Generator state
+  const [vocabInput, setVocabInput] = useState('');
+  const [vocabNote, setVocabNote] = useState('');
+  const [generatingVocab, setGeneratingVocab] = useState(false);
+  const [vocabError, setVocabError] = useState<string | null>(null);
+  const [generatedCard, setGeneratedCard] = useState<CustomVocabEntry | null>(null);
+
+  const vocabJobId = `gen-vocab:topbar:${defaultSkill}`;
+  const activeVocabJob = activeGradingJobs.find((j) => j.id === vocabJobId);
 
   const panelRef = useRef<HTMLDivElement | null>(null);
 
@@ -111,10 +133,68 @@ export function TopBarQuickTools({
     setOpenPanel(null);
   };
 
+  const handleGenerateVocab = async () => {
+    const query = vocabInput.trim();
+    if (!query || generatingVocab) return;
+    setGeneratingVocab(true);
+    setVocabError(null);
+    const noteSnapshot = vocabNote.trim();
+    try {
+      const saved = await runGradingJob(
+        vocabJobId,
+        defaultSkill,
+        `Generating "${query}"...`,
+        async () => {
+          const gen = await generateLexicalEntry(query);
+          const slug = gen.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32);
+          const id = `cv:${slug}:${Date.now()}`;
+          const record = await upsertCustomVocab({
+            id,
+            term: gen.term,
+            phonetic: gen.phonetic,
+            senses: gen.senses,
+            personalNote: noteSnapshot,
+            skill: defaultSkill,
+            topicId,
+            unitId,
+            contextLabel,
+          });
+          playCorrect();
+          showToast(`Saved "${gen.term}" to New vocabulary & Review`);
+          return record;
+        }
+      );
+      setGeneratedCard(saved);
+      setVocabNote(saved.personalNote);
+    } catch (e) {
+      setVocabError(String(e instanceof Error ? e.message : e));
+    } finally {
+      setGeneratingVocab(false);
+    }
+  };
+
+  const handleResetVocabForm = () => {
+    setVocabInput('');
+    setVocabNote('');
+    setVocabError(null);
+    setGeneratedCard(null);
+  };
+
   const categories = getErrorCategoriesForSkill(errSkill);
 
   return (
     <div className="topbar-quick-tools">
+      <button
+        type="button"
+        className={`topbar-emoji-btn ${openPanel === 'vocab' ? 'active' : ''}`}
+        onClick={() => setOpenPanel((p) => (p === 'vocab' ? null : 'vocab'))}
+        title="New vocabulary"
+        aria-label="New vocabulary"
+        aria-expanded={openPanel === 'vocab'}
+      >
+        <BookPlus size={16} />
+      </button>
+
       <button
         type="button"
         className={`topbar-emoji-btn ${openPanel === 'note' ? 'active' : ''}`}
@@ -136,6 +216,193 @@ export function TopBarQuickTools({
       >
         <AlertCircle size={16} />
       </button>
+
+      {openPanel === 'vocab' &&
+        createPortal(
+          <div
+            ref={panelRef}
+            className={`topbar-popover ${
+              defaultSkill === 'speaking' ? 'surface-speaking' : 'surface-writing'
+            }`}
+            style={{ width: 'min(480px, calc(100vw - 28px))', maxHeight: 'calc(100vh - 88px)', overflowY: 'auto' }}
+            role="dialog"
+            aria-label="New vocabulary"
+          >
+            <div className="topbar-popover-head">
+              <div className="row" style={{ gap: 8 }}>
+                <BookPlus size={16} />
+                <strong>New vocabulary</strong>
+              </div>
+              <button
+                type="button"
+                className="ghost"
+                style={{ padding: '4px 6px' }}
+                onClick={() => setOpenPanel(null)}
+                aria-label="Close"
+              >
+                <X size={15} />
+              </button>
+            </div>
+
+            {contextLabel && (
+              <div className="muted" style={{ fontSize: 12, marginTop: -4 }}>
+                {contextLabel}
+              </div>
+            )}
+
+            <div className="stack-xs">
+              <div className="eyebrow" style={{ fontSize: 10 }}>
+                Enter your new lexical item
+              </div>
+              <div className="row" style={{ gap: 8 }}>
+                <input
+                  type="text"
+                  value={vocabInput}
+                  onChange={(e) => setVocabInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && vocabInput.trim() && !generatingVocab) {
+                      e.preventDefault();
+                      handleGenerateVocab();
+                    }
+                  }}
+                  placeholder="Word, phrasal verb, idiom, or collocation..."
+                  style={{ flex: 1 }}
+                  autoFocus
+                />
+                <button
+                  type="button"
+                  className="primary"
+                  disabled={!vocabInput.trim() || generatingVocab || Boolean(activeVocabJob && !activeVocabJob.done)}
+                  onClick={handleGenerateVocab}
+                >
+                  <Sparkles size={14} />
+                  {generatingVocab || (activeVocabJob && !activeVocabJob.done)
+                    ? 'Generating...'
+                    : 'Generate'}
+                </button>
+              </div>
+            </div>
+
+            {activeVocabJob && (
+              <BearProgressBar
+                kind={defaultSkill}
+                progress={activeVocabJob.progress}
+                label={activeVocabJob.label}
+                done={activeVocabJob.done}
+              />
+            )}
+
+            {vocabError && (
+              <div
+                className="card-flat"
+                style={{ background: 'var(--rose)', color: '#7a2c3c', fontSize: 13 }}
+              >
+                {vocabError}
+              </div>
+            )}
+
+            {generatedCard && (
+              <div
+                className="card-flat stack-sm"
+                style={{
+                  background: 'rgba(255, 253, 249, 0.92)',
+                  padding: '12px 14px',
+                  border: '1px solid rgba(62,39,35,0.1)',
+                }}
+              >
+                <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+                  <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                    <strong style={{ fontSize: 17 }}>{generatedCard.term}</strong>
+                    {generatedCard.phonetic && (
+                      <span className="muted" style={{ fontSize: 13 }}>
+                        {generatedCard.phonetic}
+                      </span>
+                    )}
+                    <SpeakButton text={generatedCard.term} title="Listen to pronunciation" />
+                  </div>
+                  <span className="pill pill-green" style={{ fontSize: 11 }}>
+                    Saved & in Review
+                  </span>
+                </div>
+
+                <div className="stack-sm">
+                  {generatedCard.senses.map((sense, i) => (
+                    <div
+                      key={i}
+                      className="stack-xs"
+                      style={{
+                        paddingTop: i > 0 ? 8 : 0,
+                        borderTop: i > 0 ? '1px solid var(--divider)' : 'none',
+                      }}
+                    >
+                      <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                        <span className="pill pill-peach" style={{ fontSize: 11 }}>
+                          {sense.part_of_speech}
+                        </span>
+                        <span className="pill" style={{ fontSize: 11 }}>
+                          {sense.register}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.45 }}>
+                        {sense.meaning}
+                      </div>
+                      <div className="row-between" style={{ gap: 8, alignItems: 'flex-start' }}>
+                        <div className="muted" style={{ fontSize: 13.5, lineHeight: 1.5, flex: 1 }}>
+                          "{sense.example}"
+                        </div>
+                        <SpeakButton text={sense.example} title="Listen to example" />
+                      </div>
+                      {sense.collocations.length > 0 && (
+                        <div className="row" style={{ gap: 5, flexWrap: 'wrap' }}>
+                          {sense.collocations.map((col, ci) => (
+                            <span key={ci} className="pill" style={{ fontSize: 11 }}>
+                              {col}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="stack-xs">
+              <div className="eyebrow" style={{ fontSize: 10 }}>
+                Personal note
+              </div>
+              <NoteEditor
+                value={vocabNote}
+                onChange={(val) => {
+                  setVocabNote(val);
+                  if (generatedCard) {
+                    setGeneratedCard((prev) => (prev ? { ...prev, personalNote: val } : prev));
+                    updateCustomVocabNote(generatedCard.id, val);
+                  }
+                }}
+                placeholder="Add your own cue, comparison, or memory hook (auto-saves with the card)..."
+                rows={2}
+              />
+            </div>
+
+            <div className="row-between" style={{ gap: 8 }}>
+              {generatedCard ? (
+                <button type="button" className="ghost" onClick={handleResetVocabForm}>
+                  <Plus size={14} />
+                  Add another
+                </button>
+              ) : (
+                <span className="muted" style={{ fontSize: 11.5 }}>
+                  Auto-saves to Resources, Inventory & Review
+                </span>
+              )}
+              <button type="button" className="ghost" onClick={() => setOpenPanel(null)}>
+                Done
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {openPanel === 'note' &&
         createPortal(

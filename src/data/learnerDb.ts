@@ -232,6 +232,32 @@ export interface ErrorLogEntry {
   lastReviewedDate?: string;
 }
 
+export interface CustomVocabSense {
+  part_of_speech: string;
+  register: string;
+  meaning: string;
+  example: string;
+  collocations: string[];
+}
+
+export interface CustomVocabEntry {
+  id: string;
+  term: string;
+  phonetic: string;
+  senses: CustomVocabSense[];
+  personalNote: string;
+  skill: ErrorSkill;
+  topicId?: string;
+  unitId?: string;
+  contextLabel?: string;
+  createdAt: number;
+  updatedAt: number;
+  /** Spaced repetition (+0, +1, +3, +7, +14, +30; 6 => graduated) */
+  reviewStageIndex: number;
+  nextReviewDate?: string;
+  lastReviewedDate?: string;
+}
+
 export interface StudyDayLog {
   date: string; // YYYY-MM-DD (local time)
   secondsStudied: number;
@@ -947,6 +973,10 @@ export interface LearnerSnapshot {
   writingSentenceFeedback: Record<string, WritingSentenceFeedback>;
   writingParagraphFeedback: Record<string, WritingParagraphFeedback>;
   writingGradingNotes: Record<string, string>;
+  /** Continuously auto-saved drafts for Produce paragraphs & speaking notes */
+  writingDrafts: Record<string, string>;
+  /** AI-generated personal vocabulary cards (shared across Resources, Writing & Speaking Inventory, and Review) */
+  customVocab: CustomVocabEntry[];
 }
 
 const RENDERABLE_EXERCISE_KINDS = new Set<AttemptKind>([
@@ -1041,10 +1071,15 @@ export function getDailyReviewSummary(snapshot: LearnerSnapshot, todayOverride?:
     isSrDueToday(q.reviewStageIndex ?? 0, q.nextReviewDate ?? todayKey, todayKey, true)
   );
 
+  const dueCustomVocab = (snapshot.customVocab || []).filter((cv) =>
+    isSrDueToday(cv.reviewStageIndex ?? 0, cv.nextReviewDate ?? todayKey, todayKey, true)
+  );
+
   return {
     dueExercises,
     dueVocab,
     dueSpeakingVocab,
+    dueCustomVocab,
     dueSpaced,
     dueNotes,
     dueErrorLogs,
@@ -1054,6 +1089,7 @@ export function getDailyReviewSummary(snapshot: LearnerSnapshot, todayOverride?:
       dueExercises.length +
       dueVocab.length +
       dueSpeakingVocab.length +
+      dueCustomVocab.length +
       dueSpaced.length +
       dueNotes.length +
       dueErrorLogs.length +
@@ -1098,6 +1134,8 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     writingSentenceFeedback,
     writingParagraphFeedback,
     writingGradingNotes,
+    writingDrafts,
+    customVocab,
   ] = await Promise.all([
     getSetting<WeeklyPlan>('weeklyPlan', DEFAULT_WEEKLY_PLAN),
     getSetting<LastLocation | null>('lastLocation', null),
@@ -1110,6 +1148,8 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     getSetting<Record<string, WritingSentenceFeedback>>('writingSentenceFeedback', {}),
     getSetting<Record<string, WritingParagraphFeedback>>('writingParagraphFeedback', {}),
     getSetting<Record<string, string>>('writingGradingNotes', {}),
+    getSetting<Record<string, string>>('writingDrafts', {}),
+    getSetting<CustomVocabEntry[]>('customVocab', []),
   ]);
 
   return {
@@ -1133,6 +1173,8 @@ export async function loadLearnerSnapshot(): Promise<LearnerSnapshot> {
     writingSentenceFeedback,
     writingParagraphFeedback,
     writingGradingNotes,
+    writingDrafts,
+    customVocab: [...customVocab].sort((a, b) => b.createdAt - a.createdAt),
   };
 }
 
@@ -1188,4 +1230,8 @@ export async function importLearnerBackup(rawJson: string): Promise<void> {
     await setSetting('writingParagraphFeedback', parsed.writingParagraphFeedback);
   if (parsed.writingGradingNotes)
     await setSetting('writingGradingNotes', parsed.writingGradingNotes);
+  if (parsed.writingDrafts)
+    await setSetting('writingDrafts', parsed.writingDrafts);
+  if (Array.isArray(parsed.customVocab))
+    await setSetting('customVocab', parsed.customVocab);
 }

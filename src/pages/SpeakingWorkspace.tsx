@@ -15,6 +15,7 @@ import {
   BookA,
   Bookmark,
   BookOpen,
+  BookPlus,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -56,6 +57,7 @@ import { NoteEditor } from '../components/NoteEditor';
 import { SpeakingFeedbackBox } from '../components/SpeakingFeedbackBox';
 import { BearProgressBar } from '../components/BearProgressBar';
 import { TopBarQuickTools } from '../components/TopBarQuickTools';
+import { CustomVocabList } from '../components/CustomVocabList';
 import {
   gradeErrorCorrection,
   gradeGapFill,
@@ -585,7 +587,7 @@ function ContextTransferBatchSection({
   const [transcripts, setTranscripts] = useState<Record<string, string>>(() => {
     let savedDrafts: Record<string, string> = {};
     try {
-      const raw = sessionStorage.getItem(draftStorageKey);
+      const raw = localStorage.getItem(draftStorageKey);
       if (raw) savedDrafts = JSON.parse(raw) || {};
     } catch {
       // ignore
@@ -600,8 +602,8 @@ function ContextTransferBatchSection({
   useEffect(() => {
     try {
       const hasAny = Object.values(transcripts).some((v) => v && v.trim().length > 0);
-      if (hasAny) sessionStorage.setItem(draftStorageKey, JSON.stringify(transcripts));
-      else sessionStorage.removeItem(draftStorageKey);
+      if (hasAny) localStorage.setItem(draftStorageKey, JSON.stringify(transcripts));
+      else localStorage.removeItem(draftStorageKey);
     } catch {
       // ignore
     }
@@ -706,7 +708,7 @@ function ContextTransferBatchSection({
     setAudioBlobs({});
     setTranscripts({});
     try {
-      sessionStorage.removeItem(draftStorageKey);
+      localStorage.removeItem(draftStorageKey);
     } catch {
       // ignore
     }
@@ -934,7 +936,7 @@ function SpeakingPromptBatchSection({
   const [transcripts, setTranscripts] = useState<Record<string, string>>(() => {
     let savedDrafts: Record<string, string> = {};
     try {
-      const raw = sessionStorage.getItem(draftStorageKey);
+      const raw = localStorage.getItem(draftStorageKey);
       if (raw) savedDrafts = JSON.parse(raw) || {};
     } catch {
       // ignore
@@ -949,8 +951,8 @@ function SpeakingPromptBatchSection({
   useEffect(() => {
     try {
       const hasAny = Object.values(transcripts).some((v) => v && v.trim().length > 0);
-      if (hasAny) sessionStorage.setItem(draftStorageKey, JSON.stringify(transcripts));
-      else sessionStorage.removeItem(draftStorageKey);
+      if (hasAny) localStorage.setItem(draftStorageKey, JSON.stringify(transcripts));
+      else localStorage.removeItem(draftStorageKey);
     } catch {
       // ignore
     }
@@ -1068,7 +1070,7 @@ function SpeakingPromptBatchSection({
     setAudioBlobs({});
     setTranscripts({});
     try {
-      sessionStorage.removeItem(draftStorageKey);
+      localStorage.removeItem(draftStorageKey);
     } catch {
       // ignore
     }
@@ -1701,6 +1703,7 @@ export function SpeakingWorkspace({
   const [data, setData] = useState<Sp1TopicData | Sp2CardData | null>(null);
   const [activeSecId, setActiveSecId] = useState<string>('');
   const [activeMatchRound, setActiveMatchRound] = useState<number>(1);
+  const [showNewVocab, setShowNewVocab] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const scrollBySecRef = useRef<Record<string, number>>({});
 
@@ -1730,6 +1733,7 @@ export function SpeakingWorkspace({
   useEffect(() => {
     let cancelled = false;
     setData(null);
+    setShowNewVocab(false);
     loadSpeakingFile(activeItem.file).then((loaded) => {
       if (!cancelled) setData(loaded);
     });
@@ -2114,8 +2118,11 @@ export function SpeakingWorkspace({
                   <button
                     key={sec.id}
                     type="button"
-                    className={`unit-step-btn ${activeSec?.id === sec.id ? 'active' : ''}`}
-                    onClick={() => switchSectionSticky(sec.id, false)}
+                    className={`unit-step-btn ${!showNewVocab && activeSec?.id === sec.id ? 'active' : ''}`}
+                    onClick={() => {
+                      setShowNewVocab(false);
+                      switchSectionSticky(sec.id, false);
+                    }}
                   >
                     <Icon size={14} />
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -2126,6 +2133,26 @@ export function SpeakingWorkspace({
                 );
               })}
             </div>
+
+            {/* SPEAKING RESOURCES */}
+            <div style={{ borderTop: '1px solid var(--divider)', paddingTop: 10, marginTop: 6 }}>
+              <div className="eyebrow" style={{ padding: '0 10px 6px' }}>
+                Resources
+              </div>
+              <div className="stack-sm" style={{ gap: 4 }}>
+                <button
+                  type="button"
+                  className={`unit-step-btn ${showNewVocab ? 'active' : ''}`}
+                  onClick={() => {
+                    setShowNewVocab(true);
+                    scrollTop();
+                  }}
+                >
+                  <BookPlus size={15} />
+                  <span>New vocabulary</span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <SidebarFooter />
@@ -2134,7 +2161,14 @@ export function SpeakingWorkspace({
         {/* Scrollable Right Content Pane */}
         <div className="unit-scroll-area" ref={scrollRef}>
           <main className="unit-main">
-            {!data || !activeSec ? (
+            {showNewVocab ? (
+              <CustomVocabList
+                surface="speaking"
+                topicId={activeItem.id}
+                contextLabel={cleanPromptTitle}
+                embedded
+              />
+            ) : !data || !activeSec ? (
               <p className="muted">Loading speaking exercises...</p>
             ) : activeSec.isLanguage ? (
               <div className="stack-lg">

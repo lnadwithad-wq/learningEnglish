@@ -20,6 +20,7 @@ import type {
   SpeakingManifestItem,
 } from '../types/speaking';
 import { SpeakButton } from '../components/SpeakButton';
+import { CustomVocabList } from '../components/CustomVocabList';
 
 interface SpeakingInventoryPageProps {
   manifestItems: SpeakingManifestItem[];
@@ -31,7 +32,7 @@ export function SpeakingInventoryPage({
   onOpenSpeaking,
 }: SpeakingInventoryPageProps) {
   const { isSaved, toggleSaved } = useLearner();
-  const [sectionTab, setSectionTab] = useState<'phrases' | 'sentences'>('phrases');
+  const [sectionTab, setSectionTab] = useState<'phrases' | 'sentences' | 'new_vocab'>('phrases');
   const [phrases, setPhrases] = useState<SpeakingInventoryPhrase[]>([]);
   const [sentences, setSentences] = useState<SpeakingInventorySentence[]>([]);
   const [loading, setLoading] = useState(true);
@@ -148,31 +149,47 @@ export function SpeakingInventoryPage({
             >
               Sentences
             </button>
+            <button
+              type="button"
+              className={sectionTab === 'new_vocab' ? 'active' : ''}
+              onClick={() => {
+                setSectionTab('new_vocab');
+                setLimit(60);
+              }}
+            >
+              New vocabulary
+            </button>
           </div>
-          <div className="segmented">
-            {(
-              [
-                ['all', 'All'],
-                ['sp1', 'Part 1'],
-                ['sp2', 'Part 2'],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                className={partFilter === id ? 'active' : ''}
-                onClick={() => {
-                  setPartFilter(id);
-                  setLimit(60);
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          {sectionTab !== 'new_vocab' && (
+            <div className="segmented">
+              {(
+                [
+                  ['all', 'All'],
+                  ['sp1', 'Part 1'],
+                  ['sp2', 'Part 2'],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={partFilter === id ? 'active' : ''}
+                  onClick={() => {
+                    setPartFilter(id);
+                    setLimit(60);
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
+      {sectionTab === 'new_vocab' ? (
+        <CustomVocabList surface="speaking" embedded />
+      ) : (
+      <>
       <div className="row" style={{ flexWrap: 'wrap', gap: 10 }}>
         <div style={{ position: 'relative', flex: 1, minWidth: 260 }}>
           <Search
@@ -370,6 +387,8 @@ export function SpeakingInventoryPage({
             </button>
           )}
         </div>
+      )}
+      </>
       )}
     </div>
   );

@@ -5,6 +5,7 @@ import {
   BookA,
   Bookmark,
   BookOpen,
+  BookPlus,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -48,6 +49,7 @@ import { NoteEditor } from '../components/NoteEditor';
 import { SpeakButton } from '../components/SpeakButton';
 import { parseProseGuide } from '../components/ProseGuideView';
 import { TopBarQuickTools } from '../components/TopBarQuickTools';
+import { CustomVocabList } from '../components/CustomVocabList';
 import { playCorrect } from '../utils/soundEngine';
 
 type WorkspacePanel =
@@ -56,7 +58,8 @@ type WorkspacePanel =
   | 'reading_constructs'
   | 'reading_practice'
   | 'unit_notes'
-  | 'saved_items';
+  | 'saved_items'
+  | 'new_vocab';
 type PracticeSubTab = 'matching' | 'recall' | 'precision' | 'rewrites' | 'transfer' | 'meaning';
 
 interface UnitWorkspaceProps {
@@ -166,7 +169,7 @@ export function UnitWorkspace({
     const isReadingPanel =
       panel === 'reading_guide' || panel === 'reading_constructs' || panel === 'reading_practice';
     const stepForLocation: UnitStepId =
-      panel === 'unit_notes' || panel === 'saved_items'
+      panel === 'unit_notes' || panel === 'saved_items' || panel === 'new_vocab'
         ? 'understand'
         : isReadingPanel
         ? 'readings'
@@ -660,6 +663,17 @@ export function UnitWorkspace({
                 >
                   <Bookmark size={15} />
                   <span>Saved items</span>
+                </button>
+                <button
+                  type="button"
+                  className={`unit-step-btn ${panel === 'new_vocab' ? 'active' : ''}`}
+                  onClick={() => {
+                    setPanel('new_vocab');
+                    scrollUnitTop();
+                  }}
+                >
+                  <BookPlus size={15} />
+                  <span>New vocabulary</span>
                 </button>
               </div>
             </div>
@@ -1618,6 +1632,16 @@ export function UnitWorkspace({
                 </div>
               )}
             </div>
+          )}
+          {/* RESOURCE: NEW VOCABULARY */}
+          {panel === 'new_vocab' && (
+            <CustomVocabList
+              surface="writing"
+              topicId={topicMeta.topic_id}
+              unitId={unit.id}
+              contextLabel={`${topicMeta.title} — Unit ${unit.number}`}
+              embedded
+            />
           )}
           </main>
         </div>

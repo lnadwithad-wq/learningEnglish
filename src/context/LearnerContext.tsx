@@ -44,6 +44,7 @@ import {
   upsertMastery,
   type AttemptRecord,
   type BookmarkRecord,
+  type CustomVocabEntry,
   type ErrorLogEntry,
   type LastLocation,
   type LastSpeakingLocation,
@@ -157,6 +158,23 @@ interface LearnerContextValue {
     feedback: WritingParagraphFeedback
   ) => Promise<void>;
   saveWritingGradingNote: (promptId: string, note: string) => Promise<void>;
+  saveWritingDraft: (draftKey: string, text: string) => Promise<void>;
+  upsertCustomVocab: (
+    entry: Omit<
+      CustomVocabEntry,
+      'createdAt' | 'updatedAt' | 'reviewStageIndex' | 'nextReviewDate' | 'lastReviewedDate'
+    > & {
+      createdAt?: number;
+      reviewStageIndex?: number;
+      nextReviewDate?: string;
+      lastReviewedDate?: string;
+    }
+  ) => Promise<CustomVocabEntry>;
+  updateCustomVocabNote: (id: string, personalNote: string) => Promise<void>;
+  reviewCustomVocab: (id: string) => Promise<void>;
+  resetCustomVocab: (id: string) => Promise<void>;
+  snoozeCustomVocab: (id: string) => Promise<void>;
+  removeCustomVocab: (id: string) => Promise<void>;
   pushWritingReview: (
     item: WritingReviewQueueItem,
     options?: { advanceToNextSrDay?: boolean }
@@ -201,6 +219,8 @@ const EMPTY_SNAPSHOT: LearnerSnapshot = {
   writingSentenceFeedback: {},
   writingParagraphFeedback: {},
   writingGradingNotes: {},
+  writingDrafts: {},
+  customVocab: [],
 };
 
 const LearnerContext = createContext<LearnerContextValue | null>(null);
@@ -899,6 +919,174 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
     [notifyOtherTabs]
   );
 
+  const saveWritingDraft = useCallback(
+    async (draftKey: string, text: string) => {
+      setSnapshot((prev) => {
+        if ((prev.writingDrafts?.[draftKey] ?? '') === text) return prev;
+        const next = { ...(prev.writingDrafts || {}) };
+        if (text.length > 0) next[draftKey] = text;
+        else delete next[draftKey];
+        setSetting('writingDrafts', next).then(notifyOtherTabs);
+        return { ...prev, writingDrafts: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const upsertCustomVocab = useCallback(
+    async (
+      entry: Omit<
+        CustomVocabEntry,
+        'createdAt' | 'updatedAt' | 'reviewStageIndex' | 'nextReviewDate' | 'lastReviewedDate'
+      > & {
+        createdAt?: number;
+        reviewStageIndex?: number;
+        nextReviewDate?: string;
+        lastReviewedDate?: string;
+      }
+    ): Promise<CustomVocabEntry> => {
+      const now = Date.now();
+      const today = getLocalDateKey();
+      let savedRecord: CustomVocabEntry = {
+        ...entry,
+        createdAt: entry.createdAt ?? now,
+        updatedAt: now,
+        reviewStageIndex: entry.reviewStageIndex ?? 0,
+        nextReviewDate: entry.nextReviewDate ?? today,
+        lastReviewedDate: entry.lastReviewedDate,
+      };
+      setSnapshot((prev) => {
+        const existing = (prev.customVocab || []).find((c) => c.id === entry.id);
+        savedRecord = {
+          ...entry,
+          createdAt: existing?.createdAt ?? entry.createdAt ?? now,
+          updatedAt: now,
+          reviewStageIndex: existing?.reviewStageIndex ?? entry.reviewStageIndex ?? 0,
+          nextReviewDate: existing?.nextReviewDate ?? entry.nextReviewDate ?? today,
+          lastReviewedDate: existing?.lastReviewedDate ?? entry.lastReviewedDate,
+        };
+        const next = [savedRecord, ...(prev.customVocab || []).filter((c) => c.id !== entry.id)];
+        setSetting('customVocab', next).then(notifyOtherTabs);
+        return { ...prev, customVocab: next };
+      });
+      return savedRecord;
+    },
+    [notifyOtherTabs]
+  );
+
+  const updateCustomVocabNote = useCallback(
+    async (id: string, personalNote: string) => {
+      const now = Date.now();
+      setSnapshot((prev) => {
+        const next = (prev.customVocab || []).map((c) =>
+          c.id === id ? { ...c, personalNote, updatedAt: now } : c
+        );
+        setSetting('customVocab', next).then(notifyOtherTabs);
+        return { ...prev, customVocab: next };
+      });
+    },
+    [notifyOtherTabs]
+  );
+
+  const reviewCustomVocab = useCallback(
+    async (id: string) => {
+      const today = getLocalDateKey();
+      let graduated = false;
+      setSnapshot((prev) => {
+        const next = (prev.customVocab || []).map((c) => {
+          if (c.id !== id) return c;
+          const tr = computeNextReviewTransition({
+            currentStage: c.reviewStageIndex ?? 0,
+            currentNextReviewDate: c.nextReviewDate,
+            lastReviewedDate: c.lastReviewedDate,
+            outcome: 'pass',
+            todayKey: today,
+          });
+          if (tr.stageIndex >= SR_GRADUATED_STAGE) graduated = true;
+          return {
+            ...c,
+            reviewStageIndex: tr.stageIndex,
+            nextReviewDate: tr.nextReviewDate,
+            lastReviewedDate: tr.lastReviewedDate,
+            updatedAt: Date.now(),
+          };
+        });
+        setSetting('customVocab', next).then(notifyOtherTabs);
+        return { ...prev, customVocab: next };
+      });
+      showToast(graduated ? 'Completed 30-day cycle' : 'Scheduled for next review');
+    },
+    [notifyOtherTabs, showToast]
+  );
+
+  const resetCustomVocab = useCallback(
+    async (id: string) => {
+      const today = getLocalDateKey();
+      setSnapshot((prev) => {
+        const next = (prev.customVocab || []).map((c) => {
+          if (c.id !== id) return c;
+          const tr = computeNextReviewTransition({
+            currentStage: c.reviewStageIndex ?? 0,
+            currentNextReviewDate: c.nextReviewDate,
+            lastReviewedDate: c.lastReviewedDate,
+            outcome: 'wrong',
+            todayKey: today,
+          });
+          return {
+            ...c,
+            reviewStageIndex: tr.stageIndex,
+            nextReviewDate: tr.nextReviewDate,
+            lastReviewedDate: tr.lastReviewedDate,
+            updatedAt: Date.now(),
+          };
+        });
+        setSetting('customVocab', next).then(notifyOtherTabs);
+        return { ...prev, customVocab: next };
+      });
+      showToast('Reset to review again today');
+    },
+    [notifyOtherTabs, showToast]
+  );
+
+  const snoozeCustomVocab = useCallback(
+    async (id: string) => {
+      const today = getLocalDateKey();
+      setSnapshot((prev) => {
+        const next = (prev.customVocab || []).map((c) => {
+          if (c.id !== id) return c;
+          const tr = computeNextReviewTransition({
+            currentStage: c.reviewStageIndex ?? 0,
+            currentNextReviewDate: c.nextReviewDate,
+            lastReviewedDate: c.lastReviewedDate,
+            outcome: 'snooze',
+            todayKey: today,
+          });
+          return {
+            ...c,
+            nextReviewDate: tr.nextReviewDate,
+            updatedAt: Date.now(),
+          };
+        });
+        setSetting('customVocab', next).then(notifyOtherTabs);
+        return { ...prev, customVocab: next };
+      });
+      showToast('Moved to tomorrow');
+    },
+    [notifyOtherTabs, showToast]
+  );
+
+  const removeCustomVocab = useCallback(
+    async (id: string) => {
+      setSnapshot((prev) => {
+        const next = (prev.customVocab || []).filter((c) => c.id !== id);
+        setSetting('customVocab', next).then(notifyOtherTabs);
+        return { ...prev, customVocab: next };
+      });
+      showToast('Removed from New vocabulary');
+    },
+    [notifyOtherTabs, showToast]
+  );
+
   const pushWritingReview = useCallback(
     async (item: WritingReviewQueueItem, options?: { advanceToNextSrDay?: boolean }) => {
       const today = getLocalDateKey();
@@ -1180,6 +1368,13 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
         clearWritingSentenceFeedbackKeys,
         saveWritingParagraphFeedback,
         saveWritingGradingNote,
+        saveWritingDraft,
+        upsertCustomVocab,
+        updateCustomVocabNote,
+        reviewCustomVocab,
+        resetCustomVocab,
+        snoozeCustomVocab,
+        removeCustomVocab,
         pushWritingReview,
         advanceWritingReview,
         resetWritingReviewToToday,

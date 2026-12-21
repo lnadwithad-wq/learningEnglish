@@ -47,6 +47,7 @@ export function AudioRecorder({
     upsertPortfolio,
     logAttempt,
     saveSpeakingFeedbackBatch,
+    saveWritingDraft,
     pushSpeakingReview,
     removeSpeakingReview,
     activeGradingJobs,
@@ -56,6 +57,8 @@ export function AudioRecorder({
 
   const existing = snapshot.portfolio.find((p) => p.promptId === promptId && p.kind === 'speaking');
   const storageKey = `writing-sp::${promptId}`;
+  const draftKey = `speaking_wr:${promptId}`;
+  const lsDraftKey = `mandy_draft:${draftKey}`;
   const savedFeedback = snapshot.speakingFeedback?.[storageKey];
   const inReview = snapshot.speakingReviewQueue.some((q) => q.queue_id === storageKey);
   const jobId = `sp-wr:${promptId}`;
@@ -64,10 +67,31 @@ export function AudioRecorder({
   const [blob, setBlob] = useState<Blob | null>(existing?.audioBlob ?? null);
   const [durationSec, setDurationSec] = useState<number>(existing?.durationSec ?? 0);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
-  const [notes, setNotes] = useState(existing?.text ?? '');
+  const [notes, setNotes] = useState(() => {
+    try {
+      const local = localStorage.getItem(lsDraftKey);
+      if (local !== null && local.length > 0) return local;
+    } catch {
+      // ignore
+    }
+    return snapshot.writingDrafts?.[draftKey] ?? existing?.text ?? '';
+  });
   const [interim, setInterim] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (notes.length > 0) localStorage.setItem(lsDraftKey, notes);
+      else localStorage.removeItem(lsDraftKey);
+    } catch {
+      // ignore
+    }
+    const timer = window.setTimeout(() => {
+      saveWritingDraft(draftKey, notes);
+    }, 650);
+    return () => window.clearTimeout(timer);
+  }, [notes, draftKey, lsDraftKey, saveWritingDraft]);
 
   useEffect(() => {
     if (!blob) {

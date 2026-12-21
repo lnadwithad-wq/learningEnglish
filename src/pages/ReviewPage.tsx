@@ -24,6 +24,7 @@ import {
   getDailyReviewSummary,
   getLocalDateKey,
   type AttemptRecord,
+  type CustomVocabEntry,
   type ErrorLogEntry,
   type MasteryRecord,
 } from '../data/learnerDb';
@@ -425,6 +426,154 @@ function MasteryFlashcardReview({
 /* =========================================================
    MAIN REVIEW PAGE
    ========================================================= */
+function CustomVocabReviewCard({
+  entry,
+  exiting,
+  onGotIt,
+  onResetToday,
+  onSnooze,
+}: {
+  entry: CustomVocabEntry;
+  exiting?: boolean;
+  onGotIt: () => void;
+  onResetToday: () => void;
+  onSnooze: () => void;
+}) {
+  const [revealed, setRevealed] = useState(false);
+  const surfaceCls = entry.skill === 'speaking' ? 'surface-speaking' : 'surface-writing';
+
+  return (
+    <div className={`exercise-box ${surfaceCls} ${exiting ? 'review-card-exiting' : ''}`}>
+      <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+          <span className="eyebrow">New vocabulary</span>
+          <span className="pill" style={{ fontSize: 11 }}>
+            {entry.senses.length} {entry.senses.length === 1 ? 'meaning' : 'meanings'}
+          </span>
+          {entry.contextLabel && (
+            <span className="pill" style={{ fontSize: 11 }}>
+              {entry.contextLabel}
+            </span>
+          )}
+        </div>
+        <SpeakButton text={entry.term} title="Listen to pronunciation" />
+      </div>
+
+      <div className="row" style={{ gap: 10, flexWrap: 'wrap', alignItems: 'baseline' }}>
+        <strong style={{ fontSize: 19 }}>{entry.term}</strong>
+        {entry.phonetic && (
+          <span className="muted" style={{ fontSize: 14 }}>
+            {entry.phonetic}
+          </span>
+        )}
+      </div>
+
+      {!revealed ? (
+        <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+          <span className="muted" style={{ fontSize: 13 }}>
+            Recall all forms, meanings, and an example sentence before flipping.
+          </span>
+          <div className="row" style={{ gap: 8 }}>
+            <button type="button" className="primary" onClick={() => setRevealed(true)}>
+              <Eye size={14} />
+              Reveal meanings
+            </button>
+            <button type="button" className="ghost" onClick={onSnooze} title="Move to tomorrow">
+              <CalendarArrowUp size={14} />
+              Tomorrow
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="stack-sm">
+          <div
+            className="card-flat stack-sm"
+            style={{ background: 'rgba(255,253,249,0.88)', padding: '12px 14px' }}
+          >
+            {entry.senses.map((sense, i) => (
+              <div
+                key={i}
+                className="stack-xs"
+                style={{
+                  paddingTop: i > 0 ? 8 : 0,
+                  borderTop: i > 0 ? '1px solid var(--divider)' : 'none',
+                }}
+              >
+                <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                  <span
+                    className={`pill ${entry.skill === 'speaking' ? 'pill-rose' : 'pill-peach'}`}
+                    style={{ fontSize: 11 }}
+                  >
+                    {sense.part_of_speech}
+                  </span>
+                  <span className="pill" style={{ fontSize: 11 }}>
+                    {sense.register}
+                  </span>
+                </div>
+                <div style={{ fontSize: 14.5, fontWeight: 500, lineHeight: 1.45 }}>
+                  {sense.meaning}
+                </div>
+                <div className="row-between" style={{ gap: 8, alignItems: 'flex-start' }}>
+                  <div className="muted" style={{ fontSize: 13.5, lineHeight: 1.5, flex: 1 }}>
+                    "{sense.example}"
+                  </div>
+                  <SpeakButton text={sense.example} title="Listen to example" />
+                </div>
+              </div>
+            ))}
+
+            {entry.personalNote && (
+              <div
+                style={{
+                  paddingTop: 8,
+                  borderTop: '1px solid var(--divider)',
+                  fontSize: 13.5,
+                  lineHeight: 1.5,
+                }}
+              >
+                <span className="eyebrow" style={{ fontSize: 10, marginRight: 8 }}>
+                  My note
+                </span>
+                <span>{entry.personalNote}</span>
+              </div>
+            )}
+          </div>
+
+          <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+            <div className="row" style={{ gap: 8 }}>
+              <button
+                type="button"
+                className="primary"
+                onClick={() => {
+                  playCorrect();
+                  onGotIt();
+                }}
+              >
+                <Check size={14} />
+                Got it
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setRevealed(false);
+                  onResetToday();
+                }}
+              >
+                <RotateCcw size={14} />
+                Still tricky
+              </button>
+            </div>
+            <button type="button" className="ghost" onClick={onSnooze} title="Move to tomorrow">
+              <CalendarArrowUp size={14} />
+              Tomorrow
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
   const {
     snapshot,
@@ -447,6 +596,9 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
     advanceWritingReview,
     resetWritingReviewToToday,
     saveWritingSentenceFeedbackBatch,
+    reviewCustomVocab,
+    resetCustomVocab,
+    snoozeCustomVocab,
   } = useLearner();
 
   const [mode, setMode] = useState<'due' | 'exercises' | 'notes'>('due');
@@ -1177,9 +1329,25 @@ export function ReviewPage({ topics }: { topics: TopicMeta[] }) {
               {/* 3. Writing, Vocabulary & Speaking Local Exercises due today */}
               {(dueExerciseCards.length > 0 ||
                 dueVocabCards.length > 0 ||
-                summary.dueSpeakingVocab.length > 0) && (
+                summary.dueSpeakingVocab.length > 0 ||
+                summary.dueCustomVocab.length > 0) && (
                 <section className="stack-md">
                   <div className="eyebrow">Exercises & vocabulary due today</div>
+                  {summary.dueCustomVocab.map((cv) => {
+                    const cardKey = `cv:${cv.id}`;
+                    return (
+                      <CustomVocabReviewCard
+                        key={`due-cv-${cv.id}-${shuffleSeed}`}
+                        entry={cv}
+                        exiting={Boolean(exitingIds[cardKey])}
+                        onGotIt={() =>
+                          triggerDelayedExit(cardKey, () => reviewCustomVocab(cv.id))
+                        }
+                        onResetToday={() => resetCustomVocab(cv.id)}
+                        onSnooze={() => snoozeCustomVocab(cv.id)}
+                      />
+                    );
+                  })}
                   {dueExerciseCards}
                   {dueVocabCards.map((m, idx) => {
                     const occ = contextMap[m.contextId];

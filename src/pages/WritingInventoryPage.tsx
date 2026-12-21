@@ -10,8 +10,9 @@ import { VocabularyPage } from './VocabularyPage';
 import { GrammarPage } from './GrammarPage';
 import { ReadingPage } from './ReadingPage';
 import { WritingPage } from './WritingPage';
+import { CustomVocabList } from '../components/CustomVocabList';
 
-export type WritingInventoryTab = 'vocabulary' | 'grammar' | 'reading' | 'writing';
+export type WritingInventoryTab = 'vocabulary' | 'grammar' | 'reading' | 'writing' | 'new_vocab';
 
 export function WritingInventoryPage({
   topics,
@@ -38,6 +39,7 @@ export function WritingInventoryPage({
               ['grammar', 'Grammar & Craft'],
               ['reading', 'Reading'],
               ['writing', 'Writing Prompts & Models'],
+              ['new_vocab', 'New vocabulary'],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -56,6 +58,7 @@ export function WritingInventoryPage({
       {subTab === 'grammar' && <GrammarPage topics={topics} />}
       {subTab === 'reading' && <ReadingPage topics={topics} />}
       {subTab === 'writing' && <WritingPage topics={topics} />}
+      {subTab === 'new_vocab' && <CustomVocabList surface="writing" />}
     </div>
   );
 }

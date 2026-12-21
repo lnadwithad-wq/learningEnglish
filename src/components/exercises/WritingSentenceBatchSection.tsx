@@ -75,7 +75,7 @@ export function WritingSentenceBatchSection({
   const [drafts, setDrafts] = useState<Record<string, string>>(() => {
     let savedDrafts: Record<string, string> = {};
     try {
-      const raw = sessionStorage.getItem(draftStorageKey);
+      const raw = localStorage.getItem(draftStorageKey);
       if (raw) savedDrafts = JSON.parse(raw) || {};
     } catch {
       // ignore
@@ -90,8 +90,8 @@ export function WritingSentenceBatchSection({
   useEffect(() => {
     try {
       const hasAny = Object.values(drafts).some((v) => v && v.trim().length > 0);
-      if (hasAny) sessionStorage.setItem(draftStorageKey, JSON.stringify(drafts));
-      else sessionStorage.removeItem(draftStorageKey);
+      if (hasAny) localStorage.setItem(draftStorageKey, JSON.stringify(drafts));
+      else localStorage.removeItem(draftStorageKey);
     } catch {
       // ignore
     }
@@ -209,7 +209,7 @@ export function WritingSentenceBatchSection({
     await clearAttempts(ids);
     setDrafts({});
     try {
-      sessionStorage.removeItem(draftStorageKey);
+      localStorage.removeItem(draftStorageKey);
     } catch {
       // ignore
     }

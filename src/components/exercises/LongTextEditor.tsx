@@ -7,7 +7,7 @@
  * turns the chip sage green immediately, and advances those context IDs to Stage 05
  * ("Observed in production") on save.
  */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Save, Sparkles } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
 import type { LanguageItem } from '../../types/curriculum';
@@ -187,6 +187,7 @@ export function LongTextEditor({
     markMastery,
     saveWritingParagraphFeedback,
     saveWritingGradingNote,
+    saveWritingDraft,
     activeGradingJobs,
     runGradingJob,
     showToast,
@@ -195,14 +196,104 @@ export function LongTextEditor({
   const savedFeedback = snapshot.writingParagraphFeedback?.[promptId];
   const jobId = `wr-para:${promptId}`;
   const activeJob = activeGradingJobs.find((j) => j.id === jobId);
+  const draftKey = `writing:${promptId}`;
+  const lsDraftKey = `mandy_draft:${draftKey}`;
+  const lsNoteKey = `mandy_draft_note:${draftKey}`;
 
-  const [text, setText] = useState(existing?.text ?? '');
-  const [gradingNotes, setGradingNotes] = useState(
-    () => snapshot.writingGradingNotes?.[promptId] ?? existing?.selfNotes ?? ''
-  );
+  const readInitialDraft = () => {
+    try {
+      const local = localStorage.getItem(lsDraftKey);
+      if (local !== null && local.length > 0) return local;
+    } catch {
+      // ignore
+    }
+    const idb = snapshot.writingDrafts?.[draftKey];
+    if (idb && idb.length > 0) return idb;
+    return existing?.text ?? '';
+  };
+
+  const readInitialNotes = () => {
+    try {
+      const local = localStorage.getItem(lsNoteKey);
+      if (local !== null && local.length > 0) return local;
+    } catch {
+      // ignore
+    }
+    return snapshot.writingGradingNotes?.[promptId] ?? existing?.selfNotes ?? '';
+  };
+
+  const [text, setText] = useState(readInitialDraft);
+  const [gradingNotes, setGradingNotes] = useState(readInitialNotes);
+  const [lastAutoSavedAt, setLastAutoSavedAt] = useState<number | null>(null);
   const [interim, setInterim] = useState('');
   const [grading, setGrading] = useState(false);
   const [gradeErr, setGradeErr] = useState<string | null>(null);
+
+  const latestTextRef = useRef(text);
+  latestTextRef.current = text;
+  const latestNotesRef = useRef(gradingNotes);
+  latestNotesRef.current = gradingNotes;
+
+  // Reload draft cleanly if promptId changes without remounting
+  useEffect(() => {
+    setText(readInitialDraft());
+    setGradingNotes(readInitialNotes());
+    setLastAutoSavedAt(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [promptId]);
+
+  // Instant localStorage save + debounced (<1s) IndexedDB save on every change
+  useEffect(() => {
+    try {
+      if (text.length > 0) localStorage.setItem(lsDraftKey, text);
+      else localStorage.removeItem(lsDraftKey);
+    } catch {
+      // ignore
+    }
+    const timer = window.setTimeout(() => {
+      saveWritingDraft(draftKey, text);
+      if (text.trim().length > 0) setLastAutoSavedAt(Date.now());
+    }, 650);
+    return () => window.clearTimeout(timer);
+  }, [text, draftKey, lsDraftKey, saveWritingDraft]);
+
+  // Continuous auto-save for grading notes too
+  useEffect(() => {
+    try {
+      if (gradingNotes.length > 0) localStorage.setItem(lsNoteKey, gradingNotes);
+      else localStorage.removeItem(lsNoteKey);
+    } catch {
+      // ignore
+    }
+    const timer = window.setTimeout(() => {
+      if ((snapshot.writingGradingNotes?.[promptId] ?? '') !== gradingNotes) {
+        saveWritingGradingNote(promptId, gradingNotes);
+      }
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [gradingNotes, lsNoteKey, promptId, saveWritingGradingNote, snapshot.writingGradingNotes]);
+
+  // Flush immediately to IndexedDB on unmount or browser tab hide/unload
+  useEffect(() => {
+    const flushNow = () => {
+      try {
+        if (latestTextRef.current.length > 0) {
+          localStorage.setItem(lsDraftKey, latestTextRef.current);
+        }
+        if (latestNotesRef.current.length > 0) {
+          localStorage.setItem(lsNoteKey, latestNotesRef.current);
+        }
+      } catch {
+        // ignore
+      }
+      saveWritingDraft(draftKey, latestTextRef.current);
+    };
+    window.addEventListener('beforeunload', flushNow);
+    return () => {
+      window.removeEventListener('beforeunload', flushNow);
+      flushNow();
+    };
+  }, [draftKey, lsDraftKey, lsNoteKey, saveWritingDraft]);
 
   const wordCount = useMemo(
     () => text.trim().split(/\s+/).filter(Boolean).length,
@@ -283,9 +374,20 @@ export function LongTextEditor({
           {eyebrow && <span className="eyebrow">{eyebrow}</span>}
           {operation && <span className="pill pill-peach">{operation}</span>}
         </div>
-        <span className="muted" style={{ fontSize: 12.5 }}>
-          {wordCount} words
-        </span>
+        <div className="row" style={{ gap: 8 }}>
+          {lastAutoSavedAt && (
+            <span
+              className="pill pill-green"
+              style={{ fontSize: 11, padding: '2px 8px' }}
+              title={`Auto-saved at ${new Date(lastAutoSavedAt).toLocaleTimeString()}`}
+            >
+              Saved
+            </span>
+          )}
+          <span className="muted" style={{ fontSize: 12.5 }}>
+            {wordCount} words
+          </span>
+        </div>
       </div>
 
       <p style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.45 }}>{prompt}</p>
@@ -323,6 +425,10 @@ export function LongTextEditor({
         rows={6}
         value={text}
         onChange={(e) => setText(e.target.value)}
+        onBlur={() => {
+          saveWritingDraft(draftKey, text);
+          if (text.trim()) setLastAutoSavedAt(Date.now());
+        }}
         placeholder="Write or dictate your response here..."
         style={{ width: '100%', resize: 'vertical', lineHeight: 1.65 }}
       />
