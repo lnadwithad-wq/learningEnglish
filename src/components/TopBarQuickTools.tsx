@@ -55,19 +55,21 @@ export function TopBarQuickTools({
   const [takeaway, setTakeaway] = useState('');
 
   // Quick New Vocabulary Generator state
+  const [vocabSkill, setVocabSkill] = useState<ErrorSkill>(defaultSkill);
   const [vocabInput, setVocabInput] = useState('');
   const [vocabNote, setVocabNote] = useState('');
   const [generatingVocab, setGeneratingVocab] = useState(false);
   const [vocabError, setVocabError] = useState<string | null>(null);
   const [generatedCard, setGeneratedCard] = useState<CustomVocabEntry | null>(null);
 
-  const vocabJobId = `gen-vocab:topbar:${defaultSkill}`;
+  const vocabJobId = `gen-vocab:topbar:${vocabSkill}`;
   const activeVocabJob = activeGradingJobs.find((j) => j.id === vocabJobId);
 
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setErrSkill(defaultSkill);
+    setVocabSkill(defaultSkill);
     const cats = getErrorCategoriesForSkill(defaultSkill);
     setErrCategory((prev) => (cats.includes(prev) ? prev : cats[0]));
   }, [defaultSkill]);
@@ -139,10 +141,11 @@ export function TopBarQuickTools({
     setGeneratingVocab(true);
     setVocabError(null);
     const noteSnapshot = vocabNote.trim();
+    const targetSkill = vocabSkill;
     try {
       const saved = await runGradingJob(
         vocabJobId,
-        defaultSkill,
+        targetSkill,
         `Generating "${query}"...`,
         async () => {
           const gen = await generateLexicalEntry(query);
@@ -154,13 +157,15 @@ export function TopBarQuickTools({
             phonetic: gen.phonetic,
             senses: gen.senses,
             personalNote: noteSnapshot,
-            skill: defaultSkill,
+            skill: targetSkill,
             topicId,
             unitId,
             contextLabel,
           });
           playCorrect();
-          showToast(`Saved "${gen.term}" to New vocabulary & Review`);
+          showToast(
+            `Saved "${gen.term}" to ${targetSkill === 'speaking' ? 'Speaking' : 'Writing'} vocabulary & Review`
+          );
           return record;
         }
       );
@@ -222,7 +227,7 @@ export function TopBarQuickTools({
           <div
             ref={panelRef}
             className={`topbar-popover ${
-              defaultSkill === 'speaking' ? 'surface-speaking' : 'surface-writing'
+              vocabSkill === 'speaking' ? 'surface-speaking' : 'surface-writing'
             }`}
             style={{ width: 'min(480px, calc(100vw - 28px))', maxHeight: 'calc(100vh - 88px)', overflowY: 'auto' }}
             role="dialog"
@@ -244,11 +249,29 @@ export function TopBarQuickTools({
               </button>
             </div>
 
-            {contextLabel && (
-              <div className="muted" style={{ fontSize: 12, marginTop: -4 }}>
-                {contextLabel}
+            <div className="row-between" style={{ gap: 8, flexWrap: 'wrap', marginTop: -2 }}>
+              <div className="segmented" style={{ width: 'fit-content' }}>
+                <button
+                  type="button"
+                  className={vocabSkill === 'writing' ? 'active' : ''}
+                  onClick={() => setVocabSkill('writing')}
+                >
+                  Writing
+                </button>
+                <button
+                  type="button"
+                  className={vocabSkill === 'speaking' ? 'active' : ''}
+                  onClick={() => setVocabSkill('speaking')}
+                >
+                  Speaking
+                </button>
               </div>
-            )}
+              {contextLabel && (
+                <div className="muted" style={{ fontSize: 12 }}>
+                  {contextLabel}
+                </div>
+              )}
+            </div>
 
             <div className="stack-xs">
               <div className="eyebrow" style={{ fontSize: 10 }}>
@@ -285,7 +308,7 @@ export function TopBarQuickTools({
 
             {activeVocabJob && (
               <BearProgressBar
-                kind={defaultSkill}
+                kind={vocabSkill}
                 progress={activeVocabJob.progress}
                 label={activeVocabJob.label}
                 done={activeVocabJob.done}
@@ -393,7 +416,7 @@ export function TopBarQuickTools({
                 </button>
               ) : (
                 <span className="muted" style={{ fontSize: 11.5 }}>
-                  Auto-saves to Resources, Inventory & Review
+                  Auto-saves to {vocabSkill === 'speaking' ? 'Speaking' : 'Writing'} Resources, Inventory & Review
                 </span>
               )}
               <button type="button" className="ghost" onClick={() => setOpenPanel(null)}>

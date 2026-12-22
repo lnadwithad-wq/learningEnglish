@@ -447,6 +447,12 @@ function CustomVocabReviewCard({
       <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           <span className="eyebrow">New vocabulary</span>
+          <span
+            className={`pill ${entry.skill === 'speaking' ? 'pill-rose' : 'pill-green'}`}
+            style={{ fontSize: 11 }}
+          >
+            {entry.skill === 'speaking' ? 'Speaking' : 'Writing'}
+          </span>
           <span className="pill" style={{ fontSize: 11 }}>
             {entry.senses.length} {entry.senses.length === 1 ? 'meaning' : 'meanings'}
           </span>

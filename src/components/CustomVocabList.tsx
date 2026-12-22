@@ -239,7 +239,10 @@ export function CustomVocabList({
   const jobId = `gen-vocab:list:${surface}`;
   const activeJob = activeGradingJobs.find((j) => j.id === jobId);
 
-  const items = snapshot.customVocab || [];
+  const items = useMemo(
+    () => (snapshot.customVocab || []).filter((item) => item.skill === surface),
+    [snapshot.customVocab, surface]
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -405,7 +408,7 @@ export function CustomVocabList({
         <div className="card">
           <p className="muted">
             {items.length === 0
-              ? 'No generated vocabulary saved yet. Enter any word or phrase above (or use the New vocabulary tool in the top bar) to generate meanings, pronunciation, and examples automatically.'
+              ? `No generated ${surface} vocabulary saved yet. Enter any word or phrase above (or use the New vocabulary tool in the top bar) to generate meanings, pronunciation, and examples automatically.`
               : 'No matching vocabulary entries found.'}
           </p>
         </div>
