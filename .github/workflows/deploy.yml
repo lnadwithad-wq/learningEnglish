@@ -34,9 +34,16 @@ jobs:
           else
             echo "VITE_GEMINI_API_KEY secret detected (length: ${#VITE_GEMINI_API_KEY})."
           fi
+          if [ -z "$VITE_AZURE_API_KEY" ]; then
+            echo "::notice::VITE_AZURE_API_KEY secret is not set; 2027 Lab will use Web Speech fallback."
+          else
+            echo "VITE_AZURE_API_KEY secret detected (length: ${#VITE_AZURE_API_KEY})."
+          fi
           npm run build
         env:
           VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
+          VITE_AZURE_API_KEY: ${{ secrets.VITE_AZURE_API_KEY }}
+          VITE_AZURE_SPEECH_REGION: ${{ secrets.VITE_AZURE_SPEECH_REGION }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

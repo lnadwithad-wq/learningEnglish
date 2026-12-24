@@ -1,0 +1,1397 @@
+/**
+ * ExaminerLab2027Page.tsx
+ *
+ * Phases 3 & 4 of 2027 Lab:
+ *  - Azure Speech F0 Quota Meter (5 free hours = 300 min/month) + Region selector + Graceful Fallback
+ *  - Feedback Display Mode Toggle (`Top 3 Priorities Only` vs `All + Top 3 Pinned`, 100% saved to DB)
+ *  - Tab 1: Family A ("Correctness & Vibe" — No IELTS Band Score)
+ *  - Tab 2: Family B Speaking Examiner + Strict SP2 Exam-Mode Timer (5s -> 1:00 lock -> 5s -> 2:00)
+ *           + 16 kHz WAV + Pure-JS YIN Pitch + Azure F0 PA + HFL/LFL Accent Neutrality + May 2023 Band Gates
+ *  - Tab 3: Family B Writing Examiner + Live Deterministic AWE Telemetry (Bolton, MTLD, Biber & Gray)
+ *           + May 2023 Band Gates
+ *  - Tab 4: Permanent Performance Bank + 100% Past-Mistake Inventory + Longitudinal Gemini Diagnostic
+ */
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Activity,
+  Award,
+  Check,
+  Clock,
+  Database,
+  Mic,
+  Play,
+  RotateCcw,
+  ShieldCheck,
+  Sparkles,
+  Square,
+  TrendingUp,
+} from 'lucide-react';
+import { useLearner } from '../context/LearnerContext';
+import {
+  applySpeakingBandGates,
+  applyWritingBandGates,
+  buildFamilyAVibePrompt,
+  buildSpeakingExaminerPrompt,
+  buildWritingExaminerPrompt,
+  callExaminerGeminiJson,
+  extractWritingTelemetry,
+  formatMistakeDisplay,
+  type MistakeItem2027,
+  type SpeakingTelemetry,
+} from '../utils/ieltsMvpEngine';
+import {
+  analyzeRecordedAudio,
+  AZURE_REGIONS,
+  azureQuotaController,
+  getAzureApiKey,
+  getAzureSpeechRegion,
+  setAzureSpeechRegion,
+  type AudioAnalysisResult,
+} from '../utils/azureSpeechAdapter';
+import {
+  appendPastMistakes,
+  appendPerformanceSession,
+  loadFeedbackPreferences,
+  loadPastMistakes,
+  loadPerformanceBank,
+  runLongitudinalDiagnostic,
+  saveFeedbackPreferences,
+  type FeedbackPreferences2027,
+  type LongitudinalDiagnosticReport,
+  type PerformanceSession2027,
+  type StoredPastMistake2027,
+} from '../data/performanceBank2027';
+import { BearProgressBar } from '../components/BearProgressBar';
+import {
+  VoiceRecordTranscribeButton,
+  stopAllVoiceRecorders,
+} from '../components/VoiceRecordTranscribeButton';
+import { DictateButton } from '../components/DictateButton';
+import { playCorrect, playPop } from '../utils/soundEngine';
+
+/* =========================================================
+   REUSABLE DUAL-LAYER MISTAKE LIST RENDERER
+   ========================================================= */
+function DualLayerMistakePanel({
+  mistakes,
+  prefs,
+}: {
+  mistakes: MistakeItem2027[];
+  prefs: FeedbackPreferences2027;
+}) {
+  if (!mistakes || mistakes.length === 0) {
+    return (
+      <div className="pill pill-green" style={{ fontSize: 12.5 }}>
+        <Check size={13} />
+        Zero critical mistakes logged
+      </div>
+    );
+  }
+
+  const formatted = formatMistakeDisplay(mistakes, {
+    mode: prefs.displayMode,
+    topN: prefs.topN,
+  });
+
+  const renderRow = (m: MistakeItem2027, idx: number, pinned?: boolean) => (
+    <div
+      key={`${m.quote}-${idx}`}
+      className="lab-dnd-row stack-xs"
+      style={{
+        fontSize: 13.5,
+        borderColor: pinned ? 'var(--lab-accent-border)' : 'rgba(62,39,35,0.08)',
+      }}
+    >
+      <div className="row-between" style={{ gap: 6, flexWrap: 'wrap' }}>
+        <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+          {pinned && <span className="lab-tag-pill">Priority #{idx + 1}</span>}
+          {m.criterion && <span className="pill" style={{ fontSize: 11 }}>{m.criterion}</span>}
+          <span className="pill" style={{ fontSize: 11 }}>{m.error_type}</span>
+          {m.is_recurring_past_mistake && (
+            <span className="pill pill-rose" style={{ fontSize: 11 }}>
+              Recurring
+            </span>
+          )}
+        </div>
+        <span className="muted" style={{ fontSize: 11 }}>
+          Severity {m.severity_rank}/10
+        </span>
+      </div>
+      <div>
+        <span style={{ textDecoration: 'line-through', opacity: 0.65 }}>{m.quote}</span>
+        <span style={{ margin: '0 6px' }}>→</span>
+        <strong style={{ color: 'var(--lab-accent-ink)' }}>{m.correction}</strong>
+      </div>
+      <div className="muted" style={{ fontSize: 12.5 }}>{m.why}</div>
+    </div>
+  );
+
+  if (formatted.display_mode === 'top_priorities_only') {
+    return (
+      <div className="stack-xs">
+        <div className="row-between">
+          <span className="eyebrow" style={{ fontSize: 10 }}>
+            Top {prefs.topN} Priorities (Display Cap Active)
+          </span>
+          <span className="muted" style={{ fontSize: 11.5 }}>
+            {formatted.hidden_count_saved_to_db > 0
+              ? `+${formatted.hidden_count_saved_to_db} more saved to Past-Mistake Inventory`
+              : `${formatted.total_logged_to_db} total logged`}
+          </span>
+        </div>
+        {formatted.visible_mistakes.map((m, i) => renderRow(m, i, true))}
+      </div>
+    );
+  }
+
+  return (
+    <div className="stack-sm">
+      <div className="stack-xs">
+        <span className="eyebrow" style={{ fontSize: 10, color: 'var(--lab-accent-ink)' }}>
+          Pinned Top {prefs.topN} Priorities to Fix First
+        </span>
+        {formatted.pinned_top_priorities.map((m, i) => renderRow(m, i, true))}
+      </div>
+      {formatted.other_mistakes.length > 0 && (
+        <div className="stack-xs">
+          <span className="eyebrow" style={{ fontSize: 10 }}>
+            All Remaining Logged Mistakes ({formatted.other_mistakes.length})
+          </span>
+          {formatted.other_mistakes.map((m, i) => renderRow(m, i, false))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* =========================================================
+   MAIN 2027 EXAMINER & AZURE LAB PAGE
+   ========================================================= */
+type Sp2Phase = 'idle' | 'prep_countdown' | 'notes_1min' | 'speak_countdown' | 'recording_2min' | 'done';
+
+export function ExaminerLab2027Page() {
+  const { activeGradingJobs, runGradingJob, showToast } = useLearner();
+
+  const [tab, setTab] = useState<'family_a' | 'speaking_b' | 'writing_b' | 'bank'>('speaking_b');
+  const [prefs, setPrefs] = useState<FeedbackPreferences2027>(loadFeedbackPreferences);
+  const [azureRegion, setAzureRegionState] = useState<string>(getAzureSpeechRegion);
+  const [usedAzureSec, setUsedAzureSec] = useState<number>(() => azureQuotaController.getUsedSeconds());
+  const azureKeyPresent = Boolean(getAzureApiKey());
+
+  // Persistent Bank & Mistakes
+  const [sessions, setSessions] = useState<PerformanceSession2027[]>(loadPerformanceBank);
+  const [pastMistakes, setPastMistakes] = useState<StoredPastMistake2027[]>(loadPastMistakes);
+  const [mistakeFilter, setMistakeFilter] = useState<'all' | 'speaking' | 'writing'>('all');
+  const [longitudinalReport, setLongitudinalReport] = useState<LongitudinalDiagnosticReport | null>(null);
+
+  // ---- TAB 1: FAMILY A (VIBE & RECALL) ----
+  const [famAMode, setFamAMode] = useState<'sentence_reconstruction' | 'cue_reconstruction' | 'context_transfer'>('sentence_reconstruction');
+  const [famARef, setFamARef] = useState("Good art can be prohibitively expensive, though, so I'd want to settle on an aesthetic first.");
+  const [famATargets, setFamATargets] = useState('prohibitively expensive, settle on');
+  const [famAAnswer, setFamAAnswer] = useState('');
+  const [famAResult, setFamAResult] = useState<{
+    is_correct: boolean;
+    vibe_and_register_match: string;
+    target_vocab_coverage: Array<{ item: string; used_naturally: boolean; note: string }>;
+    short_feedback: string;
+    minimal_polish: string | null;
+    full_mistake_inventory: MistakeItem2027[];
+  } | null>(null);
+
+  // ---- TAB 2: SPEAKING EXAMINER (FAMILY B + STRICT SP2 TIMER) ----
+  const [spPart, setSpPart] = useState<'part1' | 'part2' | 'part3'>('part2');
+  const [spPrompt, setSpPrompt] = useState(
+    'Describe a website you often visit. You should say: what it is, how you found it, what you do on it, and explain why you visit it so often.'
+  );
+  const [spNotes, setSpNotes] = useState('');
+  const [spTranscript, setSpTranscript] = useState('');
+  const [spInterim, setSpInterim] = useState('');
+  const [spAudioBlob, setSpAudioBlob] = useState<Blob | null>(null);
+  const [spAudioUrl, setSpAudioUrl] = useState<string | null>(null);
+  const [spPhase, setSpPhase] = useState<Sp2Phase>('idle');
+  const [spTimerSec, setSpTimerSec] = useState<number>(0);
+  const [spAudioAnalysis, setSpAudioAnalysis] = useState<AudioAnalysisResult | null>(null);
+  const [spGradeResult, setSpGradeResult] = useState<{
+    audited: ReturnType<typeof applySpeakingBandGates>;
+    rationale: Record<string, string>;
+    mistakes: MistakeItem2027[];
+    upgraded_model_snippet: string;
+  } | null>(null);
+
+  // ---- TAB 3: WRITING EXAMINER (FAMILY B + LIVE AWE TELEMETRY) ----
+  const [wtType, setWtType] = useState<'task1' | 'task2'>('task2');
+  const [wtPrompt, setWtPrompt] = useState(
+    'Some people argue that governments should spend public money on space exploration, while others believe funds should focus on urgent problems on Earth. Discuss both views and give your own opinion.'
+  );
+  const [wtEssay, setWtEssay] = useState('');
+  const [wtGradeResult, setWtGradeResult] = useState<{
+    audited: ReturnType<typeof applyWritingBandGates>;
+    rationale: Record<string, string>;
+    mistakes: MistakeItem2027[];
+  } | null>(null);
+
+  const [labErr, setLabErr] = useState<string | null>(null);
+
+  const famAJob = activeGradingJobs.find((j) => j.id === 'lab2027:famA');
+  const spJob = activeGradingJobs.find((j) => j.id === 'lab2027:spB');
+  const wtJob = activeGradingJobs.find((j) => j.id === 'lab2027:wtB');
+  const diagJob = activeGradingJobs.find((j) => j.id === 'lab2027:diag');
+
+  // Cleanup audio URL
+  useEffect(() => {
+    if (!spAudioBlob) {
+      setSpAudioUrl(null);
+      return;
+    }
+    const u = URL.createObjectURL(spAudioBlob);
+    setSpAudioUrl(u);
+    return () => URL.revokeObjectURL(u);
+  }, [spAudioBlob]);
+
+  // Strict SP2 Exam-Mode Non-Pausable Sequence: 5s -> 1:00 (lock) -> 5s -> 2:00
+  const spPhaseRef = useRef<Sp2Phase>(spPhase);
+  spPhaseRef.current = spPhase;
+
+  useEffect(() => {
+    if (
+      spPhase === 'idle' ||
+      spPhase === 'done'
+    ) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      setSpTimerSec((prev) => {
+        if (prev > 1) return prev - 1;
+        // Phase transitions
+        const cur = spPhaseRef.current;
+        if (cur === 'prep_countdown') {
+          playPop();
+          setSpPhase('notes_1min');
+          return 60;
+        }
+        if (cur === 'notes_1min') {
+          playPop();
+          setSpPhase('speak_countdown');
+          return 5;
+        }
+        if (cur === 'speak_countdown') {
+          playCorrect();
+          setSpPhase('recording_2min');
+          return 120;
+        }
+        if (cur === 'recording_2min') {
+          stopAllVoiceRecorders();
+          playCorrect();
+          setSpPhase('done');
+          showToast('2:00 Long Turn finished — click Grade with Examiner!');
+          return 0;
+        }
+        return 0;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [spPhase, showToast]);
+
+  const startStrictSp2Exam = () => {
+    stopAllVoiceRecorders();
+    setSpNotes('');
+    setSpTranscript('');
+    setSpAudioBlob(null);
+    setSpGradeResult(null);
+    setSpAudioAnalysis(null);
+    setSpPhase('prep_countdown');
+    setSpTimerSec(5);
+    playPop();
+  };
+
+  const liveWritingTelemetry = useMemo(
+    () => extractWritingTelemetry(wtEssay, { taskType: wtType, promptText: wtPrompt }),
+    [wtEssay, wtType, wtPrompt]
+  );
+
+  const updateDisplayMode = (mode: FeedbackPreferences2027['displayMode']) => {
+    const next = { ...prefs, displayMode: mode };
+    setPrefs(next);
+    saveFeedbackPreferences(next);
+  };
+
+  // ---- RUN FAMILY A (VIBE & RECALL) ----
+  const handleGradeFamilyA = async () => {
+    if (!famAAnswer.trim()) return;
+    setLabErr(null);
+    const targets = famATargets
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    try {
+      const res = await runGradingJob('lab2027:famA', 'speaking', 'Grading vibe & target recall...', async () => {
+        const prompt = buildFamilyAVibePrompt({
+          mode: famAMode,
+          originalText: famARef,
+          userAnswer: famAAnswer,
+          targetVocab: targets,
+        });
+        const { parsed } = await callExaminerGeminiJson<NonNullable<typeof famAResult>>(prompt);
+        return parsed;
+      });
+      setFamAResult(res);
+      const sessId = `sess_${Date.now()}_famA`;
+      if (res.full_mistake_inventory?.length) {
+        setPastMistakes(appendPastMistakes(sessId, 'FamilyA', res.full_mistake_inventory));
+      }
+      if (res.is_correct) playCorrect();
+      showToast('Family A feedback ready');
+    } catch (e) {
+      setLabErr(String(e instanceof Error ? e.message : e));
+    }
+  };
+
+  // ---- RUN FAMILY B SPEAKING EXAMINER (+ AZURE F0 / YIN PITCH / BAND GATES) ----
+  const handleGradeSpeakingB = async () => {
+    stopAllVoiceRecorders();
+    if (!spTranscript.trim() && !spAudioBlob) {
+      showToast('Record or type your spoken response first');
+      return;
+    }
+    setLabErr(null);
+    try {
+      await runGradingJob('lab2027:spB', 'speaking', 'Analyzing audio & IELTS rubric...', async () => {
+        let analysis: AudioAnalysisResult | null = null;
+        let telemetry: SpeakingTelemetry = { part: spPart };
+
+        if (spAudioBlob) {
+          analysis = await analyzeRecordedAudio({
+            audioBlob: spAudioBlob,
+            part: spPart,
+          });
+          telemetry = analysis.speakingTelemetry;
+          setSpAudioAnalysis(analysis);
+          setUsedAzureSec(azureQuotaController.getUsedSeconds());
+        }
+
+        const effectiveTranscript =
+          spTranscript.trim() || analysis?.azureTranscript || '';
+        if (!effectiveTranscript) {
+          throw new Error('No transcript detected. Please speak or type your answer.');
+        }
+
+        const recentPastTags = pastMistakes
+          .filter((m) => m.module.startsWith('SP'))
+          .slice(0, 10)
+          .map((m) => `${m.error_type}: ${m.quote} -> ${m.correction}`);
+
+        const prompt = buildSpeakingExaminerPrompt({
+          part: spPart,
+          question: spPrompt,
+          transcript: effectiveTranscript,
+          telemetry,
+          pastMistakes: recentPastTags,
+        });
+
+        const { parsed } = await callExaminerGeminiJson<{
+          raw_scores: { FC: number; LR: number; GRA: number; P: number };
+          gate_flags: {
+            comprehensibilityHigh?: boolean;
+            showsBand6PlusSomeBand8Pron?: boolean;
+            hasNonNativeGraError?: boolean;
+            wideComplexRange?: boolean;
+            rarelyImpedes?: boolean;
+          };
+          criterion_rationale: Record<string, string>;
+          full_mistake_inventory: MistakeItem2027[];
+          upgraded_model_snippet: string;
+        }>(prompt);
+
+        const audited = applySpeakingBandGates(parsed.raw_scores, telemetry, parsed.gate_flags);
+        setSpGradeResult({
+          audited,
+          rationale: parsed.criterion_rationale || {},
+          mistakes: parsed.full_mistake_inventory || [],
+          upgraded_model_snippet: parsed.upgraded_model_snippet || '',
+        });
+
+        const sessId = `sess_${Date.now()}_${spPart}`;
+        const mod = spPart === 'part1' ? 'SP1' : spPart === 'part2' ? 'SP2' : 'SP3';
+        setSessions(
+          appendPerformanceSession({
+            session_id: sessId,
+            recorded_at: new Date().toISOString(),
+            module: mod,
+            question: spPrompt,
+            transcript_or_essay: effectiveTranscript,
+            audio_duration_sec: analysis?.durationSec,
+            provider: analysis?.provider ?? 'web_speech_local',
+            overall_band: audited.overall_band,
+            criteria: audited.criteria,
+            gates_applied: audited.gates_applied,
+            speaking_telemetry: telemetry,
+            pitch_telemetry: analysis?.pitchTelemetry,
+            mistake_count: (parsed.full_mistake_inventory || []).length,
+          })
+        );
+        setPastMistakes(appendPastMistakes(sessId, mod, parsed.full_mistake_inventory || []));
+        playCorrect();
+        showToast(`Examiner graded: Band ${audited.overall_band.toFixed(1)}`);
+      });
+    } catch (e) {
+      setLabErr(String(e instanceof Error ? e.message : e));
+    }
+  };
+
+  // ---- RUN FAMILY B WRITING EXAMINER (+ LIVE AWE TELEMETRY + BAND GATES) ----
+  const handleGradeWritingB = async () => {
+    if (!wtEssay.trim()) return;
+    setLabErr(null);
+    try {
+      await runGradingJob('lab2027:wtB', 'writing', 'Auditing AWE telemetry & May 2023 rubric...', async () => {
+        const recentPastTags = pastMistakes
+          .filter((m) => m.module.startsWith('WT'))
+          .slice(0, 10)
+          .map((m) => `${m.error_type}: ${m.quote} -> ${m.correction}`);
+
+        const prompt = buildWritingExaminerPrompt({
+          taskType: wtType,
+          promptText: wtPrompt,
+          essayText: wtEssay,
+          telemetry: liveWritingTelemetry,
+          pastMistakes: recentPastTags,
+        });
+
+        const { parsed } = await callExaminerGeminiJson<{
+          raw_scores: { TA?: number; TR?: number; CC: number; LR: number; GRA: number };
+          gate_flags: {
+            missingOverview?: boolean;
+            mechanicalCellListing?: boolean;
+            unansweredPromptPart?: boolean;
+            partialPromptCoverage?: boolean;
+            heavyMemorizedTemplate?: boolean;
+            mechanicalCohesion?: boolean;
+            hasSystematicGraErrors?: boolean;
+          };
+          criterion_rationale: Record<string, string>;
+          full_mistake_inventory: MistakeItem2027[];
+        }>(prompt);
+
+        const audited = applyWritingBandGates(
+          parsed.raw_scores,
+          liveWritingTelemetry,
+          parsed.gate_flags,
+          wtType
+        );
+        setWtGradeResult({
+          audited,
+          rationale: parsed.criterion_rationale || {},
+          mistakes: parsed.full_mistake_inventory || [],
+        });
+
+        const sessId = `sess_${Date.now()}_${wtType}`;
+        const mod = wtType === 'task1' ? 'WT1' : 'WT2';
+        setSessions(
+          appendPerformanceSession({
+            session_id: sessId,
+            recorded_at: new Date().toISOString(),
+            module: mod,
+            question: wtPrompt,
+            transcript_or_essay: wtEssay,
+            provider: 'writing',
+            overall_band: audited.overall_band,
+            criteria: audited.criteria,
+            gates_applied: audited.gates_applied,
+            writing_telemetry: liveWritingTelemetry,
+            mistake_count: (parsed.full_mistake_inventory || []).length,
+          })
+        );
+        setPastMistakes(appendPastMistakes(sessId, mod, parsed.full_mistake_inventory || []));
+        playCorrect();
+        showToast(`Writing Examiner graded: Band ${audited.overall_band.toFixed(1)}`);
+      });
+    } catch (e) {
+      setLabErr(String(e instanceof Error ? e.message : e));
+    }
+  };
+
+  // ---- RUN LONGITUDINAL DIAGNOSTIC ----
+  const handleLongitudinalDiagnostic = async () => {
+    if (sessions.length === 0 && pastMistakes.length === 0) {
+      showToast('Complete at least 1 graded session first');
+      return;
+    }
+    setLabErr(null);
+    try {
+      const rep = await runGradingJob(
+        'lab2027:diag',
+        'speaking',
+        'Analyzing Performance Bank trends...',
+        () => runLongitudinalDiagnostic(sessions, pastMistakes)
+      );
+      setLongitudinalReport(rep);
+      playCorrect();
+      showToast('Longitudinal diagnostic ready');
+    } catch (e) {
+      setLabErr(String(e instanceof Error ? e.message : e));
+    }
+  };
+
+  const usedMin = (usedAzureSec / 60).toFixed(1);
+  const quotaPct = Math.min(100, Math.round((usedAzureSec / 18000) * 100));
+  const surfaceModeClass = tab === 'writing_b' ? 'lab-mode-writing' : 'lab-mode-speaking';
+
+  const filteredMistakes = useMemo(
+    () =>
+      pastMistakes.filter((m) => {
+        if (mistakeFilter === 'speaking') return m.module.startsWith('SP') || m.module === 'FamilyA';
+        if (mistakeFilter === 'writing') return m.module.startsWith('WT');
+        return true;
+      }),
+    [pastMistakes, mistakeFilter]
+  );
+
+  return (
+    <div className={`page-content wide stack-lg ${surfaceModeClass}`}>
+      {/* Header */}
+      <div className="row-between" style={{ gap: 12, flexWrap: 'wrap' }}>
+        <div>
+          <div className="row" style={{ gap: 7 }}>
+            <ShieldCheck size={14} style={{ color: 'var(--lab-accent)' }} />
+            <span className="eyebrow" style={{ color: 'var(--lab-accent-ink)' }}>
+              2027 Lab · Phases 3 & 4
+            </span>
+          </div>
+          <h1 style={{ marginTop: 4 }}>Examiner & Azure Lab</h1>
+          <p className="muted" style={{ fontSize: 13.5, marginTop: 3 }}>
+            Two-Family Grading (Vibe vs. Strict May 2023 IELTS), Pure-JS YIN Pitch, Azure F0 Quota Guard & Performance Bank.
+          </p>
+        </div>
+
+        {/* Feedback Display Preference Toggle */}
+        <div className="segmented" title="100% of mistakes always save to Past-Mistake Inventory">
+          <button
+            type="button"
+            className={prefs.displayMode === 'top_priorities_only' ? 'active' : ''}
+            onClick={() => updateDisplayMode('top_priorities_only')}
+          >
+            Top 3 Priorities
+          </button>
+          <button
+            type="button"
+            className={prefs.displayMode === 'all_with_top_priorities_pinned' ? 'active' : ''}
+            onClick={() => updateDisplayMode('all_with_top_priorities_pinned')}
+          >
+            All + Top 3 Pinned
+          </button>
+        </div>
+      </div>
+
+      {/* Azure Speech F0 Quota Meter Bar */}
+      <div className="lab-dnd-card row-between" style={{ gap: 14, flexWrap: 'wrap', padding: '14px 18px' }}>
+        <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}>
+          <Activity size={16} style={{ color: 'var(--lab-accent)' }} />
+          <div>
+            <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+              <strong style={{ fontSize: 13.5 }}>Azure Speech F0 Meter</strong>
+              <span
+                className={`pill ${azureKeyPresent ? 'pill-green' : 'pill-gold'}`}
+                style={{ fontSize: 11 }}
+              >
+                {azureKeyPresent ? 'VITE_AZURE_API_KEY Active' : 'Web Speech + YIN Pitch Fallback'}
+              </span>
+            </div>
+            <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>
+              {usedMin} / 300.0 free min used this month ({quotaPct}%) — 1-at-a-time concurrency lock enabled
+            </div>
+          </div>
+        </div>
+
+        <div className="row" style={{ gap: 8 }}>
+          <span className="muted" style={{ fontSize: 12 }}>
+            Region:
+          </span>
+          <select
+            value={azureRegion}
+            onChange={(e) => {
+              setAzureRegionState(e.target.value);
+              setAzureSpeechRegion(e.target.value);
+              showToast(`Azure region set to ${e.target.value}`);
+            }}
+            style={{
+              padding: '5px 10px',
+              borderRadius: 10,
+              border: '1px solid rgba(62,39,35,0.14)',
+              background: '#FFFFFF',
+              fontSize: 12.5,
+            }}
+          >
+            {AZURE_REGIONS.map((r) => (
+              <option key={r} value={r}>
+                {r}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Navigation Tabs */}
+      <div className="segmented" style={{ width: 'fit-content' }}>
+        <button type="button" className={tab === 'family_a' ? 'active' : ''} onClick={() => setTab('family_a')}>
+          <Sparkles size={14} />
+          Family A (Vibe)
+        </button>
+        <button type="button" className={tab === 'speaking_b' ? 'active' : ''} onClick={() => setTab('speaking_b')}>
+          <Mic size={14} />
+          Speaking Examiner
+        </button>
+        <button type="button" className={tab === 'writing_b' ? 'active' : ''} onClick={() => setTab('writing_b')}>
+          <Award size={14} />
+          Writing Examiner
+        </button>
+        <button type="button" className={tab === 'bank' ? 'active' : ''} onClick={() => setTab('bank')}>
+          <Database size={14} />
+          Performance Bank ({sessions.length})
+        </button>
+      </div>
+
+      {labErr && (
+        <div className="card-flat" style={{ background: 'var(--rose)', color: '#7a2c3c', fontSize: 13 }}>
+          {labErr}
+        </div>
+      )}
+
+      {/* =========================================================
+          TAB 1: FAMILY A (CORRECTNESS & VIBE — NO BAND SCORE)
+         ========================================================= */}
+      {tab === 'family_a' && (
+        <section className="lab-dnd-card stack-md">
+          <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+            <div>
+              <span className="eyebrow" style={{ color: 'var(--lab-accent-ink)' }}>
+                Family A — Correctness & Vibe (No Band Score)
+              </span>
+              <p className="muted" style={{ fontSize: 12.5, marginTop: 2 }}>
+                Grades cadence, register, naturalness, and target vocabulary coverage without forcing word-for-word memorization.
+              </p>
+            </div>
+            <div className="segmented">
+              {(
+                [
+                  ['sentence_reconstruction', 'Sentence'],
+                  ['cue_reconstruction', 'Cue Part'],
+                  ['context_transfer', 'Context Transfer'],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={famAMode === id ? 'active' : ''}
+                  onClick={() => setFamAMode(id)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="stack-xs">
+            <div className="eyebrow" style={{ fontSize: 10 }}>
+              Original reference or scenario
+            </div>
+            <textarea
+              rows={2}
+              value={famARef}
+              onChange={(e) => setFamARef(e.target.value)}
+              style={{ width: '100%' }}
+            />
+          </div>
+
+          <div className="stack-xs">
+            <div className="eyebrow" style={{ fontSize: 10 }}>
+              Required target vocabulary bubbles (comma-separated)
+            </div>
+            <input
+              type="text"
+              value={famATargets}
+              onChange={(e) => setFamATargets(e.target.value)}
+              style={{ width: '100%' }}
+            />
+          </div>
+
+          <div className="stack-xs">
+            <div className="eyebrow" style={{ fontSize: 10 }}>
+              Your spoken or written response
+            </div>
+            <textarea
+              rows={3}
+              value={famAAnswer}
+              onChange={(e) => setFamAAnswer(e.target.value)}
+              placeholder="Speak or type your own natural version using the target phrases..."
+              style={{
+                width: '100%',
+                borderStyle: 'dashed',
+                borderColor: 'var(--lab-accent-dash)',
+              }}
+            />
+            <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+              <DictateButton
+                onTranscriptCommit={(chunk) =>
+                  setFamAAnswer((p) => (p.trim() ? `${p.trim()} ${chunk}` : chunk))
+                }
+              />
+              <button
+                type="button"
+                className="primary"
+                style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
+                disabled={!famAAnswer.trim() || Boolean(famAJob && !famAJob.done)}
+                onClick={handleGradeFamilyA}
+              >
+                <Sparkles size={14} />
+                Check Vibe & Coverage
+              </button>
+            </div>
+          </div>
+
+          {famAJob && (
+            <BearProgressBar
+              kind="speaking"
+              progress={famAJob.progress}
+              label={famAJob.label}
+              done={famAJob.done}
+            />
+          )}
+
+          {famAResult && (
+            <div className="stack-sm" style={{ borderTop: '1px solid var(--divider)', paddingTop: 14 }}>
+              <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                <span className={`pill ${famAResult.is_correct ? 'pill-green' : 'pill-rose'}`}>
+                  {famAResult.is_correct ? 'Pass — Natural & On-Vibe' : 'Needs Polish'}
+                </span>
+                <span className="lab-tag-pill">Vibe: {famAResult.vibe_and_register_match}</span>
+              </div>
+              <p style={{ fontSize: 14.5, lineHeight: 1.55 }}>{famAResult.short_feedback}</p>
+              {famAResult.minimal_polish && (
+                <div className="lab-dnd-row" style={{ fontSize: 13.5 }}>
+                  <span className="eyebrow" style={{ fontSize: 10, marginRight: 8 }}>
+                    Natural echo
+                  </span>
+                  {famAResult.minimal_polish}
+                </div>
+              )}
+              <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                {(famAResult.target_vocab_coverage || []).map((t, i) => (
+                  <span key={i} className={`pill ${t.used_naturally ? 'pill-green' : 'pill-rose'}`}>
+                    {t.used_naturally ? '✓' : '×'} {t.item}
+                  </span>
+                ))}
+              </div>
+              <DualLayerMistakePanel mistakes={famAResult.full_mistake_inventory || []} prefs={prefs} />
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* =========================================================
+          TAB 2: SPEAKING EXAMINER (FAMILY B + STRICT SP2 EXAM TIMER)
+         ========================================================= */}
+      {tab === 'speaking_b' && (
+        <div className="stack-md">
+          <section className="lab-dnd-card stack-md">
+            <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+              <div>
+                <span className="eyebrow" style={{ color: 'var(--lab-accent-ink)' }}>
+                  Family B — Strict IELTS Speaking Examiner (May 2023)
+                </span>
+                <p className="muted" style={{ fontSize: 12.5, marginTop: 2 }}>
+                  Official .25/.75 round-down, Carter & McCarthy spoken-grammar whitelist, Pure-JS YIN pitch & HFL/LFL Accent Neutrality.
+                </p>
+              </div>
+              <div className="segmented">
+                {(
+                  [
+                    ['part1', 'Part 1'],
+                    ['part2', 'Part 2 (Strict Timer)'],
+                    ['part3', 'Part 3'],
+                  ] as const
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={spPart === id ? 'active' : ''}
+                    onClick={() => {
+                      setSpPart(id);
+                      setSpPhase('idle');
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <textarea
+              rows={2}
+              value={spPrompt}
+              onChange={(e) => setSpPrompt(e.target.value)}
+              placeholder="Enter speaking prompt or cue card..."
+              style={{ width: '100%', fontWeight: 600 }}
+            />
+
+            {/* Strict SP2 Exam-Mode Sequence Box */}
+            {spPart === 'part2' && (
+              <div
+                className="lab-dnd-bank stack-sm"
+                style={{ flexDirection: 'column', alignItems: 'stretch' }}
+              >
+                <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+                  <div className="row" style={{ gap: 8 }}>
+                    <Clock size={16} style={{ color: 'var(--lab-accent)' }} />
+                    <strong style={{ fontSize: 14 }}>
+                      {spPhase === 'idle' && 'Strict Exam Sequence: 5s Prep → 1:00 Notes (Auto-Lock) → 5s → 2:00 Speech'}
+                      {spPhase === 'prep_countdown' && `Get ready to take notes: ${spTimerSec}s`}
+                      {spPhase === 'notes_1min' && `1-Minute Note-Taking Window: ${spTimerSec}s remaining`}
+                      {spPhase === 'speak_countdown' && `Notes locked! Start speaking in ${spTimerSec}s...`}
+                      {spPhase === 'recording_2min' && `2-Minute Long Turn: ${Math.floor(spTimerSec / 60)}:${String(spTimerSec % 60).padStart(2, '0')} remaining`}
+                      {spPhase === 'done' && 'Long Turn Complete — Ready to Grade!'}
+                    </strong>
+                  </div>
+                  <div className="row" style={{ gap: 6 }}>
+                    {spPhase === 'idle' || spPhase === 'done' ? (
+                      <button
+                        type="button"
+                        className="primary"
+                        style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
+                        onClick={startStrictSp2Exam}
+                      >
+                        <Play size={14} />
+                        Start Exam Timer
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="ghost"
+                        onClick={() => {
+                          stopAllVoiceRecorders();
+                          setSpPhase('idle');
+                        }}
+                      >
+                        <Square size={14} />
+                        Stop
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <textarea
+                  rows={2}
+                  value={spNotes}
+                  readOnly={spPhase === 'speak_countdown' || spPhase === 'recording_2min' || spPhase === 'done'}
+                  onChange={(e) => setSpNotes(e.target.value)}
+                  placeholder={
+                    spPhase === 'notes_1min'
+                      ? 'Jot rapid keyword notes here — locks automatically at 00:00...'
+                      : 'Optional 1-minute prep notes (auto-locks during speech)...'
+                  }
+                  style={{
+                    width: '100%',
+                    background:
+                      spPhase === 'speak_countdown' || spPhase === 'recording_2min'
+                        ? '#F4F1EC'
+                        : '#FFFFFF',
+                  }}
+                />
+              </div>
+            )}
+
+            {/* Simultaneous Audio Recorder + Live Transcript */}
+            <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+              <VoiceRecordTranscribeButton
+                onInterimChange={setSpInterim}
+                onTranscriptCommit={(chunk) =>
+                  setSpTranscript((p) => (p.trim() ? `${p.trim()} ${chunk}` : chunk))
+                }
+                onAudioReady={(blob) => setSpAudioBlob(blob)}
+              />
+              {spAudioUrl && (
+                <audio controls src={spAudioUrl} style={{ height: 34, maxWidth: 260 }} />
+              )}
+            </div>
+
+            {spInterim && (
+              <div className="muted" style={{ fontSize: 12.5, fontStyle: 'italic' }}>
+                Hearing: {spInterim}...
+              </div>
+            )}
+
+            <textarea
+              rows={4}
+              value={spTranscript}
+              onChange={(e) => setSpTranscript(e.target.value)}
+              placeholder="Live transcript appears here as you speak (or paste a transcript to test the Examiner)..."
+              style={{
+                width: '100%',
+                borderStyle: 'dashed',
+                borderColor: 'var(--lab-accent-dash)',
+                lineHeight: 1.6,
+              }}
+            />
+
+            {spJob && (
+              <BearProgressBar
+                kind="speaking"
+                progress={spJob.progress}
+                label={spJob.label}
+                done={spJob.done}
+              />
+            )}
+
+            <div className="row-between">
+              <button
+                type="button"
+                className="ghost"
+                onClick={() => {
+                  setSpTranscript('');
+                  setSpAudioBlob(null);
+                  setSpGradeResult(null);
+                  setSpAudioAnalysis(null);
+                }}
+              >
+                <RotateCcw size={14} />
+                Clear
+              </button>
+              <button
+                type="button"
+                className="primary"
+                style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
+                disabled={(!spTranscript.trim() && !spAudioBlob) || Boolean(spJob && !spJob.done)}
+                onClick={handleGradeSpeakingB}
+              >
+                <Award size={15} />
+                Grade with IELTS Examiner
+              </button>
+            </div>
+          </section>
+
+          {/* Speaking Examiner Results Card */}
+          {spGradeResult && (
+            <section className="lab-dnd-card stack-md">
+              <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+                <div className="row" style={{ gap: 10 }}>
+                  <span
+                    className="lab-tag-pill"
+                    style={{ fontSize: 16, padding: '6px 16px' }}
+                  >
+                    Overall Band {spGradeResult.audited.overall_band.toFixed(1)}
+                  </span>
+                  {spGradeResult.audited.borderline_flag && (
+                    <span className="pill pill-gold" style={{ fontSize: 11.5 }}>
+                      Borderline (.25/.75 rounded down per official IELTS rule)
+                    </span>
+                  )}
+                </div>
+                {spAudioAnalysis && (
+                  <span className="pill" style={{ fontSize: 11.5 }}>
+                    {spAudioAnalysis.provider === 'azure_speech'
+                      ? 'Azure F0 + YIN Pitch'
+                      : 'Web Speech + YIN Pitch'}
+                  </span>
+                )}
+              </div>
+
+              {spAudioAnalysis?.notice && (
+                <div className="muted" style={{ fontSize: 12 }}>
+                  {spAudioAnalysis.notice}
+                </div>
+              )}
+
+              {/* 4 Criterion Grid */}
+              <div className="grid-2" style={{ gap: 10 }}>
+                {(['FC', 'LR', 'GRA', 'P'] as const).map((k) => (
+                  <div key={k} className="lab-dnd-row stack-xs" style={{ lineHeight: 1.5 }}>
+                    <div className="row-between">
+                      <strong>{k}</strong>
+                      <span className="lab-tag-pill">Band {spGradeResult.audited.criteria[k]}</span>
+                    </div>
+                    <p className="muted" style={{ fontSize: 13 }}>
+                      {spGradeResult.rationale[k]}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Acoustic & Pitch Telemetry Summary */}
+              {spAudioAnalysis?.pitchTelemetry && (
+                <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                  <span className="pill">
+                    Pitch Span: {spAudioAnalysis.pitchTelemetry.semitone_span_p05_p95} semitones
+                  </span>
+                  <span className={`pill ${spAudioAnalysis.pitchTelemetry.monotone_flag ? 'pill-rose' : 'pill-green'}`}>
+                    {spAudioAnalysis.pitchTelemetry.monotone_flag ? 'Monotone Risk (<4 st)' : 'Healthy Intonation'}
+                  </span>
+                  {spAudioAnalysis.speakingTelemetry.fluency_metrics && (
+                    <>
+                      <span className="pill">
+                        MLR: {spAudioAnalysis.speakingTelemetry.fluency_metrics.MLR_syll_per_run} syll/run
+                      </span>
+                      <span className="pill">
+                        Mid-clause pauses: {spAudioAnalysis.speakingTelemetry.fluency_metrics.mid_clause_pauses}
+                      </span>
+                    </>
+                  )}
+                  {spAudioAnalysis.speakingTelemetry.phonetic_load_analysis && (
+                    <>
+                      <span className="pill pill-rose">
+                        HFL errors: {spAudioAnalysis.speakingTelemetry.phonetic_load_analysis.hfl_error_count}
+                      </span>
+                      <span className="pill">
+                        LFL accent-only (neutral): {spAudioAnalysis.speakingTelemetry.phonetic_load_analysis.lfl_accent_only_count}
+                      </span>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {spGradeResult.audited.gates_applied.length > 0 && (
+                <div className="stack-xs">
+                  <span className="eyebrow" style={{ fontSize: 10 }}>
+                    Deterministic Band Gates Applied
+                  </span>
+                  {spGradeResult.audited.gates_applied.map((g, i) => (
+                    <div key={i} className="pill pill-gold" style={{ fontSize: 12, width: 'fit-content' }}>
+                      {g}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {spGradeResult.upgraded_model_snippet && (
+                <div className="lab-dnd-row stack-xs" style={{ lineHeight: 1.55 }}>
+                  <span className="eyebrow" style={{ fontSize: 10, color: 'var(--lab-accent-ink)' }}>
+                    Band 8.5+ Natural Echo (Your Idea)
+                  </span>
+                  <p style={{ fontSize: 14 }}>{spGradeResult.upgraded_model_snippet}</p>
+                </div>
+              )}
+
+              <DualLayerMistakePanel mistakes={spGradeResult.mistakes} prefs={prefs} />
+            </section>
+          )}
+        </div>
+      )}
+
+      {/* =========================================================
+          TAB 3: WRITING EXAMINER (FAMILY B + LIVE AWE TELEMETRY)
+         ========================================================= */}
+      {tab === 'writing_b' && (
+        <div className="stack-md">
+          <section className="lab-dnd-card stack-md">
+            <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+              <div>
+                <span className="eyebrow" style={{ color: 'var(--lab-accent-ink)' }}>
+                  Family B — IELTS Writing Examiner + Empirical AWE Telemetry
+                </span>
+                <p className="muted" style={{ fontSize: 12.5, marginTop: 2 }}>
+                  Guards against Bolton overused linkers, boilerplate, spoken-register drift, and rewards Biber & Gray phrasal compression.
+                </p>
+              </div>
+              <div className="segmented">
+                <button type="button" className={wtType === 'task1' ? 'active' : ''} onClick={() => setWtType('task1')}>
+                  Task 1 (150w+)
+                </button>
+                <button type="button" className={wtType === 'task2' ? 'active' : ''} onClick={() => setWtType('task2')}>
+                  Task 2 (250w+)
+                </button>
+              </div>
+            </div>
+
+            <textarea
+              rows={2}
+              value={wtPrompt}
+              onChange={(e) => setWtPrompt(e.target.value)}
+              style={{ width: '100%', fontWeight: 600 }}
+            />
+
+            <textarea
+              rows={8}
+              value={wtEssay}
+              onChange={(e) => setWtEssay(e.target.value)}
+              placeholder="Write or paste your full essay here — deterministic AWE telemetry updates live below..."
+              style={{
+                width: '100%',
+                borderStyle: 'dashed',
+                borderColor: 'var(--lab-accent-dash)',
+                lineHeight: 1.65,
+              }}
+            />
+
+            {/* Live Deterministic AWE Telemetry Chips */}
+            <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+              <span className={`pill ${liveWritingTelemetry.under_length ? 'pill-gold' : 'pill-green'}`}>
+                {liveWritingTelemetry.word_count} / {liveWritingTelemetry.min_word_requirement}w
+              </span>
+              <span className="pill">MTLD Diversity: {liveWritingTelemetry.lexical_audit.mtld_diversity}</span>
+              <span
+                className={`pill ${
+                  liveWritingTelemetry.cohesion_audit.front_loaded_linker_count >= 3 ? 'pill-rose' : ''
+                }`}
+              >
+                Bolton Front Linkers: {liveWritingTelemetry.cohesion_audit.front_loaded_linker_count}
+              </span>
+              <span
+                className={`pill ${
+                  liveWritingTelemetry.lexical_audit.spoken_register_drift_count > 0 ? 'pill-rose' : ''
+                }`}
+              >
+                Spoken Drift: {liveWritingTelemetry.lexical_audit.spoken_register_drift_count}
+              </span>
+              <span
+                className={`pill ${
+                  liveWritingTelemetry.syntactic_compression_proxy.comma_splice_risk_count > 0
+                    ? 'pill-rose'
+                    : ''
+                }`}
+              >
+                Comma Splice Risks: {liveWritingTelemetry.syntactic_compression_proxy.comma_splice_risk_count}
+              </span>
+              <span className="pill">
+                Nominalization / 100w: {liveWritingTelemetry.syntactic_compression_proxy.nominalization_per_100w}
+              </span>
+            </div>
+
+            {wtJob && (
+              <BearProgressBar
+                kind="writing"
+                progress={wtJob.progress}
+                label={wtJob.label}
+                done={wtJob.done}
+              />
+            )}
+
+            <div className="row-between">
+              <button
+                type="button"
+                className="ghost"
+                onClick={() => {
+                  setWtEssay('');
+                  setWtGradeResult(null);
+                }}
+              >
+                <RotateCcw size={14} />
+                Clear
+              </button>
+              <button
+                type="button"
+                className="primary"
+                style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
+                disabled={!wtEssay.trim() || Boolean(wtJob && !wtJob.done)}
+                onClick={handleGradeWritingB}
+              >
+                <Award size={15} />
+                Grade with May 2023 Examiner
+              </button>
+            </div>
+          </section>
+
+          {wtGradeResult && (
+            <section className="lab-dnd-card stack-md">
+              <div className="row" style={{ gap: 10 }}>
+                <span className="lab-tag-pill" style={{ fontSize: 16, padding: '6px 16px' }}>
+                  Overall Band {wtGradeResult.audited.overall_band.toFixed(1)}
+                </span>
+              </div>
+
+              <div className="grid-2" style={{ gap: 10 }}>
+                {Object.entries(wtGradeResult.audited.criteria).map(([k, score]) => (
+                  <div key={k} className="lab-dnd-row stack-xs" style={{ lineHeight: 1.5 }}>
+                    <div className="row-between">
+                      <strong>{k}</strong>
+                      <span className="lab-tag-pill">Band {score}</span>
+                    </div>
+                    <p className="muted" style={{ fontSize: 13 }}>
+                      {wtGradeResult.rationale[k]}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {wtGradeResult.audited.gates_applied.length > 0 && (
+                <div className="stack-xs">
+                  <span className="eyebrow" style={{ fontSize: 10 }}>
+                    Deterministic Band Gates Applied
+                  </span>
+                  {wtGradeResult.audited.gates_applied.map((g, i) => (
+                    <div key={i} className="pill pill-gold" style={{ fontSize: 12, width: 'fit-content' }}>
+                      {g}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <DualLayerMistakePanel mistakes={wtGradeResult.mistakes} prefs={prefs} />
+            </section>
+          )}
+        </div>
+      )}
+
+      {/* =========================================================
+          TAB 4: PERFORMANCE BANK & 100% PAST-MISTAKE INVENTORY
+         ========================================================= */}
+      {tab === 'bank' && (
+        <div className="stack-lg">
+          <section className="lab-dnd-card stack-md">
+            <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+              <div>
+                <span className="eyebrow" style={{ color: 'var(--lab-accent-ink)' }}>
+                  Permanent Performance Bank ({sessions.length} sessions)
+                </span>
+                <p className="muted" style={{ fontSize: 12.5, marginTop: 2 }}>
+                  Immutable history of all IELTS Speaking & Writing evaluations for longitudinal Gemini coaching.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="primary"
+                style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
+                disabled={(sessions.length === 0 && pastMistakes.length === 0) || Boolean(diagJob && !diagJob.done)}
+                onClick={handleLongitudinalDiagnostic}
+              >
+                <TrendingUp size={15} />
+                Run Longitudinal Diagnostic
+              </button>
+            </div>
+
+            {diagJob && (
+              <BearProgressBar
+                kind="speaking"
+                progress={diagJob.progress}
+                label={diagJob.label}
+                done={diagJob.done}
+              />
+            )}
+
+            {longitudinalReport && (
+              <div className="lab-dnd-row stack-sm" style={{ borderColor: 'var(--lab-accent-border)' }}>
+                <strong style={{ fontSize: 15 }}>Longitudinal Coaching Report</strong>
+                <p style={{ fontSize: 14, lineHeight: 1.55 }}>{longitudinalReport.score_trends}</p>
+                {longitudinalReport.top_pronunciation_habits?.length > 0 && (
+                  <div className="stack-xs">
+                    <span className="eyebrow" style={{ fontSize: 10 }}>
+                      Top Pronunciation Habits
+                    </span>
+                    {longitudinalReport.top_pronunciation_habits.map((h, i) => (
+                      <div key={i} style={{ fontSize: 13.5 }}>• {h}</div>
+                    ))}
+                  </div>
+                )}
+                {longitudinalReport.top_grammar_and_collocation_habits?.length > 0 && (
+                  <div className="stack-xs">
+                    <span className="eyebrow" style={{ fontSize: 10 }}>
+                      Top Grammar & Collocation Patterns
+                    </span>
+                    {longitudinalReport.top_grammar_and_collocation_habits.map((h, i) => (
+                      <div key={i} style={{ fontSize: 13.5 }}>• {h}</div>
+                    ))}
+                  </div>
+                )}
+                {longitudinalReport.seven_day_micro_plan?.length > 0 && (
+                  <div className="stack-xs">
+                    <span className="eyebrow" style={{ fontSize: 10, color: 'var(--lab-accent-ink)' }}>
+                      Next 7-Day Micro-Plan
+                    </span>
+                    {longitudinalReport.seven_day_micro_plan.map((step, i) => (
+                      <div key={i} style={{ fontSize: 13.5, fontWeight: 500 }}>
+                        {i + 1}. {step}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {sessions.length === 0 ? (
+              <p className="muted" style={{ fontSize: 13.5 }}>
+                No graded sessions saved yet. Run a Speaking or Writing Examiner session to populate your bank.
+              </p>
+            ) : (
+              <div className="stack-xs">
+                {sessions.map((s) => (
+                  <div key={s.session_id} className="lab-dnd-row row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+                    <div className="stack-xs" style={{ flex: 1 }}>
+                      <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                        <span className="lab-tag-pill">{s.module}</span>
+                        {s.overall_band !== undefined && (
+                          <span className="pill pill-green" style={{ fontWeight: 700 }}>
+                            Band {s.overall_band.toFixed(1)}
+                          </span>
+                        )}
+                        <span className="muted" style={{ fontSize: 12 }}>
+                          {new Date(s.recorded_at).toLocaleString()}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: 13.5, fontWeight: 500 }}>
+                        {s.question.slice(0, 110)}
+                      </div>
+                    </div>
+                    <span className="muted" style={{ fontSize: 12 }}>
+                      {s.mistake_count} mistakes logged
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* 100% Past-Mistake Inventory */}
+          <section className="lab-dnd-card stack-md">
+            <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+              <div>
+                <span className="eyebrow" style={{ color: 'var(--lab-accent-ink)' }}>
+                  100% Past-Mistake Inventory ({pastMistakes.length} logged)
+                </span>
+                <p className="muted" style={{ fontSize: 12.5, marginTop: 2 }}>
+                  Every detected error is stored here permanently regardless of your screen display cap.
+                </p>
+              </div>
+              <div className="segmented">
+                <button type="button" className={mistakeFilter === 'all' ? 'active' : ''} onClick={() => setMistakeFilter('all')}>
+                  All
+                </button>
+                <button type="button" className={mistakeFilter === 'speaking' ? 'active' : ''} onClick={() => setMistakeFilter('speaking')}>
+                  Speaking
+                </button>
+                <button type="button" className={mistakeFilter === 'writing' ? 'active' : ''} onClick={() => setMistakeFilter('writing')}>
+                  Writing
+                </button>
+              </div>
+            </div>
+
+            {filteredMistakes.length === 0 ? (
+              <p className="muted" style={{ fontSize: 13.5 }}>
+                No mistakes logged in this filter yet.
+              </p>
+            ) : (
+              <div className="stack-xs">
+                {filteredMistakes.slice(0, 40).map((m) => (
+                  <div key={m.id} className="lab-dnd-row stack-xs" style={{ fontSize: 13.5, lineHeight: 1.5 }}>
+                    <div className="row-between" style={{ gap: 6 }}>
+                      <div className="row" style={{ gap: 6 }}>
+                        <span className="lab-tag-pill">{m.module}</span>
+                        {m.criterion && <span className="pill" style={{ fontSize: 11 }}>{m.criterion}</span>}
+                        <span className="pill" style={{ fontSize: 11 }}>{m.error_type}</span>
+                      </div>
+                      <span className="muted" style={{ fontSize: 11 }}>
+                        Severity {m.severity_rank}/10
+                      </span>
+                    </div>
+                    <div>
+                      <span style={{ textDecoration: 'line-through', opacity: 0.65 }}>{m.quote}</span>
+                      <span style={{ margin: '0 6px' }}>→</span>
+                      <strong style={{ color: 'var(--lab-accent-ink)' }}>{m.correction}</strong>
+                    </div>
+                    <div className="muted" style={{ fontSize: 12.5 }}>{m.why}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -21,6 +21,7 @@ import { ErrorLogPage } from './pages/ErrorLogPage';
 import { ProgressPage } from './pages/ProgressPage';
 import { Lab2027Page } from './pages/Lab2027Page';
 import { ContentStudio2027Page } from './pages/ContentStudio2027Page';
+import { ExaminerLab2027Page } from './pages/ExaminerLab2027Page';
 import { getDailyReviewSummary } from './data/learnerDb';
 import { playPop } from './utils/soundEngine';
 import { stopAllDictation } from './components/DictateButton';
@@ -268,6 +269,7 @@ function AppInner() {
           {/* 2027 LAB (SIDE-BY-SIDE SANDBOX) */}
           {activeTab === 'lab_2027' && <Lab2027Page />}
           {activeTab === 'studio_2027' && <ContentStudio2027Page />}
+          {activeTab === 'examiner_2027' && <ExaminerLab2027Page />}
         </div>
       </div>
       {toastMessage && <div className="toast">{toastMessage}</div>}
