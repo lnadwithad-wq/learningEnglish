@@ -63,6 +63,7 @@ export interface AudioAnalysisResult {
   pitchTelemetry: PitchTelemetry;
   speakingTelemetry: SpeakingTelemetry;
   azureTranscript?: string;
+  rawAzureSegments?: unknown[];
   notice?: string;
   azureError?: string;
 }
@@ -251,6 +252,7 @@ export async function analyzeRecordedAudio(params: {
       pitchTelemetry,
       speakingTelemetry,
       azureTranscript: runOutcome.result.azureTranscript,
+      rawAzureSegments: runOutcome.result.rawSegments,
     };
   } catch (err) {
     const errMsg = String(err instanceof Error ? err.message : err);

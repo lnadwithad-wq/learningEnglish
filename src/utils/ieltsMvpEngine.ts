@@ -495,13 +495,23 @@ export function parseAndCompressAzurePA(
     let hasUnexpectedBreak = false;
     let hasMissingBreak = false;
     if (breakFeedback) {
+      const errorTypes: string[] = Array.isArray(breakFeedback.ErrorTypes)
+        ? breakFeedback.ErrorTypes
+        : [];
+      const hasErrorTypesList = errorTypes.length > 0;
       const ubConf = breakFeedback.UnexpectedBreak?.Confidence ?? 0;
       const mbConf = breakFeedback.MissingBreak?.Confidence ?? 0;
-      if (ubConf > breakConfidenceThreshold) {
+      const isFlaggedUnexpected = hasErrorTypesList
+        ? errorTypes.includes('UnexpectedBreak') && ubConf > breakConfidenceThreshold
+        : ubConf > breakConfidenceThreshold;
+      const isFlaggedMissing = hasErrorTypesList
+        ? errorTypes.includes('MissingBreak') && mbConf > breakConfidenceThreshold
+        : false;
+      if (isFlaggedUnexpected) {
         unexpectedBreakCount++;
         hasUnexpectedBreak = true;
       }
-      if (mbConf > breakConfidenceThreshold) {
+      if (isFlaggedMissing) {
         missingBreakCount++;
         hasMissingBreak = true;
       }
@@ -1049,9 +1059,14 @@ Evaluate ONLY using the verified transcript and deterministic acoustic/phonetic 
    - Explicitly use odd bands (5, 7) when performance shows all features of the lower even band plus some positive features of the higher even band.
 3. FLUENCY GROUNDING:
    - Rely primarily on MLR (mean length of run), mid-clause pause ratio, and SR (speech rate), NOT raw articulation rate.
-4. DUAL-LAYER MISTAKE LOGGING:
+4. BAND CALIBRATION (DO NOT DEFAULT TO 7):
+   - Evaluate each criterion independently from 0 to 9 based strictly on the May 2023 descriptors and telemetry:
+     * Pronunciation (P): If Azure Accuracy >= 90, Prosody >= 82, HFL error rate < 0.02, and speech is effortlessly intelligible, award Band 8 or 9 (NOT Band 7!).
+     * Fluency (FC): If Speech Rate is natural (160-210 syll/min), MLR >= 12 syllables, and self-corrections are rare/content-related, award Band 8 or 9.
+     * Lexical Resource (LR) & GRA: Ignore obvious single-word STT homophone artifacts (e.g. "tongue" vs "song") when context is unmistakably clear; award Band 8-9 when idiomaticity and complex spoken structures are sustained.
+5. DUAL-LAYER MISTAKE LOGGING:
    - Log EVERY genuine error into \`full_mistake_inventory\` (with criterion, error_type, quote, fix, severity_rank 1-10, and whether it repeats a past mistake).
-5. Never use em dashes or en dashes.
+6. Never use em dashes or en dashes.
 
 ### INPUT DATA
 - Part: ${params.part}
@@ -1061,13 +1076,13 @@ Evaluate ONLY using the verified transcript and deterministic acoustic/phonetic 
 - User's Recurring Past Mistakes: ${JSON.stringify((params.pastMistakes || []).slice(0, 10))}
 
 ### REQUIRED JSON OUTPUT SCHEMA
-Return ONLY valid JSON matching this exact structure:
+Return ONLY valid JSON matching this exact structure (replace <integer 0-9> with your genuine independent band score for each criterion):
 {
-  "raw_scores": { "FC": 7, "LR": 7, "GRA": 7, "P": 7 },
+  "raw_scores": { "FC": "<integer 0-9>", "LR": "<integer 0-9>", "GRA": "<integer 0-9>", "P": "<integer 0-9>" },
   "gate_flags": {
     "comprehensibilityHigh": true,
     "showsBand6PlusSomeBand8Pron": false,
-    "hasNonNativeGraError": true,
+    "hasNonNativeGraError": false,
     "wideComplexRange": true,
     "rarelyImpedes": true
   },
@@ -1121,9 +1136,9 @@ ${taskType === 'task1' ? '6. TASK 1 DATA FIDELITY: Missing macro-overview or mec
 - User's Recurring Past Mistakes: ${JSON.stringify((params.pastMistakes || []).slice(0, 10))}
 
 ### REQUIRED JSON OUTPUT SCHEMA
-Return ONLY valid JSON:
+Return ONLY valid JSON (replace <integer 0-9> with your genuine independent band score for each criterion — do NOT default to 7):
 {
-  "raw_scores": { "${taskCriterion}": 7, "CC": 7, "LR": 7, "GRA": 7 },
+  "raw_scores": { "${taskCriterion}": "<integer 0-9>", "CC": "<integer 0-9>", "LR": "<integer 0-9>", "GRA": "<integer 0-9>" },
   "gate_flags": {
     "missingOverview": false,
     "mechanicalCellListing": false,

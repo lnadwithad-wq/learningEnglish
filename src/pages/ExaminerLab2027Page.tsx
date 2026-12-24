@@ -214,11 +214,17 @@ export function ExaminerLab2027Page() {
   const [spAudioAnalysis, setSpAudioAnalysis] = useState<AudioAnalysisResult | null>(null);
   const [showSampleAzurePreview, setShowSampleAzurePreview] = useState(false);
   const [spGradeResult, setSpGradeResult] = useState<{
+    modelUsed: string;
+    transcriptUsed: string;
+    transcriptSource: 'azure_stt' | 'web_speech_or_typed';
+    rawGeminiOutput: unknown;
+    telemetrySentToGemini: unknown;
     audited: ReturnType<typeof applySpeakingBandGates>;
     rationale: Record<string, string>;
     mistakes: MistakeItem2027[];
     upgraded_model_snippet: string;
   } | null>(null);
+  const [showSpInspector, setShowSpInspector] = useState(false);
 
   // ---- TAB 3: WRITING EXAMINER (FAMILY B + LIVE AWE TELEMETRY) ----
   const [wtType, setWtType] = useState<'task1' | 'task2'>('task2');
@@ -227,10 +233,14 @@ export function ExaminerLab2027Page() {
   );
   const [wtEssay, setWtEssay] = useState('');
   const [wtGradeResult, setWtGradeResult] = useState<{
+    modelUsed: string;
+    rawGeminiOutput: unknown;
+    telemetrySentToGemini: unknown;
     audited: ReturnType<typeof applyWritingBandGates>;
     rationale: Record<string, string>;
     mistakes: MistakeItem2027[];
   } | null>(null);
+  const [showWtInspector, setShowWtInspector] = useState(false);
 
   const [labErr, setLabErr] = useState<string | null>(null);
 
@@ -371,11 +381,17 @@ export function ExaminerLab2027Page() {
           setUsedAzureSec(azureQuotaController.getUsedSeconds());
         }
 
-        const effectiveTranscript =
-          spTranscript.trim() || analysis?.azureTranscript || '';
+        // Prefer Azure's cleaner neural transcript when Azure ran; fall back to Web Speech / typed
+        const usedAzureStt = Boolean(analysis?.azureTranscript?.trim());
+        const effectiveTranscript = usedAzureStt
+          ? analysis!.azureTranscript!.trim()
+          : spTranscript.trim();
         if (!effectiveTranscript) {
           throw new Error('No transcript detected. Please speak or type your answer.');
         }
+
+        // Send compact telemetry to Gemini (exclude huge word_heatmap array to keep tokens tiny)
+        const { word_heatmap: _omitHeatmap, ...compactTelemetry } = telemetry;
 
         const recentPastTags = pastMistakes
           .filter((m) => m.module.startsWith('SP'))
@@ -386,11 +402,11 @@ export function ExaminerLab2027Page() {
           part: spPart,
           question: spPrompt,
           transcript: effectiveTranscript,
-          telemetry,
+          telemetry: compactTelemetry,
           pastMistakes: recentPastTags,
         });
 
-        const { parsed } = await callExaminerGeminiJson<{
+        const { modelUsed, parsed } = await callExaminerGeminiJson<{
           raw_scores: { FC: number; LR: number; GRA: number; P: number };
           gate_flags: {
             comprehensibilityHigh?: boolean;
@@ -406,6 +422,11 @@ export function ExaminerLab2027Page() {
 
         const audited = applySpeakingBandGates(parsed.raw_scores, telemetry, parsed.gate_flags);
         setSpGradeResult({
+          modelUsed,
+          transcriptUsed: effectiveTranscript,
+          transcriptSource: usedAzureStt ? 'azure_stt' : 'web_speech_or_typed',
+          rawGeminiOutput: parsed,
+          telemetrySentToGemini: compactTelemetry,
           audited,
           rationale: parsed.criterion_rationale || {},
           mistakes: parsed.full_mistake_inventory || [],
@@ -459,7 +480,7 @@ export function ExaminerLab2027Page() {
           pastMistakes: recentPastTags,
         });
 
-        const { parsed } = await callExaminerGeminiJson<{
+        const { modelUsed, parsed } = await callExaminerGeminiJson<{
           raw_scores: { TA?: number; TR?: number; CC: number; LR: number; GRA: number };
           gate_flags: {
             missingOverview?: boolean;
@@ -481,6 +502,9 @@ export function ExaminerLab2027Page() {
           wtType
         );
         setWtGradeResult({
+          modelUsed,
+          rawGeminiOutput: parsed,
+          telemetrySentToGemini: liveWritingTelemetry,
           audited,
           rationale: parsed.criterion_rationale || {},
           mistakes: parsed.full_mistake_inventory || [],
@@ -1166,7 +1190,20 @@ export function ExaminerLab2027Page() {
                 )}
               </div>
 
-              {/* 4 Criterion Grid */}
+              {/* 4 Criterion Grid (Clearly attributed to Gemini + Band Gate Engine) */}
+              <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+                <span className="eyebrow" style={{ fontSize: 10, color: 'var(--lab-accent-ink)' }}>
+                  IELTS Speaking Criteria — Graded by Gemini ({spGradeResult.modelUsed}) + JS Band Gates
+                </span>
+                <span className="muted" style={{ fontSize: 11.5 }}>
+                  Transcript sent:{' '}
+                  <strong>
+                    {spGradeResult.transcriptSource === 'azure_stt'
+                      ? 'Azure Neural STT'
+                      : 'Web Speech / Typed'}
+                  </strong>
+                </span>
+              </div>
               <div className="grid-2" style={{ gap: 10 }}>
                 {(['FC', 'LR', 'GRA', 'P'] as const).map((k) => (
                   <div key={k} className="lab-dnd-row stack-xs" style={{ lineHeight: 1.5 }}>
@@ -1207,6 +1244,55 @@ export function ExaminerLab2027Page() {
               )}
 
               <DualLayerMistakePanel mistakes={spGradeResult.mistakes} prefs={prefs} />
+
+              {/* Full Raw Audit Inspector ("See Literally Everything") */}
+              <div style={{ borderTop: '1px solid var(--divider)', paddingTop: 12 }}>
+                <button
+                  type="button"
+                  className="ghost"
+                  style={{ fontSize: 12.5, fontWeight: 600 }}
+                  onClick={() => setShowSpInspector((v) => !v)}
+                >
+                  {showSpInspector ? 'Hide' : 'Show'} Full Raw Audit Inspector (Who Did What + Raw JSON)
+                </button>
+                {showSpInspector && (
+                  <div className="stack-sm" style={{ marginTop: 10 }}>
+                    <div className="lab-dnd-row stack-xs" style={{ fontSize: 12.5, lineHeight: 1.5 }}>
+                      <strong>Pipeline Attribution (Who Did What)</strong>
+                      <div>1. <strong>Transcript ({spGradeResult.transcriptSource === 'azure_stt' ? 'Azure Neural STT' : 'Web Speech / Typed'})</strong>: {spGradeResult.transcriptUsed}</div>
+                      <div>2. <strong>Audio Scoring</strong>: {spAudioAnalysis?.provider === 'azure_speech' ? `Azure Speech F0 (${spAudioAnalysis.regionUsed}, ${spAudioAnalysis.rawAzureSegments?.length || 1} chunks)` : 'Web Speech fallback (no Azure)'}</div>
+                      <div>3. <strong>Pitch &amp; Intonation</strong>: Pure-JS YIN FFT/CMND extractor (16 kHz local WAV)</div>
+                      <div>4. <strong>Band Scores &amp; Rationale</strong>: Gemini (`{spGradeResult.modelUsed}`) → audited by JS `applySpeakingBandGates()`</div>
+                    </div>
+                    <details>
+                      <summary style={{ cursor: 'pointer', fontSize: 12.5, fontWeight: 600 }}>
+                        Raw Gemini JSON Output (Before Band Gates)
+                      </summary>
+                      <pre style={{ fontSize: 11.5, overflow: 'auto', maxHeight: 280, background: '#FAF8F5', padding: 10, borderRadius: 10, marginTop: 6 }}>
+                        {JSON.stringify(spGradeResult.rawGeminiOutput, null, 2)}
+                      </pre>
+                    </details>
+                    <details>
+                      <summary style={{ cursor: 'pointer', fontSize: 12.5, fontWeight: 600 }}>
+                        Exact Telemetry JSON Sent to Gemini
+                      </summary>
+                      <pre style={{ fontSize: 11.5, overflow: 'auto', maxHeight: 280, background: '#FAF8F5', padding: 10, borderRadius: 10, marginTop: 6 }}>
+                        {JSON.stringify(spGradeResult.telemetrySentToGemini, null, 2)}
+                      </pre>
+                    </details>
+                    {spAudioAnalysis?.rawAzureSegments && (
+                      <details>
+                        <summary style={{ cursor: 'pointer', fontSize: 12.5, fontWeight: 600 }}>
+                          Raw Azure REST Response ({spAudioAnalysis.rawAzureSegments.length} chunk{spAudioAnalysis.rawAzureSegments.length === 1 ? '' : 's'})
+                        </summary>
+                        <pre style={{ fontSize: 11.5, overflow: 'auto', maxHeight: 280, background: '#FAF8F5', padding: 10, borderRadius: 10, marginTop: 6 }}>
+                          {JSON.stringify(spAudioAnalysis.rawAzureSegments, null, 2)}
+                        </pre>
+                      </details>
+                    )}
+                  </div>
+                )}
+              </div>
             </section>
           )}
         </div>
@@ -1361,6 +1447,37 @@ export function ExaminerLab2027Page() {
               )}
 
               <DualLayerMistakePanel mistakes={wtGradeResult.mistakes} prefs={prefs} />
+
+              <div style={{ borderTop: '1px solid var(--divider)', paddingTop: 12 }}>
+                <button
+                  type="button"
+                  className="ghost"
+                  style={{ fontSize: 12.5, fontWeight: 600 }}
+                  onClick={() => setShowWtInspector((v) => !v)}
+                >
+                  {showWtInspector ? 'Hide' : 'Show'} Full Raw Audit Inspector (Gemini `{wtGradeResult.modelUsed}` + AWE Telemetry JSON)
+                </button>
+                {showWtInspector && (
+                  <div className="stack-sm" style={{ marginTop: 10 }}>
+                    <details open>
+                      <summary style={{ cursor: 'pointer', fontSize: 12.5, fontWeight: 600 }}>
+                        Raw Gemini JSON Output (Before Band Gates)
+                      </summary>
+                      <pre style={{ fontSize: 11.5, overflow: 'auto', maxHeight: 280, background: '#FAF8F5', padding: 10, borderRadius: 10, marginTop: 6 }}>
+                        {JSON.stringify(wtGradeResult.rawGeminiOutput, null, 2)}
+                      </pre>
+                    </details>
+                    <details>
+                      <summary style={{ cursor: 'pointer', fontSize: 12.5, fontWeight: 600 }}>
+                        Exact AWE Telemetry JSON Sent to Gemini
+                      </summary>
+                      <pre style={{ fontSize: 11.5, overflow: 'auto', maxHeight: 280, background: '#FAF8F5', padding: 10, borderRadius: 10, marginTop: 6 }}>
+                        {JSON.stringify(wtGradeResult.telemetrySentToGemini, null, 2)}
+                      </pre>
+                    </details>
+                  </div>
+                )}
+              </div>
             </section>
           )}
         </div>
