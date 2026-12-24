@@ -49,6 +49,18 @@ import {
   type AudioAnalysisResult,
 } from '../utils/azureSpeechAdapter';
 import {
+  analyzeWithCustomGpu,
+  getAccentTarget,
+  getCustomGpuUrl,
+  getPreferredSpeechEngine,
+  pingCustomGpuEndpoint,
+  setAccentTarget,
+  setCustomGpuUrl,
+  setPreferredSpeechEngine,
+  type AccentTargetMode,
+  type SpeechEngineProvider,
+} from '../utils/customGpuSpeechAdapter';
+import {
   appendPastMistakes,
   appendPerformanceSession,
   loadFeedbackPreferences,
@@ -175,6 +187,11 @@ export function ExaminerLab2027Page() {
 
   const [tab, setTab] = useState<'family_a' | 'speaking_b' | 'writing_b' | 'bank'>('speaking_b');
   const [prefs, setPrefs] = useState<FeedbackPreferences2027>(loadFeedbackPreferences);
+  const [speechEngine, setSpeechEngineState] = useState<SpeechEngineProvider>(getPreferredSpeechEngine);
+  const [accentTarget, setAccentTargetState] = useState<AccentTargetMode>(getAccentTarget);
+  const [customGpuUrl, setCustomGpuUrlState] = useState<string>(getCustomGpuUrl);
+  const [gpuPingStatus, setGpuPingStatus] = useState<{ ok: boolean; message: string } | null>(null);
+  const [pingingGpu, setPingingGpu] = useState(false);
   const [azureRegion, setAzureRegionState] = useState<string>(getAzureSpeechRegion);
   const [usedAzureSec, setUsedAzureSec] = useState<number>(() => azureQuotaController.getUsedSeconds());
   const azureKeyPresent = Boolean(getAzureApiKey());
@@ -372,13 +389,32 @@ export function ExaminerLab2027Page() {
         let telemetry: SpeakingTelemetry = { part: spPart };
 
         if (spAudioBlob) {
-          analysis = await analyzeRecordedAudio({
-            audioBlob: spAudioBlob,
-            part: spPart,
-          });
+          if (speechEngine === 'custom_gpu' && customGpuUrl.trim()) {
+            try {
+              analysis = await analyzeWithCustomGpu({
+                audioBlob: spAudioBlob,
+                part: spPart,
+                accent: accentTarget,
+                baseUrl: customGpuUrl.trim(),
+              });
+            } catch (gpuErr) {
+              // Graceful fallback to Azure / local YIN if Modal endpoint is unreachable
+              const msg = String(gpuErr instanceof Error ? gpuErr.message : gpuErr);
+              analysis = await analyzeRecordedAudio({
+                audioBlob: spAudioBlob,
+                part: spPart,
+              });
+              analysis.notice = `Custom GPU error (${msg}) — fell back to ${analysis.provider}.`;
+            }
+          } else {
+            analysis = await analyzeRecordedAudio({
+              audioBlob: spAudioBlob,
+              part: spPart,
+            });
+            setUsedAzureSec(azureQuotaController.getUsedSeconds());
+          }
           telemetry = analysis.speakingTelemetry;
           setSpAudioAnalysis(analysis);
-          setUsedAzureSec(azureQuotaController.getUsedSeconds());
         }
 
         // Prefer Azure's cleaner neural transcript when Azure ran; fall back to Web Speech / typed
@@ -764,60 +800,144 @@ export function ExaminerLab2027Page() {
         </div>
       </div>
 
-      {/* Azure Speech F0 Quota Meter Bar */}
-      <div className="lab-dnd-card row-between" style={{ gap: 14, flexWrap: 'wrap', padding: '14px 18px' }}>
-        <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}>
-          <Activity size={16} style={{ color: 'var(--lab-accent)' }} />
-          <div>
-            <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-              <strong style={{ fontSize: 13.5 }}>Azure Speech F0 Meter</strong>
-              <span
-                className={`pill ${azureKeyPresent ? 'pill-green' : 'pill-gold'}`}
-                style={{ fontSize: 11 }}
+      {/* Speech Engine Control Bar: Custom GPU (Modal) vs. Azure Speech F0 + US/UK Accent */}
+      <div className="lab-dnd-card stack-sm" style={{ padding: '14px 18px' }}>
+        <div className="row-between" style={{ gap: 12, flexWrap: 'wrap' }}>
+          <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}>
+            <Activity size={16} style={{ color: 'var(--lab-accent)' }} />
+            <div className="segmented" aria-label="Speech audio engine">
+              <button
+                type="button"
+                className={speechEngine === 'custom_gpu' ? 'active' : ''}
+                onClick={() => {
+                  setSpeechEngineState('custom_gpu');
+                  setPreferredSpeechEngine('custom_gpu');
+                }}
               >
-                {azureKeyPresent ? 'VITE_AZURE_API_KEY Active' : 'Web Speech + YIN Pitch Fallback'}
-              </span>
+                Custom GPU (Modal)
+              </button>
+              <button
+                type="button"
+                className={speechEngine === 'azure' ? 'active' : ''}
+                onClick={() => {
+                  setSpeechEngineState('azure');
+                  setPreferredSpeechEngine('azure');
+                }}
+              >
+                Azure Speech F0
+              </button>
             </div>
-            <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>
-              {usedMin} / 300.0 free min used this month ({quotaPct}%) — 1-at-a-time concurrency lock enabled
+
+            <div className="segmented" aria-label="Student accent target">
+              {(
+                [
+                  ['auto', 'Auto (US + UK)'],
+                  ['en-US', 'American'],
+                  ['en-GB', 'British'],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={accentTarget === id ? 'active' : ''}
+                  onClick={() => {
+                    setAccentTargetState(id);
+                    setAccentTarget(id);
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
-        </div>
 
-        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           <button
             type="button"
             className="ghost"
             style={{ fontSize: 12, padding: '5px 10px' }}
             onClick={() => setShowSampleAzurePreview((v) => !v)}
           >
-            {showSampleAzurePreview ? 'Hide Sample Azure Report' : 'Preview Azure Report'}
+            {showSampleAzurePreview ? 'Hide Sample Report' : 'Preview Acoustic Report'}
           </button>
-          <span className="muted" style={{ fontSize: 12 }}>
-            Region:
-          </span>
-          <select
-            value={azureRegion}
-            onChange={(e) => {
-              setAzureRegionState(e.target.value);
-              setAzureSpeechRegion(e.target.value);
-              showToast(`Azure region set to ${e.target.value}`);
-            }}
-            style={{
-              padding: '5px 10px',
-              borderRadius: 10,
-              border: '1px solid rgba(62,39,35,0.14)',
-              background: '#FFFFFF',
-              fontSize: 12.5,
-            }}
-          >
-            {AZURE_REGIONS.map((r) => (
-              <option key={r} value={r}>
-                {r}
-              </option>
-            ))}
-          </select>
         </div>
+
+        {speechEngine === 'custom_gpu' ? (
+          <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+            <input
+              type="text"
+              value={customGpuUrl}
+              onChange={(e) => {
+                setCustomGpuUrlState(e.target.value);
+                setCustomGpuUrl(e.target.value);
+                setGpuPingStatus(null);
+              }}
+              placeholder="Paste your Modal URL (https://...--mandy-ielts-2027-speech-web-api.modal.run)"
+              style={{ flex: 1, minWidth: 260, fontSize: 13 }}
+            />
+            <button
+              type="button"
+              disabled={!customGpuUrl.trim() || pingingGpu}
+              onClick={async () => {
+                setPingingGpu(true);
+                const res = await pingCustomGpuEndpoint(customGpuUrl);
+                setGpuPingStatus(res);
+                setPingingGpu(false);
+                if (res.ok) playCorrect();
+              }}
+            >
+              {pingingGpu ? 'Testing...' : 'Test Connection'}
+            </button>
+            {gpuPingStatus && (
+              <span
+                className={`pill ${gpuPingStatus.ok ? 'pill-green' : 'pill-rose'}`}
+                style={{ fontSize: 11.5 }}
+              >
+                {gpuPingStatus.ok ? 'Online: ' : 'Error: '}
+                {gpuPingStatus.message}
+              </span>
+            )}
+          </div>
+        ) : (
+          <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+            <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+              <span
+                className={`pill ${azureKeyPresent ? 'pill-green' : 'pill-gold'}`}
+                style={{ fontSize: 11 }}
+              >
+                {azureKeyPresent ? 'VITE_AZURE_API_KEY Active' : 'Web Speech + YIN Pitch Fallback'}
+              </span>
+              <span className="muted" style={{ fontSize: 12 }}>
+                {usedMin} / 300.0 free min used this month ({quotaPct}%)
+              </span>
+            </div>
+            <div className="row" style={{ gap: 6 }}>
+              <span className="muted" style={{ fontSize: 12 }}>
+                Region:
+              </span>
+              <select
+                value={azureRegion}
+                onChange={(e) => {
+                  setAzureRegionState(e.target.value);
+                  setAzureSpeechRegion(e.target.value);
+                  showToast(`Azure region set to ${e.target.value}`);
+                }}
+                style={{
+                  padding: '4px 9px',
+                  borderRadius: 10,
+                  border: '1px solid rgba(62,39,35,0.14)',
+                  background: '#FFFFFF',
+                  fontSize: 12.5,
+                }}
+              >
+                {AZURE_REGIONS.map((r) => (
+                  <option key={r} value={r}>
+                    {r}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        )}
       </div>
 
       {showSampleAzurePreview && (

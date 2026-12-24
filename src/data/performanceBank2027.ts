@@ -22,7 +22,7 @@ export interface PerformanceSession2027 {
   question: string;
   transcript_or_essay: string;
   audio_duration_sec?: number;
-  provider?: 'azure_speech' | 'web_speech_local' | 'writing';
+  provider?: 'azure_speech' | 'custom_gpu' | 'web_speech_local' | 'writing';
   overall_band?: number;
   criteria?: Record<string, number>;
   gates_applied?: string[];

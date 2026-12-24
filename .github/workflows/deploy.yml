@@ -44,6 +44,7 @@ jobs:
           VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
           VITE_AZURE_API_KEY: ${{ secrets.VITE_AZURE_API_KEY }}
           VITE_AZURE_SPEECH_REGION: ${{ secrets.VITE_AZURE_SPEECH_REGION }}
+          VITE_CUSTOM_GPU_URL: ${{ secrets.VITE_CUSTOM_GPU_URL }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

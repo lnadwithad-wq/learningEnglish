@@ -57,9 +57,11 @@ export function setAzureSpeechRegion(region: string): void {
 }
 
 export interface AudioAnalysisResult {
-  provider: 'azure_speech' | 'web_speech_local';
+  provider: 'azure_speech' | 'custom_gpu' | 'web_speech_local';
   regionUsed?: string;
   durationSec: number;
+  stressTimingRatio?: number;
+  snrDb?: number;
   pitchTelemetry: PitchTelemetry;
   speakingTelemetry: SpeakingTelemetry;
   azureTranscript?: string;

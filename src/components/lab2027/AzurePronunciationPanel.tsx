@@ -151,6 +151,8 @@ export function AzurePronunciationPanel({
   }
 
   const isAzure = analysis.provider === 'azure_speech';
+  const isCustomGpu = analysis.provider === 'custom_gpu';
+  const hasFullAcoustic = isAzure || isCustomGpu;
   const tel = analysis.speakingTelemetry;
   const az = tel.azure_raw_averages;
   const fl = tel.fluency_metrics;
@@ -165,8 +167,8 @@ export function AzurePronunciationPanel({
       <div
         className="lab-dnd-row row-between"
         style={{
-          background: isAzure ? '#F2FBF4' : '#FFFBF2',
-          borderColor: isAzure ? 'rgba(77, 143, 90, 0.38)' : 'rgba(200, 138, 46, 0.38)',
+          background: hasFullAcoustic ? '#F2FBF4' : '#FFFBF2',
+          borderColor: hasFullAcoustic ? 'rgba(77, 143, 90, 0.38)' : 'rgba(200, 138, 46, 0.38)',
           gap: 10,
           flexWrap: 'wrap',
           padding: '11px 15px',
@@ -174,13 +176,22 @@ export function AzurePronunciationPanel({
         }}
       >
         <div className="row" style={{ gap: 9 }}>
-          {isAzure ? (
+          {hasFullAcoustic ? (
             <CheckCircle2 size={17} style={{ color: '#2F7A42', flexShrink: 0 }} />
           ) : (
             <AlertTriangle size={17} style={{ color: '#B07419', flexShrink: 0 }} />
           )}
           <div style={{ fontSize: 13 }}>
-            {isAzure ? (
+            {isCustomGpu ? (
+              <>
+                <strong style={{ color: '#245B30' }}>
+                  Graded by Custom GPU (Faster-Whisper + Praat + Dual US/UK GOP)
+                </strong>
+                <span className="muted" style={{ marginLeft: 8 }}>
+                  {analysis.regionUsed} · {analysis.durationSec}s audio analyzed
+                </span>
+              </>
+            ) : isAzure ? (
               <>
                 <strong style={{ color: '#245B30' }}>
                   {isSamplePreview
@@ -194,7 +205,7 @@ export function AzurePronunciationPanel({
             ) : (
               <>
                 <strong style={{ color: '#8A560F' }}>
-                  Not graded by Azure Speech (Web Speech + Pure-JS YIN Pitch used)
+                  Not graded by Azure or Custom GPU (Web Speech + Pure-JS YIN Pitch used)
                 </strong>
                 <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>
                   {analysis.notice || 'VITE_AZURE_API_KEY was not detected in this environment.'}
@@ -219,12 +230,14 @@ export function AzurePronunciationPanel({
         )}
       </div>
 
-      {/* 2. 4 AZURE SCORE GAUGES (0-100) */}
-      {isAzure && az && (
+      {/* 2. 4 PRONUNCIATION & PROSODY SCORE GAUGES (0-100) */}
+      {hasFullAcoustic && az && (
         <div className="stack-xs">
           <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
             <span className="eyebrow" style={{ fontSize: 10, color: 'var(--lab-accent-ink)' }}>
-              Azure Pronunciation Assessment Sub-Scores
+              {isCustomGpu
+                ? 'Custom GPU (Praat + Dual US/UK GOP) Sub-Scores'
+                : 'Azure Pronunciation Assessment Sub-Scores'}
             </span>
             {accuracyBand && (
               <span className="muted" style={{ fontSize: 12 }}>
@@ -300,13 +313,23 @@ export function AzurePronunciationPanel({
               <span className="pill">
                 Endings: {pitch.tone_unit_endings.falling} falling · {pitch.tone_unit_endings.rising} rising · {pitch.tone_unit_endings.level} level ({pitch.tone_unit_endings.level_share_pct}%)
               </span>
+              {typeof analysis.stressTimingRatio === 'number' && (
+                <span className="pill pill-green">
+                  Praat Stress-Timing Ratio: {analysis.stressTimingRatio}x
+                </span>
+              )}
+              {typeof analysis.snrDb === 'number' && (
+                <span className={`pill ${analysis.snrDb < 10 ? 'pill-gold' : ''}`}>
+                  Audio SNR: {analysis.snrDb} dB
+                </span>
+              )}
             </div>
           </div>
         )}
       </div>
 
       {/* 4. PRIORITY PHONEME FIXES (HFL vs. LFL ACCENT NEUTRALITY) */}
-      {isAzure && ph && (
+      {hasFullAcoustic && ph && (
         <div className="stack-xs">
           <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
             <span className="eyebrow" style={{ fontSize: 10, color: 'var(--lab-accent-ink)' }}>
@@ -363,7 +386,7 @@ export function AzurePronunciationPanel({
       )}
 
       {/* 5. INTERACTIVE WORD-BY-WORD HEATMAP & PHONEME IPA INSPECTOR */}
-      {isAzure && words.length > 0 && (
+      {hasFullAcoustic && words.length > 0 && (
         <div className="stack-xs">
           <button
             type="button"
