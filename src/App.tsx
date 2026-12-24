@@ -19,6 +19,7 @@ import { NotebookPage } from './pages/NotebookPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { ErrorLogPage } from './pages/ErrorLogPage';
 import { ProgressPage } from './pages/ProgressPage';
+import { Lab2027Page } from './pages/Lab2027Page';
 import { getDailyReviewSummary } from './data/learnerDb';
 import { playPop } from './utils/soundEngine';
 import { stopAllDictation } from './components/DictateButton';
@@ -262,6 +263,9 @@ function AppInner() {
           {activeTab === 'notebook' && <NotebookPage />}
           {activeTab === 'portfolio' && <PortfolioPage />}
           {activeTab === 'error_log' && <ErrorLogPage />}
+
+          {/* 2027 LAB (SIDE-BY-SIDE SANDBOX) */}
+          {activeTab === 'lab_2027' && <Lab2027Page />}
         </div>
       </div>
       {toastMessage && <div className="toast">{toastMessage}</div>}

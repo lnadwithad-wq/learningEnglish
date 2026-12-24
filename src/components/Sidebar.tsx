@@ -4,6 +4,7 @@ import {
   BarChart3,
   BookMarked,
   Compass,
+  FlaskConical,
   FolderOpen,
   Home,
   Layers,
@@ -30,7 +31,8 @@ export type NavTab =
   | 'collection'
   | 'notebook'
   | 'portfolio'
-  | 'error_log';
+  | 'error_log'
+  | 'lab_2027';
 
 interface SidebarProps {
   active: NavTab;
@@ -79,6 +81,9 @@ export function Sidebar({ active, onNavigate, reviewDueCount }: SidebarProps) {
         {renderBtn('notebook', 'Notebook', NotebookPen)}
         {renderBtn('portfolio', 'Portfolio', FolderOpen)}
         {renderBtn('error_log', 'Error Log', AlertCircle)}
+
+        <div className="nav-section-label">2027 Lab</div>
+        {renderBtn('lab_2027', 'Card Studio', FlaskConical)}
       </div>
 
       <SidebarFooter />
