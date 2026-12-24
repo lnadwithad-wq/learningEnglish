@@ -188,7 +188,26 @@ export async function analyzeRecordedAudio(params: {
             const errTxt = await res.text().catch(() => '');
             throw new Error(`Azure Speech (${region}) returned ${res.status}: ${errTxt.slice(0, 180)}`);
           }
-          const json = (await res.json()) as { DisplayText?: string; NBest?: Array<{ Display?: string }> };
+          const json = (await res.json()) as {
+            DisplayText?: string;
+            NBest?: Array<{
+              Display?: string;
+              Words?: Array<{ Offset?: number; [k: string]: unknown }>;
+            }>;
+          };
+          // Stitch multi-chunk offsets into one continuous global timeline (100-ns ticks)
+          const chunkOffsetTicks = Math.round((offset / 16000) * 10_000_000);
+          if (chunkOffsetTicks > 0 && Array.isArray(json.NBest)) {
+            for (const nb of json.NBest) {
+              if (Array.isArray(nb.Words)) {
+                for (const w of nb.Words) {
+                  if (typeof w.Offset === 'number') {
+                    w.Offset += chunkOffsetTicks;
+                  }
+                }
+              }
+            }
+          }
           rawSegments.push(json);
           const segText = json.DisplayText || json.NBest?.[0]?.Display || '';
           if (segText) transcripts.push(segText);

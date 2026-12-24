@@ -400,24 +400,55 @@ export function parseAndCompressAzurePA(
   let prosodySum = 0;
   let prosodyCount = 0;
   let accuracySum = 0;
+  let accuracyCount = 0;
   let fluencySum = 0;
+  let fluencyCount = 0;
   let completenessSum = 0;
   let completenessCount = 0;
-  let segCount = 0;
 
   for (const seg of segments) {
     const nbest = seg?.NBest?.[0];
     if (!nbest) continue;
-    segCount++;
     const pa = nbest.PronunciationAssessment || {};
-    if (typeof pa.AccuracyScore === 'number') accuracySum += pa.AccuracyScore;
-    if (typeof pa.FluencyScore === 'number') fluencySum += pa.FluencyScore;
-    if (typeof pa.CompletenessScore === 'number') {
-      completenessSum += pa.CompletenessScore;
+    const accVal =
+      typeof pa.AccuracyScore === 'number'
+        ? pa.AccuracyScore
+        : typeof nbest.AccuracyScore === 'number'
+        ? nbest.AccuracyScore
+        : null;
+    const fluVal =
+      typeof pa.FluencyScore === 'number'
+        ? pa.FluencyScore
+        : typeof nbest.FluencyScore === 'number'
+        ? nbest.FluencyScore
+        : null;
+    const compVal =
+      typeof pa.CompletenessScore === 'number'
+        ? pa.CompletenessScore
+        : typeof nbest.CompletenessScore === 'number'
+        ? nbest.CompletenessScore
+        : null;
+    const prosVal =
+      typeof pa.ProsodyScore === 'number'
+        ? pa.ProsodyScore
+        : typeof nbest.ProsodyScore === 'number'
+        ? nbest.ProsodyScore
+        : null;
+
+    if (accVal !== null) {
+      accuracySum += accVal;
+      accuracyCount++;
+    }
+    if (fluVal !== null) {
+      fluencySum += fluVal;
+      fluencyCount++;
+    }
+    if (compVal !== null) {
+      completenessSum += compVal;
       completenessCount++;
     }
-    if (typeof pa.ProsodyScore === 'number') {
-      prosodySum += pa.ProsodyScore;
+    if (prosVal !== null) {
+      prosodySum += prosVal;
       prosodyCount++;
     }
 
@@ -460,7 +491,7 @@ export function parseAndCompressAzurePA(
     const w = allWords[i];
     const wpa = w.PronunciationAssessment || {};
 
-    const breakFeedback = wpa.Feedback?.Prosody?.Break;
+    const breakFeedback = wpa.Feedback?.Prosody?.Break || w.Feedback?.Prosody?.Break;
     let hasUnexpectedBreak = false;
     let hasMissingBreak = false;
     if (breakFeedback) {
@@ -496,12 +527,20 @@ export function parseAndCompressAzurePA(
     const wordPhonemes: WordHeatmapItem['phonemes'] = [];
     for (const ph of phonemes) {
       totalPhonemesEvaluated++;
-      const score = ph.PronunciationAssessment?.AccuracyScore ?? 100;
-      const realized = ph.PronunciationAssessment?.NBestPhonemes?.[0]?.Phoneme || '';
+      const score =
+        typeof ph.PronunciationAssessment?.AccuracyScore === 'number'
+          ? ph.PronunciationAssessment.AccuracyScore
+          : typeof ph.AccuracyScore === 'number'
+          ? ph.AccuracyScore
+          : 100;
+      const realized =
+        ph.PronunciationAssessment?.NBestPhonemes?.[0]?.Phoneme ||
+        ph.NBestPhonemes?.[0]?.Phoneme ||
+        '';
       const classification = classifyPhonemeError(ph.Phoneme, realized);
       wordPhonemes.push({
         phoneme: ph.Phoneme || '',
-        accuracy_score: score,
+        accuracy_score: Math.round(score),
         heard: realized && realized !== ph.Phoneme ? realized : null,
         load: classification.load,
       });
@@ -510,7 +549,7 @@ export function parseAndCompressAzurePA(
           word: w.Word,
           target: ph.Phoneme,
           realized: realized || null,
-          score,
+          score: Math.round(score),
           load: classification.load,
         };
         if (classification.load === 'LFL_ACCENT') {
@@ -521,10 +560,17 @@ export function parseAndCompressAzurePA(
       }
     }
 
+    const wordAcc =
+      typeof wpa.AccuracyScore === 'number'
+        ? Math.round(wpa.AccuracyScore)
+        : typeof w.AccuracyScore === 'number'
+        ? Math.round(w.AccuracyScore)
+        : null;
+
     wordHeatmap.push({
       word: w.Word || '',
-      accuracy_score: typeof wpa.AccuracyScore === 'number' ? Math.round(wpa.AccuracyScore) : null,
-      error_type: wpa.ErrorType || 'None',
+      accuracy_score: wordAcc,
+      error_type: wpa.ErrorType || w.ErrorType || 'None',
       unexpected_break: hasUnexpectedBreak,
       missing_break: hasMissingBreak,
       phonemes: wordPhonemes,
@@ -558,8 +604,8 @@ export function parseAndCompressAzurePA(
       mid_clause_pause_ratio: silentPauseCount > 0 ? Number((midClausePauses / silentPauseCount).toFixed(2)) : 0,
     },
     azure_raw_averages: {
-      accuracy: segCount ? Number((accuracySum / segCount).toFixed(1)) : null,
-      fluency: segCount ? Number((fluencySum / segCount).toFixed(1)) : null,
+      accuracy: accuracyCount ? Number((accuracySum / accuracyCount).toFixed(1)) : null,
+      fluency: fluencyCount ? Number((fluencySum / fluencyCount).toFixed(1)) : null,
       completeness: completenessCount ? Number((completenessSum / completenessCount).toFixed(1)) : null,
       prosody: prosodyCount ? Number((prosodySum / prosodyCount).toFixed(1)) : null,
       unexpected_breaks_gt_075: unexpectedBreakCount,
