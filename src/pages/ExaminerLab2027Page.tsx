@@ -62,6 +62,7 @@ import {
   type StoredPastMistake2027,
 } from '../data/performanceBank2027';
 import { BearProgressBar } from '../components/BearProgressBar';
+import { AzurePronunciationPanel } from '../components/lab2027/AzurePronunciationPanel';
 import {
   VoiceRecordTranscribeButton,
   stopAllVoiceRecorders,
@@ -211,6 +212,7 @@ export function ExaminerLab2027Page() {
   const [spPhase, setSpPhase] = useState<Sp2Phase>('idle');
   const [spTimerSec, setSpTimerSec] = useState<number>(0);
   const [spAudioAnalysis, setSpAudioAnalysis] = useState<AudioAnalysisResult | null>(null);
+  const [showSampleAzurePreview, setShowSampleAzurePreview] = useState(false);
   const [spGradeResult, setSpGradeResult] = useState<{
     audited: ReturnType<typeof applySpeakingBandGates>;
     rationale: Record<string, string>;
@@ -532,6 +534,162 @@ export function ExaminerLab2027Page() {
     }
   };
 
+  const sampleAzureAnalysis: AudioAnalysisResult = useMemo(
+    () => ({
+      provider: 'azure_speech',
+      regionUsed: azureRegion,
+      durationSec: 18.4,
+      pitchTelemetry: {
+        voiced_ratio: 0.78,
+        median_f0_hz: 196.4,
+        semitone_span_p05_p95: 8.6,
+        monotone_flag: false,
+        tone_unit_endings: { falling: 5, rising: 2, level: 1, level_share_pct: 13 },
+      },
+      speakingTelemetry: {
+        part: 'part2',
+        duration_sec: 18.4,
+        phonation_sec: 15.1,
+        total_words: 42,
+        total_syllables: 61,
+        fluency_metrics: {
+          pause_cutoff_ms: 250,
+          AR_syll_per_min: 242.4,
+          SR_syll_per_min: 198.9,
+          MLR_syll_per_run: 12.2,
+          PTR_pct: 82.1,
+          silent_pauses: 4,
+          mid_clause_pauses: 1,
+          end_clause_pauses: 3,
+          mid_clause_pause_ratio: 0.25,
+        },
+        azure_raw_averages: {
+          accuracy: 86.4,
+          fluency: 83.0,
+          completeness: 98.0,
+          prosody: 79.5,
+          unexpected_breaks_gt_075: 1,
+          missing_breaks_gt_075: 0,
+        },
+        phonetic_load_analysis: {
+          total_phonemes: 148,
+          hfl_error_count: 2,
+          hfl_error_rate: 0.0135,
+          lfl_accent_only_count: 1,
+          top_hfl_errors: [
+            { word: 'prohibitively', target: 'ɪ', realized: 'iː', score: 54, load: 'HFL_VOWEL' },
+            { word: 'aesthetic', target: 't', realized: 'd', score: 62, load: 'HFL_CONSONANT' },
+          ],
+          lfl_accent_examples: [
+            { word: 'thought', target: 'θ', realized: 's', score: 60, load: 'LFL_ACCENT' },
+          ],
+        },
+        word_heatmap: [
+          {
+            word: 'Good',
+            accuracy_score: 96,
+            error_type: 'None',
+            unexpected_break: false,
+            missing_break: false,
+            phonemes: [
+              { phoneme: 'ɡ', accuracy_score: 97, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'ʊ', accuracy_score: 94, heard: null, load: 'LFL_ACCENT' },
+              { phoneme: 'd', accuracy_score: 96, heard: null, load: 'HFL_CONSONANT' },
+            ],
+          },
+          {
+            word: 'art',
+            accuracy_score: 94,
+            error_type: 'None',
+            unexpected_break: false,
+            missing_break: false,
+            phonemes: [
+              { phoneme: 'ɑːr', accuracy_score: 95, heard: null, load: 'NEUTRAL' },
+              { phoneme: 't', accuracy_score: 93, heard: null, load: 'HFL_CONSONANT' },
+            ],
+          },
+          {
+            word: 'can',
+            accuracy_score: 92,
+            error_type: 'None',
+            unexpected_break: false,
+            missing_break: false,
+            phonemes: [
+              { phoneme: 'k', accuracy_score: 94, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'æ', accuracy_score: 90, heard: null, load: 'HFL_VOWEL' },
+              { phoneme: 'n', accuracy_score: 92, heard: null, load: 'HFL_CONSONANT' },
+            ],
+          },
+          {
+            word: 'be',
+            accuracy_score: 97,
+            error_type: 'None',
+            unexpected_break: false,
+            missing_break: false,
+            phonemes: [
+              { phoneme: 'b', accuracy_score: 98, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'iː', accuracy_score: 96, heard: null, load: 'NEUTRAL' },
+            ],
+          },
+          {
+            word: 'prohibitively',
+            accuracy_score: 64,
+            error_type: 'Mispronunciation',
+            unexpected_break: true,
+            missing_break: false,
+            phonemes: [
+              { phoneme: 'p', accuracy_score: 88, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'r', accuracy_score: 82, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'ə', accuracy_score: 80, heard: null, load: 'NEUTRAL' },
+              { phoneme: 'h', accuracy_score: 85, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'ɪ', accuracy_score: 54, heard: 'iː', load: 'HFL_VOWEL' },
+              { phoneme: 'b', accuracy_score: 86, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 't', accuracy_score: 68, heard: 'd', load: 'HFL_CONSONANT' },
+              { phoneme: 'v', accuracy_score: 79, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'l', accuracy_score: 84, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'i', accuracy_score: 90, heard: null, load: 'NEUTRAL' },
+            ],
+          },
+          {
+            word: 'expensive,',
+            accuracy_score: 89,
+            error_type: 'None',
+            unexpected_break: false,
+            missing_break: false,
+            phonemes: [
+              { phoneme: 'ɪ', accuracy_score: 88, heard: null, load: 'NEUTRAL' },
+              { phoneme: 'k', accuracy_score: 90, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 's', accuracy_score: 91, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'p', accuracy_score: 92, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'ɛ', accuracy_score: 87, heard: null, load: 'NEUTRAL' },
+              { phoneme: 'n', accuracy_score: 90, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 's', accuracy_score: 89, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'ɪ', accuracy_score: 85, heard: null, load: 'NEUTRAL' },
+              { phoneme: 'v', accuracy_score: 88, heard: null, load: 'HFL_CONSONANT' },
+            ],
+          },
+          {
+            word: 'aesthetic',
+            accuracy_score: 74,
+            error_type: 'None',
+            unexpected_break: false,
+            missing_break: false,
+            phonemes: [
+              { phoneme: 'ɛ', accuracy_score: 82, heard: null, load: 'NEUTRAL' },
+              { phoneme: 's', accuracy_score: 86, heard: null, load: 'HFL_CONSONANT' },
+              { phoneme: 'θ', accuracy_score: 72, heard: 's', load: 'LFL_ACCENT' },
+              { phoneme: 'ɛ', accuracy_score: 80, heard: null, load: 'NEUTRAL' },
+              { phoneme: 't', accuracy_score: 62, heard: 'd', load: 'HFL_CONSONANT' },
+              { phoneme: 'ɪ', accuracy_score: 76, heard: null, load: 'NEUTRAL' },
+              { phoneme: 'k', accuracy_score: 85, heard: null, load: 'HFL_CONSONANT' },
+            ],
+          },
+        ],
+      },
+    }),
+    [azureRegion]
+  );
+
   const usedMin = (usedAzureSec / 60).toFixed(1);
   const quotaPct = Math.min(100, Math.round((usedAzureSec / 18000) * 100));
   const surfaceModeClass = tab === 'writing_b' ? 'lab-mode-writing' : 'lab-mode-speaking';
@@ -602,7 +760,15 @@ export function ExaminerLab2027Page() {
           </div>
         </div>
 
-        <div className="row" style={{ gap: 8 }}>
+        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="ghost"
+            style={{ fontSize: 12, padding: '5px 10px' }}
+            onClick={() => setShowSampleAzurePreview((v) => !v)}
+          >
+            {showSampleAzurePreview ? 'Hide Sample Azure Report' : 'Preview Azure Report'}
+          </button>
           <span className="muted" style={{ fontSize: 12 }}>
             Region:
           </span>
@@ -629,6 +795,12 @@ export function ExaminerLab2027Page() {
           </select>
         </div>
       </div>
+
+      {showSampleAzurePreview && (
+        <div className="lab-dnd-card">
+          <AzurePronunciationPanel analysis={sampleAzureAnalysis} isSamplePreview />
+        </div>
+      )}
 
       {/* Navigation Tabs */}
       <div className="segmented" style={{ width: 'fit-content' }}>
@@ -994,12 +1166,6 @@ export function ExaminerLab2027Page() {
                 )}
               </div>
 
-              {spAudioAnalysis?.notice && (
-                <div className="muted" style={{ fontSize: 12 }}>
-                  {spAudioAnalysis.notice}
-                </div>
-              )}
-
               {/* 4 Criterion Grid */}
               <div className="grid-2" style={{ gap: 10 }}>
                 {(['FC', 'LR', 'GRA', 'P'] as const).map((k) => (
@@ -1015,37 +1181,8 @@ export function ExaminerLab2027Page() {
                 ))}
               </div>
 
-              {/* Acoustic & Pitch Telemetry Summary */}
-              {spAudioAnalysis?.pitchTelemetry && (
-                <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-                  <span className="pill">
-                    Pitch Span: {spAudioAnalysis.pitchTelemetry.semitone_span_p05_p95} semitones
-                  </span>
-                  <span className={`pill ${spAudioAnalysis.pitchTelemetry.monotone_flag ? 'pill-rose' : 'pill-green'}`}>
-                    {spAudioAnalysis.pitchTelemetry.monotone_flag ? 'Monotone Risk (<4 st)' : 'Healthy Intonation'}
-                  </span>
-                  {spAudioAnalysis.speakingTelemetry.fluency_metrics && (
-                    <>
-                      <span className="pill">
-                        MLR: {spAudioAnalysis.speakingTelemetry.fluency_metrics.MLR_syll_per_run} syll/run
-                      </span>
-                      <span className="pill">
-                        Mid-clause pauses: {spAudioAnalysis.speakingTelemetry.fluency_metrics.mid_clause_pauses}
-                      </span>
-                    </>
-                  )}
-                  {spAudioAnalysis.speakingTelemetry.phonetic_load_analysis && (
-                    <>
-                      <span className="pill pill-rose">
-                        HFL errors: {spAudioAnalysis.speakingTelemetry.phonetic_load_analysis.hfl_error_count}
-                      </span>
-                      <span className="pill">
-                        LFL accent-only (neutral): {spAudioAnalysis.speakingTelemetry.phonetic_load_analysis.lfl_accent_only_count}
-                      </span>
-                    </>
-                  )}
-                </div>
-              )}
+              {/* Full Azure Pronunciation & Prosody + Pure-JS YIN Pitch Breakdown */}
+              <AzurePronunciationPanel analysis={spAudioAnalysis} />
 
               {spGradeResult.audited.gates_applied.length > 0 && (
                 <div className="stack-xs">

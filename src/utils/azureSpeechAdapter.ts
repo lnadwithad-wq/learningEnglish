@@ -58,11 +58,13 @@ export function setAzureSpeechRegion(region: string): void {
 
 export interface AudioAnalysisResult {
   provider: 'azure_speech' | 'web_speech_local';
+  regionUsed?: string;
   durationSec: number;
   pitchTelemetry: PitchTelemetry;
   speakingTelemetry: SpeakingTelemetry;
   azureTranscript?: string;
   notice?: string;
+  azureError?: string;
 }
 
 /**
@@ -143,68 +145,99 @@ export async function analyzeRecordedAudio(params: {
     };
   }
 
-  const runOutcome = await azureQuotaController.runSerialized(estSec, async () => {
-    // Chunk into sequential <=26s segments so 2-minute Part 2 speeches never truncate on REST
-    const CHUNK_SAMPLES = 26 * 16000;
-    const rawSegments: unknown[] = [];
-    const transcripts: string[] = [];
+  try {
+    const runOutcome = await azureQuotaController.runSerialized(estSec, async () => {
+      // Chunk into sequential <=26s segments so 2-minute Part 2 speeches never truncate on REST
+      const CHUNK_SAMPLES = 26 * 16000;
+      const rawSegments: unknown[] = [];
+      const transcripts: string[] = [];
 
-    const paHeader = toBase64Utf8({
-      ReferenceText: params.referenceText || '',
-      GradingSystem: 'HundredMark',
-      Granularity: 'Phoneme',
-      Dimension: 'Comprehensive',
-      PhonemeAlphabet: 'IPA',
-      EnableProsodyAssessment: true,
+      const paHeader = toBase64Utf8({
+        ReferenceText: params.referenceText || '',
+        GradingSystem: 'HundredMark',
+        Granularity: 'Phoneme',
+        Dimension: 'Comprehensive',
+        PhonemeAlphabet: 'IPA',
+        EnableProsodyAssessment: true,
+      });
+
+      const endpoint = `https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed`;
+
+      for (let offset = 0; offset < samples16k.length; offset += CHUNK_SAMPLES) {
+        const slice = samples16k.subarray(offset, Math.min(samples16k.length, offset + CHUNK_SAMPLES));
+        if (slice.length < 1600) continue; // skip < 0.1s tail
+        const wavBuf = encodeWav16kMono(slice, 16000);
+
+        const controller = new AbortController();
+        const timer = globalThis.setTimeout(() => controller.abort(), 25_000);
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Ocp-Apim-Subscription-Key': apiKey,
+              'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000',
+              Accept: 'application/json',
+              'Pronunciation-Assessment': paHeader,
+            },
+            body: wavBuf,
+            signal: controller.signal,
+          });
+          globalThis.clearTimeout(timer);
+
+          if (!res.ok) {
+            const errTxt = await res.text().catch(() => '');
+            throw new Error(`Azure Speech (${region}) returned ${res.status}: ${errTxt.slice(0, 180)}`);
+          }
+          const json = (await res.json()) as { DisplayText?: string; NBest?: Array<{ Display?: string }> };
+          rawSegments.push(json);
+          const segText = json.DisplayText || json.NBest?.[0]?.Display || '';
+          if (segText) transcripts.push(segText);
+        } catch (e) {
+          globalThis.clearTimeout(timer);
+          throw e;
+        }
+      }
+
+      return {
+        billedSeconds: estSec,
+        rawSegments,
+        azureTranscript: transcripts.join(' ').trim(),
+      };
     });
 
-    const endpoint = `https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed`;
-
-    for (let offset = 0; offset < samples16k.length; offset += CHUNK_SAMPLES) {
-      const slice = samples16k.subarray(offset, Math.min(samples16k.length, offset + CHUNK_SAMPLES));
-      if (slice.length < 1600) continue; // skip < 0.1s tail
-      const wavBuf = encodeWav16kMono(slice, 16000);
-
-      const controller = new AbortController();
-      const timer = globalThis.setTimeout(() => controller.abort(), 25_000);
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Ocp-Apim-Subscription-Key': apiKey,
-            'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000',
-            Accept: 'application/json',
-            'Pronunciation-Assessment': paHeader,
-          },
-          body: wavBuf,
-          signal: controller.signal,
-        });
-        globalThis.clearTimeout(timer);
-
-        if (!res.ok) {
-          const errTxt = await res.text().catch(() => '');
-          throw new Error(`Azure Speech (${region}) returned ${res.status}: ${errTxt.slice(0, 180)}`);
-        }
-        const json = (await res.json()) as { DisplayText?: string; NBest?: Array<{ Display?: string }> };
-        rawSegments.push(json);
-        const segText = json.DisplayText || json.NBest?.[0]?.Display || '';
-        if (segText) transcripts.push(segText);
-      } catch (e) {
-        globalThis.clearTimeout(timer);
-        throw e;
-      }
+    if (runOutcome.engine !== 'AZURE_F0') {
+      return {
+        provider: 'web_speech_local',
+        regionUsed: region,
+        durationSec: Number(durationSec.toFixed(1)),
+        pitchTelemetry,
+        speakingTelemetry: {
+          part: params.part,
+          duration_sec: Number(durationSec.toFixed(1)),
+          pitch_telemetry: pitchTelemetry,
+        },
+        notice: 'Azure F0 300-min monthly quota reached — fell back cleanly to Web Speech + YIN Pitch.',
+      };
     }
 
-    return {
-      billedSeconds: estSec,
-      rawSegments,
-      azureTranscript: transcripts.join(' ').trim(),
-    };
-  });
+    const speakingTelemetry = parseAndCompressAzurePA(runOutcome.result.rawSegments, {
+      part: params.part,
+      pitchSummary: pitchTelemetry,
+    });
 
-  if (runOutcome.engine !== 'AZURE_F0') {
+    return {
+      provider: 'azure_speech',
+      regionUsed: region,
+      durationSec: Number(durationSec.toFixed(1)),
+      pitchTelemetry,
+      speakingTelemetry,
+      azureTranscript: runOutcome.result.azureTranscript,
+    };
+  } catch (err) {
+    const errMsg = String(err instanceof Error ? err.message : err);
     return {
       provider: 'web_speech_local',
+      regionUsed: region,
       durationSec: Number(durationSec.toFixed(1)),
       pitchTelemetry,
       speakingTelemetry: {
@@ -212,20 +245,8 @@ export async function analyzeRecordedAudio(params: {
         duration_sec: Number(durationSec.toFixed(1)),
         pitch_telemetry: pitchTelemetry,
       },
-      notice: 'Azure F0 quota fallback triggered.',
+      azureError: errMsg,
+      notice: `Azure call failed (${errMsg}) — fell back to Web Speech + Pure-JS YIN Pitch so your grading still completed.`,
     };
   }
-
-  const speakingTelemetry = parseAndCompressAzurePA(runOutcome.result.rawSegments, {
-    part: params.part,
-    pitchSummary: pitchTelemetry,
-  });
-
-  return {
-    provider: 'azure_speech',
-    durationSec: Number(durationSec.toFixed(1)),
-    pitchTelemetry,
-    speakingTelemetry,
-    azureTranscript: runOutcome.result.azureTranscript,
-  };
 }
