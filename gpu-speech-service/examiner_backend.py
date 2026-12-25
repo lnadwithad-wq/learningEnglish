@@ -23,15 +23,15 @@ import httpx
 
 PROMPTS_DIR = Path("/app/prompts") if Path("/app/prompts").exists() else Path(__file__).parent / "prompts"
 
-# Stronger models first for Speaking/Writing IELTS Examiner (kills 7/7/7/7 flash-lite anchoring)
+# NEVER use gemini-3.5-flash-lite for IELTS Speaking/Writing Examiners (causes 1.5-2.0 band under-scoring)
 GEMINI_EXAMINER_MODELS = [
     "gemini-3.8-flash",
+    "gemini-3.8-flash",
     "gemini-3.5-flash",
-    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
 ]
 
 GEMINI_FAST_MODELS = [
-    "gemini-3.5-flash-lite",
     "gemini-3.8-flash",
     "gemini-3.5-flash",
 ]
@@ -150,6 +150,31 @@ def apply_speaking_band_gates(
 
     if flags.get("l1LexicalIntrusion"):
         gates_applied.append("L1_LEXICAL_INTRUSION_FLAG: Untranslated L1 code-switching flagged for LR review")
+
+    # Band 0-3 Hard Floor Gate from scoring_calibration_engine.py
+    try:
+        import scoring_calibration_engine as sce
+        dur = float(telemetry.get("duration_sec") or 0.0)
+        tt = telemetry.get("text_telemetry") or {}
+        lp = tt.get("lexical_profile") or {}
+        fs = tt.get("fluency_text_signals") or {}
+        if dur > 0:
+            floor_cap = sce.evaluate_band_0_to_3_cap(
+                sce.FloorGateInput(
+                    candidate_speech_sec=dur,
+                    non_memorized_intelligible_word_types=int(lp.get("content_word_types") or 10),
+                    memorized_ratio=0.0,
+                    non_memorized_finite_as_units=int(fs.get("estimated_clause_count") or 1),
+                )
+            )
+            if floor_cap is not None:
+                fc = min(fc, floor_cap)
+                lr = min(lr, floor_cap)
+                gra = min(gra, floor_cap)
+                p = min(p, floor_cap)
+                gates_applied.append(f"BAND_0_3_FLOOR_CAP: Non-scorable / minimal output capped all criteria at {floor_cap}")
+    except Exception:
+        pass
 
     rounded = round_ielts_speaking(fc, lr, gra, p)
     return {

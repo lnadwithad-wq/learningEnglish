@@ -826,22 +826,19 @@ export function ExaminerLab2027Page() {
     blob: Blob,
     partKey: 'part1' | 'part2' | 'part3'
   ): Promise<AudioAnalysisResult> => {
-    if (speechEngine === 'custom_gpu' && customGpuUrl.trim()) {
-      try {
-        return await analyzeWithCustomGpu({
-          audioBlob: blob,
-          part: partKey,
-          accent: accentTarget,
-          stripExaminer: stripExaminerVoice && partKey !== 'part2',
-          swapSpeaker: swapSpeakerCluster,
-          baseUrl: customGpuUrl.trim(),
-        });
-      } catch (gpuErr) {
-        const msg = String(gpuErr instanceof Error ? gpuErr.message : gpuErr);
-        const fallback = await analyzeRecordedAudio({ audioBlob: blob, part: partKey });
-        fallback.notice = `Custom GPU error (${msg}) — fell back to ${fallback.provider}.`;
-        return fallback;
+    if (speechEngine === 'custom_gpu') {
+      if (!customGpuUrl.trim()) {
+        throw new Error('Custom GPU URL is empty. Paste your Modal URL or explicitly switch to Azure Speech F0.');
       }
+      // Do NOT silently fall back to Azure when Custom GPU is selected — surface any GPU error clearly
+      return await analyzeWithCustomGpu({
+        audioBlob: blob,
+        part: partKey,
+        accent: accentTarget,
+        stripExaminer: stripExaminerVoice && partKey !== 'part2',
+        swapSpeaker: swapSpeakerCluster,
+        baseUrl: customGpuUrl.trim(),
+      });
     }
     const res = await analyzeRecordedAudio({ audioBlob: blob, part: partKey });
     setUsedAzureSec(azureQuotaController.getUsedSeconds());
