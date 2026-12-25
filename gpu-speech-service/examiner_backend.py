@@ -25,7 +25,7 @@ import httpx
 
 PROMPTS_DIR = Path("/app/prompts") if Path("/app/prompts").exists() else Path(__file__).parent / "prompts"
 
-DEFAULT_OPENROUTER_EXAMINER_MODEL = "google/gemini-2.5-pro"
+DEFAULT_OPENROUTER_EXAMINER_MODEL = "google/gemini-helium"
 OPENROUTER_AUDIO_CAPABLE_PREFIXES = ("google/gemini-",)
 
 # Fallback chain if direct Google AI Studio key is explicitly selected
@@ -651,7 +651,7 @@ def call_examiner_llm(
 
     if has_or and chosen != "direct_gemini":
         if not chosen or chosen == "auto":
-            target = "google/gemini-2.5-flash" if fast_mode else DEFAULT_OPENROUTER_EXAMINER_MODEL
+            target = "google/gemini-helium"
         else:
             target = chosen
         return call_openrouter_json(prompt, model_id=target, audio_bytes=audio_bytes)

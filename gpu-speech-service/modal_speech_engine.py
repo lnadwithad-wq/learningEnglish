@@ -1019,7 +1019,7 @@ def web_api():
         transcript: str = Form(""),
         telemetry_json: str = Form("{}"),
         past_mistakes_json: str = Form("[]"),
-        llm_model: str = Form("google/gemini-2.5-pro"),
+        llm_model: str = Form("google/gemini-helium"),
         audio: Optional[UploadFile] = File(None),
     ):
         try:

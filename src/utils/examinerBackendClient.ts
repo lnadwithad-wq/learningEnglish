@@ -65,23 +65,25 @@ export interface BackendSpeakingGradeResponse {
 }
 
 export const EXAMINER_LLM_MODELS = [
-  { id: 'google/gemini-2.5-pro', label: 'Gemini 2.5 Pro (Audio + Telemetry)' },
-  { id: 'google/gemini-2.5-flash', label: 'Gemini 2.5 Flash (Audio, Fast)' },
-  { id: 'anthropic/claude-sonnet-4', label: 'Claude Sonnet 4 (Text + Telemetry)' },
+  { id: 'google/gemini-helium', label: 'Gemini Helium (Audio + Telemetry — Recommended)' },
+  { id: 'google/gemini-4-neon', label: 'Gemini 4 Neon (Audio, Frontier)' },
+  { id: 'google/gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro (Audio)' },
+  { id: 'anthropic/claude-sonnet-4.6', label: 'Claude Sonnet 4.6 (Text + Telemetry)' },
+  { id: 'openai/gpt-5.4-mini', label: 'GPT-5.4 Mini (Fast & Reliable)' },
   { id: 'openai/gpt-4.1', label: 'GPT-4.1 (Text + Telemetry)' },
-  { id: 'openai/gpt-4.1-mini', label: 'GPT-4.1-mini (Fast & Cheap)' },
 ] as const;
 
 const LLM_MODEL_KEY = 'mandy_2027_examiner_llm_model';
+const VALID_LLM_IDS = new Set<string>(EXAMINER_LLM_MODELS.map((m) => m.id));
 
 export function getPreferredExaminerModel(): string {
   try {
     const saved = localStorage.getItem(LLM_MODEL_KEY)?.trim();
-    if (saved) return saved;
+    if (saved && VALID_LLM_IDS.has(saved)) return saved;
   } catch {
     // ignore
   }
-  return 'google/gemini-2.5-pro';
+  return 'google/gemini-helium';
 }
 
 export function setPreferredExaminerModel(modelId: string): void {
