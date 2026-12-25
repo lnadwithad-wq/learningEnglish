@@ -883,6 +883,9 @@ export function applySpeakingBandGates(
     hasNonNativeGraError?: boolean;
     wideComplexRange?: boolean;
     rarelyImpedes?: boolean;
+    rapidSpeechRhythmCollapse?: boolean;
+    offTopicOrEmptyVerbosity?: boolean;
+    l1LexicalIntrusion?: boolean;
   } = {}
 ) {
   let fc = clampBand(rawScores.FC);
@@ -923,6 +926,20 @@ export function applySpeakingBandGates(
   if (p >= 8 && telemetry?.pitch_telemetry?.monotone_flag) {
     p = 7;
     gatesApplied.push('PITCH_MONOTONE_CAP: Narrow F0 semitone span (< 4 st) caps P at 7');
+  }
+
+  if (flags.rapidSpeechRhythmCollapse && p > 6) {
+    p = 6;
+    gatesApplied.push('RAPID_SPEECH_RHYTHM_CAP: Rhythm collapse from excessive speaking speed caps P at 6');
+  }
+
+  if (flags.offTopicOrEmptyVerbosity && fc > 6) {
+    fc = 6;
+    gatesApplied.push('OFF_TOPIC_VERBOSITY_CAP: Off-topic or empty verbosity caps FC at 6');
+  }
+
+  if (flags.l1LexicalIntrusion) {
+    gatesApplied.push('L1_LEXICAL_INTRUSION_FLAG: Untranslated L1 code-switching flagged for LR review');
   }
 
   const { rawAvg, finalBand, borderlineFlag } = roundIeltsSpeaking(fc, lr, gra, p);

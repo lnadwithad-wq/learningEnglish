@@ -851,6 +851,9 @@ export function ExaminerLab2027Page() {
             hasNonNativeGraError?: boolean;
             wideComplexRange?: boolean;
             rarelyImpedes?: boolean;
+            rapidSpeechRhythmCollapse?: boolean;
+            offTopicOrEmptyVerbosity?: boolean;
+            l1LexicalIntrusion?: boolean;
           };
           criterion_rationale: Record<string, string>;
           full_mistake_inventory: MistakeItem2027[];
