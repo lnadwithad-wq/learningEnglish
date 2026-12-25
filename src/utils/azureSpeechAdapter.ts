@@ -62,6 +62,14 @@ export interface AudioAnalysisResult {
   durationSec: number;
   stressTimingRatio?: number;
   snrDb?: number;
+  diarizationSummary?: {
+    enabled: boolean;
+    swapped: boolean;
+    candidate_segments: number;
+    examiner_segments_removed: number;
+    candidate_duration_sec?: number;
+    examiner_preview: string[];
+  } | null;
   pitchTelemetry: PitchTelemetry;
   speakingTelemetry: SpeakingTelemetry;
   azureTranscript?: string;

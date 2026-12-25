@@ -308,6 +308,157 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
     }
 
 
+EXAMINER_CUE_REGEX = re.compile(
+    r"(\?|\b(?:good morning|good afternoon|my name is|can you tell me|tell me about|let's talk about|"
+    r"now let's|part one|part two|part three|i'd like you to describe|thank you very much|"
+    r"do you think|why do you|what kind of|how do you|would you like|all right|okay thank you)\b)",
+    re.IGNORECASE,
+)
+
+
+def filter_candidate_only_audio(
+    wav_path: str,
+    raw_segments: List[Dict[str, Any]],
+    swap_speaker: bool = False,
+) -> Tuple[str, float, List[Dict[str, Any]], str, Dict[str, Any]]:
+    """
+    2-Speaker Examiner-Stripping Filter for Official IELTS Part 1, Part 3 & Full Test Audios.
+    Uses Praat F0 + 16-band log-spectral voiceprints + 2-means clustering + examiner-question cues
+    to isolate the Candidate's audio & words before Praat/wav2vec2/spaCy run.
+    """
+    import numpy as np
+    import parselmouth
+    import soundfile as sf
+
+    audio_np, sr = sf.read(wav_path, dtype="float32")
+    snd = parselmouth.Sound(wav_path)
+    pitch = snd.to_pitch(pitch_floor=70.0, pitch_ceiling=420.0)
+
+    # 1. Extract lightweight 17-dim voiceprint per segment (log-F0 + 16 log-spectral bands)
+    feats = []
+    for seg in raw_segments:
+        s0 = max(0, int(seg["start"] * sr))
+        s1 = min(len(audio_np), max(s0 + 320, int(seg["end"] * sr)))
+        clip = audio_np[s0:s1]
+        # Praat median F0 in segment
+        ts = np.linspace(seg["start"], seg["end"], 10)
+        f0s = []
+        for t in ts:
+            v = pitch.get_value_at_time(float(t))
+            if v and not math.isnan(v) and v > 0:
+                f0s.append(math.log(v))
+        f0_feat = float(np.median(f0s)) if f0s else math.log(160.0)
+
+        # 16-band log-magnitude spectrum
+        spec = np.abs(np.fft.rfft(clip)) + 1e-6
+        bins = np.array_split(np.log(spec), 16)
+        band_means = [float(np.mean(b)) if len(b) > 0 else 0.0 for b in bins]
+        vec = np.array([f0_feat * 2.5] + band_means, dtype="float32")
+        norm = float(np.linalg.norm(vec)) or 1.0
+        feats.append(vec / norm)
+
+    X = np.stack(feats, axis=0)
+    n = len(raw_segments)
+
+    # 2. Deterministic farthest-pair initialization + 2-means clustering
+    best_dist = -1.0
+    c0_idx, c1_idx = 0, min(1, n - 1)
+    for i in range(n):
+        for j in range(i + 1, n):
+            d = float(np.linalg.norm(X[i] - X[j]))
+            if d > best_dist:
+                best_dist = d
+                c0_idx, c1_idx = i, j
+
+    c0, c1 = X[c0_idx].copy(), X[c1_idx].copy()
+    labels = [0] * n
+    for _ in range(12):
+        new_labels = [
+            0 if float(np.linalg.norm(X[i] - c0)) <= float(np.linalg.norm(X[i] - c1)) else 1
+            for i in range(n)
+        ]
+        if new_labels == labels:
+            break
+        labels = new_labels
+        idx0 = [i for i, l in enumerate(labels) if l == 0]
+        idx1 = [i for i, l in enumerate(labels) if l == 1]
+        if idx0:
+            c0 = np.mean(X[idx0], axis=0)
+        if idx1:
+            c1 = np.mean(X[idx1], axis=0)
+
+    # 3. Identify Examiner cluster (higher examiner-question cue density; tie-break by shorter duration)
+    def cluster_examiner_score(cid: int) -> Tuple[float, float]:
+        segs = [raw_segments[i] for i, l in enumerate(labels) if l == cid]
+        if not segs:
+            return (-1.0, 0.0)
+        cue_hits = sum(1 for s in segs if EXAMINER_CUE_REGEX.search(s["text"]))
+        total_dur = sum(max(0.1, s["end"] - s["start"]) for s in segs)
+        return (cue_hits / len(segs), -total_dur)
+
+    score0 = cluster_examiner_score(0)
+    score1 = cluster_examiner_score(1)
+    examiner_cluster = 0 if score0 >= score1 else 1
+    candidate_cluster = 1 - examiner_cluster
+    if swap_speaker:
+        candidate_cluster, examiner_cluster = examiner_cluster, candidate_cluster
+
+    cand_segs = [raw_segments[i] for i, l in enumerate(labels) if l == candidate_cluster]
+    exam_segs = [raw_segments[i] for i, l in enumerate(labels) if l == examiner_cluster]
+
+    # Safety: if clustering put everything in one cluster, keep original audio
+    if not cand_segs or not exam_segs:
+        all_words = [w for s in raw_segments for w in s["words"]]
+        full_text = " ".join(s["text"] for s in raw_segments).strip()
+        return wav_path, len(audio_np) / float(sr), all_words, full_text, {
+            "enabled": True,
+            "swapped": swap_speaker,
+            "candidate_segments": len(raw_segments),
+            "examiner_segments_removed": 0,
+            "examiner_preview": [],
+        }
+
+    # 4. Splice Candidate-only audio with clean 120ms turn gaps and remap word timestamps
+    gap_samples = int(0.12 * sr)
+    silence = np.zeros(gap_samples, dtype="float32")
+    chunks = []
+    cand_words: List[Dict[str, Any]] = []
+    cand_texts: List[str] = []
+    cursor_sec = 0.0
+
+    for seg in cand_segs:
+        s0 = max(0, int(seg["start"] * sr))
+        s1 = min(len(audio_np), max(s0 + 160, int(seg["end"] * sr)))
+        clip = audio_np[s0:s1]
+        chunks.append(clip)
+        chunks.append(silence)
+        seg_offset = cursor_sec - seg["start"]
+        for w in seg["words"]:
+            cand_words.append({
+                "word": w["word"],
+                "start": max(0.0, round(w["start"] + seg_offset, 3)),
+                "end": max(0.02, round(w["end"] + seg_offset, 3)),
+                "prob": w["prob"],
+            })
+        cand_texts.append(seg["text"])
+        cursor_sec += (len(clip) + gap_samples) / float(sr)
+
+    out_audio = np.concatenate(chunks)
+    tmp_cand = tempfile.NamedTemporaryFile(suffix="_cand.wav", delete=False)
+    tmp_cand.close()
+    sf.write(tmp_cand.name, out_audio, sr)
+    cand_dur = len(out_audio) / float(sr)
+
+    return tmp_cand.name, cand_dur, cand_words, " ".join(cand_texts).strip(), {
+        "enabled": True,
+        "swapped": swap_speaker,
+        "candidate_segments": len(cand_segs),
+        "examiner_segments_removed": len(exam_segs),
+        "candidate_duration_sec": round(cand_dur, 2),
+        "examiner_preview": [s["text"][:90] for s in exam_segs[:3]],
+    }
+
+
 @app.cls(
     gpu=["T4", "L4", "A10G"],
     image=image,
@@ -410,6 +561,8 @@ class IeltsSpeechEngine:
         raw_bytes: bytes,
         part: str = "part2",
         accent: str = "auto",
+        strip_examiner: bool = False,
+        swap_speaker: bool = False,
     ) -> Dict[str, Any]:
         import numpy as np
         import soundfile as sf
@@ -417,6 +570,8 @@ class IeltsSpeechEngine:
 
         t0 = time.time()
         wav_path, duration_sec = convert_to_16k_mono_wav(raw_bytes)
+        cand_wav_path: Optional[str] = None
+        diarization_summary: Optional[Dict[str, Any]] = None
         try:
             # 1. Faster-Whisper full-pass transcription (disfluency-preserving prompt)
             segments_gen, _info = self.whisper.transcribe(
@@ -427,26 +582,45 @@ class IeltsSpeechEngine:
                 condition_on_previous_text=False,
                 initial_prompt="Um, uh, honestly, I mean, pretty much, like, you know...",
             )
+            raw_segments: List[Dict[str, Any]] = []
             words: List[Dict[str, Any]] = []
             text_parts: List[str] = []
             for seg in segments_gen:
-                text_parts.append(seg.text.strip())
+                seg_txt = seg.text.strip()
+                text_parts.append(seg_txt)
+                seg_words: List[Dict[str, Any]] = []
                 if seg.words:
                     for w in seg.words:
-                        words.append({
+                        wobj = {
                             "word": w.word.strip(),
                             "start": float(w.start),
                             "end": float(w.end),
                             "prob": float(w.probability),
-                        })
+                        }
+                        seg_words.append(wobj)
+                        words.append(wobj)
+                raw_segments.append({
+                    "start": float(seg.start),
+                    "end": float(seg.end),
+                    "text": seg_txt,
+                    "words": seg_words,
+                })
 
             transcript = " ".join(text_parts).strip()
+            active_wav_path = wav_path
+
+            # Optional 2-speaker Examiner-Stripping mode for official Part 1 / Part 3 / Full Tests
+            if strip_examiner and len(raw_segments) >= 2:
+                cand_wav_path, duration_sec, words, transcript, diarization_summary = (
+                    filter_candidate_only_audio(wav_path, raw_segments, swap_speaker=swap_speaker)
+                )
+                active_wav_path = cand_wav_path
 
             # 2. Praat research-grade acoustic & prosody extraction
-            praat = compute_praat_acoustics(wav_path, words, part)
+            praat = compute_praat_acoustics(active_wav_path, words, part)
 
             # 3. wav2vec2 IPA frame log-posteriors (single GPU pass!)
-            audio_np, sr = sf.read(wav_path, dtype="float32")
+            audio_np, sr = sf.read(active_wav_path, dtype="float32")
             inputs = self.w2v_processor(audio_np, sampling_rate=sr, return_tensors="pt", padding=True)
             with torch.no_grad():
                 logits = self.w2v_model(inputs.input_values.to(self.device)).logits
@@ -548,6 +722,7 @@ class IeltsSpeechEngine:
                 "duration_sec": praat["duration_sec"],
                 "snr_db": praat["snr_db"],
                 "stress_timing_ratio": praat["stress_timing_ratio"],
+                "diarization_summary": diarization_summary,
                 "pitch_telemetry": pt,
                 "speaking_telemetry": {
                     "part": part,
@@ -585,6 +760,8 @@ class IeltsSpeechEngine:
         finally:
             if os.path.exists(wav_path):
                 os.remove(wav_path)
+            if cand_wav_path and cand_wav_path != wav_path and os.path.exists(cand_wav_path):
+                os.remove(cand_wav_path)
 
 
 @app.function(
@@ -627,9 +804,17 @@ def web_api():
         audio: UploadFile = File(...),
         part: str = Form("part2"),
         accent: str = Form("auto"),
+        strip_examiner: str = Form("false"),
+        swap_speaker: str = Form("false"),
     ):
         raw_bytes = await audio.read()
-        return await engine.analyze_audio_bytes.remote.aio(raw_bytes, part=part, accent=accent)
+        return await engine.analyze_audio_bytes.remote.aio(
+            raw_bytes,
+            part=part,
+            accent=accent,
+            strip_examiner=(strip_examiner.lower() == "true"),
+            swap_speaker=(swap_speaker.lower() == "true"),
+        )
 
     @api.post("/grade/speaking")
     async def grade_speaking(

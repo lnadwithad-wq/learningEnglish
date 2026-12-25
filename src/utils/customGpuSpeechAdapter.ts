@@ -106,6 +106,8 @@ export async function analyzeWithCustomGpu(params: {
   audioBlob: Blob;
   part: 'part1' | 'part2' | 'part3';
   accent: AccentTargetMode;
+  stripExaminer?: boolean;
+  swapSpeaker?: boolean;
   baseUrl?: string;
 }): Promise<AudioAnalysisResult> {
   const url = (params.baseUrl || getCustomGpuUrl()).replace(/\/+$/, '');
@@ -117,6 +119,8 @@ export async function analyzeWithCustomGpu(params: {
   form.append('audio', params.audioBlob, 'speech.webm');
   form.append('part', params.part);
   form.append('accent', params.accent);
+  form.append('strip_examiner', params.stripExaminer ? 'true' : 'false');
+  form.append('swap_speaker', params.swapSpeaker ? 'true' : 'false');
 
   const controller = new AbortController();
   const timer = globalThis.setTimeout(() => controller.abort(), 90_000); // allows cold-start on first call
@@ -138,16 +142,18 @@ export async function analyzeWithCustomGpu(params: {
       duration_sec?: number;
       snr_db?: number;
       stress_timing_ratio?: number;
+      diarization_summary?: AudioAnalysisResult['diarizationSummary'];
       pitch_telemetry: PitchTelemetry;
       speaking_telemetry: SpeakingTelemetry;
     };
 
     return {
       provider: 'custom_gpu',
-      regionUsed: `Modal L4 · ${data.accent_mode || params.accent} · ${data.compute_ms ?? 0}ms`,
+      regionUsed: `Modal GPU · ${data.accent_mode || params.accent} · ${data.compute_ms ?? 0}ms`,
       durationSec: data.duration_sec ?? 0,
       stressTimingRatio: data.stress_timing_ratio,
       snrDb: data.snr_db,
+      diarizationSummary: data.diarization_summary ?? null,
       pitchTelemetry: data.pitch_telemetry,
       speakingTelemetry: data.speaking_telemetry,
       azureTranscript: data.transcript,

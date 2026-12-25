@@ -626,6 +626,8 @@ export function ExaminerLab2027Page() {
   const [spAudioBlob, setSpAudioBlob] = useState<Blob | null>(null);
   const [spAudioName, setSpAudioName] = useState<string | null>(null);
   const [spAudioUrl, setSpAudioUrl] = useState<string | null>(null);
+  const [stripExaminerVoice, setStripExaminerVoice] = useState<boolean>(false);
+  const [swapSpeakerCluster, setSwapSpeakerCluster] = useState<boolean>(false);
   const audioUploadRef = useRef<HTMLInputElement | null>(null);
 
   // Full 3-Part Test state (unlocks Official Note (ii) full-test averaging + FC.1.3.3 delta)
@@ -829,6 +831,8 @@ export function ExaminerLab2027Page() {
           audioBlob: blob,
           part: partKey,
           accent: accentTarget,
+          stripExaminer: stripExaminerVoice && partKey !== 'part2',
+          swapSpeaker: swapSpeakerCluster,
           baseUrl: customGpuUrl.trim(),
         });
       } catch (gpuErr) {
@@ -1698,6 +1702,11 @@ export function ExaminerLab2027Page() {
                     onClick={() => {
                       setSpPart(id);
                       setSpPhase('idle');
+                      if (id === 'part1' || id === 'part3' || id === 'full_test') {
+                        setStripExaminerVoice(true);
+                      } else {
+                        setStripExaminerVoice(false);
+                      }
                     }}
                   >
                     {label}
@@ -1705,6 +1714,43 @@ export function ExaminerLab2027Page() {
                 ))}
               </div>
             </div>
+
+            {/* 2-Speaker Official Benchmark Filter (Part 1, Part 3, Full Test) */}
+            {(spPart === 'part1' || spPart === 'part3' || spPart === 'full_test') && (
+              <div
+                className="row-between"
+                style={{
+                  gap: 10,
+                  flexWrap: 'wrap',
+                  background: '#FAF8F5',
+                  padding: '8px 12px',
+                  borderRadius: 10,
+                  border: '1px solid rgba(62,39,35,0.08)',
+                  fontSize: 12.5,
+                }}
+              >
+                <label className="row" style={{ gap: 7, cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={stripExaminerVoice}
+                    onChange={(e) => setStripExaminerVoice(e.target.checked)}
+                  />
+                  <span>
+                    <strong>Strip Examiner Voice (2-Speaker Official Audio)</strong> — keeps Candidate only for Part 1 &amp; Part 3 acoustics
+                  </span>
+                </label>
+                {stripExaminerVoice && (
+                  <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={swapSpeakerCluster}
+                      onChange={(e) => setSwapSpeakerCluster(e.target.checked)}
+                    />
+                    <span className="muted">Swap Speaker (A ↔ B)</span>
+                  </label>
+                )}
+              </div>
+            )}
 
             {spPart === 'full_test' ? (
               <div className="stack-sm">
@@ -2078,6 +2124,27 @@ export function ExaminerLab2027Page() {
                   </div>
                 ))}
               </div>
+
+                {spAudioAnalysis?.diarizationSummary?.enabled && (
+                  <div className="lab-dnd-row stack-xs" style={{ fontSize: 12.5, background: '#FAF8F5' }}>
+                    <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                      <span className="pill pill-green" style={{ fontSize: 11.5 }}>
+                        2-Speaker Filter Active
+                      </span>
+                      <span>
+                        Kept <strong>{spAudioAnalysis.diarizationSummary.candidate_segments}</strong> Candidate turns, removed{' '}
+                        <strong>{spAudioAnalysis.diarizationSummary.examiner_segments_removed}</strong> Examiner turns
+                        {spAudioAnalysis.diarizationSummary.swapped ? ' (Swapped A ↔ B)' : ''}.
+                      </span>
+                    </div>
+                    {spAudioAnalysis.diarizationSummary.examiner_preview.length > 0 && (
+                      <div className="muted" style={{ fontSize: 12 }}>
+                        Removed examiner lines preview:{' '}
+                        {spAudioAnalysis.diarizationSummary.examiner_preview.map((line) => `"${line}"`).join(' | ')}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {spAudioAnalysis?.notice && (
                   <div className="pill pill-gold" style={{ fontSize: 12, width: 'fit-content' }}>
