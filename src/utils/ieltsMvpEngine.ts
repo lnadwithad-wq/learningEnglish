@@ -10,13 +10,14 @@
 import { getGeminiApiKey } from './geminiGrader';
 import {
   extractSpeakingTextTelemetry,
+  type SpacyLexicalPayload,
   type SpeakingTextTelemetry2027,
 } from './lexicalProfile2027';
 import speakingRubricMd from '../prompts/speaking_examiner_rubric_2027.md?raw';
 import writingRubricMd from '../prompts/writing_examiner_rubric_2027.md?raw';
 import familyAVibeRubricMd from '../prompts/family_a_vibe_rubric_2027.md?raw';
 
-export { extractSpeakingTextTelemetry, type SpeakingTextTelemetry2027 };
+export { extractSpeakingTextTelemetry, type SpacyLexicalPayload, type SpeakingTextTelemetry2027 };
 
 function renderPromptTemplate(template: string, vars: Record<string, string>): string {
   let out = template;
@@ -398,6 +399,7 @@ export interface SpeakingTelemetry {
     flat_overstressing_flag: boolean;
   };
   rapid_speech_rhythm_collapse_proxy?: boolean;
+  spacy_lexical?: SpacyLexicalPayload;
   text_telemetry?: SpeakingTextTelemetry2027;
   complexity_disfluency_delta?: {
     mid_clause_pause_ratio_delta: number;

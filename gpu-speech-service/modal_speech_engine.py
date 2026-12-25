@@ -52,7 +52,9 @@ image = (
         "torch==2.5.1",
         "transformers==4.47.1",
         "phonemizer==3.3.0",
+        "spacy==3.8.3",
     )
+    .run_commands("python -m spacy download en_core_web_sm")
 )
 
 # Brown (1988) & Suzukida & Saito (2022) HFL vs. LFL Phoneme Sets
@@ -333,6 +335,10 @@ class IeltsSpeechEngine:
         self.vocab = self.w2v_processor.tokenizer.get_vocab()
         self.inv_vocab = {v: k for k, v in self.vocab.items()}
 
+        # 3. Lightweight spaCy en_core_web_sm (~15 ms on CPU) for PROPN exclusion & true POS-aware lemmatization
+        import spacy
+        self.nlp = spacy.load("en_core_web_sm", disable=["ner", "parser"])
+
     def _score_word_gop(
         self,
         log_probs_np: Any,
@@ -505,6 +511,27 @@ class IeltsSpeechEngine:
             prosody_score = round(max(35.0, min(100.0, span_pts + tone_pts + rhythm_pts)), 1)
 
             hfl_errors.sort(key=lambda x: x["score"])
+
+            # 4. spaCy POS-aware lemmatization & Proper Noun (PROPN) exclusion for exact LR.1.1.1
+            proper_nouns: List[str] = []
+            spacy_lemmas: List[Dict[str, Any]] = []
+            if transcript:
+                doc = self.nlp(transcript)
+                seen_propn = set()
+                for tok in doc:
+                    if not tok.is_alpha:
+                        continue
+                    if tok.pos_ == "PROPN":
+                        if tok.text not in seen_propn:
+                            seen_propn.add(tok.text)
+                            proper_nouns.append(tok.text)
+                    else:
+                        spacy_lemmas.append({
+                            "lemma": tok.lemma_.lower(),
+                            "pos": tok.pos_,
+                            "is_stop": bool(tok.is_stop),
+                        })
+
             compute_ms = round((time.time() - t0) * 1000)
 
             return {
@@ -524,6 +551,10 @@ class IeltsSpeechEngine:
                     "total_syllables": praat["total_syllables"],
                     "prominence_metrics": praat["prominence_metrics"],
                     "rapid_speech_rhythm_collapse_proxy": praat["rapid_speech_rhythm_collapse_proxy"],
+                    "spacy_lexical": {
+                        "proper_nouns": proper_nouns[:30],
+                        "lemmas": spacy_lemmas,
+                    },
                     "fluency_metrics": fm,
                     "azure_raw_averages": {
                         "accuracy": acc_avg,
@@ -571,7 +602,7 @@ def web_api():
     async def health():
         return {
             "status": "ok",
-            "engine": "Faster-Whisper large-v3-turbo + Praat + Dual US/UK wav2vec2 GOP",
+            "engine": "Faster-Whisper large-v3-turbo + Praat + Dual US/UK wav2vec2 GOP + spaCy",
             "gpu": "NVIDIA L4 (serverless)",
         }
 

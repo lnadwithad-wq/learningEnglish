@@ -948,16 +948,21 @@ export function ExaminerLab2027Page() {
           }
         }
 
-        // Wave 1 Pure-JS Speaking Text Telemetry (K1/K2/AWL/Off-List, MTLD, Pruned SR, Turn Sustainability, L1, Modals, Contractions)
+        // Wave 1 Pure-JS Speaking Text Telemetry (uses spaCy PROPN-filtered lemmas when Modal GPU ran!)
         const textTelemetry = extractSpeakingTextTelemetry(effectiveTranscript, {
           part: isFullTest ? 'part2' : spPart,
           durationSec: analysis?.durationSec ?? telemetry.duration_sec,
           computeMtldFn: computeMTLD,
+          spacyLexical: telemetry.spacy_lexical,
         });
         telemetry = { ...telemetry, text_telemetry: textTelemetry };
 
-        // Send compact telemetry to Gemini (exclude huge word_heatmap array to keep tokens tiny)
-        const { word_heatmap: _omitHeatmap, ...compactTelemetry } = telemetry;
+        // Send compact telemetry to Gemini (exclude huge word_heatmap & raw spacy_lexical arrays to keep tokens tiny)
+        const {
+          word_heatmap: _omitHeatmap,
+          spacy_lexical: _omitSpacy,
+          ...compactTelemetry
+        } = telemetry;
 
         const recentPastTags = pastMistakes
           .filter((m) => m.module.startsWith('SP'))

@@ -947,14 +947,21 @@ export function lemmatizeEnglishWord(raw: string): string {
   return w;
 }
 
+export interface SpacyLexicalPayload {
+  proper_nouns: string[];
+  lemmas: Array<{ lemma: string; pos: string; is_stop: boolean }>;
+}
+
 export interface SpeakingTextTelemetry2027 {
   total_tokens: number;
   lexical_profile: {
+    lemmatizer_source: 'spacy_en_core_web_sm' | 'js_fallback';
     k1_pct: number;
     k2_pct: number;
     awl_pct: number;
     off_list_pct: number;
     off_list_examples: string[];
+    proper_nouns_excluded: string[];
     content_word_types: number;
     content_word_tokens: number;
     mtld_diversity: number;
@@ -988,6 +995,7 @@ export function extractSpeakingTextTelemetry(
     part?: string;
     durationSec?: number;
     computeMtldFn?: (tokens: string[]) => number;
+    spacyLexical?: SpacyLexicalPayload | null;
   } = {}
 ): SpeakingTextTelemetry2027 {
   const raw = (transcript || '').trim();
@@ -1031,39 +1039,88 @@ export function extractSpeakingTextTelemetry(
   }
 
   // K1 / K2 / AWL / Off-List classification + content-word types
+  // Uses exact spaCy PROPN-filtered lemmas when Modal GPU ran; falls back to JS lemmatizer + mid-sentence capitalization heuristic
   let k1Count = 0;
   let k2Count = 0;
   let awlCount = 0;
   let offListCount = 0;
   const offListExamples: string[] = [];
+  const properNounsExcluded: string[] = [];
   const contentTypes = new Set<string>();
   let contentTokens = 0;
 
   const lexicalWords = asciiWords.filter((w) => !FILLED_PAUSE_SET.has(w) && w.length > 1);
-  for (const w of lexicalWords) {
-    const plain = w.replace(/'[a-z]+$/, '');
-    const lemma = lemmatizeEnglishWord(plain);
+  const usedSpacy = Boolean(options.spacyLexical && options.spacyLexical.lemmas.length > 0);
 
-    if (!STOPWORDS.has(plain) && !STOPWORDS.has(lemma)) {
-      contentTokens++;
-      contentTypes.add(lemma);
+  if (usedSpacy && options.spacyLexical) {
+    properNounsExcluded.push(...options.spacyLexical.proper_nouns);
+    for (const tok of options.spacyLexical.lemmas) {
+      const lemma = (tok.lemma || '').toLowerCase();
+      if (!lemma || lemma.length <= 1 || FILLED_PAUSE_SET.has(lemma)) continue;
+      if (!tok.is_stop && !STOPWORDS.has(lemma)) {
+        contentTokens++;
+        contentTypes.add(lemma);
+      }
+      if (AWL_HEADWORDS.has(lemma)) {
+        awlCount++;
+      } else if (K1_HEADWORDS.has(lemma)) {
+        k1Count++;
+      } else if (K2_HEADWORDS.has(lemma)) {
+        k2Count++;
+      } else {
+        offListCount++;
+        if (offListExamples.length < 10 && !offListExamples.includes(lemma)) {
+          offListExamples.push(lemma);
+        }
+      }
+    }
+  } else {
+    // Fallback heuristic: exclude mid-sentence capitalized proper nouns (e.g. "Hanoi", "Netflix")
+    const midSentenceProperNouns = new Set<string>();
+    for (let i = 1; i < rawWhitespaceTokens.length; i++) {
+      const prev = rawWhitespaceTokens[i - 1];
+      const cur = rawWhitespaceTokens[i].replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
+      if (
+        cur.length > 1 &&
+        /^[A-Z][a-z]+$/.test(cur) &&
+        !/[.!?]$/.test(prev) &&
+        !K1_HEADWORDS.has(cur.toLowerCase()) &&
+        !K2_HEADWORDS.has(cur.toLowerCase()) &&
+        !AWL_HEADWORDS.has(cur.toLowerCase())
+      ) {
+        midSentenceProperNouns.add(cur.toLowerCase());
+        if (properNounsExcluded.length < 20 && !properNounsExcluded.includes(cur)) {
+          properNounsExcluded.push(cur);
+        }
+      }
     }
 
-    if (AWL_HEADWORDS.has(plain) || AWL_HEADWORDS.has(lemma)) {
-      awlCount++;
-    } else if (K1_HEADWORDS.has(plain) || K1_HEADWORDS.has(lemma)) {
-      k1Count++;
-    } else if (K2_HEADWORDS.has(plain) || K2_HEADWORDS.has(lemma)) {
-      k2Count++;
-    } else {
-      offListCount++;
-      if (offListExamples.length < 10 && !offListExamples.includes(plain)) {
-        offListExamples.push(plain);
+    for (const w of lexicalWords) {
+      const plain = w.replace(/'[a-z]+$/, '');
+      if (midSentenceProperNouns.has(plain)) continue;
+      const lemma = lemmatizeEnglishWord(plain);
+
+      if (!STOPWORDS.has(plain) && !STOPWORDS.has(lemma)) {
+        contentTokens++;
+        contentTypes.add(lemma);
+      }
+
+      if (AWL_HEADWORDS.has(plain) || AWL_HEADWORDS.has(lemma)) {
+        awlCount++;
+      } else if (K1_HEADWORDS.has(plain) || K1_HEADWORDS.has(lemma)) {
+        k1Count++;
+      } else if (K2_HEADWORDS.has(plain) || K2_HEADWORDS.has(lemma)) {
+        k2Count++;
+      } else {
+        offListCount++;
+        if (offListExamples.length < 10 && !offListExamples.includes(plain)) {
+          offListExamples.push(plain);
+        }
       }
     }
   }
 
-  const lexDenom = Math.max(1, lexicalWords.length);
+  const lexDenom = Math.max(1, k1Count + k2Count + awlCount + offListCount);
   const prunedWordCount = Math.max(0, totalTokens - filledTotal - immediateRepeats);
 
   // Estimate pruned syllables for Pruned SR (FC.1.1.2)
@@ -1100,11 +1157,13 @@ export function extractSpeakingTextTelemetry(
   return {
     total_tokens: totalTokens,
     lexical_profile: {
+      lemmatizer_source: usedSpacy ? 'spacy_en_core_web_sm' : 'js_fallback',
       k1_pct: Number(((k1Count / lexDenom) * 100).toFixed(1)),
       k2_pct: Number(((k2Count / lexDenom) * 100).toFixed(1)),
       awl_pct: Number(((awlCount / lexDenom) * 100).toFixed(1)),
       off_list_pct: Number(((offListCount / lexDenom) * 100).toFixed(1)),
       off_list_examples: offListExamples,
+      proper_nouns_excluded: properNounsExcluded,
       content_word_types: contentTypes.size,
       content_word_tokens: contentTokens,
       mtld_diversity: mtld,
