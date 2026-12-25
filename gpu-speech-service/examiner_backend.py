@@ -23,8 +23,14 @@ import httpx
 
 PROMPTS_DIR = Path("/app/prompts") if Path("/app/prompts").exists() else Path(__file__).parent / "prompts"
 
-GEMINI_MODELS = [
+# Stronger models first for Speaking/Writing IELTS Examiner (kills 7/7/7/7 flash-lite anchoring)
+GEMINI_EXAMINER_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash",
     "gemini-3.5-flash-lite",
+]
+
+GEMINI_FAST_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-3.8-flash",
     "gemini-3.5-flash",
@@ -382,6 +388,7 @@ def call_gemini_json(
     prompt: str,
     audio_bytes: Optional[bytes] = None,
     audio_mime: str = "audio/webm",
+    models: Optional[List[str]] = None,
 ) -> Tuple[str, Dict[str, Any], bool, Optional[str]]:
     api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     if not api_key:
@@ -407,11 +414,12 @@ def call_gemini_json(
 
     parts.append({"text": prompt})
 
+    model_list = models or GEMINI_EXAMINER_MODELS
     last_err = "Could not reach Gemini API."
     timeout = 55.0 if audio_attached else 30.0
 
     with httpx.Client(timeout=timeout) as client:
-        for i, model in enumerate(GEMINI_MODELS):
+        for i, model in enumerate(model_list):
             if i > 0:
                 time.sleep(0.9)
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
@@ -561,7 +569,7 @@ def grade_family_a_backend(
             "USER_ANSWER": json.dumps(user_answer),
         },
     )
-    model_used, parsed, _, _ = call_gemini_json(prompt)
+    model_used, parsed, _, _ = call_gemini_json(prompt, models=GEMINI_FAST_MODELS)
     return {"modelUsed": model_used, "parsed": parsed}
 
 
@@ -577,5 +585,5 @@ def run_longitudinal_backend(
             "PAST_MISTAKES": json.dumps((past_mistakes or [])[:60]),
         },
     )
-    model_used, parsed, _, _ = call_gemini_json(prompt)
+    model_used, parsed, _, _ = call_gemini_json(prompt, models=GEMINI_FAST_MODELS)
     return {"modelUsed": model_used, "parsed": parsed}

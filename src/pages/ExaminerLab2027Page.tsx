@@ -2079,8 +2079,14 @@ export function ExaminerLab2027Page() {
                 ))}
               </div>
 
-              {/* Full Azure Pronunciation & Prosody + Pure-JS YIN Pitch Breakdown */}
-              <AzurePronunciationPanel analysis={spAudioAnalysis} />
+                {spAudioAnalysis?.notice && (
+                  <div className="pill pill-gold" style={{ fontSize: 12, width: 'fit-content' }}>
+                    {spAudioAnalysis.notice}
+                  </div>
+                )}
+
+                {/* Full Azure Pronunciation & Prosody + Pure-JS YIN Pitch Breakdown */}
+                <AzurePronunciationPanel analysis={spAudioAnalysis} />
 
               {/* Wave 1 Deterministic Text & Lexical Telemetry Strip */}
               {spGradeResult.textTelemetry && (

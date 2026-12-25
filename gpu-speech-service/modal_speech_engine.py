@@ -309,10 +309,10 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
 
 
 @app.cls(
-    gpu="L4",
+    gpu=["T4", "L4", "A10G"],
     image=image,
     volumes={"/cache": model_cache},
-    scaledown_window=120,
+    scaledown_window=180,
     timeout=180,
 )
 class IeltsSpeechEngine:
@@ -617,7 +617,7 @@ def web_api():
         return {
             "status": "ok",
             "engine": "Faster-Whisper large-v3-turbo + Praat + Dual US/UK wav2vec2 GOP + spaCy",
-            "gpu": "NVIDIA L4 (serverless)",
+            "gpu": "NVIDIA T4 / L4 / A10G (auto-scheduled serverless)",
             "examiner_backend": True,
             "gemini_key_configured": bool(os.getenv("GEMINI_API_KEY")),
         }
@@ -629,7 +629,7 @@ def web_api():
         accent: str = Form("auto"),
     ):
         raw_bytes = await audio.read()
-        return engine.analyze_audio_bytes.remote(raw_bytes, part=part, accent=accent)
+        return await engine.analyze_audio_bytes.remote.aio(raw_bytes, part=part, accent=accent)
 
     @api.post("/grade/speaking")
     async def grade_speaking(

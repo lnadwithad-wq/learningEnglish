@@ -32,10 +32,16 @@ Evaluate the essay using the deterministic AWE telemetry below. Guard strictly a
 - User's Recurring Past Mistakes: {{PAST_MISTAKES}}
 
 ## 4. REQUIRED JSON OUTPUT SCHEMA
-Return ONLY valid JSON (replace `<integer 0-9>` with your genuine independent band score for each criterion — do NOT default to 7):
+Return ONLY valid JSON matching this exact key order. Write `criterion_rationale` FIRST before assigning integer scores in `raw_scores` (integers 0 to 9, NEVER default to 7):
 ```json
 {
-  "raw_scores": { "{{TASK_CRITERION}}": "<integer 0-9>", "CC": "<integer 0-9>", "LR": "<integer 0-9>", "GRA": "<integer 0-9>" },
+  "criterion_rationale": {
+    "{{TASK_CRITERION}}": "Evidence-grounded rationale justifying why it meets or misses the adjacent band.",
+    "CC": "Evidence-grounded rationale justifying why it meets or misses the adjacent band.",
+    "LR": "Evidence-grounded rationale justifying why it meets or misses the adjacent band.",
+    "GRA": "Evidence-grounded rationale justifying why it meets or misses the adjacent band."
+  },
+  "raw_scores": { "{{TASK_CRITERION}}": 0, "CC": 0, "LR": 0, "GRA": 0 },
   "gate_flags": {
     "missingOverview": false,
     "mechanicalCellListing": false,
@@ -44,12 +50,6 @@ Return ONLY valid JSON (replace `<integer 0-9>` with your genuine independent ba
     "heavyMemorizedTemplate": false,
     "mechanicalCohesion": false,
     "hasSystematicGraErrors": true
-  },
-  "criterion_rationale": {
-    "{{TASK_CRITERION}}": "Evidence-grounded rationale.",
-    "CC": "Evidence-grounded rationale.",
-    "LR": "Evidence-grounded rationale.",
-    "GRA": "Evidence-grounded rationale."
   },
   "full_mistake_inventory": [
     {

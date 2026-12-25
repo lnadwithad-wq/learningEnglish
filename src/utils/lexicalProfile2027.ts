@@ -1095,8 +1095,16 @@ export function extractSpeakingTextTelemetry(
       }
     }
 
+    const CONTRACTION_BASE: Record<string, string> = {
+      "don't": 'do', "doesn't": 'do', "didn't": 'do', "won't": 'will', "wouldn't": 'would',
+      "can't": 'can', "couldn't": 'could', "shouldn't": 'should', "isn't": 'be', "aren't": 'be',
+      "wasn't": 'be', "weren't": 'be', "haven't": 'have', "hasn't": 'have', "hadn't": 'have',
+      "'cause": 'because',
+    };
+
     for (const w of lexicalWords) {
-      const plain = w.replace(/'[a-z]+$/, '');
+      const plain = CONTRACTION_BASE[w] ?? w.replace(/^'+/, '').replace(/'[a-z]+$/, '');
+      if (plain.length <= 1) continue;
       if (midSentenceProperNouns.has(plain)) continue;
       const lemma = lemmatizeEnglishWord(plain);
 

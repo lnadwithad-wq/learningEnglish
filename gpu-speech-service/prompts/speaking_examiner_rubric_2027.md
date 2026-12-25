@@ -75,10 +75,16 @@ Evaluate using the attached raw audio (when provided), the verified transcript, 
 - User's Recurring Past Mistakes: {{PAST_MISTAKES}}
 
 ## 4. REQUIRED JSON OUTPUT SCHEMA
-Return ONLY valid JSON matching this exact structure (replace `<integer 0-9>` with your genuine independent band score for each criterion):
+Return ONLY valid JSON matching this exact key order. Write `criterion_rationale` FIRST (explicitly justifying why each criterion meets or misses the adjacent band) BEFORE assigning integer scores in `raw_scores` (integers 0 to 9, NEVER strings, NEVER default to 7):
 ```json
 {
-  "raw_scores": { "FC": "<integer 0-9>", "LR": "<integer 0-9>", "GRA": "<integer 0-9>", "P": "<integer 0-9>" },
+  "criterion_rationale": {
+    "FC": "Concise 2-sentence evidence-grounded rationale citing mid-clause pauses, hesitation origin, topic development, and why it meets or misses the next band.",
+    "LR": "Concise 2-sentence rationale citing collocations, formulaic fluency, contextual idiomaticity, and why it meets or misses the next band.",
+    "GRA": "Concise 2-sentence rationale respecting the spoken-grammar whitelist, modality, basic/complex error stratification, and why it meets or misses the next band.",
+    "P": "Concise 2-sentence rationale citing HFL/LFL, rhythm/stress, connected speech, pitch contour, and why it meets or misses the next band."
+  },
+  "raw_scores": { "FC": 0, "LR": 0, "GRA": 0, "P": 0 },
   "gate_flags": {
     "comprehensibilityHigh": true,
     "showsBand6PlusSomeBand8Pron": false,
@@ -89,16 +95,10 @@ Return ONLY valid JSON matching this exact structure (replace `<integer 0-9>` wi
     "offTopicOrEmptyVerbosity": false,
     "l1LexicalIntrusion": false
   },
-  "criterion_rationale": {
-    "FC": "Concise 2-sentence evidence-grounded rationale citing mid-clause pauses, hesitation origin, and topic development.",
-    "LR": "Concise 2-sentence rationale citing collocations, formulaic fluency, and contextual idiomaticity.",
-    "GRA": "Concise 2-sentence rationale respecting the spoken-grammar whitelist, modality, and basic/complex error stratification.",
-    "P": "Concise 2-sentence rationale citing HFL/LFL, rhythm/stress, connected speech, and pitch contour."
-  },
   "teacher_review_flags": [
     {
       "metric_id": "P.2.1.1",
-      "timestamp_hint": "approx 0:34",
+      "timestamp_hint": "<M:SS>",
       "quote": "verbatim phrase",
       "reason": "1-sentence reason why a 5-second human ear check is helpful"
     }
