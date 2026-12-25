@@ -1,0 +1,581 @@
+"""
+examiner_backend.py
+
+Private Backend IELTS Examiner Engine (runs on Modal CPU FastAPI container).
+Holds ALL sensitive assets off the browser frontend:
+  - Encrypted GEMINI_API_KEY (via Modal Secret `mandy-gemini-secret`)
+  - All 4 private .md Examiner & Coach Rubrics (`/app/prompts/*.md`)
+  - Official May 2023 Speaking & Writing Band Gate Engines
+  - Deterministic Writing AWE Telemetry Extractor
+  - Gemini Native Audio (`inlineData`) multimodal grading caller
+"""
+
+import base64
+import json
+import math
+import os
+import re
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import httpx
+
+PROMPTS_DIR = Path("/app/prompts") if Path("/app/prompts").exists() else Path(__file__).parent / "prompts"
+
+GEMINI_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash",
+]
+
+MAX_INLINE_AUDIO_BYTES = 15 * 1024 * 1024  # 15 MB guard
+
+
+def load_rubric_md(filename: str) -> str:
+    path = PROMPTS_DIR / filename
+    return path.read_text(encoding="utf-8")
+
+
+def render_template(template: str, mapping: Dict[str, str]) -> str:
+    out = template
+    for k, v in mapping.items():
+        out = out.replace(f"{{{{{k}}}}}", v)
+    return out
+
+
+def _clamp_band(val: Any) -> int:
+    try:
+        n = float(val)
+    except (TypeError, ValueError):
+        n = 0.0
+    return max(0, min(9, int(round(n))))
+
+
+# ============================================================================
+# OFFICIAL IELTS ROUNDING & MAY 2023 BAND GATE ENGINES (SERVER-SIDE)
+# ============================================================================
+
+def round_ielts_speaking(fc: int, lr: int, gra: int, p: int) -> Dict[str, Any]:
+    s = fc + lr + gra + p
+    raw_avg = s / 4.0
+    final_band = math.floor(raw_avg * 2.0) / 2.0
+    rem = s % 4
+    return {
+        "raw_average": raw_avg,
+        "overall_band": final_band,
+        "borderline_flag": rem in (1, 3),
+    }
+
+
+def round_ielts_writing(task_score: int, cc: int, lr: int, gra: int) -> Dict[str, Any]:
+    raw_avg = (task_score + cc + lr + gra) / 4.0
+    # Official IELTS Writing .25/.75 rounds UP to nearest 0.5
+    final_band = math.floor(raw_avg * 2.0 + 0.5) / 2.0
+    return {
+        "raw_average": raw_avg,
+        "overall_band": final_band,
+    }
+
+
+def apply_speaking_band_gates(
+    raw_scores: Dict[str, Any],
+    telemetry: Optional[Dict[str, Any]] = None,
+    flags: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    telemetry = telemetry or {}
+    flags = flags or {}
+
+    fc = _clamp_band(raw_scores.get("FC"))
+    lr = _clamp_band(raw_scores.get("LR"))
+    gra = _clamp_band(raw_scores.get("GRA"))
+    p = _clamp_band(raw_scores.get("P"))
+    gates_applied: List[str] = []
+
+    phon = telemetry.get("phonetic_load_analysis") or {}
+    hfl_rate = float(phon.get("hfl_error_rate") or 0.0)
+    lfl_count = int(phon.get("lfl_accent_only_count") or 0)
+
+    if flags.get("comprehensibilityHigh") and hfl_rate < 0.05 and lfl_count > 0 and p < 7:
+        p = 7
+        gates_applied.append(
+            "ACCENT_NEUTRALITY_OVERRIDE: Lifted P to 7 (low HFL error rate, LFL accent-only features)"
+        )
+
+    if flags.get("showsBand6PlusSomeBand8Pron") and p == 6:
+        p = 7
+        gates_applied.append(
+            "PRONUNCIATION_ODD_BAND_BRIDGE: Applied Band 7 bridge (Band 6 baseline + some Band 8 features)"
+        )
+
+    if p <= 4:
+        gates_applied.append(
+            "UNINTELLIGIBILITY_CASCADE: P <= 4 severely impedes comprehension; downstream FC/LR/GRA capped <= 5"
+        )
+        fc = min(fc, 5)
+        lr = min(lr, 5)
+        gra = min(gra, 5)
+
+    if gra == 9 and flags.get("hasNonNativeGraError"):
+        gra = 8
+        gates_applied.append("GRA_BAND9_CEILING: Non-native grammatical error detected; capped GRA at 8")
+
+    if gra < 6 and flags.get("wideComplexRange") and flags.get("rarelyImpedes"):
+        gra = 6
+        gates_applied.append(
+            "GRA_RISK_TAKER_FLOOR: Wide complex structures with rare communication breakdown; floored GRA at 6"
+        )
+
+    pitch = telemetry.get("pitch_telemetry") or {}
+    if p >= 8 and pitch.get("monotone_flag"):
+        p = 7
+        gates_applied.append("PITCH_MONOTONE_CAP: Narrow F0 semitone span (< 4 st) caps P at 7")
+
+    if (flags.get("rapidSpeechRhythmCollapse") or telemetry.get("rapid_speech_rhythm_collapse_proxy")) and p > 6:
+        p = 6
+        gates_applied.append(
+            "RAPID_SPEECH_RHYTHM_CAP: Rhythm collapse from excessive speaking speed caps P at 6"
+        )
+
+    if flags.get("offTopicOrEmptyVerbosity") and fc > 6:
+        fc = 6
+        gates_applied.append("OFF_TOPIC_VERBOSITY_CAP: Off-topic or empty verbosity caps FC at 6")
+
+    if flags.get("l1LexicalIntrusion"):
+        gates_applied.append("L1_LEXICAL_INTRUSION_FLAG: Untranslated L1 code-switching flagged for LR review")
+
+    rounded = round_ielts_speaking(fc, lr, gra, p)
+    return {
+        "criteria": {"FC": fc, "LR": lr, "GRA": gra, "P": p},
+        "raw_average": rounded["raw_average"],
+        "overall_band": rounded["overall_band"],
+        "borderline_flag": rounded["borderline_flag"],
+        "gates_applied": gates_applied,
+    }
+
+
+# ============================================================================
+# SERVER-SIDE WRITING AWE TELEMETRY & BAND GATES
+# ============================================================================
+
+BOLTON_OVERUSED_LINKERS = [
+    ("lastly", 17.4),
+    ("besides", 16.8),
+    ("moreover", 14.9),
+    ("secondly", 12.9),
+    ("firstly", 12.5),
+    ("consequently", 11.2),
+    ("furthermore", 9.5),
+    ("in addition", 8.2),
+    ("all in all", 10.0),
+    ("in a nutshell", 10.0),
+]
+
+BOILERPLATE_PATTERNS = [
+    r"every coin has two sides",
+    r"this essay will discuss both views and give my own opinion",
+    r"with the rapid development of (science and technology|society|modern society)",
+    r"it is an undeniable fact that",
+    r"in today'?s fast-paced world",
+    r"from my point of view,?\s+i (strongly|totally) agree",
+]
+
+SPOKEN_REGISTER_PATTERNS = [
+    r"\b(don't|can't|won't|isn't|aren't|it's|they're|we're|you're|gonna|wanna|kinda|sorta)\b",
+    r"\b(a lot of|lots of|stuff|things like that|pretty much|super|really good|very bad)\b",
+]
+
+
+def compute_mtld(tokens: List[str], ttr_threshold: float = 0.72) -> float:
+    if not tokens or len(tokens) < 10:
+        return 0.0
+
+    def one_pass(arr: List[str]) -> float:
+        factors = 0.0
+        count = 0
+        seen = set()
+        for tok in arr:
+            count += 1
+            seen.add(tok)
+            ttr = len(seen) / count
+            if ttr <= ttr_threshold:
+                factors += 1.0
+                count = 0
+                seen.clear()
+        if count > 0:
+            partial_ttr = len(seen) / count
+            factors += (1.0 - partial_ttr) / (1.0 - ttr_threshold)
+        return len(arr) / factors if factors > 0 else float(len(arr))
+
+    fwd = one_pass(tokens)
+    bwd = one_pass(list(reversed(tokens)))
+    return round((fwd + bwd) / 2.0, 2)
+
+
+def extract_writing_telemetry(
+    essay_text: str,
+    task_type: str = "task2",
+    prompt_text: str = "",
+) -> Dict[str, Any]:
+    min_words = 150 if task_type == "task1" else 250
+    raw = (essay_text or "").strip()
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n+", raw) if p.strip()]
+    lines = [l.strip() for l in raw.split("\n") if l.strip()]
+    bullet_lines = [l for l in lines if re.match(r"^([-*•]|\d+[.)])\s+", l)]
+    is_non_connected = len(bullet_lines) >= 2 and (len(bullet_lines) / max(1, len(lines))) >= 0.35
+
+    tokens = re.findall(r"[a-z']+", raw.lower())
+    word_count = len(tokens)
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", raw) if s.strip()]
+
+    linker_hits = []
+    front_loaded_count = 0
+    for s in sentences:
+        sl = s.lower()
+        for phrase, ratio in BOLTON_OVERUSED_LINKERS:
+            if re.search(rf"\b{re.escape(phrase)}\b", sl):
+                is_front = bool(re.match(rf"^{re.escape(phrase)}\b", sl))
+                if is_front:
+                    front_loaded_count += 1
+                linker_hits.append(
+                    {"phrase": phrase, "front_loaded": is_front, "bolton_overuse_x": ratio}
+                )
+
+    prompt_tokens = re.findall(r"[a-z]+", (prompt_text or "").lower())
+    copied_5grams = 0
+    if len(prompt_tokens) >= 5 and len(tokens) >= 5:
+        pgrams = {" ".join(prompt_tokens[i : i + 5]) for i in range(len(prompt_tokens) - 4)}
+        for i in range(len(tokens) - 4):
+            if " ".join(tokens[i : i + 5]) in pgrams:
+                copied_5grams += 1
+
+    boilerplate_hits = [pat for pat in BOILERPLATE_PATTERNS if re.search(pat, raw, flags=re.I)]
+    spoken_hits: List[str] = []
+    for pat in SPOKEN_REGISTER_PATTERNS:
+        spoken_hits.extend([m.lower() for m in re.findall(pat, raw, flags=re.I)])
+
+    nominalizations = sum(1 for w in tokens if len(w) >= 7 and re.search(r"(tion|sion|ment|ity|ance|ence|ship)$", w))
+    prepositions = sum(
+        1
+        for w in tokens
+        if re.match(
+            r"^(of|in|for|with|on|at|from|by|about|as|into|through|over|between|against|during|without|within)$",
+            w,
+        )
+    )
+    clausal_markers = sum(
+        1 for w in tokens if re.match(r"^(that|because|if|when|while|although|though|since|unless)$", w)
+    )
+    comma_splices = re.findall(
+        r",\s*(however|therefore|moreover|furthermore|consequently|nevertheless)\s*,", raw, flags=re.I
+    )
+
+    return {
+        "task_type": task_type,
+        "word_count": word_count,
+        "min_word_requirement": min_words,
+        "under_length": word_count < min_words,
+        "paragraph_count": len(paragraphs),
+        "paragraph_word_counts": [len(re.findall(r"[a-z']+", p.lower())) for p in paragraphs],
+        "is_non_connected_prose": is_non_connected,
+        "sentence_count": len(sentences),
+        "avg_sentence_length": round(word_count / len(sentences), 1) if sentences else 0.0,
+        "cohesion_audit": {
+            "bolton_linker_count": len(linker_hits),
+            "front_loaded_linker_count": front_loaded_count,
+            "front_loaded_linker_ratio": round(front_loaded_count / len(sentences), 2) if sentences else 0.0,
+            "hits": linker_hits[:12],
+        },
+        "lexical_audit": {
+            "mtld_diversity": compute_mtld(tokens),
+            "copied_prompt_5grams": copied_5grams,
+            "boilerplate_hits": boilerplate_hits,
+            "spoken_register_drift_count": len(spoken_hits),
+            "spoken_register_examples": list(dict.fromkeys(spoken_hits))[:8],
+        },
+        "syntactic_compression_proxy": {
+            "nominalization_per_100w": round((nominalizations / word_count) * 100, 2) if word_count else 0.0,
+            "prepositional_density_per_100w": round((prepositions / word_count) * 100, 2) if word_count else 0.0,
+            "clausal_subordinator_per_100w": round((clausal_markers / word_count) * 100, 2) if word_count else 0.0,
+            "comma_splice_risk_count": len(comma_splices),
+        },
+    }
+
+
+def apply_writing_band_gates(
+    raw_scores: Dict[str, Any],
+    telemetry: Dict[str, Any],
+    flags: Optional[Dict[str, Any]] = None,
+    task_type: str = "task2",
+) -> Dict[str, Any]:
+    flags = flags or {}
+    task_key = "TA" if task_type == "task1" else "TR"
+    task_score = _clamp_band(raw_scores.get(task_key) or raw_scores.get("TR") or raw_scores.get("TA"))
+    cc = _clamp_band(raw_scores.get("CC"))
+    lr = _clamp_band(raw_scores.get("LR"))
+    gra = _clamp_band(raw_scores.get("GRA"))
+    gates_applied: List[str] = []
+
+    if telemetry.get("is_non_connected_prose") and task_score > 4:
+        task_score = 4
+        gates_applied.append(f"{task_key}_NON_CONNECTED_PROSE_CAP: Bullet/list format caps {task_key} at 4")
+
+    if task_type == "task1":
+        if (flags.get("missingOverview") or flags.get("mechanicalCellListing")) and task_score > 5:
+            task_score = 5
+            gates_applied.append(
+                "TA_OVERVIEW_OR_MECHANICAL_CAP: Missing clear overview or mechanical data listing caps TA at 5"
+            )
+    else:
+        if flags.get("unansweredPromptPart") and task_score > 5:
+            task_score = 5
+            gates_applied.append("TR_UNANSWERED_SUBPART_CAP: Unanswered prompt sub-part caps TR at 5")
+        elif flags.get("partialPromptCoverage") and task_score > 6:
+            task_score = 6
+            gates_applied.append("TR_PARTIAL_COVERAGE_CAP: Uneven/partial prompt coverage caps TR at 6")
+
+    if flags.get("heavyMemorizedTemplate") and lr > 4:
+        lr = 4
+        gates_applied.append(
+            "LR_MEMORIZED_TEMPLATE_CAP: Heavy reliance on inappropriate memorized templates caps LR at 4"
+        )
+
+    front_ratio = float((telemetry.get("cohesion_audit") or {}).get("front_loaded_linker_ratio") or 0.0)
+    if front_ratio >= 0.35 and flags.get("mechanicalCohesion") and cc > 6:
+        cc = 6
+        gates_applied.append(
+            "CC_MECHANICAL_LINKER_CAP: Heavy front-loaded linker overuse with mechanical cohesion caps CC at 6"
+        )
+
+    if gra >= 8 and flags.get("hasSystematicGraErrors"):
+        gra = 7
+        gates_applied.append("GRA_SYSTEMATIC_ERROR_CAP: Persistent systematic grammatical errors cap GRA at 7")
+
+    rounded = round_ielts_writing(task_score, cc, lr, gra)
+    return {
+        "criteria": {task_key: task_score, "CC": cc, "LR": lr, "GRA": gra},
+        "raw_average": rounded["raw_average"],
+        "overall_band": rounded["overall_band"],
+        "gates_applied": gates_applied,
+    }
+
+
+# ============================================================================
+# GEMINI MULTIMODAL CALLER (SERVER-SIDE SECRET KEY)
+# ============================================================================
+
+def _normalize_audio_mime(raw_mime: str) -> str:
+    m = (raw_mime or "").split(";")[0].strip().lower()
+    if m in ("audio/mpeg", "audio/mp3"):
+        return "audio/mp3"
+    if m in ("audio/wav", "audio/x-wav", "audio/wave"):
+        return "audio/wav"
+    if m in ("audio/mp4", "audio/x-m4a", "audio/m4a"):
+        return "audio/mp4"
+    if m == "audio/ogg":
+        return "audio/ogg"
+    return "audio/webm"
+
+
+def call_gemini_json(
+    prompt: str,
+    audio_bytes: Optional[bytes] = None,
+    audio_mime: str = "audio/webm",
+) -> Tuple[str, Dict[str, Any], bool, Optional[str]]:
+    api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    if not api_key:
+        raise RuntimeError("Missing GEMINI_API_KEY in Modal secret 'mandy-gemini-secret'.")
+
+    parts: List[Dict[str, Any]] = []
+    audio_attached = False
+    audio_note: Optional[str] = None
+
+    if audio_bytes:
+        if len(audio_bytes) > MAX_INLINE_AUDIO_BYTES:
+            audio_note = f"Audio skipped ({len(audio_bytes) / (1024 * 1024):.1f} MB > 15 MB limit) - graded from transcript + telemetry."
+        else:
+            parts.append(
+                {
+                    "inlineData": {
+                        "mimeType": _normalize_audio_mime(audio_mime),
+                        "data": base64.b64encode(audio_bytes).decode("ascii"),
+                    }
+                }
+            )
+            audio_attached = True
+
+    parts.append({"text": prompt})
+
+    last_err = "Could not reach Gemini API."
+    timeout = 55.0 if audio_attached else 30.0
+
+    with httpx.Client(timeout=timeout) as client:
+        for i, model in enumerate(GEMINI_MODELS):
+            if i > 0:
+                time.sleep(0.9)
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+            try:
+                res = client.post(
+                    url,
+                    json={
+                        "contents": [{"role": "user", "parts": parts}],
+                        "generationConfig": {
+                            "temperature": 0.2,
+                            "responseMimeType": "application/json",
+                        },
+                    },
+                )
+                if res.status_code != 200:
+                    last_err = f"Gemini API ({model}) returned {res.status_code}: {res.text[:220]}"
+                    continue
+                data = res.json()
+                raw_text = (
+                    data.get("candidates", [{}])[0]
+                    .get("content", {})
+                    .get("parts", [{}])[0]
+                    .get("text")
+                )
+                if not raw_text:
+                    last_err = f"Empty response from {model}"
+                    continue
+                return model, json.loads(raw_text), audio_attached, audio_note
+            except Exception as exc:
+                last_err = f"Gemini API ({model}) error: {exc}"
+
+    raise RuntimeError(last_err)
+
+
+# ============================================================================
+# ENDPOINT HANDLERS (ALL RUBRICS & GATES STAY 100% SERVER-SIDE)
+# ============================================================================
+
+def grade_speaking_backend(
+    part: str,
+    question: str,
+    transcript: str,
+    telemetry: Dict[str, Any],
+    past_mistakes: List[str],
+    audio_bytes: Optional[bytes] = None,
+    audio_mime: str = "audio/webm",
+) -> Dict[str, Any]:
+    rubric = load_rubric_md("speaking_examiner_rubric_2027.md")
+    # Strip bulky arrays if present before sending to Gemini
+    compact_telemetry = {
+        k: v for k, v in (telemetry or {}).items() if k not in ("word_heatmap", "spacy_lexical")
+    }
+    prompt = render_template(
+        rubric,
+        {
+            "PART": part,
+            "QUESTION": json.dumps(question),
+            "TRANSCRIPT": json.dumps(transcript),
+            "TELEMETRY": json.dumps(compact_telemetry),
+            "PAST_MISTAKES": json.dumps((past_mistakes or [])[:10]),
+        },
+    )
+    model_used, parsed, audio_attached, audio_note = call_gemini_json(
+        prompt, audio_bytes=audio_bytes, audio_mime=audio_mime
+    )
+
+    l1_count = int(
+        ((compact_telemetry.get("text_telemetry") or {}).get("l1_code_switching") or {}).get(
+            "non_ascii_token_count"
+        )
+        or 0
+    )
+    merged_flags = dict(parsed.get("gate_flags") or {})
+    if l1_count > 0:
+        merged_flags["l1LexicalIntrusion"] = True
+
+    audited = apply_speaking_band_gates(parsed.get("raw_scores") or {}, compact_telemetry, merged_flags)
+    return {
+        "modelUsed": model_used,
+        "audioAttached": audio_attached,
+        "audioAttachNote": audio_note,
+        "audited": audited,
+        "rationale": parsed.get("criterion_rationale") or {},
+        "teacherReviewFlags": parsed.get("teacher_review_flags") or [],
+        "mistakes": parsed.get("full_mistake_inventory") or [],
+        "upgraded_model_snippet": parsed.get("upgraded_model_snippet") or "",
+        "rawGeminiOutput": parsed,
+        "telemetrySentToGemini": compact_telemetry,
+    }
+
+
+def grade_writing_backend(
+    task_type: str,
+    prompt_text: str,
+    essay_text: str,
+    past_mistakes: List[str],
+) -> Dict[str, Any]:
+    telemetry = extract_writing_telemetry(essay_text, task_type=task_type, prompt_text=prompt_text)
+    task_criterion = "TA" if task_type == "task1" else "TR"
+    task_rule = (
+        "TASK 1 DATA FIDELITY: Missing macro-overview or mechanical cell-by-cell listing caps TA at 5."
+        if task_type == "task1"
+        else "TASK 2 PROMPT COVERAGE: Unanswered sub-parts cap TR at 5; partial coverage caps TR at 6."
+    )
+    rubric = load_rubric_md("writing_examiner_rubric_2027.md")
+    prompt = render_template(
+        rubric,
+        {
+            "TASK_TYPE": task_type.upper(),
+            "TASK_CRITERION": task_criterion,
+            "TASK_SPECIFIC_RULE": task_rule,
+            "PROMPT_TEXT": json.dumps(prompt_text),
+            "ESSAY_TEXT": json.dumps(essay_text),
+            "TELEMETRY": json.dumps(telemetry),
+            "PAST_MISTAKES": json.dumps((past_mistakes or [])[:10]),
+        },
+    )
+    model_used, parsed, _, _ = call_gemini_json(prompt)
+    audited = apply_writing_band_gates(
+        parsed.get("raw_scores") or {}, telemetry, parsed.get("gate_flags") or {}, task_type=task_type
+    )
+    return {
+        "modelUsed": model_used,
+        "audited": audited,
+        "rationale": parsed.get("criterion_rationale") or {},
+        "mistakes": parsed.get("full_mistake_inventory") or [],
+        "rawGeminiOutput": parsed,
+        "telemetrySentToGemini": telemetry,
+    }
+
+
+def grade_family_a_backend(
+    mode: str,
+    original_text: str,
+    user_answer: str,
+    target_vocab: List[str],
+    context_prompt: str = "",
+) -> Dict[str, Any]:
+    rubric = load_rubric_md("family_a_vibe_rubric_2027.md")
+    prompt = render_template(
+        rubric,
+        {
+            "MODE": mode or "sentence_reconstruction",
+            "CONTEXT_PROMPT": json.dumps(context_prompt or ""),
+            "ORIGINAL_TEXT": json.dumps(original_text),
+            "TARGET_VOCAB": json.dumps(target_vocab or []),
+            "USER_ANSWER": json.dumps(user_answer),
+        },
+    )
+    model_used, parsed, _, _ = call_gemini_json(prompt)
+    return {"modelUsed": model_used, "parsed": parsed}
+
+
+def run_longitudinal_backend(
+    sessions: List[Dict[str, Any]],
+    past_mistakes: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    rubric = load_rubric_md("longitudinal_coach_rubric_2027.md")
+    prompt = render_template(
+        rubric,
+        {
+            "SESSIONS": json.dumps((sessions or [])[:30]),
+            "PAST_MISTAKES": json.dumps((past_mistakes or [])[:60]),
+        },
+    )
+    model_used, parsed, _, _ = call_gemini_json(prompt)
+    return {"modelUsed": model_used, "parsed": parsed}

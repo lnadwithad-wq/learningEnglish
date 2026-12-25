@@ -13,19 +13,8 @@ import {
   type SpacyLexicalPayload,
   type SpeakingTextTelemetry2027,
 } from './lexicalProfile2027';
-import speakingRubricMd from '../prompts/speaking_examiner_rubric_2027.md?raw';
-import writingRubricMd from '../prompts/writing_examiner_rubric_2027.md?raw';
-import familyAVibeRubricMd from '../prompts/family_a_vibe_rubric_2027.md?raw';
 
 export { extractSpeakingTextTelemetry, type SpacyLexicalPayload, type SpeakingTextTelemetry2027 };
-
-function renderPromptTemplate(template: string, vars: Record<string, string>): string {
-  let out = template;
-  for (const [key, val] of Object.entries(vars)) {
-    out = out.split(`{{${key}}}`).join(val);
-  }
-  return out;
-}
 
 // ============================================================================
 // MODULE 1: AUDIO PREPROCESSING (16 kHz MONO WAV) & PURE-JS YIN PITCH ENGINE
@@ -1115,6 +1104,8 @@ export function formatMistakeDisplay(
   };
 }
 
+// Note: Live .md Examiner rubrics now live privately on Modal backend (`gpu-speech-service/prompts/*.md`)
+// and are NEVER bundled into the browser frontend. These stubs remain only for local unit-test compatibility.
 export function buildSpeakingExaminerPrompt(params: {
   part: string;
   question: string;
@@ -1122,13 +1113,7 @@ export function buildSpeakingExaminerPrompt(params: {
   telemetry: unknown;
   pastMistakes?: string[];
 }) {
-  return renderPromptTemplate(speakingRubricMd, {
-    PART: params.part,
-    QUESTION: JSON.stringify(params.question),
-    TRANSCRIPT: JSON.stringify(params.transcript),
-    TELEMETRY: JSON.stringify(params.telemetry),
-    PAST_MISTAKES: JSON.stringify((params.pastMistakes || []).slice(0, 10)),
-  });
+  return JSON.stringify(params);
 }
 
 export function buildWritingExaminerPrompt(params: {
@@ -1138,22 +1123,7 @@ export function buildWritingExaminerPrompt(params: {
   telemetry: WritingTelemetry;
   pastMistakes?: string[];
 }) {
-  const taskType = params.taskType || 'task2';
-  const taskCriterion = taskType === 'task1' ? 'TA' : 'TR';
-  const taskSpecificRule =
-    taskType === 'task1'
-      ? 'TASK 1 DATA FIDELITY: Missing macro-overview or mechanical cell-by-cell listing caps TA at 5.'
-      : 'TASK 2 PROMPT COVERAGE: Unanswered sub-parts cap TR at 5; partial coverage caps TR at 6.';
-
-  return renderPromptTemplate(writingRubricMd, {
-    TASK_TYPE: taskType.toUpperCase(),
-    TASK_CRITERION: taskCriterion,
-    TASK_SPECIFIC_RULE: taskSpecificRule,
-    PROMPT_TEXT: JSON.stringify(params.promptText),
-    ESSAY_TEXT: JSON.stringify(params.essayText),
-    TELEMETRY: JSON.stringify(params.telemetry),
-    PAST_MISTAKES: JSON.stringify((params.pastMistakes || []).slice(0, 10)),
-  });
+  return JSON.stringify(params);
 }
 
 export function buildFamilyAVibePrompt(params: {
@@ -1163,13 +1133,7 @@ export function buildFamilyAVibePrompt(params: {
   targetVocab?: string[];
   contextPrompt?: string;
 }) {
-  return renderPromptTemplate(familyAVibeRubricMd, {
-    MODE: params.mode || 'sentence_reconstruction',
-    CONTEXT_PROMPT: JSON.stringify(params.contextPrompt || ''),
-    ORIGINAL_TEXT: JSON.stringify(params.originalText),
-    TARGET_VOCAB: JSON.stringify(params.targetVocab || []),
-    USER_ANSWER: JSON.stringify(params.userAnswer),
-  });
+  return JSON.stringify(params);
 }
 
 // ============================================================================

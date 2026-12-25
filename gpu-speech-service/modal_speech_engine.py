@@ -53,8 +53,14 @@ image = (
         "transformers==4.47.1",
         "phonemizer==3.3.0",
         "spacy==3.8.3",
+        "httpx==0.28.1",
     )
     .run_commands("python -m spacy download en_core_web_sm")
+    .add_local_dir(os.path.join(os.path.dirname(__file__), "prompts"), remote_path="/app/prompts")
+    .add_local_file(
+        os.path.join(os.path.dirname(__file__), "examiner_backend.py"),
+        remote_path="/app/examiner_backend.py",
+    )
 )
 
 # Brown (1988) & Suzukida & Saito (2022) HFL vs. LFL Phoneme Sets
@@ -581,13 +587,21 @@ class IeltsSpeechEngine:
                 os.remove(wav_path)
 
 
-@app.function(image=image)
+@app.function(
+    image=image,
+    secrets=[modal.Secret.from_name("mandy-gemini-secret")],
+)
 @modal.asgi_app()
 def web_api():
-    from fastapi import FastAPI, File, Form, UploadFile
+    import json
+    import sys
+    if "/app" not in sys.path:
+        sys.path.insert(0, "/app")
+    from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
     from fastapi.middleware.cors import CORSMiddleware
+    import examiner_backend as eb
 
-    api = FastAPI(title="Mandy 2027 IELTS Speech GPU Engine")
+    api = FastAPI(title="Mandy 2027 IELTS Examiner & Speech Backend")
     api.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
@@ -604,6 +618,8 @@ def web_api():
             "status": "ok",
             "engine": "Faster-Whisper large-v3-turbo + Praat + Dual US/UK wav2vec2 GOP + spaCy",
             "gpu": "NVIDIA L4 (serverless)",
+            "examiner_backend": True,
+            "gemini_key_configured": bool(os.getenv("GEMINI_API_KEY")),
         }
 
     @api.post("/analyze")
@@ -614,5 +630,69 @@ def web_api():
     ):
         raw_bytes = await audio.read()
         return engine.analyze_audio_bytes.remote(raw_bytes, part=part, accent=accent)
+
+    @api.post("/grade/speaking")
+    async def grade_speaking(
+        part: str = Form("part2"),
+        question: str = Form(""),
+        transcript: str = Form(""),
+        telemetry_json: str = Form("{}"),
+        past_mistakes_json: str = Form("[]"),
+        audio: Optional[UploadFile] = File(None),
+    ):
+        try:
+            telemetry = json.loads(telemetry_json or "{}")
+            past_mistakes = json.loads(past_mistakes_json or "[]")
+            audio_bytes = await audio.read() if audio is not None else None
+            audio_mime = (audio.content_type or "audio/webm") if audio is not None else "audio/webm"
+            return eb.grade_speaking_backend(
+                part=part,
+                question=question,
+                transcript=transcript,
+                telemetry=telemetry,
+                past_mistakes=past_mistakes,
+                audio_bytes=audio_bytes,
+                audio_mime=audio_mime,
+            )
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=str(exc))
+
+    @api.post("/grade/writing")
+    async def grade_writing(request: Request):
+        try:
+            body = await request.json()
+            return eb.grade_writing_backend(
+                task_type=body.get("task_type", "task2"),
+                prompt_text=body.get("prompt_text", ""),
+                essay_text=body.get("essay_text", ""),
+                past_mistakes=body.get("past_mistakes", []),
+            )
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=str(exc))
+
+    @api.post("/grade/family-a")
+    async def grade_family_a(request: Request):
+        try:
+            body = await request.json()
+            return eb.grade_family_a_backend(
+                mode=body.get("mode", "sentence_reconstruction"),
+                original_text=body.get("original_text", ""),
+                user_answer=body.get("user_answer", ""),
+                target_vocab=body.get("target_vocab", []),
+                context_prompt=body.get("context_prompt", ""),
+            )
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=str(exc))
+
+    @api.post("/grade/longitudinal")
+    async def grade_longitudinal(request: Request):
+        try:
+            body = await request.json()
+            return eb.run_longitudinal_backend(
+                sessions=body.get("sessions", []),
+                past_mistakes=body.get("past_mistakes", []),
+            )
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=str(exc))
 
     return api

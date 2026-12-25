@@ -34,10 +34,6 @@ import { useLearner } from '../context/LearnerContext';
 import {
   applySpeakingBandGates,
   applyWritingBandGates,
-  buildFamilyAVibePrompt,
-  buildSpeakingExaminerPrompt,
-  buildWritingExaminerPrompt,
-  callExaminerGeminiJson,
   computeComplexityDisfluencyDelta,
   computeMTLD,
   extractSpeakingTextTelemetry,
@@ -47,6 +43,11 @@ import {
   type SpeakingTelemetry,
   type TeacherReviewFlag2027,
 } from '../utils/ieltsMvpEngine';
+import {
+  gradeFamilyAViaBackend,
+  gradeSpeakingViaBackend,
+  gradeWritingViaBackend,
+} from '../utils/examinerBackendClient';
 import {
   analyzeRecordedAudio,
   AZURE_REGIONS,
@@ -782,14 +783,14 @@ export function ExaminerLab2027Page() {
       .map((s) => s.trim())
       .filter(Boolean);
     try {
-      const res = await runGradingJob('lab2027:famA', 'speaking', 'Grading vibe & target recall...', async () => {
-        const prompt = buildFamilyAVibePrompt({
+      const res = await runGradingJob('lab2027:famA', 'speaking', 'Grading vibe & target recall (private backend)...', async () => {
+        const { parsed } = await gradeFamilyAViaBackend<NonNullable<typeof famAResult>>({
           mode: famAMode,
           originalText: famARef,
           userAnswer: famAAnswer,
           targetVocab: targets,
+          baseUrl: customGpuUrl.trim() || undefined,
         });
-        const { parsed } = await callExaminerGeminiJson<NonNullable<typeof famAResult>>(prompt);
         return parsed;
       });
       setFamAResult(res);
@@ -969,39 +970,30 @@ export function ExaminerLab2027Page() {
           .slice(0, 10)
           .map((m) => `${m.error_type}: ${m.quote} -> ${m.correction}`);
 
-        const prompt = buildSpeakingExaminerPrompt({
+        // Call private Modal Examiner Backend (holds GEMINI_API_KEY, .md rubrics & Band Gates server-side!)
+        const backendRes = await gradeSpeakingViaBackend({
           part: spPart,
           question: effectivePrompt,
           transcript: effectiveTranscript,
           telemetry: compactTelemetry,
           pastMistakes: recentPastTags,
+          audioBlob: audioBlobForGemini,
+          baseUrl: customGpuUrl.trim() || undefined,
         });
 
-        const { modelUsed, parsed, audioAttached, audioAttachNote } = await callExaminerGeminiJson<{
-          raw_scores: { FC: number; LR: number; GRA: number; P: number };
-          gate_flags: {
-            comprehensibilityHigh?: boolean;
-            showsBand6PlusSomeBand8Pron?: boolean;
-            hasNonNativeGraError?: boolean;
-            wideComplexRange?: boolean;
-            rarelyImpedes?: boolean;
-            rapidSpeechRhythmCollapse?: boolean;
-            offTopicOrEmptyVerbosity?: boolean;
-            l1LexicalIntrusion?: boolean;
-          };
-          criterion_rationale: Record<string, string>;
-          teacher_review_flags?: TeacherReviewFlag2027[];
-          full_mistake_inventory: MistakeItem2027[];
-          upgraded_model_snippet: string;
-        }>(prompt, { audioBlob: audioBlobForGemini });
+        const {
+          modelUsed,
+          audioAttached,
+          audioAttachNote,
+          audited,
+          rationale,
+          teacherReviewFlags,
+          mistakes,
+          upgraded_model_snippet,
+          rawGeminiOutput,
+          telemetrySentToGemini,
+        } = backendRes;
 
-        const mergedFlags = {
-          ...(parsed.gate_flags || {}),
-          l1LexicalIntrusion:
-            Boolean(parsed.gate_flags?.l1LexicalIntrusion) ||
-            textTelemetry.l1_code_switching.non_ascii_token_count > 0,
-        };
-        const audited = applySpeakingBandGates(parsed.raw_scores, telemetry, mergedFlags);
         const sessId = `sess_${Date.now()}_${spPart}`;
         const mod =
           spPart === 'full_test'
@@ -1023,14 +1015,14 @@ export function ExaminerLab2027Page() {
           audioAttachNote,
           transcriptUsed: effectiveTranscript,
           transcriptSource,
-          rawGeminiOutput: parsed,
-          telemetrySentToGemini: compactTelemetry,
+          rawGeminiOutput,
+          telemetrySentToGemini,
           textTelemetry,
           audited,
-          rationale: parsed.criterion_rationale || {},
-          teacherReviewFlags: parsed.teacher_review_flags || [],
-          mistakes: parsed.full_mistake_inventory || [],
-          upgraded_model_snippet: parsed.upgraded_model_snippet || '',
+          rationale,
+          teacherReviewFlags,
+          mistakes,
+          upgraded_model_snippet,
         });
 
         setSessions(
@@ -1049,23 +1041,23 @@ export function ExaminerLab2027Page() {
             model_used: modelUsed,
             audio_sent_to_gemini: audioAttached,
             overall_band: audited.overall_band,
-            raw_scores_before_gates: parsed.raw_scores,
+            raw_scores_before_gates: rawGeminiOutput?.raw_scores,
             criteria: audited.criteria,
-            criterion_rationale: parsed.criterion_rationale || {},
+            criterion_rationale: rationale,
             gates_applied: audited.gates_applied,
-            teacher_review_flags: parsed.teacher_review_flags || [],
-            upgraded_model_snippet: parsed.upgraded_model_snippet || '',
+            teacher_review_flags: teacherReviewFlags,
+            upgraded_model_snippet,
             stress_timing_ratio: analysis?.stressTimingRatio,
             snr_db: analysis?.snrDb,
             speaking_telemetry: telemetry,
             pitch_telemetry: analysis?.pitchTelemetry,
-            mistakes: parsed.full_mistake_inventory || [],
-            raw_gemini_output: parsed,
-            telemetry_sent_to_gemini: compactTelemetry,
-            mistake_count: (parsed.full_mistake_inventory || []).length,
+            mistakes,
+            raw_gemini_output: rawGeminiOutput,
+            telemetry_sent_to_gemini: telemetrySentToGemini,
+            mistake_count: mistakes.length,
           })
         );
-        setPastMistakes(appendPastMistakes(sessId, mod, parsed.full_mistake_inventory || []));
+        setPastMistakes(appendPastMistakes(sessId, mod, mistakes));
         playCorrect();
         showToast(`Examiner graded: Band ${audited.overall_band.toFixed(1)} (saved to Bank)`);
       });
@@ -1074,56 +1066,44 @@ export function ExaminerLab2027Page() {
     }
   };
 
-  // ---- RUN FAMILY B WRITING EXAMINER (+ LIVE AWE TELEMETRY + BAND GATES) ----
+  // ---- RUN FAMILY B WRITING EXAMINER (PRIVATE MODAL BACKEND) ----
   const handleGradeWritingB = async () => {
     if (!wtEssay.trim()) return;
     setLabErr(null);
     try {
-      await runGradingJob('lab2027:wtB', 'writing', 'Auditing AWE telemetry & May 2023 rubric...', async () => {
+      await runGradingJob('lab2027:wtB', 'writing', 'Auditing AWE telemetry & May 2023 rubric (private backend)...', async () => {
         const recentPastTags = pastMistakes
           .filter((m) => m.module.startsWith('WT'))
           .slice(0, 10)
           .map((m) => `${m.error_type}: ${m.quote} -> ${m.correction}`);
 
-        const prompt = buildWritingExaminerPrompt({
+        const backendRes = await gradeWritingViaBackend({
           taskType: wtType,
           promptText: wtPrompt,
           essayText: wtEssay,
-          telemetry: liveWritingTelemetry,
           pastMistakes: recentPastTags,
+          baseUrl: customGpuUrl.trim() || undefined,
         });
 
-        const { modelUsed, parsed } = await callExaminerGeminiJson<{
-          raw_scores: { TA?: number; TR?: number; CC: number; LR: number; GRA: number };
-          gate_flags: {
-            missingOverview?: boolean;
-            mechanicalCellListing?: boolean;
-            unansweredPromptPart?: boolean;
-            partialPromptCoverage?: boolean;
-            heavyMemorizedTemplate?: boolean;
-            mechanicalCohesion?: boolean;
-            hasSystematicGraErrors?: boolean;
-          };
-          criterion_rationale: Record<string, string>;
-          full_mistake_inventory: MistakeItem2027[];
-        }>(prompt);
+        const {
+          modelUsed,
+          audited,
+          rationale,
+          mistakes,
+          rawGeminiOutput,
+          telemetrySentToGemini,
+        } = backendRes;
 
-        const audited = applyWritingBandGates(
-          parsed.raw_scores,
-          liveWritingTelemetry,
-          parsed.gate_flags,
-          wtType
-        );
         const sessId = `sess_${Date.now()}_${wtType}`;
         const mod = wtType === 'task1' ? 'WT1' : 'WT2';
         setWtGradeResult({
           sessionId: sessId,
           modelUsed,
-          rawGeminiOutput: parsed,
-          telemetrySentToGemini: liveWritingTelemetry,
+          rawGeminiOutput,
+          telemetrySentToGemini,
           audited,
-          rationale: parsed.criterion_rationale || {},
-          mistakes: parsed.full_mistake_inventory || [],
+          rationale,
+          mistakes,
         });
 
         setSessions(
@@ -1136,18 +1116,18 @@ export function ExaminerLab2027Page() {
             provider: 'writing',
             model_used: modelUsed,
             overall_band: audited.overall_band,
-            raw_scores_before_gates: parsed.raw_scores as Record<string, number>,
+            raw_scores_before_gates: rawGeminiOutput?.raw_scores,
             criteria: audited.criteria,
-            criterion_rationale: parsed.criterion_rationale || {},
+            criterion_rationale: rationale,
             gates_applied: audited.gates_applied,
             writing_telemetry: liveWritingTelemetry,
-            mistakes: parsed.full_mistake_inventory || [],
-            raw_gemini_output: parsed,
-            telemetry_sent_to_gemini: liveWritingTelemetry,
-            mistake_count: (parsed.full_mistake_inventory || []).length,
+            mistakes,
+            raw_gemini_output: rawGeminiOutput,
+            telemetry_sent_to_gemini: telemetrySentToGemini,
+            mistake_count: mistakes.length,
           })
         );
-        setPastMistakes(appendPastMistakes(sessId, mod, parsed.full_mistake_inventory || []));
+        setPastMistakes(appendPastMistakes(sessId, mod, mistakes));
         playCorrect();
         showToast(`Writing Examiner graded: Band ${audited.overall_band.toFixed(1)} (saved to Bank)`);
       });

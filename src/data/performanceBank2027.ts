@@ -9,9 +9,8 @@
  *    Mandy can replay AND download any recording (.webm/.wav/.mp3) anytime to judge herself!
  */
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import longitudinalCoachMd from '../prompts/longitudinal_coach_rubric_2027.md?raw';
+import { runLongitudinalViaBackend } from '../utils/examinerBackendClient';
 import {
-  callExaminerGeminiJson,
   type MistakeDisplayMode,
   type MistakeItem2027,
   type PitchTelemetry,
@@ -265,12 +264,9 @@ export async function runLongitudinalDiagnostic(
     pitch: s.pitch_telemetry,
   }));
 
-  const prompt = longitudinalCoachMd
-    .split('{{SESSIONS}}')
-    .join(JSON.stringify(compactSessions))
-    .split('{{PAST_MISTAKES}}')
-    .join(JSON.stringify(mistakes.slice(0, 60)));
-
-  const { parsed } = await callExaminerGeminiJson<LongitudinalDiagnosticReport>(prompt);
+  const { parsed } = await runLongitudinalViaBackend<LongitudinalDiagnosticReport>({
+    sessions: compactSessions,
+    pastMistakes: mistakes.slice(0, 60),
+  });
   return parsed;
 }
