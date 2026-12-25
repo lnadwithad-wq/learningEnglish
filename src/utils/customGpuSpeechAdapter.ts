@@ -15,6 +15,8 @@ const GPU_URL_KEY = 'mandy_2027_custom_gpu_url';
 const ENGINE_KEY = 'mandy_2027_speech_engine';
 const ACCENT_KEY = 'mandy_2027_accent_target';
 
+const DEFAULT_MODAL_GPU_URL = 'https://lnad-withad--mandy-ielts-2027-speech-web-api.us-east.modal.run';
+
 export function getCustomGpuUrl(): string {
   const envUrl = ((import.meta.env.VITE_CUSTOM_GPU_URL as string | undefined) || '').trim();
   try {
@@ -23,7 +25,7 @@ export function getCustomGpuUrl(): string {
   } catch {
     // ignore
   }
-  return envUrl.replace(/\/+$/, '');
+  return (envUrl || DEFAULT_MODAL_GPU_URL).replace(/\/+$/, '');
 }
 
 export function setCustomGpuUrl(url: string): void {

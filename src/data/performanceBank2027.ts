@@ -23,7 +23,7 @@ import {
 export interface PerformanceSession2027 {
   session_id: string;
   recorded_at: string;
-  module: 'SP1' | 'SP2' | 'SP3' | 'WT1' | 'WT2' | 'FamilyA';
+  module: 'SP1' | 'SP2' | 'SP3' | 'SP_FULL' | 'WT1' | 'WT2' | 'FamilyA';
   question: string;
   transcript_or_essay: string;
   transcript_source?: 'azure_stt' | 'custom_gpu' | 'web_speech_or_typed';

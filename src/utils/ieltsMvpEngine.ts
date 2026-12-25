@@ -1181,7 +1181,34 @@ const GEMINI_MODELS = [
   'gemini-3.5-flash',
 ] as const;
 
-const MAX_INLINE_AUDIO_BYTES = 15 * 1024 * 1024; // 15 MB safety guard for browser base64 inlineData
+const MAX_INLINE_AUDIO_BYTES = 15 * 1024 * 1024; // 15 MB hard ceiling for browser base64 inlineData
+const AUTO_DOWNSAMPLE_THRESHOLD_BYTES = 9 * 1024 * 1024; // Auto-downsample >9 MB WAV/audio to lossless 16 kHz mono WAV (~1.9 MB/min)
+
+async function compressLargeAudioToMono16kWav(blob: Blob): Promise<Blob | null> {
+  if (typeof window === 'undefined') return null;
+  const AudioCtx =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AudioCtx) return null;
+  const ctx = new AudioCtx();
+  try {
+    const arrBuf = await blob.arrayBuffer();
+    const audioBuf = await ctx.decodeAudioData(arrBuf);
+    const len = audioBuf.length;
+    const mono = new Float32Array(len);
+    const numCh = audioBuf.numberOfChannels;
+    for (let ch = 0; ch < numCh; ch++) {
+      const data = audioBuf.getChannelData(ch);
+      for (let i = 0; i < len; i++) mono[i] += data[i] / numCh;
+    }
+    const wavBuf = encodeWav16kMono(mono, audioBuf.sampleRate);
+    return new Blob([wavBuf], { type: 'audio/wav' });
+  } catch {
+    return null;
+  } finally {
+    ctx.close().catch(() => {});
+  }
+}
 
 function normalizeGeminiAudioMime(rawMime: string): string {
   const m = (rawMime || '').split(';')[0].trim().toLowerCase();
@@ -1216,15 +1243,23 @@ export async function callExaminerGeminiJson<T>(
   let audioPart: { inlineData: { mimeType: string; data: string } } | null = null;
   let audioAttachNote: string | undefined;
 
-  if (options?.audioBlob) {
-    if (options.audioBlob.size > MAX_INLINE_AUDIO_BYTES) {
-      audioAttachNote = `Audio skipped (${(options.audioBlob.size / (1024 * 1024)).toFixed(1)} MB > 15 MB limit) — graded from transcript + telemetry.`;
-    } else if (options.audioBlob.size > 0) {
+  if (options?.audioBlob && options.audioBlob.size > 0) {
+    let targetBlob = options.audioBlob;
+    if (targetBlob.size > AUTO_DOWNSAMPLE_THRESHOLD_BYTES) {
+      const shrunk = await compressLargeAudioToMono16kWav(targetBlob);
+      if (shrunk && shrunk.size < targetBlob.size) {
+        audioAttachNote = `Auto-downsampled ${(targetBlob.size / (1024 * 1024)).toFixed(1)} MB audio to ${(shrunk.size / (1024 * 1024)).toFixed(1)} MB 16 kHz mono WAV for Gemini Native Audio.`;
+        targetBlob = shrunk;
+      }
+    }
+    if (targetBlob.size > MAX_INLINE_AUDIO_BYTES) {
+      audioAttachNote = `Audio skipped (${(targetBlob.size / (1024 * 1024)).toFixed(1)} MB > 15 MB limit) — graded from transcript + telemetry.`;
+    } else {
       try {
-        const b64 = await blobToBase64(options.audioBlob);
+        const b64 = await blobToBase64(targetBlob);
         audioPart = {
           inlineData: {
-            mimeType: normalizeGeminiAudioMime(options.audioBlob.type),
+            mimeType: normalizeGeminiAudioMime(targetBlob.type),
             data: b64,
           },
         };

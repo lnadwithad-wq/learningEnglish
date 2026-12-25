@@ -38,6 +38,7 @@ import {
   buildSpeakingExaminerPrompt,
   buildWritingExaminerPrompt,
   callExaminerGeminiJson,
+  computeComplexityDisfluencyDelta,
   computeMTLD,
   extractSpeakingTextTelemetry,
   extractWritingTelemetry,
@@ -613,8 +614,8 @@ export function ExaminerLab2027Page() {
     full_mistake_inventory: MistakeItem2027[];
   } | null>(null);
 
-  // ---- TAB 2: SPEAKING EXAMINER (FAMILY B + STRICT SP2 TIMER) ----
-  const [spPart, setSpPart] = useState<'part1' | 'part2' | 'part3'>('part2');
+  // ---- TAB 2: SPEAKING EXAMINER (FAMILY B + STRICT SP2 TIMER + FULL 3-PART TEST) ----
+  const [spPart, setSpPart] = useState<'part1' | 'part2' | 'part3' | 'full_test'>('part2');
   const [spPrompt, setSpPrompt] = useState(
     'Describe a website you often visit. You should say: what it is, how you found it, what you do on it, and explain why you visit it so often.'
   );
@@ -625,6 +626,29 @@ export function ExaminerLab2027Page() {
   const [spAudioName, setSpAudioName] = useState<string | null>(null);
   const [spAudioUrl, setSpAudioUrl] = useState<string | null>(null);
   const audioUploadRef = useRef<HTMLInputElement | null>(null);
+
+  // Full 3-Part Test state (unlocks Official Note (ii) full-test averaging + FC.1.3.3 delta)
+  const [ftPrompts, setFtPrompts] = useState({
+    part1: 'Do you enjoy spending time online? What kind of websites do you usually visit?',
+    part2: 'Describe a website you often visit. You should say: what it is, how you found it, what you do on it, and explain why you visit it so often.',
+    part3: 'How has the internet changed the way people learn new skills compared to the past?',
+  });
+  const [ftTranscripts, setFtTranscripts] = useState({ part1: '', part2: '', part3: '' });
+  const [ftAudioBlobs, setFtAudioBlobs] = useState<{ part1: Blob | null; part2: Blob | null; part3: Blob | null }>({
+    part1: null,
+    part2: null,
+    part3: null,
+  });
+  const [ftAudioNames, setFtAudioNames] = useState<{ part1: string | null; part2: string | null; part3: string | null }>({
+    part1: null,
+    part2: null,
+    part3: null,
+  });
+  const ftUploadRefs = {
+    part1: useRef<HTMLInputElement | null>(null),
+    part2: useRef<HTMLInputElement | null>(null),
+    part3: useRef<HTMLInputElement | null>(null),
+  };
   const [spPhase, setSpPhase] = useState<Sp2Phase>('idle');
   const [spTimerSec, setSpTimerSec] = useState<number>(0);
   const [spAudioAnalysis, setSpAudioAnalysis] = useState<AudioAnalysisResult | null>(null);
@@ -793,65 +817,140 @@ export function ExaminerLab2027Page() {
     }
   };
 
-  // ---- RUN FAMILY B SPEAKING EXAMINER (+ AZURE F0 / YIN PITCH / BAND GATES) ----
+  // ---- RUN FAMILY B SPEAKING EXAMINER (+ AZURE F0 / CUSTOM GPU / NATIVE AUDIO / FULL 3-PART TEST) ----
+  const runSinglePartAudioEngine = async (
+    blob: Blob,
+    partKey: 'part1' | 'part2' | 'part3'
+  ): Promise<AudioAnalysisResult> => {
+    if (speechEngine === 'custom_gpu' && customGpuUrl.trim()) {
+      try {
+        return await analyzeWithCustomGpu({
+          audioBlob: blob,
+          part: partKey,
+          accent: accentTarget,
+          baseUrl: customGpuUrl.trim(),
+        });
+      } catch (gpuErr) {
+        const msg = String(gpuErr instanceof Error ? gpuErr.message : gpuErr);
+        const fallback = await analyzeRecordedAudio({ audioBlob: blob, part: partKey });
+        fallback.notice = `Custom GPU error (${msg}) — fell back to ${fallback.provider}.`;
+        return fallback;
+      }
+    }
+    const res = await analyzeRecordedAudio({ audioBlob: blob, part: partKey });
+    setUsedAzureSec(azureQuotaController.getUsedSeconds());
+    return res;
+  };
+
   const handleGradeSpeakingB = async () => {
     stopAllVoiceRecorders();
-    if (!spTranscript.trim() && !spAudioBlob) {
-      showToast('Record or type your spoken response first');
+    const isFullTest = spPart === 'full_test';
+    if (isFullTest) {
+      const hasAny =
+        Boolean(ftAudioBlobs.part1 || ftAudioBlobs.part2 || ftAudioBlobs.part3) ||
+        Boolean(ftTranscripts.part1.trim() || ftTranscripts.part2.trim() || ftTranscripts.part3.trim());
+      if (!hasAny) {
+        showToast('Record, upload, or type at least one part first');
+        return;
+      }
+    } else if (!spTranscript.trim() && !spAudioBlob) {
+      showToast('Record, upload, or type your spoken response first');
       return;
     }
+
     setLabErr(null);
     try {
-      await runGradingJob('lab2027:spB', 'speaking', 'Analyzing audio & IELTS rubric...', async () => {
+      await runGradingJob(
+        'lab2027:spB',
+        'speaking',
+        isFullTest ? 'Analyzing Full 3-Part Test (P1+P2+P3)...' : 'Analyzing audio & IELTS rubric...',
+        async () => {
         let analysis: AudioAnalysisResult | null = null;
         let telemetry: SpeakingTelemetry = { part: spPart };
+        let effectiveTranscript = '';
+        let transcriptSource: 'custom_gpu' | 'azure_stt' | 'web_speech_or_typed' = 'web_speech_or_typed';
+        let audioBlobForGemini: Blob | null = spAudioBlob;
+        let effectivePrompt = spPrompt;
 
-        if (spAudioBlob) {
-          if (speechEngine === 'custom_gpu' && customGpuUrl.trim()) {
-            try {
-              analysis = await analyzeWithCustomGpu({
-                audioBlob: spAudioBlob,
-                part: spPart,
-                accent: accentTarget,
-                baseUrl: customGpuUrl.trim(),
-              });
-            } catch (gpuErr) {
-              // Graceful fallback to Azure / local YIN if Modal endpoint is unreachable
-              const msg = String(gpuErr instanceof Error ? gpuErr.message : gpuErr);
-              analysis = await analyzeRecordedAudio({
-                audioBlob: spAudioBlob,
-                part: spPart,
-              });
-              analysis.notice = `Custom GPU error (${msg}) — fell back to ${analysis.provider}.`;
-            }
-          } else {
-            analysis = await analyzeRecordedAudio({
-              audioBlob: spAudioBlob,
-              part: spPart,
-            });
-            setUsedAzureSec(azureQuotaController.getUsedSeconds());
+        if (isFullTest) {
+          const p1Analysis = ftAudioBlobs.part1
+            ? await runSinglePartAudioEngine(ftAudioBlobs.part1, 'part1')
+            : null;
+          const p2Analysis = ftAudioBlobs.part2
+            ? await runSinglePartAudioEngine(ftAudioBlobs.part2, 'part2')
+            : null;
+          const p3Analysis = ftAudioBlobs.part3
+            ? await runSinglePartAudioEngine(ftAudioBlobs.part3, 'part3')
+            : null;
+
+          const p1Text = (p1Analysis?.azureTranscript?.trim() || ftTranscripts.part1.trim());
+          const p2Text = (p2Analysis?.azureTranscript?.trim() || ftTranscripts.part2.trim());
+          const p3Text = (p3Analysis?.azureTranscript?.trim() || ftTranscripts.part3.trim());
+
+          effectiveTranscript = [
+            p1Text ? `[PART 1]\n${p1Text}` : '',
+            p2Text ? `[PART 2]\n${p2Text}` : '',
+            p3Text ? `[PART 3]\n${p3Text}` : '',
+          ]
+            .filter(Boolean)
+            .join('\n\n');
+
+          if (!effectiveTranscript) {
+            throw new Error('No transcript detected across Parts 1-3.');
           }
-          telemetry = analysis.speakingTelemetry;
-          setSpAudioAnalysis(analysis);
-        }
 
-        // Prefer Custom GPU / Azure neural transcript when available; fall back to Web Speech / typed
-        const usedNeuralStt = Boolean(analysis?.azureTranscript?.trim());
-        const transcriptSource: 'custom_gpu' | 'azure_stt' | 'web_speech_or_typed' = usedNeuralStt
-          ? analysis?.provider === 'custom_gpu'
-            ? 'custom_gpu'
-            : 'azure_stt'
-          : 'web_speech_or_typed';
-        const effectiveTranscript = usedNeuralStt
-          ? analysis!.azureTranscript!.trim()
-          : spTranscript.trim();
-        if (!effectiveTranscript) {
-          throw new Error('No transcript detected. Please speak or type your answer.');
+          effectivePrompt = `FULL 3-PART IELTS SPEAKING TEST (Official Note ii)\nPart 1: ${ftPrompts.part1}\nPart 2: ${ftPrompts.part2}\nPart 3: ${ftPrompts.part3}`;
+          analysis = p2Analysis || p3Analysis || p1Analysis;
+          if (analysis) setSpAudioAnalysis(analysis);
+          audioBlobForGemini = ftAudioBlobs.part2 || ftAudioBlobs.part3 || ftAudioBlobs.part1;
+
+          const usedNeural = Boolean(p1Analysis?.azureTranscript || p2Analysis?.azureTranscript || p3Analysis?.azureTranscript);
+          transcriptSource = usedNeural
+            ? analysis?.provider === 'custom_gpu'
+              ? 'custom_gpu'
+              : 'azure_stt'
+            : 'web_speech_or_typed';
+
+          const delta = computeComplexityDisfluencyDelta(
+            p1Analysis?.speakingTelemetry,
+            p3Analysis?.speakingTelemetry
+          );
+          const totalDur =
+            (p1Analysis?.durationSec || 0) +
+            (p2Analysis?.durationSec || 0) +
+            (p3Analysis?.durationSec || 0);
+
+          telemetry = {
+            ...(analysis?.speakingTelemetry || { part: 'full_test' }),
+            part: 'full_test',
+            duration_sec: totalDur || analysis?.durationSec,
+            complexity_disfluency_delta: delta,
+          };
+        } else {
+          if (spAudioBlob) {
+            analysis = await runSinglePartAudioEngine(spAudioBlob, spPart);
+            telemetry = analysis.speakingTelemetry;
+            setSpAudioAnalysis(analysis);
+          }
+
+          // Prefer Custom GPU / Azure neural transcript when available; fall back to Web Speech / typed
+          const usedNeuralStt = Boolean(analysis?.azureTranscript?.trim());
+          transcriptSource = usedNeuralStt
+            ? analysis?.provider === 'custom_gpu'
+              ? 'custom_gpu'
+              : 'azure_stt'
+            : 'web_speech_or_typed';
+          effectiveTranscript = usedNeuralStt
+            ? analysis!.azureTranscript!.trim()
+            : spTranscript.trim();
+          if (!effectiveTranscript) {
+            throw new Error('No transcript detected. Please speak or type your answer.');
+          }
         }
 
         // Wave 1 Pure-JS Speaking Text Telemetry (K1/K2/AWL/Off-List, MTLD, Pruned SR, Turn Sustainability, L1, Modals, Contractions)
         const textTelemetry = extractSpeakingTextTelemetry(effectiveTranscript, {
-          part: spPart,
+          part: isFullTest ? 'part2' : spPart,
           durationSec: analysis?.durationSec ?? telemetry.duration_sec,
           computeMtldFn: computeMTLD,
         });
@@ -867,7 +966,7 @@ export function ExaminerLab2027Page() {
 
         const prompt = buildSpeakingExaminerPrompt({
           part: spPart,
-          question: spPrompt,
+          question: effectivePrompt,
           transcript: effectiveTranscript,
           telemetry: compactTelemetry,
           pastMistakes: recentPastTags,
@@ -889,7 +988,7 @@ export function ExaminerLab2027Page() {
           teacher_review_flags?: TeacherReviewFlag2027[];
           full_mistake_inventory: MistakeItem2027[];
           upgraded_model_snippet: string;
-        }>(prompt, { audioBlob: spAudioBlob });
+        }>(prompt, { audioBlob: audioBlobForGemini });
 
         const mergedFlags = {
           ...(parsed.gate_flags || {}),
@@ -899,10 +998,17 @@ export function ExaminerLab2027Page() {
         };
         const audited = applySpeakingBandGates(parsed.raw_scores, telemetry, mergedFlags);
         const sessId = `sess_${Date.now()}_${spPart}`;
-        const mod = spPart === 'part1' ? 'SP1' : spPart === 'part2' ? 'SP2' : 'SP3';
+        const mod =
+          spPart === 'full_test'
+            ? 'SP_FULL'
+            : spPart === 'part1'
+              ? 'SP1'
+              : spPart === 'part2'
+                ? 'SP2'
+                : 'SP3';
 
-        if (spAudioBlob) {
-          await saveSessionAudioBlob(sessId, spAudioBlob);
+        if (audioBlobForGemini) {
+          await saveSessionAudioBlob(sessId, audioBlobForGemini);
         }
 
         setSpGradeResult({
@@ -927,12 +1033,12 @@ export function ExaminerLab2027Page() {
             session_id: sessId,
             recorded_at: new Date().toISOString(),
             module: mod,
-            question: spPrompt,
+            question: effectivePrompt,
             transcript_or_essay: effectiveTranscript,
             transcript_source: transcriptSource,
-            audio_duration_sec: analysis?.durationSec,
-            has_audio: Boolean(spAudioBlob),
-            audio_mime: spAudioBlob?.type || undefined,
+            audio_duration_sec: telemetry.duration_sec ?? analysis?.durationSec,
+            has_audio: Boolean(audioBlobForGemini),
+            audio_mime: audioBlobForGemini?.type || undefined,
             provider: analysis?.provider ?? 'web_speech_local',
             provider_detail: analysis?.regionUsed,
             model_used: modelUsed,
@@ -1597,6 +1703,7 @@ export function ExaminerLab2027Page() {
                     ['part1', 'Part 1'],
                     ['part2', 'Part 2 (Strict Timer)'],
                     ['part3', 'Part 3'],
+                    ['full_test', 'Full Test (P1+P2+P3)'],
                   ] as const
                 ).map(([id, label]) => (
                   <button
@@ -1614,6 +1721,85 @@ export function ExaminerLab2027Page() {
               </div>
             </div>
 
+            {spPart === 'full_test' ? (
+              <div className="stack-sm">
+                <p className="muted" style={{ fontSize: 12.5 }}>
+                  Official Note (ii) Full-Test Mode: upload or record Parts 1, 2, and 3 together to unlock automatic{' '}
+                  <strong>FC.1.3.3 Complexity-Induced Disfluency Delta</strong> (Part 3 vs. Part 1) and full-test band averaging.
+                </p>
+                {(['part1', 'part2', 'part3'] as const).map((pk) => {
+                  const title =
+                    pk === 'part1'
+                      ? 'Part 1 — Familiar Questions'
+                      : pk === 'part2'
+                        ? 'Part 2 — 2-Minute Long Turn'
+                        : 'Part 3 — Abstract Discussion';
+                  return (
+                    <div key={pk} className="lab-dnd-row stack-xs">
+                      <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+                        <strong style={{ fontSize: 13.5 }}>{title}</strong>
+                        <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                          <VoiceRecordTranscribeButton
+                            onTranscriptCommit={(chunk) =>
+                              setFtTranscripts((prev) => ({
+                                ...prev,
+                                [pk]: prev[pk].trim() ? `${prev[pk].trim()} ${chunk}` : chunk,
+                              }))
+                            }
+                            onAudioReady={(blob) => {
+                              setFtAudioBlobs((prev) => ({ ...prev, [pk]: blob }));
+                              setFtAudioNames((prev) => ({ ...prev, [pk]: `${pk}_recording.webm` }));
+                            }}
+                          />
+                          <input
+                            ref={ftUploadRefs[pk]}
+                            type="file"
+                            accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg"
+                            style={{ display: 'none' }}
+                            onChange={(e) => {
+                              const f = e.target.files?.[0];
+                              if (!f) return;
+                              setFtAudioBlobs((prev) => ({ ...prev, [pk]: f }));
+                              setFtAudioNames((prev) => ({ ...prev, [pk]: f.name }));
+                              showToast(`Loaded ${title}: ${f.name}`);
+                              e.target.value = '';
+                            }}
+                          />
+                          <button
+                            type="button"
+                            className="ghost"
+                            style={{ fontSize: 12, padding: '5px 9px' }}
+                            onClick={() => ftUploadRefs[pk].current?.click()}
+                          >
+                            <Upload size={13} />
+                            Upload {pk.toUpperCase()}
+                          </button>
+                          {ftAudioNames[pk] && (
+                            <span className="pill pill-green" style={{ fontSize: 11 }}>
+                              {ftAudioNames[pk]}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <input
+                        type="text"
+                        value={ftPrompts[pk]}
+                        onChange={(e) => setFtPrompts((prev) => ({ ...prev, [pk]: e.target.value }))}
+                        style={{ width: '100%', fontSize: 13 }}
+                      />
+                      <textarea
+                        rows={2}
+                        value={ftTranscripts[pk]}
+                        onChange={(e) => setFtTranscripts((prev) => ({ ...prev, [pk]: e.target.value }))}
+                        placeholder={`Optional ${pk.toUpperCase()} transcript (auto-transcribed by Whisper / Azure if audio uploaded)...`}
+                        style={{ width: '100%', fontSize: 13 }}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <>
             <textarea
               rows={2}
               value={spPrompt}
@@ -1772,6 +1958,8 @@ export function ExaminerLab2027Page() {
                 lineHeight: 1.6,
               }}
             />
+              </>
+            )}
 
             {spJob && (
               <BearProgressBar
@@ -1790,6 +1978,9 @@ export function ExaminerLab2027Page() {
                   setSpTranscript('');
                   setSpAudioBlob(null);
                   setSpAudioName(null);
+                  setFtTranscripts({ part1: '', part2: '', part3: '' });
+                  setFtAudioBlobs({ part1: null, part2: null, part3: null });
+                  setFtAudioNames({ part1: null, part2: null, part3: null });
                   setSpGradeResult(null);
                   setSpAudioAnalysis(null);
                 }}
@@ -1801,11 +1992,20 @@ export function ExaminerLab2027Page() {
                 type="button"
                 className="primary"
                 style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
-                disabled={(!spTranscript.trim() && !spAudioBlob) || Boolean(spJob && !spJob.done)}
+                disabled={
+                  (spPart === 'full_test'
+                    ? !ftAudioBlobs.part1 &&
+                      !ftAudioBlobs.part2 &&
+                      !ftAudioBlobs.part3 &&
+                      !ftTranscripts.part1.trim() &&
+                      !ftTranscripts.part2.trim() &&
+                      !ftTranscripts.part3.trim()
+                    : !spTranscript.trim() && !spAudioBlob) || Boolean(spJob && !spJob.done)
+                }
                 onClick={handleGradeSpeakingB}
               >
                 <Award size={15} />
-                Grade with IELTS Examiner
+                {spPart === 'full_test' ? 'Grade Full 3-Part Test (Note ii)' : 'Grade with IELTS Examiner'}
               </button>
             </div>
           </section>
@@ -1960,6 +2160,16 @@ export function ExaminerLab2027Page() {
                         L1 Tokens: {spGradeResult.textTelemetry.l1_code_switching.examples.join(', ')}
                       </span>
                     )}
+                    {(() => {
+                      const delta = (spGradeResult.telemetrySentToGemini as { complexity_disfluency_delta?: { mid_clause_pause_ratio_delta: number; mlr_drop_syllables: number } | null })?.complexity_disfluency_delta;
+                      if (!delta) return null;
+                      return (
+                        <span className="pill pill-gold" style={{ fontSize: 11.5 }}>
+                          FC.1.3.3 P3-P1 Delta: {delta.mid_clause_pause_ratio_delta >= 0 ? '+' : ''}
+                          {delta.mid_clause_pause_ratio_delta} mid-pause / MLR drop {delta.mlr_drop_syllables}
+                        </span>
+                      );
+                    })()}
                   </div>
                 </div>
               )}
