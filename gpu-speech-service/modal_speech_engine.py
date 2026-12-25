@@ -72,6 +72,62 @@ HFL_CONSONANTS = {
     "p", "b", "m", "n", "l", "r", "ɹ", "f", "h", "t", "d", "k", "g", "ɡ", "s", "z", "v", "w"
 }
 LFL_ACCENT_ONLY = {"θ", "ð", "ʃ", "ʒ", "dʒ", "tʃ", "j", "ʊ", "uː", "u"}
+
+# English Function Words & Natural Connected-Speech Weak-Form IPA Variants (P.3.2.1)
+# Native & Band 8-9 speakers reduce these to schwa/elided forms — NEVER penalize weak forms as HFL errors!
+WEAK_FORM_VARIANTS: Dict[str, List[List[str]]] = {
+    "a": [["ə"], ["eɪ"]],
+    "an": [["ə", "n"], ["n"], ["æ", "n"]],
+    "the": [["ð", "ə"], ["ð", "i"], ["d", "ə"]],
+    "and": [["ə", "n"], ["n"], ["ə", "n", "d"], ["æ", "n", "d"]],
+    "of": [["ə", "v"], ["ə"], ["ʌ", "v"]],
+    "to": [["t", "ə"], ["d", "ə"], ["t", "uː"]],
+    "for": [["f", "ə"], ["f", "ɚ"], ["f", "ɔː"]],
+    "are": [["ə"], ["ɚ"], ["ɑː"]],
+    "was": [["w", "ə", "z"], ["w", "ɒ", "z"]],
+    "were": [["w", "ə"], ["w", "ɚ"], ["w", "ɜː"]],
+    "do": [["d", "ə"], ["d", "u"], ["d", "uː"]],
+    "you": [["j", "ə"], ["j", "u"], ["j", "uː"]],
+    "your": [["j", "ə"], ["j", "ɚ"], ["j", "ɔː"]],
+    "have": [["h", "ə", "v"], ["ə", "v"], ["v"], ["h", "æ", "v"]],
+    "has": [["h", "ə", "z"], ["ə", "z"], ["z"], ["h", "æ", "z"]],
+    "had": [["h", "ə", "d"], ["ə", "d"], ["d"], ["h", "æ", "d"]],
+    "can": [["k", "ə", "n"], ["k", "n"], ["k", "æ", "n"]],
+    "could": [["k", "ə", "d"], ["k", "ʊ", "d"]],
+    "would": [["w", "ə", "d"], ["ə", "d"], ["w", "ʊ", "d"]],
+    "should": [["ʃ", "ə", "d"], ["ʃ", "ʊ", "d"]],
+    "at": [["ə", "t"], ["æ", "t"]],
+    "from": [["f", "r", "ə", "m"], ["f", "r", "ɒ", "m"]],
+    "as": [["ə", "z"], ["æ", "z"]],
+    "that": [["ð", "ə", "t"], ["ð", "æ", "t"]],
+    "than": [["ð", "ə", "n"], ["ð", "æ", "n"]],
+    "some": [["s", "ə", "m"], ["s", "ʌ", "m"]],
+    "but": [["b", "ə", "t"], ["b", "ʌ", "t"]],
+    "or": [["ə"], ["ɚ"], ["ɔː"]],
+    "because": [["b", "ɪ", "k", "ə", "z"], ["k", "ə", "z"], ["b", "ɪ", "k", "ɒ", "z"]],
+    "actually": [
+        ["æ", "k", "tʃ", "u", "ə", "l", "i"],
+        ["æ", "k", "ʃ", "ə", "l", "i"],
+        ["æ", "k", "ʃ", "l", "i"],
+        ["æ", "k", "tʃ", "ə", "l", "i"],
+    ],
+    "probably": [
+        ["p", "r", "ɒ", "b", "ə", "b", "l", "i"],
+        ["p", "r", "ɑ", "b", "l", "i"],
+        ["p", "r", "ɒ", "b", "l", "i"],
+    ],
+    "different": [
+        ["d", "ɪ", "f", "r", "ə", "n", "t"],
+        ["d", "ɪ", "f", "ə", "r", "ə", "n", "t"],
+    ],
+    "every": [["ɛ", "v", "r", "i"], ["ɛ", "v", "ə", "r", "i"]],
+    "into": [["ɪ", "n", "t", "ə"], ["ɪ", "n", "t", "uː"]],
+    "in": [["ɪ", "n"], ["ə", "n"]],
+    "on": [["ɒ", "n"], ["ɑ", "n"], ["ə", "n"]],
+    "what": [["w", "ʌ", "t"], ["w", "ɒ", "t"], ["w", "ə", "t"]],
+    "them": [["ð", "ə", "m"], ["ə", "m"], ["ð", "ɛ", "m"]],
+}
+
 CLAUSE_BOUNDARY_WORDS = {
     "and", "but", "or", "so", "because", "although", "though", "while", "when",
     "if", "which", "who", "that", "however", "therefore", "actually", "well",
@@ -321,6 +377,7 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
             "PTR_pct": round(ptr, 1),
             "silent_pauses": silent_pauses,
             "mid_clause_pauses": mid_clause_pauses,
+            "mid_clause_pauses_per_min": round(mid_clause_pauses / max(0.25, duration / 60.0), 1),
             "end_clause_pauses": end_clause_pauses,
             "mid_clause_pause_ratio": round(mid_clause_pauses / silent_pauses, 2) if silent_pauses > 0 else 0.0,
         },
@@ -604,22 +661,24 @@ class IeltsSpeechEngine:
         w_start: float,
         w_end: float,
         target_ipa_tokens: List[str],
+        is_weak_form_word: bool = False,
     ) -> Tuple[float, List[Dict[str, Any]]]:
         """
-        Compute CTC-blank-masked, soft-window Goodness of Pronunciation (GOP) mapped to 0-100.
-        Masks out CTC <pad>/blank tokens so phonemes are compared against competing phonemes,
-        not CTC blank frames.
+        Compute Monotonic Viterbi-Aligned, CTC-blank-masked Goodness of Pronunciation (GOP).
+        1. Pads the word window slightly (+4 frames) to absorb Whisper timestamp jitter.
+        2. Runs monotonic Viterbi DP over non-blank frame scores so each phoneme locks onto
+           its true acoustic peak (fixes shifted alignment on polysyllabic words like 'negative').
+        3. Compares each phoneme against competing non-blank phonemes (ignoring CTC <pad> blank).
         """
         import numpy as np
 
         num_frames = log_probs_np.shape[0]
-        # Pad word window slightly (+2 frames each side) to absorb Whisper timestamp jitter
-        f0 = max(0, int((w_start / max(0.01, total_audio_sec)) * num_frames) - 2)
-        f1 = min(num_frames, max(f0 + 2, int((w_end / max(0.01, total_audio_sec)) * num_frames) + 2))
+        f0 = max(0, int((w_start / max(0.01, total_audio_sec)) * num_frames) - 3)
+        f1 = min(num_frames, max(f0 + 2, int((w_end / max(0.01, total_audio_sec)) * num_frames) + 3))
         window = log_probs_np[f0:f1]  # [T_word, V]
 
         if not target_ipa_tokens or window.shape[0] == 0:
-            return 88.0, []
+            return 90.0, []
 
         if self.non_blank_mask is None:
             mask = np.ones(log_probs_np.shape[1], dtype=bool)
@@ -627,45 +686,62 @@ class IeltsSpeechEngine:
                 mask[sid] = False
             self.non_blank_mask = mask
 
-        n_ph = len(target_ipa_tokens)
         T = window.shape[0]
+        n_ph = len(target_ipa_tokens)
+        sub_nb_all = window[:, self.non_blank_mask]  # [T, V_nb]
+        nb_indices = np.where(self.non_blank_mask)[0]
+        frame_best_nb_pos = np.argmax(sub_nb_all, axis=1)  # [T]
+        frame_best_nb_lp = sub_nb_all[np.arange(T), frame_best_nb_pos]  # [T]
+
+        # Build per-phoneme frame GOP matrix [n_ph, T]
+        tok_ids: List[Optional[int]] = []
+        gop_mat = np.full((n_ph, T), -1.0, dtype=np.float32)
+        for i, ph in enumerate(target_ipa_tokens):
+            tid = self.vocab.get(ph)
+            if tid is None and len(ph) > 1:
+                tid = self.vocab.get(ph[0])
+            if tid is not None and self.non_blank_mask[tid]:
+                tok_ids.append(tid)
+                gop_mat[i] = np.minimum(0.0, window[:, tid] - frame_best_nb_lp)
+            else:
+                tok_ids.append(None)
+                gop_mat[i] = -0.35
+
+        # Monotonic Viterbi DP: choose non-decreasing peak frame t_0 <= t_1 <= ... <= t_{n_ph-1}
+        dp = np.full((n_ph, T), -1e9, dtype=np.float32)
+        back = np.zeros((n_ph, T), dtype=np.int32)
+        dp[0] = gop_mat[0]
+        for i in range(1, n_ph):
+            running_max = -1e9
+            running_arg = 0
+            for t in range(T):
+                if dp[i - 1, t] > running_max:
+                    running_max = dp[i - 1, t]
+                    running_arg = t
+                dp[i, t] = running_max + gop_mat[i, t]
+                back[i, t] = running_arg
+
+        best_t = int(np.argmax(dp[n_ph - 1]))
+        aligned_frames = [0] * n_ph
+        aligned_frames[n_ph - 1] = best_t
+        for i in range(n_ph - 2, -1, -1):
+            aligned_frames[i] = int(back[i + 1, aligned_frames[i + 1]])
+
         ph_results: List[Dict[str, Any]] = []
         scores: List[float] = []
-
         for idx, ph in enumerate(target_ipa_tokens):
-            # Overlapping soft window centered on phoneme's proportional position
-            center = ((idx + 0.5) / n_ph) * T
-            half_w = max(2.0, (T / n_ph) * 0.95)
-            s_i = max(0, int(math.floor(center - half_w)))
-            e_i = min(T, max(s_i + 1, int(math.ceil(center + half_w))))
-            sub = window[s_i:e_i]
-
-            tok_id = self.vocab.get(ph)
-            if tok_id is None and len(ph) > 1:
-                tok_id = self.vocab.get(ph[0])
-
-            # Best non-blank phoneme actually heard in this slice
-            sub_nb = sub[:, self.non_blank_mask]
-            nb_indices = np.where(self.non_blank_mask)[0]
-            frame_max_nb = np.max(sub_nb, axis=0)
-            best_nb_pos = int(np.argmax(frame_max_nb))
-            best_nb_lp = float(frame_max_nb[best_nb_pos])
-            heard_tok = self.inv_vocab.get(int(nb_indices[best_nb_pos]), "")
-
-            if tok_id is not None and self.non_blank_mask[tok_id]:
-                target_lp = float(np.max(sub[:, tok_id]))
-                gop = min(0.0, target_lp - best_nb_lp)  # 0 = target is top non-blank phoneme!
-                # Calibrated curve: gop=0 -> 100, gop=-1 -> 86, gop=-2 -> 74, gop=-4 -> 55
-                pct = max(0.0, min(100.0, 100.0 * math.exp(0.15 * gop)))
-            else:
-                pct = 88.0
-
+            t_peak = aligned_frames[idx]
+            gop = float(gop_mat[idx, t_peak])
+            # Calibrated curve: gop=0 -> 100, gop=-1 -> 89, gop=-2 -> 79, gop=-4 -> 62, gop=-6 -> 49
+            pct = max(0.0, min(100.0, 100.0 * math.exp(0.12 * gop)))
+            heard_tok = self.inv_vocab.get(int(nb_indices[int(frame_best_nb_pos[t_peak])]), "")
+            load_cls = "NEUTRAL" if is_weak_form_word else classify_phoneme_load(ph)
             scores.append(pct)
             ph_results.append({
                 "phoneme": ph,
                 "accuracy_score": round(pct),
                 "heard": heard_tok if (heard_tok and heard_tok != ph and pct < 75) else None,
-                "load": classify_phoneme_load(ph),
+                "load": load_cls,
             })
 
         return round(float(np.mean(scores)), 1), ph_results
@@ -787,17 +863,32 @@ class IeltsSpeechEngine:
 
             for i_w, w in enumerate(words):
                 w_text = w["word"]
+                w_clean = re.sub(r"[^a-z']", "", w_text.lower())
+                weak_variants = WEAK_FORM_VARIANTS.get(w_clean)
+
+                # Build candidate IPA variants (en-US, en-GB, plus natural weak/connected-speech forms!)
+                candidate_ipas: List[Tuple[List[str], bool]] = []
                 if accent == "en-GB":
-                    w_score, ph_list = self._score_word_gop(log_probs, duration_sec, w["start"], w["end"], ipa_uk_all[i_w])
+                    candidate_ipas.append((ipa_uk_all[i_w], False))
                 elif accent == "en-US":
-                    w_score, ph_list = self._score_word_gop(log_probs, duration_sec, w["start"], w["end"], ipa_us_all[i_w])
+                    candidate_ipas.append((ipa_us_all[i_w], False))
                 else:
-                    sc_us, ph_us = self._score_word_gop(log_probs, duration_sec, w["start"], w["end"], ipa_us_all[i_w])
-                    sc_uk, ph_uk = self._score_word_gop(log_probs, duration_sec, w["start"], w["end"], ipa_uk_all[i_w])
-                    if sc_uk > sc_us:
-                        w_score, ph_list = sc_uk, ph_uk
-                    else:
-                        w_score, ph_list = sc_us, ph_us
+                    candidate_ipas.append((ipa_us_all[i_w], False))
+                    candidate_ipas.append((ipa_uk_all[i_w], False))
+                if weak_variants:
+                    for wv in weak_variants:
+                        candidate_ipas.append((wv, True))
+
+                best_score = -1.0
+                best_ph_list: List[Dict[str, Any]] = []
+                for ipa_seq, is_wf in candidate_ipas:
+                    sc, phs = self._score_word_gop(
+                        log_probs, duration_sec, w["start"], w["end"], ipa_seq, is_weak_form_word=is_wf
+                    )
+                    if sc > best_score:
+                        best_score = sc
+                        best_ph_list = phs
+                w_score, ph_list = best_score, best_ph_list
 
                 word_scores.append(w_score)
                 for ph in ph_list:
