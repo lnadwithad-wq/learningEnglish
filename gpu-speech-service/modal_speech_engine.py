@@ -703,33 +703,42 @@ class IeltsSpeechEngine:
         frame_best_nb_pos = np.argmax(sub_nb_all, axis=1)  # [T]
         frame_best_nb_lp = sub_nb_all[np.arange(T), frame_best_nb_pos]  # [T]
 
-        # Build per-phoneme frame GOP matrix [n_ph, T]
+        # Build 3-frame smoothed per-phoneme GOP matrix [n_ph, T] so DP cannot cherry-pick a single 20ms spike
         tok_ids: List[Optional[int]] = []
-        gop_mat = np.full((n_ph, T), -1.0, dtype=np.float32)
+        gop_mat = np.full((n_ph, T), -1.2, dtype=np.float32)
         for i, ph in enumerate(target_ipa_tokens):
             tid = self.vocab.get(ph)
             if tid is None and len(ph) > 1:
                 tid = self.vocab.get(ph[0])
             if tid is not None and self.non_blank_mask[tid]:
                 tok_ids.append(tid)
-                gop_mat[i] = np.minimum(0.0, window[:, tid] - frame_best_nb_lp)
+                raw_gop = np.minimum(0.0, window[:, tid] - frame_best_nb_lp)
+                if T >= 3:
+                    # 3-frame moving average (60ms) separates sustained Band 8-9 phones from brief Band 5 brushes
+                    padded = np.pad(raw_gop, (1, 1), mode="edge")
+                    gop_mat[i] = (padded[:-2] + padded[1:-1] + padded[2:]) / 3.0
+                else:
+                    gop_mat[i] = raw_gop
             else:
                 tok_ids.append(None)
-                gop_mat[i] = -0.35
+                gop_mat[i] = -0.5
 
-        # Monotonic Viterbi DP: choose non-decreasing peak frame t_0 <= t_1 <= ... <= t_{n_ph-1}
+        # Strictly monotonic Viterbi DP (t_0 < t_1 < ... when T >= n_ph) so phonemes cannot collapse onto 1 frame
         dp = np.full((n_ph, T), -1e9, dtype=np.float32)
         back = np.zeros((n_ph, T), dtype=np.int32)
         dp[0] = gop_mat[0]
+        strict_step = 1 if T >= n_ph else 0
         for i in range(1, n_ph):
             running_max = -1e9
             running_arg = 0
             for t in range(T):
-                if dp[i - 1, t] > running_max:
-                    running_max = dp[i - 1, t]
-                    running_arg = t
-                dp[i, t] = running_max + gop_mat[i, t]
-                back[i, t] = running_arg
+                prev_t = t - strict_step
+                if prev_t >= 0 and dp[i - 1, prev_t] > running_max:
+                    running_max = dp[i - 1, prev_t]
+                    running_arg = prev_t
+                if running_max > -1e8:
+                    dp[i, t] = running_max + gop_mat[i, t]
+                    back[i, t] = running_arg
 
         best_t = int(np.argmax(dp[n_ph - 1]))
         aligned_frames = [0] * n_ph
@@ -742,8 +751,8 @@ class IeltsSpeechEngine:
         for idx, ph in enumerate(target_ipa_tokens):
             t_peak = aligned_frames[idx]
             gop = float(gop_mat[idx, t_peak])
-            # Calibrated curve: gop=0 -> 100, gop=-1 -> 89, gop=-2 -> 79, gop=-4 -> 62, gop=-6 -> 49
-            pct = max(0.0, min(100.0, 100.0 * math.exp(0.12 * gop)))
+            # Crisp slope: gop=0 -> 100, gop=-0.5 -> 90, gop=-1.5 -> 72, gop=-3.0 -> 52
+            pct = max(0.0, min(100.0, 100.0 * math.exp(0.22 * gop)))
             heard_tok = self.inv_vocab.get(int(nb_indices[int(frame_best_nb_pos[t_peak])]), "")
             load_cls = "NEUTRAL" if is_weak_form_word else classify_phoneme_load(ph)
             scores.append(pct)
