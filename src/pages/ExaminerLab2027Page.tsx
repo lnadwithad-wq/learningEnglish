@@ -1710,9 +1710,7 @@ export function ExaminerLab2027Page() {
                     onClick={() => {
                       setSpPart(id);
                       setSpPhase('idle');
-                      if (id === 'part1' || id === 'part3' || id === 'full_test') {
-                        setStripExaminerVoice(true);
-                      } else {
+                      if (id === 'part2') {
                         setStripExaminerVoice(false);
                       }
                     }}

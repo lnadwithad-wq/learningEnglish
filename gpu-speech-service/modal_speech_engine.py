@@ -435,7 +435,14 @@ def filter_candidate_only_audio(
     cand_segs = [raw_segments[i] for i, l in enumerate(labels) if l == candidate_cluster]
     exam_segs = [raw_segments[i] for i, l in enumerate(labels) if l == examiner_cluster]
 
-    # Safety: if clustering put everything in one cluster, keep original audio
+    # Safety guard: if clustering put everything in one cluster OR left <30% of words in candidate
+    # (happens on single-speaker clips or outlier splits), keep the larger cluster unless explicitly swapped
+    cand_word_count = sum(len(s["words"]) for s in cand_segs)
+    exam_word_count = sum(len(s["words"]) for s in exam_segs)
+    total_word_count = max(1, cand_word_count + exam_word_count)
+    if not swap_speaker and cand_word_count < 0.30 * total_word_count and exam_word_count > cand_word_count:
+        cand_segs, exam_segs = exam_segs, cand_segs
+
     if not cand_segs or not exam_segs:
         all_words = [w for s in raw_segments for w in s["words"]]
         full_text = " ".join(s["text"] for s in raw_segments).strip()
