@@ -845,6 +845,30 @@ export function ExaminerLab2027Page() {
     return res;
   };
 
+  const handlePreviewGpuOnly = async () => {
+    stopAllVoiceRecorders();
+    if (!spAudioBlob || spPart === 'full_test') {
+      showToast('Upload or record a Part 1, 2, or 3 audio first');
+      return;
+    }
+    setLabErr(null);
+    try {
+      await runGradingJob('lab2027:spB', 'speaking', 'Extracting Candidate-only audio & acoustics ($0 LLM)...', async () => {
+        const analysis = await runSinglePartAudioEngine(spAudioBlob, spPart);
+        const currentKey = `${spAudioName || 'rec'}:${spAudioBlob.size}:${spPart}:${speechEngine}:${accentTarget}:${stripExaminerVoice}:${swapSpeakerCluster}`;
+        setSpAudioAnalysis(analysis);
+        setSpAnalyzedAudioKey(currentKey);
+        if (analysis.azureTranscript?.trim()) {
+          setSpTranscript(analysis.azureTranscript.trim());
+        }
+        playCorrect();
+        showToast('Candidate audio & acoustics ready — verify before grading!');
+      });
+    } catch (e) {
+      setLabErr(String(e instanceof Error ? e.message : e));
+    }
+  };
+
   const handleGradeSpeakingB = async () => {
     stopAllVoiceRecorders();
     const isFullTest = spPart === 'full_test';
@@ -2036,36 +2060,79 @@ export function ExaminerLab2027Page() {
                 <RotateCcw size={14} />
                 Clear
               </button>
-              <button
-                type="button"
-                className="primary"
-                style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
-                disabled={
-                  (spPart === 'full_test'
-                    ? !ftAudioBlobs.part1 &&
-                      !ftAudioBlobs.part2 &&
-                      !ftAudioBlobs.part3 &&
-                      !ftTranscripts.part1.trim() &&
-                      !ftTranscripts.part2.trim() &&
-                      !ftTranscripts.part3.trim()
-                    : !spTranscript.trim() && !spAudioBlob) || Boolean(spJob && !spJob.done)
-                }
-                onClick={handleGradeSpeakingB}
-              >
-                <Award size={15} />
-                {spPart === 'full_test' ? 'Grade Full 3-Part Test (Note ii)' : 'Grade with IELTS Examiner'}
-              </button>
+              <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                {spPart !== 'full_test' && spAudioBlob && (
+                  <button
+                    type="button"
+                    className="ghost"
+                    disabled={Boolean(spJob && !spJob.done)}
+                    onClick={handlePreviewGpuOnly}
+                    title="Run Modal GPU + 2-Speaker Cutter only ($0 LLM cost) so you can listen to the extracted Candidate audio first"
+                  >
+                    <Activity size={14} />
+                    1. Extract &amp; Preview Audio ($0 LLM)
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="primary"
+                  style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
+                  disabled={
+                    (spPart === 'full_test'
+                      ? !ftAudioBlobs.part1 &&
+                        !ftAudioBlobs.part2 &&
+                        !ftAudioBlobs.part3 &&
+                        !ftTranscripts.part1.trim() &&
+                        !ftTranscripts.part2.trim() &&
+                        !ftTranscripts.part3.trim()
+                      : !spTranscript.trim() && !spAudioBlob) || Boolean(spJob && !spJob.done)
+                  }
+                  onClick={handleGradeSpeakingB}
+                >
+                  <Award size={15} />
+                  {spPart === 'full_test' ? 'Grade Full 3-Part Test (Note ii)' : '2. Grade with IELTS Examiner'}
+                </button>
+              </div>
             </div>
           </section>
 
-          {/* Show completed Acoustic Report immediately even if Gemini hit 503 so GPU work is never hidden */}
+          {/* Show completed Acoustic Report + Playable Candidate-Only Audio Preview immediately ($0 LLM verify step!) */}
           {!spGradeResult && spAudioAnalysis && (
             <section className="lab-dnd-card stack-md">
               <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
                 <span className="pill pill-green" style={{ fontSize: 12 }}>
-                  Acoustic Analysis Ready &amp; Cached — click &ldquo;Grade with IELTS Examiner&rdquo; to retry Gemini only ($0 GPU cost)
+                  Acoustic Analysis Ready &amp; Cached — verify below, then click &ldquo;2. Grade with IELTS Examiner&rdquo; ($0 extra GPU)
                 </span>
               </div>
+              {spAudioAnalysis.diarizationSummary?.enabled && (
+                <div className="lab-dnd-row stack-xs" style={{ fontSize: 12.5, background: '#FAF8F5' }}>
+                  <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+                    <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                      <span className="pill pill-green" style={{ fontSize: 11.5 }}>
+                        Neural 2-Speaker Filter
+                      </span>
+                      <span>
+                        Kept <strong>{spAudioAnalysis.diarizationSummary.candidate_segments}</strong> Candidate turns, removed{' '}
+                        <strong>{spAudioAnalysis.diarizationSummary.examiner_segments_removed}</strong> Examiner turns
+                        {spAudioAnalysis.diarizationSummary.swapped ? ' (Swapped)' : ''}.
+                      </span>
+                    </div>
+                    {spAudioAnalysis.candidateAudioMp3B64 && (
+                      <audio
+                        controls
+                        src={`data:audio/mp3;base64,${spAudioAnalysis.candidateAudioMp3B64}`}
+                        style={{ height: 34, maxWidth: 280 }}
+                      />
+                    )}
+                  </div>
+                  {spAudioAnalysis.diarizationSummary.examiner_preview.length > 0 && (
+                    <div className="muted" style={{ fontSize: 12 }}>
+                      Removed Examiner lines:{' '}
+                      {spAudioAnalysis.diarizationSummary.examiner_preview.map((line) => `"${line}"`).join(' | ')}
+                    </div>
+                  )}
+                </div>
+              )}
               <AzurePronunciationPanel analysis={spAudioAnalysis} />
             </section>
           )}

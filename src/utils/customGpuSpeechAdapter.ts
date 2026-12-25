@@ -143,6 +143,7 @@ export async function analyzeWithCustomGpu(params: {
       snr_db?: number;
       stress_timing_ratio?: number;
       diarization_summary?: AudioAnalysisResult['diarizationSummary'];
+      candidate_audio_mp3_b64?: string;
       pitch_telemetry: PitchTelemetry;
       speaking_telemetry: SpeakingTelemetry;
     };
@@ -154,6 +155,7 @@ export async function analyzeWithCustomGpu(params: {
       stressTimingRatio: data.stress_timing_ratio,
       snrDb: data.snr_db,
       diarizationSummary: data.diarization_summary ?? null,
+      candidateAudioMp3B64: data.candidate_audio_mp3_b64 || undefined,
       pitchTelemetry: data.pitch_telemetry,
       speakingTelemetry: data.speaking_telemetry,
       azureTranscript: data.transcript,

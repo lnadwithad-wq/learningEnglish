@@ -345,65 +345,106 @@ EXAMINER_CUE_REGEX = re.compile(
 )
 
 
+def _split_segments_at_sentences(raw_segments: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Split Whisper segments at sentence boundaries (. ? !) using word timestamps so glued
+    Examiner Question + Candidate Answer turns never get stuck in the same segment!
+    """
+    utterances: List[Dict[str, Any]] = []
+    for seg in raw_segments:
+        words = seg.get("words") or []
+        if not words:
+            if (seg.get("text") or "").strip():
+                utterances.append(seg)
+            continue
+        cur_words: List[Dict[str, Any]] = []
+        for idx, w in enumerate(words):
+            cur_words.append(w)
+            wtxt = (w.get("word") or "").strip()
+            is_sent_end = bool(re.search(r"[.!?]$", wtxt))
+            next_gap = (words[idx + 1]["start"] - w["end"]) if idx + 1 < len(words) else 0.0
+            if is_sent_end or next_gap >= 0.65:
+                utterances.append({
+                    "start": cur_words[0]["start"],
+                    "end": cur_words[-1]["end"],
+                    "text": " ".join(cw["word"] for cw in cur_words).strip(),
+                    "words": cur_words,
+                })
+                cur_words = []
+        if cur_words:
+            utterances.append({
+                "start": cur_words[0]["start"],
+                "end": cur_words[-1]["end"],
+                "text": " ".join(cw["word"] for cw in cur_words).strip(),
+                "words": cur_words,
+            })
+    return [u for u in utterances if u["text"]]
+
+
 def filter_candidate_only_audio(
     wav_path: str,
     raw_segments: List[Dict[str, Any]],
+    speaker_frame_embs: Any,
+    total_audio_sec: float,
     swap_speaker: bool = False,
-) -> Tuple[str, float, List[Dict[str, Any]], str, Dict[str, Any]]:
+) -> Tuple[str, float, List[Dict[str, Any]], str, Dict[str, Any], str]:
     """
-    2-Speaker Examiner-Stripping Filter for Official IELTS Part 1, Part 3 & Full Test Audios.
-    Uses Praat F0 + 16-band log-spectral voiceprints + 2-means clustering + examiner-question cues
-    to isolate the Candidate's audio & words before Praat/wav2vec2/spaCy run.
+    Neural 2-Speaker Examiner-Stripping Filter for Official IELTS Part 1, Part 3 & Full Tests.
+    1. Splits Whisper segments at sentence boundaries (. ? !) so glued Q+A turns separate cleanly.
+    2. Extracts 1024-dim neural speaker embeddings from wav2vec2-Large early transformer layers (2-4),
+       which separate even same-gender speakers (e.g. female Examiner + female Candidate) cleanly!
+    3. Runs cosine 2-means clustering + Examiner-question cue scoring + >30% word-count sanity guard.
+    4. Splices Candidate-only WAV and returns a base64 preview so Mandy can HEAR the cut audio!
     """
+    import base64
     import numpy as np
-    import parselmouth
     import soundfile as sf
 
     audio_np, sr = sf.read(wav_path, dtype="float32")
-    snd = parselmouth.Sound(wav_path)
-    pitch = snd.to_pitch(pitch_floor=70.0, pitch_ceiling=420.0)
+    utterances = _split_segments_at_sentences(raw_segments)
+    n = len(utterances)
+    if n < 2:
+        all_words = [w for s in raw_segments for w in s["words"]]
+        full_text = " ".join(s["text"] for s in raw_segments).strip()
+        return wav_path, len(audio_np) / float(sr), all_words, full_text, {
+            "enabled": True,
+            "swapped": swap_speaker,
+            "candidate_segments": n,
+            "examiner_segments_removed": 0,
+            "examiner_preview": [],
+        }, ""
 
-    # 1. Extract lightweight 17-dim voiceprint per segment (log-F0 + 16 log-spectral bands)
+    num_frames = speaker_frame_embs.shape[0]
     feats = []
-    for seg in raw_segments:
-        s0 = max(0, int(seg["start"] * sr))
-        s1 = min(len(audio_np), max(s0 + 320, int(seg["end"] * sr)))
-        clip = audio_np[s0:s1]
-        # Praat median F0 in segment
-        ts = np.linspace(seg["start"], seg["end"], 10)
-        f0s = []
-        for t in ts:
-            v = pitch.get_value_at_time(float(t))
-            if v and not math.isnan(v) and v > 0:
-                f0s.append(math.log(v))
-        f0_feat = float(np.median(f0s)) if f0s else math.log(160.0)
-
-        # 16-band log-magnitude spectrum
-        spec = np.abs(np.fft.rfft(clip)) + 1e-6
-        bins = np.array_split(np.log(spec), 16)
-        band_means = [float(np.mean(b)) if len(b) > 0 else 0.0 for b in bins]
-        vec = np.array([f0_feat * 2.5] + band_means, dtype="float32")
+    for utt in utterances:
+        f0 = max(0, int((utt["start"] / max(0.01, total_audio_sec)) * num_frames))
+        f1 = min(num_frames, max(f0 + 1, int((utt["end"] / max(0.01, total_audio_sec)) * num_frames)))
+        vec = np.mean(speaker_frame_embs[f0:f1], axis=0).astype("float32")
         norm = float(np.linalg.norm(vec)) or 1.0
         feats.append(vec / norm)
 
     X = np.stack(feats, axis=0)
-    n = len(raw_segments)
 
-    # 2. Deterministic farthest-pair initialization + 2-means clustering
+    # Cosine 2-means clustering with farthest-pair deterministic initialization
+    # Weight initialization towards longer utterances (>= 1.2s) so tiny 0.2s noise bursts aren't centroids
+    long_idxs = [i for i, u in enumerate(utterances) if (u["end"] - u["start"]) >= 1.0]
+    pool = long_idxs if len(long_idxs) >= 2 else list(range(n))
     best_dist = -1.0
-    c0_idx, c1_idx = 0, min(1, n - 1)
-    for i in range(n):
-        for j in range(i + 1, n):
-            d = float(np.linalg.norm(X[i] - X[j]))
+    c0_idx, c1_idx = pool[0], pool[min(1, len(pool) - 1)]
+    for i_pos in range(len(pool)):
+        for j_pos in range(i_pos + 1, len(pool)):
+            a, b = pool[i_pos], pool[j_pos]
+            # Cosine distance = 1 - dot
+            d = 1.0 - float(np.dot(X[a], X[b]))
             if d > best_dist:
                 best_dist = d
-                c0_idx, c1_idx = i, j
+                c0_idx, c1_idx = a, b
 
     c0, c1 = X[c0_idx].copy(), X[c1_idx].copy()
     labels = [0] * n
-    for _ in range(12):
+    for _ in range(15):
         new_labels = [
-            0 if float(np.linalg.norm(X[i] - c0)) <= float(np.linalg.norm(X[i] - c1)) else 1
+            0 if float(np.dot(X[i], c0)) >= float(np.dot(X[i], c1)) else 1
             for i in range(n)
         ]
         if new_labels == labels:
@@ -412,13 +453,15 @@ def filter_candidate_only_audio(
         idx0 = [i for i, l in enumerate(labels) if l == 0]
         idx1 = [i for i, l in enumerate(labels) if l == 1]
         if idx0:
-            c0 = np.mean(X[idx0], axis=0)
+            v0 = np.mean(X[idx0], axis=0)
+            c0 = v0 / (float(np.linalg.norm(v0)) or 1.0)
         if idx1:
-            c1 = np.mean(X[idx1], axis=0)
+            v1 = np.mean(X[idx1], axis=0)
+            c1 = v1 / (float(np.linalg.norm(v1)) or 1.0)
 
-    # 3. Identify Examiner cluster (higher examiner-question cue density; tie-break by shorter duration)
+    # Score each cluster for Examiner likelihood: question-mark & examiner-phrase density + shorter total speaking time
     def cluster_examiner_score(cid: int) -> Tuple[float, float]:
-        segs = [raw_segments[i] for i, l in enumerate(labels) if l == cid]
+        segs = [utterances[i] for i, l in enumerate(labels) if l == cid]
         if not segs:
             return (-1.0, 0.0)
         cue_hits = sum(1 for s in segs if EXAMINER_CUE_REGEX.search(s["text"]))
@@ -432,11 +475,9 @@ def filter_candidate_only_audio(
     if swap_speaker:
         candidate_cluster, examiner_cluster = examiner_cluster, candidate_cluster
 
-    cand_segs = [raw_segments[i] for i, l in enumerate(labels) if l == candidate_cluster]
-    exam_segs = [raw_segments[i] for i, l in enumerate(labels) if l == examiner_cluster]
+    cand_segs = [utterances[i] for i, l in enumerate(labels) if l == candidate_cluster]
+    exam_segs = [utterances[i] for i, l in enumerate(labels) if l == examiner_cluster]
 
-    # Safety guard: if clustering put everything in one cluster OR left <30% of words in candidate
-    # (happens on single-speaker clips or outlier splits), keep the larger cluster unless explicitly swapped
     cand_word_count = sum(len(s["words"]) for s in cand_segs)
     exam_word_count = sum(len(s["words"]) for s in exam_segs)
     total_word_count = max(1, cand_word_count + exam_word_count)
@@ -444,18 +485,18 @@ def filter_candidate_only_audio(
         cand_segs, exam_segs = exam_segs, cand_segs
 
     if not cand_segs or not exam_segs:
-        all_words = [w for s in raw_segments for w in s["words"]]
-        full_text = " ".join(s["text"] for s in raw_segments).strip()
+        all_words = [w for s in utterances for w in s["words"]]
+        full_text = " ".join(s["text"] for s in utterances).strip()
         return wav_path, len(audio_np) / float(sr), all_words, full_text, {
             "enabled": True,
             "swapped": swap_speaker,
-            "candidate_segments": len(raw_segments),
+            "candidate_segments": len(utterances),
             "examiner_segments_removed": 0,
             "examiner_preview": [],
-        }
+        }, ""
 
-    # 4. Splice Candidate-only audio with clean 120ms turn gaps and remap word timestamps
-    gap_samples = int(0.12 * sr)
+    # Splice Candidate-only audio with clean 140ms turn gaps and remap word timestamps
+    gap_samples = int(0.14 * sr)
     silence = np.zeros(gap_samples, dtype="float32")
     chunks = []
     cand_words: List[Dict[str, Any]] = []
@@ -485,14 +526,32 @@ def filter_candidate_only_audio(
     sf.write(tmp_cand.name, out_audio, sr)
     cand_dur = len(out_audio) / float(sr)
 
+    # Encode a lightweight playable MP3 (32 kbps mono -> ~240 KB/min!) so Mandy can HEAR the cut audio in the UI!
+    cand_preview_b64 = ""
+    tmp_mp3 = tmp_cand.name.replace(".wav", ".mp3")
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", tmp_cand.name, "-ac", "1", "-b:a", "32k", tmp_mp3],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        with open(tmp_mp3, "rb") as fh:
+            cand_preview_b64 = base64.b64encode(fh.read()).decode("ascii")
+    except Exception:
+        cand_preview_b64 = ""
+    finally:
+        if os.path.exists(tmp_mp3):
+            os.remove(tmp_mp3)
+
     return tmp_cand.name, cand_dur, cand_words, " ".join(cand_texts).strip(), {
         "enabled": True,
         "swapped": swap_speaker,
         "candidate_segments": len(cand_segs),
         "examiner_segments_removed": len(exam_segs),
         "candidate_duration_sec": round(cand_dur, 2),
-        "examiner_preview": [s["text"][:90] for s in exam_segs[:3]],
-    }
+        "examiner_preview": [s["text"][:100] for s in exam_segs[:4]],
+    }, cand_preview_b64
 
 
 @app.cls(
@@ -664,23 +723,56 @@ class IeltsSpeechEngine:
 
             transcript = " ".join(text_parts).strip()
             active_wav_path = wav_path
+            candidate_audio_mp3_b64 = ""
 
-            # Optional 2-speaker Examiner-Stripping mode for official Part 1 / Part 3 / Full Tests
-            if strip_examiner and len(raw_segments) >= 2:
-                cand_wav_path, duration_sec, words, transcript, diarization_summary = (
-                    filter_candidate_only_audio(wav_path, raw_segments, swap_speaker=swap_speaker)
-                )
-                active_wav_path = cand_wav_path
+            # Optional Neural 2-Speaker Examiner-Stripping mode for official Part 1 / Part 3 / Full Tests
+            if strip_examiner and len(raw_segments) >= 1:
+                full_audio_np, full_sr = sf.read(wav_path, dtype="float32")
+                # Chunked wav2vec2 early-layer (layers 2-4) forward pass for 1024-dim neural speaker embeddings
+                chunk_len = int(full_sr * 60)  # 60s chunks to keep GPU VRAM lean on long full tests
+                emb_chunks = []
+                for start_idx in range(0, len(full_audio_np), chunk_len):
+                    piece = full_audio_np[start_idx : start_idx + chunk_len]
+                    if len(piece) < 400:
+                        continue
+                    inp = self.w2v_processor(piece, sampling_rate=full_sr, return_tensors="pt", padding=True)
+                    with torch.no_grad():
+                        out = self.w2v_model(
+                            inp.input_values.to(self.device),
+                            output_hidden_states=True,
+                        )
+                        # Mean of transformer layers 2, 3, 4 (strongest speaker identity representation)
+                        hs = (out.hidden_states[2] + out.hidden_states[3] + out.hidden_states[4]) / 3.0
+                        emb_chunks.append(hs[0].cpu().numpy())
+                if emb_chunks:
+                    speaker_embs = np.concatenate(emb_chunks, axis=0)
+                    cand_wav_path, duration_sec, words, transcript, diarization_summary, candidate_audio_mp3_b64 = (
+                        filter_candidate_only_audio(
+                            wav_path,
+                            raw_segments,
+                            speaker_embs,
+                            total_audio_sec=len(full_audio_np) / float(full_sr),
+                            swap_speaker=swap_speaker,
+                        )
+                    )
+                    active_wav_path = cand_wav_path
 
             # 2. Praat research-grade acoustic & prosody extraction
             praat = compute_praat_acoustics(active_wav_path, words, part)
 
-            # 3. wav2vec2 IPA frame log-posteriors (single GPU pass!)
+            # 3. wav2vec2 IPA frame log-posteriors (chunked for long audios so VRAM never OOMs!)
             audio_np, sr = sf.read(active_wav_path, dtype="float32")
-            inputs = self.w2v_processor(audio_np, sampling_rate=sr, return_tensors="pt", padding=True)
-            with torch.no_grad():
-                logits = self.w2v_model(inputs.input_values.to(self.device)).logits
-                log_probs = torch.nn.functional.log_softmax(logits, dim=-1)[0].cpu().numpy()
+            chunk_len = int(sr * 60)
+            lp_chunks = []
+            for start_idx in range(0, len(audio_np), chunk_len):
+                piece = audio_np[start_idx : start_idx + chunk_len]
+                if len(piece) < 400:
+                    continue
+                inputs = self.w2v_processor(piece, sampling_rate=sr, return_tensors="pt", padding=True)
+                with torch.no_grad():
+                    logits = self.w2v_model(inputs.input_values.to(self.device)).logits
+                    lp_chunks.append(torch.nn.functional.log_softmax(logits, dim=-1)[0].cpu().numpy())
+            log_probs = np.concatenate(lp_chunks, axis=0) if lp_chunks else np.zeros((1, len(self.vocab)), dtype="float32")
 
             # 4. Dual-Dialect (en-US / en-GB / Auto) Batched Word & Phoneme GOP Scoring (~0.05s!)
             word_heatmap: List[Dict[str, Any]] = []
@@ -784,6 +876,7 @@ class IeltsSpeechEngine:
                 "snr_db": praat["snr_db"],
                 "stress_timing_ratio": praat["stress_timing_ratio"],
                 "diarization_summary": diarization_summary,
+                "candidate_audio_mp3_b64": candidate_audio_mp3_b64,
                 "pitch_telemetry": pt,
                 "speaking_telemetry": {
                     "part": part,

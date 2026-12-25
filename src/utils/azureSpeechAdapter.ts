@@ -70,6 +70,7 @@ export interface AudioAnalysisResult {
     candidate_duration_sec?: number;
     examiner_preview: string[];
   } | null;
+  candidateAudioMp3B64?: string;
   pitchTelemetry: PitchTelemetry;
   speakingTelemetry: SpeakingTelemetry;
   azureTranscript?: string;
