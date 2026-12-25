@@ -16,8 +16,11 @@ import {
   Activity,
   Award,
   Check,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Database,
+  Download,
   Mic,
   Play,
   RotateCcw,
@@ -25,6 +28,7 @@ import {
   Sparkles,
   Square,
   TrendingUp,
+  Upload,
 } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
 import {
@@ -66,8 +70,13 @@ import {
   loadFeedbackPreferences,
   loadPastMistakes,
   loadPerformanceBank,
+  loadSessionAudioBlob,
   runLongitudinalDiagnostic,
   saveFeedbackPreferences,
+  saveSessionAudioBlob,
+  triggerBlobDownload,
+  triggerJsonDownload,
+  updateSessionOfficialLabel,
   type FeedbackPreferences2027,
   type LongitudinalDiagnosticReport,
   type PerformanceSession2027,
@@ -178,6 +187,376 @@ function DualLayerMistakePanel({
 }
 
 /* =========================================================
+   EXPANDABLE PERFORMANCE BANK SESSION ARCHIVE CARD
+   (Replays & downloads saved audio + inspects full thinking trace + Official Band label)
+   ========================================================= */
+function SessionArchiveCard({
+  session,
+  onOfficialBandChange,
+}: {
+  session: PerformanceSession2027;
+  onOfficialBandChange: (sessionId: string, label: string) => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [audioLoading, setAudioLoading] = useState(false);
+  const [labelDraft, setLabelDraft] = useState(session.official_band_label || '');
+
+  useEffect(() => {
+    setLabelDraft(session.official_band_label || '');
+  }, [session.official_band_label]);
+
+  useEffect(() => {
+    if (!expanded || !session.has_audio || audioBlob) return;
+    let active = true;
+    setAudioLoading(true);
+    loadSessionAudioBlob(session.session_id).then((blob) => {
+      if (!active) return;
+      setAudioBlob(blob);
+      setAudioLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [expanded, session.has_audio, session.session_id, audioBlob]);
+
+  useEffect(() => {
+    if (!audioBlob) {
+      setAudioUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(audioBlob);
+    setAudioUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [audioBlob]);
+
+  const numericOfficial = Number.parseFloat(labelDraft);
+  const bandDelta =
+    Number.isFinite(numericOfficial) && session.overall_band !== undefined
+      ? Number((session.overall_band - numericOfficial).toFixed(1))
+      : null;
+
+  const audioExt = (session.audio_mime || audioBlob?.type || '').includes('wav')
+    ? 'wav'
+    : (session.audio_mime || audioBlob?.type || '').includes('mp3') ||
+        (session.audio_mime || audioBlob?.type || '').includes('mpeg')
+      ? 'mp3'
+      : (session.audio_mime || audioBlob?.type || '').includes('mp4') ||
+          (session.audio_mime || audioBlob?.type || '').includes('m4a')
+        ? 'm4a'
+        : 'webm';
+
+  const providerLabel =
+    session.provider === 'custom_gpu'
+      ? 'Custom GPU'
+      : session.provider === 'azure_speech'
+        ? 'Azure F0'
+        : session.provider === 'writing'
+          ? 'Writing AWE'
+          : 'Local';
+
+  return (
+    <div
+      className="lab-dnd-row stack-sm"
+      style={{
+        borderColor: expanded ? 'var(--lab-accent-border)' : 'rgba(62,39,35,0.09)',
+      }}
+    >
+      <div
+        className="row-between"
+        style={{ gap: 10, flexWrap: 'wrap', cursor: 'pointer' }}
+        onClick={() => setExpanded((v) => !v)}
+      >
+        <div className="stack-xs" style={{ flex: 1, minWidth: 220 }}>
+          <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+            <span className="lab-tag-pill">{session.module}</span>
+            {session.overall_band !== undefined && (
+              <span className="pill pill-green" style={{ fontWeight: 700 }}>
+                AI Band {session.overall_band.toFixed(1)}
+              </span>
+            )}
+            {session.official_band_label && (
+              <span className="pill pill-gold" style={{ fontWeight: 600 }}>
+                Official: {session.official_band_label}
+                {bandDelta !== null
+                  ? ` (${bandDelta === 0 ? 'Exact' : bandDelta > 0 ? `+${bandDelta}` : bandDelta})`
+                  : ''}
+              </span>
+            )}
+            <span className="pill" style={{ fontSize: 11 }}>
+              {providerLabel}
+            </span>
+            {session.has_audio && (
+              <span className="pill" style={{ fontSize: 11 }}>
+                Audio Saved
+              </span>
+            )}
+            <span className="muted" style={{ fontSize: 11.5 }}>
+              {new Date(session.recorded_at).toLocaleString()}
+            </span>
+          </div>
+          <div style={{ fontSize: 13.5, fontWeight: 500 }}>
+            {session.question.slice(0, 125)}
+          </div>
+        </div>
+
+        <div className="row" style={{ gap: 8 }}>
+          <span className="muted" style={{ fontSize: 12 }}>
+            {session.mistake_count} mistakes
+          </span>
+          {expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+        </div>
+      </div>
+
+      {expanded && (
+        <div
+          className="stack-md"
+          style={{ borderTop: '1px solid var(--divider)', paddingTop: 12 }}
+        >
+          {/* Audio Player + Downloads + Official Ground-Truth Band Tag */}
+          <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+            <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+              {session.has_audio && (
+                <>
+                  {audioLoading && (
+                    <span className="muted" style={{ fontSize: 12 }}>
+                      Loading audio...
+                    </span>
+                  )}
+                  {audioUrl && (
+                    <audio controls src={audioUrl} style={{ height: 34, maxWidth: 260 }} />
+                  )}
+                  {audioBlob && (
+                    <button
+                      type="button"
+                      className="ghost"
+                      style={{ fontSize: 12, padding: '5px 10px' }}
+                      onClick={() =>
+                        triggerBlobDownload(audioBlob, `${session.session_id}.${audioExt}`)
+                      }
+                    >
+                      <Download size={13} />
+                      Download Audio
+                    </button>
+                  )}
+                </>
+              )}
+              <button
+                type="button"
+                className="ghost"
+                style={{ fontSize: 12, padding: '5px 10px' }}
+                onClick={() => triggerJsonDownload(session, `${session.session_id}.json`)}
+              >
+                <Download size={13} />
+                Download Full JSON
+              </button>
+            </div>
+
+            <div className="row" style={{ gap: 6 }}>
+              <span className="muted" style={{ fontSize: 12 }}>
+                Official Band:
+              </span>
+              <input
+                type="text"
+                value={labelDraft}
+                onChange={(e) => setLabelDraft(e.target.value)}
+                onBlur={() => onOfficialBandChange(session.session_id, labelDraft)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    onOfficialBandChange(session.session_id, labelDraft);
+                  }
+                }}
+                placeholder="e.g. 7.5"
+                style={{ width: 96, padding: '4px 8px', fontSize: 12.5 }}
+              />
+            </div>
+          </div>
+
+          {/* Saved Transcript / Essay */}
+          <div
+            style={{
+              background: '#FAF8F5',
+              padding: '10px 12px',
+              borderRadius: 10,
+              fontSize: 13,
+              lineHeight: 1.55,
+            }}
+          >
+            <div className="eyebrow" style={{ fontSize: 10, marginBottom: 4 }}>
+              {session.module.startsWith('WT') ? 'Essay Submitted' : 'Transcript Graded'}
+              {session.transcript_source ? ` (${session.transcript_source})` : ''}
+              {session.model_used ? ` — ${session.model_used}` : ''}
+            </div>
+            {session.transcript_or_essay}
+          </div>
+
+          {/* Component Scores & Full Criterion Rationales */}
+          {session.criteria && (
+            <div className="grid-2" style={{ gap: 8 }}>
+              {Object.entries(session.criteria).map(([k, val]) => {
+                const rawVal = session.raw_scores_before_gates?.[k];
+                return (
+                  <div
+                    key={k}
+                    style={{
+                      background: '#FFFFFF',
+                      border: '1px solid rgba(62,39,35,0.08)',
+                      borderRadius: 10,
+                      padding: '8px 10px',
+                      fontSize: 12.5,
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    <div className="row-between" style={{ marginBottom: 4 }}>
+                      <strong>{k}</strong>
+                      <span className="lab-tag-pill" style={{ fontSize: 11.5 }}>
+                        Band {val}
+                        {rawVal !== undefined && rawVal !== val ? ` (raw ${rawVal})` : ''}
+                      </span>
+                    </div>
+                    {session.criterion_rationale?.[k] && (
+                      <div className="muted">{session.criterion_rationale[k]}</div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Acoustic / Pitch / Writing Telemetry Snapshot */}
+          {(session.speaking_telemetry?.fluency_metrics ||
+            session.pitch_telemetry ||
+            session.writing_telemetry) && (
+            <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+              {session.speaking_telemetry?.fluency_metrics && (
+                <>
+                  <span className="pill" style={{ fontSize: 11.5 }}>
+                    SR {session.speaking_telemetry.fluency_metrics.SR_syll_per_min} syll/min
+                  </span>
+                  <span className="pill" style={{ fontSize: 11.5 }}>
+                    AR {session.speaking_telemetry.fluency_metrics.AR_syll_per_min} syll/min
+                  </span>
+                  <span className="pill" style={{ fontSize: 11.5 }}>
+                    MLR {session.speaking_telemetry.fluency_metrics.MLR_syll_per_run}
+                  </span>
+                  <span className="pill" style={{ fontSize: 11.5 }}>
+                    PTR {session.speaking_telemetry.fluency_metrics.PTR_pct}%
+                  </span>
+                  <span className="pill" style={{ fontSize: 11.5 }}>
+                    Mid-clause pauses {session.speaking_telemetry.fluency_metrics.mid_clause_pauses}
+                  </span>
+                </>
+              )}
+              {session.speaking_telemetry?.phonetic_load_analysis && (
+                <span className="pill" style={{ fontSize: 11.5 }}>
+                  HFL errors {session.speaking_telemetry.phonetic_load_analysis.hfl_error_count} / LFL{' '}
+                  {session.speaking_telemetry.phonetic_load_analysis.lfl_accent_only_count}
+                </span>
+              )}
+              {session.pitch_telemetry && (
+                <span className="pill" style={{ fontSize: 11.5 }}>
+                  Pitch span {session.pitch_telemetry.semitone_span_p05_p95} ST
+                </span>
+              )}
+              {session.stress_timing_ratio !== undefined && (
+                <span className="pill" style={{ fontSize: 11.5 }}>
+                  Stress timing {session.stress_timing_ratio}
+                </span>
+              )}
+              {session.snr_db !== undefined && (
+                <span className="pill" style={{ fontSize: 11.5 }}>
+                  SNR {session.snr_db} dB
+                </span>
+              )}
+              {session.writing_telemetry && (
+                <>
+                  <span className="pill" style={{ fontSize: 11.5 }}>
+                    {session.writing_telemetry.word_count} words
+                  </span>
+                  <span className="pill" style={{ fontSize: 11.5 }}>
+                    MTLD {session.writing_telemetry.lexical_audit.mtld_diversity}
+                  </span>
+                  <span className="pill" style={{ fontSize: 11.5 }}>
+                    Bolton linkers {session.writing_telemetry.cohesion_audit.front_loaded_linker_count}
+                  </span>
+                </>
+              )}
+            </div>
+          )}
+
+          {session.gates_applied && session.gates_applied.length > 0 && (
+            <div className="stack-xs">
+              <span className="eyebrow" style={{ fontSize: 10 }}>
+                Band Gates Applied
+              </span>
+              {session.gates_applied.map((g, idx) => (
+                <div key={idx} className="pill pill-gold" style={{ fontSize: 11.5, width: 'fit-content' }}>
+                  {g}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {session.upgraded_model_snippet && (
+            <div style={{ fontSize: 13, lineHeight: 1.5 }}>
+              <span className="eyebrow" style={{ fontSize: 10, marginRight: 6 }}>
+                Model Echo
+              </span>
+              {session.upgraded_model_snippet}
+            </div>
+          )}
+
+          {/* Collapsible Raw Thinking Trace & Telemetry JSON */}
+          <div className="stack-xs">
+            {session.raw_gemini_output !== undefined && (
+              <details>
+                <summary style={{ cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
+                  Saved Raw Gemini Thinking &amp; Output JSON
+                </summary>
+                <pre
+                  style={{
+                    fontSize: 11,
+                    overflow: 'auto',
+                    maxHeight: 240,
+                    background: '#FAF8F5',
+                    padding: 10,
+                    borderRadius: 10,
+                    marginTop: 6,
+                  }}
+                >
+                  {JSON.stringify(session.raw_gemini_output, null, 2)}
+                </pre>
+              </details>
+            )}
+            {session.telemetry_sent_to_gemini !== undefined && (
+              <details>
+                <summary style={{ cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
+                  Saved Acoustic / AWE Telemetry Sent to Gemini
+                </summary>
+                <pre
+                  style={{
+                    fontSize: 11,
+                    overflow: 'auto',
+                    maxHeight: 240,
+                    background: '#FAF8F5',
+                    padding: 10,
+                    borderRadius: 10,
+                    marginTop: 6,
+                  }}
+                >
+                  {JSON.stringify(session.telemetry_sent_to_gemini, null, 2)}
+                </pre>
+              </details>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* =========================================================
    MAIN 2027 EXAMINER & AZURE LAB PAGE
    ========================================================= */
 type Sp2Phase = 'idle' | 'prep_countdown' | 'notes_1min' | 'speak_countdown' | 'recording_2min' | 'done';
@@ -225,15 +604,18 @@ export function ExaminerLab2027Page() {
   const [spTranscript, setSpTranscript] = useState('');
   const [spInterim, setSpInterim] = useState('');
   const [spAudioBlob, setSpAudioBlob] = useState<Blob | null>(null);
+  const [spAudioName, setSpAudioName] = useState<string | null>(null);
   const [spAudioUrl, setSpAudioUrl] = useState<string | null>(null);
+  const audioUploadRef = useRef<HTMLInputElement | null>(null);
   const [spPhase, setSpPhase] = useState<Sp2Phase>('idle');
   const [spTimerSec, setSpTimerSec] = useState<number>(0);
   const [spAudioAnalysis, setSpAudioAnalysis] = useState<AudioAnalysisResult | null>(null);
   const [showSampleAzurePreview, setShowSampleAzurePreview] = useState(false);
   const [spGradeResult, setSpGradeResult] = useState<{
+    sessionId: string;
     modelUsed: string;
     transcriptUsed: string;
-    transcriptSource: 'azure_stt' | 'web_speech_or_typed';
+    transcriptSource: 'custom_gpu' | 'azure_stt' | 'web_speech_or_typed';
     rawGeminiOutput: unknown;
     telemetrySentToGemini: unknown;
     audited: ReturnType<typeof applySpeakingBandGates>;
@@ -250,6 +632,7 @@ export function ExaminerLab2027Page() {
   );
   const [wtEssay, setWtEssay] = useState('');
   const [wtGradeResult, setWtGradeResult] = useState<{
+    sessionId: string;
     modelUsed: string;
     rawGeminiOutput: unknown;
     telemetrySentToGemini: unknown;
@@ -365,6 +748,19 @@ export function ExaminerLab2027Page() {
       });
       setFamAResult(res);
       const sessId = `sess_${Date.now()}_famA`;
+      setSessions(
+        appendPerformanceSession({
+          session_id: sessId,
+          recorded_at: new Date().toISOString(),
+          module: 'FamilyA',
+          question: famARef,
+          transcript_or_essay: famAAnswer,
+          provider: 'web_speech_local',
+          mistakes: res.full_mistake_inventory || [],
+          raw_gemini_output: res,
+          mistake_count: (res.full_mistake_inventory || []).length,
+        })
+      );
       if (res.full_mistake_inventory?.length) {
         setPastMistakes(appendPastMistakes(sessId, 'FamilyA', res.full_mistake_inventory));
       }
@@ -417,9 +813,14 @@ export function ExaminerLab2027Page() {
           setSpAudioAnalysis(analysis);
         }
 
-        // Prefer Azure's cleaner neural transcript when Azure ran; fall back to Web Speech / typed
-        const usedAzureStt = Boolean(analysis?.azureTranscript?.trim());
-        const effectiveTranscript = usedAzureStt
+        // Prefer Custom GPU / Azure neural transcript when available; fall back to Web Speech / typed
+        const usedNeuralStt = Boolean(analysis?.azureTranscript?.trim());
+        const transcriptSource: 'custom_gpu' | 'azure_stt' | 'web_speech_or_typed' = usedNeuralStt
+          ? analysis?.provider === 'custom_gpu'
+            ? 'custom_gpu'
+            : 'azure_stt'
+          : 'web_speech_or_typed';
+        const effectiveTranscript = usedNeuralStt
           ? analysis!.azureTranscript!.trim()
           : spTranscript.trim();
         if (!effectiveTranscript) {
@@ -457,10 +858,18 @@ export function ExaminerLab2027Page() {
         }>(prompt);
 
         const audited = applySpeakingBandGates(parsed.raw_scores, telemetry, parsed.gate_flags);
+        const sessId = `sess_${Date.now()}_${spPart}`;
+        const mod = spPart === 'part1' ? 'SP1' : spPart === 'part2' ? 'SP2' : 'SP3';
+
+        if (spAudioBlob) {
+          await saveSessionAudioBlob(sessId, spAudioBlob);
+        }
+
         setSpGradeResult({
+          sessionId: sessId,
           modelUsed,
           transcriptUsed: effectiveTranscript,
-          transcriptSource: usedAzureStt ? 'azure_stt' : 'web_speech_or_typed',
+          transcriptSource,
           rawGeminiOutput: parsed,
           telemetrySentToGemini: compactTelemetry,
           audited,
@@ -469,8 +878,6 @@ export function ExaminerLab2027Page() {
           upgraded_model_snippet: parsed.upgraded_model_snippet || '',
         });
 
-        const sessId = `sess_${Date.now()}_${spPart}`;
-        const mod = spPart === 'part1' ? 'SP1' : spPart === 'part2' ? 'SP2' : 'SP3';
         setSessions(
           appendPerformanceSession({
             session_id: sessId,
@@ -478,19 +885,32 @@ export function ExaminerLab2027Page() {
             module: mod,
             question: spPrompt,
             transcript_or_essay: effectiveTranscript,
+            transcript_source: transcriptSource,
             audio_duration_sec: analysis?.durationSec,
+            has_audio: Boolean(spAudioBlob),
+            audio_mime: spAudioBlob?.type || undefined,
             provider: analysis?.provider ?? 'web_speech_local',
+            provider_detail: analysis?.regionUsed,
+            model_used: modelUsed,
             overall_band: audited.overall_band,
+            raw_scores_before_gates: parsed.raw_scores,
             criteria: audited.criteria,
+            criterion_rationale: parsed.criterion_rationale || {},
             gates_applied: audited.gates_applied,
+            upgraded_model_snippet: parsed.upgraded_model_snippet || '',
+            stress_timing_ratio: analysis?.stressTimingRatio,
+            snr_db: analysis?.snrDb,
             speaking_telemetry: telemetry,
             pitch_telemetry: analysis?.pitchTelemetry,
+            mistakes: parsed.full_mistake_inventory || [],
+            raw_gemini_output: parsed,
+            telemetry_sent_to_gemini: compactTelemetry,
             mistake_count: (parsed.full_mistake_inventory || []).length,
           })
         );
         setPastMistakes(appendPastMistakes(sessId, mod, parsed.full_mistake_inventory || []));
         playCorrect();
-        showToast(`Examiner graded: Band ${audited.overall_band.toFixed(1)}`);
+        showToast(`Examiner graded: Band ${audited.overall_band.toFixed(1)} (saved to Bank)`);
       });
     } catch (e) {
       setLabErr(String(e instanceof Error ? e.message : e));
@@ -537,7 +957,10 @@ export function ExaminerLab2027Page() {
           parsed.gate_flags,
           wtType
         );
+        const sessId = `sess_${Date.now()}_${wtType}`;
+        const mod = wtType === 'task1' ? 'WT1' : 'WT2';
         setWtGradeResult({
+          sessionId: sessId,
           modelUsed,
           rawGeminiOutput: parsed,
           telemetrySentToGemini: liveWritingTelemetry,
@@ -546,8 +969,6 @@ export function ExaminerLab2027Page() {
           mistakes: parsed.full_mistake_inventory || [],
         });
 
-        const sessId = `sess_${Date.now()}_${wtType}`;
-        const mod = wtType === 'task1' ? 'WT1' : 'WT2';
         setSessions(
           appendPerformanceSession({
             session_id: sessId,
@@ -556,16 +977,22 @@ export function ExaminerLab2027Page() {
             question: wtPrompt,
             transcript_or_essay: wtEssay,
             provider: 'writing',
+            model_used: modelUsed,
             overall_band: audited.overall_band,
+            raw_scores_before_gates: parsed.raw_scores as Record<string, number>,
             criteria: audited.criteria,
+            criterion_rationale: parsed.criterion_rationale || {},
             gates_applied: audited.gates_applied,
             writing_telemetry: liveWritingTelemetry,
+            mistakes: parsed.full_mistake_inventory || [],
+            raw_gemini_output: parsed,
+            telemetry_sent_to_gemini: liveWritingTelemetry,
             mistake_count: (parsed.full_mistake_inventory || []).length,
           })
         );
         setPastMistakes(appendPastMistakes(sessId, mod, parsed.full_mistake_inventory || []));
         playCorrect();
-        showToast(`Writing Examiner graded: Band ${audited.overall_band.toFixed(1)}`);
+        showToast(`Writing Examiner graded: Band ${audited.overall_band.toFixed(1)} (saved to Bank)`);
       });
     } catch (e) {
       setLabErr(String(e instanceof Error ? e.message : e));
@@ -1215,19 +1642,71 @@ export function ExaminerLab2027Page() {
               </div>
             )}
 
-            {/* Simultaneous Audio Recorder + Live Transcript */}
+            {/* Simultaneous Audio Recorder + Upload Official Test Audio + Download */}
             <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
-              <VoiceRecordTranscribeButton
-                onInterimChange={setSpInterim}
-                onTranscriptCommit={(chunk) =>
-                  setSpTranscript((p) => (p.trim() ? `${p.trim()} ${chunk}` : chunk))
-                }
-                onAudioReady={(blob) => setSpAudioBlob(blob)}
-              />
-              {spAudioUrl && (
-                <audio controls src={spAudioUrl} style={{ height: 34, maxWidth: 260 }} />
+              <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                <VoiceRecordTranscribeButton
+                  onInterimChange={setSpInterim}
+                  onTranscriptCommit={(chunk) =>
+                    setSpTranscript((p) => (p.trim() ? `${p.trim()} ${chunk}` : chunk))
+                  }
+                  onAudioReady={(blob) => {
+                    setSpAudioBlob(blob);
+                    setSpAudioName(`recording_${spPart}_${Date.now()}.webm`);
+                  }}
+                />
+                <input
+                  ref={audioUploadRef}
+                  type="file"
+                  accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg"
+                  style={{ display: 'none' }}
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (!f) return;
+                    setSpAudioBlob(f);
+                    setSpAudioName(f.name);
+                    setSpGradeResult(null);
+                    setSpAudioAnalysis(null);
+                    showToast(`Loaded audio: ${f.name}`);
+                    e.target.value = '';
+                  }}
+                />
+                <button
+                  type="button"
+                  className="ghost"
+                  style={{ fontSize: 12.5, padding: '6px 11px' }}
+                  onClick={() => audioUploadRef.current?.click()}
+                  title="Upload an official IELTS Band 4–9 recording (.mp3, .wav, .m4a, .webm) to benchmark"
+                >
+                  <Upload size={14} />
+                  Upload Audio
+                </button>
+              </div>
+              {spAudioUrl && spAudioBlob && (
+                <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                  <audio controls src={spAudioUrl} style={{ height: 34, maxWidth: 250 }} />
+                  <button
+                    type="button"
+                    className="ghost"
+                    style={{ fontSize: 12, padding: '5px 10px' }}
+                    onClick={() =>
+                      triggerBlobDownload(
+                        spAudioBlob,
+                        spAudioName || `speaking_${spPart}_${Date.now()}.webm`
+                      )
+                    }
+                  >
+                    <Download size={13} />
+                    Download Audio
+                  </button>
+                </div>
               )}
             </div>
+            {spAudioName && (
+              <div className="muted" style={{ fontSize: 11.5 }}>
+                Active audio file: <strong>{spAudioName}</strong> (auto-saved to Performance Bank when graded)
+              </div>
+            )}
 
             {spInterim && (
               <div className="muted" style={{ fontSize: 12.5, fontStyle: 'italic' }}>
@@ -1264,6 +1743,7 @@ export function ExaminerLab2027Page() {
                 onClick={() => {
                   setSpTranscript('');
                   setSpAudioBlob(null);
+                  setSpAudioName(null);
                   setSpGradeResult(null);
                   setSpAudioAnalysis(null);
                 }}
@@ -1301,13 +1781,32 @@ export function ExaminerLab2027Page() {
                     </span>
                   )}
                 </div>
-                {spAudioAnalysis && (
-                  <span className="pill" style={{ fontSize: 11.5 }}>
-                    {spAudioAnalysis.provider === 'azure_speech'
-                      ? 'Azure F0 + YIN Pitch'
-                      : 'Web Speech + YIN Pitch'}
-                  </span>
-                )}
+                <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                  {spAudioAnalysis && (
+                    <span className="pill" style={{ fontSize: 11.5 }}>
+                      {spAudioAnalysis.provider === 'custom_gpu'
+                        ? 'Custom GPU (Whisper + Praat + GOP)'
+                        : spAudioAnalysis.provider === 'azure_speech'
+                          ? 'Azure F0 + YIN Pitch'
+                          : 'Web Speech + YIN Pitch'}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    className="ghost"
+                    style={{ fontSize: 12, padding: '5px 10px' }}
+                    onClick={() => {
+                      const saved = sessions.find((s) => s.session_id === spGradeResult.sessionId);
+                      triggerJsonDownload(
+                        saved || spGradeResult,
+                        `${spGradeResult.sessionId}.json`
+                      );
+                    }}
+                  >
+                    <Download size={13} />
+                    Download Session JSON
+                  </button>
+                </div>
               </div>
 
               {/* 4 Criterion Grid (Clearly attributed to Gemini + Band Gate Engine) */}
@@ -1318,9 +1817,11 @@ export function ExaminerLab2027Page() {
                 <span className="muted" style={{ fontSize: 11.5 }}>
                   Transcript sent:{' '}
                   <strong>
-                    {spGradeResult.transcriptSource === 'azure_stt'
-                      ? 'Azure Neural STT'
-                      : 'Web Speech / Typed'}
+                    {spGradeResult.transcriptSource === 'custom_gpu'
+                      ? 'Whisper v3-turbo (Custom GPU)'
+                      : spGradeResult.transcriptSource === 'azure_stt'
+                        ? 'Azure Neural STT'
+                        : 'Web Speech / Typed'}
                   </strong>
                 </span>
               </div>
@@ -1379,9 +1880,9 @@ export function ExaminerLab2027Page() {
                   <div className="stack-sm" style={{ marginTop: 10 }}>
                     <div className="lab-dnd-row stack-xs" style={{ fontSize: 12.5, lineHeight: 1.5 }}>
                       <strong>Pipeline Attribution (Who Did What)</strong>
-                      <div>1. <strong>Transcript ({spGradeResult.transcriptSource === 'azure_stt' ? 'Azure Neural STT' : 'Web Speech / Typed'})</strong>: {spGradeResult.transcriptUsed}</div>
-                      <div>2. <strong>Audio Scoring</strong>: {spAudioAnalysis?.provider === 'azure_speech' ? `Azure Speech F0 (${spAudioAnalysis.regionUsed}, ${spAudioAnalysis.rawAzureSegments?.length || 1} chunks)` : 'Web Speech fallback (no Azure)'}</div>
-                      <div>3. <strong>Pitch &amp; Intonation</strong>: Pure-JS YIN FFT/CMND extractor (16 kHz local WAV)</div>
+                      <div>1. <strong>Transcript ({spGradeResult.transcriptSource === 'custom_gpu' ? 'Whisper v3-turbo' : spGradeResult.transcriptSource === 'azure_stt' ? 'Azure Neural STT' : 'Web Speech / Typed'})</strong>: {spGradeResult.transcriptUsed}</div>
+                      <div>2. <strong>Audio Scoring</strong>: {spAudioAnalysis?.provider === 'custom_gpu' ? `Custom GPU Modal (${spAudioAnalysis.regionUsed})` : spAudioAnalysis?.provider === 'azure_speech' ? `Azure Speech F0 (${spAudioAnalysis.regionUsed}, ${spAudioAnalysis.rawAzureSegments?.length || 1} chunks)` : 'Web Speech fallback (no Azure/GPU)'}</div>
+                      <div>3. <strong>Pitch &amp; Intonation</strong>: {spAudioAnalysis?.provider === 'custom_gpu' ? 'Praat Parselmouth (median F0, P05-P95 semitones, Brazil tone endings, stress-timing, SNR)' : 'Pure-JS YIN FFT/CMND extractor (16 kHz local WAV)'}</div>
                       <div>4. <strong>Band Scores &amp; Rationale</strong>: Gemini (`{spGradeResult.modelUsed}`) → audited by JS `applySpeakingBandGates()`</div>
                     </div>
                     <details>
@@ -1533,10 +2034,25 @@ export function ExaminerLab2027Page() {
 
           {wtGradeResult && (
             <section className="lab-dnd-card stack-md">
-              <div className="row" style={{ gap: 10 }}>
+              <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
                 <span className="lab-tag-pill" style={{ fontSize: 16, padding: '6px 16px' }}>
                   Overall Band {wtGradeResult.audited.overall_band.toFixed(1)}
                 </span>
+                <button
+                  type="button"
+                  className="ghost"
+                  style={{ fontSize: 12, padding: '5px 10px' }}
+                  onClick={() => {
+                    const saved = sessions.find((s) => s.session_id === wtGradeResult.sessionId);
+                    triggerJsonDownload(
+                      saved || wtGradeResult,
+                      `${wtGradeResult.sessionId}.json`
+                    );
+                  }}
+                >
+                  <Download size={13} />
+                  Download Session JSON
+                </button>
               </div>
 
               <div className="grid-2" style={{ gap: 10 }}>
@@ -1618,16 +2134,37 @@ export function ExaminerLab2027Page() {
                   Immutable history of all IELTS Speaking & Writing evaluations for longitudinal Gemini coaching.
                 </p>
               </div>
-              <button
-                type="button"
-                className="primary"
-                style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
-                disabled={(sessions.length === 0 && pastMistakes.length === 0) || Boolean(diagJob && !diagJob.done)}
-                onClick={handleLongitudinalDiagnostic}
-              >
-                <TrendingUp size={15} />
-                Run Longitudinal Diagnostic
-              </button>
+              <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="ghost"
+                  disabled={sessions.length === 0}
+                  onClick={() =>
+                    triggerJsonDownload(
+                      {
+                        exported_at: new Date().toISOString(),
+                        session_count: sessions.length,
+                        sessions,
+                        past_mistakes: pastMistakes,
+                      },
+                      `mandy_2027_performance_bank_${new Date().toISOString().slice(0, 10)}.json`
+                    )
+                  }
+                >
+                  <Download size={14} />
+                  Export All JSON
+                </button>
+                <button
+                  type="button"
+                  className="primary"
+                  style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
+                  disabled={(sessions.length === 0 && pastMistakes.length === 0) || Boolean(diagJob && !diagJob.done)}
+                  onClick={handleLongitudinalDiagnostic}
+                >
+                  <TrendingUp size={15} />
+                  Run Longitudinal Diagnostic
+                </button>
+              </div>
             </div>
 
             {diagJob && (
@@ -1685,27 +2222,14 @@ export function ExaminerLab2027Page() {
             ) : (
               <div className="stack-xs">
                 {sessions.map((s) => (
-                  <div key={s.session_id} className="lab-dnd-row row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
-                    <div className="stack-xs" style={{ flex: 1 }}>
-                      <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-                        <span className="lab-tag-pill">{s.module}</span>
-                        {s.overall_band !== undefined && (
-                          <span className="pill pill-green" style={{ fontWeight: 700 }}>
-                            Band {s.overall_band.toFixed(1)}
-                          </span>
-                        )}
-                        <span className="muted" style={{ fontSize: 12 }}>
-                          {new Date(s.recorded_at).toLocaleString()}
-                        </span>
-                      </div>
-                      <div style={{ fontSize: 13.5, fontWeight: 500 }}>
-                        {s.question.slice(0, 110)}
-                      </div>
-                    </div>
-                    <span className="muted" style={{ fontSize: 12 }}>
-                      {s.mistake_count} mistakes logged
-                    </span>
-                  </div>
+                  <SessionArchiveCard
+                    key={s.session_id}
+                    session={s}
+                    onOfficialBandChange={(sid, label) => {
+                      setSessions(updateSessionOfficialLabel(sid, label));
+                      showToast(label.trim() ? `Tagged Official Band: ${label.trim()}` : 'Cleared Official Band tag');
+                    }}
+                  />
                 ))}
               </div>
             )}
