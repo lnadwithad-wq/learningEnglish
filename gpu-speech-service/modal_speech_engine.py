@@ -220,11 +220,47 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
     int_vals = intensity.values[0]
     snr_db = round(float(np.percentile(int_vals, 90) - np.percentile(int_vals, 15)), 1) if len(int_vals) > 5 else 20.0
 
+    # P.2.2.1 Prominence Pace & P.2.2.2 Prominence Space (F0 + Intensity above local moving average)
+    word_f0_means: List[Optional[float]] = []
+    word_int_means: List[Optional[float]] = []
+    for w in words:
+        ws = float(w["start"])
+        we = max(ws + 0.02, float(w["end"]))
+        ts = np.linspace(ws, we, 6)
+        f0s = []
+        ints = []
+        for t in ts:
+            fv = pitch.get_value_at_time(float(t))
+            if fv and not math.isnan(fv) and fv > 0:
+                f0s.append(float(fv))
+            iv = intensity.get_value(float(t))
+            if iv and not math.isnan(iv):
+                ints.append(float(iv))
+        word_f0_means.append(float(np.mean(f0s)) if f0s else None)
+        word_int_means.append(float(np.mean(ints)) if ints else None)
+
+    prominent_word_count = 0
+    for i in range(len(words)):
+        lo = max(0, i - 4)
+        hi = min(len(words), i + 5)
+        local_f0 = [x for x in word_f0_means[lo:hi] if x is not None]
+        local_int = [x for x in word_int_means[lo:hi] if x is not None]
+        wf0 = word_f0_means[i]
+        wint = word_int_means[i]
+        if wf0 is not None and wint is not None and local_f0 and local_int:
+            if wf0 > float(np.mean(local_f0)) * 1.03 and wint > float(np.mean(local_int)) + 1.0:
+                prominent_word_count += 1
+
     phonation_sec = max(0.1, duration - (silent_pause_ms / 1000.0))
     ar = (total_syllables / phonation_sec) * 60.0
     sr = (total_syllables / max(0.1, duration)) * 60.0
     mlr = total_syllables / (silent_pauses + 1)
     ptr = (phonation_sec / max(0.1, duration)) * 100.0
+
+    prominence_pace_per_min = round(prominent_word_count / max(0.05, phonation_sec / 60.0), 1)
+    prominence_space_ratio = round(prominent_word_count / max(1, len(words)), 3)
+    flat_overstressing_flag = prominence_space_ratio > 0.58
+    rapid_speech_rhythm_collapse_proxy = bool(ar > 240.0 and stress_timing_ratio < 1.15)
 
     return {
         "duration_sec": round(duration, 2),
@@ -233,6 +269,13 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
         "total_syllables": total_syllables,
         "snr_db": snr_db,
         "stress_timing_ratio": stress_timing_ratio,
+        "prominence_metrics": {
+            "prominent_word_count": prominent_word_count,
+            "prominence_pace_per_min": prominence_pace_per_min,
+            "prominence_space_ratio": prominence_space_ratio,
+            "flat_overstressing_flag": flat_overstressing_flag,
+        },
+        "rapid_speech_rhythm_collapse_proxy": rapid_speech_rhythm_collapse_proxy,
         "fluency_metrics": {
             "pause_cutoff_ms": pause_cutoff_ms,
             "AR_syll_per_min": round(ar, 1),
@@ -479,6 +522,8 @@ class IeltsSpeechEngine:
                     "phonation_sec": praat["phonation_sec"],
                     "total_words": praat["total_words"],
                     "total_syllables": praat["total_syllables"],
+                    "prominence_metrics": praat["prominence_metrics"],
+                    "rapid_speech_rhythm_collapse_proxy": praat["rapid_speech_rhythm_collapse_proxy"],
                     "fluency_metrics": fm,
                     "azure_raw_averages": {
                         "accuracy": acc_avg,

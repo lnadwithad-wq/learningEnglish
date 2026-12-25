@@ -38,10 +38,13 @@ import {
   buildSpeakingExaminerPrompt,
   buildWritingExaminerPrompt,
   callExaminerGeminiJson,
+  computeMTLD,
+  extractSpeakingTextTelemetry,
   extractWritingTelemetry,
   formatMistakeDisplay,
   type MistakeItem2027,
   type SpeakingTelemetry,
+  type TeacherReviewFlag2027,
 } from '../utils/ieltsMvpEngine';
 import {
   analyzeRecordedAudio,
@@ -498,6 +501,21 @@ function SessionArchiveCard({
             </div>
           )}
 
+          {session.teacher_review_flags && session.teacher_review_flags.length > 0 && (
+            <div className="stack-xs">
+              <span className="eyebrow" style={{ fontSize: 10 }}>
+                Teacher Check Recommended ({session.teacher_review_flags.length})
+              </span>
+              {session.teacher_review_flags.map((f, idx) => (
+                <div key={idx} style={{ fontSize: 12.5, background: '#FAF8F5', padding: '6px 10px', borderRadius: 8 }}>
+                  <strong>{f.metric_id}</strong>
+                  {f.timestamp_hint ? ` (${f.timestamp_hint})` : ''}
+                  {f.quote ? ` "${f.quote}"` : ''}: {f.reason}
+                </div>
+              ))}
+            </div>
+          )}
+
           {session.upgraded_model_snippet && (
             <div style={{ fontSize: 13, lineHeight: 1.5 }}>
               <span className="eyebrow" style={{ fontSize: 10, marginRight: 6 }}>
@@ -614,12 +632,16 @@ export function ExaminerLab2027Page() {
   const [spGradeResult, setSpGradeResult] = useState<{
     sessionId: string;
     modelUsed: string;
+    audioAttached: boolean;
+    audioAttachNote?: string;
     transcriptUsed: string;
     transcriptSource: 'custom_gpu' | 'azure_stt' | 'web_speech_or_typed';
     rawGeminiOutput: unknown;
     telemetrySentToGemini: unknown;
+    textTelemetry: ReturnType<typeof extractSpeakingTextTelemetry>;
     audited: ReturnType<typeof applySpeakingBandGates>;
     rationale: Record<string, string>;
+    teacherReviewFlags: TeacherReviewFlag2027[];
     mistakes: MistakeItem2027[];
     upgraded_model_snippet: string;
   } | null>(null);
@@ -827,6 +849,14 @@ export function ExaminerLab2027Page() {
           throw new Error('No transcript detected. Please speak or type your answer.');
         }
 
+        // Wave 1 Pure-JS Speaking Text Telemetry (K1/K2/AWL/Off-List, MTLD, Pruned SR, Turn Sustainability, L1, Modals, Contractions)
+        const textTelemetry = extractSpeakingTextTelemetry(effectiveTranscript, {
+          part: spPart,
+          durationSec: analysis?.durationSec ?? telemetry.duration_sec,
+          computeMtldFn: computeMTLD,
+        });
+        telemetry = { ...telemetry, text_telemetry: textTelemetry };
+
         // Send compact telemetry to Gemini (exclude huge word_heatmap array to keep tokens tiny)
         const { word_heatmap: _omitHeatmap, ...compactTelemetry } = telemetry;
 
@@ -843,7 +873,7 @@ export function ExaminerLab2027Page() {
           pastMistakes: recentPastTags,
         });
 
-        const { modelUsed, parsed } = await callExaminerGeminiJson<{
+        const { modelUsed, parsed, audioAttached, audioAttachNote } = await callExaminerGeminiJson<{
           raw_scores: { FC: number; LR: number; GRA: number; P: number };
           gate_flags: {
             comprehensibilityHigh?: boolean;
@@ -856,11 +886,18 @@ export function ExaminerLab2027Page() {
             l1LexicalIntrusion?: boolean;
           };
           criterion_rationale: Record<string, string>;
+          teacher_review_flags?: TeacherReviewFlag2027[];
           full_mistake_inventory: MistakeItem2027[];
           upgraded_model_snippet: string;
-        }>(prompt);
+        }>(prompt, { audioBlob: spAudioBlob });
 
-        const audited = applySpeakingBandGates(parsed.raw_scores, telemetry, parsed.gate_flags);
+        const mergedFlags = {
+          ...(parsed.gate_flags || {}),
+          l1LexicalIntrusion:
+            Boolean(parsed.gate_flags?.l1LexicalIntrusion) ||
+            textTelemetry.l1_code_switching.non_ascii_token_count > 0,
+        };
+        const audited = applySpeakingBandGates(parsed.raw_scores, telemetry, mergedFlags);
         const sessId = `sess_${Date.now()}_${spPart}`;
         const mod = spPart === 'part1' ? 'SP1' : spPart === 'part2' ? 'SP2' : 'SP3';
 
@@ -871,12 +908,16 @@ export function ExaminerLab2027Page() {
         setSpGradeResult({
           sessionId: sessId,
           modelUsed,
+          audioAttached,
+          audioAttachNote,
           transcriptUsed: effectiveTranscript,
           transcriptSource,
           rawGeminiOutput: parsed,
           telemetrySentToGemini: compactTelemetry,
+          textTelemetry,
           audited,
           rationale: parsed.criterion_rationale || {},
+          teacherReviewFlags: parsed.teacher_review_flags || [],
           mistakes: parsed.full_mistake_inventory || [],
           upgraded_model_snippet: parsed.upgraded_model_snippet || '',
         });
@@ -895,11 +936,13 @@ export function ExaminerLab2027Page() {
             provider: analysis?.provider ?? 'web_speech_local',
             provider_detail: analysis?.regionUsed,
             model_used: modelUsed,
+            audio_sent_to_gemini: audioAttached,
             overall_band: audited.overall_band,
             raw_scores_before_gates: parsed.raw_scores,
             criteria: audited.criteria,
             criterion_rationale: parsed.criterion_rationale || {},
             gates_applied: audited.gates_applied,
+            teacher_review_flags: parsed.teacher_review_flags || [],
             upgraded_model_snippet: parsed.upgraded_model_snippet || '',
             stress_timing_ratio: analysis?.stressTimingRatio,
             snr_db: analysis?.snrDb,
@@ -1785,6 +1828,15 @@ export function ExaminerLab2027Page() {
                   )}
                 </div>
                 <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                  <span
+                    className={`pill ${spGradeResult.audioAttached ? 'pill-green' : ''}`}
+                    style={{ fontSize: 11.5 }}
+                    title={spGradeResult.audioAttachNote || 'Multimodal raw audio sent to Gemini alongside telemetry'}
+                  >
+                    {spGradeResult.audioAttached
+                      ? 'Gemini Native Audio Attached'
+                      : 'Text + Telemetry Only'}
+                  </span>
                   {spAudioAnalysis && (
                     <span className="pill" style={{ fontSize: 11.5 }}>
                       {spAudioAnalysis.provider === 'custom_gpu'
@@ -1844,6 +1896,96 @@ export function ExaminerLab2027Page() {
 
               {/* Full Azure Pronunciation & Prosody + Pure-JS YIN Pitch Breakdown */}
               <AzurePronunciationPanel analysis={spAudioAnalysis} />
+
+              {/* Wave 1 Deterministic Text & Lexical Telemetry Strip */}
+              {spGradeResult.textTelemetry && (
+                <div className="lab-dnd-row stack-xs">
+                  <span className="eyebrow" style={{ fontSize: 10 }}>
+                    Wave 1 Lexical, Fluency &amp; Spoken Telemetry (Pure JS)
+                  </span>
+                  <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                    <span className="pill" style={{ fontSize: 11.5 }}>
+                      K1 {spGradeResult.textTelemetry.lexical_profile.k1_pct}%
+                    </span>
+                    <span className="pill" style={{ fontSize: 11.5 }}>
+                      K2 {spGradeResult.textTelemetry.lexical_profile.k2_pct}%
+                    </span>
+                    <span className="pill" style={{ fontSize: 11.5 }}>
+                      AWL {spGradeResult.textTelemetry.lexical_profile.awl_pct}%
+                    </span>
+                    <span className="pill" style={{ fontSize: 11.5 }}>
+                      Off-List {spGradeResult.textTelemetry.lexical_profile.off_list_pct}%
+                    </span>
+                    <span className="pill" style={{ fontSize: 11.5 }}>
+                      MTLD {spGradeResult.textTelemetry.lexical_profile.mtld_diversity}
+                    </span>
+                    <span className="pill" style={{ fontSize: 11.5 }}>
+                      Content Types {spGradeResult.textTelemetry.lexical_profile.content_word_types}
+                    </span>
+                    {spGradeResult.textTelemetry.fluency_text_signals.pruned_sr_syll_per_min !== null && (
+                      <span className="pill" style={{ fontSize: 11.5 }}>
+                        Pruned SR {spGradeResult.textTelemetry.fluency_text_signals.pruned_sr_syll_per_min} syll/min
+                      </span>
+                    )}
+                    {spGradeResult.textTelemetry.fluency_text_signals.turn_sustainability_ratio_p2 !== null && (
+                      <span className="pill" style={{ fontSize: 11.5 }}>
+                        P2 Sustainability {Math.round(spGradeResult.textTelemetry.fluency_text_signals.turn_sustainability_ratio_p2 * 100)}%
+                      </span>
+                    )}
+                    <span className="pill" style={{ fontSize: 11.5 }}>
+                      Filled Pauses {spGradeResult.textTelemetry.fluency_text_signals.filled_pause_mid_clause} mid /{' '}
+                      {spGradeResult.textTelemetry.fluency_text_signals.filled_pause_end_clause} end
+                    </span>
+                    <span className="pill" style={{ fontSize: 11.5 }}>
+                      Modals {spGradeResult.textTelemetry.grammar_and_spoken_signals.modal_epistemic_count}
+                    </span>
+                    <span className="pill" style={{ fontSize: 11.5 }}>
+                      Contractions {spGradeResult.textTelemetry.grammar_and_spoken_signals.spoken_contractions_count}
+                    </span>
+                    {spAudioAnalysis?.speakingTelemetry?.prominence_metrics && (
+                      <span
+                        className={`pill ${
+                          spAudioAnalysis.speakingTelemetry.prominence_metrics.flat_overstressing_flag
+                            ? 'pill-gold'
+                            : ''
+                        }`}
+                        style={{ fontSize: 11.5 }}
+                      >
+                        Prominence {spAudioAnalysis.speakingTelemetry.prominence_metrics.prominence_pace_per_min}/min (
+                        {Math.round(spAudioAnalysis.speakingTelemetry.prominence_metrics.prominence_space_ratio * 100)}% space)
+                      </span>
+                    )}
+                    {spGradeResult.textTelemetry.l1_code_switching.non_ascii_token_count > 0 && (
+                      <span className="pill pill-rose" style={{ fontSize: 11.5 }}>
+                        L1 Tokens: {spGradeResult.textTelemetry.l1_code_switching.examples.join(', ')}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Wave 3 Smart Teacher-in-the-Loop Review Flags */}
+              {spGradeResult.teacherReviewFlags.length > 0 && (
+                <div className="lab-dnd-row stack-xs" style={{ borderColor: 'rgba(180,120,40,0.28)' }}>
+                  <span className="eyebrow" style={{ fontSize: 10, color: '#7a5216' }}>
+                    Teacher Check Recommended (5-Second Human Ear Clips)
+                  </span>
+                  {spGradeResult.teacherReviewFlags.map((flag, idx) => (
+                    <div key={idx} style={{ fontSize: 13, lineHeight: 1.5 }}>
+                      <span className="pill pill-gold" style={{ fontSize: 11, marginRight: 6 }}>
+                        {flag.metric_id}
+                      </span>
+                      {flag.timestamp_hint && (
+                        <span className="muted" style={{ fontSize: 12, marginRight: 6 }}>
+                          [{flag.timestamp_hint}]
+                        </span>
+                      )}
+                      {flag.quote && <strong>&ldquo;{flag.quote}&rdquo; </strong>}
+                      <span>{flag.reason}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {spGradeResult.audited.gates_applied.length > 0 && (
                 <div className="stack-xs">

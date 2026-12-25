@@ -8,9 +8,15 @@
  *  - Empirical AWE research (Bolton et al. 2002; Biber & Gray 2010; Kyle & Crossley 2018; Kim & Crossley 2023)
  */
 import { getGeminiApiKey } from './geminiGrader';
+import {
+  extractSpeakingTextTelemetry,
+  type SpeakingTextTelemetry2027,
+} from './lexicalProfile2027';
 import speakingRubricMd from '../prompts/speaking_examiner_rubric_2027.md?raw';
 import writingRubricMd from '../prompts/writing_examiner_rubric_2027.md?raw';
 import familyAVibeRubricMd from '../prompts/family_a_vibe_rubric_2027.md?raw';
+
+export { extractSpeakingTextTelemetry, type SpeakingTextTelemetry2027 };
 
 function renderPromptTemplate(template: string, vars: Record<string, string>): string {
   let out = template;
@@ -385,8 +391,39 @@ export interface SpeakingTelemetry {
     top_hfl_errors: PhonemeErrorItem[];
     lfl_accent_examples: PhonemeErrorItem[];
   };
+  prominence_metrics?: {
+    prominent_word_count: number;
+    prominence_pace_per_min: number;
+    prominence_space_ratio: number;
+    flat_overstressing_flag: boolean;
+  };
+  rapid_speech_rhythm_collapse_proxy?: boolean;
+  text_telemetry?: SpeakingTextTelemetry2027;
+  complexity_disfluency_delta?: {
+    mid_clause_pause_ratio_delta: number;
+    mlr_drop_syllables: number;
+  } | null;
   word_heatmap?: WordHeatmapItem[];
   pitch_telemetry?: PitchTelemetry | null;
+}
+
+/**
+ * FC.1.3.3: Complexity-Induced Disfluency Delta (Part 3 vs. Part 1).
+ * Returns null on single-part sessions; lights up when both Part 1 and Part 3 telemetry exist.
+ */
+export function computeComplexityDisfluencyDelta(
+  part1?: SpeakingTelemetry | null,
+  part3?: SpeakingTelemetry | null
+): { mid_clause_pause_ratio_delta: number; mlr_drop_syllables: number } | null {
+  if (!part1?.fluency_metrics || !part3?.fluency_metrics) return null;
+  return {
+    mid_clause_pause_ratio_delta: Number(
+      (part3.fluency_metrics.mid_clause_pause_ratio - part1.fluency_metrics.mid_clause_pause_ratio).toFixed(2)
+    ),
+    mlr_drop_syllables: Number(
+      (part1.fluency_metrics.MLR_syll_per_run - part3.fluency_metrics.MLR_syll_per_run).toFixed(2)
+    ),
+  };
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -928,7 +965,7 @@ export function applySpeakingBandGates(
     gatesApplied.push('PITCH_MONOTONE_CAP: Narrow F0 semitone span (< 4 st) caps P at 7');
   }
 
-  if (flags.rapidSpeechRhythmCollapse && p > 6) {
+  if ((flags.rapidSpeechRhythmCollapse || telemetry?.rapid_speech_rhythm_collapse_proxy) && p > 6) {
     p = 6;
     gatesApplied.push('RAPID_SPEECH_RHYTHM_CAP: Rhythm collapse from excessive speaking speed caps P at 6');
   }
@@ -1029,11 +1066,20 @@ export function applyWritingBandGates(
 export interface MistakeItem2027 {
   criterion?: string;
   error_type: string;
+  /** GRA.2.1.2: 'basic' vs 'complex' error stratification for Band 5 vs Band 6 separation */
+  complexity_level?: 'basic' | 'complex';
   quote: string;
   correction: string;
   why: string;
   severity_rank: number;
   is_recurring_past_mistake?: boolean;
+}
+
+export interface TeacherReviewFlag2027 {
+  metric_id: string;
+  timestamp_hint?: string;
+  quote?: string;
+  reason: string;
 }
 
 export type MistakeDisplayMode = 'top_priorities_only' | 'all_with_top_priorities_pinned';
@@ -1135,11 +1181,63 @@ const GEMINI_MODELS = [
   'gemini-3.5-flash',
 ] as const;
 
-export async function callExaminerGeminiJson<T>(prompt: string): Promise<{ modelUsed: string; parsed: T }> {
+const MAX_INLINE_AUDIO_BYTES = 15 * 1024 * 1024; // 15 MB safety guard for browser base64 inlineData
+
+function normalizeGeminiAudioMime(rawMime: string): string {
+  const m = (rawMime || '').split(';')[0].trim().toLowerCase();
+  if (m === 'audio/mpeg' || m === 'audio/mp3') return 'audio/mp3';
+  if (m === 'audio/wav' || m === 'audio/x-wav' || m === 'audio/wave') return 'audio/wav';
+  if (m === 'audio/mp4' || m === 'audio/x-m4a' || m === 'audio/m4a') return 'audio/mp4';
+  if (m === 'audio/ogg') return 'audio/ogg';
+  if (m === 'audio/webm' || m === 'video/webm') return 'audio/webm';
+  return 'audio/webm';
+}
+
+async function blobToBase64(blob: Blob): Promise<string> {
+  const buf = await blob.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+export async function callExaminerGeminiJson<T>(
+  prompt: string,
+  options?: { audioBlob?: Blob | null }
+): Promise<{ modelUsed: string; parsed: T; audioAttached: boolean; audioAttachNote?: string }> {
   const apiKey = getGeminiApiKey();
   if (!apiKey) {
     throw new Error('Missing VITE_GEMINI_API_KEY in .env (or GitHub Actions Secrets).');
   }
+
+  let audioPart: { inlineData: { mimeType: string; data: string } } | null = null;
+  let audioAttachNote: string | undefined;
+
+  if (options?.audioBlob) {
+    if (options.audioBlob.size > MAX_INLINE_AUDIO_BYTES) {
+      audioAttachNote = `Audio skipped (${(options.audioBlob.size / (1024 * 1024)).toFixed(1)} MB > 15 MB limit) — graded from transcript + telemetry.`;
+    } else if (options.audioBlob.size > 0) {
+      try {
+        const b64 = await blobToBase64(options.audioBlob);
+        audioPart = {
+          inlineData: {
+            mimeType: normalizeGeminiAudioMime(options.audioBlob.type),
+            data: b64,
+          },
+        };
+      } catch {
+        audioAttachNote = 'Could not encode audio for Gemini — graded from transcript + telemetry.';
+      }
+    }
+  }
+
+  const parts: Array<{ text: string } | { inlineData: { mimeType: string; data: string } }> = audioPart
+    ? [audioPart, { text: prompt }]
+    : [{ text: prompt }];
+
   let lastError = 'Could not reach Gemini API.';
 
   for (let i = 0; i < GEMINI_MODELS.length; i++) {
@@ -1149,14 +1247,14 @@ export async function callExaminerGeminiJson<T>(prompt: string): Promise<{ model
       apiKey
     )}`;
     const controller = new AbortController();
-    const timer = globalThis.setTimeout(() => controller.abort(), 24_000);
+    const timer = globalThis.setTimeout(() => controller.abort(), audioPart ? 45_000 : 24_000);
     try {
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
         body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          contents: [{ role: 'user', parts }],
           generationConfig: {
             temperature: 0.2,
             responseMimeType: 'application/json',
@@ -1175,12 +1273,17 @@ export async function callExaminerGeminiJson<T>(prompt: string): Promise<{ model
         lastError = `Empty response from ${model}`;
         continue;
       }
-      return { modelUsed: model, parsed: JSON.parse(rawText) as T };
+      return {
+        modelUsed: model,
+        parsed: JSON.parse(rawText) as T,
+        audioAttached: Boolean(audioPart),
+        audioAttachNote,
+      };
     } catch (e) {
       globalThis.clearTimeout(timer);
       const isAbort = e instanceof Error && e.name === 'AbortError';
       lastError = isAbort
-        ? `Gemini API (${model}) timed out after 24s.`
+        ? `Gemini API (${model}) timed out after ${audioPart ? 45 : 24}s.`
         : String(e instanceof Error ? e.message : e);
     }
   }

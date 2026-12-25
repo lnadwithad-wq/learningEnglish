@@ -16,6 +16,7 @@ import {
   type MistakeItem2027,
   type PitchTelemetry,
   type SpeakingTelemetry,
+  type TeacherReviewFlag2027,
   type WritingTelemetry,
 } from '../utils/ieltsMvpEngine';
 
@@ -32,11 +33,13 @@ export interface PerformanceSession2027 {
   provider?: 'azure_speech' | 'custom_gpu' | 'web_speech_local' | 'writing';
   provider_detail?: string;
   model_used?: string;
+  audio_sent_to_gemini?: boolean;
   overall_band?: number;
   raw_scores_before_gates?: Record<string, number>;
   criteria?: Record<string, number>;
   criterion_rationale?: Record<string, string>;
   gates_applied?: string[];
+  teacher_review_flags?: TeacherReviewFlag2027[];
   upgraded_model_snippet?: string;
   stress_timing_ratio?: number;
   snr_db?: number;
