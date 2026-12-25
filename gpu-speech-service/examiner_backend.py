@@ -458,7 +458,7 @@ def call_gemini_json(
                         json={
                             "contents": [{"role": "user", "parts": attempt_parts}],
                             "generationConfig": {
-                                "temperature": 0.2,
+                                "temperature": 0.0,
                                 "responseMimeType": "application/json",
                             },
                         },
@@ -595,7 +595,7 @@ def call_openrouter_json(
     def _post_openrouter(target_model: str, msg_content: Any, timeout_sec: float) -> Tuple[Optional[Dict[str, Any]], str]:
         payload: Dict[str, Any] = {
             "model": target_model,
-            "temperature": 0.2,
+            "temperature": 0.0,
             "messages": [{"role": "user", "content": msg_content}],
         }
         if not target_model.startswith("anthropic/"):

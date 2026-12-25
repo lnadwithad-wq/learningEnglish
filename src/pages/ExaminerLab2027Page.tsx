@@ -2299,9 +2299,11 @@ export function ExaminerLab2027Page() {
                     <span className="pill" style={{ fontSize: 11.5 }}>
                       Off-List {spGradeResult.textTelemetry.lexical_profile.off_list_pct}%
                     </span>
-                    <span className="pill" style={{ fontSize: 11.5 }}>
-                      MTLD {spGradeResult.textTelemetry.lexical_profile.mtld_diversity}
-                    </span>
+                    {spGradeResult.textTelemetry.lexical_profile.mtld_diversity !== null && (
+                      <span className="pill" style={{ fontSize: 11.5 }}>
+                        MTLD {spGradeResult.textTelemetry.lexical_profile.mtld_diversity}
+                      </span>
+                    )}
                     <span className="pill" style={{ fontSize: 11.5 }}>
                       Content Types {spGradeResult.textTelemetry.lexical_profile.content_word_types}
                     </span>

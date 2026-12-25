@@ -964,7 +964,8 @@ export interface SpeakingTextTelemetry2027 {
     proper_nouns_excluded: string[];
     content_word_types: number;
     content_word_tokens: number;
-    mtld_diversity: number;
+    /** Null when total_tokens < 130 because MTLD is mathematically unstable on short spoken clips */
+    mtld_diversity: number | null;
   };
   fluency_text_signals: {
     filled_pause_total: number;
@@ -1160,7 +1161,8 @@ export function extractSpeakingTextTelemetry(
   // Spoken Contractions (P.3.2.2)
   const contractionCount = (raw.match(CONTRACTION_REGEX) || []).length;
 
-  const mtld = options.computeMtldFn ? options.computeMtldFn(lexicalWords) : 0;
+  // Suppress MTLD on short spoken clips (<130 tokens) where MTLD is mathematically unstable
+  const mtld = options.computeMtldFn && totalTokens >= 130 ? options.computeMtldFn(lexicalWords) : null;
 
   return {
     total_tokens: totalTokens,

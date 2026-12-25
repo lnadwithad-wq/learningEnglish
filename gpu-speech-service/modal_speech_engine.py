@@ -126,6 +126,12 @@ WEAK_FORM_VARIANTS: Dict[str, List[List[str]]] = {
     "on": [["ɒ", "n"], ["ɑ", "n"], ["ə", "n"]],
     "what": [["w", "ʌ", "t"], ["w", "ɒ", "t"], ["w", "ə", "t"]],
     "them": [["ð", "ə", "m"], ["ə", "m"], ["ð", "ɛ", "m"]],
+    "will": [["w", "ɪ", "l"], ["w", "ə", "l"], ["l"]],
+    "is": [["ɪ", "z"], ["ə", "z"], ["z"], ["s"]],
+    "they": [["ð", "eɪ"], ["ð", "ə"]],
+    "we": [["w", "iː"], ["w", "ɪ"]],
+    "he": [["h", "iː"], ["iː"], ["h", "ɪ"]],
+    "she": [["ʃ", "iː"], ["ʃ", "ɪ"]],
 }
 
 CLAUSE_BOUNDARY_WORDS = {
@@ -378,8 +384,12 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
             "silent_pauses": silent_pauses,
             "mid_clause_pauses": mid_clause_pauses,
             "mid_clause_pauses_per_min": round(mid_clause_pauses / max(0.25, duration / 60.0), 1),
+            "mid_clause_pauses_per_100_syll": round((mid_clause_pauses / max(1, total_syllables)) * 100.0, 2),
             "end_clause_pauses": end_clause_pauses,
-            "mid_clause_pause_ratio": round(mid_clause_pauses / silent_pauses, 2) if silent_pauses > 0 else 0.0,
+            # Gate ratio behind silent_pauses >= 8 so 4/4 pauses in 52s never looks like Band 4 (1.00)
+            "mid_clause_pause_ratio": (
+                round(mid_clause_pauses / silent_pauses, 2) if silent_pauses >= 8 else None
+            ),
         },
         "pitch_telemetry": {
             "voiced_ratio": voiced_ratio,
@@ -919,7 +929,8 @@ class IeltsSpeechEngine:
             # (Calibrated so Band 5 ~ 58-72, Band 7 ~ 76-85, Band 8-9 ~ 87-96 without ceiling saturation)
             acc_avg = round(float(np.mean(word_scores)), 1) if word_scores else 0.0
             fm = praat["fluency_metrics"]
-            mid_ratio_pen = fm["mid_clause_pause_ratio"] * 28.0
+            mid_ratio_val = fm["mid_clause_pause_ratio"] if fm["mid_clause_pause_ratio"] is not None else 0.0
+            mid_ratio_pen = mid_ratio_val * 24.0
             mid_per_min = fm["mid_clause_pauses"] / max(0.25, praat["duration_sec"] / 60.0)
             mid_rate_pen = min(25.0, mid_per_min * 2.2)
             mlr_bonus = min(14.0, fm["MLR_syll_per_run"] * 0.85)
@@ -994,6 +1005,7 @@ class IeltsSpeechEngine:
                         "total_phonemes": total_phonemes,
                         "hfl_error_count": len(hfl_errors),
                         "hfl_error_rate": round(len(hfl_errors) / max(1, total_phonemes), 4),
+                        "hfl_low_confidence": bool(fm["AR_syll_per_min"] > 260.0),
                         "lfl_accent_only_count": len(lfl_examples),
                         "top_hfl_errors": hfl_errors[:10],
                         "lfl_accent_examples": lfl_examples[:5],
