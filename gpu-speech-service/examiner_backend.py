@@ -416,40 +416,60 @@ def call_gemini_json(
 
     model_list = models or GEMINI_EXAMINER_MODELS
     last_err = "Could not reach Gemini API."
-    timeout = 55.0 if audio_attached else 30.0
 
-    with httpx.Client(timeout=timeout) as client:
-        for i, model in enumerate(model_list):
-            if i > 0:
-                time.sleep(0.9)
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-            try:
-                res = client.post(
-                    url,
-                    json={
-                        "contents": [{"role": "user", "parts": parts}],
-                        "generationConfig": {
-                            "temperature": 0.2,
-                            "responseMimeType": "application/json",
+    def _run_attempt(attempt_parts: List[Dict[str, Any]], timeout_sec: float) -> Tuple[Optional[str], Optional[Dict[str, Any]], str]:
+        err_msg = "Could not reach Gemini API."
+        with httpx.Client(timeout=timeout_sec) as client:
+            for i, model in enumerate(model_list):
+                if i > 0:
+                    time.sleep(1.5)
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+                try:
+                    res = client.post(
+                        url,
+                        json={
+                            "contents": [{"role": "user", "parts": attempt_parts}],
+                            "generationConfig": {
+                                "temperature": 0.2,
+                                "responseMimeType": "application/json",
+                            },
                         },
-                    },
-                )
-                if res.status_code != 200:
-                    last_err = f"Gemini API ({model}) returned {res.status_code}: {res.text[:220]}"
-                    continue
-                data = res.json()
-                raw_text = (
-                    data.get("candidates", [{}])[0]
-                    .get("content", {})
-                    .get("parts", [{}])[0]
-                    .get("text")
-                )
-                if not raw_text:
-                    last_err = f"Empty response from {model}"
-                    continue
-                return model, json.loads(raw_text), audio_attached, audio_note
-            except Exception as exc:
-                last_err = f"Gemini API ({model}) error: {exc}"
+                    )
+                    if res.status_code != 200:
+                        err_msg = f"Gemini API ({model}) returned {res.status_code}: {res.text[:220]}"
+                        continue
+                    data = res.json()
+                    raw_text = (
+                        data.get("candidates", [{}])[0]
+                        .get("content", {})
+                        .get("parts", [{}])[0]
+                        .get("text")
+                    )
+                    if not raw_text:
+                        err_msg = f"Empty response from {model}"
+                        continue
+                    return model, json.loads(raw_text), ""
+                except Exception as exc:
+                    err_msg = f"Gemini API ({model}) error: {exc}"
+        return None, None, err_msg
+
+    # Pass 1: Try with raw audio (if attached) using crisp 36s timeout per model
+    m_used, parsed, last_err = _run_attempt(parts, 36.0 if audio_attached else 28.0)
+    if m_used and parsed is not None:
+        return m_used, parsed, audio_attached, audio_note
+
+    # Pass 2 (Zero-Waste Resilience): If multimodal audio queue is overloaded (503/timeout),
+    # automatically fall back to fast text + Praat + wav2vec2 + spaCy telemetry grading (~4s)!
+    if audio_attached:
+        text_only_parts = [{"text": prompt}]
+        m_used2, parsed2, last_err2 = _run_attempt(text_only_parts, 25.0)
+        if m_used2 and parsed2 is not None:
+            fallback_note = (
+                f"Gemini multimodal audio queue overloaded ({last_err[:90]}) - "
+                "auto-graded from Whisper + Praat + wav2vec2 + spaCy telemetry."
+            )
+            return m_used2, parsed2, False, fallback_note
+        last_err = f"{last_err} | Text fallback also failed: {last_err2}"
 
     raise RuntimeError(last_err)
 

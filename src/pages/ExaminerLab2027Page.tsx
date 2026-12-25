@@ -655,6 +655,7 @@ export function ExaminerLab2027Page() {
   const [spPhase, setSpPhase] = useState<Sp2Phase>('idle');
   const [spTimerSec, setSpTimerSec] = useState<number>(0);
   const [spAudioAnalysis, setSpAudioAnalysis] = useState<AudioAnalysisResult | null>(null);
+  const [spAnalyzedAudioKey, setSpAnalyzedAudioKey] = useState<string | null>(null);
   const [showSampleAzurePreview, setShowSampleAzurePreview] = useState(false);
   const [spGradeResult, setSpGradeResult] = useState<{
     sessionId: string;
@@ -933,9 +934,19 @@ export function ExaminerLab2027Page() {
           };
         } else {
           if (spAudioBlob) {
-            analysis = await runSinglePartAudioEngine(spAudioBlob, spPart);
+            const currentKey = `${spAudioName || 'rec'}:${spAudioBlob.size}:${spPart}:${speechEngine}:${accentTarget}:${stripExaminerVoice}:${swapSpeakerCluster}`;
+            if (spAudioAnalysis && spAnalyzedAudioKey === currentKey) {
+              // Reuse already-completed GPU/Azure acoustic analysis (0s GPU wait, $0 GPU cost!)
+              analysis = spAudioAnalysis;
+            } else {
+              analysis = await runSinglePartAudioEngine(spAudioBlob, spPart);
+              setSpAudioAnalysis(analysis);
+              setSpAnalyzedAudioKey(currentKey);
+              if (analysis.azureTranscript?.trim() && !spTranscript.trim()) {
+                setSpTranscript(analysis.azureTranscript.trim());
+              }
+            }
             telemetry = analysis.speakingTelemetry;
-            setSpAudioAnalysis(analysis);
           }
 
           // Prefer Custom GPU / Azure neural transcript when available; fall back to Web Speech / typed
@@ -1966,8 +1977,18 @@ export function ExaminerLab2027Page() {
               )}
             </div>
             {spAudioName && (
-              <div className="muted" style={{ fontSize: 11.5 }}>
-                Active audio file: <strong>{spAudioName}</strong> (auto-saved to Performance Bank when graded)
+              <div className="row" style={{ gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                <div className="muted" style={{ fontSize: 11.5 }}>
+                  Active audio file: <strong>{spAudioName}</strong> (auto-saved to Performance Bank when graded)
+                </div>
+                {spAudioAnalysis &&
+                  spAudioBlob &&
+                  spAnalyzedAudioKey ===
+                    `${spAudioName || 'rec'}:${spAudioBlob.size}:${spPart}:${speechEngine}:${accentTarget}:${stripExaminerVoice}:${swapSpeakerCluster}` && (
+                    <span className="pill pill-green" style={{ fontSize: 11 }}>
+                      GPU/Acoustic Result Cached (Retry skips GPU — $0 extra cost)
+                    </span>
+                  )}
               </div>
             )}
 
@@ -2014,6 +2035,7 @@ export function ExaminerLab2027Page() {
                   setFtAudioNames({ part1: null, part2: null, part3: null });
                   setSpGradeResult(null);
                   setSpAudioAnalysis(null);
+                  setSpAnalyzedAudioKey(null);
                 }}
               >
                 <RotateCcw size={14} />
@@ -2040,6 +2062,18 @@ export function ExaminerLab2027Page() {
               </button>
             </div>
           </section>
+
+          {/* Show completed Acoustic Report immediately even if Gemini hit 503 so GPU work is never hidden */}
+          {!spGradeResult && spAudioAnalysis && (
+            <section className="lab-dnd-card stack-md">
+              <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+                <span className="pill pill-green" style={{ fontSize: 12 }}>
+                  Acoustic Analysis Ready &amp; Cached — click &ldquo;Grade with IELTS Examiner&rdquo; to retry Gemini only ($0 GPU cost)
+                </span>
+              </div>
+              <AzurePronunciationPanel analysis={spAudioAnalysis} />
+            </section>
+          )}
 
           {/* Speaking Examiner Results Card */}
           {spGradeResult && (

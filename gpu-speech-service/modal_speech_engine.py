@@ -714,7 +714,7 @@ class IeltsSpeechEngine:
 
             compute_ms = round((time.time() - t0) * 1000)
 
-            return {
+            result_payload = {
                 "provider": "custom_gpu",
                 "accent_mode": accent,
                 "compute_ms": compute_ms,
@@ -757,6 +757,27 @@ class IeltsSpeechEngine:
                     "pitch_telemetry": pt,
                 },
             }
+
+            # Persist result to Modal Volume so a completed GPU run is NEVER lost!
+            try:
+                import json as _json
+                hist_dir = "/cache/history"
+                os.makedirs(hist_dir, exist_ok=True)
+                fname = f"{int(time.time())}_{part}.json"
+                with open(os.path.join(hist_dir, fname), "w", encoding="utf-8") as fh:
+                    _json.dump(result_payload, fh)
+                # Keep only latest 40 files
+                files = sorted(os.listdir(hist_dir))
+                for old_f in files[:-40]:
+                    try:
+                        os.remove(os.path.join(hist_dir, old_f))
+                    except OSError:
+                        pass
+                model_cache.commit()
+            except Exception:
+                pass
+
+            return result_payload
         finally:
             if os.path.exists(wav_path):
                 os.remove(wav_path)
@@ -766,6 +787,7 @@ class IeltsSpeechEngine:
 
 @app.function(
     image=image,
+    volumes={"/cache": model_cache},
     secrets=[modal.Secret.from_name("mandy-gemini-secret")],
 )
 @modal.asgi_app()
@@ -798,6 +820,22 @@ def web_api():
             "examiner_backend": True,
             "gemini_key_configured": bool(os.getenv("GEMINI_API_KEY")),
         }
+
+    @api.get("/recent-results")
+    async def recent_results(limit: int = 15):
+        model_cache.reload()
+        hist_dir = "/cache/history"
+        if not os.path.exists(hist_dir):
+            return {"count": 0, "results": []}
+        files = sorted(os.listdir(hist_dir), reverse=True)[: max(1, min(40, limit))]
+        out = []
+        for fn in files:
+            try:
+                with open(os.path.join(hist_dir, fn), "r", encoding="utf-8") as fh:
+                    out.append({"file": fn, "data": json.load(fh)})
+            except Exception:
+                continue
+        return {"count": len(out), "results": out}
 
     @api.post("/analyze")
     async def analyze(

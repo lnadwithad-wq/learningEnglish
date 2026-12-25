@@ -87,7 +87,7 @@ export async function gradeSpeakingViaBackend(params: {
   }
 
   const controller = new AbortController();
-  const timer = globalThis.setTimeout(() => controller.abort(), 75_000);
+  const timer = globalThis.setTimeout(() => controller.abort(), 115_000);
   try {
     const res = await fetch(`${url}/grade/speaking`, {
       method: 'POST',
