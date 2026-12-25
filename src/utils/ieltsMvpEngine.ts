@@ -8,6 +8,17 @@
  *  - Empirical AWE research (Bolton et al. 2002; Biber & Gray 2010; Kyle & Crossley 2018; Kim & Crossley 2023)
  */
 import { getGeminiApiKey } from './geminiGrader';
+import speakingRubricMd from '../prompts/speaking_examiner_rubric_2027.md?raw';
+import writingRubricMd from '../prompts/writing_examiner_rubric_2027.md?raw';
+import familyAVibeRubricMd from '../prompts/family_a_vibe_rubric_2027.md?raw';
+
+function renderPromptTemplate(template: string, vars: Record<string, string>): string {
+  let out = template;
+  for (const [key, val] of Object.entries(vars)) {
+    out = out.split(`{{${key}}}`).join(val);
+  }
+  return out;
+}
 
 // ============================================================================
 // MODULE 1: AUDIO PREPROCESSING (16 kHz MONO WAV) & PURE-JS YIN PITCH ENGINE
@@ -1046,65 +1057,13 @@ export function buildSpeakingExaminerPrompt(params: {
   telemetry: unknown;
   pastMistakes?: string[];
 }) {
-  return `You are a certified senior IELTS Speaking Examiner (2023 British Council / IDP Band Descriptors).
-Evaluate ONLY using the verified transcript and deterministic acoustic/phonetic telemetry below. DO NOT hallucinate audio features not present in telemetry.
-
-### CRITICAL EXAMINER RULES (MANDATORY)
-1. SPOKEN-GRAMMAR WHITELIST (Carter & McCarthy): NEVER penalize natural spoken English under GRA:
-   - Heads (left dislocation: "My uncle, he loves fishing"), tails (right dislocation: "It's great, that place"), situational/textual ellipsis ("Sounds good"), free-standing "which"-clauses, direct speech, question tags, vague language ("or something"), contractions.
-   - Count false starts / online reformulations under FC (self-correction/hesitation), NEVER under GRA.
-2. ACCENT NEUTRALITY (HFL vs. LFL):
-   - Penalize High Functional Load (HFL) errors in \`phonetic_load_analysis.top_hfl_errors\` that risk intelligibility.
-   - NEVER cap Pronunciation at Band 6 for Low Functional Load (LFL) accent-only features (e.g., /θ/-/s/, /ð/-/d/) if speech is effortlessly intelligible.
-   - Explicitly use odd bands (5, 7) when performance shows all features of the lower even band plus some positive features of the higher even band.
-3. FLUENCY GROUNDING:
-   - Rely primarily on MLR (mean length of run), mid-clause pause ratio, and SR (speech rate), NOT raw articulation rate.
-4. BAND CALIBRATION (DO NOT DEFAULT TO 7):
-   - Evaluate each criterion independently from 0 to 9 based strictly on the May 2023 descriptors and telemetry:
-     * Pronunciation (P): If Azure Accuracy >= 90, Prosody >= 82, HFL error rate < 0.02, and speech is effortlessly intelligible, award Band 8 or 9 (NOT Band 7!).
-     * Fluency (FC): If Speech Rate is natural (160-210 syll/min), MLR >= 12 syllables, and self-corrections are rare/content-related, award Band 8 or 9.
-     * Lexical Resource (LR) & GRA: Ignore obvious single-word STT homophone artifacts (e.g. "tongue" vs "song") when context is unmistakably clear; award Band 8-9 when idiomaticity and complex spoken structures are sustained.
-5. DUAL-LAYER MISTAKE LOGGING:
-   - Log EVERY genuine error into \`full_mistake_inventory\` (with criterion, error_type, quote, fix, severity_rank 1-10, and whether it repeats a past mistake).
-6. Never use em dashes or en dashes.
-
-### INPUT DATA
-- Part: ${params.part}
-- Prompt: ${JSON.stringify(params.question)}
-- Transcript: ${JSON.stringify(params.transcript)}
-- Deterministic Telemetry JSON: ${JSON.stringify(params.telemetry)}
-- User's Recurring Past Mistakes: ${JSON.stringify((params.pastMistakes || []).slice(0, 10))}
-
-### REQUIRED JSON OUTPUT SCHEMA
-Return ONLY valid JSON matching this exact structure (replace <integer 0-9> with your genuine independent band score for each criterion):
-{
-  "raw_scores": { "FC": "<integer 0-9>", "LR": "<integer 0-9>", "GRA": "<integer 0-9>", "P": "<integer 0-9>" },
-  "gate_flags": {
-    "comprehensibilityHigh": true,
-    "showsBand6PlusSomeBand8Pron": false,
-    "hasNonNativeGraError": false,
-    "wideComplexRange": true,
-    "rarelyImpedes": true
-  },
-  "criterion_rationale": {
-    "FC": "Concise 2-sentence evidence-grounded rationale citing MLR/pauses.",
-    "LR": "Concise 2-sentence rationale citing collocations/idiomaticity.",
-    "GRA": "Concise 2-sentence rationale respecting spoken-grammar whitelist.",
-    "P": "Concise 2-sentence rationale citing HFL/LFL & pitch contour."
-  },
-  "full_mistake_inventory": [
-    {
-      "criterion": "FC",
-      "error_type": "short_tag",
-      "quote": "verbatim excerpt",
-      "correction": "natural spoken fix",
-      "why": "1-sentence explanation",
-      "severity_rank": 8,
-      "is_recurring_past_mistake": false
-    }
-  ],
-  "upgraded_model_snippet": "2-3 natural Band 8.5+ spoken sentences preserving the user's exact idea."
-}`;
+  return renderPromptTemplate(speakingRubricMd, {
+    PART: params.part,
+    QUESTION: JSON.stringify(params.question),
+    TRANSCRIPT: JSON.stringify(params.transcript),
+    TELEMETRY: JSON.stringify(params.telemetry),
+    PAST_MISTAKES: JSON.stringify((params.pastMistakes || []).slice(0, 10)),
+  });
 }
 
 export function buildWritingExaminerPrompt(params: {
@@ -1116,56 +1075,20 @@ export function buildWritingExaminerPrompt(params: {
 }) {
   const taskType = params.taskType || 'task2';
   const taskCriterion = taskType === 'task1' ? 'TA' : 'TR';
-  return `You are a certified senior IELTS Writing Examiner (May 2023 Band Descriptors).
-Evaluate the essay using the deterministic AWE telemetry below. Guard strictly against known LLM grading myths.
+  const taskSpecificRule =
+    taskType === 'task1'
+      ? 'TASK 1 DATA FIDELITY: Missing macro-overview or mechanical cell-by-cell listing caps TA at 5.'
+      : 'TASK 2 PROMPT COVERAGE: Unanswered sub-parts cap TR at 5; partial coverage caps TR at 6.';
 
-### CRITICAL AWE ANTI-MYTH & EXAMINER RULES
-1. COHESION (Bolton et al. 2002): NEVER reward front-loaded mechanical linkers ("Firstly", "Moreover", "Besides", "Lastly"). Band 8-9 cohesion is subtle, uses referencing/substitution, and rarely attracts attention.
-2. LEXICAL PRECISION: Penalize forced rare/awkward words and spoken-register drift. Reward natural collocations and academic precision.
-3. PHRASAL COMPRESSION > CLAUSAL SUBORDINATION (Biber & Gray 2010): Reward complex noun phrases and post-modifying prepositional phrases.
-4. ERROR SYSTEMATICITY & PUNCTUATION: Distinguish persistent systematic errors (caps GRA <= 7) from occasional non-systematic slips (Band 8).
-5. NO LENGTH BIAS: Never inflate scores for wordiness or memorized templates.
-${taskType === 'task1' ? '6. TASK 1 DATA FIDELITY: Missing macro-overview or mechanical cell-by-cell listing caps TA at 5.' : '6. TASK 2 PROMPT COVERAGE: Unanswered sub-parts cap TR at 5; partial coverage caps TR at 6.'}
-7. Never use em dashes or en dashes.
-
-### INPUT DATA
-- Task Type: ${taskType.toUpperCase()}
-- Prompt: ${JSON.stringify(params.promptText)}
-- Essay: ${JSON.stringify(params.essayText)}
-- Deterministic AWE Telemetry: ${JSON.stringify(params.telemetry)}
-- User's Recurring Past Mistakes: ${JSON.stringify((params.pastMistakes || []).slice(0, 10))}
-
-### REQUIRED JSON OUTPUT SCHEMA
-Return ONLY valid JSON (replace <integer 0-9> with your genuine independent band score for each criterion — do NOT default to 7):
-{
-  "raw_scores": { "${taskCriterion}": "<integer 0-9>", "CC": "<integer 0-9>", "LR": "<integer 0-9>", "GRA": "<integer 0-9>" },
-  "gate_flags": {
-    "missingOverview": false,
-    "mechanicalCellListing": false,
-    "unansweredPromptPart": false,
-    "partialPromptCoverage": false,
-    "heavyMemorizedTemplate": false,
-    "mechanicalCohesion": false,
-    "hasSystematicGraErrors": true
-  },
-  "criterion_rationale": {
-    "${taskCriterion}": "Evidence-grounded rationale.",
-    "CC": "Evidence-grounded rationale.",
-    "LR": "Evidence-grounded rationale.",
-    "GRA": "Evidence-grounded rationale."
-  },
-  "full_mistake_inventory": [
-    {
-      "criterion": "${taskCriterion}",
-      "error_type": "short_tag",
-      "quote": "verbatim excerpt",
-      "correction": "natural academic fix",
-      "why": "1-sentence explanation",
-      "severity_rank": 8,
-      "is_recurring_past_mistake": false
-    }
-  ]
-}`;
+  return renderPromptTemplate(writingRubricMd, {
+    TASK_TYPE: taskType.toUpperCase(),
+    TASK_CRITERION: taskCriterion,
+    TASK_SPECIFIC_RULE: taskSpecificRule,
+    PROMPT_TEXT: JSON.stringify(params.promptText),
+    ESSAY_TEXT: JSON.stringify(params.essayText),
+    TELEMETRY: JSON.stringify(params.telemetry),
+    PAST_MISTAKES: JSON.stringify((params.pastMistakes || []).slice(0, 10)),
+  });
 }
 
 export function buildFamilyAVibePrompt(params: {
@@ -1175,43 +1098,13 @@ export function buildFamilyAVibePrompt(params: {
   targetVocab?: string[];
   contextPrompt?: string;
 }) {
-  return `You are a supportive, sharp English coach grading a Family A active-retrieval exercise (${params.mode || 'sentence_reconstruction'}).
-DO NOT assign an IELTS Band Score.
-
-### PASS CRITERIA (is_correct = true)
-Human memory does not work word-for-word. Mark \`is_correct: true\` if ALL three hold:
-1. Natural, idiomatic English (no distracting grammar/collocation errors).
-2. Matches the vibe, cadence, tone, register, and core meaning of the original text / prompt.
-3. Properly integrates all required target vocabulary bubbles (flexibility in tense/inflection is allowed).
-4. Log EVERY objective mistake into \`full_mistake_inventory\` with severity_rank 1-10. Never use em dashes or en dashes.
-
-### INPUT
-- Context / Prompt: ${JSON.stringify(params.contextPrompt || '')}
-- Original Reference Text: ${JSON.stringify(params.originalText)}
-- Required Target Vocab Bubbles: ${JSON.stringify(params.targetVocab || [])}
-- Learner's Answer: ${JSON.stringify(params.userAnswer)}
-
-### REQUIRED JSON OUTPUT SCHEMA
-Return ONLY valid JSON:
-{
-  "is_correct": true,
-  "vibe_and_register_match": "exact",
-  "target_vocab_coverage": [
-    { "item": "phrase", "used_naturally": true, "note": "" }
-  ],
-  "short_feedback": "1-2 warm, direct sentences.",
-  "minimal_polish": null,
-  "full_mistake_inventory": [
-    {
-      "criterion": "LR",
-      "error_type": "collocation",
-      "quote": "verbatim excerpt",
-      "correction": "natural fix",
-      "why": "short rule",
-      "severity_rank": 7
-    }
-  ]
-}`;
+  return renderPromptTemplate(familyAVibeRubricMd, {
+    MODE: params.mode || 'sentence_reconstruction',
+    CONTEXT_PROMPT: JSON.stringify(params.contextPrompt || ''),
+    ORIGINAL_TEXT: JSON.stringify(params.originalText),
+    TARGET_VOCAB: JSON.stringify(params.targetVocab || []),
+    USER_ANSWER: JSON.stringify(params.userAnswer),
+  });
 }
 
 // ============================================================================

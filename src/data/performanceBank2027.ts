@@ -9,6 +9,7 @@
  *    Mandy can replay AND download any recording (.webm/.wav/.mp3) anytime to judge herself!
  */
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
+import longitudinalCoachMd from '../prompts/longitudinal_coach_rubric_2027.md?raw';
 import {
   callExaminerGeminiJson,
   type MistakeDisplayMode,
@@ -261,22 +262,11 @@ export async function runLongitudinalDiagnostic(
     pitch: s.pitch_telemetry,
   }));
 
-  const prompt = `You are an elite IELTS Speaking, Writing & Phonetics coach. Analyze the learner's historical Performance Bank and Past Mistake Inventory.
-
-INPUT SESSIONS (most recent 30):
-${JSON.stringify(compactSessions)}
-
-INPUT PAST MISTAKES (most recent 60):
-${JSON.stringify(mistakes.slice(0, 60))}
-
-Deliver a crisp, actionable diagnostic JSON (never use em dashes or en dashes):
-{
-  "score_trends": "2-3 sentences summarizing accuracy, fluency, prosody, and band trends across modules.",
-  "top_pronunciation_habits": ["Up to 5 concrete phoneme/pronunciation habits with examples"],
-  "top_grammar_and_collocation_habits": ["Up to 5 recurring grammar/collocation patterns"],
-  "prosody_and_pacing_patterns": "1-2 sentences on pauses, monotone flags, or pacing.",
-  "seven_day_micro_plan": ["3 concrete high-ROI drills for the next 7 days"]
-}`;
+  const prompt = longitudinalCoachMd
+    .split('{{SESSIONS}}')
+    .join(JSON.stringify(compactSessions))
+    .split('{{PAST_MISTAKES}}')
+    .join(JSON.stringify(mistakes.slice(0, 60)));
 
   const { parsed } = await callExaminerGeminiJson<LongitudinalDiagnosticReport>(prompt);
   return parsed;
