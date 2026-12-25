@@ -64,6 +64,34 @@ export interface BackendSpeakingGradeResponse {
   telemetrySentToGemini: unknown;
 }
 
+export const EXAMINER_LLM_MODELS = [
+  { id: 'google/gemini-2.5-pro', label: 'Gemini 2.5 Pro (Audio + Telemetry)' },
+  { id: 'google/gemini-2.5-flash', label: 'Gemini 2.5 Flash (Audio, Fast)' },
+  { id: 'anthropic/claude-sonnet-4', label: 'Claude Sonnet 4 (Text + Telemetry)' },
+  { id: 'openai/gpt-4.1', label: 'GPT-4.1 (Text + Telemetry)' },
+  { id: 'openai/gpt-4.1-mini', label: 'GPT-4.1-mini (Fast & Cheap)' },
+] as const;
+
+const LLM_MODEL_KEY = 'mandy_2027_examiner_llm_model';
+
+export function getPreferredExaminerModel(): string {
+  try {
+    const saved = localStorage.getItem(LLM_MODEL_KEY)?.trim();
+    if (saved) return saved;
+  } catch {
+    // ignore
+  }
+  return 'google/gemini-2.5-pro';
+}
+
+export function setPreferredExaminerModel(modelId: string): void {
+  try {
+    localStorage.setItem(LLM_MODEL_KEY, modelId);
+  } catch {
+    // ignore
+  }
+}
+
 export async function gradeSpeakingViaBackend(params: {
   part: string;
   question: string;
@@ -71,6 +99,7 @@ export async function gradeSpeakingViaBackend(params: {
   telemetry: unknown;
   pastMistakes: string[];
   audioBlob?: Blob | null;
+  llmModel?: string;
   baseUrl?: string;
 }): Promise<BackendSpeakingGradeResponse> {
   const url = (params.baseUrl || getCustomGpuUrl()).replace(/\/+$/, '');
@@ -80,6 +109,7 @@ export async function gradeSpeakingViaBackend(params: {
   form.append('transcript', params.transcript);
   form.append('telemetry_json', JSON.stringify(params.telemetry || {}));
   form.append('past_mistakes_json', JSON.stringify(params.pastMistakes || []));
+  form.append('llm_model', params.llmModel || getPreferredExaminerModel());
 
   if (params.audioBlob && params.audioBlob.size > 0) {
     const uploadBlob = await shrinkLargeAudioIfNeeded(params.audioBlob);
@@ -128,6 +158,7 @@ export async function gradeWritingViaBackend(params: {
   promptText: string;
   essayText: string;
   pastMistakes: string[];
+  llmModel?: string;
   baseUrl?: string;
 }): Promise<BackendWritingGradeResponse> {
   const url = (params.baseUrl || getCustomGpuUrl()).replace(/\/+$/, '');
@@ -139,6 +170,7 @@ export async function gradeWritingViaBackend(params: {
       prompt_text: params.promptText,
       essay_text: params.essayText,
       past_mistakes: params.pastMistakes,
+      llm_model: params.llmModel || getPreferredExaminerModel(),
     }),
   });
   if (!res.ok) {

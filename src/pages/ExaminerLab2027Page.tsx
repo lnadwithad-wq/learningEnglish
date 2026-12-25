@@ -44,9 +44,12 @@ import {
   type TeacherReviewFlag2027,
 } from '../utils/ieltsMvpEngine';
 import {
+  EXAMINER_LLM_MODELS,
+  getPreferredExaminerModel,
   gradeFamilyAViaBackend,
   gradeSpeakingViaBackend,
   gradeWritingViaBackend,
+  setPreferredExaminerModel,
 } from '../utils/examinerBackendClient';
 import {
   analyzeRecordedAudio,
@@ -588,6 +591,7 @@ export function ExaminerLab2027Page() {
   const [prefs, setPrefs] = useState<FeedbackPreferences2027>(loadFeedbackPreferences);
   const [speechEngine, setSpeechEngineState] = useState<SpeechEngineProvider>(getPreferredSpeechEngine);
   const [accentTarget, setAccentTargetState] = useState<AccentTargetMode>(getAccentTarget);
+  const [examinerModel, setExaminerModelState] = useState<string>(getPreferredExaminerModel);
   const [customGpuUrl, setCustomGpuUrlState] = useState<string>(getCustomGpuUrl);
   const [gpuPingStatus, setGpuPingStatus] = useState<{ ok: boolean; message: string } | null>(null);
   const [pingingGpu, setPingingGpu] = useState(false);
@@ -1006,7 +1010,7 @@ export function ExaminerLab2027Page() {
           .slice(0, 10)
           .map((m) => `${m.error_type}: ${m.quote} -> ${m.correction}`);
 
-        // Call private Modal Examiner Backend (holds GEMINI_API_KEY, .md rubrics & Band Gates server-side!)
+        // Call private Modal Examiner Backend (holds OPENROUTER_API_KEY, .md rubrics & Band Gates server-side!)
         const backendRes = await gradeSpeakingViaBackend({
           part: spPart,
           question: effectivePrompt,
@@ -1014,6 +1018,7 @@ export function ExaminerLab2027Page() {
           telemetry: compactTelemetry,
           pastMistakes: recentPastTags,
           audioBlob: audioBlobForGemini,
+          llmModel: examinerModel,
           baseUrl: customGpuUrl.trim() || undefined,
         });
 
@@ -1118,6 +1123,7 @@ export function ExaminerLab2027Page() {
           promptText: wtPrompt,
           essayText: wtEssay,
           pastMistakes: recentPastTags,
+          llmModel: examinerModel,
           baseUrl: customGpuUrl.trim() || undefined,
         });
 
@@ -1449,6 +1455,29 @@ export function ExaminerLab2027Page() {
                 </button>
               ))}
             </div>
+            <select
+              value={examinerModel}
+              onChange={(e) => {
+                setExaminerModelState(e.target.value);
+                setPreferredExaminerModel(e.target.value);
+                showToast(`Examiner Brain: ${e.target.value}`);
+              }}
+              aria-label="Examiner LLM Model (OpenRouter)"
+              style={{
+                padding: '5px 10px',
+                borderRadius: 10,
+                border: '1px solid rgba(62,39,35,0.16)',
+                background: '#FFFFFF',
+                fontSize: 12.5,
+                fontWeight: 600,
+              }}
+            >
+              {EXAMINER_LLM_MODELS.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
           </div>
 
           <button

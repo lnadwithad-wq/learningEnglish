@@ -15,6 +15,8 @@ import json
 import math
 import os
 import re
+import subprocess
+import tempfile
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -23,11 +25,12 @@ import httpx
 
 PROMPTS_DIR = Path("/app/prompts") if Path("/app/prompts").exists() else Path(__file__).parent / "prompts"
 
-# NEVER use gemini-3.5-flash-lite for IELTS Speaking/Writing Examiners (causes 1.5-2.0 band under-scoring)
+DEFAULT_OPENROUTER_EXAMINER_MODEL = "google/gemini-2.5-pro"
+OPENROUTER_AUDIO_CAPABLE_PREFIXES = ("google/gemini-",)
+
+# Fallback chain if direct Google AI Studio key is explicitly selected
 GEMINI_EXAMINER_MODELS = [
     "gemini-3.8-flash",
-    "gemini-3.8-flash",
-    "gemini-3.5-flash",
     "gemini-3.5-flash",
 ]
 
@@ -503,6 +506,164 @@ def call_gemini_json(
 # ENDPOINT HANDLERS (ALL RUBRICS & GATES STAY 100% SERVER-SIDE)
 # ============================================================================
 
+def _extract_json_object(raw_text: str) -> Dict[str, Any]:
+    """Robust JSON parser that strips ```json fences if Claude/OpenAI/Gemini include them."""
+    txt = (raw_text or "").strip()
+    if txt.startswith("```"):
+        txt = re.sub(r"^```(?:json)?\s*", "", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"\s*```$", "", txt)
+    try:
+        return json.loads(txt)
+    except json.JSONDecodeError:
+        start = txt.find("{")
+        end = txt.rfind("}")
+        if start != -1 and end > start:
+            return json.loads(txt[start : end + 1])
+        raise
+
+
+def _convert_bytes_to_light_mp3(audio_bytes: bytes) -> Optional[bytes]:
+    """Convert any audio blob (webm/wav/m4a/mp3) to lightweight 32kbps mono MP3 for OpenRouter input_audio."""
+    in_tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".input")
+    out_tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".mp3")
+    in_tmp.write(audio_bytes)
+    in_tmp.close()
+    out_tmp.close()
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", in_tmp.name, "-ac", "1", "-ar", "16000", "-b:a", "32k", out_tmp.name],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=25,
+        )
+        with open(out_tmp.name, "rb") as fh:
+            return fh.read()
+    except Exception:
+        return None
+    finally:
+        for p in (in_tmp.name, out_tmp.name):
+            if os.path.exists(p):
+                try:
+                    os.remove(p)
+                except OSError:
+                    pass
+
+
+def call_openrouter_json(
+    prompt: str,
+    model_id: str = DEFAULT_OPENROUTER_EXAMINER_MODEL,
+    audio_bytes: Optional[bytes] = None,
+) -> Tuple[str, Dict[str, Any], bool, Optional[str]]:
+    api_key = (os.getenv("OPENROUTER_API_KEY") or "").strip()
+    if not api_key:
+        raise RuntimeError("Missing OPENROUTER_API_KEY in Modal secret 'mandy-openrouter-secret'.")
+
+    supports_audio = any(model_id.startswith(p) for p in OPENROUTER_AUDIO_CAPABLE_PREFIXES)
+    audio_attached = False
+    audio_note: Optional[str] = None
+    content_parts: List[Dict[str, Any]] = []
+
+    if audio_bytes:
+        if not supports_audio:
+            audio_note = f"{model_id} is text-only - graded from Whisper + Praat + wav2vec2 + spaCy telemetry."
+        else:
+            mp3_bytes = _convert_bytes_to_light_mp3(audio_bytes)
+            if mp3_bytes and len(mp3_bytes) <= MAX_INLINE_AUDIO_BYTES:
+                content_parts.append(
+                    {
+                        "type": "input_audio",
+                        "input_audio": {
+                            "data": base64.b64encode(mp3_bytes).decode("ascii"),
+                            "format": "mp3",
+                        },
+                    }
+                )
+                audio_attached = True
+            else:
+                audio_note = "Audio could not be compressed under 15 MB - graded from telemetry."
+
+    content_parts.append({"type": "text", "text": prompt})
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://mandy-ielts-2027.app",
+        "X-Title": "Mandy 2027 IELTS Examiner",
+    }
+
+    def _post_openrouter(target_model: str, msg_content: Any, timeout_sec: float) -> Tuple[Optional[Dict[str, Any]], str]:
+        payload: Dict[str, Any] = {
+            "model": target_model,
+            "temperature": 0.2,
+            "messages": [{"role": "user", "content": msg_content}],
+        }
+        if not target_model.startswith("anthropic/"):
+            payload["response_format"] = {"type": "json_object"}
+        try:
+            with httpx.Client(timeout=timeout_sec) as client:
+                res = client.post(
+                    "https://openrouter.ai/api/v1/chat/completions",
+                    headers=headers,
+                    json=payload,
+                )
+            if res.status_code != 200:
+                return None, f"OpenRouter ({target_model}) returned {res.status_code}: {res.text[:240]}"
+            data = res.json()
+            raw_text = (data.get("choices") or [{}])[0].get("message", {}).get("content", "")
+            if not raw_text:
+                return None, f"OpenRouter ({target_model}) returned empty content."
+            return _extract_json_object(raw_text), ""
+        except Exception as exc:
+            return None, f"OpenRouter ({target_model}) error: {exc}"
+
+    parsed, err = _post_openrouter(
+        model_id,
+        content_parts if audio_attached else prompt,
+        75.0 if audio_attached else 45.0,
+    )
+    if parsed is not None:
+        return f"openrouter:{model_id}", parsed, audio_attached, audio_note
+
+    if audio_attached:
+        parsed2, err2 = _post_openrouter(model_id, prompt, 45.0)
+        if parsed2 is not None:
+            return (
+                f"openrouter:{model_id}",
+                parsed2,
+                False,
+                f"OpenRouter audio fallback ({err[:90]}) - graded from full telemetry.",
+            )
+        err = f"{err} | Text retry: {err2}"
+
+    raise RuntimeError(err)
+
+
+def call_examiner_llm(
+    prompt: str,
+    llm_model: Optional[str] = None,
+    audio_bytes: Optional[bytes] = None,
+    audio_mime: str = "audio/webm",
+    fast_mode: bool = False,
+) -> Tuple[str, Dict[str, Any], bool, Optional[str]]:
+    has_or = bool((os.getenv("OPENROUTER_API_KEY") or "").strip())
+    chosen = (llm_model or "").strip()
+
+    if has_or and chosen != "direct_gemini":
+        if not chosen or chosen == "auto":
+            target = "google/gemini-2.5-flash" if fast_mode else DEFAULT_OPENROUTER_EXAMINER_MODEL
+        else:
+            target = chosen
+        return call_openrouter_json(prompt, model_id=target, audio_bytes=audio_bytes)
+
+    return call_gemini_json(
+        prompt,
+        audio_bytes=audio_bytes,
+        audio_mime=audio_mime,
+        models=GEMINI_FAST_MODELS if fast_mode else GEMINI_EXAMINER_MODELS,
+    )
+
+
 def grade_speaking_backend(
     part: str,
     question: str,
@@ -511,9 +672,9 @@ def grade_speaking_backend(
     past_mistakes: List[str],
     audio_bytes: Optional[bytes] = None,
     audio_mime: str = "audio/webm",
+    llm_model: Optional[str] = None,
 ) -> Dict[str, Any]:
     rubric = load_rubric_md("speaking_examiner_rubric_2027.md")
-    # Strip bulky arrays if present before sending to Gemini
     compact_telemetry = {
         k: v for k, v in (telemetry or {}).items() if k not in ("word_heatmap", "spacy_lexical")
     }
@@ -527,8 +688,8 @@ def grade_speaking_backend(
             "PAST_MISTAKES": json.dumps((past_mistakes or [])[:10]),
         },
     )
-    model_used, parsed, audio_attached, audio_note = call_gemini_json(
-        prompt, audio_bytes=audio_bytes, audio_mime=audio_mime
+    model_used, parsed, audio_attached, audio_note = call_examiner_llm(
+        prompt, llm_model=llm_model, audio_bytes=audio_bytes, audio_mime=audio_mime
     )
 
     l1_count = int(
@@ -561,6 +722,7 @@ def grade_writing_backend(
     prompt_text: str,
     essay_text: str,
     past_mistakes: List[str],
+    llm_model: Optional[str] = None,
 ) -> Dict[str, Any]:
     telemetry = extract_writing_telemetry(essay_text, task_type=task_type, prompt_text=prompt_text)
     task_criterion = "TA" if task_type == "task1" else "TR"
@@ -582,7 +744,7 @@ def grade_writing_backend(
             "PAST_MISTAKES": json.dumps((past_mistakes or [])[:10]),
         },
     )
-    model_used, parsed, _, _ = call_gemini_json(prompt)
+    model_used, parsed, _, _ = call_examiner_llm(prompt, llm_model=llm_model)
     audited = apply_writing_band_gates(
         parsed.get("raw_scores") or {}, telemetry, parsed.get("gate_flags") or {}, task_type=task_type
     )
@@ -602,6 +764,7 @@ def grade_family_a_backend(
     user_answer: str,
     target_vocab: List[str],
     context_prompt: str = "",
+    llm_model: Optional[str] = None,
 ) -> Dict[str, Any]:
     rubric = load_rubric_md("family_a_vibe_rubric_2027.md")
     prompt = render_template(
@@ -614,13 +777,14 @@ def grade_family_a_backend(
             "USER_ANSWER": json.dumps(user_answer),
         },
     )
-    model_used, parsed, _, _ = call_gemini_json(prompt, models=GEMINI_FAST_MODELS)
+    model_used, parsed, _, _ = call_examiner_llm(prompt, llm_model=llm_model, fast_mode=True)
     return {"modelUsed": model_used, "parsed": parsed}
 
 
 def run_longitudinal_backend(
     sessions: List[Dict[str, Any]],
     past_mistakes: List[Dict[str, Any]],
+    llm_model: Optional[str] = None,
 ) -> Dict[str, Any]:
     rubric = load_rubric_md("longitudinal_coach_rubric_2027.md")
     prompt = render_template(
@@ -630,5 +794,5 @@ def run_longitudinal_backend(
             "PAST_MISTAKES": json.dumps((past_mistakes or [])[:60]),
         },
     )
-    model_used, parsed, _, _ = call_gemini_json(prompt, models=GEMINI_FAST_MODELS)
+    model_used, parsed, _, _ = call_examiner_llm(prompt, llm_model=llm_model)
     return {"modelUsed": model_used, "parsed": parsed}

@@ -942,7 +942,10 @@ class IeltsSpeechEngine:
 @app.function(
     image=image,
     volumes={"/cache": model_cache},
-    secrets=[modal.Secret.from_name("mandy-gemini-secret")],
+    secrets=[
+        modal.Secret.from_name("mandy-gemini-secret"),
+        modal.Secret.from_name("mandy-openrouter-secret"),
+    ],
 )
 @modal.asgi_app()
 def web_api():
@@ -973,6 +976,7 @@ def web_api():
             "gpu": "NVIDIA T4 / L4 / A10G (auto-scheduled serverless)",
             "examiner_backend": True,
             "gemini_key_configured": bool(os.getenv("GEMINI_API_KEY")),
+            "openrouter_key_configured": bool(os.getenv("OPENROUTER_API_KEY")),
         }
 
     @api.get("/recent-results")
@@ -1015,6 +1019,7 @@ def web_api():
         transcript: str = Form(""),
         telemetry_json: str = Form("{}"),
         past_mistakes_json: str = Form("[]"),
+        llm_model: str = Form("google/gemini-2.5-pro"),
         audio: Optional[UploadFile] = File(None),
     ):
         try:
@@ -1030,6 +1035,7 @@ def web_api():
                 past_mistakes=past_mistakes,
                 audio_bytes=audio_bytes,
                 audio_mime=audio_mime,
+                llm_model=llm_model,
             )
         except Exception as exc:
             raise HTTPException(status_code=500, detail=str(exc))
@@ -1043,6 +1049,7 @@ def web_api():
                 prompt_text=body.get("prompt_text", ""),
                 essay_text=body.get("essay_text", ""),
                 past_mistakes=body.get("past_mistakes", []),
+                llm_model=body.get("llm_model"),
             )
         except Exception as exc:
             raise HTTPException(status_code=500, detail=str(exc))
@@ -1057,6 +1064,7 @@ def web_api():
                 user_answer=body.get("user_answer", ""),
                 target_vocab=body.get("target_vocab", []),
                 context_prompt=body.get("context_prompt", ""),
+                llm_model=body.get("llm_model"),
             )
         except Exception as exc:
             raise HTTPException(status_code=500, detail=str(exc))
@@ -1068,6 +1076,7 @@ def web_api():
             return eb.run_longitudinal_backend(
                 sessions=body.get("sessions", []),
                 past_mistakes=body.get("past_mistakes", []),
+                llm_model=body.get("llm_model"),
             )
         except Exception as exc:
             raise HTTPException(status_code=500, detail=str(exc))
