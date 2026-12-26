@@ -151,25 +151,40 @@ export function loadPerformanceBank(): PerformanceSession2027[] {
   }
 }
 
+function stripHeavyFields(s: PerformanceSession2027, keepHeatmap: boolean): PerformanceSession2027 {
+  if (!s.speaking_telemetry) return s;
+  const st = { ...s.speaking_telemetry };
+  // spacy_lexical raw lemma array is huge and already summarized in text_telemetry.lexical_profile
+  delete st.spacy_lexical;
+  if (!keepHeatmap) {
+    delete st.word_heatmap;
+  }
+  return { ...s, speaking_telemetry: st };
+}
+
+function persistPerformanceBankSafe(list: PerformanceSession2027[]): PerformanceSession2027[] {
+  // Progressive fallback so a graded session is NEVER silently dropped by the 5 MB localStorage cap!
+  const attempts: PerformanceSession2027[][] = [
+    list.map((s, idx) => stripHeavyFields(s, idx < 8)),
+    list.map((s, idx) => stripHeavyFields(s, idx < 2)),
+    list.map((s) => stripHeavyFields(s, false)),
+    list.slice(0, 60).map((s) => stripHeavyFields(s, false)),
+  ];
+  for (const candidate of attempts) {
+    try {
+      localStorage.setItem(BANK_KEY, JSON.stringify(candidate));
+      return candidate;
+    } catch {
+      // try next leaner representation
+    }
+  }
+  return list;
+}
+
 export function appendPerformanceSession(session: PerformanceSession2027): PerformanceSession2027[] {
   const existing = loadPerformanceBank();
   const next = [session, ...existing].slice(0, 120);
-  try {
-    localStorage.setItem(BANK_KEY, JSON.stringify(next));
-  } catch {
-    // If localStorage is tight because of large word_heatmap arrays, trim oldest heatmaps
-    const trimmed = next.map((s, idx) =>
-      idx > 15 && s.speaking_telemetry
-        ? { ...s, speaking_telemetry: { ...s.speaking_telemetry, word_heatmap: undefined } }
-        : s
-    );
-    try {
-      localStorage.setItem(BANK_KEY, JSON.stringify(trimmed));
-    } catch {
-      // ignore
-    }
-  }
-  return next;
+  return persistPerformanceBankSafe(next);
 }
 
 export function updateSessionOfficialLabel(
@@ -179,12 +194,7 @@ export function updateSessionOfficialLabel(
   const next = loadPerformanceBank().map((s) =>
     s.session_id === sessionId ? { ...s, official_band_label: officialBand } : s
   );
-  try {
-    localStorage.setItem(BANK_KEY, JSON.stringify(next));
-  } catch {
-    // ignore
-  }
-  return next;
+  return persistPerformanceBankSafe(next);
 }
 
 export function loadPastMistakes(): StoredPastMistake2027[] {

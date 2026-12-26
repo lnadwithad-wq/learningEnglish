@@ -595,6 +595,7 @@ interface BatchAudioItem {
   criteria?: Record<string, number>;
   error?: string;
   sessionId?: string;
+  sessionRecord?: PerformanceSession2027;
 }
 
 function parseBatchFilenameMeta(
@@ -1010,39 +1011,38 @@ export function ExaminerLab2027Page() {
                   : 'SP3';
 
           await saveSessionAudioBlob(sessId, item.file);
-          setSessions(
-            appendPerformanceSession({
-              session_id: sessId,
-              recorded_at: new Date().toISOString(),
-              module: mod,
-              question: effectivePrompt,
-              transcript_or_essay: effectiveTranscript,
-              transcript_source: transcriptSource,
-              audio_duration_sec: telemetry.duration_sec ?? analysis.durationSec,
-              has_audio: true,
-              audio_mime: item.file.type || undefined,
-              provider: analysis.provider,
-              provider_detail: analysis.regionUsed,
-              model_used: modelUsed,
-              audio_sent_to_gemini: audioAttached,
-              overall_band: audited.overall_band,
-              raw_scores_before_gates: rawGeminiOutput?.raw_scores,
-              criteria: audited.criteria,
-              criterion_rationale: rationale,
-              gates_applied: audited.gates_applied,
-              teacher_review_flags: teacherReviewFlags,
-              upgraded_model_snippet,
-              stress_timing_ratio: analysis.stressTimingRatio,
-              snr_db: analysis.snrDb,
-              speaking_telemetry: telemetry,
-              pitch_telemetry: analysis.pitchTelemetry,
-              mistakes,
-              raw_gemini_output: rawGeminiOutput,
-              telemetry_sent_to_gemini: telemetrySentToGemini,
-              mistake_count: mistakes.length,
-              official_band_label: item.officialBandLabel.trim() || undefined,
-            })
-          );
+          const sessionRec: PerformanceSession2027 = {
+            session_id: sessId,
+            recorded_at: new Date().toISOString(),
+            module: mod,
+            question: effectivePrompt,
+            transcript_or_essay: effectiveTranscript,
+            transcript_source: transcriptSource,
+            audio_duration_sec: telemetry.duration_sec ?? analysis.durationSec,
+            has_audio: true,
+            audio_mime: item.file.type || undefined,
+            provider: analysis.provider,
+            provider_detail: analysis.regionUsed,
+            model_used: modelUsed,
+            audio_sent_to_gemini: audioAttached,
+            overall_band: audited.overall_band,
+            raw_scores_before_gates: rawGeminiOutput?.raw_scores,
+            criteria: audited.criteria,
+            criterion_rationale: rationale,
+            gates_applied: audited.gates_applied,
+            teacher_review_flags: teacherReviewFlags,
+            upgraded_model_snippet,
+            stress_timing_ratio: analysis.stressTimingRatio,
+            snr_db: analysis.snrDb,
+            speaking_telemetry: telemetry,
+            pitch_telemetry: analysis.pitchTelemetry,
+            mistakes,
+            raw_gemini_output: rawGeminiOutput,
+            telemetry_sent_to_gemini: telemetrySentToGemini,
+            mistake_count: mistakes.length,
+            official_band_label: item.officialBandLabel.trim() || undefined,
+          };
+          setSessions(appendPerformanceSession(sessionRec));
           setPastMistakes(appendPastMistakes(sessId, mod, mistakes));
 
           completedCount += 1;
@@ -1055,6 +1055,7 @@ export function ExaminerLab2027Page() {
                     overallBand: audited.overall_band,
                     criteria: audited.criteria,
                     sessionId: sessId,
+                    sessionRecord: sessionRec,
                   }
                 : q
             )
@@ -2346,6 +2347,25 @@ export function ExaminerLab2027Page() {
                             onClick={() => handleRunBatchQueue(true)}
                           >
                             Retry Failed ({batchQueue.filter((q) => q.status === 'error').length})
+                          </button>
+                        )}
+                        {batchQueue.some((q) => q.status === 'done' && q.sessionRecord) && (
+                          <button
+                            type="button"
+                            className="ghost"
+                            style={{ fontSize: 11.5, padding: '5px 10px', borderColor: 'var(--wr-border)', color: 'var(--wr-accent)' }}
+                            onClick={() => {
+                              const recs = batchQueue
+                                .map((q) => q.sessionRecord)
+                                .filter((r): r is PerformanceSession2027 => Boolean(r));
+                              triggerJsonDownload(
+                                { exported_at: new Date().toISOString(), batch_count: recs.length, sessions: recs },
+                                `mandy_2027_batch_${recs.length}_sessions_${new Date().toISOString().slice(0, 10)}.json`
+                              );
+                            }}
+                          >
+                            <Download size={12} />
+                            Download Batch JSON ({batchQueue.filter((q) => q.status === 'done').length})
                           </button>
                         )}
                         <button
