@@ -71,12 +71,13 @@ export interface BackendSpeakingGradeResponse {
 
 export const EXAMINER_LLM_MODELS = [
   { id: 'google/gemini-helium:flex', label: 'Gemini Helium Flex (OpenRouter 50% Off — Validated Speaking Default)' },
-  { id: 'vertex:gemini-2.5-pro', label: 'Vertex AI: Gemini 2.5 Pro (Your Google Cloud Credit — Audio + Vision)' },
-  { id: 'vertex:gemini-2.5-flash', label: 'Vertex AI: Gemini 2.5 Flash (Your Google Cloud Credit — Fast & Cheap)' },
+  { id: 'vertex:gemini-3.1-pro-preview', label: 'Vertex AI: Gemini 3.1 Pro (Your Google Cloud Credit — Audio + Vision)' },
+  { id: 'vertex:gemini-3.8-flash', label: 'Vertex AI: Gemini 3.8 Flash (Your Google Cloud Credit — Fast & Cheap)' },
+  { id: 'vertex:gemini-3.1-flash-lite', label: 'Vertex AI: Gemini 3.1 Flash Lite (Your Google Cloud Credit — Ultra-Cheap)' },
   { id: 'google/gemini-helium:floor', label: 'Gemini Helium Auto-Floor (50% Off Flex + Auto-Fallback)' },
   { id: 'google/gemini-helium', label: 'Gemini Helium Standard ($1.50/$7.50)' },
   { id: 'google/gemini-4-neon', label: 'Gemini 4 Neon (Audio, Frontier)' },
-  { id: 'google/gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro (Audio)' },
+  { id: 'google/gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro (OpenRouter)' },
   { id: 'anthropic/claude-sonnet-4.6', label: 'Claude Sonnet 4.6 (Text + Telemetry)' },
   { id: 'openai/gpt-5.4-mini', label: 'GPT-5.4 Mini (Fast & Reliable)' },
   { id: 'openai/gpt-4.1', label: 'GPT-4.1 (Text + Telemetry)' },

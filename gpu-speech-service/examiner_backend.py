@@ -696,7 +696,7 @@ def call_openrouter_json(
 
 def call_vertex_json(
     prompt: str,
-    model_id: str = "gemini-2.5-flash",
+    model_id: str = "gemini-3.8-flash",
     audio_bytes: Optional[bytes] = None,
     audio_mime: str = "audio/webm",
 ) -> Tuple[str, Dict[str, Any], bool, Optional[str]]:
@@ -797,7 +797,7 @@ def call_examiner_llm(
     chosen = (llm_model or "").strip()
 
     if chosen.startswith("vertex:"):
-        v_model = chosen[len("vertex:") :].strip() or "gemini-2.5-flash"
+        v_model = chosen[len("vertex:") :].strip() or "gemini-3.8-flash"
         return call_vertex_json(prompt, model_id=v_model, audio_bytes=audio_bytes, audio_mime=audio_mime)
 
     if has_or and chosen != "direct_gemini":
@@ -808,7 +808,7 @@ def call_examiner_llm(
         return call_openrouter_json(prompt, model_id=target, audio_bytes=audio_bytes)
 
     if has_vertex and chosen != "direct_gemini":
-        return call_vertex_json(prompt, model_id="gemini-2.5-flash", audio_bytes=audio_bytes, audio_mime=audio_mime)
+        return call_vertex_json(prompt, model_id="gemini-3.8-flash", audio_bytes=audio_bytes, audio_mime=audio_mime)
 
     return call_gemini_json(
         prompt,
