@@ -678,6 +678,16 @@ def grade_speaking_backend(
     compact_telemetry = {
         k: v for k, v in (telemetry or {}).items() if k not in ("word_heatmap", "spacy_lexical")
     }
+    # Prevent mid_clause_pause_ratio false alarms on fluent speakers (e.g., 2.6 pauses/min with ratio 0.92)
+    fm = compact_telemetry.get("fluency_metrics")
+    if isinstance(fm, dict):
+        fm_clean = dict(fm)
+        per_min = fm_clean.get("mid_clause_pauses_per_min")
+        per_100 = fm_clean.get("mid_clause_pauses_per_100_syll")
+        if (per_min is not None and float(per_min) < 6.0) or (per_100 is not None and float(per_100) < 2.5):
+            fm_clean["mid_clause_pause_ratio"] = None
+            fm_clean["pause_ratio_note"] = "Suppressed (low absolute pause rate; use mid_clause_pauses_per_min, MLR, and PTR_pct)"
+        compact_telemetry["fluency_metrics"] = fm_clean
     prompt = render_template(
         rubric,
         {
