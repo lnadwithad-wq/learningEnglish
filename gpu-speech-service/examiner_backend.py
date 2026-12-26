@@ -740,49 +740,68 @@ def call_vertex_json(
             audio_note = "Audio exceeded 15 MB limit - graded from telemetry."
     parts.append({"text": prompt})
 
-    # Try Express/Project global endpoint first, then us-central1 fallback
+    # Support `:flex` suffix on Vertex AI (`serviceTier: "FLEX"` for 50% off, with auto-fallback to Standard)
+    actual_model = model_id
+    use_flex = False
+    if model_id.endswith(":flex"):
+        actual_model = model_id[:-5]
+        use_flex = True
+
+    # Try Vertex AI global endpoint (v1 and v1beta1 — required for gemini-helium!) before regional us-central1
     endpoints: List[str] = []
     if project_id:
         endpoints.append(
-            f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/global/publishers/google/models/{model_id}:generateContent?key={api_key}"
+            f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/global/publishers/google/models/{actual_model}:generateContent?key={api_key}"
         )
         endpoints.append(
-            f"https://us-central1-aiplatform.googleapis.com/v1/projects/{project_id}/locations/us-central1/publishers/google/models/{model_id}:generateContent?key={api_key}"
+            f"https://aiplatform.googleapis.com/v1beta1/projects/{project_id}/locations/global/publishers/google/models/{actual_model}:generateContent?key={api_key}"
+        )
+        endpoints.append(
+            f"https://us-central1-aiplatform.googleapis.com/v1/projects/{project_id}/locations/us-central1/publishers/google/models/{actual_model}:generateContent?key={api_key}"
         )
     endpoints.append(
-        f"https://aiplatform.googleapis.com/v1/publishers/google/models/{model_id}:generateContent?key={api_key}"
+        f"https://aiplatform.googleapis.com/v1/publishers/google/models/{actual_model}:generateContent?key={api_key}"
     )
 
-    payload = {
-        "contents": [{"role": "user", "parts": parts}],
-        "generationConfig": {
-            "temperature": 0.0,
-            "responseMimeType": "application/json",
-        },
-    }
+    def _build_vertex_payload(flex_flag: bool) -> Dict[str, Any]:
+        pl: Dict[str, Any] = {
+            "contents": [{"role": "user", "parts": parts}],
+            "generationConfig": {
+                "temperature": 0.0,
+                "responseMimeType": "application/json",
+            },
+        }
+        if flex_flag:
+            pl["serviceTier"] = "FLEX"
+        return pl
 
-    last_err = "Vertex AI request failed."
-    for url in endpoints:
-        try:
-            with httpx.Client(timeout=110.0 if audio_attached else 45.0) as client:
-                res = client.post(url, json=payload)
-            if res.status_code != 200:
-                last_err = f"Vertex AI ({model_id}) returned {res.status_code}: {res.text[:260]}"
-                continue
-            data = res.json()
-            cands = data.get("candidates") or []
-            raw_text = ""
-            if cands:
-                c_parts = (cands[0].get("content") or {}).get("parts") or []
-                raw_text = "".join(str(p.get("text") or "") for p in c_parts)
-            if not raw_text:
-                last_err = f"Vertex AI ({model_id}) returned empty content."
-                continue
-            return f"vertex:{model_id}", _extract_json_object(raw_text), audio_attached, audio_note
-        except Exception as exc:
-            last_err = f"Vertex AI ({model_id}) error: {exc}"
+    errors: List[str] = []
+    tier_attempts = [True, False] if use_flex else [False]
+    for try_flex in tier_attempts:
+        payload = _build_vertex_payload(try_flex)
+        for url in endpoints:
+            tag = "global/v1beta1" if "/v1beta1/" in url else ("global/v1" if "/locations/global/" in url else ("us-central1" if "us-central1" in url else "express"))
+            try:
+                with httpx.Client(timeout=110.0 if audio_attached else 45.0) as client:
+                    res = client.post(url, json=payload)
+                if res.status_code != 200:
+                    errors.append(f"[{tag}{':flex' if try_flex else ''}] {res.status_code}: {res.text[:160]}")
+                    continue
+                data = res.json()
+                cands = data.get("candidates") or []
+                raw_text = ""
+                if cands:
+                    c_parts = (cands[0].get("content") or {}).get("parts") or []
+                    raw_text = "".join(str(p.get("text") or "") for p in c_parts)
+                if not raw_text:
+                    errors.append(f"[{tag}] empty content")
+                    continue
+                label_suffix = ":flex" if try_flex else ""
+                return f"vertex:{actual_model}{label_suffix}", _extract_json_object(raw_text), audio_attached, audio_note
+            except Exception as exc:
+                errors.append(f"[{tag}] err: {exc}")
 
-    raise RuntimeError(last_err)
+    raise RuntimeError(f"Vertex AI ({model_id}) failed: " + " | ".join(errors[:4]))
 
 
 def call_examiner_llm(

@@ -70,6 +70,8 @@ export interface BackendSpeakingGradeResponse {
 }
 
 export const EXAMINER_LLM_MODELS = [
+  { id: 'vertex:gemini-helium:flex', label: 'Vertex AI: Gemini Helium Flex (Global — 50% Off, Google Cloud Credit)' },
+  { id: 'vertex:gemini-helium', label: 'Vertex AI: Gemini Helium Standard (Global — Google Cloud Credit)' },
   { id: 'google/gemini-helium:flex', label: 'Gemini Helium Flex (OpenRouter 50% Off — Validated Speaking Default)' },
   { id: 'vertex:gemini-3.1-pro-preview', label: 'Vertex AI: Gemini 3.1 Pro (Your Google Cloud Credit — Audio + Vision)' },
   { id: 'vertex:gemini-3.8-flash', label: 'Vertex AI: Gemini 3.8 Flash (Your Google Cloud Credit — Fast & Cheap)' },
