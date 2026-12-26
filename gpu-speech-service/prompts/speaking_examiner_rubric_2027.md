@@ -42,7 +42,7 @@ Evaluate using the attached raw audio (when provided), the verified transcript, 
 
 6. **LEXICAL AUTHENTICITY (SPOKEN FREQUENCY & CONTEXT-FIT):**
    - Authentic spoken IELTS naturally sits at 85%-94% K1 across Bands 6-8. NEVER cap spoken LR for high K1%, low AWL%, or low/null MTLD when the speaker uses accurate multi-word collocations, topic-specific expressions, and effective paraphrasing.
-   - **Spoken Realism at Band 8-9 (Not Written-Essay Perfectionism):** Band 8 explicitly permits occasional minor collocation or word-form slips when wide, precise, idiomatic language is sustained across the turn. Normal spoken repetition of everyday modifiers or hedges ("really", "definitely", "potentially", "big", "at times") across long 400-1,000 word responses is normal in authentic Band 8-9 speech and must NOT cap LR at Band 7 or Band 8.
+   - **Spoken Realism at Band 8-9 (Not Written-Essay Perfectionism):** Band 8 explicitly permits occasional minor collocation or word-form slips when wide, precise, idiomatic language is sustained across the turn. Natural everyday idiomatic language used accurately, flexibly, and topic-appropriately is Band 9 even without rare academic words, and 1-2 casual spoken phrasing slips or everyday modifier reuse ("really", "definitely", "potentially", "big", "at times") across an 8-10 minute interview do NOT cap a fluent speaker at LR 8.
    - NEVER auto-penalize common idioms simply because they are well-known. Only flag an idiom as forced/memorized when it clashes with surrounding register, grammar, prosody, or baseline proficiency.
    - Flag untranslated L1 lexical intrusion (everyday English concepts, NOT proper cultural nouns like "Tet" or "Pho") with `l1LexicalIntrusion: true`.
 

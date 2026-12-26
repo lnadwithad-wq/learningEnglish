@@ -619,6 +619,21 @@ def call_openrouter_json(
         actual_model = model_id[:-5]
         req_tier = "flex"
 
+    def _looks_like_silent_audio_drop(obj: Dict[str, Any]) -> bool:
+        """Detect OpenRouter silently stripping input_audio while returning HTTP 200."""
+        blob_txt = json.dumps(obj.get("criterion_evidence") or obj.get("criterion_rationale") or "")
+        return bool(
+            re.search(
+                r"\bno\s+(?:raw\s+)?audio\b|\bwithout\s+(?:raw\s+)?audio\b|\baudio\s+(?:file\s+)?is\s+not\s+attached\b",
+                blob_txt,
+                re.IGNORECASE,
+            )
+        )
+
+    mp3_size_bytes = len(mp3_bytes) if (audio_attached and "mp3_bytes" in locals() and mp3_bytes) else 0
+    if audio_attached and mp3_size_bytes > 0:
+        audio_note = f"Attached {round(mp3_size_bytes / 1024)} KB MP3 audio."
+
     parsed, err = _post_openrouter(
         actual_model,
         content_parts if audio_attached else prompt,
@@ -626,6 +641,29 @@ def call_openrouter_json(
         service_tier=req_tier,
     )
     if parsed is not None:
+        if audio_attached and _looks_like_silent_audio_drop(parsed):
+            # OpenRouter Flex occasionally strips input_audio silently; auto-retry once on Standard tier!
+            std_model = model_id.split(":")[0]
+            parsed_retry, err_retry = _post_openrouter(
+                std_model,
+                content_parts,
+                110.0,
+                service_tier=None,
+            )
+            if parsed_retry is not None and not _looks_like_silent_audio_drop(parsed_retry):
+                return (
+                    f"openrouter:{std_model}",
+                    parsed_retry,
+                    True,
+                    f"Silent audio drop detected on {model_id} ({round(mp3_size_bytes / 1024)} KB) - auto-retried Standard with audio.",
+                )
+            # If retry also dropped audio, honestly report audio_attached=False!
+            return (
+                f"openrouter:{model_id}",
+                parsed_retry or parsed,
+                False,
+                f"WARNING: OpenRouter silently stripped {round(mp3_size_bytes / 1024)} KB audio on both Flex & Standard ({err_retry[:60]}).",
+            )
         return f"openrouter:{model_id}", parsed, audio_attached, audio_note
 
     # If Flex tier hit temporary capacity, gracefully retry Standard tier (with audio intact!)
