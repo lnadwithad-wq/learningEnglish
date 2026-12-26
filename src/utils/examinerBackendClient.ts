@@ -70,7 +70,9 @@ export interface BackendSpeakingGradeResponse {
 }
 
 export const EXAMINER_LLM_MODELS = [
-  { id: 'google/gemini-helium:flex', label: 'Gemini Helium Flex (50% Off $0.75/$3.75 — Same Quality)' },
+  { id: 'google/gemini-helium:flex', label: 'Gemini Helium Flex (OpenRouter 50% Off — Validated Speaking Default)' },
+  { id: 'vertex:gemini-2.5-pro', label: 'Vertex AI: Gemini 2.5 Pro (Your Google Cloud Credit — Audio + Vision)' },
+  { id: 'vertex:gemini-2.5-flash', label: 'Vertex AI: Gemini 2.5 Flash (Your Google Cloud Credit — Fast & Cheap)' },
   { id: 'google/gemini-helium:floor', label: 'Gemini Helium Auto-Floor (50% Off Flex + Auto-Fallback)' },
   { id: 'google/gemini-helium', label: 'Gemini Helium Standard ($1.50/$7.50)' },
   { id: 'google/gemini-4-neon', label: 'Gemini 4 Neon (Audio, Frontier)' },
