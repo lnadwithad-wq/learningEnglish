@@ -522,7 +522,7 @@ def _convert_bytes_to_light_mp3(audio_bytes: bytes) -> Optional[bytes]:
             check=True,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
-            timeout=25,
+            timeout=45,
         )
         with open(out_tmp.name, "rb") as fh:
             return fh.read()
@@ -622,7 +622,7 @@ def call_openrouter_json(
     parsed, err = _post_openrouter(
         actual_model,
         content_parts if audio_attached else prompt,
-        75.0 if audio_attached else 45.0,
+        110.0 if audio_attached else 45.0,
         service_tier=req_tier,
     )
     if parsed is not None:
@@ -634,7 +634,7 @@ def call_openrouter_json(
         parsed_std, err_std = _post_openrouter(
             std_model,
             content_parts if audio_attached else prompt,
-            75.0 if audio_attached else 45.0,
+            110.0 if audio_attached else 45.0,
             service_tier=None,
         )
         if parsed_std is not None:
@@ -756,12 +756,19 @@ def grade_speaking_backend(
         prompt, llm_model=llm_model, audio_bytes=audio_bytes, audio_mime=audio_mime
     )
 
-    l1_count = int(
-        ((compact_telemetry.get("text_telemetry") or {}).get("l1_code_switching") or {}).get(
-            "non_ascii_token_count"
-        )
-        or 0
-    )
+    tt_full = compact_telemetry.get("text_telemetry") or {}
+    l1_obj = tt_full.get("l1_code_switching") or {}
+    proper_set = {
+        str(p).strip().lower()
+        for p in ((tt_full.get("lexical_profile") or {}).get("proper_nouns_excluded") or [])
+        if p
+    }
+    l1_examples = [
+        str(tok).strip()
+        for tok in (l1_obj.get("examples") or [])
+        if str(tok).strip().lower() not in proper_set
+    ]
+    l1_count = len(l1_examples) if l1_obj.get("examples") is not None else int(l1_obj.get("non_ascii_token_count") or 0)
     merged_flags = dict(parsed.get("gate_flags") or {})
     if l1_count > 0:
         merged_flags["l1LexicalIntrusion"] = True
