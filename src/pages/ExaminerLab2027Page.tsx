@@ -587,7 +587,7 @@ type Sp2Phase = 'idle' | 'prep_countdown' | 'notes_1min' | 'speak_countdown' | '
 interface BatchAudioItem {
   id: string;
   file: File;
-  part: 'part1' | 'part2' | 'part3';
+  part: 'part1' | 'part2' | 'part3' | 'full_test';
   officialBandLabel: string;
   stripExaminer: boolean;
   status: 'pending' | 'running' | 'done' | 'error';
@@ -599,12 +599,13 @@ interface BatchAudioItem {
 
 function parseBatchFilenameMeta(
   filename: string,
-  fallbackPart: 'part1' | 'part2' | 'part3'
-): { part: 'part1' | 'part2' | 'part3'; officialBandLabel: string } {
+  fallbackPart: 'part1' | 'part2' | 'part3' | 'full_test'
+): { part: 'part1' | 'part2' | 'part3' | 'full_test'; officialBandLabel: string } {
   const stem = filename.replace(/\.[^/.]+$/, '').trim();
   const lower = stem.toLowerCase();
-  let part: 'part1' | 'part2' | 'part3' = fallbackPart;
-  if (/(?:^|[\s_\-.])(?:part[\s_\-]?1|p1|sp1)(?:$|[\s_\-.])/.test(lower)) part = 'part1';
+  let part: 'part1' | 'part2' | 'part3' | 'full_test' = fallbackPart;
+  if (/(?:mock|full[\s_\-]?test|all[\s_\-]?parts)/.test(lower)) part = 'full_test';
+  else if (/(?:^|[\s_\-.])(?:part[\s_\-]?1|p1|sp1)(?:$|[\s_\-.])/.test(lower)) part = 'part1';
   else if (/(?:^|[\s_\-.])(?:part[\s_\-]?2|p2|sp2)(?:$|[\s_\-.])/.test(lower)) part = 'part2';
   else if (/(?:^|[\s_\-.])(?:part[\s_\-]?3|p3|sp3)(?:$|[\s_\-.])/.test(lower)) part = 'part3';
 
@@ -874,7 +875,7 @@ export function ExaminerLab2027Page() {
   // ---- BULK BENCHMARK QUEUE (20+ AUDIO FILES AT ONCE, SEQUENTIAL GPU + OPENROUTER FLEX) ----
   const handleAddBatchFiles = (files: FileList | null) => {
     if (!files || files.length === 0) return;
-    const fallbackPart: 'part1' | 'part2' | 'part3' = spPart === 'full_test' ? 'part3' : spPart;
+    const fallbackPart: 'part1' | 'part2' | 'part3' | 'full_test' = spPart;
     const newItems: BatchAudioItem[] = Array.from(files).map((file, idx) => {
       const meta = parseBatchFilenameMeta(file.name, fallbackPart);
       return {
@@ -924,6 +925,7 @@ export function ExaminerLab2027Page() {
 
         try {
           // 1. Acoustic + Neural STT pass (respects per-item stripExaminer toggle!)
+          const gpuPart: 'part1' | 'part2' | 'part3' = item.part === 'full_test' ? 'part3' : item.part;
           let analysis: AudioAnalysisResult;
           if (speechEngine === 'custom_gpu') {
             if (!customGpuUrl.trim()) {
@@ -931,14 +933,14 @@ export function ExaminerLab2027Page() {
             }
             analysis = await analyzeWithCustomGpu({
               audioBlob: item.file,
-              part: item.part,
+              part: gpuPart,
               accent: accentTarget,
               stripExaminer: item.stripExaminer && item.part !== 'part2',
               swapSpeaker: swapSpeakerCluster,
               baseUrl: customGpuUrl.trim(),
             });
           } else {
-            analysis = await analyzeRecordedAudio({ audioBlob: item.file, part: item.part });
+            analysis = await analyzeRecordedAudio({ audioBlob: item.file, part: gpuPart });
             setUsedAzureSec(azureQuotaController.getUsedSeconds());
           }
 
@@ -951,7 +953,7 @@ export function ExaminerLab2027Page() {
 
           // 2. Wave 1 Pure-JS + spaCy Lexical Telemetry
           const textTelemetry = extractSpeakingTextTelemetry(effectiveTranscript, {
-            part: item.part,
+            part: item.part === 'full_test' ? 'part2' : item.part,
             durationSec: analysis.durationSec ?? analysis.speakingTelemetry.duration_sec,
             computeMtldFn: computeMTLD,
             spacyLexical: analysis.speakingTelemetry.spacy_lexical,
@@ -998,7 +1000,14 @@ export function ExaminerLab2027Page() {
           } = backendRes;
 
           const sessId = `sess_${Date.now()}_${item.part}`;
-          const mod = item.part === 'part1' ? 'SP1' : item.part === 'part2' ? 'SP2' : 'SP3';
+          const mod =
+            item.part === 'full_test'
+              ? 'SP_FULL'
+              : item.part === 'part1'
+                ? 'SP1'
+                : item.part === 'part2'
+                  ? 'SP2'
+                  : 'SP3';
 
           await saveSessionAudioBlob(sessId, item.file);
           setSessions(
@@ -2384,7 +2393,7 @@ export function ExaminerLab2027Page() {
                 {!batchRunning && batchQueue.some((q) => q.status === 'pending') && (
                   <div className="row" style={{ gap: 6, flexWrap: 'wrap', fontSize: 11.5 }}>
                     <span className="muted">Set all pending:</span>
-                    {(['part1', 'part2', 'part3'] as const).map((p) => (
+                    {(['part1', 'part2', 'part3', 'full_test'] as const).map((p) => (
                       <button
                         key={p}
                         type="button"
@@ -2400,7 +2409,7 @@ export function ExaminerLab2027Page() {
                           )
                         }
                       >
-                        All {p.toUpperCase()}
+                        All {p === 'full_test' ? 'FULL' : p.toUpperCase()}
                       </button>
                     ))}
                     <button
@@ -2469,7 +2478,7 @@ export function ExaminerLab2027Page() {
                               value={item.part}
                               disabled={batchRunning || item.status === 'done'}
                               onChange={(e) => {
-                                const np = e.target.value as 'part1' | 'part2' | 'part3';
+                                const np = e.target.value as 'part1' | 'part2' | 'part3' | 'full_test';
                                 setBatchQueue((prev) =>
                                   prev.map((q) =>
                                     q.id === item.id
@@ -2483,6 +2492,7 @@ export function ExaminerLab2027Page() {
                               <option value="part1">P1</option>
                               <option value="part2">P2</option>
                               <option value="part3">P3</option>
+                              <option value="full_test">FULL</option>
                             </select>
                           </td>
                           <td style={{ padding: '5px 8px' }}>

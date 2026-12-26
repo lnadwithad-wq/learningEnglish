@@ -23,6 +23,35 @@ import type { AudioAnalysisResult } from '../../utils/azureSpeechAdapter';
 import type { WordHeatmapItem } from '../../utils/ieltsMvpEngine';
 import { SpeakButton } from '../SpeakButton';
 
+function mapGopMarginToIeltsBand(margin: number): { band: string; advice: string; tone: 'green' | 'gold' | 'rose' } {
+  if (margin >= 0.55) {
+    return {
+      band: 'Band 8.0–9.0',
+      advice: 'Strong acoustic clarity and effortless intelligibility (GOPMargin calibrated).',
+      tone: 'green',
+    };
+  }
+  if (margin >= 0.20) {
+    return {
+      band: 'Band 7.0–7.5',
+      advice: 'Clear delivery with minor phoneme or connected-speech slips.',
+      tone: 'green',
+    };
+  }
+  if (margin >= -0.25) {
+    return {
+      band: 'Band 5.5–6.5',
+      advice: 'Generally intelligible, with noticeable phoneme/vowel slips to polish.',
+      tone: 'gold',
+    };
+  }
+  return {
+    band: 'Band ≤ 5.0',
+    advice: 'Priority pronunciation fixes detected — focus on High Functional Load phonemes first.',
+    tone: 'rose',
+  };
+}
+
 function mapAzureToIeltsBand(score: number): { band: string; advice: string; tone: 'green' | 'gold' | 'rose' } {
   if (score >= 90) {
     return {
@@ -159,7 +188,13 @@ export function AzurePronunciationPanel({
   const ph = tel.phonetic_load_analysis;
   const pitch = analysis.pitchTelemetry;
   const words = tel.word_heatmap || [];
-  const accuracyBand = typeof az?.accuracy === 'number' ? mapAzureToIeltsBand(az.accuracy) : null;
+  const gopMarginMean = (ph as { gop_margin_mean?: number } | undefined)?.gop_margin_mean;
+  const accuracyBand =
+    analysis.provider === 'custom_gpu' && typeof gopMarginMean === 'number'
+      ? mapGopMarginToIeltsBand(gopMarginMean)
+      : typeof az?.accuracy === 'number'
+        ? mapAzureToIeltsBand(az.accuracy)
+        : null;
 
   return (
     <div className="stack-md" style={{ borderTop: '1px solid var(--divider)', paddingTop: 14 }}>

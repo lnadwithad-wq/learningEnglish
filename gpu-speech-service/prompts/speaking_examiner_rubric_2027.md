@@ -31,16 +31,18 @@ Evaluate using the attached raw audio (when provided), the verified transcript, 
 
 4. **ACCENT NEUTRALITY, PROSODY, AND CONNECTED SPEECH (CONTRAST-PAIR FL):**
    - Penalize High Functional Load (HFL) contrast errors (e.g., `/p/-/b/`, `/t/-/d/`, `/l/-/r/`, `/s/-/ʃ/`, `/iː/-/ɪ/`, `/e/-/æ/`) that risk intelligibility or cause listener strain.
-   - NEVER cap Pronunciation at Band 6 for Low Functional Load (LFL) accent-only features (e.g., `/θ/-/s/`, `/ð/-/d/`, `/ʃ/-/ʒ/`) if speech is effortlessly intelligible.
+   - NEVER cap Pronunciation at Band 6, Band 7, or Band 8 for Low Functional Load (LFL) accent-only features (e.g., `/θ/-/s/`, `/ð/-/d/`, `/ʃ/-/ʒ/`) or mild non-native regional accent traces (Malaysian, Indian, Southern African, Australian, or other World Englishes vowel coloring) when intelligibility is effortless and rhythm, stress, and intonation are well controlled. Official IELTS Band 8-9 Pronunciation does NOT require a UK/US accent.
    - When raw audio is attached, trust your direct listening for intelligibility, word stress, intonation, rhythm, and connected speech (linking, weak forms, contractions, tone-unit chunking) over noisy automated GOP/HFL proxies. Band 8-9 requires sustained connected speech and effortless intelligibility, not a native accent.
 
 5. **FLUENCY GROUNDING (VALIDATED 4-METRIC VECTOR):**
    - Prioritize `mid_clause_pauses_per_100_syll`, `MLR_syll_per_run`, `pruned_sr_syll_per_min`, and `AR_syll_per_min` alongside **hesitation origin** (content/idea planning vs. language search), **willingness to keep going**, and **topic development**.
+   - **Natural Spoken Fillers at Band 8-9:** Natural conversational fillers ("um", "uh", "you know", "I mean", "I guess", "I don't know") and brief idea-planning pauses do NOT cap FC at Band 7 or Band 8 when delivery is smooth, natural, and coherent. Only language-search hesitation caps FC below Band 8-9.
    - Do NOT require an artificial speed cutoff for Band 8-9, and do NOT penalize brief 1-syllable articulatory stumbles (e.g., "ho- holidays") when extended turns flow smoothly.
    - Verify Q-A adjacency pair alignment and set `offTopicOrEmptyVerbosity: true` if the candidate dodges the prompt or pads with empty repetition.
 
 6. **LEXICAL AUTHENTICITY (SPOKEN FREQUENCY & CONTEXT-FIT):**
    - Authentic spoken IELTS naturally sits at 85%-94% K1 across Bands 6-8. NEVER cap spoken LR for high K1%, low AWL%, or low/null MTLD when the speaker uses accurate multi-word collocations, topic-specific expressions, and effective paraphrasing.
+   - **Spoken Realism at Band 8-9 (Not Written-Essay Perfectionism):** Band 8 explicitly permits occasional minor collocation or word-form slips when wide, precise, idiomatic language is sustained across the turn. Normal spoken repetition of everyday modifiers or hedges ("really", "definitely", "potentially", "big", "at times") across long 400-1,000 word responses is normal in authentic Band 8-9 speech and must NOT cap LR at Band 7 or Band 8.
    - NEVER auto-penalize common idioms simply because they are well-known. Only flag an idiom as forced/memorized when it clashes with surrounding register, grammar, prosody, or baseline proficiency.
    - Flag untranslated L1 lexical intrusion (everyday English concepts, NOT proper cultural nouns like "Tet" or "Pho") with `l1LexicalIntrusion: true`.
 

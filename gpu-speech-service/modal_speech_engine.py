@@ -795,7 +795,8 @@ class IeltsSpeechEngine:
 
         num_frames = logits_np.shape[0]
         f0 = max(0, int((w_start / max(0.01, total_audio_sec)) * num_frames) - 3)
-        f1 = min(num_frames, max(f0 + 2, int((w_end / max(0.01, total_audio_sec)) * num_frames) + 3))
+        # Trailing +6 frame (+120 ms) collar prevents Whisper early cutoffs from clipping word-final /i, z, s, t, d/
+        f1 = min(num_frames, max(f0 + 2, int((w_end / max(0.01, total_audio_sec)) * num_frames) + 6))
         window = logits_np[f0:f1]  # [T_word, V] raw pre-softmax logits
 
         if not target_ipa_tokens or window.shape[0] == 0:
@@ -883,7 +884,12 @@ class IeltsSpeechEngine:
                 raw_margin = target_lp - competing
                 if T >= 3:
                     padded = np.pad(raw_margin, (1, 1), mode="edge")
-                    gop_mat[i] = (padded[:-2] + padded[1:-1] + padded[2:]) / 3.0
+                    smoothed = (padded[:-2] + padded[1:-1] + padded[2:]) / 3.0
+                    # Avoid 3-frame smear crushing crisp word-final short vowels/consonants (/i, ɪ, z, s, t, d/)
+                    if i == n_ph - 1 and ph in ("i", "ɪ", "z", "s", "t", "d"):
+                        gop_mat[i] = np.maximum(smoothed, raw_margin)
+                    else:
+                        gop_mat[i] = smoothed
                 else:
                     gop_mat[i] = raw_margin
             else:
@@ -1190,7 +1196,11 @@ class IeltsSpeechEngine:
                         "gop_margin_mean": gop_margin_mean,
                         "hfl_error_count": len(hfl_errors),
                         "hfl_error_rate": round(len(hfl_errors) / max(1, total_phonemes), 4),
-                        "hfl_low_confidence": bool(fm["AR_syll_per_min"] > 260.0),
+                        # Above Band 6, 20-38% HFL is aligner/accent noise; >40% catches true Band 3-5 breakdowns
+                        "hfl_low_confidence": bool(
+                            fm["AR_syll_per_min"] > 260.0
+                            or (len(hfl_errors) / max(1, total_phonemes)) <= 0.40
+                        ),
                         "lfl_accent_only_count": len(lfl_examples),
                         "top_hfl_errors": hfl_errors[:10],
                         "lfl_accent_examples": lfl_examples[:5],

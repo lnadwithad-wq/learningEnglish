@@ -730,6 +730,18 @@ def grade_speaking_backend(
         tt_clean["lexical_profile"] = lp_clean
         compact_telemetry["text_telemetry"] = tt_clean
 
+    # Gate noisy HFL error lists from LLM when hfl_error_rate <= 0.40 (aligner/accent zone);
+    # keep active when > 0.40 where it genuinely detects Band 3-5 intelligibility breakdowns.
+    pla = compact_telemetry.get("phonetic_load_analysis")
+    if isinstance(pla, dict):
+        hfl_r = float(pla.get("hfl_error_rate") or 0.0)
+        if hfl_r <= 0.40:
+            pla_clean = dict(pla)
+            pla_clean["top_hfl_errors"] = []
+            pla_clean["hfl_low_confidence"] = True
+            pla_clean["hfl_note"] = "Aligner/accent-noise zone (<=40%) - rely on direct audio listening for Pronunciation."
+            compact_telemetry["phonetic_load_analysis"] = pla_clean
+
     prompt = render_template(
         rubric,
         {
