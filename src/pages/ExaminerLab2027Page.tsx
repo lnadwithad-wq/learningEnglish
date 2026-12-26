@@ -584,6 +584,33 @@ function SessionArchiveCard({
    ========================================================= */
 type Sp2Phase = 'idle' | 'prep_countdown' | 'notes_1min' | 'speak_countdown' | 'recording_2min' | 'done';
 
+interface BatchAudioItem {
+  id: string;
+  file: File;
+  part: 'part1' | 'part2' | 'part3';
+  officialBandLabel: string;
+  stripExaminer: boolean;
+  status: 'pending' | 'running' | 'done' | 'error';
+  overallBand?: number;
+  criteria?: Record<string, number>;
+  error?: string;
+  sessionId?: string;
+}
+
+function parseBatchFilenameMeta(
+  filename: string,
+  fallbackPart: 'part1' | 'part2' | 'part3'
+): { part: 'part1' | 'part2' | 'part3'; officialBandLabel: string } {
+  const stem = filename.replace(/\.[^/.]+$/, '').trim();
+  const lower = stem.toLowerCase();
+  let part: 'part1' | 'part2' | 'part3' = fallbackPart;
+  if (/(?:^|[\s_\-.])(?:part[\s_\-]?1|p1|sp1)(?:$|[\s_\-.])/.test(lower)) part = 'part1';
+  else if (/(?:^|[\s_\-.])(?:part[\s_\-]?2|p2|sp2)(?:$|[\s_\-.])/.test(lower)) part = 'part2';
+  else if (/(?:^|[\s_\-.])(?:part[\s_\-]?3|p3|sp3)(?:$|[\s_\-.])/.test(lower)) part = 'part3';
+
+  return { part, officialBandLabel: stem };
+}
+
 export function ExaminerLab2027Page() {
   const { activeGradingJobs, runGradingJob, showToast } = useLearner();
 
@@ -633,6 +660,13 @@ export function ExaminerLab2027Page() {
   const [stripExaminerVoice, setStripExaminerVoice] = useState<boolean>(false);
   const [swapSpeakerCluster, setSwapSpeakerCluster] = useState<boolean>(false);
   const audioUploadRef = useRef<HTMLInputElement | null>(null);
+
+  // Bulk Benchmark Queue (upload 20+ audio files at once, grade 1-by-1 on Modal GPU + Flex)
+  const batchUploadRef = useRef<HTMLInputElement | null>(null);
+  const batchCancelRef = useRef<boolean>(false);
+  const [batchQueue, setBatchQueue] = useState<BatchAudioItem[]>([]);
+  const [batchRunning, setBatchRunning] = useState<boolean>(false);
+  const [batchStatusMsg, setBatchStatusMsg] = useState<string>('');
 
   // Full 3-Part Test state (unlocks Official Note (ii) full-test averaging + FC.1.3.3 delta)
   const [ftPrompts, setFtPrompts] = useState({
@@ -822,6 +856,203 @@ export function ExaminerLab2027Page() {
       showToast('Family A feedback ready');
     } catch (e) {
       setLabErr(String(e instanceof Error ? e.message : e));
+    }
+  };
+
+  // ---- BULK BENCHMARK QUEUE (20+ AUDIO FILES AT ONCE, SEQUENTIAL GPU + OPENROUTER FLEX) ----
+  const handleAddBatchFiles = (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const fallbackPart: 'part1' | 'part2' | 'part3' = spPart === 'full_test' ? 'part3' : spPart;
+    const newItems: BatchAudioItem[] = Array.from(files).map((file, idx) => {
+      const meta = parseBatchFilenameMeta(file.name, fallbackPart);
+      return {
+        id: `batch_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+        file,
+        part: meta.part,
+        officialBandLabel: meta.officialBandLabel,
+        stripExaminer: stripExaminerVoice && meta.part !== 'part2',
+        status: 'pending',
+      };
+    });
+    setBatchQueue((prev) => [...prev, ...newItems]);
+    showToast(`Added ${newItems.length} audio file${newItems.length > 1 ? 's' : ''} to Bulk Queue`);
+  };
+
+  const handleRunBatchQueue = async (retryErrored = false) => {
+    if (batchRunning) return;
+    const targets = batchQueue.filter(
+      (item) => item.status === 'pending' || (retryErrored && item.status === 'error')
+    );
+    if (targets.length === 0) {
+      showToast('No pending files in queue');
+      return;
+    }
+
+    stopAllVoiceRecorders();
+    setLabErr(null);
+    batchCancelRef.current = false;
+    setBatchRunning(true);
+
+    let completedCount = 0;
+    let errorCount = 0;
+
+    try {
+      for (let i = 0; i < targets.length; i++) {
+        if (batchCancelRef.current) {
+          setBatchStatusMsg(`Stopped after ${completedCount}/${targets.length} files (saved to Bank).`);
+          break;
+        }
+        const item = targets[i];
+        setBatchStatusMsg(
+          `[${i + 1}/${targets.length}] Analyzing ${item.file.name} (${item.part.toUpperCase()})...`
+        );
+        setBatchQueue((prev) =>
+          prev.map((q) => (q.id === item.id ? { ...q, status: 'running', error: undefined } : q))
+        );
+
+        try {
+          // 1. Acoustic + Neural STT pass (respects per-item stripExaminer toggle!)
+          let analysis: AudioAnalysisResult;
+          if (speechEngine === 'custom_gpu') {
+            if (!customGpuUrl.trim()) {
+              throw new Error('Custom GPU URL is empty.');
+            }
+            analysis = await analyzeWithCustomGpu({
+              audioBlob: item.file,
+              part: item.part,
+              accent: accentTarget,
+              stripExaminer: item.stripExaminer && item.part !== 'part2',
+              swapSpeaker: swapSpeakerCluster,
+              baseUrl: customGpuUrl.trim(),
+            });
+          } else {
+            analysis = await analyzeRecordedAudio({ audioBlob: item.file, part: item.part });
+            setUsedAzureSec(azureQuotaController.getUsedSeconds());
+          }
+
+          const effectiveTranscript = analysis.azureTranscript?.trim() || '';
+          if (!effectiveTranscript) {
+            throw new Error('No speech/transcript detected in audio.');
+          }
+          const transcriptSource: 'custom_gpu' | 'azure_stt' =
+            analysis.provider === 'custom_gpu' ? 'custom_gpu' : 'azure_stt';
+
+          // 2. Wave 1 Pure-JS + spaCy Lexical Telemetry
+          const textTelemetry = extractSpeakingTextTelemetry(effectiveTranscript, {
+            part: item.part,
+            durationSec: analysis.durationSec ?? analysis.speakingTelemetry.duration_sec,
+            computeMtldFn: computeMTLD,
+            spacyLexical: analysis.speakingTelemetry.spacy_lexical,
+          });
+          const telemetry: SpeakingTelemetry = {
+            ...analysis.speakingTelemetry,
+            text_telemetry: textTelemetry,
+          };
+          const {
+            word_heatmap: _omitHeatmap,
+            spacy_lexical: _omitSpacy,
+            ...compactTelemetry
+          } = telemetry;
+
+          setBatchStatusMsg(
+            `[${i + 1}/${targets.length}] Grading ${item.file.name} with ${examinerModel}...`
+          );
+
+          // 3. Examiner LLM Grading (Modal Backend + OpenRouter Flex 50% off)
+          const effectivePrompt = `[Batch Benchmark: ${item.file.name}] Official IELTS ${item.part.toUpperCase()} Speaking Recording`;
+          const backendRes = await gradeSpeakingViaBackend({
+            part: item.part,
+            question: effectivePrompt,
+            transcript: effectiveTranscript,
+            telemetry: compactTelemetry,
+            pastMistakes: [],
+            audioBlob: item.file,
+            llmModel: examinerModel,
+            baseUrl: customGpuUrl.trim() || undefined,
+          });
+
+          const {
+            modelUsed,
+            audioAttached,
+            audited,
+            rationale,
+            teacherReviewFlags,
+            mistakes,
+            upgraded_model_snippet,
+            rawGeminiOutput,
+            telemetrySentToGemini,
+          } = backendRes;
+
+          const sessId = `sess_${Date.now()}_${item.part}`;
+          const mod = item.part === 'part1' ? 'SP1' : item.part === 'part2' ? 'SP2' : 'SP3';
+
+          await saveSessionAudioBlob(sessId, item.file);
+          setSessions(
+            appendPerformanceSession({
+              session_id: sessId,
+              recorded_at: new Date().toISOString(),
+              module: mod,
+              question: effectivePrompt,
+              transcript_or_essay: effectiveTranscript,
+              transcript_source: transcriptSource,
+              audio_duration_sec: telemetry.duration_sec ?? analysis.durationSec,
+              has_audio: true,
+              audio_mime: item.file.type || undefined,
+              provider: analysis.provider,
+              provider_detail: analysis.regionUsed,
+              model_used: modelUsed,
+              audio_sent_to_gemini: audioAttached,
+              overall_band: audited.overall_band,
+              raw_scores_before_gates: rawGeminiOutput?.raw_scores,
+              criteria: audited.criteria,
+              criterion_rationale: rationale,
+              gates_applied: audited.gates_applied,
+              teacher_review_flags: teacherReviewFlags,
+              upgraded_model_snippet,
+              stress_timing_ratio: analysis.stressTimingRatio,
+              snr_db: analysis.snrDb,
+              speaking_telemetry: telemetry,
+              pitch_telemetry: analysis.pitchTelemetry,
+              mistakes,
+              raw_gemini_output: rawGeminiOutput,
+              telemetry_sent_to_gemini: telemetrySentToGemini,
+              mistake_count: mistakes.length,
+              official_band_label: item.officialBandLabel.trim() || undefined,
+            })
+          );
+          setPastMistakes(appendPastMistakes(sessId, mod, mistakes));
+
+          completedCount += 1;
+          setBatchQueue((prev) =>
+            prev.map((q) =>
+              q.id === item.id
+                ? {
+                    ...q,
+                    status: 'done',
+                    overallBand: audited.overall_band,
+                    criteria: audited.criteria,
+                    sessionId: sessId,
+                  }
+                : q
+            )
+          );
+        } catch (err) {
+          errorCount += 1;
+          const msg = err instanceof Error ? err.message : String(err);
+          setBatchQueue((prev) =>
+            prev.map((q) => (q.id === item.id ? { ...q, status: 'error', error: msg } : q))
+          );
+        }
+      }
+
+      if (!batchCancelRef.current) {
+        playCorrect();
+        const summary = `Batch complete: ${completedCount} graded${errorCount ? `, ${errorCount} failed` : ''} — saved to Performance Bank!`;
+        setBatchStatusMsg(summary);
+        showToast(summary);
+      }
+    } finally {
+      setBatchRunning(false);
     }
   };
 
@@ -1998,10 +2229,36 @@ export function ExaminerLab2027Page() {
                   className="ghost"
                   style={{ fontSize: 12.5, padding: '6px 11px' }}
                   onClick={() => audioUploadRef.current?.click()}
-                  title="Upload an official IELTS Band 4–9 recording (.mp3, .wav, .m4a, .webm) to benchmark"
+                  title="Upload a single official IELTS Band 4–9 recording (.mp3, .wav, .m4a, .webm)"
                 >
                   <Upload size={14} />
                   Upload Audio
+                </button>
+                <input
+                  ref={batchUploadRef}
+                  type="file"
+                  accept="audio/*"
+                  multiple
+                  style={{ display: 'none' }}
+                  onChange={(e) => {
+                    handleAddBatchFiles(e.target.files);
+                    e.target.value = '';
+                  }}
+                />
+                <button
+                  type="button"
+                  className="ghost"
+                  style={{
+                    fontSize: 12.5,
+                    padding: '6px 11px',
+                    borderColor: 'var(--sp-border)',
+                    color: 'var(--sp-accent)',
+                  }}
+                  onClick={() => batchUploadRef.current?.click()}
+                  title="Select 20+ audio files at once to grade sequentially into your Performance Bank"
+                >
+                  <Upload size={14} />
+                  Batch Upload (20+)
                 </button>
               </div>
               {spAudioUrl && spAudioBlob && (
@@ -2024,6 +2281,265 @@ export function ExaminerLab2027Page() {
                 </div>
               )}
             </div>
+            {batchQueue.length > 0 && (
+              <div
+                className="dashed-pink stack"
+                style={{ padding: 12, gap: 10, background: '#fff' }}
+              >
+                <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                  <div>
+                    <div style={{ fontWeight: 800, fontSize: 13, color: 'var(--sp-accent)' }}>
+                      Bulk Benchmark Queue ({batchQueue.filter((q) => q.status === 'done').length}/{batchQueue.length} done
+                      {batchQueue.some((q) => q.status === 'error')
+                        ? ` · ${batchQueue.filter((q) => q.status === 'error').length} errors`
+                        : ''}
+                      )
+                    </div>
+                    <div className="muted" style={{ fontSize: 11.5 }}>
+                      {batchStatusMsg ||
+                        'Grades 1-by-1 (Modal GPU → OpenRouter Flex 50% off) & auto-saves every result + audio to your Performance Bank.'}
+                    </div>
+                  </div>
+                  <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                    {!batchRunning ? (
+                      <>
+                        <button
+                          type="button"
+                          className="primary-sp"
+                          style={{ fontSize: 12, padding: '6px 12px' }}
+                          disabled={!batchQueue.some((q) => q.status === 'pending')}
+                          onClick={() => handleRunBatchQueue(false)}
+                        >
+                          <Sparkles size={13} />
+                          Run Queue ({batchQueue.filter((q) => q.status === 'pending').length})
+                        </button>
+                        {batchQueue.some((q) => q.status === 'error') && (
+                          <button
+                            type="button"
+                            className="ghost"
+                            style={{ fontSize: 11.5, padding: '5px 10px' }}
+                            onClick={() => handleRunBatchQueue(true)}
+                          >
+                            Retry Failed ({batchQueue.filter((q) => q.status === 'error').length})
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="ghost"
+                          style={{ fontSize: 11.5, padding: '5px 10px' }}
+                          onClick={() => batchUploadRef.current?.click()}
+                        >
+                          + Add More
+                        </button>
+                        <button
+                          type="button"
+                          className="ghost"
+                          style={{ fontSize: 11.5, padding: '5px 10px' }}
+                          onClick={() => {
+                            setBatchQueue([]);
+                            setBatchStatusMsg('');
+                          }}
+                        >
+                          Clear Queue
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        className="ghost"
+                        style={{
+                          fontSize: 12,
+                          padding: '6px 12px',
+                          borderColor: '#d94848',
+                          color: '#c92a2a',
+                        }}
+                        onClick={() => {
+                          batchCancelRef.current = true;
+                          setBatchStatusMsg('Stopping after current file finishes...');
+                        }}
+                      >
+                        Stop After Current
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Quick global Part / Strip Examiner bulk toggles */}
+                {!batchRunning && batchQueue.some((q) => q.status === 'pending') && (
+                  <div className="row" style={{ gap: 6, flexWrap: 'wrap', fontSize: 11.5 }}>
+                    <span className="muted">Set all pending:</span>
+                    {(['part1', 'part2', 'part3'] as const).map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        className="ghost"
+                        style={{ fontSize: 11, padding: '2px 7px' }}
+                        onClick={() =>
+                          setBatchQueue((prev) =>
+                            prev.map((q) =>
+                              q.status === 'pending'
+                                ? { ...q, part: p, stripExaminer: p === 'part2' ? false : q.stripExaminer }
+                                : q
+                            )
+                          )
+                        }
+                      >
+                        All {p.toUpperCase()}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      className="ghost"
+                      style={{ fontSize: 11, padding: '2px 7px' }}
+                      onClick={() =>
+                        setBatchQueue((prev) =>
+                          prev.map((q) =>
+                            q.status === 'pending' && q.part !== 'part2'
+                              ? { ...q, stripExaminer: true }
+                              : q
+                          )
+                        )
+                      }
+                    >
+                      Strip Examiner: ON
+                    </button>
+                    <button
+                      type="button"
+                      className="ghost"
+                      style={{ fontSize: 11, padding: '2px 7px' }}
+                      onClick={() =>
+                        setBatchQueue((prev) =>
+                          prev.map((q) => (q.status === 'pending' ? { ...q, stripExaminer: false } : q))
+                        )
+                      }
+                    >
+                      Strip Examiner: OFF
+                    </button>
+                  </div>
+                )}
+
+                <div style={{ maxHeight: 280, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: 8 }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11.5 }}>
+                    <thead>
+                      <tr style={{ background: 'var(--bg-soft)', textAlign: 'left' }}>
+                        <th style={{ padding: '6px 8px' }}>#</th>
+                        <th style={{ padding: '6px 8px' }}>Audio File</th>
+                        <th style={{ padding: '6px 8px' }}>Part</th>
+                        <th style={{ padding: '6px 8px' }}>Official Label / Band</th>
+                        <th style={{ padding: '6px 8px' }}>Strip Exam.</th>
+                        <th style={{ padding: '6px 8px' }}>Status / Result</th>
+                        <th style={{ padding: '6px 6px' }} />
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {batchQueue.map((item, idx) => (
+                        <tr key={item.id} style={{ borderTop: '1px solid var(--border)' }}>
+                          <td style={{ padding: '5px 8px', color: 'var(--muted)' }}>{idx + 1}</td>
+                          <td
+                            style={{
+                              padding: '5px 8px',
+                              maxWidth: 180,
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              whiteSpace: 'nowrap',
+                              fontWeight: 600,
+                            }}
+                            title={item.file.name}
+                          >
+                            {item.file.name}
+                          </td>
+                          <td style={{ padding: '5px 8px' }}>
+                            <select
+                              value={item.part}
+                              disabled={batchRunning || item.status === 'done'}
+                              onChange={(e) => {
+                                const np = e.target.value as 'part1' | 'part2' | 'part3';
+                                setBatchQueue((prev) =>
+                                  prev.map((q) =>
+                                    q.id === item.id
+                                      ? { ...q, part: np, stripExaminer: np === 'part2' ? false : q.stripExaminer }
+                                      : q
+                                  )
+                                );
+                              }}
+                              style={{ fontSize: 11.5, padding: '2px 4px', borderRadius: 5 }}
+                            >
+                              <option value="part1">P1</option>
+                              <option value="part2">P2</option>
+                              <option value="part3">P3</option>
+                            </select>
+                          </td>
+                          <td style={{ padding: '5px 8px' }}>
+                            <input
+                              type="text"
+                              value={item.officialBandLabel}
+                              disabled={batchRunning || item.status === 'done'}
+                              placeholder="e.g. 7.0 Gabriel"
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setBatchQueue((prev) =>
+                                  prev.map((q) => (q.id === item.id ? { ...q, officialBandLabel: val } : q))
+                                );
+                              }}
+                              style={{ fontSize: 11.5, padding: '2px 6px', width: 120, borderRadius: 5 }}
+                            />
+                          </td>
+                          <td style={{ padding: '5px 8px', textAlign: 'center' }}>
+                            <input
+                              type="checkbox"
+                              checked={item.stripExaminer}
+                              disabled={batchRunning || item.status === 'done' || item.part === 'part2'}
+                              onChange={(e) => {
+                                const checked = e.target.checked;
+                                setBatchQueue((prev) =>
+                                  prev.map((q) => (q.id === item.id ? { ...q, stripExaminer: checked } : q))
+                                );
+                              }}
+                            />
+                          </td>
+                          <td style={{ padding: '5px 8px' }}>
+                            {item.status === 'pending' && <span className="muted">Pending</span>}
+                            {item.status === 'running' && (
+                              <span className="pill" style={{ fontSize: 11 }}>
+                                Grading...
+                              </span>
+                            )}
+                            {item.status === 'done' && (
+                              <span className="pill pill-green" style={{ fontSize: 11 }}>
+                                Band {item.overallBand?.toFixed(1)} (
+                                {item.criteria
+                                  ? `${item.criteria.FC}/${item.criteria.LR}/${item.criteria.GRA}/${item.criteria.P}`
+                                  : ''}
+                                )
+                              </span>
+                            )}
+                            {item.status === 'error' && (
+                              <span style={{ color: '#c92a2a', fontSize: 11 }} title={item.error}>
+                                Error: {(item.error || '').slice(0, 48)}
+                              </span>
+                            )}
+                          </td>
+                          <td style={{ padding: '5px 6px' }}>
+                            {!batchRunning && (
+                              <button
+                                type="button"
+                                className="ghost"
+                                style={{ fontSize: 11, padding: '1px 6px' }}
+                                title="Remove from queue"
+                                onClick={() => setBatchQueue((prev) => prev.filter((q) => q.id !== item.id))}
+                              >
+                                ×
+                              </button>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
             {spAudioName && (
               <div className="row" style={{ gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
                 <div className="muted" style={{ fontSize: 11.5 }}>
