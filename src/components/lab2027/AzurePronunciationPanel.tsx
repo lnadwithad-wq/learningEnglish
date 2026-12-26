@@ -23,38 +23,45 @@ import type { AudioAnalysisResult } from '../../utils/azureSpeechAdapter';
 import type { WordHeatmapItem } from '../../utils/ieltsMvpEngine';
 import { SpeakButton } from '../SpeakButton';
 
-function mapGopMarginToIeltsBand(margin: number): { band: string; advice: string; tone: 'green' | 'gold' | 'rose' } {
-  if (margin >= 0.55) {
+function mapGopMarginToPhonemeClarity(margin: number): {
+  label: string;
+  band: string;
+  advice: string;
+  tone: 'green' | 'gold' | 'rose';
+} {
+  if (margin >= 0.70) {
     return {
-      band: 'Band 8.0–9.0',
-      advice: 'Strong acoustic clarity and effortless intelligibility (GOPMargin calibrated).',
+      label: 'Phoneme Clarity',
+      band: 'Clear',
+      advice: 'Clear individual phonemes (see Examiner Pronunciation Band for rhythm, stress & connected speech).',
       tone: 'green',
     };
   }
-  if (margin >= 0.20) {
+  if (margin >= 0.10) {
     return {
-      band: 'Band 7.0–7.5',
-      advice: 'Clear delivery with minor phoneme or connected-speech slips.',
-      tone: 'green',
-    };
-  }
-  if (margin >= -0.25) {
-    return {
-      band: 'Band 5.5–6.5',
-      advice: 'Generally intelligible, with noticeable phoneme/vowel slips to polish.',
+      label: 'Phoneme Clarity',
+      band: 'Moderate',
+      advice: 'Generally clear segments with some vowel/consonant slips to polish below.',
       tone: 'gold',
     };
   }
   return {
-    band: 'Band ≤ 5.0',
-    advice: 'Priority pronunciation fixes detected — focus on High Functional Load phonemes first.',
+    label: 'Phoneme Clarity',
+    band: 'Needs Focus',
+    advice: 'Priority High Functional Load phoneme distortions detected — target the highlighted sounds below.',
     tone: 'rose',
   };
 }
 
-function mapAzureToIeltsBand(score: number): { band: string; advice: string; tone: 'green' | 'gold' | 'rose' } {
+function mapAzureToIeltsBand(score: number): {
+  label: string;
+  band: string;
+  advice: string;
+  tone: 'green' | 'gold' | 'rose';
+} {
   if (score >= 90) {
     return {
+      label: 'Pronunciation Est',
       band: 'Band 8.5–9.0',
       advice: 'Crisp phonemes, natural rhythm and effortless intelligibility.',
       tone: 'green',
@@ -62,6 +69,7 @@ function mapAzureToIeltsBand(score: number): { band: string; advice: string; ton
   }
   if (score >= 80) {
     return {
+      label: 'Pronunciation Est',
       band: 'Band 7.5–8.0',
       advice: 'Very clear delivery; polish only the top 1–2 flagged words below.',
       tone: 'green',
@@ -69,12 +77,14 @@ function mapAzureToIeltsBand(score: number): { band: string; advice: string; ton
   }
   if (score >= 70) {
     return {
+      label: 'Pronunciation Est',
       band: 'Band 6.5–7.0',
       advice: 'Intelligible, with noticeable phoneme slips or choppy pacing to target.',
       tone: 'gold',
     };
   }
   return {
+    label: 'Pronunciation Est',
     band: 'Band ≤ 6.0',
     advice: 'Priority pronunciation fixes detected — focus on High Functional Load phonemes first.',
     tone: 'rose',
@@ -191,7 +201,7 @@ export function AzurePronunciationPanel({
   const gopMarginMean = (ph as { gop_margin_mean?: number } | undefined)?.gop_margin_mean;
   const accuracyBand =
     analysis.provider === 'custom_gpu' && typeof gopMarginMean === 'number'
-      ? mapGopMarginToIeltsBand(gopMarginMean)
+      ? mapGopMarginToPhonemeClarity(gopMarginMean)
       : typeof az?.accuracy === 'number'
         ? mapAzureToIeltsBand(az.accuracy)
         : null;
@@ -260,7 +270,7 @@ export function AzurePronunciationPanel({
             }`}
             style={{ fontWeight: 700, fontSize: 12 }}
           >
-            Pronunciation Est: {accuracyBand.band}
+            {accuracyBand.label}: {accuracyBand.band}
           </span>
         )}
       </div>
