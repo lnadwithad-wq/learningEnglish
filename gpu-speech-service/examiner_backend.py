@@ -25,7 +25,7 @@ import httpx
 
 PROMPTS_DIR = Path("/app/prompts") if Path("/app/prompts").exists() else Path(__file__).parent / "prompts"
 
-DEFAULT_OPENROUTER_EXAMINER_MODEL = "google/gemini-helium"
+DEFAULT_OPENROUTER_EXAMINER_MODEL = "google/gemini-helium:floor"
 OPENROUTER_AUDIO_CAPABLE_PREFIXES = ("google/gemini-",)
 
 # Fallback chain if direct Google AI Studio key is explicitly selected
@@ -592,12 +592,19 @@ def call_openrouter_json(
         "X-Title": "Mandy 2027 IELTS Examiner",
     }
 
-    def _post_openrouter(target_model: str, msg_content: Any, timeout_sec: float) -> Tuple[Optional[Dict[str, Any]], str]:
+    def _post_openrouter(
+        target_model: str,
+        msg_content: Any,
+        timeout_sec: float,
+        service_tier: Optional[str] = None,
+    ) -> Tuple[Optional[Dict[str, Any]], str]:
         payload: Dict[str, Any] = {
             "model": target_model,
             "temperature": 0.0,
             "messages": [{"role": "user", "content": msg_content}],
         }
+        if service_tier:
+            payload["service_tier"] = service_tier
         if not target_model.startswith("anthropic/"):
             payload["response_format"] = {"type": "json_object"}
         try:
@@ -617,16 +624,39 @@ def call_openrouter_json(
         except Exception as exc:
             return None, f"OpenRouter ({target_model}) error: {exc}"
 
+    # Support explicit `:flex` suffix (hard-pinned Flex 50% off with graceful fallback to standard)
+    # and `:floor` suffix (OpenRouter auto-cheapest routing -> Google AI Studio Flex 50% off + fallback).
+    actual_model = model_id
+    req_tier: Optional[str] = None
+    if model_id.endswith(":flex"):
+        actual_model = model_id[:-5]
+        req_tier = "flex"
+
     parsed, err = _post_openrouter(
-        model_id,
+        actual_model,
         content_parts if audio_attached else prompt,
         75.0 if audio_attached else 45.0,
+        service_tier=req_tier,
     )
     if parsed is not None:
         return f"openrouter:{model_id}", parsed, audio_attached, audio_note
 
+    # If Flex tier hit temporary capacity, gracefully retry Standard tier (with audio intact!)
+    if req_tier == "flex" or model_id.endswith(":floor"):
+        std_model = model_id.split(":")[0]
+        parsed_std, err_std = _post_openrouter(
+            std_model,
+            content_parts if audio_attached else prompt,
+            75.0 if audio_attached else 45.0,
+            service_tier=None,
+        )
+        if parsed_std is not None:
+            fallback_tier_note = (audio_note + " | " if audio_note else "") + "Flex busy - auto-fell back to Standard tier."
+            return f"openrouter:{std_model}", parsed_std, audio_attached, fallback_tier_note
+        err = f"{err} | Standard retry: {err_std}"
+
     if audio_attached:
-        parsed2, err2 = _post_openrouter(model_id, prompt, 45.0)
+        parsed2, err2 = _post_openrouter(actual_model, prompt, 45.0, service_tier=req_tier)
         if parsed2 is not None:
             return (
                 f"openrouter:{model_id}",
@@ -651,7 +681,7 @@ def call_examiner_llm(
 
     if has_or and chosen != "direct_gemini":
         if not chosen or chosen == "auto":
-            target = "google/gemini-helium"
+            target = DEFAULT_OPENROUTER_EXAMINER_MODEL
         else:
             target = chosen
         return call_openrouter_json(prompt, model_id=target, audio_bytes=audio_bytes)

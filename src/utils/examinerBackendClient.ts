@@ -65,7 +65,9 @@ export interface BackendSpeakingGradeResponse {
 }
 
 export const EXAMINER_LLM_MODELS = [
-  { id: 'google/gemini-helium', label: 'Gemini Helium (Audio + Telemetry — Recommended)' },
+  { id: 'google/gemini-helium:flex', label: 'Gemini Helium Flex (50% Off $0.75/$3.75 — Same Quality)' },
+  { id: 'google/gemini-helium:floor', label: 'Gemini Helium Auto-Floor (50% Off Flex + Auto-Fallback)' },
+  { id: 'google/gemini-helium', label: 'Gemini Helium Standard ($1.50/$7.50)' },
   { id: 'google/gemini-4-neon', label: 'Gemini 4 Neon (Audio, Frontier)' },
   { id: 'google/gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro (Audio)' },
   { id: 'anthropic/claude-sonnet-4.6', label: 'Claude Sonnet 4.6 (Text + Telemetry)' },
@@ -79,11 +81,13 @@ const VALID_LLM_IDS = new Set<string>(EXAMINER_LLM_MODELS.map((m) => m.id));
 export function getPreferredExaminerModel(): string {
   try {
     const saved = localStorage.getItem(LLM_MODEL_KEY)?.trim();
+    // Auto-upgrade legacy standard default to 50%-off Flex (same weights, auto-fallback on capacity)
+    if (saved === 'google/gemini-helium') return 'google/gemini-helium:flex';
     if (saved && VALID_LLM_IDS.has(saved)) return saved;
   } catch {
     // ignore
   }
-  return 'google/gemini-helium';
+  return 'google/gemini-helium:flex';
 }
 
 export function setPreferredExaminerModel(modelId: string): void {
