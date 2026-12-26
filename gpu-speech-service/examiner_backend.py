@@ -782,10 +782,18 @@ def call_vertex_json(
         for url in endpoints:
             tag = "global/v1beta1" if "/v1beta1/" in url else ("global/v1" if "/locations/global/" in url else ("us-central1" if "us-central1" in url else "express"))
             try:
-                with httpx.Client(timeout=110.0 if audio_attached else 45.0) as client:
-                    res = client.post(url, json=payload)
-                if res.status_code != 200:
-                    errors.append(f"[{tag}{':flex' if try_flex else ''}] {res.status_code}: {res.text[:160]}")
+                res = None
+                for attempt in range(3):
+                    with httpx.Client(timeout=110.0 if audio_attached else 45.0) as client:
+                        res = client.post(url, json=payload)
+                    if res.status_code == 429 and attempt < 2:
+                        time.sleep(2.5 * (attempt + 1))
+                        continue
+                    break
+                if res is None or res.status_code != 200:
+                    code = res.status_code if res is not None else 0
+                    txt = res.text[:160] if res is not None else "no response"
+                    errors.append(f"[{tag}{':flex' if try_flex else ''}] {code}: {txt}")
                     continue
                 data = res.json()
                 cands = data.get("candidates") or []
