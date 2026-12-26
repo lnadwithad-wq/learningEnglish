@@ -705,7 +705,7 @@ def call_vertex_json(
     Uses Mandy's post-paid Google Cloud Billing credit balance directly with enterprise privacy.
     """
     api_key = (os.getenv("VERTEX_API_KEY") or "").strip()
-    project_id = (os.getenv("VERTEX_PROJECT_ID") or "").strip()
+    project_id = (os.getenv("VERTEX_PROJECT_ID") or "gen-lang-client-0035854571").strip()
     if not api_key:
         raise RuntimeError("Missing VERTEX_API_KEY in Modal secret 'mandy-vertex-secret'.")
 
