@@ -102,15 +102,8 @@ def apply_speaking_band_gates(
     p = _clamp_band(raw_scores.get("P"))
     gates_applied: List[str] = []
 
-    phon = telemetry.get("phonetic_load_analysis") or {}
-    hfl_rate = float(phon.get("hfl_error_rate") or 0.0)
-    lfl_count = int(phon.get("lfl_accent_only_count") or 0)
-
-    if flags.get("comprehensibilityHigh") and hfl_rate < 0.05 and lfl_count > 0 and p < 7:
-        p = 7
-        gates_applied.append(
-            "ACCENT_NEUTRALITY_OVERRIDE: Lifted P to 7 (low HFL error rate, LFL accent-only features)"
-        )
+    # Note: Tier-A broken gates (unreachable ACCENT_NEUTRALITY_OVERRIDE hfl<0.05 and
+    # invalid dur_word/n_syll RAPID_SPEECH_RHYTHM_CAP) removed per File 03 Audit.
 
     if flags.get("showsBand6PlusSomeBand8Pron") and p == 6:
         p = 7
@@ -140,12 +133,6 @@ def apply_speaking_band_gates(
     if p >= 8 and pitch.get("monotone_flag"):
         p = 7
         gates_applied.append("PITCH_MONOTONE_CAP: Narrow F0 semitone span (< 4 st) caps P at 7")
-
-    if (flags.get("rapidSpeechRhythmCollapse") or telemetry.get("rapid_speech_rhythm_collapse_proxy")) and p > 6:
-        p = 6
-        gates_applied.append(
-            "RAPID_SPEECH_RHYTHM_CAP: Rhythm collapse from excessive speaking speed caps P at 6"
-        )
 
     if flags.get("offTopicOrEmptyVerbosity") and fc > 6:
         fc = 6
@@ -705,19 +692,44 @@ def grade_speaking_backend(
     llm_model: Optional[str] = None,
 ) -> Dict[str, Any]:
     rubric = load_rubric_md("speaking_examiner_rubric_2027.md")
+    # Tier-A & Tier-B Telemetry Quarantine (File 03):
+    # Strip huge arrays AND remove invalid/unproven proxies (mid_clause_pause_ratio,
+    # raw 280ms level_share_pct, composite Prosody, dur_word/n_syll nPVI/stress_timing_ratio)
+    # from the LLM prompt while keeping them logged in the frontend Performance Bank.
     compact_telemetry = {
-        k: v for k, v in (telemetry or {}).items() if k not in ("word_heatmap", "spacy_lexical")
+        k: v
+        for k, v in (telemetry or {}).items()
+        if k not in ("word_heatmap", "spacy_lexical", "rapid_speech_rhythm_collapse_proxy", "stress_timing_ratio", "npvi_v", "varco_v")
     }
-    # Prevent mid_clause_pause_ratio false alarms on fluent speakers (e.g., 2.6 pauses/min with ratio 0.92)
     fm = compact_telemetry.get("fluency_metrics")
     if isinstance(fm, dict):
-        fm_clean = dict(fm)
-        per_min = fm_clean.get("mid_clause_pauses_per_min")
-        per_100 = fm_clean.get("mid_clause_pauses_per_100_syll")
-        if (per_min is not None and float(per_min) < 6.0) or (per_100 is not None and float(per_100) < 2.5):
-            fm_clean["mid_clause_pause_ratio"] = None
-            fm_clean["pause_ratio_note"] = "Suppressed (low absolute pause rate; use mid_clause_pauses_per_min, MLR, and PTR_pct)"
+        fm_clean = {k: v for k, v in fm.items() if k != "mid_clause_pause_ratio"}
         compact_telemetry["fluency_metrics"] = fm_clean
+
+    pt = compact_telemetry.get("pitch_telemetry")
+    if isinstance(pt, dict):
+        # Keep semitone_span_p05_p95 & monotone_flag; hide creak-sensitive raw 280ms tone_unit_endings from LLM
+        pt_clean = {k: v for k, v in pt.items() if k != "tone_unit_endings"}
+        compact_telemetry["pitch_telemetry"] = pt_clean
+
+    az = compact_telemetry.get("azure_raw_averages")
+    if isinstance(az, dict):
+        # Hide composite prosody from LLM prompt (log silently in UI/Bank)
+        az_clean = {k: v for k, v in az.items() if k != "prosody"}
+        compact_telemetry["azure_raw_averages"] = az_clean
+
+    # Quarantine written GSL/AWL frequency % from LLM prompt (keep MTLD>=130 & content_word_types; log GSL/AWL silently in Bank)
+    tt = compact_telemetry.get("text_telemetry")
+    if isinstance(tt, dict) and isinstance(tt.get("lexical_profile"), dict):
+        tt_clean = dict(tt)
+        lp_clean = {
+            k: v
+            for k, v in tt["lexical_profile"].items()
+            if k not in ("k1_pct", "k2_pct", "awl_pct", "off_list_pct")
+        }
+        tt_clean["lexical_profile"] = lp_clean
+        compact_telemetry["text_telemetry"] = tt_clean
+
     prompt = render_template(
         rubric,
         {
@@ -742,13 +754,41 @@ def grade_speaking_backend(
     if l1_count > 0:
         merged_flags["l1LexicalIntrusion"] = True
 
-    audited = apply_speaking_band_gates(parsed.get("raw_scores") or {}, compact_telemetry, merged_flags)
+    # Support both new balanced `criterion_evidence` (with positive_quotes + negative_quotes)
+    # and legacy `criterion_rationale` seamlessly without breaking the frontend UI!
+    evidence = parsed.get("criterion_evidence")
+    rationale_out: Dict[str, str] = {}
+    if isinstance(evidence, dict):
+        for crit in ("FC", "LR", "GRA", "P"):
+            ce = evidence.get(crit)
+            if isinstance(ce, dict):
+                hol = str(ce.get("holistic_rationale") or "").strip()
+                pos = [str(x) for x in (ce.get("positive_quotes") or []) if x]
+                neg = [str(x) for x in (ce.get("negative_quotes") or []) if x]
+                parts_txt = [hol] if hol else []
+                if pos:
+                    parts_txt.append("Credited: " + "; ".join(f'"{q}"' for q in pos[:3]))
+                if neg:
+                    parts_txt.append("Slips: " + "; ".join(f'"{q}"' for q in neg[:3]))
+                rationale_out[crit] = " | ".join(parts_txt)
+    if not rationale_out and isinstance(parsed.get("criterion_rationale"), dict):
+        rationale_out = parsed.get("criterion_rationale") or {}
+
+    raw_scores_in = parsed.get("raw_scores") or {}
+    if not raw_scores_in and isinstance(evidence, dict):
+        raw_scores_in = {
+            crit: evidence[crit].get("band", 0)
+            for crit in ("FC", "LR", "GRA", "P")
+            if isinstance(evidence.get(crit), dict)
+        }
+
+    audited = apply_speaking_band_gates(raw_scores_in, compact_telemetry, merged_flags)
     return {
         "modelUsed": model_used,
         "audioAttached": audio_attached,
         "audioAttachNote": audio_note,
         "audited": audited,
-        "rationale": parsed.get("criterion_rationale") or {},
+        "rationale": rationale_out,
         "teacherReviewFlags": parsed.get("teacher_review_flags") or [],
         "mistakes": parsed.get("full_mistake_inventory") or [],
         "upgraded_model_snippet": parsed.get("upgraded_model_snippet") or "",

@@ -657,7 +657,7 @@ export function ExaminerLab2027Page() {
   const [spAudioBlob, setSpAudioBlob] = useState<Blob | null>(null);
   const [spAudioName, setSpAudioName] = useState<string | null>(null);
   const [spAudioUrl, setSpAudioUrl] = useState<string | null>(null);
-  const [stripExaminerVoice, setStripExaminerVoice] = useState<boolean>(false);
+  const [stripExaminerVoice, setStripExaminerVoice] = useState<boolean>(true);
   const [swapSpeakerCluster, setSwapSpeakerCluster] = useState<boolean>(false);
   const audioUploadRef = useRef<HTMLInputElement | null>(null);
 

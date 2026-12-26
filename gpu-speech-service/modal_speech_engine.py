@@ -67,11 +67,47 @@ image = (
     )
 )
 
-# Brown (1988) & Suzukida & Saito (2022) HFL vs. LFL Phoneme Sets
+# Brown (1988) & Catford (1987) Contrast-Pair Functional Load Confusion Matrix
 HFL_CONSONANTS = {
-    "p", "b", "m", "n", "l", "r", "ɹ", "f", "h", "t", "d", "k", "g", "ɡ", "s", "z", "v", "w"
+    "p", "b", "m", "n", "l", "r", "ɹ", "f", "h", "t", "d", "k", "g", "ɡ", "s", "z", "v", "w", "ʃ"
 }
-LFL_ACCENT_ONLY = {"θ", "ð", "ʃ", "ʒ", "dʒ", "tʃ", "j", "ʊ", "uː", "u"}
+
+# Confirmed LFL (Accent-Only) Contrast Pairs — NEVER cap IELTS Pronunciation at Band 6
+LFL_CONTRAST_PAIRS = {
+    frozenset({"θ", "ð"}),
+    frozenset({"f", "θ"}),
+    frozenset({"s", "θ"}),
+    frozenset({"t", "θ"}),
+    frozenset({"v", "ð"}),
+    frozenset({"d", "ð"}),
+    frozenset({"ð", "z"}),
+    frozenset({"v", "z"}),
+    frozenset({"ŋ", "ŋg"}),
+    frozenset({"ʃ", "ʒ"}),
+    frozenset({"ʊ", "uː"}),
+    frozenset({"ʊ", "u"}),
+}
+
+# Confirmed High Functional Load (HFL) Contrast Pairs — prioritize for intelligibility
+HFL_CONTRAST_PAIRS = {
+    frozenset({"p", "b"}),
+    frozenset({"t", "d"}),
+    frozenset({"k", "ɡ"}),
+    frozenset({"k", "g"}),
+    frozenset({"l", "r"}),
+    frozenset({"l", "ɹ"}),
+    frozenset({"l", "n"}),
+    frozenset({"f", "s"}),
+    frozenset({"f", "h"}),
+    frozenset({"s", "h"}),
+    frozenset({"s", "ʃ"}),
+    frozenset({"ʃ", "h"}),
+    frozenset({"iː", "ɪ"}),
+    frozenset({"i", "ɪ"}),
+    frozenset({"e", "æ"}),
+    frozenset({"ɛ", "æ"}),
+    frozenset({"æ", "ʌ"}),
+}
 
 # English Function Words & Natural Connected-Speech Weak-Form IPA Variants (P.3.2.1)
 # Native & Band 8-9 speakers reduce these to schwa/elided forms — NEVER penalize weak forms as HFL errors!
@@ -140,15 +176,62 @@ CLAUSE_BOUNDARY_WORDS = {
 }
 
 
-def classify_phoneme_load(ipa_token: str) -> str:
-    tok = (ipa_token or "").strip().lower()
-    if tok in LFL_ACCENT_ONLY:
+def classify_contrast_pair_load(target_ipa: str, realized_ipa: Optional[str] = None) -> str:
+    """Classify functional load using Brown (1988) & Catford (1987) contrast-pair matrix."""
+    t = (target_ipa or "").strip().lower()
+    r = (realized_ipa or "").strip().lower()
+    if t and r and t != r:
+        pair = frozenset({t, r})
+        if pair in LFL_CONTRAST_PAIRS:
+            return "LFL_ACCENT"
+        if pair in HFL_CONTRAST_PAIRS:
+            return "HFL_VOWEL" if any(v in t for v in ("i", "ɪ", "e", "ɛ", "æ", "ʌ", "ɑ", "ɒ", "ɔ", "ə", "ɜ")) else "HFL_CONSONANT"
+    if t in ("θ", "ð", "ʒ"):
         return "LFL_ACCENT"
-    if tok in HFL_CONSONANTS:
+    if t in HFL_CONSONANTS:
         return "HFL_CONSONANT"
-    if any(v in tok for v in ("i", "ɪ", "e", "ɛ", "æ", "ʌ", "ɑ", "ɒ", "ɔ", "ə", "ɜ")):
+    if any(v in t for v in ("i", "ɪ", "e", "ɛ", "æ", "ʌ", "ɑ", "ɒ", "ɔ", "ə", "ɜ")):
         return "HFL_VOWEL"
     return "NEUTRAL"
+
+
+def extract_spacy_clause_boundary_indices(words: List[Dict[str, Any]], nlp: Any) -> set:
+    """
+    Strip ASR punctuation (periods/commas) and use spaCy dependency parsing to locate
+    true syntactic clause boundaries (root, advcl, ccomp, xcomp, relcl, clausal conj, SCONJ/CCONJ).
+    Returns set of word indices in `words` that start a new syntactic clause.
+    """
+    if not words or nlp is None:
+        return set()
+    cleaned_words = [re.sub(r"[^a-zA-Z0-9']", "", (w.get("word") or "")) for w in words]
+    text_no_punct = " ".join(cw for cw in cleaned_words if cw)
+    if not text_no_punct:
+        return set()
+    doc = nlp(text_no_punct)
+    clause_deps = {"ROOT", "advcl", "ccomp", "xcomp", "relcl", "conj"}
+    boundary_token_texts: Dict[int, bool] = {}
+    alpha_idx = 0
+    for tok in doc:
+        if not tok.is_alpha and not tok.like_num:
+            continue
+        is_clause_start = (
+            tok.dep_ in clause_deps
+            or tok.pos_ in ("SCONJ", "CCONJ")
+            or tok.lower_ in CLAUSE_BOUNDARY_WORDS
+        )
+        if is_clause_start:
+            boundary_token_texts[alpha_idx] = True
+        alpha_idx += 1
+
+    boundaries = set()
+    w_alpha_idx = 0
+    for i, cw in enumerate(cleaned_words):
+        if not cw:
+            continue
+        if boundary_token_texts.get(w_alpha_idx):
+            boundaries.add(i)
+        w_alpha_idx += 1
+    return boundaries
 
 
 def convert_to_16k_mono_wav(raw_bytes: bytes) -> Tuple[str, float]:
@@ -212,8 +295,16 @@ def batch_espeak_ipa(words_list: List[str], voice: str = "en-us") -> List[List[s
         return [[] for _ in words_list]
 
 
-def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: str) -> Dict[str, Any]:
-    """Extract research-grade F0 pitch, Brazil tone choice, rhythm, and pause metrics via Praat."""
+def compute_praat_acoustics(
+    wav_path: str,
+    words: List[Dict[str, Any]],
+    part: str,
+    clause_boundary_indices: Optional[set] = None,
+) -> Dict[str, Any]:
+    """
+    Extract research-grade F0 pitch, Praat acoustic 250ms silences + spaCy syntactic clause pauses,
+    and prominence metrics. Tier-A invalid proxies (dur_word/n_syll nPVI-V & stress_timing_ratio) removed.
+    """
     import numpy as np
     import parselmouth
 
@@ -234,12 +325,45 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
         semitone_span = 0.0
         voiced_ratio = 0.0
 
-    # Tone-unit endings (Brazil 1997: falling / rising / level)
-    pause_cutoff_ms = 250 if part == "part2" else 200
+    # Audio intensity & adaptive acoustic silence detection (250 ms unified cutoff per De Jong & Bosker 2013; Kahng 2018)
+    # Adaptive noise-floor clamp max(P90 - 25, P10 + 6 dB) prevents zero-pause failure on noisy phone recordings!
+    intensity = snd.to_intensity(time_step=0.01)
+    int_vals = intensity.values[0]
+    int_p90 = float(np.percentile(int_vals, 90)) if len(int_vals) > 5 else 65.0
+    int_p15 = float(np.percentile(int_vals, 15)) if len(int_vals) > 5 else 45.0
+    int_p10 = float(np.percentile(int_vals, 10)) if len(int_vals) > 5 else 42.0
+    snr_db = round(int_p90 - int_p15, 1)
+    silence_thresh_db = min(int_p90 - 8.0, max(int_p90 - 25.0, int_p10 + 6.0))
+
+    # Detect contiguous acoustic silence intervals >= 250 ms directly from Praat intensity
+    pause_cutoff_ms = 250
+    acoustic_silences: List[Tuple[float, float]] = []
+    if len(int_vals) > 5:
+        dt = float(intensity.dx)
+        t_start_int = float(intensity.x1)
+        in_sil = False
+        sil_start = 0.0
+        for k, iv in enumerate(int_vals):
+            t_cur = t_start_int + k * dt
+            if iv < silence_thresh_db:
+                if not in_sil:
+                    in_sil = True
+                    sil_start = t_cur
+            else:
+                if in_sil:
+                    if (t_cur - sil_start) * 1000.0 >= pause_cutoff_ms:
+                        acoustic_silences.append((sil_start, t_cur))
+                    in_sil = False
+        if in_sil:
+            t_end_all = t_start_int + len(int_vals) * dt
+            if (t_end_all - sil_start) * 1000.0 >= pause_cutoff_ms:
+                acoustic_silences.append((sil_start, t_end_all))
+
     silent_pauses = 0
     silent_pause_ms = 0.0
     mid_clause_pauses = 0
     end_clause_pauses = 0
+    long_breakdown_pauses_500ms = 0
 
     endings = {"falling": 0, "rising": 0, "level": 0}
     run_start_idx = 0
@@ -248,11 +372,9 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
         t0 = max(0.0, t_end - 0.28)
         ts = np.linspace(t0, t_end, 12)
         ys = []
-        xs = []
         for t in ts:
             v = pitch.get_value_at_time(float(t))
             if v and not math.isnan(v) and v > 0:
-                xs.append(float(t))
                 ys.append(float(v))
         if len(ys) < 3:
             return
@@ -267,25 +389,35 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
             endings["level"] += 1
 
     total_syllables = 0
-    word_durations: List[float] = []
+    cb_set = clause_boundary_indices or set()
+
+    def _acoustic_gap_ms_between(t_a: float, t_b: float) -> float:
+        """Return max of Whisper word gap or overlapping Praat acoustic silence >= 250ms."""
+        whisper_gap = max(0.0, (t_b - t_a) * 1000.0)
+        best = whisper_gap
+        for s0, s1 in acoustic_silences:
+            mid = 0.5 * (s0 + s1)
+            if (t_a - 0.12) <= mid <= (t_b + 0.12):
+                best = max(best, (s1 - s0) * 1000.0)
+        return best
 
     for i, w in enumerate(words):
         w_text = (w.get("word") or "").strip()
         sylls = max(1, len(re.findall(r"[aeiouy]+", re.sub(r"[^a-z]", "", w_text.lower()))))
         total_syllables += sylls
-        dur = max(0.02, float(w["end"]) - float(w["start"]))
-        word_durations.append(dur / sylls)
 
         if i < len(words) - 1:
             nxt = words[i + 1]
-            gap_ms = (float(nxt["start"]) - float(w["end"])) * 1000.0
+            gap_ms = _acoustic_gap_ms_between(float(w["end"]), float(nxt["start"]))
             if gap_ms >= pause_cutoff_ms:
                 silent_pauses += 1
                 silent_pause_ms += gap_ms
+                if gap_ms >= 500.0:
+                    long_breakdown_pauses_500ms += 1
                 classify_ending(float(w["end"]))
                 nxt_clean = re.sub(r"[^a-z]", "", (nxt.get("word") or "").lower())
-                # Do NOT treat Whisper's hesitation commas ',' as end-clause boundaries!
-                if re.search(r"[.!?]$", w_text) or nxt_clean in CLAUSE_BOUNDARY_WORDS:
+                # Classify via spaCy syntactic clause boundary (not noisy Whisper commas/periods)
+                if (i + 1) in cb_set or nxt_clean in CLAUSE_BOUNDARY_WORDS:
                     end_clause_pauses += 1
                 else:
                     mid_clause_pauses += 1
@@ -296,26 +428,6 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
 
     total_endings = endings["falling"] + endings["rising"] + endings["level"]
     level_share_pct = round((endings["level"] / total_endings) * 100) if total_endings > 0 else 0
-
-    # Stressed-to-unstressed syllable duration ratio + White & Mattys (2007) nPVI-V / VarcoV proxy
-    if len(word_durations) >= 6:
-        arr = np.array(word_durations, dtype=np.float64)
-        p75 = float(np.percentile(arr, 75))
-        p25 = max(0.02, float(np.percentile(arr, 25)))
-        stress_timing_ratio = round(p75 / p25, 2)
-        diffs = np.abs(arr[:-1] - arr[1:])
-        means = 0.5 * (arr[:-1] + arr[1:])
-        npvi_v = round(100.0 * float(np.mean(diffs / np.maximum(means, 1e-6))), 1)
-        varco_v = round(100.0 * float(np.std(arr, ddof=1) / max(1e-6, float(np.mean(arr)))), 1)
-    else:
-        stress_timing_ratio = 1.0
-        npvi_v = 50.0
-        varco_v = 45.0
-
-    # Audio SNR quality gate (SpeechRater TD filter)
-    intensity = snd.to_intensity()
-    int_vals = intensity.values[0]
-    snr_db = round(float(np.percentile(int_vals, 90) - np.percentile(int_vals, 15)), 1) if len(int_vals) > 5 else 20.0
 
     # P.2.2.1 Prominence Pace & P.2.2.2 Prominence Space (F0 + Intensity above local moving average)
     word_f0_means: List[Optional[float]] = []
@@ -357,7 +469,6 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
     prominence_pace_per_min = round(prominent_word_count / max(0.05, phonation_sec / 60.0), 1)
     prominence_space_ratio = round(prominent_word_count / max(1, len(words)), 3)
     flat_overstressing_flag = prominence_space_ratio > 0.58
-    rapid_speech_rhythm_collapse_proxy = bool(ar > 240.0 and stress_timing_ratio < 1.15)
 
     return {
         "duration_sec": round(duration, 2),
@@ -365,16 +476,16 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
         "total_words": len(words),
         "total_syllables": total_syllables,
         "snr_db": snr_db,
-        "stress_timing_ratio": stress_timing_ratio,
-        "npvi_v": npvi_v,
-        "varco_v": varco_v,
+        "stress_timing_ratio": None,
+        "npvi_v": None,
+        "varco_v": None,
         "prominence_metrics": {
             "prominent_word_count": prominent_word_count,
             "prominence_pace_per_min": prominence_pace_per_min,
             "prominence_space_ratio": prominence_space_ratio,
             "flat_overstressing_flag": flat_overstressing_flag,
         },
-        "rapid_speech_rhythm_collapse_proxy": rapid_speech_rhythm_collapse_proxy,
+        "rapid_speech_rhythm_collapse_proxy": False,
         "fluency_metrics": {
             "pause_cutoff_ms": pause_cutoff_ms,
             "AR_syll_per_min": round(ar, 1),
@@ -382,11 +493,12 @@ def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: st
             "MLR_syll_per_run": round(mlr, 2),
             "PTR_pct": round(ptr, 1),
             "silent_pauses": silent_pauses,
+            "long_breakdown_pauses_500ms": long_breakdown_pauses_500ms,
             "mid_clause_pauses": mid_clause_pauses,
             "mid_clause_pauses_per_min": round(mid_clause_pauses / max(0.25, duration / 60.0), 1),
             "mid_clause_pauses_per_100_syll": round((mid_clause_pauses / max(1, total_syllables)) * 100.0, 2),
             "end_clause_pauses": end_clause_pauses,
-            # Gate ratio behind silent_pauses >= 8 so 4/4 pauses in 52s never looks like Band 4 (1.00)
+            # Logged silently for diagnostics; excluded from LLM prompt & Fluency composite
             "mid_clause_pause_ratio": (
                 round(mid_clause_pauses / silent_pauses, 2) if silent_pauses >= 8 else None
             ),
@@ -660,13 +772,13 @@ class IeltsSpeechEngine:
         }
         self.non_blank_mask = None
 
-        # 3. Lightweight spaCy en_core_web_sm (~15 ms on CPU) for PROPN exclusion & true POS-aware lemmatization
+        # 3. Lightweight spaCy en_core_web_sm (~15 ms on CPU) with parser enabled for syntactic clause boundaries + PROPN exclusion
         import spacy
-        self.nlp = spacy.load("en_core_web_sm", disable=["ner", "parser"])
+        self.nlp = spacy.load("en_core_web_sm", disable=["ner"])
 
     def _score_word_gop(
         self,
-        log_probs_np: Any,
+        logits_np: Any,
         total_audio_sec: float,
         w_start: float,
         w_end: float,
@@ -674,24 +786,23 @@ class IeltsSpeechEngine:
         is_weak_form_word: bool = False,
     ) -> Tuple[float, List[Dict[str, Any]]]:
         """
-        Compute Monotonic Viterbi-Aligned, CTC-blank-masked Goodness of Pronunciation (GOP).
-        1. Pads the word window slightly (+4 frames) to absorb Whisper timestamp jitter.
-        2. Runs monotonic Viterbi DP over non-blank frame scores so each phoneme locks onto
-           its true acoustic peak (fixes shifted alignment on polysyllabic words like 'negative').
-        3. Compares each phoneme against competing non-blank phonemes (ignoring CTC <pad> blank).
+        Compute Pre-Softmax Logit Margin GOP (GOPMargin; Parikh et al., Interspeech 2025)
+        with 3-frame smoothing, strict-monotonic Viterbi alignment, and Brown/Catford contrast-pair FL.
+        Breaks CTC softmax saturation by computing:
+            margin(ph, t) = logit[t, ph] - max_{v != ph, v in V_nb} logit[t, v]
         """
         import numpy as np
 
-        num_frames = log_probs_np.shape[0]
+        num_frames = logits_np.shape[0]
         f0 = max(0, int((w_start / max(0.01, total_audio_sec)) * num_frames) - 3)
         f1 = min(num_frames, max(f0 + 2, int((w_end / max(0.01, total_audio_sec)) * num_frames) + 3))
-        window = log_probs_np[f0:f1]  # [T_word, V]
+        window = logits_np[f0:f1]  # [T_word, V] raw pre-softmax logits
 
         if not target_ipa_tokens or window.shape[0] == 0:
             return 90.0, []
 
         if self.non_blank_mask is None:
-            mask = np.ones(log_probs_np.shape[1], dtype=bool)
+            mask = np.ones(logits_np.shape[1], dtype=bool)
             for sid in self.special_ids:
                 mask[sid] = False
             self.non_blank_mask = mask
@@ -700,30 +811,37 @@ class IeltsSpeechEngine:
         n_ph = len(target_ipa_tokens)
         sub_nb_all = window[:, self.non_blank_mask]  # [T, V_nb]
         nb_indices = np.where(self.non_blank_mask)[0]
-        frame_best_nb_pos = np.argmax(sub_nb_all, axis=1)  # [T]
-        frame_best_nb_lp = sub_nb_all[np.arange(T), frame_best_nb_pos]  # [T]
 
-        # Build 3-frame smoothed per-phoneme GOP matrix [n_ph, T] so DP cannot cherry-pick a single 20ms spike
-        tok_ids: List[Optional[int]] = []
-        gop_mat = np.full((n_ph, T), -1.2, dtype=np.float32)
+        # Top-1 and Top-2 competing non-blank logits per frame for exact pre-softmax GOPMargin
+        top2_pos = np.argpartition(sub_nb_all, -2, axis=1)[:, -2:]
+        t_arange = np.arange(T)
+        v_a = sub_nb_all[t_arange, top2_pos[:, 0]]
+        v_b = sub_nb_all[t_arange, top2_pos[:, 1]]
+        b_wins = v_b >= v_a
+        best1_nb_pos = np.where(b_wins, top2_pos[:, 1], top2_pos[:, 0])
+        best1_logit = np.where(b_wins, v_b, v_a)
+        best2_logit = np.where(b_wins, v_a, v_b)
+        best1_vocab_id = nb_indices[best1_nb_pos]
+
+        # Build 3-frame smoothed per-phoneme pre-softmax GOPMargin matrix [n_ph, T]
+        gop_mat = np.full((n_ph, T), -2.5, dtype=np.float32)
         for i, ph in enumerate(target_ipa_tokens):
             tid = self.vocab.get(ph)
             if tid is None and len(ph) > 1:
                 tid = self.vocab.get(ph[0])
             if tid is not None and self.non_blank_mask[tid]:
-                tok_ids.append(tid)
-                raw_gop = np.minimum(0.0, window[:, tid] - frame_best_nb_lp)
+                # Competing max logit: if tid is top-1, compare against top-2; else compare against top-1
+                competing = np.where(best1_vocab_id == tid, best2_logit, best1_logit)
+                raw_margin = window[:, tid] - competing
                 if T >= 3:
-                    # 3-frame moving average (60ms) separates sustained Band 8-9 phones from brief Band 5 brushes
-                    padded = np.pad(raw_gop, (1, 1), mode="edge")
+                    padded = np.pad(raw_margin, (1, 1), mode="edge")
                     gop_mat[i] = (padded[:-2] + padded[1:-1] + padded[2:]) / 3.0
                 else:
-                    gop_mat[i] = raw_gop
+                    gop_mat[i] = raw_margin
             else:
-                tok_ids.append(None)
                 gop_mat[i] = -0.5
 
-        # Strictly monotonic Viterbi DP (t_0 < t_1 < ... when T >= n_ph) so phonemes cannot collapse onto 1 frame
+        # Strictly monotonic Viterbi DP (t_0 < t_1 < ... when T >= n_ph)
         dp = np.full((n_ph, T), -1e9, dtype=np.float32)
         back = np.zeros((n_ph, T), dtype=np.int32)
         dp[0] = gop_mat[0]
@@ -750,15 +868,21 @@ class IeltsSpeechEngine:
         scores: List[float] = []
         for idx, ph in enumerate(target_ipa_tokens):
             t_peak = aligned_frames[idx]
-            gop = float(gop_mat[idx, t_peak])
-            # Crisp slope: gop=0 -> 100, gop=-0.5 -> 90, gop=-1.5 -> 72, gop=-3.0 -> 52
-            pct = max(0.0, min(100.0, 100.0 * math.exp(0.22 * gop)))
-            heard_tok = self.inv_vocab.get(int(nb_indices[int(frame_best_nb_pos[t_peak])]), "")
-            load_cls = "NEUTRAL" if is_weak_form_word else classify_phoneme_load(ph)
+            margin = float(gop_mat[idx, t_peak])
+            # Smooth logistic map from pre-softmax logit margin -> [0, 100]
+            # margin=+5 -> 94, +2 -> 81, 0 -> 63, -2 -> 41, -5 -> 15
+            pct = 100.0 / (1.0 + math.exp(-0.45 * max(-20.0, min(20.0, margin + 1.2))))
+            heard_tok = self.inv_vocab.get(int(best1_vocab_id[t_peak]), "")
+            load_cls = (
+                "NEUTRAL"
+                if is_weak_form_word
+                else classify_contrast_pair_load(ph, heard_tok if heard_tok != ph else None)
+            )
             scores.append(pct)
             ph_results.append({
                 "phoneme": ph,
                 "accuracy_score": round(pct),
+                "gop_margin": round(margin, 2),
                 "heard": heard_tok if (heard_tok and heard_tok != ph and pct < 75) else None,
                 "load": load_cls,
             })
@@ -852,13 +976,14 @@ class IeltsSpeechEngine:
                     )
                     active_wav_path = cand_wav_path
 
-            # 2. Praat research-grade acoustic & prosody extraction
-            praat = compute_praat_acoustics(active_wav_path, words, part)
+            # 2. spaCy syntactic clause boundaries + Praat acoustic 250ms silences & prosody extraction
+            clause_boundaries = extract_spacy_clause_boundary_indices(words, self.nlp)
+            praat = compute_praat_acoustics(active_wav_path, words, part, clause_boundary_indices=clause_boundaries)
 
-            # 3. wav2vec2 IPA frame log-posteriors (chunked for long audios so VRAM never OOMs!)
+            # 3. wav2vec2 IPA raw pre-softmax logits (chunked for long audios so VRAM never OOMs!)
             audio_np, sr = sf.read(active_wav_path, dtype="float32")
             chunk_len = int(sr * 60)
-            lp_chunks = []
+            logit_chunks = []
             for start_idx in range(0, len(audio_np), chunk_len):
                 piece = audio_np[start_idx : start_idx + chunk_len]
                 if len(piece) < 400:
@@ -866,8 +991,8 @@ class IeltsSpeechEngine:
                 inputs = self.w2v_processor(piece, sampling_rate=sr, return_tensors="pt", padding=True)
                 with torch.no_grad():
                     logits = self.w2v_model(inputs.input_values.to(self.device)).logits
-                    lp_chunks.append(torch.nn.functional.log_softmax(logits, dim=-1)[0].cpu().numpy())
-            log_probs = np.concatenate(lp_chunks, axis=0) if lp_chunks else np.zeros((1, len(self.vocab)), dtype="float32")
+                    logit_chunks.append(logits[0].cpu().numpy())
+            raw_logits = np.concatenate(logit_chunks, axis=0) if logit_chunks else np.zeros((1, len(self.vocab)), dtype="float32")
 
             # 4. Dual-Dialect (en-US / en-GB / Auto) Batched Word & Phoneme GOP Scoring (~0.05s!)
             word_heatmap: List[Dict[str, Any]] = []
@@ -902,7 +1027,7 @@ class IeltsSpeechEngine:
                 best_ph_list: List[Dict[str, Any]] = []
                 for ipa_seq, is_wf in candidate_ipas:
                     sc, phs = self._score_word_gop(
-                        log_probs, duration_sec, w["start"], w["end"], ipa_seq, is_weak_form_word=is_wf
+                        raw_logits, duration_sec, w["start"], w["end"], ipa_seq, is_weak_form_word=is_wf
                     )
                     if sc > best_score:
                         best_score = sc
@@ -912,7 +1037,9 @@ class IeltsSpeechEngine:
                 word_scores.append(w_score)
                 for ph in ph_list:
                     total_phonemes += 1
-                    if ph["accuracy_score"] < 65:
+                    # Exact GOPMargin mismatch cutoff: accuracy_score < 63 corresponds to margin < 0.0
+                    # (competing non-blank phoneme strictly beat the target phoneme)
+                    if ph["accuracy_score"] < 63:
                         err_obj = {
                             "word": w_text,
                             "target": ph["phoneme"],
@@ -934,25 +1061,25 @@ class IeltsSpeechEngine:
                     "phonemes": ph_list,
                 })
 
-            # Composite 0-100 sub-scores grounded in Praat + GOP + White & Mattys rhythm
-            # (Calibrated so Band 5 ~ 58-72, Band 7 ~ 76-85, Band 8-9 ~ 87-96 without ceiling saturation)
+            # Composite 0-100 UI sub-scores (Tier-A fixed: removed -24*mid_ratio and invalid dur_word/n_syll nPVI)
             acc_avg = round(float(np.mean(word_scores)), 1) if word_scores else 0.0
+            all_margins = [ph.get("gop_margin", 0.0) for w_h in word_heatmap for ph in (w_h.get("phonemes") or [])]
+            gop_margin_mean = round(float(np.mean(all_margins)), 2) if all_margins else 0.0
+
             fm = praat["fluency_metrics"]
-            mid_ratio_val = fm["mid_clause_pause_ratio"] if fm["mid_clause_pause_ratio"] is not None else 0.0
-            mid_ratio_pen = mid_ratio_val * 24.0
-            mid_per_min = fm["mid_clause_pauses"] / max(0.25, praat["duration_sec"] / 60.0)
-            mid_rate_pen = min(25.0, mid_per_min * 2.2)
-            mlr_bonus = min(14.0, fm["MLR_syll_per_run"] * 0.85)
-            fluency_score = round(max(35.0, min(97.0, 82.0 + mlr_bonus - mid_ratio_pen - mid_rate_pen)), 1)
+            mid_per_100 = float(fm["mid_clause_pauses_per_100_syll"])
+            mlr_pts = min(20.0, float(fm["MLR_syll_per_run"]) * 0.9)
+            sr_pts = min(18.0, max(0.0, (float(fm["SR_syll_per_min"]) - 110.0) * 0.16))
+            mid_100_pen = min(38.0, mid_per_100 * 6.5)
+            fluency_score = round(max(35.0, min(97.0, 62.0 + mlr_pts + sr_pts - mid_100_pen)), 1)
 
             pt = praat["pitch_telemetry"]
-            # Pitch span (ideal expressive range 6-14 ST -> 0-34 pts)
-            span_pts = min(34.0, max(0.0, (pt["semitone_span_p05_p95"] - 2.0) * 3.0))
-            # Level-tone share penalty (ideal <= 25% -> 32 pts; >50% drops sharply)
-            tone_pts = max(0.0, 32.0 - max(0.0, pt["tone_unit_endings"]["level_share_pct"] - 22.0) * 0.75)
-            # White & Mattys nPVI-V stress-timing (English stress-timed ~55-75 -> up to 30 pts)
-            npvi_pts = min(30.0, max(0.0, (praat["npvi_v"] - 25.0) * 0.65))
-            prosody_score = round(max(35.0, min(96.0, span_pts + tone_pts + npvi_pts)), 1)
+            # Candidate-only pitch span + prominence space (raw 280ms level_share & invalid nPVI removed from composite)
+            span_pts = min(55.0, max(0.0, (pt["semitone_span_p05_p95"] - 2.0) * 5.0))
+            prom_space = float(praat["prominence_metrics"]["prominence_space_ratio"])
+            # Ideal prominence space ~ 0.15-0.42; flat overstressing (>0.55) penalized
+            prom_pts = 40.0 if prom_space <= 0.45 else max(10.0, 40.0 - (prom_space - 0.45) * 120.0)
+            prosody_score = round(max(35.0, min(96.0, span_pts + prom_pts)), 1)
 
             hfl_errors.sort(key=lambda x: x["score"])
 
@@ -1012,6 +1139,7 @@ class IeltsSpeechEngine:
                     },
                     "phonetic_load_analysis": {
                         "total_phonemes": total_phonemes,
+                        "gop_margin_mean": gop_margin_mean,
                         "hfl_error_count": len(hfl_errors),
                         "hfl_error_rate": round(len(hfl_errors) / max(1, total_phonemes), 4),
                         "hfl_low_confidence": bool(fm["AR_syll_per_min"] > 260.0),
