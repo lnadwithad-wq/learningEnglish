@@ -14,7 +14,12 @@ import {
 const AUTO_DOWNSAMPLE_THRESHOLD_BYTES = 9 * 1024 * 1024;
 
 async function shrinkLargeAudioIfNeeded(blob: Blob): Promise<Blob> {
-  if (blob.size <= AUTO_DOWNSAMPLE_THRESHOLD_BYTES || typeof window === 'undefined') {
+  // Already-compressed MP3s are compressed server-side by ffmpeg to 32kbps mono MP3 (~3MB for 14 min)
+  if (
+    blob.size <= AUTO_DOWNSAMPLE_THRESHOLD_BYTES ||
+    blob.type === 'audio/mpeg' ||
+    typeof window === 'undefined'
+  ) {
     return blob;
   }
   const AudioCtx =
@@ -123,7 +128,7 @@ export async function gradeSpeakingViaBackend(params: {
   }
 
   const controller = new AbortController();
-  const timer = globalThis.setTimeout(() => controller.abort(), 115_000);
+  const timer = globalThis.setTimeout(() => controller.abort(), 160_000);
   try {
     const res = await fetch(`${url}/grade/speaking`, {
       method: 'POST',

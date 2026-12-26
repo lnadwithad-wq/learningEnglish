@@ -123,7 +123,7 @@ export async function analyzeWithCustomGpu(params: {
   form.append('swap_speaker', params.swapSpeaker ? 'true' : 'false');
 
   const controller = new AbortController();
-  const timer = globalThis.setTimeout(() => controller.abort(), 90_000); // allows cold-start on first call
+  const timer = globalThis.setTimeout(() => controller.abort(), 180_000); // allows cold-start + 30MB full-test upload + GPU pass
   try {
     const res = await fetch(`${url}/analyze`, {
       method: 'POST',
