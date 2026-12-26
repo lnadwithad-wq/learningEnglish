@@ -824,15 +824,63 @@ class IeltsSpeechEngine:
         best1_vocab_id = nb_indices[best1_nb_pos]
 
         # Build 3-frame smoothed per-phoneme pre-softmax GOPMargin matrix [n_ph, T]
+        # Decompose compound r-colored / centering / syllabic IPA tokens that CTC splits across 2 frames
+        COMPOUND_SPLIT = {
+            "ɛɹ": ["ɛ", "ɹ"],
+            "eɹ": ["ɛ", "ɹ"],
+            "ɪə": ["ɪ", "ə"],
+            "iə": ["i", "ə"],
+            "ʊə": ["ʊ", "ə"],
+            "əl": ["ə", "l"],
+            "ən": ["ə", "n"],
+            "ɑɹ": ["ɑ", "ɹ"],
+            "ɔɹ": ["ɔ", "ɹ"],
+        }
+        # Length-mark / narrow-transcription allophone equivalence (prevents /ɔ/ from penalizing /ɔː/,
+        # while keeping true HFL contrasts like /iː/-/ɪ/, /e/-/æ/, /æ/-/ʌ/ 100% strict!)
+        ALLOPHONE_EQUIV: Dict[str, List[str]] = {
+            "ɔː": ["ɔː", "ɔ", "ɒ"],
+            "ɑː": ["ɑː", "ɑ", "a"],
+            "iː": ["iː", "i"],
+            "uː": ["uː", "u"],
+            "ɜː": ["ɜː", "ɜ", "ɚ", "ɝ"],
+            "oʊ": ["oʊ", "o", "əʊ"],
+            "əʊ": ["əʊ", "oʊ", "o"],
+            "eɪ": ["eɪ", "e"],
+            "aɪ": ["aɪ", "a"],
+            "aʊ": ["aʊ", "a"],
+            "ɔɪ": ["ɔɪ", "ɔ"],
+        }
+
+        expanded_tokens: List[str] = []
+        for ph in target_ipa_tokens:
+            if ph in COMPOUND_SPLIT:
+                expanded_tokens.extend(COMPOUND_SPLIT[ph])
+            else:
+                expanded_tokens.append(ph)
+        target_ipa_tokens = expanded_tokens
+        n_ph = len(target_ipa_tokens)
+
         gop_mat = np.full((n_ph, T), -2.5, dtype=np.float32)
         for i, ph in enumerate(target_ipa_tokens):
-            tid = self.vocab.get(ph)
-            if tid is None and len(ph) > 1:
-                tid = self.vocab.get(ph[0])
-            if tid is not None and self.non_blank_mask[tid]:
-                # Competing max logit: if tid is top-1, compare against top-2; else compare against top-1
-                competing = np.where(best1_vocab_id == tid, best2_logit, best1_logit)
-                raw_margin = window[:, tid] - competing
+            cand_syms = ALLOPHONE_EQUIV.get(ph, [ph])
+            cand_tids = []
+            for sym in cand_syms:
+                t_id = self.vocab.get(sym)
+                if t_id is not None and self.non_blank_mask[t_id] and t_id not in cand_tids:
+                    cand_tids.append(t_id)
+            if not cand_tids and len(ph) > 1:
+                t_id = self.vocab.get(ph[0])
+                if t_id is not None and self.non_blank_mask[t_id]:
+                    cand_tids.append(t_id)
+
+            if cand_tids:
+                # Target logit = best match among narrow length/allophone variants
+                target_lp = np.max(window[:, cand_tids], axis=1)
+                # Competing logit = best non-blank phoneme OUTSIDE the allophone group
+                is_in_group = np.isin(best1_vocab_id, cand_tids)
+                competing = np.where(is_in_group, best2_logit, best1_logit)
+                raw_margin = target_lp - competing
                 if T >= 3:
                     padded = np.pad(raw_margin, (1, 1), mode="edge")
                     gop_mat[i] = (padded[:-2] + padded[1:-1] + padded[2:]) / 3.0
@@ -870,8 +918,8 @@ class IeltsSpeechEngine:
             t_peak = aligned_frames[idx]
             margin = float(gop_mat[idx, t_peak])
             # Smooth logistic map from pre-softmax logit margin -> [0, 100]
-            # margin=+5 -> 94, +2 -> 81, 0 -> 63, -2 -> 41, -5 -> 15
-            pct = 100.0 / (1.0 + math.exp(-0.45 * max(-20.0, min(20.0, margin + 1.2))))
+            # margin=+5 -> 94, +2 -> 82, 0 -> 66, -1.5 -> 51, -4 -> 27
+            pct = 100.0 / (1.0 + math.exp(-0.42 * max(-20.0, min(20.0, margin + 1.6))))
             heard_tok = self.inv_vocab.get(int(best1_vocab_id[t_peak]), "")
             load_cls = (
                 "NEUTRAL"
@@ -1037,9 +1085,9 @@ class IeltsSpeechEngine:
                 word_scores.append(w_score)
                 for ph in ph_list:
                     total_phonemes += 1
-                    # Exact GOPMargin mismatch cutoff: accuracy_score < 63 corresponds to margin < 0.0
-                    # (competing non-blank phoneme strictly beat the target phoneme)
-                    if ph["accuracy_score"] < 63:
+                    # Exact GOPMargin mismatch cutoff: accuracy_score < 66 corresponds to margin < 0.0
+                    # (competing non-blank phoneme outside allophone group strictly beat the target)
+                    if ph["accuracy_score"] < 66:
                         err_obj = {
                             "word": w_text,
                             "target": ph["phoneme"],

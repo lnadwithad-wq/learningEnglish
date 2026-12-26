@@ -611,6 +611,18 @@ function parseBatchFilenameMeta(
   return { part, officialBandLabel: stem };
 }
 
+function b64Mp3ToBlob(b64?: string): Blob | null {
+  if (!b64) return null;
+  try {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: 'audio/mpeg' });
+  } catch {
+    return null;
+  }
+}
+
 export function ExaminerLab2027Page() {
   const { activeGradingJobs, runGradingJob, showToast } = useLearner();
 
@@ -959,6 +971,8 @@ export function ExaminerLab2027Page() {
           );
 
           // 3. Examiner LLM Grading (Modal Backend + OpenRouter Flex 50% off)
+          // Pass Candidate-only stripped MP3 whenever Examiner Stripper ran so Gemini hears ONLY the Candidate!
+          const candidateOnlyAudio = b64Mp3ToBlob(analysis.candidateAudioMp3B64);
           const effectivePrompt = `[Batch Benchmark: ${item.file.name}] Official IELTS ${item.part.toUpperCase()} Speaking Recording`;
           const backendRes = await gradeSpeakingViaBackend({
             part: item.part,
@@ -966,7 +980,7 @@ export function ExaminerLab2027Page() {
             transcript: effectiveTranscript,
             telemetry: compactTelemetry,
             pastMistakes: [],
-            audioBlob: item.file,
+            audioBlob: candidateOnlyAudio || item.file,
             llmModel: examinerModel,
             baseUrl: customGpuUrl.trim() || undefined,
           });
@@ -1242,13 +1256,15 @@ export function ExaminerLab2027Page() {
           .map((m) => `${m.error_type}: ${m.quote} -> ${m.correction}`);
 
         // Call private Modal Examiner Backend (holds OPENROUTER_API_KEY, .md rubrics & Band Gates server-side!)
+        // Use Candidate-only stripped MP3 whenever Examiner Stripper ran so Gemini never hears the Examiner!
+        const candidateOnlyAudioSingle = b64Mp3ToBlob(analysis?.candidateAudioMp3B64);
         const backendRes = await gradeSpeakingViaBackend({
           part: spPart,
           question: effectivePrompt,
           transcript: effectiveTranscript,
           telemetry: compactTelemetry,
           pastMistakes: recentPastTags,
-          audioBlob: audioBlobForGemini,
+          audioBlob: candidateOnlyAudioSingle || audioBlobForGemini,
           llmModel: examinerModel,
           baseUrl: customGpuUrl.trim() || undefined,
         });
