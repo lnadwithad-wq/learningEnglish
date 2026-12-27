@@ -35,6 +35,7 @@ export type NavTab =
   | 'portfolio'
   | 'error_log'
   | 'lab_2027'
+  | 'speaking_study_2027'
   | 'studio_2027'
   | 'examiner_2027';
 
@@ -88,6 +89,7 @@ export function Sidebar({ active, onNavigate, reviewDueCount }: SidebarProps) {
 
         <div className="nav-section-label">2027 Lab</div>
         {renderBtn('lab_2027', 'Card Studio', FlaskConical)}
+        {renderBtn('speaking_study_2027', 'Speaking Study', Mic)}
         {renderBtn('studio_2027', 'Content Studio', Wand2)}
         {renderBtn('examiner_2027', 'Examiner & Azure', ShieldCheck)}
       </div>

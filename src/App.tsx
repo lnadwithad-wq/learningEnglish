@@ -20,6 +20,7 @@ import { PortfolioPage } from './pages/PortfolioPage';
 import { ErrorLogPage } from './pages/ErrorLogPage';
 import { ProgressPage } from './pages/ProgressPage';
 import { Lab2027Page } from './pages/Lab2027Page';
+import { SpeakingStudy2027Page } from './pages/SpeakingStudy2027Page';
 import { ContentStudio2027Page } from './pages/ContentStudio2027Page';
 import { ExaminerLab2027Page } from './pages/ExaminerLab2027Page';
 import { getDailyReviewSummary } from './data/learnerDb';
@@ -268,6 +269,7 @@ function AppInner() {
 
           {/* 2027 LAB (SIDE-BY-SIDE SANDBOX) */}
           {activeTab === 'lab_2027' && <Lab2027Page />}
+          {activeTab === 'speaking_study_2027' && <SpeakingStudy2027Page />}
           {activeTab === 'studio_2027' && <ContentStudio2027Page />}
           {activeTab === 'examiner_2027' && <ExaminerLab2027Page />}
         </div>

@@ -30,6 +30,7 @@ export interface LabVocabCardItem {
   examples: string[];
   topicLabel: string;
   usageNote?: string;
+  bestContexts?: string[];
 }
 
 function escapeRegExp(s: string): string {
@@ -355,6 +356,21 @@ export function LabVocabCarousel({
                         {col}
                       </span>
                     ))}
+                  </div>
+                )}
+
+                {current.bestContexts && current.bestContexts.length > 0 && (
+                  <div className="stack-xs">
+                    <div className="eyebrow" style={{ fontSize: 10, color: '#775c56' }}>
+                      Best contexts
+                    </div>
+                    <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                      {current.bestContexts.map((ctx, ci) => (
+                        <span key={ci} className="lab-tag-neutral">
+                          {ctx}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 )}
 
