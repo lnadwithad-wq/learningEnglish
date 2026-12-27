@@ -12,7 +12,21 @@ import type {
   SpeakingStudyPackage,
 } from '../utils/speakingStudyPipeline';
 
-export type StudySectionKey = 'cards' | 'match' | 'speak' | 'practice' | 'transfer';
+export type StudySectionKey =
+  | 'cards'
+  | 'match'
+  | 'speak'
+  | 'practice'
+  | 'whole_part'
+  | 'whole_prompt'
+  | 'transfer';
+
+export interface SavedAudioClipMeta {
+  id: string;
+  label: string;
+  text: string;
+  savedAt: string;
+}
 
 export interface SavedSpeakingStudyPack {
   id: string;
@@ -25,6 +39,7 @@ export interface SavedSpeakingStudyPack {
   prepared: SpeakingPrepareResult | null;
   studyPkg: SpeakingStudyPackage;
   completedSections: Partial<Record<StudySectionKey, boolean>>;
+  savedAudios?: SavedAudioClipMeta[];
 }
 
 const STORAGE_KEY = 'mandy_2027_speaking_study_bank_v1';

@@ -2179,11 +2179,17 @@ input:focus, textarea:focus, select:focus {
 }
 
 .lab-highlight-word {
-  color: var(--lab-hl-text);
+  color: var(--lab-accent);
   font-weight: 700;
-  background: var(--lab-hl-bg);
-  padding: 2px 10px;
-  border-radius: 999px;
+  background: transparent;
+  padding: 0;
+}
+
+.lab-card-meaning {
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 700;
+  color: var(--lab-accent);
 }
 
 /* Flat IPA Tag (only inner play button is pressable) */

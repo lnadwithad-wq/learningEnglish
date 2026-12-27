@@ -345,7 +345,7 @@ export function LabVocabCarousel({
 
               {/* BACK CONTENT */}
               <div className="stack-md" style={{ flex: 1 }}>
-                <p style={{ fontSize: 15.5, lineHeight: 1.55, color: '#3f2a26' }}>
+                <p className="lab-card-meaning">
                   {current.meaning}
                 </p>
 

@@ -245,3 +245,40 @@ export function speakText(
 
   return true;
 }
+
+/**
+ * Generates (or returns cached) playable Blob/MP3 URL for a full script or part
+ * using Gemini 3.8 Neural American TTS so learners can replay, save, or download it.
+ */
+export async function generateTtsAudioUrl(rawText: string): Promise<string | null> {
+  const clean = sanitizeForSpeech(rawText);
+  if (!clean) return null;
+  const cacheKey = clean.toLowerCase();
+  const cached = audioUrlCache.get(cacheKey);
+  if (cached) return cached;
+
+  const dictUrl = await tryDictionaryUsAudio(clean);
+  if (dictUrl) {
+    audioUrlCache.set(cacheKey, dictUrl);
+    return dictUrl;
+  }
+
+  const geminiUrl = await tryGeminiNeuralTts(clean);
+  if (geminiUrl) {
+    audioUrlCache.set(cacheKey, geminiUrl);
+    return geminiUrl;
+  }
+  return null;
+}
+
+/** Downloads a generated TTS audio URL as a `.wav` file */
+export async function downloadTtsAudio(rawText: string, filenameBase: string): Promise<boolean> {
+  const url = await generateTtsAudioUrl(rawText);
+  if (!url) return false;
+  const safeName = filenameBase.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'speaking_audio';
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${safeName}.wav`;
+  a.click();
+  return true;
+}

@@ -3,18 +3,27 @@
  *
  * Streamlined 2-Call Speaking Self-Study Pipeline (Parts 1, 2, 3):
  *  - Call 1 (`runSpeakingPrepare`):
- *      1) Conservative cleanup of the student's polished answer (preserves voice & fillers)
- *      2) Reviews ALL student-chosen vocab & structures; flags/fixes any broken structures
- *      3) Part Divider:
- *         - Part 2: ALWAYS splits into 3-5 logical parts (target 4 parts, ~60-80 words each)
- *         - Part 1 & Part 3: ALWAYS stays 1 undivided part
- *      4) Suggests 4-6 high-value vocab/structures from the student's own answer for 1-tap picking
+ *      Supports TWO learner modes:
+ *        a) `guided` ("Help me find good language"):
+ *           - Conservative cleanup + Part 2 divider (3-5 parts, ~60-80w each; P1 & P3 undivided)
+ *           - Recommends i and i+1 language upgrades tailored to learner's current level, goal & recent weaknesses
+ *           - Extracts the best i / i+1 vocabulary & structures for the learner to pick (each or all)
+ *        b) `manual` ("I'll type my own language"):
+ *           - Conservative cleanup + Part 2 divider
+ *           - Reviews EVERY learner-chosen vocab & structure (fixes broken structures + optional i+1 recommendations)
+ *      Pauses for learner approval before Call 2!
  *  - Call 2 (`runSpeakingStudyGenerator`):
- *      1 single token-saving call that returns:
- *      - Language cards (with `best_contexts` + example from their own answer + context examples)
- *      - Meaning Matching pairs
- *      - Per-part exercises (Drag & Drop, Missing Word, Grammar/Structure Cloze)
- *      - Real-world Context Transfer scenarios
+ *      1 single token-saving call generating:
+ *      - Language cards for ALL selected targets (with `best_contexts`, example from answer, 2 context examples)
+ *      - Meaning Matching for ALL selected targets (reuses existing side-by-side MatchingExercise!)
+ *      - Per-Part Exercises covering ALL words & phrases in each part:
+ *          * Drag & Drop (whole part, locking all target phrases)
+ *          * Missing Word Recall (all target phrases in the part)
+ *          * Weakness-Driven Grammar & Form Cloze (4-6 questions focusing on high-frequency level weak points:
+ *            articles, prepositions, plurals, subject-verb agreement, word forms, relative pronouns, etc.)
+ *          * Whole Part speaking cue bullets
+ *      - Whole Prompt speaking cue bullets
+ *      - Context Transfer scenarios covering ALL selected targets
  */
 import { getGeminiApiKey } from './geminiGrader';
 
@@ -24,7 +33,7 @@ const MODELS = [
   'gemini-3.5-flash',
 ] as const;
 
-const REQUEST_TIMEOUT_MS = 38_000;
+const REQUEST_TIMEOUT_MS = 45_000;
 
 async function callSpeakingStudyGemini<T>(
   systemPrompt: string,
@@ -91,9 +100,10 @@ async function callSpeakingStudyGemini<T>(
 }
 
 /* =========================================================================
-   CALL 1: PREPARE (CONSERVATIVE CLEANUP + STRUCTURE REVIEW + PART 2 DIVIDER)
+   CALL 1: PREPARE (CLEANUP + i/i+1 UPGRADE ADVISOR + PART 2 DIVIDER)
    ========================================================================= */
 export type SpeakingPartMode = 'part1' | 'part2' | 'part3';
+export type LearnerSelectionMode = 'guided' | 'manual';
 
 export interface SpeakingPrepEdit {
   original: string;
@@ -105,6 +115,15 @@ export interface TargetReviewItem {
   original: string;
   fixed: string;
   changed: boolean;
+  reason: string;
+}
+
+export interface LanguageUpgradeSuggestion {
+  id: string;
+  original_span: string;
+  upgraded_span: string;
+  target_phrase: string;
+  level_tag: string;
   reason: string;
 }
 
@@ -121,6 +140,7 @@ export interface SpeakingPrepareResult {
   text_edits: SpeakingPrepEdit[];
   had_target_fixes: boolean;
   target_reviews: TargetReviewItem[];
+  recommended_upgrades: LanguageUpgradeSuggestion[];
   parts: PreparedSpeakingPart[];
   suggested_targets: string[];
 }
@@ -156,6 +176,21 @@ const PREPARE_SCHEMA = {
         required: ['original', 'fixed', 'changed', 'reason'],
       },
     },
+    recommended_upgrades: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          id: { type: 'STRING' },
+          original_span: { type: 'STRING' },
+          upgraded_span: { type: 'STRING' },
+          target_phrase: { type: 'STRING' },
+          level_tag: { type: 'STRING' },
+          reason: { type: 'STRING' },
+        },
+        required: ['id', 'original_span', 'upgraded_span', 'target_phrase', 'level_tag', 'reason'],
+      },
+    },
     parts: {
       type: 'ARRAY',
       items: {
@@ -180,6 +215,7 @@ const PREPARE_SCHEMA = {
     'text_edits',
     'had_target_fixes',
     'target_reviews',
+    'recommended_upgrades',
     'parts',
     'suggested_targets',
   ],
@@ -187,35 +223,48 @@ const PREPARE_SCHEMA = {
 
 export async function runSpeakingPrepare(params: {
   part: SpeakingPartMode;
+  selectionMode: LearnerSelectionMode;
+  currentLevel: string;
+  targetGoal: string;
+  recentWeaknesses: string[];
   promptTitle: string;
   rawAnswer: string;
   selectedTargets: string[];
 }): Promise<SpeakingPrepareResult> {
   const divideRule =
     params.part === 'part2'
-      ? `PART 2 DIVIDER (MANDATORY): Split \`cleaned_text\` into 3 to 5 logical parts (target 4 parts, ~60-80 words each). Never split mid-sentence. Concatenating all \`parts[].text\` must preserve 100% of \`cleaned_text\` verbatim. Give each part a short 3-6 word \`cue_title\`.`
+      ? `PART 2 DIVIDER (MANDATORY): Split \`cleaned_text\` into 3 to 5 logical parts (target 4 parts, ~60-80 words each). Never split mid-sentence. Concatenating all \`parts[].text\` must equal \`cleaned_text\` verbatim. Give each part a short 3-6 word \`cue_title\`.`
       : `PART 1 / PART 3 (DO NOT DIVIDE): Return exactly 1 part in \`parts\` containing the entire \`cleaned_text\` verbatim, with a short 3-6 word \`cue_title\`.`;
 
-  const systemPrompt = `You are a conservative IELTS Speaking editor and study-package preparer.
+  const modeRule =
+    params.selectionMode === 'guided'
+      ? `GUIDED MODE ("Help me find good language"):
+   - Propose 3-5 natural spoken i and i+1 upgrades in \`recommended_upgrades\` tailored to moving from ${params.currentLevel} toward ${params.targetGoal} (keeping the learner's exact meaning and natural spoken tone; never stiff essay words). Each \`original_span\` must appear verbatim in \`cleaned_text\`.
+   - Extract 5-8 high-value i / i+1 vocabulary phrases & spoken structures already present in \`cleaned_text\` into \`suggested_targets\`.`
+      : `MANUAL MODE ("Learner typed their own language"):
+   - Review EVERY item in \`selected_targets\` (both vocab phrases and grammatical structures). If any structure/phrase is grammatically wrong or unnatural, set \`changed: true\`, provide \`fixed\` and a 1-sentence \`reason\`, and reflect the fix in \`cleaned_text\`. If all are good, set \`had_target_fixes: false\`.
+   - You may optionally propose 1-3 light i+1 spoken upgrades in \`recommended_upgrades\` if helpful (each \`original_span\` verbatim in \`cleaned_text\`), plus 3-5 extra \`suggested_targets\` from \`cleaned_text\`.`;
+
+  const systemPrompt = `You are a conservative IELTS Speaking editor and i+1 language coach.
+Learner profile: Current Level = ${params.currentLevel}, Target Goal = ${params.targetGoal}.
+Recent recurring weaknesses: ${params.recentWeaknesses.length > 0 ? params.recentWeaknesses.join('; ') : 'None logged yet'}.
 
 TASKS:
 1. CONSERVATIVE CLEANUP:
    - Fix ONLY objective mechanical errors in \`raw_answer\`: spelling, punctuation, broken grammar/tense/verb form, missing obligatory articles/prepositions, and broken sentence structures.
-   - Preserve the speaker's natural spoken voice, contractions, and discourse markers (honestly, I mean, pretty much). NEVER rewrite ideas or force academic words.
-   - If no objective errors exist, return \`cleaned_text\` identical to \`raw_answer\` with \`had_text_fixes: false\` and empty \`text_edits\`.
-2. REVIEW SELECTED VOCAB & STRUCTURES (\`selected_targets\`):
-   - Check EVERY item in \`selected_targets\` (both vocabulary phrases AND grammatical structures).
-   - If an item is grammatically wrong or unnatural, set \`changed: true\`, provide the natural \`fixed\` form, and a brief 1-sentence \`reason\`. Also ensure \`cleaned_text\` uses the fixed form where it appeared.
-   - If all selected items are already natural and correct (or if \`selected_targets\` is empty), set \`had_target_fixes: false\`.
+   - Preserve natural spoken voice, contractions, and discourse markers. If zero objective errors exist, return \`cleaned_text\` identical to \`raw_answer\` with \`had_text_fixes: false\` and empty \`text_edits\`.
+2. ${modeRule}
 3. ${divideRule}
-4. SUGGEST TARGETS (\`suggested_targets\`):
-   - Extract 4-6 high-value vocabulary phrases, collocations, idioms, or useful spoken grammatical structures that ALREADY appear in \`cleaned_text\` (excluding duplicates of \`selected_targets\`).
-5. Never use em dashes or en dashes. Return strictly valid JSON.`;
+4. Never use em dashes or en dashes. Return strictly valid JSON.`;
 
   return callSpeakingStudyGemini<SpeakingPrepareResult>(
     systemPrompt,
     {
       part: params.part,
+      selection_mode: params.selectionMode,
+      current_level: params.currentLevel,
+      target_goal: params.targetGoal,
+      recent_weaknesses: params.recentWeaknesses,
       prompt_title: params.promptTitle,
       raw_answer: params.rawAnswer,
       selected_targets: params.selectedTargets,
@@ -252,6 +301,7 @@ export interface StudyMatchingPair {
 export interface StudyPerPartExercises {
   part_id: number;
   cue_title: string;
+  key_cues: string[];
   drag_and_drop: Array<{
     id: string;
     source_sentence: string;
@@ -288,6 +338,7 @@ export interface StudyContextTransferItem {
 
 export interface SpeakingStudyPackage {
   topic_label: string;
+  whole_prompt_cues: string[];
   language_cards: StudyLanguageCard[];
   meaning_matching: StudyMatchingPair[];
   per_part_exercises: StudyPerPartExercises[];
@@ -298,6 +349,7 @@ const STUDY_PACKAGE_SCHEMA = {
   type: 'OBJECT',
   properties: {
     topic_label: { type: 'STRING' },
+    whole_prompt_cues: { type: 'ARRAY', items: { type: 'STRING' } },
     language_cards: {
       type: 'ARRAY',
       items: {
@@ -353,6 +405,7 @@ const STUDY_PACKAGE_SCHEMA = {
         properties: {
           part_id: { type: 'INTEGER' },
           cue_title: { type: 'STRING' },
+          key_cues: { type: 'ARRAY', items: { type: 'STRING' } },
           drag_and_drop: {
             type: 'ARRAY',
             items: {
@@ -414,7 +467,14 @@ const STUDY_PACKAGE_SCHEMA = {
             },
           },
         },
-        required: ['part_id', 'cue_title', 'drag_and_drop', 'missing_word', 'grammar_cloze'],
+        required: [
+          'part_id',
+          'cue_title',
+          'key_cues',
+          'drag_and_drop',
+          'missing_word',
+          'grammar_cloze',
+        ],
       },
     },
     context_transfer: {
@@ -433,6 +493,7 @@ const STUDY_PACKAGE_SCHEMA = {
   },
   required: [
     'topic_label',
+    'whole_prompt_cues',
     'language_cards',
     'meaning_matching',
     'per_part_exercises',
@@ -442,31 +503,44 @@ const STUDY_PACKAGE_SCHEMA = {
 
 export async function runSpeakingStudyGenerator(params: {
   part: SpeakingPartMode;
+  currentLevel: string;
+  targetGoal: string;
+  recentWeaknesses: string[];
   promptTitle: string;
   parts: PreparedSpeakingPart[];
   selectedTargets: string[];
 }): Promise<SpeakingStudyPackage> {
-  const systemPrompt = `You are an IELTS Speaking self-study curriculum generator. In ONE compact, high-precision JSON response, build the complete speaking self-study package from the learner's prepared answer parts and \`selected_targets\` (which include both vocabulary and spoken grammatical structures).
+  const systemPrompt = `You are an IELTS Speaking self-study curriculum generator. Build the COMPLETE speaking self-study package in ONE compact JSON response.
+Learner profile: Current Level = ${params.currentLevel}, Target Goal = ${params.targetGoal}.
+Recent recurring weaknesses: ${params.recentWeaknesses.length > 0 ? params.recentWeaknesses.join('; ') : 'Common IELTS Speaking weak points (articles, prepositions, plural -s, subject-verb agreement, countability, word forms, relative clauses)'}.
 
-RULES:
-1. \`language_cards\` (1 card per item in \`selected_targets\`):
-   - Provide accurate UK & US IPA in slashes, CEFR level, POS (e.g. "collocation", "phrasal verb", "idiom", "structure", "adjective"), register, concise meaning, and 2-4 natural collocations.
-   - \`best_contexts\`: 2-3 specific real-world speaking situations or IELTS topics where this phrase or structure applies MOST naturally (e.g. "Talking about high prices or budgets", "Explaining why you admire someone").
-   - \`example_from_answer\`: the exact sentence from the learner's own answer containing this target (or closest natural adaptation if inflected).
-   - \`context_examples\`: 2 fresh, natural spoken examples using this target in those \`best_contexts\`.
-   - \`usage_note\`: 1 short practical tip on how to deploy it naturally in speech.
-2. \`meaning_matching\`: 1 crisp pair per target (up to 6 pairs) with a short, unmistakable meaning cue.
-3. \`per_part_exercises\`: generate 1 entry for EVERY part in \`parts\` (1 part for P1/P3; 3-5 parts for P2):
-   - \`drag_and_drop\` (1-3 sentences from that part): lock multi-word target phrases inside \`locked_target_phrases\` as exact substrings of \`source_sentence\`.
-   - \`missing_word\` (1-3 items from that part): replace ONLY the target phrase with "___", give a concise \`meaning_hint\`, \`letter_hint\` (e.g. "s___ o_"), and \`accepted_variants\`.
-   - \`grammar_cloze\` (1-2 sentences from that part): blank ONLY unambiguous closed-class/morphological slots using "_____" + "(cue)" (verb tense/form, fixed preposition, or word form). Never blank open-ended content nouns.
-4. \`context_transfer\` (2-3 fresh IELTS Speaking scenarios OUTSIDE the original prompt): realistic questions matching \`best_contexts\`, 1-2 \`required_vocab\` items, and a 1-sentence \`starter_idea\`.
-5. Never use em dashes or en dashes. Return strictly valid JSON.`;
+STRICT COVERAGE RULES:
+1. \`language_cards\`: Generate 1 card for EVERY SINGLE item in \`selected_targets\` (do not drop any!).
+   - UK & US IPA in slashes, CEFR, POS, register, concise meaning, 2-4 collocations.
+   - \`best_contexts\`: 2-3 specific real-world speaking situations where this phrase/structure applies MOST naturally.
+   - \`example_from_answer\`: exact sentence from the learner's own answer containing this target.
+   - \`context_examples\`: 2 fresh natural spoken examples in those \`best_contexts\`.
+   - \`usage_note\`: 1 short practical tip.
+2. \`meaning_matching\`: Generate 1 crisp pair for EVERY SINGLE item in \`selected_targets\` (no cap; 100% coverage!).
+3. \`per_part_exercises\`: Generate 1 entry for EVERY part in \`parts\`:
+   - \`key_cues\`: 3-4 concise memory cue bullets (3-6 words each) so the learner can recite the WHOLE part from memory.
+   - \`drag_and_drop\`: Cover the WHOLE part! Include EVERY sentence in that part that contains any target word/phrase (or key collocation from the part), locking ALL multi-word target phrases verbatim in \`locked_target_phrases\`.
+   - \`missing_word\`: Include an item for EVERY target word & phrase appearing in that part (do not cap at 3; cover all of them!). Replace ONLY the exact target with "___", give \`meaning_hint\`, \`letter_hint\`, and \`accepted_variants\`.
+   - \`grammar_cloze\`: Generate 4-6 high-value questions per part tailored to ${params.currentLevel} -> ${params.targetGoal} weaknesses!
+     * DO NOT only test verb forms! Mix high-frequency, easily-missed accuracy points: articles (a/an/the), fixed prepositions (on/in/at/to/of/for), singular/plural nouns, subject-verb agreement, uncountable nouns, comparatives/superlatives, relative pronouns (who/which/that/where), word-form transformations, and verb patterns (gerund vs infinitive).
+     * Focus on realistic high-impact weak points for ${params.currentLevel}, not obscure textbook trivia.
+     * Use "_____" + short cue like "(article)", "(prep)", "(plural)", "(word form: prohibit)", "(relative pronoun)" so every blank has an unambiguous answer.
+4. \`whole_prompt_cues\`: 4-6 concise speaking cue bullets covering the ENTIRE prompt from start to finish for full cohesive delivery practice.
+5. \`context_transfer\`: Generate enough fresh real-world Speaking scenarios (typically 3-6 scenarios) so that EVERY SINGLE item in \`selected_targets\` is assigned in \`required_vocab\` at least once across the transfer scenarios!
+6. Never use em dashes or en dashes. Return strictly valid JSON.`;
 
   return callSpeakingStudyGemini<SpeakingStudyPackage>(
     systemPrompt,
     {
       part: params.part,
+      current_level: params.currentLevel,
+      target_goal: params.targetGoal,
+      recent_weaknesses: params.recentWeaknesses,
       prompt_title: params.promptTitle,
       parts: params.parts,
       selected_targets: params.selectedTargets,
