@@ -295,7 +295,7 @@ export function Lab2027Page() {
           </div>
           <h1 style={{ marginTop: 4 }}>2027 Lab</h1>
           <p className="muted" style={{ fontSize: 13.5, marginTop: 3 }}>
-            Cozy warm-brown cards with soft blush-pink (Speaking) and olive-green (Writing) accents.
+            Airy white marshmallow cards with blush-pink (Speaking) and jade-sage (Writing) accents.
           </p>
         </div>
 

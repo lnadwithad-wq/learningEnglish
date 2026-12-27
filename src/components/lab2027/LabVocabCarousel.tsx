@@ -1,12 +1,14 @@
 /**
  * LabVocabCarousel.tsx
  *
- * 2027 Lab Vocabulary Flip-Card Carousel (Warm Cozy Brown System):
- *  - Spacious tactile warm-cream card matching the Mic Drill & Drag-Drop proportions
- *  - Click anywhere on the card to flip (no clunky Flip button!)
- *  - Restores past card goodies: Bookmark to Collection, Personal Note editor, Usage & Register notes,
- *    GB & US IPA pills with audio, Collocations, and 3 highlighted Examples with audio
- *  - Bottom bar: < | + Add to Deck | Mark understood | >
+ * 2027 Lab Stacked-Deck Vocabulary Flip Card:
+ *  - Airy pure-white card stacked on tilted pastel olive-sage & sky-blue deck cards
+ *  - Click anywhere on the card to flip (interactive buttons stop propagation)
+ *  - Front: CEFR + POS pill, Register pill, Bookmark, Counter pill (`1 / 4`), big airy term,
+ *    GB & US IPA pills with audio, Topic label, and in-card bottom bar (`‹ Back` | `+ Add to deck` | `✓` | `Next ›`)
+ *  - Back: Term + CEFR/POS/Register + Audio + Bookmark, Meaning, Collocations pills,
+ *    airy white pill Examples with highlighted target word + Audio, Usage Note box,
+ *    Personal Note preview/editor, and bottom bar (`Flip back` | `+ Add note`)
  */
 import React, { useState } from 'react';
 import { Bookmark, Check, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
@@ -78,8 +80,6 @@ export function LabVocabCarousel({
 
   const safeIdx = Math.min(index, items.length - 1);
   const current = items[safeIdx];
-  const prevItem = safeIdx > 0 ? items[safeIdx - 1] : null;
-  const nextItem = safeIdx < items.length - 1 ? items[safeIdx + 1] : null;
   const isChecked = Boolean(checkedIds[current.id]);
   const isSavedToDeck = Boolean(savedIds?.has(current.id));
   const isBookmarked = isSaved('vocabulary', current.id);
@@ -114,39 +114,16 @@ export function LabVocabCarousel({
   return (
     <div className="lab-carousel-wrap">
       <div className="row" style={{ gap: 10 }}>
-        <span
-          className="pill"
-          style={{
-            background: '#FFF8F2',
-            border: '1px solid #D8C0AC',
-            color: '#4A3026',
-          }}
-        >
-          {listName}
-        </span>
+        <span className="lab-tag-pill">{listName}</span>
         <span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>
-          {safeIdx + 1} / {items.length}
+          {current.topicLabel}
         </span>
       </div>
 
-      <div className="lab-carousel-stage">
-        {prevItem && (
-          <div
-            className="lab-peek-card left"
-            onClick={() => goTo(safeIdx - 1)}
-            role="button"
-            tabIndex={0}
-            aria-label={`Previous word: ${prevItem.term}`}
-          >
-            <span className="lab-tag-pill">{prevItem.cefr}</span>
-            <strong style={{ fontSize: 20, textAlign: 'center', color: '#4A3026' }}>
-              {prevItem.term}
-            </strong>
-            <span className="muted" style={{ fontSize: 12 }}>
-              US {prevItem.ipaUs}
-            </span>
-          </div>
-        )}
+      {/* Stacked Deck Stage */}
+      <div className="lab-deck-stage">
+        {items.length > 2 && <div className="lab-deck-back-2" aria-hidden="true" />}
+        {items.length > 1 && <div className="lab-deck-back-1" aria-hidden="true" />}
 
         <div
           className={`lab-flip-card ${flipped ? 'flipped' : ''}`}
@@ -166,43 +143,47 @@ export function LabVocabCarousel({
         >
           {!flipped ? (
             <>
-              {/* FRONT HEADER */}
+              {/* FRONT TOP ROW */}
               <div className="row-between" style={{ gap: 8 }}>
-                <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                <div className="row" style={{ gap: 7, flexWrap: 'wrap' }}>
                   <span className="lab-tag-pill">
                     {current.cefr} · {current.pos}
                   </span>
                   <span
                     className="pill"
                     style={{
-                      background: '#F8F4E8',
-                      border: '1px solid #EBDCCB',
-                      color: '#6A4A41',
-                      fontSize: 11,
+                      background: '#FAF6F3',
+                      border: '1px solid #EFE5DD',
+                      color: '#775C56',
+                      fontSize: 11.5,
                     }}
                   >
                     {current.register}
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  className="ghost"
-                  style={{ padding: 6, color: isBookmarked ? '#6A4A41' : '#775C56' }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleSaved({
-                      type: 'vocabulary',
-                      id: current.id,
-                      title: current.term,
-                      subtitle: current.meaning,
-                    });
-                  }}
-                  title={isBookmarked ? 'Remove from Collection' : 'Save to Collection'}
-                  aria-label="Bookmark word"
-                >
-                  <Bookmark size={16} fill={isBookmarked ? 'currentColor' : 'none'} />
-                </button>
+                <div className="row" style={{ gap: 6 }} onClick={(e) => e.stopPropagation()}>
+                  <button
+                    type="button"
+                    className="ghost"
+                    style={{ padding: 6, color: isBookmarked ? '#6A4A41' : '#9C8378' }}
+                    onClick={() =>
+                      toggleSaved({
+                        type: 'vocabulary',
+                        id: current.id,
+                        title: current.term,
+                        subtitle: current.meaning,
+                      })
+                    }
+                    title={isBookmarked ? 'Remove from Collection' : 'Save to Collection'}
+                    aria-label="Bookmark word"
+                  >
+                    <Bookmark size={16} fill={isBookmarked ? 'currentColor' : 'none'} />
+                  </button>
+                  <span className="lab-counter-pill">
+                    {safeIdx + 1} / {items.length}
+                  </span>
+                </div>
               </div>
 
               {/* FRONT CENTER */}
@@ -212,15 +193,15 @@ export function LabVocabCarousel({
                   alignItems: 'center',
                   textAlign: 'center',
                   margin: 'auto 0',
-                  padding: '18px 0',
+                  padding: '22px 0 14px',
                 }}
               >
                 <div
                   style={{
-                    fontSize: current.term.length > 18 ? 28 : 34,
-                    fontWeight: 800,
+                    fontSize: current.term.length > 18 ? 34 : 44,
+                    fontWeight: 400,
                     letterSpacing: '-0.02em',
-                    lineHeight: 1.2,
+                    lineHeight: 1.18,
                     color: '#3F2A26',
                   }}
                 >
@@ -245,17 +226,58 @@ export function LabVocabCarousel({
                 </div>
               </div>
 
-              {/* FRONT FOOTER */}
+              {/* FRONT BOTTOM BAR (Inside Card) */}
               <div
                 className="row-between"
-                style={{
-                  borderTop: '1px solid #EBDCCB',
-                  paddingTop: 12,
-                  fontSize: 12.5,
-                }}
+                style={{ gap: 10, paddingTop: 8 }}
+                onClick={(e) => e.stopPropagation()}
               >
-                <span style={{ color: '#775C56', fontWeight: 600 }}>{current.topicLabel}</span>
-                <span style={{ color: '#9C8378', fontSize: 12 }}>Click anywhere to flip</span>
+                <button
+                  type="button"
+                  className="lab-text-action"
+                  disabled={safeIdx === 0}
+                  onClick={() => goTo(safeIdx - 1)}
+                >
+                  <ChevronLeft size={15} />
+                  Back
+                </button>
+
+                <div className="row" style={{ gap: 10 }}>
+                  <button
+                    type="button"
+                    className={`lab-marshmallow-btn ${isSavedToDeck ? 'saved' : ''}`}
+                    style={{ padding: '11px 24px', fontSize: 14.5 }}
+                    onClick={() => onSaveToDeck?.(current)}
+                  >
+                    {isSavedToDeck ? <Check size={15} /> : <Plus size={15} />}
+                    {isSavedToDeck ? 'Saved to deck' : 'Add to deck'}
+                  </button>
+
+                  <button
+                    type="button"
+                    className={`lab-round-btn ${isChecked ? 'checked' : ''}`}
+                    onClick={() => {
+                      const nextVal = !isChecked;
+                      setCheckedIds((prev) => ({ ...prev, [current.id]: nextVal }));
+                      if (nextVal) playCorrect();
+                      else playPop();
+                    }}
+                    title={isChecked ? 'Marked understood' : 'Mark understood'}
+                    aria-label="Mark understood"
+                  >
+                    <Check size={15} />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  className="lab-text-action"
+                  disabled={safeIdx >= items.length - 1}
+                  onClick={() => goTo(safeIdx + 1)}
+                >
+                  Next
+                  <ChevronRight size={15} />
+                </button>
               </div>
             </>
           ) : (
@@ -263,23 +285,28 @@ export function LabVocabCarousel({
               {/* BACK HEADER */}
               <div className="row-between" style={{ gap: 8, alignItems: 'flex-start' }}>
                 <div>
-                  <div style={{ fontSize: 21, fontWeight: 800, lineHeight: 1.2, color: '#3F2A26' }}>
+                  <div
+                    style={{
+                      fontSize: 28,
+                      fontWeight: 400,
+                      lineHeight: 1.2,
+                      color: '#3F2A26',
+                      letterSpacing: '-0.015em',
+                    }}
+                  >
                     {current.term}
                   </div>
-                  <div style={{ fontSize: 12.5, marginTop: 4, color: '#775C56' }}>
+                  <div style={{ fontSize: 13, marginTop: 4, color: '#775C56' }}>
                     {current.cefr} · {current.pos} · {current.register}
                   </div>
                 </div>
-                <div
-                  className="row"
-                  style={{ gap: 4 }}
-                  onClick={(e) => e.stopPropagation()}
-                >
+
+                <div className="row" style={{ gap: 4 }} onClick={(e) => e.stopPropagation()}>
                   <SpeakButton text={current.term} title="Listen to pronunciation" />
                   <button
                     type="button"
                     className="ghost"
-                    style={{ padding: 6, color: isBookmarked ? '#6A4A41' : '#775C56' }}
+                    style={{ padding: 6, color: isBookmarked ? '#6A4A41' : '#9C8378' }}
                     onClick={() =>
                       toggleSaved({
                         type: 'vocabulary',
@@ -298,229 +325,114 @@ export function LabVocabCarousel({
 
               {/* BACK CONTENT */}
               <div className="stack-md" style={{ flex: 1 }}>
-                <div>
-                  <div className="eyebrow" style={{ fontSize: 10.5, color: '#6A4A41' }}>
-                    Meaning
-                  </div>
-                  <p style={{ fontSize: 14.5, lineHeight: 1.55, marginTop: 4, color: '#3F2A26' }}>
-                    {current.meaning}
-                  </p>
-                </div>
+                <p style={{ fontSize: 16, lineHeight: 1.55, color: '#3F2A26' }}>
+                  {current.meaning}
+                </p>
 
                 {current.collocations.length > 0 && (
-                  <div>
-                    <div
-                      className="eyebrow"
-                      style={{ fontSize: 10.5, color: '#6A4A41', marginBottom: 6 }}
-                    >
-                      Collocations
-                    </div>
-                    <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-                      {current.collocations.map((col, ci) => (
-                        <span key={ci} className="lab-colloc-pill">
-                          {col}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="row" style={{ gap: 7, flexWrap: 'wrap' }}>
+                    {current.collocations.map((col, ci) => (
+                      <span key={ci} className="lab-colloc-pill">
+                        {col}
+                      </span>
+                    ))}
                   </div>
                 )}
 
-                <div>
-                  <div
-                    className="eyebrow"
-                    style={{ fontSize: 10.5, color: '#6A4A41', marginBottom: 6 }}
-                  >
-                    Examples
-                  </div>
-                  <div className="stack-xs">
-                    {current.examples.map((ex, ei) => (
-                      <div
-                        key={ei}
-                        className="row-between"
-                        style={{
-                          gap: 8,
-                          alignItems: 'flex-start',
-                          padding: '9px 14px',
-                          borderRadius: 16,
-                          background: 'rgba(255, 255, 255, 0.78)',
-                          border: '1px solid #EBDCCB',
-                        }}
-                      >
-                        <p style={{ fontSize: 13.5, lineHeight: 1.55, flex: 1, color: '#4A3026' }}>
-                          "{renderHighlightedSentence(ex, current.term)}"
-                        </p>
-                        <div onClick={(e) => e.stopPropagation()}>
-                          <SpeakButton text={ex} title="Listen to example" />
-                        </div>
+                <div className="stack-sm">
+                  {current.examples.map((ex, ei) => (
+                    <div key={ei} className="lab-example-pill">
+                      <p style={{ fontSize: 14.5, lineHeight: 1.55, flex: 1, color: '#4A3026' }}>
+                        {renderHighlightedSentence(ex, current.term)}
+                      </p>
+                      <div onClick={(e) => e.stopPropagation()}>
+                        <SpeakButton text={ex} title="Listen to example" />
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  ))}
                 </div>
 
                 {current.usageNote && (
                   <div className="lab-notes-box">
-                    <div className="eyebrow" style={{ fontSize: 10, color: '#6A4A41' }}>
+                    <div className="eyebrow" style={{ fontSize: 10, color: '#775C56' }}>
                       Usage note
                     </div>
-                    <div style={{ fontSize: 13, lineHeight: 1.5, color: '#4A3026' }}>
+                    <div style={{ fontSize: 13.5, lineHeight: 1.5, color: '#4A3026' }}>
                       {current.usageNote}
                     </div>
                   </div>
                 )}
 
-                {/* Personal Note Area (restored from original card goodies) */}
-                <div
-                  style={{
-                    borderTop: '1px solid #EBDCCB',
-                    paddingTop: 12,
-                  }}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {editingNote ? (
-                    <div className="stack-xs">
-                      <NoteEditor
-                        value={noteDraft}
-                        onChange={setNoteDraft}
-                        placeholder="Write your personal note, nuance, or memory cue..."
-                        rows={2}
-                        autoFocus
-                      />
-                      <div className="row" style={{ justifyContent: 'flex-end', gap: 8 }}>
-                        <button
-                          type="button"
-                          className="ghost"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setEditingNote(false);
-                          }}
-                        >
-                          Cancel
-                        </button>
-                        <button
-                          type="button"
-                          className="lab-brown-btn"
-                          onClick={handleSaveNote}
-                        >
-                          Save note
-                        </button>
-                      </div>
+                {existingNote?.content && !editingNote && (
+                  <div className="lab-notes-box" style={{ background: '#FAF6F3' }}>
+                    <div className="eyebrow" style={{ fontSize: 10, color: '#775C56' }}>
+                      My note
                     </div>
-                  ) : (
-                    <div className="row-between" style={{ gap: 10, alignItems: 'center' }}>
-                      <div style={{ fontSize: 13, lineHeight: 1.45, flex: 1 }}>
-                        {existingNote?.content ? (
-                          <>
-                            <span
-                              className="eyebrow"
-                              style={{ fontSize: 10, color: '#6A4A41', marginRight: 7 }}
-                            >
-                              My note
-                            </span>
-                            <span style={{ color: '#4A3026' }}>{existingNote.content}</span>
-                          </>
-                        ) : (
-                          <span style={{ color: '#9C8378', fontSize: 12.5 }}>
-                            Click anywhere above to flip back
-                          </span>
-                        )}
-                      </div>
+                    <div style={{ fontSize: 13.5, lineHeight: 1.5, color: '#3F2A26' }}>
+                      {existingNote.content}
+                    </div>
+                  </div>
+                )}
+
+                {editingNote && (
+                  <div className="stack-xs" onClick={(e) => e.stopPropagation()}>
+                    <NoteEditor
+                      value={noteDraft}
+                      onChange={setNoteDraft}
+                      placeholder="Write your personal note, nuance, or memory cue..."
+                      rows={2}
+                      autoFocus
+                    />
+                    <div className="row" style={{ justifyContent: 'flex-end', gap: 8 }}>
                       <button
                         type="button"
-                        className="lab-brown-btn"
-                        style={{ padding: '6px 13px', fontSize: 12.5 }}
-                        onClick={handleOpenNote}
+                        className="lab-text-action"
+                        onClick={() => setEditingNote(false)}
                       >
-                        {existingNote?.content ? 'Edit note' : '+ Add note'}
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        className="lab-marshmallow-btn"
+                        style={{ padding: '9px 22px', fontSize: 14 }}
+                        onClick={handleSaveNote}
+                      >
+                        Save note
                       </button>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
+
+              {/* BACK BOTTOM BAR (Inside Card) */}
+              {!editingNote && (
+                <div
+                  className="row-between"
+                  style={{ gap: 10, paddingTop: 6 }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    className="lab-text-action"
+                    onClick={() => setFlipped(false)}
+                  >
+                    Flip back
+                  </button>
+
+                  <button
+                    type="button"
+                    className="lab-marshmallow-btn"
+                    style={{ padding: '11px 24px', fontSize: 14.5 }}
+                    onClick={handleOpenNote}
+                  >
+                    <Plus size={15} />
+                    {existingNote?.content ? 'Edit note' : 'Add note'}
+                  </button>
+                </div>
+              )}
             </>
           )}
         </div>
-
-        {nextItem && (
-          <div
-            className="lab-peek-card right"
-            onClick={() => goTo(safeIdx + 1)}
-            role="button"
-            tabIndex={0}
-            aria-label={`Next word: ${nextItem.term}`}
-          >
-            <span className="lab-tag-pill">{nextItem.cefr}</span>
-            <strong style={{ fontSize: 20, textAlign: 'center', color: '#4A3026' }}>
-              {nextItem.term}
-            </strong>
-            <span className="muted" style={{ fontSize: 12 }}>
-              US {nextItem.ipaUs}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* BOTTOM CAROUSEL CONTROLS */}
-      <div className="lab-carousel-controls">
-        <button
-          type="button"
-          className="lab-round-btn"
-          disabled={safeIdx === 0}
-          onClick={() => goTo(safeIdx - 1)}
-          aria-label="Previous card"
-        >
-          <ChevronLeft size={16} />
-        </button>
-
-        <button
-          type="button"
-          className={isSavedToDeck ? 'pill' : 'lab-brown-btn'}
-          style={
-            isSavedToDeck
-              ? {
-                  borderRadius: 999,
-                  padding: '8px 16px',
-                  background: '#E8EFE4',
-                  border: '1px solid #9DBBA6',
-                  color: '#4F7A65',
-                  fontWeight: 700,
-                }
-              : {
-                  borderRadius: 999,
-                  padding: '8px 18px',
-                }
-          }
-          onClick={() => {
-            onSaveToDeck?.(current);
-          }}
-        >
-          {isSavedToDeck ? <Check size={14} /> : <Plus size={14} />}
-          {isSavedToDeck ? 'Saved to Deck' : 'Add to Deck'}
-        </button>
-
-        <button
-          type="button"
-          className={`lab-round-btn ${isChecked ? 'checked' : ''}`}
-          onClick={() => {
-            const nextVal = !isChecked;
-            setCheckedIds((prev) => ({ ...prev, [current.id]: nextVal }));
-            if (nextVal) playCorrect();
-            else playPop();
-          }}
-          title={isChecked ? 'Marked understood' : 'Mark understood'}
-          aria-label="Mark understood"
-        >
-          <Check size={15} />
-        </button>
-
-        <button
-          type="button"
-          className="lab-round-btn"
-          disabled={safeIdx >= items.length - 1}
-          onClick={() => goTo(safeIdx + 1)}
-          aria-label="Next card"
-        >
-          <ChevronRight size={16} />
-        </button>
       </div>
     </div>
   );

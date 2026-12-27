@@ -194,17 +194,16 @@ export function LabMicDrillCard({ items }: { items: LabMicDrillItem[] }) {
 
   return (
     <div className="lab-mic-card">
-      {/* Top Row: Counter | Listen + Skip */}
+      {/* Top Row: Counter Pill | Listen + Skip */}
       <div className="row-between" style={{ width: '100%' }}>
-        <span className="muted" style={{ fontSize: 13.5, fontWeight: 600 }}>
+        <span className="lab-counter-pill">
           {idx + 1} / {items.length}
         </span>
         <div className="row" style={{ gap: 8 }}>
           <SpeakButton text={current.term} title="Listen to pronunciation" />
           <button
             type="button"
-            className="ghost"
-            style={{ padding: '4px 10px', fontSize: 13 }}
+            className="lab-text-action"
             onClick={goNext}
           >
             Skip
@@ -212,36 +211,37 @@ export function LabMicDrillCard({ items }: { items: LabMicDrillItem[] }) {
         </div>
       </div>
 
-      {/* Big Centered Target Phrase */}
-      <div className="stack-xs" style={{ alignItems: 'center', margin: '10px 0 4px' }}>
+      {/* Big Airy Centered Target Phrase */}
+      <div className="stack-xs" style={{ alignItems: 'center', margin: '12px 0 6px' }}>
         <div
           style={{
-            fontSize: current.term.length > 18 ? 28 : 34,
-            fontWeight: 800,
+            fontSize: current.term.length > 18 ? 34 : 44,
+            fontWeight: 400,
             letterSpacing: '-0.02em',
             lineHeight: 1.2,
+            color: '#3F2A26',
           }}
         >
           {current.term}
         </div>
         {showMeaning && (
-          <div className="stack-xs" style={{ marginTop: 6, maxWidth: 420 }}>
-            <span className="muted" style={{ fontSize: 13 }}>
+          <div className="stack-xs" style={{ marginTop: 10, maxWidth: 460 }}>
+            <span className="muted" style={{ fontSize: 13.5 }}>
               {current.ipaUs}
             </span>
-            <p style={{ fontSize: 14, lineHeight: 1.5 }}>{current.meaning}</p>
-            <p className="muted" style={{ fontSize: 13, fontStyle: 'italic' }}>
+            <p style={{ fontSize: 15, lineHeight: 1.55, color: '#3F2A26' }}>{current.meaning}</p>
+            <p className="muted" style={{ fontSize: 13.5, fontStyle: 'italic' }}>
               "{current.example}"
             </p>
           </div>
         )}
       </div>
 
-      {/* Center Action Row: Speak into mic + See meaning */}
-      <div className="row" style={{ gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
+      {/* Center Action Row: 3D Marshmallow Speak into mic + See meaning */}
+      <div className="row" style={{ gap: 18, flexWrap: 'wrap', justifyContent: 'center' }}>
         <button
           type="button"
-          className={`lab-mic-btn ${listening ? 'listening' : ''}`}
+          className={`lab-marshmallow-btn ${listening ? 'listening' : ''}`}
           onClick={toggleMic}
         >
           {listening ? <MicOff size={17} /> : <Mic size={17} />}
@@ -250,8 +250,7 @@ export function LabMicDrillCard({ items }: { items: LabMicDrillItem[] }) {
 
         <button
           type="button"
-          className="ghost"
-          style={{ fontSize: 13.5, fontWeight: 600 }}
+          className="lab-text-action"
           onClick={() => setShowMeaning((v) => !v)}
         >
           {showMeaning ? 'Hide meaning' : 'See meaning'}

@@ -8,7 +8,6 @@
  *  - Clicking a filled slot returns its tile cleanly back to the bank
  */
 import React, { useMemo, useState } from 'react';
-import { Check, RotateCcw } from 'lucide-react';
 import { playCelebration, playCorrect, playPop } from '../../utils/soundEngine';
 
 export interface LabDragDropBlank {
@@ -29,8 +28,6 @@ export interface LabDragDropExerciseData {
   tiles: string[];
   sentences: LabDragDropSentence[];
 }
-
-const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
 export function LabDragDropCard({ data }: { data: LabDragDropExerciseData }) {
   // Map slotId -> tileIndex
@@ -106,24 +103,14 @@ export function LabDragDropCard({ data }: { data: LabDragDropExerciseData }) {
     : 0;
 
   return (
-    <div className="lab-dnd-card stack-md">
-      <div className="row-between" style={{ gap: 10 }}>
-        <div>
-          <h3 style={{ fontSize: 17, fontWeight: 700 }}>{data.title}</h3>
-          <p className="muted" style={{ fontSize: 12.5, marginTop: 2 }}>
+    <div className="lab-dnd-card stack-lg">
+      <div>
+        <h3 className="lab-dnd-title">{data.title}</h3>
+        {data.subtitle && (
+          <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
             {data.subtitle}
           </p>
-        </div>
-        <button
-          type="button"
-          className="ghost"
-          style={{ padding: 6 }}
-          onClick={handleReset}
-          title="Reset"
-          aria-label="Reset drag and drop"
-        >
-          <RotateCcw size={15} />
-        </button>
+        )}
       </div>
 
       {/* Phrase-safe Tile Bank */}
@@ -147,7 +134,6 @@ export function LabDragDropCard({ data }: { data: LabDragDropExerciseData }) {
                 setSelectedTileIdx((prev) => (prev === idx ? null : idx));
               }}
             >
-              <span style={{ opacity: 0.55, fontSize: 12 }}>{LETTERS[idx] ?? idx + 1}.</span>
               <span>{tile}</span>
             </button>
           );
@@ -211,31 +197,35 @@ export function LabDragDropCard({ data }: { data: LabDragDropExerciseData }) {
         ))}
       </div>
 
-      <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+      <div className="row-between" style={{ gap: 12, flexWrap: 'wrap', paddingTop: 6 }}>
+        <div className="row" style={{ gap: 12 }}>
+          <button
+            type="button"
+            className="lab-text-action"
+            onClick={handleReset}
+          >
+            Reset
+          </button>
+
+          {checked && (
+            <span
+              className={`pill ${correctCount === allSlots.length ? 'pill-green' : 'pill-rose'}`}
+              style={{ fontSize: 13, fontWeight: 700 }}
+            >
+              {correctCount} / {allSlots.length} correct
+            </span>
+          )}
+        </div>
+
         <button
           type="button"
-          className="primary"
-          style={{
-            background: 'var(--lab-accent)',
-            borderColor: 'var(--lab-accent)',
-            borderRadius: 999,
-            padding: '9px 18px',
-          }}
+          className="lab-marshmallow-btn"
+          style={{ padding: '11px 32px' }}
           disabled={filledCount === 0}
           onClick={handleCheck}
         >
-          <Check size={15} />
           Check
         </button>
-
-        {checked && (
-          <span
-            className={`pill ${correctCount === allSlots.length ? 'pill-green' : 'pill-rose'}`}
-            style={{ fontSize: 12.5, fontWeight: 700 }}
-          >
-            {correctCount} / {allSlots.length} correct
-          </span>
-        )}
       </div>
     </div>
   );
