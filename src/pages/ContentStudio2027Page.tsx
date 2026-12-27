@@ -713,7 +713,7 @@ export function ContentStudio2027Page() {
               placeholder="Add target phrase (press Enter or separate with commas)..."
               style={{ flex: 1, minWidth: 220 }}
             />
-            <button type="button" className="ghost" onClick={addTargetChip}>
+            <button type="button" className="lab-btn-quiet" onClick={addTargetChip}>
               <Plus size={14} />
               Add bubble
             </button>
@@ -725,10 +725,11 @@ export function ContentStudio2027Page() {
           </div>
         </div>
 
-        {/* Action Pipeline Buttons */}
-        <div className="row" style={{ gap: 8, flexWrap: 'wrap', paddingTop: 4 }}>
+        {/* Action Pipeline Buttons (V5 Hierarchy: Quiet tools + 1 Deep Brown main action) */}
+        <div className="row" style={{ gap: 10, flexWrap: 'wrap', paddingTop: 4 }}>
           <button
             type="button"
+            className="lab-btn-quiet"
             disabled={!draftText.trim() || Boolean(proofJob && !proofJob.done)}
             onClick={handleProofread}
           >
@@ -738,6 +739,7 @@ export function ContentStudio2027Page() {
 
           <button
             type="button"
+            className="lab-btn-quiet"
             disabled={!draftText.trim() || Boolean(chunkJob && !chunkJob.done)}
             onClick={handleAutoChunk}
           >
@@ -747,6 +749,7 @@ export function ContentStudio2027Page() {
 
           <button
             type="button"
+            className="lab-btn-quiet"
             disabled={targetVocab.length === 0 || Boolean(enrichJob && !enrichJob.done)}
             onClick={handleEnrichVocab}
           >

@@ -1754,181 +1754,416 @@ input:focus, textarea:focus, select:focus {
 }
 
 /* =========================================================
-   2027 LAB — WEIGHTLESS WHITE CARDS + JELLY-3D PILL BUTTONS
-   Shared across 2027 Lab, Content Studio, Examiner & Azure.
-   Speaking: Soft Blush Pink (#FDE7EE / #E6B7C6 / #C45A7F)
-   Writing:  Soft Jade & Sage (#E3F2EA / #B5D2C3 / #39A39A)
+   2027 LAB — VERSION 5 DESIGN SYSTEM
+   5-layer light logic, 6 tactile button colours, glass cards,
+   horizontal white flashcard deck (±7° waiting cards), flat tags.
+   (App body background stays untouched.)
    ========================================================= */
 .lab-mode-speaking {
-  --lab-card-border: rgba(62, 39, 35, 0.055);
-  --lab-card-shadow: 0 10px 36px rgba(62, 39, 35, 0.05), 0 2px 10px rgba(62, 39, 35, 0.025);
-  --lab-title-color: #C45A7F;
-  --lab-dash-color: #C65C82;
-  --lab-row-border: rgba(236, 214, 222, 0.65);
-  --lab-pill-bg: #FFF1F5;
-  --lab-pill-sub-bg: #FAF6F4;
-  --lab-pill-border: rgba(235, 206, 216, 0.72);
-  --lab-pill-ink: #4A3026;
-  --lab-btn-bg: #FDE7EE;
-  --lab-btn-bg-hover: #FCDCE7;
-  --lab-btn-lip: #E4B2C2;
-  --lab-btn-shadow: rgba(217, 54, 104, 0.12);
-  --lab-accent: #C45A7F;
-  --lab-accent-soft: #FFF1F5;
-  --lab-accent-border: #E8BDCA;
-  --lab-accent-dash: #C65C82;
-  --lab-accent-ink: #8E3A58;
-  --lab-accent-hover: #FFF9FB;
+  --lab-accent: #d93668;
+  --lab-accent-soft: #fcf0f3;
+  --lab-accent-border: #f0c3ce;
+  --lab-accent-dash: #d5a7b2;
+  --lab-dash-fill: #fffafa;
+  --lab-accent-ink: #9c2d50;
+  --lab-accent-hover: #fffafa;
+  --lab-footer-deck: #c32d5b;
+  --lab-hl-bg: #d93668;
+  --lab-hl-text: #ffffff;
+  --lab-round-bg: #fcf0f3;
+  --lab-round-ink: #9c2d50;
+  /* Secondary helpful button in Speaking = Washed Pink */
+  --lab-sec-top: #fdebef;
+  --lab-sec-face: #fadbe2;
+  --lab-sec-rim: #f0c3ce;
+  --lab-sec-lip: #dea6b5;
+  --lab-sec-text: #432f2e;
+  --lab-sec-shine: rgba(255, 248, 242, 0.75);
+  --lab-sec-glow: rgba(163, 35, 74, 0.18);
 }
 
 .lab-mode-writing {
-  --lab-card-border: rgba(62, 39, 35, 0.055);
-  --lab-card-shadow: 0 10px 36px rgba(62, 39, 35, 0.05), 0 2px 10px rgba(62, 39, 35, 0.025);
-  --lab-title-color: #39A39A;
-  --lab-dash-color: #49ADA4;
-  --lab-row-border: rgba(210, 228, 220, 0.75);
-  --lab-pill-bg: #EDF7F2;
-  --lab-pill-sub-bg: #F6F8F6;
-  --lab-pill-border: rgba(196, 221, 210, 0.78);
-  --lab-pill-ink: #3F2A26;
-  --lab-btn-bg: #E2F2EA;
-  --lab-btn-bg-hover: #D6ECE1;
-  --lab-btn-lip: #B0D0C0;
-  --lab-btn-shadow: rgba(57, 163, 154, 0.12);
-  --lab-accent: #39A39A;
-  --lab-accent-soft: #EDF7F2;
-  --lab-accent-border: #B9D8CA;
-  --lab-accent-dash: #49ADA4;
-  --lab-accent-ink: #346B5A;
-  --lab-accent-hover: #F7FCFA;
+  --lab-accent: #20b2aa;
+  --lab-accent-soft: #edf6f2;
+  --lab-accent-border: #aedbd7;
+  --lab-accent-dash: #98cbc6;
+  --lab-dash-fill: #f7fdfc;
+  --lab-accent-ink: #1b7f79;
+  --lab-accent-hover: #f7fdfc;
+  --lab-footer-deck: #1b8c85;
+  --lab-hl-bg: #20b2aa;
+  --lab-hl-text: #ffffff;
+  --lab-round-bg: #e8f6f4;
+  --lab-round-ink: #1b7f79;
+  /* Secondary helpful button in Writing = Washed Jade */
+  --lab-sec-top: #e0f3f1;
+  --lab-sec-face: #cbebe8;
+  --lab-sec-rim: #aedbd7;
+  --lab-sec-lip: #8cc5c0;
+  --lab-sec-text: #3f2a26;
+  --lab-sec-shine: rgba(248, 255, 253, 0.75);
+  --lab-sec-glow: rgba(20, 110, 105, 0.18);
 }
 
-/* Unified soft rounded controls across 2027 Lab, Content Studio, Examiner & Azure */
+/* ---- V5 5-Layer Tactile Pill Button Base ---- */
+.lab-btn,
+.lab-marshmallow-btn,
+.lab-mode-speaking button.primary,
+.lab-mode-writing button.primary {
+  --btn-top: #54393a;
+  --btn-face: #432f2e;
+  --btn-rim: #342322;
+  --btn-lip: #241716;
+  --btn-text: #fff8f2;
+  --btn-shine: rgba(235, 220, 203, 0.28);
+  --btn-glow: rgba(63, 42, 38, 0.32);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--btn-rim);
+  background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-face) 100%);
+  color: var(--btn-text);
+  font-family: var(--ui);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  box-shadow:
+    inset 0 1.5px 0 var(--btn-shine),
+    0 2px 0 var(--btn-rim),
+    0 6px 0 var(--btn-lip),
+    0 12px 20px -8px var(--btn-glow);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+}
+
+.lab-btn:hover:not(:disabled),
+.lab-marshmallow-btn:hover:not(:disabled),
+.lab-mode-speaking button.primary:hover:not(:disabled),
+.lab-mode-writing button.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-face) 100%);
+  color: var(--btn-text);
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1.5px 0 var(--btn-shine),
+    0 2px 0 var(--btn-rim),
+    0 7px 0 var(--btn-lip),
+    0 14px 22px -8px var(--btn-glow);
+}
+
+.lab-btn:active:not(:disabled),
+.lab-marshmallow-btn:active:not(:disabled),
+.lab-mode-speaking button.primary:active:not(:disabled),
+.lab-mode-writing button.primary:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 1.5px 0 var(--btn-shine),
+    0 0.5px 0 var(--btn-rim),
+    0 1px 0 var(--btn-lip),
+    0 4px 8px -4px var(--btn-glow);
+}
+
+.lab-btn:focus-visible,
+.lab-marshmallow-btn:focus-visible,
+.lab-btn-quiet:focus-visible,
+.lab-mode-speaking button.primary:focus-visible,
+.lab-mode-writing button.primary:focus-visible {
+  outline: 3px solid #3f2a26;
+  outline-offset: 4px;
+}
+
+.lab-btn:disabled,
+.lab-marshmallow-btn:disabled,
+.lab-mode-speaking button.primary:disabled,
+.lab-mode-writing button.primary:disabled {
+  opacity: 0.45;
+  filter: saturate(0.25);
+  cursor: default;
+  transform: none;
+}
+
+.lab-btn.lg {
+  min-width: 220px;
+  min-height: 54px;
+  padding: 14px 32px;
+  font-size: 17px;
+  gap: 12px;
+}
+
+.lab-btn.sm {
+  padding: 8px 18px;
+  font-size: 13.5px;
+  gap: 7px;
+  box-shadow:
+    inset 0 1.5px 0 var(--btn-shine),
+    0 1.5px 0 var(--btn-rim),
+    0 4px 0 var(--btn-lip),
+    0 8px 14px -6px var(--btn-glow);
+}
+
+.lab-btn.sm:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1.5px 0 var(--btn-shine),
+    0 0.5px 0 var(--btn-rim),
+    0 1px 0 var(--btn-lip),
+    0 3px 6px -3px var(--btn-glow);
+}
+
+/* ---- V5 Six Colour Variants ---- */
+.lab-btn.pink,
+.lab-marshmallow-btn.pink {
+  --btn-top: #e04a78;
+  --btn-face: #d93668;
+  --btn-rim: #c32d5b;
+  --btn-lip: #a3234a;
+  --btn-text: #ffffff;
+  --btn-shine: rgba(255, 214, 226, 0.55);
+  --btn-glow: rgba(163, 35, 74, 0.28);
+}
+
+.lab-btn.jade,
+.lab-marshmallow-btn.jade {
+  --btn-top: #33bdb5;
+  --btn-face: #20b2aa;
+  --btn-rim: #1b9c95;
+  --btn-lip: #147f79;
+  --btn-text: #ffffff;
+  --btn-shine: rgba(214, 246, 243, 0.55);
+  --btn-glow: rgba(20, 110, 105, 0.26);
+}
+
+.lab-btn.brown,
+.lab-marshmallow-btn.brown {
+  --btn-top: #54393a;
+  --btn-face: #432f2e;
+  --btn-rim: #342322;
+  --btn-lip: #241716;
+  --btn-text: #fff8f2;
+  --btn-shine: rgba(235, 220, 203, 0.28);
+  --btn-glow: rgba(63, 42, 38, 0.32);
+}
+
+.lab-btn.pinks,
+.lab-marshmallow-btn.pinks {
+  --btn-top: #fdebef;
+  --btn-face: #fadbe2;
+  --btn-rim: #f0c3ce;
+  --btn-lip: #dea6b5;
+  --btn-text: #432f2e;
+  --btn-shine: rgba(255, 248, 242, 0.75);
+  --btn-glow: rgba(163, 35, 74, 0.18);
+}
+
+.lab-btn.jades,
+.lab-marshmallow-btn.jades {
+  --btn-top: #e0f3f1;
+  --btn-face: #cbebe8;
+  --btn-rim: #aedbd7;
+  --btn-lip: #8cc5c0;
+  --btn-text: #3f2a26;
+  --btn-shine: rgba(248, 255, 253, 0.75);
+  --btn-glow: rgba(20, 110, 105, 0.18);
+}
+
+.lab-btn.browns,
+.lab-marshmallow-btn.browns {
+  --btn-top: #f9f0e2;
+  --btn-face: #f3e4cf;
+  --btn-rim: #ead5ba;
+  --btn-lip: #e0c6a8;
+  --btn-text: #4a3426;
+  --btn-shine: rgba(255, 252, 246, 0.8);
+  --btn-glow: rgba(122, 103, 87, 0.2);
+}
+
+/* Mode-aware secondary button (Washed Pink in Speaking, Washed Jade in Writing) */
+.lab-marshmallow-btn,
+.lab-btn.secondary {
+  --btn-top: var(--lab-sec-top);
+  --btn-face: var(--lab-sec-face);
+  --btn-rim: var(--lab-sec-rim);
+  --btn-lip: var(--lab-sec-lip);
+  --btn-text: var(--lab-sec-text);
+  --btn-shine: var(--lab-sec-shine);
+  --btn-glow: var(--lab-sec-glow);
+}
+
+.lab-marshmallow-btn.saved {
+  --btn-top: #e0f3f1;
+  --btn-face: #cbebe8;
+  --btn-rim: #aedbd7;
+  --btn-lip: #8cc5c0;
+  --btn-text: #2f6b55;
+  --btn-shine: rgba(248, 255, 253, 0.75);
+  --btn-glow: rgba(20, 110, 105, 0.18);
+}
+
+.lab-marshmallow-btn.listening {
+  --btn-top: #e04a78;
+  --btn-face: #d93668;
+  --btn-rim: #c32d5b;
+  --btn-lip: #a3234a;
+  --btn-text: #ffffff;
+  --btn-shine: rgba(255, 214, 226, 0.55);
+  --btn-glow: rgba(163, 35, 74, 0.28);
+  animation: labMicPulse 1.3s ease-in-out infinite;
+}
+
+/* ---- Hierarchy #3: Quiet Tool Button (White with 3px lip) ---- */
+.lab-btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #432f2e;
+  border: 1px solid #ebe2e6;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 0 rgba(224, 214, 219, 0.7),
+    0 6px 14px -6px rgba(130, 105, 120, 0.16);
+  font: 700 13.5px var(--ui);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+}
+
+.lab-btn-quiet:hover:not(:disabled) {
+  background: #fffdfd;
+  color: #2b1d1b;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 0 rgba(224, 214, 219, 0.75),
+    0 8px 16px -6px rgba(130, 105, 120, 0.2);
+}
+
+.lab-btn-quiet:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 0 rgba(224, 214, 219, 0.7);
+}
+
+.lab-text-action {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #775c56;
+  font: 600 13.5px var(--ui);
+}
+
+.lab-text-action:hover:not(:disabled) {
+  background: rgba(67, 47, 46, 0.05);
+  color: #3f2a26;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---- Segmented Controls & Inputs inside 2027 Lab Pages ---- */
 .lab-mode-speaking .segmented,
 .lab-mode-writing .segmented {
   border-radius: 999px;
   padding: 4px;
-  background: rgba(255, 255, 255, 0.76);
-  border: 1px solid rgba(62, 39, 35, 0.07);
-  box-shadow: 0 2px 10px rgba(62, 39, 35, 0.03);
+  background: rgba(244, 238, 240, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 2px rgba(67, 47, 46, 0.04);
 }
 
 .lab-mode-speaking .segmented button,
 .lab-mode-writing .segmented button {
   border-radius: 999px;
-  padding: 7px 15px;
+  padding: 7px 16px;
   font-size: 13px;
-  color: #775C56;
+  color: #775c56;
+  border: 0;
+  box-shadow: none;
 }
 
 .lab-mode-speaking .segmented button.active,
 .lab-mode-writing .segmented button.active {
-  background: var(--lab-btn-bg);
-  color: #3F2A26;
-  border: 1px solid var(--lab-btn-lip);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
-    0 2px 0 var(--lab-btn-lip);
+  background: #ffffff;
+  color: #3f2a26;
+  border: 1px solid rgba(235, 224, 228, 0.8);
+  box-shadow: 0 2px 0 rgba(224, 214, 219, 0.55), 0 4px 10px -4px rgba(130, 105, 120, 0.16);
 }
 
 .lab-mode-speaking input,
-.lab-mode-speaking textarea,
 .lab-mode-speaking select,
 .lab-mode-writing input,
-.lab-mode-writing textarea,
 .lab-mode-writing select {
   border-radius: 16px;
-  border-color: rgba(62, 39, 35, 0.11);
-  background: #FFFFFF;
+  border: 1px solid #ece3e6;
+  background: #ffffff;
 }
 
-/* Unified Jelly-3D Pill Button for both .lab-marshmallow-btn and primary buttons in 2027 Lab pages */
-.lab-marshmallow-btn,
-.lab-mode-speaking button.primary,
-.lab-mode-writing button.primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 24px;
-  border-radius: 999px;
-  background: var(--lab-btn-bg);
-  color: #2B2422;
-  border: 1px solid var(--lab-btn-lip);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.92),
-    0 4px 0 var(--lab-btn-lip),
-    0 8px 18px var(--lab-btn-shadow);
-  font: 700 14px var(--ui);
-  cursor: pointer;
-  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+.lab-mode-speaking textarea,
+.lab-mode-writing textarea {
+  border-radius: 20px;
+  border: 2px dashed var(--lab-accent-dash);
+  background: var(--lab-dash-fill);
 }
 
-.lab-marshmallow-btn:hover:not(:disabled),
-.lab-mode-speaking button.primary:hover:not(:disabled),
-.lab-mode-writing button.primary:hover:not(:disabled) {
-  background: var(--lab-btn-bg-hover);
-  color: #2B2422;
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.95),
-    0 5px 0 var(--lab-btn-lip),
-    0 10px 22px var(--lab-btn-shadow);
-}
-
-.lab-marshmallow-btn:active:not(:disabled),
-.lab-mode-speaking button.primary:active:not(:disabled),
-.lab-mode-writing button.primary:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 1px 0 var(--lab-btn-lip),
-    0 3px 8px var(--lab-btn-shadow);
-}
-
-.lab-marshmallow-btn.saved {
-  background: #E2F2EA;
-  color: #264A37;
-  border-color: #A8CBB9;
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.9),
-    0 4px 0 #A8CBB9,
-    0 8px 16px rgba(79, 122, 101, 0.12);
-}
-
-.lab-marshmallow-btn.listening {
-  background: #E65582;
-  color: #FFFFFF;
-  border-color: #B8315C;
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.35),
-    0 4px 0 #B8315C,
-    0 8px 20px rgba(217, 54, 104, 0.24);
-  animation: labMicPulse 1.3s ease-in-out infinite;
-}
-
+/* ---- Hierarchy #4: Flat Tags (No shadow!) ---- */
 .lab-tag-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--lab-pill-bg);
+  background: var(--lab-accent-soft);
   color: var(--lab-accent-ink);
   border: 0;
+  box-shadow: none;
   font: 700 12px var(--ui);
-  letter-spacing: 0.01em;
 }
 
+.lab-tag-jade {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e8f6f4;
+  color: #1b7f79;
+  border: 0;
+  box-shadow: none;
+  font: 700 12px var(--ui);
+}
+
+.lab-tag-pink,
+.lab-colloc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--lab-accent-soft);
+  color: var(--lab-accent-ink);
+  border: 0;
+  box-shadow: none;
+  font: 700 12px var(--ui);
+}
+
+.lab-tag-neutral,
 .lab-sub-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--lab-pill-sub-bg);
-  color: #6E5952;
-  border: 1px solid rgba(62, 39, 35, 0.06);
+  background: #f7f3f1;
+  color: #5d4843;
+  border: 0;
+  box-shadow: none;
   font: 600 12px var(--ui);
 }
 
@@ -1938,155 +2173,155 @@ input:focus, textarea:focus, select:focus {
   justify-content: center;
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--lab-pill-bg);
-  color: #4A3026;
+  background: #f7f3f1;
+  color: #432f2e;
   font: 700 12px var(--ui);
 }
 
 .lab-highlight-word {
-  color: var(--lab-accent-ink);
-  font-weight: 600;
-  background: var(--lab-pill-bg);
-  padding: 1px 6px;
-  border-radius: 8px;
-}
-
-.lab-text-action {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 6px 10px;
+  color: var(--lab-hl-text);
+  font-weight: 700;
+  background: var(--lab-hl-bg);
+  padding: 2px 10px;
   border-radius: 999px;
-  color: #775C56;
-  font: 600 13.5px var(--ui);
 }
 
-.lab-text-action:hover:not(:disabled) {
-  background: rgba(74, 48, 38, 0.045);
-  color: #2B2422;
-  transform: none;
+/* Flat IPA Tag (only inner play button is pressable) */
+.lab-ipa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px 5px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #432f2e;
+  font: 500 13.5px var(--ui);
+  border: 1px solid #f1eaed;
   box-shadow: none;
+}
+
+.lab-ipa-region {
+  font: 700 11px var(--ui);
+  letter-spacing: 0.05em;
+  color: #5d4843;
 }
 
 .lab-notes-box {
-  padding: 11px 16px;
+  padding: 12px 16px;
   border-radius: 18px;
-  background: #FFF9F5;
-  border: 1px solid rgba(235, 220, 203, 0.65);
+  background: #f9f4ec;
+  border: 1px solid #f0e6d8;
   display: grid;
   gap: 3px;
 }
 
-/* ---- 2027 Glassy Swipeable Vocab Carousel ---- */
+/* ---- V5 Horizontal White Flashcard Deck (±7° Waiting Cards) ---- */
 .lab-carousel-wrap {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: 10px 0 16px;
+  gap: 20px;
+  padding: 8px 0 18px;
 }
 
-.lab-carousel-stage {
+.lab-deck-stage {
   position: relative;
-  width: 100%;
-  min-height: 360px;
+  width: min(560px, 100%);
+  margin: 10px auto 4px;
+  padding: 12px 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  padding: 18px 8px 24px;
 }
 
-.lab-peek-card {
+.lab-deck-wait-left,
+.lab-deck-wait-right {
   position: absolute;
-  width: min(400px, 68vw);
-  min-height: 295px;
-  background: rgba(255, 255, 255, 0.66);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--lab-card-border);
+  top: 22px;
+  bottom: 22px;
+  width: 82%;
   border-radius: 28px;
-  box-shadow: 0 10px 32px rgba(62, 39, 35, 0.045);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  opacity: 0.46;
-  filter: blur(0.4px);
-  transform: scale(0.88);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 3px 0 rgba(224, 214, 219, 0.45),
+    0 18px 34px -20px rgba(130, 105, 120, 0.22);
   cursor: pointer;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  user-select: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1.12, 0.36, 1), opacity 0.25s ease;
+  z-index: 1;
 }
 
-.lab-peek-card:hover {
-  opacity: 0.72;
-  transform: scale(0.90);
+.lab-deck-wait-left {
+  left: -34px;
+  background: linear-gradient(145deg, #f6fafd 0%, #fbf5f7 100%);
+  transform: rotate(-7deg);
 }
 
-.lab-peek-card.left {
-  left: max(0px, calc(50% - 540px));
+.lab-deck-wait-left:hover {
+  transform: rotate(-8.5deg) translateX(-6px);
 }
 
-.lab-peek-card.right {
-  right: max(0px, calc(50% - 540px));
+.lab-deck-wait-right {
+  right: -34px;
+  background: linear-gradient(145deg, #fcf5f7 0%, #f5f9f6 100%);
+  transform: rotate(7deg);
+}
+
+.lab-deck-wait-right:hover {
+  transform: rotate(8.5deg) translateX(6px);
 }
 
 .lab-flip-card {
   position: relative;
   z-index: 2;
-  width: min(600px, 100%);
-  min-height: 330px;
-  background: #FFFFFF;
-  border: 1px solid var(--lab-card-border);
+  width: 100%;
+  min-height: 390px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(252, 227, 232, 0.28), transparent 45%),
+    radial-gradient(circle at 100% 0%, rgba(195, 218, 232, 0.26), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(191, 200, 174, 0.24), transparent 45%),
+    #ffffff;
+  border: 1px solid #ffffff;
   border-radius: 28px;
-  box-shadow: var(--lab-card-shadow);
-  padding: 26px 32px 24px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 0 rgba(224, 214, 219, 0.45),
+    0 18px 34px -20px rgba(130, 105, 120, 0.22);
+  padding: 28px 30px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
   cursor: pointer;
-  color: #2B2422;
+  color: #3f2a26;
   touch-action: pan-y;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.6s cubic-bezier(0.22, 1.12, 0.36, 1), box-shadow 0.2s ease;
 }
 
 .lab-flip-card:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 44px rgba(62, 39, 35, 0.065), 0 3px 12px rgba(62, 39, 35, 0.03);
+  transform: translateY(-2px);
 }
 
-.lab-ipa-pill {
-  display: inline-flex;
+/* Chosen Card Footer (on front & back, hairline #f1eaed) */
+.lab-card-footer {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: #FAF7F5;
-  color: #6E5952;
-  font: 400 13px var(--ui);
-  border: 1px solid rgba(62, 39, 35, 0.06);
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #f1eaed;
+  padding-top: 14px;
+  margin-top: 6px;
+  font-size: 13px;
 }
 
-.lab-ipa-region {
-  font: 700 10px var(--ui);
-  letter-spacing: 0.06em;
-  color: #A69086;
+.lab-card-footer-deck {
+  font-weight: 700;
+  color: var(--lab-footer-deck);
 }
 
-.lab-colloc-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--lab-pill-bg);
-  color: var(--lab-accent-ink);
-  border: 0;
-  font: 600 12px var(--ui);
+.lab-card-footer-topic {
+  color: #775c56;
+  font-weight: 500;
 }
 
 .lab-example-pill {
@@ -2094,100 +2329,107 @@ input:focus, textarea:focus, select:focus {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 18px;
-  border-radius: 20px;
-  background: #FFFFFF;
-  border: 1px solid var(--lab-row-border);
-  box-shadow: 0 2px 10px rgba(62, 39, 35, 0.025);
+  padding: 13px 16px 13px 18px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #f1eaed;
+  box-shadow: 0 2px 0 rgba(224, 214, 219, 0.32);
 }
 
 .lab-round-btn {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
-  border: 1px solid transparent;
-  color: #9C8378;
+  background: var(--lab-round-bg);
+  border: 0;
+  color: var(--lab-round-ink);
   box-shadow: none;
 }
 
 .lab-round-btn:hover:not(:disabled) {
-  background: rgba(74, 48, 38, 0.05);
-  color: #2B2422;
+  filter: brightness(0.96);
+  color: var(--lab-round-ink);
   transform: none;
   box-shadow: none;
 }
 
 .lab-round-btn.checked {
-  background: #E8F3EC;
-  border-color: rgba(157, 187, 166, 0.5);
-  color: #4F7A65;
+  background: var(--lab-accent);
+  color: #ffffff;
 }
 
-/* ---- 2027 Shared Weightless White Card (Lab, Content Studio, Examiner & Azure) ---- */
+/* ---- V5 Glass Card (Shared across Lab, Content Studio, Examiner & Azure) ---- */
 .lab-dnd-card {
   width: 100%;
-  background: #FFFFFF;
-  border: 1px solid var(--lab-card-border);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.62) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #ffffff;
   border-radius: 28px;
-  padding: 26px 28px;
-  box-shadow: var(--lab-card-shadow);
-  color: #2B2422;
+  padding: 26px 30px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 0 rgba(222, 208, 214, 0.38),
+    0 18px 36px -16px rgba(150, 115, 135, 0.22);
+  color: #3f2a26;
 }
 
 .lab-dnd-card.narrow {
-  max-width: 740px;
+  max-width: 760px;
   margin: 0 auto;
   padding: 30px 34px 28px;
 }
 
 .lab-dnd-title {
   font-size: 22px;
-  font-weight: 500;
-  color: var(--lab-title-color);
+  font-weight: 700;
+  color: #3f2a26;
   letter-spacing: -0.01em;
 }
 
+/* Dashed Drop Area (ONLY where you drop or type) */
 .lab-dnd-bank {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   padding: 16px 18px;
   border-radius: 22px;
-  background: #FFFFFF;
-  border: 1px dashed var(--lab-dash-color);
+  background: var(--lab-dash-fill);
+  border: 2px dashed var(--lab-accent-dash);
 }
 
 .lab-dnd-tile {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 16px;
+  padding: 8px 18px;
   border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid var(--lab-pill-border);
-  font: 600 13px var(--ui);
-  color: #2B2422;
+  background: #ffffff;
+  border: 1px solid #ebe2e6;
+  font: 700 13.5px var(--ui);
+  color: #3f2a26;
   cursor: grab;
-  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, opacity 0.14s ease;
-  box-shadow: 0 1px 4px rgba(62, 39, 35, 0.03);
+  transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease, opacity 0.14s ease;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 0 rgba(224, 214, 219, 0.68),
+    0 5px 10px -5px rgba(130, 105, 120, 0.16);
 }
 
 .lab-dnd-tile:hover:not(:disabled) {
-  border-color: var(--lab-dash-color);
-  background: var(--lab-accent-hover);
+  border-color: #d5a7b2;
+  background: #fffdfd;
   transform: translateY(-1px);
 }
 
 .lab-dnd-tile.selected {
-  border-color: var(--lab-dash-color);
-  background: var(--lab-pill-bg);
-  color: #2B2422;
-  box-shadow: 0 0 0 2px var(--lab-pill-border);
+  border-color: #c32d5b;
+  background: #fcf0f3;
+  color: #9c2d50;
 }
 
 .lab-dnd-tile.used {
@@ -2197,36 +2439,36 @@ input:focus, textarea:focus, select:focus {
 }
 
 .lab-dnd-row {
-  padding: 14px 18px;
+  padding: 15px 20px;
   border-radius: 20px;
-  background: #FFFFFF;
-  border: 1px solid var(--lab-row-border);
-  box-shadow: 0 2px 10px rgba(62, 39, 35, 0.025);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #f1eaed;
+  box-shadow: 0 2px 0 rgba(224, 214, 219, 0.35);
   font-size: 14.5px;
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
 .lab-dnd-row.sentence-pill {
-  padding: 15px 22px;
-  border-radius: 24px;
-  font-size: 15px;
-  line-height: 2.0;
+  padding: 16px 22px;
+  border-radius: 20px;
+  font-size: 15.5px;
+  line-height: 2.1;
 }
 
 .lab-dnd-slot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 118px;
-  min-height: 34px;
-  padding: 2px 15px;
+  min-width: 124px;
+  min-height: 36px;
+  padding: 3px 16px;
   margin: 0 6px;
   vertical-align: middle;
   border-radius: 999px;
-  border: 1px dashed var(--lab-dash-color);
-  background: #FFFFFF;
-  color: #2B2422;
-  font: 600 13.5px var(--ui);
+  border: 2px dashed var(--lab-accent-dash);
+  background: var(--lab-dash-fill);
+  color: #3f2a26;
+  font: 700 13.5px var(--ui);
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
@@ -2234,59 +2476,86 @@ input:focus, textarea:focus, select:focus {
 .lab-dnd-slot.filled {
   border-style: solid;
   border-color: var(--lab-accent-border);
-  background: var(--lab-pill-bg);
-  color: #2B2422;
+  background: var(--lab-accent-soft);
+  color: #432f2e;
 }
 
 .lab-dnd-slot.correct {
   border-style: solid;
-  border-color: #6DA888;
-  background: #E7F4EA;
-  color: #2A5C30;
+  border-color: #8cc5c0;
+  background: #e0f3f1;
+  color: #2f6b55;
 }
 
 .lab-dnd-slot.wrong {
   border-style: solid;
-  border-color: #D9547B;
-  background: #FCE6EC;
-  color: #842542;
+  border-color: #d93668;
+  background: #fdebef;
+  color: #9c2d50;
 }
 
 .lab-dnd-slot.drag-over {
   transform: scale(1.03);
-  background: var(--lab-pill-bg);
-  border-color: var(--lab-dash-color);
+  background: #fdebef;
+  border-color: #d93668;
 }
 
-/* ---- 2027 Weightless White Minimalist Mic Drill Card ---- */
+/* ---- V5 Glass Mic Drill Card ---- */
 .lab-mic-card {
   width: min(620px, 100%);
   margin: 0 auto;
-  background: #FFFFFF;
-  border: 1px solid var(--lab-card-border);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.66) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #ffffff;
   border-radius: 28px;
   padding: 28px 34px 36px;
-  box-shadow: var(--lab-card-shadow);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 0 rgba(222, 208, 214, 0.38),
+    0 18px 36px -16px rgba(150, 115, 135, 0.22);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
   text-align: center;
-  color: #2B2422;
+  color: #3f2a26;
 }
 
 @keyframes labMicPulse {
-  0%, 100% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 #B8315C, 0 0 0 0 rgba(217, 54, 104, 0.28); }
-  50% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 #B8315C, 0 0 0 11px rgba(217, 54, 104, 0); }
+  0%, 100% {
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 214, 226, 0.55),
+      0 2px 0 #c32d5b,
+      0 6px 0 #a3234a,
+      0 0 0 0 rgba(217, 54, 104, 0.3);
+  }
+  50% {
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 214, 226, 0.55),
+      0 2px 0 #c32d5b,
+      0 6px 0 #a3234a,
+      0 0 0 12px rgba(217, 54, 104, 0);
+  }
 }
 
-@media (max-width: 960px) {
-  .lab-peek-card {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .lab-btn,
+  .lab-marshmallow-btn,
+  .lab-btn-quiet,
+  .lab-flip-card,
+  .lab-deck-wait-left,
+  .lab-deck-wait-right {
+    transition: none !important;
+    animation: none !important;
   }
 }
 
 @media (max-width: 680px) {
+  .lab-deck-wait-left,
+  .lab-deck-wait-right {
+    display: none;
+  }
   .lab-flip-card,
   .lab-dnd-card,
   .lab-dnd-card.narrow,

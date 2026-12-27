@@ -219,7 +219,7 @@ export function LabDragDropCard({ data }: { data: LabDragDropExerciseData }) {
 
         <button
           type="button"
-          className="lab-marshmallow-btn"
+          className="lab-btn brown"
           style={{ padding: '11px 32px' }}
           disabled={filledCount === 0}
           onClick={handleCheck}

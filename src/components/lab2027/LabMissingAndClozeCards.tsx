@@ -188,8 +188,7 @@ export function LabMissingWordCard({
                 />
                 <button
                   type="button"
-                  className="lab-marshmallow-btn"
-                  style={{ padding: '8px 20px', fontSize: 13.5 }}
+                  className="lab-btn brown sm"
                   disabled={!val.trim()}
                   onClick={() => checkOne(item)}
                 >
@@ -348,7 +347,7 @@ export function LabGrammarClozeCard({
       <div className="row-between" style={{ gap: 10 }}>
         <button
           type="button"
-          className="lab-marshmallow-btn"
+          className="lab-btn brown"
           style={{ padding: '11px 28px', fontSize: 14.5 }}
           onClick={handleCheckAll}
         >
