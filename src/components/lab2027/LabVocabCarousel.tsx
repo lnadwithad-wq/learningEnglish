@@ -1,16 +1,16 @@
 /**
  * LabVocabCarousel.tsx
  *
- * 2027 Lab Stacked-Deck Vocabulary Flip Card:
- *  - Airy pure-white card stacked on tilted pastel olive-sage & sky-blue deck cards
- *  - Click anywhere on the card to flip (interactive buttons stop propagation)
- *  - Front: CEFR + POS pill, Register pill, Bookmark, Counter pill (`1 / 4`), big airy term,
- *    GB & US IPA pills with audio, Topic label, and in-card bottom bar (`‹ Back` | `+ Add to deck` | `✓` | `Next ›`)
- *  - Back: Term + CEFR/POS/Register + Audio + Bookmark, Meaning, Collocations pills,
- *    airy white pill Examples with highlighted target word + Audio, Usage Note box,
- *    Personal Note preview/editor, and bottom bar (`Flip back` | `+ Add note`)
+ * 2027 Lab Glassy Swipeable Vocabulary Flip-Card Carousel:
+ *  - Whisper-soft pure-white main card with glassy peeking left/right neighbor cards
+ *  - Supports swipe left/right (touch or drag) to switch cards AND click anywhere to flip
+ *  - Front: CEFR · POS pill, Bookmark + Understood check + Counter pill, big airy term,
+ *    GB & US IPA pills with audio, and clean bottom bar (`‹ Back` | `+ Add to deck` | `Next ›`)
+ *  - Back: Big airy term + CEFR · POS · register + Audio + Bookmark, Meaning, Collocations pills,
+ *    airy pill Example rows with highlighted target word + Audio, Usage Note, Personal Note,
+ *    and bottom bar (`Flip back` | `+ Add note`)
  */
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Bookmark, Check, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { useLearner } from '../../context/LearnerContext';
 import { SpeakButton } from '../SpeakButton';
@@ -76,10 +76,16 @@ export function LabVocabCarousel({
   const [editingNote, setEditingNote] = useState(false);
   const [noteDraft, setNoteDraft] = useState('');
 
+  // Pointer swipe tracking
+  const swipeStartX = useRef<number | null>(null);
+  const swipedRef = useRef(false);
+
   if (items.length === 0) return null;
 
   const safeIdx = Math.min(index, items.length - 1);
   const current = items[safeIdx];
+  const prevItem = safeIdx > 0 ? items[safeIdx - 1] : null;
+  const nextItem = safeIdx < items.length - 1 ? items[safeIdx + 1] : null;
   const isChecked = Boolean(checkedIds[current.id]);
   const isSavedToDeck = Boolean(savedIds?.has(current.id));
   const isBookmarked = isSaved('vocabulary', current.id);
@@ -89,6 +95,32 @@ export function LabVocabCarousel({
     setIndex(Math.max(0, Math.min(items.length - 1, nextIdx)));
     setFlipped(false);
     setEditingNote(false);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    if (editingNote) return;
+    swipeStartX.current = e.clientX;
+    swipedRef.current = false;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (editingNote || swipeStartX.current === null) return;
+    const dx = e.clientX - swipeStartX.current;
+    swipeStartX.current = null;
+    if (Math.abs(dx) > 55) {
+      swipedRef.current = true;
+      if (dx < 0 && nextItem) goTo(safeIdx + 1);
+      else if (dx > 0 && prevItem) goTo(safeIdx - 1);
+    }
+  };
+
+  const handleCardClick = () => {
+    if (editingNote) return;
+    if (swipedRef.current) {
+      swipedRef.current = false;
+      return;
+    }
+    setFlipped((f) => !f);
   };
 
   const handleOpenNote = (e: React.MouseEvent) => {
@@ -115,21 +147,38 @@ export function LabVocabCarousel({
     <div className="lab-carousel-wrap">
       <div className="row" style={{ gap: 10 }}>
         <span className="lab-tag-pill">{listName}</span>
-        <span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>
+        <span className="muted" style={{ fontSize: 13, fontWeight: 500 }}>
           {current.topicLabel}
         </span>
       </div>
 
-      {/* Stacked Deck Stage */}
-      <div className="lab-deck-stage">
-        {items.length > 2 && <div className="lab-deck-back-2" aria-hidden="true" />}
-        {items.length > 1 && <div className="lab-deck-back-1" aria-hidden="true" />}
+      {/* Glassy Swipeable Stage with Peeking Neighbors */}
+      <div className="lab-carousel-stage">
+        {prevItem && (
+          <div
+            className="lab-peek-card left"
+            onClick={() => goTo(safeIdx - 1)}
+            role="button"
+            tabIndex={0}
+            aria-label={`Previous word: ${prevItem.term}`}
+          >
+            <span className="lab-tag-pill">
+              {prevItem.cefr} · {prevItem.pos}
+            </span>
+            <div style={{ fontSize: 26, fontWeight: 400, textAlign: 'center', color: '#3F2A26' }}>
+              {prevItem.term}
+            </div>
+            <span className="muted" style={{ fontSize: 12.5 }}>
+              {prevItem.ipaUs}
+            </span>
+          </div>
+        )}
 
         <div
           className={`lab-flip-card ${flipped ? 'flipped' : ''}`}
-          onClick={() => {
-            if (!editingNote) setFlipped((f) => !f);
-          }}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onClick={handleCardClick}
           role="button"
           tabIndex={0}
           aria-label={flipped ? 'Click anywhere to flip to front' : 'Click anywhere to flip card'}
@@ -138,6 +187,10 @@ export function LabVocabCarousel({
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               setFlipped((f) => !f);
+            } else if (e.key === 'ArrowRight' && nextItem) {
+              goTo(safeIdx + 1);
+            } else if (e.key === 'ArrowLeft' && prevItem) {
+              goTo(safeIdx - 1);
             }
           }}
         >
@@ -145,28 +198,29 @@ export function LabVocabCarousel({
             <>
               {/* FRONT TOP ROW */}
               <div className="row-between" style={{ gap: 8 }}>
-                <div className="row" style={{ gap: 7, flexWrap: 'wrap' }}>
-                  <span className="lab-tag-pill">
-                    {current.cefr} · {current.pos}
-                  </span>
-                  <span
-                    className="pill"
-                    style={{
-                      background: '#FAF6F3',
-                      border: '1px solid #EFE5DD',
-                      color: '#775C56',
-                      fontSize: 11.5,
-                    }}
-                  >
-                    {current.register}
-                  </span>
-                </div>
+                <span className="lab-tag-pill">
+                  {current.cefr} · {current.pos}
+                </span>
 
-                <div className="row" style={{ gap: 6 }} onClick={(e) => e.stopPropagation()}>
+                <div className="row" style={{ gap: 4 }} onClick={(e) => e.stopPropagation()}>
                   <button
                     type="button"
-                    className="ghost"
-                    style={{ padding: 6, color: isBookmarked ? '#6A4A41' : '#9C8378' }}
+                    className={`lab-round-btn ${isChecked ? 'checked' : ''}`}
+                    onClick={() => {
+                      const nextVal = !isChecked;
+                      setCheckedIds((prev) => ({ ...prev, [current.id]: nextVal }));
+                      if (nextVal) playCorrect();
+                      else playPop();
+                    }}
+                    title={isChecked ? 'Marked understood' : 'Mark understood'}
+                    aria-label="Mark understood"
+                  >
+                    <Check size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    className="lab-round-btn"
+                    style={{ color: isBookmarked ? '#6A4A41' : '#9C8378' }}
                     onClick={() =>
                       toggleSaved({
                         type: 'vocabulary',
@@ -178,9 +232,9 @@ export function LabVocabCarousel({
                     title={isBookmarked ? 'Remove from Collection' : 'Save to Collection'}
                     aria-label="Bookmark word"
                   >
-                    <Bookmark size={16} fill={isBookmarked ? 'currentColor' : 'none'} />
+                    <Bookmark size={14} fill={isBookmarked ? 'currentColor' : 'none'} />
                   </button>
-                  <span className="lab-counter-pill">
+                  <span className="lab-counter-pill" style={{ marginLeft: 4 }}>
                     {safeIdx + 1} / {items.length}
                   </span>
                 </div>
@@ -193,7 +247,7 @@ export function LabVocabCarousel({
                   alignItems: 'center',
                   textAlign: 'center',
                   margin: 'auto 0',
-                  padding: '22px 0 14px',
+                  padding: '20px 0 12px',
                 }}
               >
                 <div
@@ -226,10 +280,10 @@ export function LabVocabCarousel({
                 </div>
               </div>
 
-              {/* FRONT BOTTOM BAR (Inside Card) */}
+              {/* FRONT BOTTOM BAR (Clean & Symmetrical) */}
               <div
                 className="row-between"
-                style={{ gap: 10, paddingTop: 8 }}
+                style={{ gap: 10, paddingTop: 6 }}
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
@@ -242,32 +296,14 @@ export function LabVocabCarousel({
                   Back
                 </button>
 
-                <div className="row" style={{ gap: 10 }}>
-                  <button
-                    type="button"
-                    className={`lab-marshmallow-btn ${isSavedToDeck ? 'saved' : ''}`}
-                    style={{ padding: '11px 24px', fontSize: 14.5 }}
-                    onClick={() => onSaveToDeck?.(current)}
-                  >
-                    {isSavedToDeck ? <Check size={15} /> : <Plus size={15} />}
-                    {isSavedToDeck ? 'Saved to deck' : 'Add to deck'}
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`lab-round-btn ${isChecked ? 'checked' : ''}`}
-                    onClick={() => {
-                      const nextVal = !isChecked;
-                      setCheckedIds((prev) => ({ ...prev, [current.id]: nextVal }));
-                      if (nextVal) playCorrect();
-                      else playPop();
-                    }}
-                    title={isChecked ? 'Marked understood' : 'Mark understood'}
-                    aria-label="Mark understood"
-                  >
-                    <Check size={15} />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className={`lab-marshmallow-btn ${isSavedToDeck ? 'saved' : ''}`}
+                  onClick={() => onSaveToDeck?.(current)}
+                >
+                  {isSavedToDeck ? <Check size={15} /> : <Plus size={15} />}
+                  {isSavedToDeck ? 'Saved to deck' : 'Add to deck'}
+                </button>
 
                 <button
                   type="button"
@@ -296,7 +332,7 @@ export function LabVocabCarousel({
                   >
                     {current.term}
                   </div>
-                  <div style={{ fontSize: 13, marginTop: 4, color: '#775C56' }}>
+                  <div style={{ fontSize: 13, marginTop: 4, color: '#8A7369' }}>
                     {current.cefr} · {current.pos} · {current.register}
                   </div>
                 </div>
@@ -305,8 +341,8 @@ export function LabVocabCarousel({
                   <SpeakButton text={current.term} title="Listen to pronunciation" />
                   <button
                     type="button"
-                    className="ghost"
-                    style={{ padding: 6, color: isBookmarked ? '#6A4A41' : '#9C8378' }}
+                    className="lab-round-btn"
+                    style={{ color: isBookmarked ? '#6A4A41' : '#9C8378' }}
                     onClick={() =>
                       toggleSaved({
                         type: 'vocabulary',
@@ -318,14 +354,14 @@ export function LabVocabCarousel({
                     title={isBookmarked ? 'Remove from Collection' : 'Save to Collection'}
                     aria-label="Bookmark word"
                   >
-                    <Bookmark size={16} fill={isBookmarked ? 'currentColor' : 'none'} />
+                    <Bookmark size={15} fill={isBookmarked ? 'currentColor' : 'none'} />
                   </button>
                 </div>
               </div>
 
               {/* BACK CONTENT */}
               <div className="stack-md" style={{ flex: 1 }}>
-                <p style={{ fontSize: 16, lineHeight: 1.55, color: '#3F2A26' }}>
+                <p style={{ fontSize: 15.5, lineHeight: 1.55, color: '#3F2A26' }}>
                   {current.meaning}
                 </p>
 
@@ -342,7 +378,7 @@ export function LabVocabCarousel({
                 <div className="stack-sm">
                   {current.examples.map((ex, ei) => (
                     <div key={ei} className="lab-example-pill">
-                      <p style={{ fontSize: 14.5, lineHeight: 1.55, flex: 1, color: '#4A3026' }}>
+                      <p style={{ fontSize: 14, lineHeight: 1.55, flex: 1, color: '#4A3026' }}>
                         {renderHighlightedSentence(ex, current.term)}
                       </p>
                       <div onClick={(e) => e.stopPropagation()}>
@@ -354,7 +390,7 @@ export function LabVocabCarousel({
 
                 {current.usageNote && (
                   <div className="lab-notes-box">
-                    <div className="eyebrow" style={{ fontSize: 10, color: '#775C56' }}>
+                    <div className="eyebrow" style={{ fontSize: 10, color: '#8A7369' }}>
                       Usage note
                     </div>
                     <div style={{ fontSize: 13.5, lineHeight: 1.5, color: '#4A3026' }}>
@@ -364,8 +400,8 @@ export function LabVocabCarousel({
                 )}
 
                 {existingNote?.content && !editingNote && (
-                  <div className="lab-notes-box" style={{ background: '#FAF6F3' }}>
-                    <div className="eyebrow" style={{ fontSize: 10, color: '#775C56' }}>
+                  <div className="lab-notes-box" style={{ background: '#FAF7F5' }}>
+                    <div className="eyebrow" style={{ fontSize: 10, color: '#8A7369' }}>
                       My note
                     </div>
                     <div style={{ fontSize: 13.5, lineHeight: 1.5, color: '#3F2A26' }}>
@@ -404,7 +440,7 @@ export function LabVocabCarousel({
                 )}
               </div>
 
-              {/* BACK BOTTOM BAR (Inside Card) */}
+              {/* BACK BOTTOM BAR */}
               {!editingNote && (
                 <div
                   className="row-between"
@@ -422,7 +458,6 @@ export function LabVocabCarousel({
                   <button
                     type="button"
                     className="lab-marshmallow-btn"
-                    style={{ padding: '11px 24px', fontSize: 14.5 }}
                     onClick={handleOpenNote}
                   >
                     <Plus size={15} />
@@ -433,6 +468,26 @@ export function LabVocabCarousel({
             </>
           )}
         </div>
+
+        {nextItem && (
+          <div
+            className="lab-peek-card right"
+            onClick={() => goTo(safeIdx + 1)}
+            role="button"
+            tabIndex={0}
+            aria-label={`Next word: ${nextItem.term}`}
+          >
+            <span className="lab-tag-pill">
+              {nextItem.cefr} · {nextItem.pos}
+            </span>
+            <div style={{ fontSize: 26, fontWeight: 400, textAlign: 'center', color: '#3F2A26' }}>
+              {nextItem.term}
+            </div>
+            <span className="muted" style={{ fontSize: 12.5 }}>
+              {nextItem.ipaUs}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );
