@@ -162,9 +162,10 @@ export function LabVocabCarousel({
             tabIndex={0}
             aria-label={`Previous word: ${prevItem.term}`}
           >
-            <span className="lab-tag-pill">
-              {prevItem.cefr} · {prevItem.pos}
-            </span>
+            <div className="row" style={{ gap: 6 }}>
+              <span className="lab-tag-pill">{prevItem.cefr}</span>
+              <span className="lab-sub-pill">{prevItem.pos}</span>
+            </div>
             <div style={{ fontSize: 26, fontWeight: 400, textAlign: 'center', color: '#3F2A26' }}>
               {prevItem.term}
             </div>
@@ -198,9 +199,10 @@ export function LabVocabCarousel({
             <>
               {/* FRONT TOP ROW */}
               <div className="row-between" style={{ gap: 8 }}>
-                <span className="lab-tag-pill">
-                  {current.cefr} · {current.pos}
-                </span>
+                <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                  <span className="lab-tag-pill">{current.cefr}</span>
+                  <span className="lab-sub-pill">{current.pos}</span>
+                </div>
 
                 <div className="row" style={{ gap: 4 }} onClick={(e) => e.stopPropagation()}>
                   <button
@@ -332,8 +334,10 @@ export function LabVocabCarousel({
                   >
                     {current.term}
                   </div>
-                  <div style={{ fontSize: 13, marginTop: 4, color: '#8A7369' }}>
-                    {current.cefr} · {current.pos} · {current.register}
+                  <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
+                    <span className="lab-tag-pill">{current.cefr}</span>
+                    <span className="lab-sub-pill">{current.pos}</span>
+                    <span className="lab-sub-pill">{current.register}</span>
                   </div>
                 </div>
 
@@ -477,9 +481,10 @@ export function LabVocabCarousel({
             tabIndex={0}
             aria-label={`Next word: ${nextItem.term}`}
           >
-            <span className="lab-tag-pill">
-              {nextItem.cefr} · {nextItem.pos}
-            </span>
+            <div className="row" style={{ gap: 6 }}>
+              <span className="lab-tag-pill">{nextItem.cefr}</span>
+              <span className="lab-sub-pill">{nextItem.pos}</span>
+            </div>
             <div style={{ fontSize: 26, fontWeight: 400, textAlign: 'center', color: '#3F2A26' }}>
               {nextItem.term}
             </div>

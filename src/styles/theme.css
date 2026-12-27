@@ -1754,78 +1754,193 @@ input:focus, textarea:focus, select:focus {
 }
 
 /* =========================================================
-   2027 LAB — WHISPER-SOFT WHITE MARSHMALLOW CARDS + GLASSY SWIPE CAROUSEL
-   Speaking: Soft Blush Pink (#FFF2F5 / #FADCE4 / #C45A7F)
-   Writing:  Soft Jade & Sage (#EFF7F3 / #D7E7DD / #39A39A)
+   2027 LAB — WEIGHTLESS WHITE CARDS + JELLY-3D PILL BUTTONS
+   Shared across 2027 Lab, Content Studio, Examiner & Azure.
+   Speaking: Soft Blush Pink (#FDE7EE / #E6B7C6 / #C45A7F)
+   Writing:  Soft Jade & Sage (#E3F2EA / #B5D2C3 / #39A39A)
    ========================================================= */
 .lab-mode-speaking {
-  --lab-card-lip: rgba(246, 214, 223, 0.62);
-  --lab-card-border: rgba(244, 224, 230, 0.55);
-  --lab-card-shadow: rgba(217, 54, 104, 0.055);
+  --lab-card-border: rgba(62, 39, 35, 0.055);
+  --lab-card-shadow: 0 10px 36px rgba(62, 39, 35, 0.05), 0 2px 10px rgba(62, 39, 35, 0.025);
   --lab-title-color: #C45A7F;
   --lab-dash-color: #C65C82;
-  --lab-row-border: rgba(244, 226, 231, 0.62);
-  --lab-row-lip: rgba(246, 226, 232, 0.65);
-  --lab-pill-bg: #FFF2F5;
-  --lab-pill-border: rgba(242, 214, 222, 0.7);
+  --lab-row-border: rgba(236, 214, 222, 0.65);
+  --lab-pill-bg: #FFF1F5;
+  --lab-pill-sub-bg: #FAF6F4;
+  --lab-pill-border: rgba(235, 206, 216, 0.72);
   --lab-pill-ink: #4A3026;
-  --lab-btn-grad: linear-gradient(180deg, #FFF6F8 0%, #FADCE4 100%);
-  --lab-btn-grad-hover: linear-gradient(180deg, #FFF0F4 0%, #F7CED9 100%);
-  --lab-btn-lip: rgba(226, 168, 183, 0.78);
-  --lab-btn-shadow: rgba(217, 54, 104, 0.10);
+  --lab-btn-bg: #FDE7EE;
+  --lab-btn-bg-hover: #FCDCE7;
+  --lab-btn-lip: #E4B2C2;
+  --lab-btn-shadow: rgba(217, 54, 104, 0.12);
   --lab-accent: #C45A7F;
-  --lab-accent-soft: #FFF2F5;
-  --lab-accent-border: rgba(240, 206, 216, 0.75);
+  --lab-accent-soft: #FFF1F5;
+  --lab-accent-border: #E8BDCA;
   --lab-accent-dash: #C65C82;
   --lab-accent-ink: #8E3A58;
   --lab-accent-hover: #FFF9FB;
 }
 
 .lab-mode-writing {
-  --lab-card-lip: rgba(216, 231, 223, 0.72);
-  --lab-card-border: rgba(220, 234, 226, 0.65);
-  --lab-card-shadow: rgba(56, 134, 122, 0.055);
+  --lab-card-border: rgba(62, 39, 35, 0.055);
+  --lab-card-shadow: 0 10px 36px rgba(62, 39, 35, 0.05), 0 2px 10px rgba(62, 39, 35, 0.025);
   --lab-title-color: #39A39A;
   --lab-dash-color: #49ADA4;
-  --lab-row-border: rgba(224, 235, 229, 0.72);
-  --lab-row-lip: rgba(226, 237, 231, 0.7);
-  --lab-pill-bg: #EFF7F3;
-  --lab-pill-border: rgba(206, 226, 216, 0.75);
+  --lab-row-border: rgba(210, 228, 220, 0.75);
+  --lab-pill-bg: #EDF7F2;
+  --lab-pill-sub-bg: #F6F8F6;
+  --lab-pill-border: rgba(196, 221, 210, 0.78);
   --lab-pill-ink: #3F2A26;
-  --lab-btn-grad: linear-gradient(180deg, #F5FAF7 0%, #D7E7DD 100%);
-  --lab-btn-grad-hover: linear-gradient(180deg, #EDF6F1 0%, #C9DFD2 100%);
-  --lab-btn-lip: rgba(164, 193, 176, 0.82);
-  --lab-btn-shadow: rgba(79, 122, 101, 0.10);
+  --lab-btn-bg: #E2F2EA;
+  --lab-btn-bg-hover: #D6ECE1;
+  --lab-btn-lip: #B0D0C0;
+  --lab-btn-shadow: rgba(57, 163, 154, 0.12);
   --lab-accent: #39A39A;
-  --lab-accent-soft: #EFF7F3;
-  --lab-accent-border: rgba(196, 221, 208, 0.8);
+  --lab-accent-soft: #EDF7F2;
+  --lab-accent-border: #B9D8CA;
   --lab-accent-dash: #49ADA4;
-  --lab-accent-ink: #386B58;
+  --lab-accent-ink: #346B5A;
   --lab-accent-hover: #F7FCFA;
+}
+
+/* Unified soft rounded controls across 2027 Lab, Content Studio, Examiner & Azure */
+.lab-mode-speaking .segmented,
+.lab-mode-writing .segmented {
+  border-radius: 999px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(62, 39, 35, 0.07);
+  box-shadow: 0 2px 10px rgba(62, 39, 35, 0.03);
+}
+
+.lab-mode-speaking .segmented button,
+.lab-mode-writing .segmented button {
+  border-radius: 999px;
+  padding: 7px 15px;
+  font-size: 13px;
+  color: #775C56;
+}
+
+.lab-mode-speaking .segmented button.active,
+.lab-mode-writing .segmented button.active {
+  background: var(--lab-btn-bg);
+  color: #3F2A26;
+  border: 1px solid var(--lab-btn-lip);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
+    0 2px 0 var(--lab-btn-lip);
+}
+
+.lab-mode-speaking input,
+.lab-mode-speaking textarea,
+.lab-mode-speaking select,
+.lab-mode-writing input,
+.lab-mode-writing textarea,
+.lab-mode-writing select {
+  border-radius: 16px;
+  border-color: rgba(62, 39, 35, 0.11);
+  background: #FFFFFF;
+}
+
+/* Unified Jelly-3D Pill Button for both .lab-marshmallow-btn and primary buttons in 2027 Lab pages */
+.lab-marshmallow-btn,
+.lab-mode-speaking button.primary,
+.lab-mode-writing button.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--lab-btn-bg);
+  color: #2B2422;
+  border: 1px solid var(--lab-btn-lip);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    0 4px 0 var(--lab-btn-lip),
+    0 8px 18px var(--lab-btn-shadow);
+  font: 700 14px var(--ui);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+
+.lab-marshmallow-btn:hover:not(:disabled),
+.lab-mode-speaking button.primary:hover:not(:disabled),
+.lab-mode-writing button.primary:hover:not(:disabled) {
+  background: var(--lab-btn-bg-hover);
+  color: #2B2422;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    0 5px 0 var(--lab-btn-lip),
+    0 10px 22px var(--lab-btn-shadow);
+}
+
+.lab-marshmallow-btn:active:not(:disabled),
+.lab-mode-speaking button.primary:active:not(:disabled),
+.lab-mode-writing button.primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 0 var(--lab-btn-lip),
+    0 3px 8px var(--lab-btn-shadow);
+}
+
+.lab-marshmallow-btn.saved {
+  background: #E2F2EA;
+  color: #264A37;
+  border-color: #A8CBB9;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    0 4px 0 #A8CBB9,
+    0 8px 16px rgba(79, 122, 101, 0.12);
+}
+
+.lab-marshmallow-btn.listening {
+  background: #E65582;
+  color: #FFFFFF;
+  border-color: #B8315C;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 4px 0 #B8315C,
+    0 8px 20px rgba(217, 54, 104, 0.24);
+  animation: labMicPulse 1.3s ease-in-out infinite;
 }
 
 .lab-tag-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 13px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: var(--lab-pill-bg);
-  color: var(--lab-pill-ink);
+  color: var(--lab-accent-ink);
   border: 0;
   font: 700 12px var(--ui);
   letter-spacing: 0.01em;
+}
+
+.lab-sub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--lab-pill-sub-bg);
+  color: #6E5952;
+  border: 1px solid rgba(62, 39, 35, 0.06);
+  font: 600 12px var(--ui);
 }
 
 .lab-counter-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 5px 13px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: var(--lab-pill-bg);
   color: #4A3026;
-  font: 700 12.5px var(--ui);
+  font: 700 12px var(--ui);
 }
 
 .lab-highlight-word {
@@ -1836,62 +1951,6 @@ input:focus, textarea:focus, select:focus {
   border-radius: 8px;
 }
 
-/* Soft Marshmallow Pill Button */
-.lab-marshmallow-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 11px 28px;
-  border-radius: 999px;
-  background: var(--lab-btn-grad);
-  color: #3F2A26;
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow:
-    0 3px 0 var(--lab-btn-lip),
-    0 10px 22px var(--lab-btn-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  font: 700 14.5px var(--ui);
-  cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
-}
-
-.lab-marshmallow-btn:hover:not(:disabled) {
-  background: var(--lab-btn-grad-hover);
-  color: #3F2A26;
-  transform: translateY(-1px);
-  box-shadow:
-    0 4px 0 var(--lab-btn-lip),
-    0 12px 26px var(--lab-btn-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-}
-
-.lab-marshmallow-btn:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow:
-    0 1px 0 var(--lab-btn-lip),
-    0 4px 10px var(--lab-btn-shadow);
-}
-
-.lab-marshmallow-btn.saved {
-  background: linear-gradient(180deg, #E8F3EC 0%, #C8DFCF 100%);
-  color: #2D533C;
-  box-shadow:
-    0 3px 0 rgba(120, 166, 138, 0.78),
-    0 8px 18px rgba(79, 122, 101, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78);
-}
-
-.lab-marshmallow-btn.listening {
-  background: linear-gradient(180deg, #E85583 0%, #D93668 100%);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow:
-    0 3px 0 #9E2148,
-    0 10px 22px rgba(217, 54, 104, 0.24);
-  animation: labMicPulse 1.3s ease-in-out infinite;
-}
-
 .lab-text-action {
   background: transparent;
   border: 0;
@@ -1899,19 +1958,19 @@ input:focus, textarea:focus, select:focus {
   padding: 6px 10px;
   border-radius: 999px;
   color: #775C56;
-  font: 700 13.5px var(--ui);
+  font: 600 13.5px var(--ui);
 }
 
 .lab-text-action:hover:not(:disabled) {
   background: rgba(74, 48, 38, 0.045);
-  color: #3F2A26;
+  color: #2B2422;
   transform: none;
   box-shadow: none;
 }
 
 .lab-notes-box {
-  padding: 11px 18px;
-  border-radius: 20px;
+  padding: 11px 16px;
+  border-radius: 18px;
   background: #FFF9F5;
   border: 1px solid rgba(235, 220, 203, 0.65);
   display: grid;
@@ -1925,7 +1984,7 @@ input:focus, textarea:focus, select:focus {
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  padding: 12px 0 16px;
+  padding: 10px 0 16px;
 }
 
 .lab-carousel-stage {
@@ -1936,28 +1995,26 @@ input:focus, textarea:focus, select:focus {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 16px 8px 22px;
+  padding: 18px 8px 24px;
 }
 
 .lab-peek-card {
   position: absolute;
   width: min(400px, 68vw);
   min-height: 295px;
-  background: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.66);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--lab-card-border);
-  border-radius: 30px;
-  box-shadow:
-    0 3px 0 var(--lab-card-lip),
-    0 14px 32px rgba(62, 39, 35, 0.05);
+  border-radius: 28px;
+  box-shadow: 0 10px 32px rgba(62, 39, 35, 0.045);
   padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 10px;
-  opacity: 0.48;
+  opacity: 0.46;
   filter: blur(0.4px);
   transform: scale(0.88);
   cursor: pointer;
@@ -1982,43 +2039,37 @@ input:focus, textarea:focus, select:focus {
   position: relative;
   z-index: 2;
   width: min(600px, 100%);
-  min-height: 335px;
+  min-height: 330px;
   background: #FFFFFF;
   border: 1px solid var(--lab-card-border);
-  border-radius: 32px;
-  box-shadow:
-    0 3px 0 var(--lab-card-lip),
-    0 16px 40px var(--lab-card-shadow),
-    0 2px 10px rgba(62, 39, 35, 0.03);
+  border-radius: 28px;
+  box-shadow: var(--lab-card-shadow);
   padding: 26px 32px 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
   cursor: pointer;
-  color: #3F2A26;
+  color: #2B2422;
   touch-action: pan-y;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .lab-flip-card:hover {
   transform: translateY(-1px);
-  box-shadow:
-    0 4px 0 var(--lab-card-lip),
-    0 20px 46px var(--lab-card-shadow),
-    0 3px 12px rgba(62, 39, 35, 0.035);
+  box-shadow: 0 14px 44px rgba(62, 39, 35, 0.065), 0 3px 12px rgba(62, 39, 35, 0.03);
 }
 
 .lab-ipa-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 11px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: #FAF7F5;
-  color: #775C56;
+  color: #6E5952;
   font: 400 13px var(--ui);
-  border: 1px solid rgba(235, 224, 216, 0.65);
+  border: 1px solid rgba(62, 39, 35, 0.06);
 }
 
 .lab-ipa-region {
@@ -2043,13 +2094,11 @@ input:focus, textarea:focus, select:focus {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 20px;
-  border-radius: 999px;
+  padding: 12px 18px;
+  border-radius: 20px;
   background: #FFFFFF;
   border: 1px solid var(--lab-row-border);
-  box-shadow:
-    0 1.5px 0 var(--lab-row-lip),
-    0 3px 10px rgba(62, 39, 35, 0.025);
+  box-shadow: 0 2px 10px rgba(62, 39, 35, 0.025);
 }
 
 .lab-round-btn {
@@ -2068,7 +2117,7 @@ input:focus, textarea:focus, select:focus {
 
 .lab-round-btn:hover:not(:disabled) {
   background: rgba(74, 48, 38, 0.05);
-  color: #4A3026;
+  color: #2B2422;
   transform: none;
   box-shadow: none;
 }
@@ -2079,24 +2128,26 @@ input:focus, textarea:focus, select:focus {
   color: #4F7A65;
 }
 
-/* ---- 2027 Whisper-Soft White Dashed Drag-and-Drop Card ---- */
+/* ---- 2027 Shared Weightless White Card (Lab, Content Studio, Examiner & Azure) ---- */
 .lab-dnd-card {
-  width: min(740px, 100%);
-  margin: 0 auto;
+  width: 100%;
   background: #FFFFFF;
   border: 1px solid var(--lab-card-border);
-  border-radius: 32px;
+  border-radius: 28px;
+  padding: 26px 28px;
+  box-shadow: var(--lab-card-shadow);
+  color: #2B2422;
+}
+
+.lab-dnd-card.narrow {
+  max-width: 740px;
+  margin: 0 auto;
   padding: 30px 34px 28px;
-  box-shadow:
-    0 3px 0 var(--lab-card-lip),
-    0 16px 40px var(--lab-card-shadow),
-    0 2px 10px rgba(62, 39, 35, 0.03);
-  color: #3F2A26;
 }
 
 .lab-dnd-title {
   font-size: 22px;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--lab-title-color);
   letter-spacing: -0.01em;
 }
@@ -2120,7 +2171,7 @@ input:focus, textarea:focus, select:focus {
   background: #FFFFFF;
   border: 1px solid var(--lab-pill-border);
   font: 600 13px var(--ui);
-  color: #3F2A26;
+  color: #2B2422;
   cursor: grab;
   transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, opacity 0.14s ease;
   box-shadow: 0 1px 4px rgba(62, 39, 35, 0.03);
@@ -2135,7 +2186,7 @@ input:focus, textarea:focus, select:focus {
 .lab-dnd-tile.selected {
   border-color: var(--lab-dash-color);
   background: var(--lab-pill-bg);
-  color: #3F2A26;
+  color: #2B2422;
   box-shadow: 0 0 0 2px var(--lab-pill-border);
 }
 
@@ -2146,13 +2197,18 @@ input:focus, textarea:focus, select:focus {
 }
 
 .lab-dnd-row {
-  padding: 15px 22px;
-  border-radius: 999px;
+  padding: 14px 18px;
+  border-radius: 20px;
   background: #FFFFFF;
   border: 1px solid var(--lab-row-border);
-  box-shadow:
-    0 1.5px 0 var(--lab-row-lip),
-    0 3px 10px rgba(62, 39, 35, 0.025);
+  box-shadow: 0 2px 10px rgba(62, 39, 35, 0.025);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.lab-dnd-row.sentence-pill {
+  padding: 15px 22px;
+  border-radius: 24px;
   font-size: 15px;
   line-height: 2.0;
 }
@@ -2169,7 +2225,7 @@ input:focus, textarea:focus, select:focus {
   border-radius: 999px;
   border: 1px dashed var(--lab-dash-color);
   background: #FFFFFF;
-  color: #3F2A26;
+  color: #2B2422;
   font: 600 13.5px var(--ui);
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
@@ -2179,7 +2235,7 @@ input:focus, textarea:focus, select:focus {
   border-style: solid;
   border-color: var(--lab-accent-border);
   background: var(--lab-pill-bg);
-  color: #3F2A26;
+  color: #2B2422;
 }
 
 .lab-dnd-slot.correct {
@@ -2202,29 +2258,26 @@ input:focus, textarea:focus, select:focus {
   border-color: var(--lab-dash-color);
 }
 
-/* ---- 2027 Whisper-Soft White Minimalist Mic Drill Card ---- */
+/* ---- 2027 Weightless White Minimalist Mic Drill Card ---- */
 .lab-mic-card {
   width: min(620px, 100%);
   margin: 0 auto;
   background: #FFFFFF;
   border: 1px solid var(--lab-card-border);
-  border-radius: 32px;
+  border-radius: 28px;
   padding: 28px 34px 36px;
-  box-shadow:
-    0 3px 0 var(--lab-card-lip),
-    0 16px 40px var(--lab-card-shadow),
-    0 2px 10px rgba(62, 39, 35, 0.03);
+  box-shadow: var(--lab-card-shadow);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
   text-align: center;
-  color: #3F2A26;
+  color: #2B2422;
 }
 
 @keyframes labMicPulse {
-  0%, 100% { box-shadow: 0 3px 0 #9E2148, 0 0 0 0 rgba(217, 54, 104, 0.3); }
-  50% { box-shadow: 0 3px 0 #9E2148, 0 0 0 11px rgba(217, 54, 104, 0); }
+  0%, 100% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 #B8315C, 0 0 0 0 rgba(217, 54, 104, 0.28); }
+  50% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 #B8315C, 0 0 0 11px rgba(217, 54, 104, 0); }
 }
 
 @media (max-width: 960px) {
@@ -2236,12 +2289,9 @@ input:focus, textarea:focus, select:focus {
 @media (max-width: 680px) {
   .lab-flip-card,
   .lab-dnd-card,
+  .lab-dnd-card.narrow,
   .lab-mic-card {
     padding: 22px 20px;
-    border-radius: 26px;
-  }
-  .lab-dnd-row,
-  .lab-example-pill {
-    border-radius: 22px;
+    border-radius: 24px;
   }
 }

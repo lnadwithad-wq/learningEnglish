@@ -547,7 +547,6 @@ export function ContentStudio2027Page() {
               <button
                 type="button"
                 className="primary"
-                style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
                 disabled={!newTopicName.trim()}
                 onClick={() => addTaxonomyTopic(newTopicName)}
               >
@@ -758,7 +757,6 @@ export function ContentStudio2027Page() {
           <button
             type="button"
             className="primary"
-            style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
             disabled={!draftText.trim() || Boolean(exJob && !exJob.done)}
             onClick={() => handleGenerateExercises()}
           >
@@ -820,7 +818,6 @@ export function ContentStudio2027Page() {
               <button
                 type="button"
                 className="primary"
-                style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
                 onClick={() => {
                   setDraftText(proofResult.cleaned_text);
                   setProofResult(null);
@@ -974,7 +971,6 @@ export function ContentStudio2027Page() {
             <button
               type="button"
               className="primary"
-              style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
               onClick={async () => {
                 for (const ev of enrichedVocab) {
                   await saveEnrichedToInventory(ev);

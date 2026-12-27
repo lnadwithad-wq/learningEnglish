@@ -1940,7 +1940,6 @@ export function ExaminerLab2027Page() {
               <button
                 type="button"
                 className="primary"
-                style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
                 disabled={!famAAnswer.trim() || Boolean(famAJob && !famAJob.done)}
                 onClick={handleGradeFamilyA}
               >
@@ -2178,7 +2177,6 @@ export function ExaminerLab2027Page() {
                       <button
                         type="button"
                         className="primary"
-                        style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
                         onClick={startStrictSp2Exam}
                       >
                         <Play size={14} />
@@ -2667,7 +2665,6 @@ export function ExaminerLab2027Page() {
                 <button
                   type="button"
                   className="primary"
-                  style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
                   disabled={
                     (spPart === 'full_test'
                       ? !ftAudioBlobs.part1 &&
@@ -3124,7 +3121,6 @@ export function ExaminerLab2027Page() {
               <button
                 type="button"
                 className="primary"
-                style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
                 disabled={!wtEssay.trim() || Boolean(wtJob && !wtJob.done)}
                 onClick={handleGradeWritingB}
               >
@@ -3259,7 +3255,6 @@ export function ExaminerLab2027Page() {
                 <button
                   type="button"
                   className="primary"
-                  style={{ background: 'var(--lab-accent)', borderColor: 'var(--lab-accent)' }}
                   disabled={(sessions.length === 0 && pastMistakes.length === 0) || Boolean(diagJob && !diagJob.done)}
                   onClick={handleLongitudinalDiagnostic}
                 >

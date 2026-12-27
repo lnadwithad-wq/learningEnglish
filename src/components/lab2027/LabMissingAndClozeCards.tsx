@@ -143,9 +143,10 @@ export function LabMissingWordCard({
           return (
             <div key={item.id} className="lab-dnd-row stack-xs">
               <div className="row-between" style={{ gap: 8 }}>
-                <span className="lab-tag-pill">
-                  {idx + 1} · {item.meaning_hint}
-                </span>
+                <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                  <span className="lab-tag-pill">{idx + 1}</span>
+                  <span className="lab-sub-pill">{item.meaning_hint}</span>
+                </div>
                 <button
                   type="button"
                   className="ghost"

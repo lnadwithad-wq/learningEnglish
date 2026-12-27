@@ -103,7 +103,7 @@ export function LabDragDropCard({ data }: { data: LabDragDropExerciseData }) {
     : 0;
 
   return (
-    <div className="lab-dnd-card stack-lg">
+    <div className="lab-dnd-card narrow stack-lg">
       <div>
         <h3 className="lab-dnd-title">{data.title}</h3>
         {data.subtitle && (
@@ -143,7 +143,7 @@ export function LabDragDropCard({ data }: { data: LabDragDropExerciseData }) {
       {/* Numbered Sentence Rows with Dashed Drop Slots */}
       <div className="stack-sm">
         {data.sentences.map((sent, sIdx) => (
-          <div key={sent.id} className="lab-dnd-row">
+          <div key={sent.id} className="lab-dnd-row sentence-pill">
             <span className="muted" style={{ fontWeight: 700, marginRight: 8 }}>
               {sIdx + 1}.
             </span>
