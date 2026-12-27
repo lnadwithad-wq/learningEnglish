@@ -2,14 +2,25 @@
  * SpeakingStudy2027Page.tsx
  *
  * Streamlined Speaking Self-Study Package (Parts 1, 2, 3) in Version 5 Design:
+ *  - Persistent Speaking Study Bank (auto-saves every generated prompt, cards, exercises & progress)
  *  - Minimal copy, zero bloat (built for daily use)
  *  - 2-Button Workflow:
  *      1. `Prepare` -> Conservative cleanup + structure/vocab validation + Part 2 divider (3-5 parts, ~60-80w each; P1 & P3 undivided)
  *      2. `Generate Exercises` -> 1 token-saving call returning Language Cards (with Best Contexts + Answer & Context examples),
  *         Meaning Matching, Mic Drill, Per-Part Drag & Drop, Missing Word, Grammar Cloze, and Context Transfer.
  */
-import React, { useMemo, useState } from 'react';
-import { Check, Layers, Mic, Plus, Sparkles, X } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Check,
+  Download,
+  FolderOpen,
+  Layers,
+  Mic,
+  Plus,
+  Sparkles,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
 import {
   runSpeakingPrepare,
@@ -18,6 +29,15 @@ import {
   type SpeakingPrepareResult,
   type SpeakingStudyPackage,
 } from '../utils/speakingStudyPipeline';
+import {
+  deleteSpeakingStudyPack,
+  exportSpeakingStudyBankJson,
+  loadSpeakingStudyBank,
+  togglePackSectionDone,
+  upsertSpeakingStudyPack,
+  type SavedSpeakingStudyPack,
+  type StudySectionKey,
+} from '../data/speakingStudyBank2027';
 import {
   LabVocabCarousel,
   type LabVocabCardItem,
@@ -59,36 +79,91 @@ const SAMPLES: Record<
   },
 };
 
-type StudyViewTab = 'cards' | 'match' | 'speak' | 'practice' | 'transfer';
-
 export function SpeakingStudy2027Page() {
   const { snapshot, upsertCustomVocab, activeGradingJobs, runGradingJob, showToast } =
     useLearner();
 
-  const [part, setPart] = useState<SpeakingPartMode>('part2');
-  const [promptTitle, setPromptTitle] = useState(SAMPLES.part2.prompt);
-  const [rawAnswer, setRawAnswer] = useState(SAMPLES.part2.answer);
-  const [targets, setTargets] = useState<string[]>(SAMPLES.part2.targets);
+  // Persistent Bank State
+  const [bank, setBank] = useState<SavedSpeakingStudyPack[]>(() => loadSpeakingStudyBank());
+  const [activePackId, setActivePackId] = useState<string | null>(() => {
+    const initial = loadSpeakingStudyBank();
+    return initial[0]?.id ?? null;
+  });
+  const [showBank, setShowBank] = useState(false);
+  const [bankFilter, setBankFilter] = useState<'all' | SpeakingPartMode>('all');
+
+  const initialPack = bank.find((p) => p.id === activePackId) || null;
+
+  const [part, setPart] = useState<SpeakingPartMode>(initialPack?.part ?? 'part2');
+  const [promptTitle, setPromptTitle] = useState(initialPack?.promptTitle ?? SAMPLES.part2.prompt);
+  const [rawAnswer, setRawAnswer] = useState(initialPack?.rawAnswer ?? SAMPLES.part2.answer);
+  const [targets, setTargets] = useState<string[]>(initialPack?.targets ?? SAMPLES.part2.targets);
   const [targetInput, setTargetInput] = useState('');
 
-  const [prepared, setPrepared] = useState<SpeakingPrepareResult | null>(null);
-  const [studyPkg, setStudyPkg] = useState<SpeakingStudyPackage | null>(null);
-  const [activeView, setActiveView] = useState<StudyViewTab>('cards');
+  const [prepared, setPrepared] = useState<SpeakingPrepareResult | null>(
+    initialPack?.prepared ?? null
+  );
+  const [studyPkg, setStudyPkg] = useState<SpeakingStudyPackage | null>(
+    initialPack?.studyPkg ?? null
+  );
+  const [activeView, setActiveView] = useState<StudySectionKey>('cards');
   const [activePartIdx, setActivePartIdx] = useState(0);
   const [errMsg, setErrMsg] = useState<string | null>(null);
 
   const prepJob = activeGradingJobs.find((j) => j.id === 'spstudy:prepare');
   const genJob = activeGradingJobs.find((j) => j.id === 'spstudy:generate');
 
+  const activePack = useMemo(
+    () => bank.find((p) => p.id === activePackId) || null,
+    [bank, activePackId]
+  );
+
+  // Sync bank if another tab updated it
+  useEffect(() => {
+    const onStorage = () => setBank(loadSpeakingStudyBank());
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  const openSavedPack = (pack: SavedSpeakingStudyPack) => {
+    setActivePackId(pack.id);
+    setPart(pack.part);
+    setPromptTitle(pack.promptTitle);
+    setRawAnswer(pack.rawAnswer);
+    setTargets(pack.targets);
+    setPrepared(pack.prepared);
+    setStudyPkg(pack.studyPkg);
+    setActiveView('cards');
+    setActivePartIdx(0);
+    setErrMsg(null);
+    setShowBank(false);
+  };
+
+  const startNewPrompt = (nextPart: SpeakingPartMode = part) => {
+    setActivePackId(null);
+    setPart(nextPart);
+    setPromptTitle('');
+    setRawAnswer('');
+    setTargets([]);
+    setTargetInput('');
+    setPrepared(null);
+    setStudyPkg(null);
+    setActivePartIdx(0);
+    setErrMsg(null);
+    setShowBank(false);
+  };
+
   const switchPart = (nextPart: SpeakingPartMode) => {
     setPart(nextPart);
     setPrepared(null);
     setStudyPkg(null);
+    setActivePackId(null);
     setActivePartIdx(0);
     setErrMsg(null);
   };
 
   const loadSample = (p: SpeakingPartMode) => {
+    setActivePackId(null);
     setPart(p);
     setPromptTitle(SAMPLES[p].prompt);
     setRawAnswer(SAMPLES[p].answer);
@@ -142,7 +217,6 @@ export function SpeakingStudy2027Page() {
           });
           setPrepared(res);
           setRawAnswer(res.cleaned_text);
-          // Apply any fixed structures back into target bubbles automatically
           if (res.had_target_fixes && res.target_reviews.length > 0) {
             const fixMap = new Map(
               res.target_reviews
@@ -170,12 +244,12 @@ export function SpeakingStudy2027Page() {
         async () => {
           let activePrepared = prepared;
           let activeTargets = targets;
+          const cleanPrompt = promptTitle.trim() || `Speaking ${part.toUpperCase()}`;
 
-          // If student clicked Generate directly without Prepare, run Prepare first automatically
           if (!activePrepared) {
             activePrepared = await runSpeakingPrepare({
               part,
-              promptTitle: promptTitle.trim() || `Speaking ${part.toUpperCase()}`,
+              promptTitle: cleanPrompt,
               rawAnswer: rawAnswer.trim(),
               selectedTargets: targets,
             });
@@ -199,14 +273,34 @@ export function SpeakingStudy2027Page() {
 
           const pkg = await runSpeakingStudyGenerator({
             part,
-            promptTitle: promptTitle.trim() || `Speaking ${part.toUpperCase()}`,
+            promptTitle: cleanPrompt,
             parts: activePrepared.parts,
             selectedTargets: activeTargets,
           });
+
+          const now = new Date().toISOString();
+          const packId = activePackId || `sppack_${Date.now()}`;
+          const savedPack: SavedSpeakingStudyPack = {
+            id: packId,
+            createdAt: activePack?.createdAt || now,
+            updatedAt: now,
+            part,
+            promptTitle: cleanPrompt,
+            rawAnswer: activePrepared.cleaned_text,
+            targets: activeTargets,
+            prepared: activePrepared,
+            studyPkg: pkg,
+            completedSections: activePack?.completedSections || {},
+          };
+
+          const updatedBank = upsertSpeakingStudyPack(savedPack);
+          setBank(updatedBank);
+          setActivePackId(packId);
           setStudyPkg(pkg);
           setActiveView('cards');
           setActivePartIdx(0);
           playCorrect();
+          showToast('Saved to Speaking Study Bank');
         }
       );
     } catch (e) {
@@ -281,6 +375,56 @@ export function SpeakingStudy2027Page() {
     showToast(`Saved "${item.term}" to Speaking vocabulary & Review`);
   };
 
+  const handleSaveAllCards = async () => {
+    if (carouselItems.length === 0) return;
+    for (const item of carouselItems) {
+      const slug = item.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32);
+      await upsertCustomVocab({
+        id: `cv:spstudy:${slug}`,
+        term: item.term,
+        phonetic: item.ipaUs,
+        senses: [
+          {
+            part_of_speech: item.pos,
+            register: item.register,
+            meaning: item.meaning,
+            example: item.examples[0] || '',
+            collocations: item.collocations,
+          },
+        ],
+        personalNote: item.bestContexts?.length
+          ? `Best contexts: ${item.bestContexts.join(', ')}`
+          : `${item.cefr} · ${item.topicLabel}`,
+        skill: 'speaking',
+        contextLabel: `Speaking ${part.toUpperCase()}`,
+      });
+    }
+    playCorrect();
+    showToast(`Saved all ${carouselItems.length} cards to Speaking vocabulary & Review`);
+  };
+
+  const handleToggleSectionDone = (section: StudySectionKey) => {
+    if (!activePackId) return;
+    const updated = togglePackSectionDone(activePackId, section);
+    setBank(updated);
+    playCorrect();
+  };
+
+  const handleDeletePack = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const updated = deleteSpeakingStudyPack(id);
+    setBank(updated);
+    if (activePackId === id) {
+      if (updated[0]) openSavedPack(updated[0]);
+      else startNewPrompt(part);
+    }
+  };
+
+  const filteredBank = useMemo(
+    () => (bankFilter === 'all' ? bank : bank.filter((p) => p.part === bankFilter)),
+    [bank, bankFilter]
+  );
+
   const activePartExercises = studyPkg?.per_part_exercises[activePartIdx] || null;
   const activeDndData = useMemo(() => {
     if (!activePartExercises) return null;
@@ -335,18 +479,140 @@ export function SpeakingStudy2027Page() {
           </div>
         </div>
 
-        <div className="row" style={{ gap: 6 }}>
+        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="lab-btn-quiet"
+            onClick={() => setShowBank((v) => !v)}
+          >
+            <FolderOpen size={14} />
+            Study Bank ({bank.length})
+          </button>
+
+          <button
+            type="button"
+            className="lab-btn-quiet"
+            onClick={() => startNewPrompt(part)}
+          >
+            <Plus size={14} />
+            New Prompt
+          </button>
+
           <button type="button" className="lab-text-action" onClick={() => loadSample('part1')}>
-            Sample P1
+            P1
           </button>
           <button type="button" className="lab-text-action" onClick={() => loadSample('part2')}>
-            Sample P2
+            P2
           </button>
           <button type="button" className="lab-text-action" onClick={() => loadSample('part3')}>
-            Sample P3
+            P3
           </button>
         </div>
       </div>
+
+      {/* Saved Speaking Study Bank Drawer */}
+      {showBank && (
+        <section className="lab-dnd-card stack-md">
+          <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+            <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}>
+              <strong style={{ fontSize: 16 }}>Saved Study Bank ({bank.length})</strong>
+              <div className="segmented">
+                <button
+                  type="button"
+                  className={bankFilter === 'all' ? 'active' : ''}
+                  onClick={() => setBankFilter('all')}
+                >
+                  All
+                </button>
+                <button
+                  type="button"
+                  className={bankFilter === 'part1' ? 'active' : ''}
+                  onClick={() => setBankFilter('part1')}
+                >
+                  P1
+                </button>
+                <button
+                  type="button"
+                  className={bankFilter === 'part2' ? 'active' : ''}
+                  onClick={() => setBankFilter('part2')}
+                >
+                  P2
+                </button>
+                <button
+                  type="button"
+                  className={bankFilter === 'part3' ? 'active' : ''}
+                  onClick={() => setBankFilter('part3')}
+                >
+                  P3
+                </button>
+              </div>
+            </div>
+
+            {bank.length > 0 && (
+              <button
+                type="button"
+                className="lab-btn-quiet"
+                onClick={() => exportSpeakingStudyBankJson(bank)}
+              >
+                <Download size={14} />
+                Export JSON
+              </button>
+            )}
+          </div>
+
+          {filteredBank.length === 0 ? (
+            <p className="muted" style={{ fontSize: 13.5 }}>
+              No saved prompts yet. Generate exercises to auto-save here.
+            </p>
+          ) : (
+            <div className="stack-xs">
+              {filteredBank.map((pack) => {
+                const doneCount = Object.values(pack.completedSections || {}).filter(Boolean).length;
+                const isSelected = pack.id === activePackId;
+                return (
+                  <div
+                    key={pack.id}
+                    className="lab-dnd-row row-between"
+                    style={{
+                      cursor: 'pointer',
+                      borderColor: isSelected ? '#c32d5b' : '#f1eaed',
+                      background: isSelected ? '#fffafa' : '#ffffff',
+                    }}
+                    onClick={() => openSavedPack(pack)}
+                  >
+                    <div className="stack-xs" style={{ minWidth: 0, flex: 1 }}>
+                      <div className="row" style={{ gap: 7, flexWrap: 'wrap' }}>
+                        <span className="lab-tag-pill">{pack.part.toUpperCase()}</span>
+                        <strong style={{ fontSize: 14.5 }}>{pack.promptTitle}</strong>
+                        <span className="lab-tag-neutral">
+                          {pack.studyPkg.language_cards.length} cards
+                        </span>
+                        <span className={doneCount === 5 ? 'lab-tag-jade' : 'lab-tag-neutral'}>
+                          {doneCount} / 5 done
+                        </span>
+                      </div>
+                      <span className="muted" style={{ fontSize: 12 }}>
+                        {new Date(pack.updatedAt).toLocaleDateString()} · {pack.targets.slice(0, 4).join(', ')}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="ghost"
+                      style={{ padding: 6 }}
+                      onClick={(e) => handleDeletePack(pack.id, e)}
+                      title="Delete saved prompt"
+                      aria-label="Delete saved prompt"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Input Glass Card (2 Buttons Only: Prepare + Generate Exercises) */}
       <section className="lab-dnd-card stack-md">
@@ -481,9 +747,7 @@ export function SpeakingStudy2027Page() {
                   </span>
                 )}
                 {prepared.had_target_fixes && (
-                  <span className="lab-tag-pink">
-                    Structure fixed
-                  </span>
+                  <span className="lab-tag-pink">Structure fixed</span>
                 )}
               </>
             )}
@@ -493,7 +757,6 @@ export function SpeakingStudy2027Page() {
             )}
           </div>
 
-          {/* Structure / Vocab Fixes Alert */}
           {prepared.target_reviews.some((r) => r.changed) && (
             <div className="stack-xs">
               {prepared.target_reviews
@@ -512,7 +775,6 @@ export function SpeakingStudy2027Page() {
             </div>
           )}
 
-          {/* Text Cleanup Diffs */}
           {prepared.text_edits.length > 0 && (
             <div className="stack-xs">
               {prepared.text_edits.map((ed, i) => (
@@ -527,7 +789,6 @@ export function SpeakingStudy2027Page() {
             </div>
           )}
 
-          {/* Part 2 Divided Blocks */}
           {part === 'part2' && prepared.parts.length > 1 && (
             <div className="grid-2" style={{ gap: 12 }}>
               {prepared.parts.map((p) => (
@@ -545,7 +806,6 @@ export function SpeakingStudy2027Page() {
             </div>
           )}
 
-          {/* 1-Tap Suggested Vocab & Structures */}
           {prepared.suggested_targets.length > 0 && (
             <div className="row" style={{ gap: 7, flexWrap: 'wrap' }}>
               <span className="muted" style={{ fontSize: 12.5, fontWeight: 600 }}>
@@ -573,47 +833,69 @@ export function SpeakingStudy2027Page() {
       {/* Generated Self-Study Package */}
       {studyPkg && (
         <section className="stack-lg">
-          <div className="segmented" style={{ width: 'fit-content' }}>
-            <button
-              type="button"
-              className={activeView === 'cards' ? 'active' : ''}
-              onClick={() => setActiveView('cards')}
-            >
-              Cards ({carouselItems.length})
-            </button>
-            <button
-              type="button"
-              className={activeView === 'match' ? 'active' : ''}
-              onClick={() => setActiveView('match')}
-            >
-              Match
-            </button>
-            <button
-              type="button"
-              className={activeView === 'speak' ? 'active' : ''}
-              onClick={() => setActiveView('speak')}
-            >
-              <Mic size={13} />
-              Speak
-            </button>
-            <button
-              type="button"
-              className={activeView === 'practice' ? 'active' : ''}
-              onClick={() => setActiveView('practice')}
-            >
-              Practice
-            </button>
-            <button
-              type="button"
-              className={activeView === 'transfer' ? 'active' : ''}
-              onClick={() => setActiveView('transfer')}
-            >
-              Transfer
-            </button>
+          <div className="row-between" style={{ gap: 12, flexWrap: 'wrap' }}>
+            <div className="segmented" style={{ width: 'fit-content' }}>
+              {(['cards', 'match', 'speak', 'practice', 'transfer'] as StudySectionKey[]).map(
+                (sec) => {
+                  const isDone = Boolean(activePack?.completedSections?.[sec]);
+                  const label =
+                    sec === 'cards'
+                      ? `Cards (${carouselItems.length})`
+                      : sec === 'match'
+                      ? 'Match'
+                      : sec === 'speak'
+                      ? 'Speak'
+                      : sec === 'practice'
+                      ? 'Practice'
+                      : 'Transfer';
+                  return (
+                    <button
+                      key={sec}
+                      type="button"
+                      className={activeView === sec ? 'active' : ''}
+                      onClick={() => setActiveView(sec)}
+                    >
+                      {sec === 'speak' && <Mic size={13} />}
+                      {label}
+                      {isDone && <Check size={12} style={{ color: '#2f6b55' }} />}
+                    </button>
+                  );
+                }
+              )}
+            </div>
+
+            <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+              {activeView === 'cards' && carouselItems.length > 0 && (
+                <button
+                  type="button"
+                  className="lab-btn-quiet"
+                  onClick={handleSaveAllCards}
+                >
+                  <Plus size={14} />
+                  Save all to Deck
+                </button>
+              )}
+
+              {activePackId && (
+                <button
+                  type="button"
+                  className={
+                    activePack?.completedSections?.[activeView]
+                      ? 'lab-btn jades sm'
+                      : 'lab-btn-quiet'
+                  }
+                  onClick={() => handleToggleSectionDone(activeView)}
+                >
+                  <Check size={14} />
+                  {activePack?.completedSections?.[activeView] ? 'Done' : 'Mark done'}
+                </button>
+              )}
+            </div>
           </div>
 
           {activeView === 'cards' && (
             <LabVocabCarousel
+              key={`car-${activePackId || 'new'}`}
               listName={`Speaking ${part.toUpperCase()}`}
               items={carouselItems}
               savedIds={savedCardIds}
@@ -621,9 +903,16 @@ export function SpeakingStudy2027Page() {
             />
           )}
 
-          {activeView === 'match' && <LabMatchingCard pairs={studyPkg.meaning_matching} />}
+          {activeView === 'match' && (
+            <LabMatchingCard
+              key={`match-${activePackId || 'new'}`}
+              pairs={studyPkg.meaning_matching}
+            />
+          )}
 
-          {activeView === 'speak' && <LabMicDrillCard items={micItems} />}
+          {activeView === 'speak' && (
+            <LabMicDrillCard key={`mic-${activePackId || 'new'}`} items={micItems} />
+          )}
 
           {activeView === 'practice' && (
             <div className="stack-lg">
@@ -643,19 +932,22 @@ export function SpeakingStudy2027Page() {
               )}
 
               {activeDndData && (
-                <LabDragDropCard key={`dnd-${activePartIdx}`} data={activeDndData} />
+                <LabDragDropCard
+                  key={`dnd-${activePackId || 'new'}-${activePartIdx}`}
+                  data={activeDndData}
+                />
               )}
 
               {activePartExercises && activePartExercises.missing_word.length > 0 && (
                 <LabMissingWordCard
-                  key={`mw-${activePartIdx}`}
+                  key={`mw-${activePackId || 'new'}-${activePartIdx}`}
                   items={activePartExercises.missing_word}
                 />
               )}
 
               {activePartExercises && activePartExercises.grammar_cloze.length > 0 && (
                 <LabGrammarClozeCard
-                  key={`gc-${activePartIdx}`}
+                  key={`gc-${activePackId || 'new'}-${activePartIdx}`}
                   items={activePartExercises.grammar_cloze}
                 />
               )}
@@ -663,7 +955,10 @@ export function SpeakingStudy2027Page() {
           )}
 
           {activeView === 'transfer' && (
-            <LabContextTransferCard items={studyPkg.context_transfer} />
+            <LabContextTransferCard
+              key={`tr-${activePackId || 'new'}`}
+              items={studyPkg.context_transfer}
+            />
           )}
         </section>
       )}
