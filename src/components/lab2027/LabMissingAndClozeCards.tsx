@@ -79,7 +79,7 @@ export function buildDragDropFromPack(pack: JsSafeExercisePack): LabDragDropExer
   }
 
   return {
-    title: 'Stage 3 — Phrase-Safe Drag & Drop',
+    title: 'Stage 3: Phrase-Safe Drag & Drop',
     subtitle: 'Drag each locked target phrase into its dashed slot, or click a tile then click a slot.',
     tiles: shuffled,
     sentences,
@@ -112,7 +112,7 @@ export function LabMissingWordCard({
     <div className="lab-dnd-card stack-md">
       <div className="row-between">
         <div>
-          <h3 style={{ fontSize: 17, fontWeight: 700 }}>Stage 4 — Missing Word Recall</h3>
+          <h3 style={{ fontSize: 17, fontWeight: 700 }}>Stage 4: Missing Word Recall</h3>
           <p className="muted" style={{ fontSize: 12.5, marginTop: 2 }}>
             Type or dictate the missing target expression using the meaning cue.
           </p>
@@ -256,7 +256,7 @@ export function LabGrammarClozeCard({
     <div className="lab-dnd-card stack-md">
       <div className="row-between">
         <div>
-          <h3 style={{ fontSize: 17, fontWeight: 700 }}>Stage 5 — Grammar & Form Cloze</h3>
+          <h3 style={{ fontSize: 17, fontWeight: 700 }}>Stage 5: Grammar & Form Cloze</h3>
           <p className="muted" style={{ fontSize: 12.5, marginTop: 2 }}>
             Fill each unambiguous grammar slot (verb form, fixed preposition, or word form).
           </p>
@@ -392,7 +392,7 @@ export function LabContextTransferCard({
   return (
     <div className="lab-dnd-card stack-md">
       <div>
-        <h3 style={{ fontSize: 17, fontWeight: 700 }}>Stage 9 — Context Transfer Scenarios</h3>
+        <h3 style={{ fontSize: 17, fontWeight: 700 }}>Stage 9: Context Transfer Scenarios</h3>
         <p className="muted" style={{ fontSize: 12.5, marginTop: 2 }}>
           Reuse your target expressions naturally in brand-new situations.
         </p>

@@ -42,6 +42,7 @@ const SPEAKING_CARDS: LabVocabCardItem[] = [
       'Without public subsidies, clean energy upgrades remain prohibitively expensive for small businesses.',
     ],
     topicLabel: 'Art, lifestyle & economics',
+    usageNote: 'Usually paired with "be", "become", or "remain" when explaining why something is out of reach.',
   },
   {
     id: 'lab-sp-2',
@@ -113,6 +114,7 @@ const WRITING_CARDS: LabVocabCardItem[] = [
       'A coalition of environmental organisations has called for stricter regulations on industrial pollution.',
     ],
     topicLabel: 'Politics, government, organisations',
+    usageNote: 'Often used with "form a", "build a", or "governing" in IELTS Task 2 policy arguments.',
   },
   {
     id: 'lab-wr-2',
@@ -266,7 +268,7 @@ export function Lab2027Page() {
           collocations: item.collocations,
         },
       ],
-      personalNote: `${item.cefr} — ${item.topicLabel}`,
+      personalNote: `${item.cefr} · ${item.topicLabel}`,
       skill: skillMode,
       contextLabel: '2027 Lab',
     });
@@ -293,7 +295,7 @@ export function Lab2027Page() {
           </div>
           <h1 style={{ marginTop: 4 }}>2027 Lab</h1>
           <p className="muted" style={{ fontSize: 13.5, marginTop: 3 }}>
-            White cards with blush-pink accents for Speaking and sage-green accents for Writing.
+            Cozy warm-brown cards with soft blush-pink (Speaking) and olive-green (Writing) accents.
           </p>
         </div>
 

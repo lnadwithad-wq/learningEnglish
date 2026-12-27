@@ -273,7 +273,13 @@ export function LabMicDrillCard({ items }: { items: LabMicDrillItem[] }) {
             style={{ fontSize: 13, fontWeight: 700 }}
           >
             {tier === 'pass' && <Check size={13} />}
-            {result.scorePct}% match — heard "{result.heard}"
+            {result.scorePct === 100
+              ? `100% Correct! I heard "${result.heard}".`
+              : tier === 'pass'
+              ? `${result.scorePct}% Great! I heard "${result.heard}".`
+              : tier === 'near'
+              ? `${result.scorePct}% Almost there! I heard "${result.heard}".`
+              : `${result.scorePct}% Try again! I heard "${result.heard}".`}
           </span>
           {tier === 'pass' ? (
             <button type="button" className="ghost" style={{ fontSize: 12.5 }} onClick={goNext}>
