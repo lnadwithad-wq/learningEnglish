@@ -1,0 +1,31 @@
+{
+  "release_tag": "v1.0-speaking-frozen-2026-12-27",
+  "frozen_at_utc": "2026-12-27T06:11:45.788616+00:00",
+  "base_commit": "ac497ba7bfdcf164af085a0c2ede6ad4440aea0a",
+  "modal_endpoint": "https://lnad-withad--mandy-ielts-2027-speech-web-api.us-east.modal.run",
+  "validated_llm": "openrouter:google/gemini-helium:flex",
+  "validated_metrics_n25": {
+    "unique_speakers": 25,
+    "band_range": "3.5 - 9.0",
+    "exact_overall_pct": 64.0,
+    "within_0_5_pct": 100.0,
+    "qwk": 0.98,
+    "icc_a1": 0.981,
+    "pearson_r": 0.986,
+    "mae": 0.18,
+    "mbe": -0.14,
+    "per_criterion_exact_pct_n44": 79.5
+  },
+  "sha256_checksums": {
+    "gpu-speech-service/modal_speech_engine.py": "4ecbc1c8cc570b9d30cf3c693aee15af9fdc14edd9d2d3d03eacda0384f22ff2",
+    "gpu-speech-service/examiner_backend.py": "7dbb4f6317708e261bb5c498efe27a189ac564157019931b5fee9a3845051109",
+    "gpu-speech-service/scoring_calibration_engine.py": "64225ba048b2dcdd2b81c18ec08e0c25863431e2dec068d076e5f526d6565a2b",
+    "gpu-speech-service/prompts/speaking_examiner_rubric_2027.md": "b70e4a88bdec416d936193039ee52e8f8b6bc809eb61c46fd7fc242eefa4c223",
+    "src/utils/examinerBackendClient.ts": "e6f500c561864c2bb33f07414e8ca77b87e6f11e324cf4674a65020dfe796635",
+    "src/utils/customGpuSpeechAdapter.ts": "97187a24e75822465e2708231dc8e9f3e2faf2e6e31acfb10b369875b5109bd2",
+    "src/utils/lexicalProfile2027.ts": "63cf7fb0aa4f79ba665e37b3f61d407b8b3b928e9423fb6712b5567f41d3c429",
+    "src/data/performanceBank2027.ts": "5587fdd72166dcef511cc97ca267e05cfc74f3c83d6a0acb4b0aee82227a1491",
+    "src/components/lab2027/AzurePronunciationPanel.tsx": "8126858f3e58d4c8017eb3be22b7b5a712a5ee0df3920b4404501e495bdfc306",
+    "src/pages/ExaminerLab2027Page.tsx": "3509bb3fd813426d9ed22835aff104d6c7d6f7cde4c5e3b69eedb006941d4f6b"
+  }
+}
