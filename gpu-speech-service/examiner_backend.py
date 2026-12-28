@@ -694,20 +694,19 @@ def call_openrouter_json(
     raise RuntimeError(err)
 
 
-def call_vertex_json(
+def call_aistudio_json(
     prompt: str,
     model_id: str = "gemini-3.8-flash",
     audio_bytes: Optional[bytes] = None,
     audio_mime: str = "audio/webm",
 ) -> Tuple[str, Dict[str, Any], bool, Optional[str]]:
     """
-    Call Google Cloud Vertex AI (`aiplatform.googleapis.com`) using VERTEX_API_KEY + VERTEX_PROJECT_ID.
-    Uses Mandy's post-paid Google Cloud Billing credit balance directly with enterprise privacy.
+    Call Google AI Studio (`generativelanguage.googleapis.com`) directly using GEMINI_API_KEY
+    from Modal secret `mandy-gemini-secret`.
     """
-    api_key = (os.getenv("VERTEX_API_KEY") or "").strip()
-    project_id = (os.getenv("VERTEX_PROJECT_ID") or "gen-lang-client-0035854571").strip()
+    api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     if not api_key:
-        raise RuntimeError("Missing VERTEX_API_KEY in Modal secret 'mandy-vertex-secret'.")
+        raise RuntimeError("Missing GEMINI_API_KEY in Modal secret 'mandy-gemini-secret'.")
 
     parts: List[Dict[str, Any]] = []
     audio_attached = False
@@ -724,7 +723,7 @@ def call_vertex_json(
                 }
             )
             audio_attached = True
-            audio_note = f"Vertex AI attached {round(len(mp3_bytes) / 1024)} KB MP3 audio."
+            audio_note = f"Google AI Studio attached {round(len(mp3_bytes) / 1024)} KB MP3 audio."
         elif len(audio_bytes) <= MAX_INLINE_AUDIO_BYTES:
             parts.append(
                 {
@@ -735,81 +734,48 @@ def call_vertex_json(
                 }
             )
             audio_attached = True
-            audio_note = f"Vertex AI attached {round(len(audio_bytes) / 1024)} KB raw audio."
+            audio_note = f"Google AI Studio attached {round(len(audio_bytes) / 1024)} KB raw audio."
         else:
             audio_note = "Audio exceeded 15 MB limit - graded from telemetry."
     parts.append({"text": prompt})
 
-    # Support `:flex` suffix on Vertex AI (`serviceTier: "FLEX"` for 50% off, with auto-fallback to Standard)
-    actual_model = model_id
-    use_flex = False
-    if model_id.endswith(":flex"):
-        actual_model = model_id[:-5]
-        use_flex = True
+    actual_model = model_id.strip() or "gemini-3.8-flash"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{actual_model}:generateContent?key={api_key}"
+    payload: Dict[str, Any] = {
+        "contents": [{"role": "user", "parts": parts}],
+        "generationConfig": {
+            "temperature": 0.0,
+            "responseMimeType": "application/json",
+        },
+    }
 
-    # Try Vertex AI global endpoint (v1 and v1beta1 — required for gemini-helium!) before regional us-central1
-    endpoints: List[str] = []
-    if project_id:
-        endpoints.append(
-            f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/global/publishers/google/models/{actual_model}:generateContent?key={api_key}"
-        )
-        endpoints.append(
-            f"https://aiplatform.googleapis.com/v1beta1/projects/{project_id}/locations/global/publishers/google/models/{actual_model}:generateContent?key={api_key}"
-        )
-        endpoints.append(
-            f"https://us-central1-aiplatform.googleapis.com/v1/projects/{project_id}/locations/us-central1/publishers/google/models/{actual_model}:generateContent?key={api_key}"
-        )
-    endpoints.append(
-        f"https://aiplatform.googleapis.com/v1/publishers/google/models/{actual_model}:generateContent?key={api_key}"
-    )
+    last_err = f"Google AI Studio ({actual_model}) failed."
+    for attempt in range(3):
+        try:
+            with httpx.Client(timeout=110.0 if audio_attached else 45.0) as client:
+                res = client.post(url, json=payload)
+            if res.status_code == 429 and attempt < 2:
+                time.sleep(2.5 * (attempt + 1))
+                continue
+            if res.status_code != 200:
+                last_err = f"Google AI Studio ({actual_model}) HTTP {res.status_code}: {res.text[:220]}"
+                break
+            data = res.json()
+            cands = data.get("candidates") or []
+            raw_text = ""
+            if cands:
+                c_parts = (cands[0].get("content") or {}).get("parts") or []
+                raw_text = "".join(str(p.get("text") or "") for p in c_parts)
+            if not raw_text:
+                last_err = f"Google AI Studio ({actual_model}) returned empty content."
+                break
+            return f"aistudio:{actual_model}", _extract_json_object(raw_text), audio_attached, audio_note
+        except Exception as exc:
+            last_err = f"Google AI Studio ({actual_model}) error: {exc}"
+            if attempt < 2:
+                time.sleep(1.5)
 
-    def _build_vertex_payload(flex_flag: bool) -> Dict[str, Any]:
-        pl: Dict[str, Any] = {
-            "contents": [{"role": "user", "parts": parts}],
-            "generationConfig": {
-                "temperature": 0.0,
-                "responseMimeType": "application/json",
-            },
-        }
-        if flex_flag:
-            pl["serviceTier"] = "FLEX"
-        return pl
-
-    errors: List[str] = []
-    tier_attempts = [True, False] if use_flex else [False]
-    for try_flex in tier_attempts:
-        payload = _build_vertex_payload(try_flex)
-        for url in endpoints:
-            tag = "global/v1beta1" if "/v1beta1/" in url else ("global/v1" if "/locations/global/" in url else ("us-central1" if "us-central1" in url else "express"))
-            try:
-                res = None
-                for attempt in range(3):
-                    with httpx.Client(timeout=110.0 if audio_attached else 45.0) as client:
-                        res = client.post(url, json=payload)
-                    if res.status_code == 429 and attempt < 2:
-                        time.sleep(2.5 * (attempt + 1))
-                        continue
-                    break
-                if res is None or res.status_code != 200:
-                    code = res.status_code if res is not None else 0
-                    txt = res.text[:160] if res is not None else "no response"
-                    errors.append(f"[{tag}{':flex' if try_flex else ''}] {code}: {txt}")
-                    continue
-                data = res.json()
-                cands = data.get("candidates") or []
-                raw_text = ""
-                if cands:
-                    c_parts = (cands[0].get("content") or {}).get("parts") or []
-                    raw_text = "".join(str(p.get("text") or "") for p in c_parts)
-                if not raw_text:
-                    errors.append(f"[{tag}] empty content")
-                    continue
-                label_suffix = ":flex" if try_flex else ""
-                return f"vertex:{actual_model}{label_suffix}", _extract_json_object(raw_text), audio_attached, audio_note
-            except Exception as exc:
-                errors.append(f"[{tag}] err: {exc}")
-
-    raise RuntimeError(f"Vertex AI ({model_id}) failed: " + " | ".join(errors[:4]))
+    raise RuntimeError(last_err)
 
 
 def call_examiner_llm(
@@ -820,12 +786,11 @@ def call_examiner_llm(
     fast_mode: bool = False,
 ) -> Tuple[str, Dict[str, Any], bool, Optional[str]]:
     has_or = bool((os.getenv("OPENROUTER_API_KEY") or "").strip())
-    has_vertex = bool((os.getenv("VERTEX_API_KEY") or "").strip())
     chosen = (llm_model or "").strip()
 
-    if chosen.startswith("vertex:"):
-        v_model = chosen[len("vertex:") :].strip() or "gemini-3.8-flash"
-        return call_vertex_json(prompt, model_id=v_model, audio_bytes=audio_bytes, audio_mime=audio_mime)
+    if chosen.startswith("aistudio:"):
+        ai_model = chosen[len("aistudio:") :].strip() or "gemini-3.8-flash"
+        return call_aistudio_json(prompt, model_id=ai_model, audio_bytes=audio_bytes, audio_mime=audio_mime)
 
     if has_or and chosen != "direct_gemini":
         if not chosen or chosen == "auto":
@@ -833,9 +798,6 @@ def call_examiner_llm(
         else:
             target = chosen
         return call_openrouter_json(prompt, model_id=target, audio_bytes=audio_bytes)
-
-    if has_vertex and chosen != "direct_gemini":
-        return call_vertex_json(prompt, model_id="gemini-3.8-flash", audio_bytes=audio_bytes, audio_mime=audio_mime)
 
     return call_gemini_json(
         prompt,

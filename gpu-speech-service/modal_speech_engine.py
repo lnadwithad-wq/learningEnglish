@@ -1243,7 +1243,6 @@ class IeltsSpeechEngine:
     secrets=[
         modal.Secret.from_name("mandy-gemini-secret"),
         modal.Secret.from_name("mandy-openrouter-secret"),
-        modal.Secret.from_name("mandy-vertex-secret"),
     ],
 )
 @modal.asgi_app()
@@ -1276,7 +1275,6 @@ def web_api():
             "examiner_backend": True,
             "gemini_key_configured": bool(os.getenv("GEMINI_API_KEY")),
             "openrouter_key_configured": bool(os.getenv("OPENROUTER_API_KEY")),
-            "vertex_key_configured": bool(os.getenv("VERTEX_API_KEY")),
         }
 
     @api.get("/recent-results")
