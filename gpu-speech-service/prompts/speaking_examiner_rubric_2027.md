@@ -129,6 +129,11 @@ Return ONLY valid JSON matching this exact key order. Populate `criterion_eviden
 }
 ```
 
+### OUTPUT HYGIENE RULES
+- **AUDIO PRESENT RULE:** When audio is attached, NEVER write "No raw audio is attached" or "raw audio is unavailable" disclaimers — listen directly to the attached audio for Pronunciation and Fluency.
+- **GRA vs. LR BOUNDARY:** Assign structural, morphological, tense, auxiliary, and article omissions to `GRA`; assign word choice and collocation accuracy to `LR`. Never log the exact same quote span twice.
+- **CLEAN CORRECTIONS:** Put an actual natural spoken rewrite in `correction` (never meta-advice like "Vary sentence openers...").
+
 ## 4. DYNAMIC SESSION INPUT (APPENDED AT BOTTOM FOR IMPLICIT CACHE HITS)
 - Part: {{PART}}
 - Prompt: {{QUESTION}}

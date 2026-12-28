@@ -723,9 +723,9 @@ def call_aistudio_json(
     parts: List[Dict[str, Any]] = []
     audio_attached = False
     audio_note: Optional[str] = None
-    if audio_bytes:
+    if audio_bytes and len(audio_bytes) >= 1024:
         mp3_bytes = _convert_bytes_to_light_mp3(audio_bytes)
-        if mp3_bytes and len(mp3_bytes) <= MAX_INLINE_AUDIO_BYTES:
+        if mp3_bytes and 1024 <= len(mp3_bytes) <= MAX_INLINE_AUDIO_BYTES:
             parts.append(
                 {
                     "inlineData": {
@@ -736,7 +736,7 @@ def call_aistudio_json(
             )
             audio_attached = True
             audio_note = f"Google AI Studio ({tier_tag}) attached {round(len(mp3_bytes) / 1024)} KB MP3 audio."
-        elif len(audio_bytes) <= MAX_INLINE_AUDIO_BYTES:
+        elif 1024 <= len(audio_bytes) <= MAX_INLINE_AUDIO_BYTES:
             parts.append(
                 {
                     "inlineData": {
@@ -748,7 +748,9 @@ def call_aistudio_json(
             audio_attached = True
             audio_note = f"Google AI Studio ({tier_tag}) attached {round(len(audio_bytes) / 1024)} KB raw audio."
         else:
-            audio_note = "Audio exceeded 15 MB limit - graded from telemetry."
+            audio_note = "Audio exceeded 15 MB limit or failed encoding - graded from telemetry."
+    elif audio_bytes:
+        audio_note = f"Audio blob too small ({len(audio_bytes)} bytes) - graded from telemetry."
     parts.append({"text": prompt})
 
     actual_model = model_id.strip() or "gemini-helium"
@@ -759,49 +761,89 @@ def call_aistudio_json(
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{actual_model}:generateContent?key={api_key}"
 
-    payload: Dict[str, Any] = {
-        "contents": [{"role": "user", "parts": parts}],
-        "generationConfig": {
-            "temperature": 0.0,
-            "responseMimeType": "application/json",
-        },
-    }
-    if use_flex:
-        # Official Google AI Studio REST parameter for 50%-off Flex tier (lowercase "flex").
-        # NEVER silently fall back to Standard (2x price) when user explicitly selected :flex!
-        payload["service_tier"] = "flex"
+    def _looks_like_aistudio_audio_drop(obj: Dict[str, Any]) -> bool:
+        blob_txt = json.dumps(
+            {
+                "ev": obj.get("criterion_evidence") or obj.get("criterion_rationale") or "",
+                "flags": obj.get("teacher_review_flags") or [],
+            }
+        )
+        return bool(
+            re.search(
+                r"\bno\s+(?:raw\s+)?audio\b|\bwithout\s+(?:raw\s+)?audio\b|\b(?:raw\s+)?audio\s+(?:file\s+)?is\s+(?:not\s+attached|unavailable)\b",
+                blob_txt,
+                flags=re.IGNORECASE,
+            )
+        )
 
-    req_timeout = 300.0 if use_flex else (110.0 if audio_attached else 45.0)
-    last_err = f"Google AI Studio ({tier_tag}:{model_id}) failed."
-    for attempt in range(3):
-        try:
-            with httpx.Client(timeout=req_timeout) as client:
-                res = client.post(url, json=payload)
-            if res.status_code in (429, 503) and attempt < 2:
-                time.sleep(3.0 * (attempt + 1))
-                continue
-            if res.status_code != 200:
-                last_err = f"Google AI Studio ({tier_tag}:{model_id}) HTTP {res.status_code}: {res.text[:260]}"
-                break
-            data = res.json()
-            cands = data.get("candidates") or []
-            raw_text = ""
-            if cands:
-                c_parts = (cands[0].get("content") or {}).get("parts") or []
-                raw_text = "".join(str(p.get("text") or "") for p in c_parts)
-            if not raw_text:
-                last_err = f"Google AI Studio ({tier_tag}:{model_id}) returned empty content."
-                break
-            suffix = ":flex" if use_flex else ""
-            tier_confirm = " [service_tier=flex]" if use_flex else " [standard]"
-            full_note = f"{audio_note or ''}{tier_confirm}".strip()
-            return f"{tier_tag}:{actual_model}{suffix}", _extract_json_object(raw_text), audio_attached, full_note
-        except Exception as exc:
-            last_err = f"Google AI Studio ({tier_tag}:{model_id}) error: {exc}"
-            if attempt < 2:
-                time.sleep(2.0)
+    def _post_aistudio(req_parts: List[Dict[str, Any]]) -> Tuple[Optional[Dict[str, Any]], str]:
+        payload: Dict[str, Any] = {
+            "contents": [{"role": "user", "parts": req_parts}],
+            "generationConfig": {
+                "temperature": 0.0,
+                "responseMimeType": "application/json",
+            },
+        }
+        if use_flex:
+            # Official Google AI Studio REST parameter for 50%-off Flex tier (lowercase "flex").
+            # NEVER silently fall back to Standard (2x price) when user explicitly selected :flex!
+            payload["service_tier"] = "flex"
 
-    raise RuntimeError(last_err)
+        req_timeout = 300.0 if use_flex else (110.0 if audio_attached else 45.0)
+        err_msg = f"Google AI Studio ({tier_tag}:{model_id}) failed."
+        for attempt in range(3):
+            try:
+                with httpx.Client(timeout=req_timeout) as client:
+                    res = client.post(url, json=payload)
+                if res.status_code in (429, 503) and attempt < 2:
+                    time.sleep(3.0 * (attempt + 1))
+                    continue
+                if res.status_code != 200:
+                    return None, f"Google AI Studio ({tier_tag}:{model_id}) HTTP {res.status_code}: {res.text[:260]}"
+                data = res.json()
+                cands = data.get("candidates") or []
+                raw_text = ""
+                if cands:
+                    c_parts = (cands[0].get("content") or {}).get("parts") or []
+                    raw_text = "".join(str(p.get("text") or "") for p in c_parts)
+                if not raw_text:
+                    return None, f"Google AI Studio ({tier_tag}:{model_id}) returned empty content."
+                return _extract_json_object(raw_text), ""
+            except Exception as exc:
+                err_msg = f"Google AI Studio ({tier_tag}:{model_id}) error: {exc}"
+                if attempt < 2:
+                    time.sleep(2.0)
+        return None, err_msg
+
+    parsed_obj, last_err = _post_aistudio(parts)
+    if parsed_obj is None:
+        raise RuntimeError(last_err)
+
+    suffix = ":flex" if use_flex else ""
+    tier_confirm = " [service_tier=flex]" if use_flex else " [standard]"
+
+    # P0 Silent Audio-Drop Guard: if audio was attached but model claims "no raw audio",
+    # retry ONCE on the EXACT SAME tier (never silently escalating Flex -> Standard!).
+    if audio_attached and _looks_like_aistudio_audio_drop(parsed_obj):
+        retry_parts = list(parts[:-1]) + [
+            {
+                "text": (
+                    "CRITICAL: The candidate's MP3 audio IS attached in the inlineData part above. "
+                    "Listen directly to that audio for Pronunciation and Fluency. "
+                    "Do NOT claim audio is missing or unavailable.\n\n" + prompt
+                )
+            }
+        ]
+        parsed_retry, _ = _post_aistudio(retry_parts)
+        if parsed_retry is not None and not _looks_like_aistudio_audio_drop(parsed_retry):
+            full_note = f"{audio_note or ''} [retried audio-drop cleanly]{tier_confirm}".strip()
+            return f"{tier_tag}:{actual_model}{suffix}", parsed_retry, True, full_note
+        # Still claimed no audio -> record audio_attached=False honestly so telemetry never lies!
+        full_note = f"{audio_note or ''} [WARNING: model ignored attached audio]{tier_confirm}".strip()
+        return f"{tier_tag}:{actual_model}{suffix}", parsed_obj, False, full_note
+
+    full_note = f"{audio_note or ''}{tier_confirm}".strip()
+    return f"{tier_tag}:{actual_model}{suffix}", parsed_obj, audio_attached, full_note
 
 
 def call_examiner_llm(
@@ -846,6 +888,84 @@ def call_examiner_llm(
         audio_mime=audio_mime,
         models=GEMINI_FAST_MODELS if fast_mode else GEMINI_EXAMINER_MODELS,
     )
+
+
+_META_ADVICE_RE = re.compile(
+    r"^(?:vary|avoid|use more|try to|consider|add more|make sure|remember to|focus on|improve|reduce)\b",
+    flags=re.IGNORECASE,
+)
+
+
+def _norm_span(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9'\s]", " ", (text or "").lower())).strip()
+
+
+def _validate_and_clean_mistakes(
+    mistakes: List[Dict[str, Any]],
+    transcript: str,
+    overall_band: float,
+) -> List[Dict[str, Any]]:
+    """
+    P1 Deterministic Mistake Post-Processing Validators:
+      1. Deduplicate by normalized quote (keep highest severity_rank)
+      2. Drop no-ops where norm(quote) == norm(correction)
+      3. Reject meta-advice in correction (instead of a real spoken rewrite)
+      4. Suppress low-value style nitpicks on Band 8.5-9.0 outputs
+      5. Split `transcript_quote` (exact substring of ASR transcript) vs `audio_heard_quote`
+    """
+    if not isinstance(mistakes, list):
+        return []
+
+    tr_lower = (transcript or "").lower()
+    seen: Dict[str, Dict[str, Any]] = {}
+
+    for raw in mistakes:
+        if not isinstance(raw, dict):
+            continue
+        quote = str(raw.get("quote") or "").strip()
+        correction = str(raw.get("correction") or "").strip()
+        if not quote:
+            continue
+
+        nq = _norm_span(quote)
+        nc = _norm_span(correction)
+        if not nq:
+            continue
+
+        # 2. Drop no-ops (e.g. ASR auto-corrected the quote to match correction)
+        if nc and nq == nc:
+            continue
+
+        # 3. Reject meta-advice in correction
+        if correction and _META_ADVICE_RE.match(correction):
+            continue
+
+        sev = int(raw.get("severity_rank") or 5)
+
+        # 4. Suppress low-value style nitpicks on Band 8.5-9.0
+        if overall_band >= 8.5 and sev < 5:
+            continue
+
+        # 5. Split transcript_quote vs audio_heard_quote for clean UI highlighting
+        item = dict(raw)
+        pos = tr_lower.find(quote.lower())
+        if pos != -1:
+            item["transcript_quote"] = (transcript or "")[pos : pos + len(quote)]
+            item["audio_heard_quote"] = None
+        else:
+            item["transcript_quote"] = None
+            item["audio_heard_quote"] = quote
+
+        # 1. Deduplicate by normalized quote (keep highest severity_rank)
+        prev = seen.get(nq)
+        if prev is None or int(prev.get("severity_rank") or 0) < sev:
+            seen[nq] = item
+
+    cleaned = list(seen.values())
+    cleaned.sort(key=lambda m: int(m.get("severity_rank") or 0), reverse=True)
+    if overall_band >= 8.5:
+        cleaned = cleaned[:3]
+    return cleaned
 
 
 def grade_speaking_backend(
@@ -896,6 +1016,21 @@ def grade_speaking_backend(
         }
         tt_clean["lexical_profile"] = lp_clean
         compact_telemetry["text_telemetry"] = tt_clean
+
+    # P2 Schema Hygiene: ensure `part` matches actual module (fixes 'part3' hardcoded on SP_FULL)
+    compact_telemetry["part"] = part
+
+    # P2 Short-Clip Guardrail (<75s): flag trimmed excerpts so Fluency doesn't compare against full-test norms
+    dur_val = float(
+        compact_telemetry.get("duration_sec")
+        or (compact_telemetry.get("fluency_metrics") or {}).get("duration_sec")
+        or 0.0
+    )
+    if 0.0 < dur_val < 75.0:
+        compact_telemetry["short_clip"] = True
+        compact_telemetry["short_clip_note"] = (
+            "Short trimmed clip (<75s): AR/SR naturally runs higher without interviewer turns."
+        )
 
     # Gate noisy HFL error lists from LLM when hfl_error_rate <= 0.40 (aligner/accent zone);
     # keep active when > 0.40 where it genuinely detects Band 3-5 intelligibility breakdowns.
@@ -969,6 +1104,11 @@ def grade_speaking_backend(
         }
 
     audited = apply_speaking_band_gates(raw_scores_in, compact_telemetry, merged_flags)
+    cleaned_mistakes = _validate_and_clean_mistakes(
+        parsed.get("full_mistake_inventory") or [],
+        transcript or "",
+        float(audited.get("overall_band") or 0.0),
+    )
     return {
         "modelUsed": model_used,
         "audioAttached": audio_attached,
@@ -976,7 +1116,7 @@ def grade_speaking_backend(
         "audited": audited,
         "rationale": rationale_out,
         "teacherReviewFlags": parsed.get("teacher_review_flags") or [],
-        "mistakes": parsed.get("full_mistake_inventory") or [],
+        "mistakes": cleaned_mistakes,
         "upgraded_model_snippet": parsed.get("upgraded_model_snippet") or "",
         "rawGeminiOutput": parsed,
         "telemetrySentToGemini": compact_telemetry,
