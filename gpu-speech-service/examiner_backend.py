@@ -751,41 +751,55 @@ def call_aistudio_json(
             audio_note = "Audio exceeded 15 MB limit - graded from telemetry."
     parts.append({"text": prompt})
 
-    actual_model = model_id.strip() or "gemini-3.8-flash"
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{actual_model}:generateContent?key={api_key}"
-    payload: Dict[str, Any] = {
-        "contents": [{"role": "user", "parts": parts}],
-        "generationConfig": {
-            "temperature": 0.0,
-            "responseMimeType": "application/json",
-        },
-    }
+    actual_model = model_id.strip() or "gemini-helium"
+    use_flex = False
+    if actual_model.endswith(":flex"):
+        actual_model = actual_model[:-5]
+        use_flex = True
 
-    last_err = f"Google AI Studio ({tier_tag}:{actual_model}) failed."
-    for attempt in range(3):
-        try:
-            with httpx.Client(timeout=110.0 if audio_attached else 45.0) as client:
-                res = client.post(url, json=payload)
-            if res.status_code == 429 and attempt < 2:
-                time.sleep(2.5 * (attempt + 1))
-                continue
-            if res.status_code != 200:
-                last_err = f"Google AI Studio ({tier_tag}:{actual_model}) HTTP {res.status_code}: {res.text[:220]}"
-                break
-            data = res.json()
-            cands = data.get("candidates") or []
-            raw_text = ""
-            if cands:
-                c_parts = (cands[0].get("content") or {}).get("parts") or []
-                raw_text = "".join(str(p.get("text") or "") for p in c_parts)
-            if not raw_text:
-                last_err = f"Google AI Studio ({tier_tag}:{actual_model}) returned empty content."
-                break
-            return f"{tier_tag}:{actual_model}", _extract_json_object(raw_text), audio_attached, audio_note
-        except Exception as exc:
-            last_err = f"Google AI Studio ({tier_tag}:{actual_model}) error: {exc}"
-            if attempt < 2:
-                time.sleep(1.5)
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{actual_model}:generateContent?key={api_key}"
+
+    def _build_payload(flex_flag: bool) -> Dict[str, Any]:
+        pl: Dict[str, Any] = {
+            "contents": [{"role": "user", "parts": parts}],
+            "generationConfig": {
+                "temperature": 0.0,
+                "responseMimeType": "application/json",
+            },
+        }
+        if flex_flag:
+            pl["serviceTier"] = "FLEX"
+        return pl
+
+    last_err = f"Google AI Studio ({tier_tag}:{model_id}) failed."
+    tier_attempts = [True, False] if use_flex else [False]
+    for try_flex in tier_attempts:
+        payload = _build_payload(try_flex)
+        for attempt in range(3):
+            try:
+                with httpx.Client(timeout=110.0 if audio_attached else 45.0) as client:
+                    res = client.post(url, json=payload)
+                if res.status_code == 429 and attempt < 2:
+                    time.sleep(2.5 * (attempt + 1))
+                    continue
+                if res.status_code != 200:
+                    last_err = f"Google AI Studio ({tier_tag}:{actual_model}{':flex' if try_flex else ''}) HTTP {res.status_code}: {res.text[:220]}"
+                    break
+                data = res.json()
+                cands = data.get("candidates") or []
+                raw_text = ""
+                if cands:
+                    c_parts = (cands[0].get("content") or {}).get("parts") or []
+                    raw_text = "".join(str(p.get("text") or "") for p in c_parts)
+                if not raw_text:
+                    last_err = f"Google AI Studio ({tier_tag}:{actual_model}) returned empty content."
+                    break
+                suffix = ":flex" if try_flex else ""
+                return f"{tier_tag}:{actual_model}{suffix}", _extract_json_object(raw_text), audio_attached, audio_note
+            except Exception as exc:
+                last_err = f"Google AI Studio ({tier_tag}:{actual_model}) error: {exc}"
+                if attempt < 2:
+                    time.sleep(1.5)
 
     raise RuntimeError(last_err)
 
