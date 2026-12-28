@@ -47,10 +47,17 @@ async function shrinkLargeAudioIfNeeded(blob: Blob): Promise<Blob> {
   }
 }
 
+export interface QualityGateResult2027 {
+  status: 'PASS' | 'HOLD_FOR_REVIEW';
+  reasons: string[];
+  student_message: string;
+}
+
 export interface BackendSpeakingGradeResponse {
   modelUsed: string;
   audioAttached: boolean;
   audioAttachNote?: string;
+  qualityGate?: QualityGateResult2027;
   audited: {
     criteria: { FC: number; LR: number; GRA: number; P: number };
     raw_average: number;

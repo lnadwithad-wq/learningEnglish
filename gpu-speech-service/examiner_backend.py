@@ -1109,10 +1109,41 @@ def grade_speaking_backend(
         transcript or "",
         float(audited.get("overall_band") or 0.0),
     )
+
+    # Layer 2: Automatic Quality Gate (never publish garbage to a student!)
+    gate_reasons: List[str] = []
+    if audio_bytes and len(audio_bytes) >= 1024 and not audio_attached:
+        gate_reasons.append("AUDIO_DROP")
+    snr_val = compact_telemetry.get("snr_db")
+    if snr_val is not None:
+        try:
+            if 0.0 < float(snr_val) < 15.0:
+                gate_reasons.append("LOW_SNR")
+        except (TypeError, ValueError):
+            pass
+    tr_words = len((transcript or "").strip().split())
+    if dur_val >= 15.0 and (tr_words / (dur_val / 60.0)) < 20.0:
+        gate_reasons.append("EMPTY_TRANSCRIPT")
+    crit_map = audited.get("criteria") or {}
+    if not all(float(crit_map.get(c) or 0) > 0 for c in ("FC", "LR", "GRA", "P")) or float(audited.get("overall_band") or 0) <= 0:
+        gate_reasons.append("INVALID_SCHEMA")
+
+    quality_gate = {
+        "status": "HOLD_FOR_REVIEW" if gate_reasons else "PASS",
+        "reasons": gate_reasons,
+        "student_message": (
+            "Your recording is under a quick quality check with your teacher so we can make sure your score is accurate. "
+            "We'll notify you shortly, or give you a free retake if the audio didn't come through cleanly."
+            if gate_reasons
+            else "Quality check passed."
+        ),
+    }
+
     return {
         "modelUsed": model_used,
         "audioAttached": audio_attached,
         "audioAttachNote": audio_note,
+        "qualityGate": quality_gate,
         "audited": audited,
         "rationale": rationale_out,
         "teacherReviewFlags": parsed.get("teacher_review_flags") or [],

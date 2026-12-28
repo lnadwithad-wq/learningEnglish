@@ -51,6 +51,14 @@ export interface PerformanceSession2027 {
   mistake_count: number;
   /** Optional teacher/official ground-truth band for calibration benchmarking */
   official_band_label?: string;
+  /** Layer 2 + Layer 3 Quality Gate & Teacher Review Queue status */
+  quality_gate?: {
+    status: 'PASS' | 'HOLD_FOR_REVIEW';
+    reasons: string[];
+    student_message?: string;
+    resolved_action?: 'published' | 'retake_unlocked' | 'rerun';
+    resolved_at?: string;
+  };
 }
 
 export interface StoredPastMistake2027 extends MistakeItem2027 {
@@ -194,6 +202,26 @@ export function updateSessionOfficialLabel(
   const next = loadPerformanceBank().map((s) =>
     s.session_id === sessionId ? { ...s, official_band_label: officialBand } : s
   );
+  return persistPerformanceBankSafe(next);
+}
+
+export function resolveSessionQualityGate(
+  sessionId: string,
+  action: 'published' | 'retake_unlocked' | 'rerun'
+): PerformanceSession2027[] {
+  const next = loadPerformanceBank().map((s) => {
+    if (s.session_id !== sessionId) return s;
+    return {
+      ...s,
+      quality_gate: {
+        status: action === 'published' ? ('PASS' as const) : (s.quality_gate?.status || 'HOLD_FOR_REVIEW'),
+        reasons: s.quality_gate?.reasons || [],
+        student_message: s.quality_gate?.student_message,
+        resolved_action: action,
+        resolved_at: new Date().toISOString(),
+      },
+    };
+  });
   return persistPerformanceBankSafe(next);
 }
 

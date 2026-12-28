@@ -79,6 +79,7 @@ import {
   loadPastMistakes,
   loadPerformanceBank,
   loadSessionAudioBlob,
+  resolveSessionQualityGate,
   runLongitudinalDiagnostic,
   saveFeedbackPreferences,
   saveSessionAudioBlob,
@@ -92,6 +93,7 @@ import {
 } from '../data/performanceBank2027';
 import { BearProgressBar } from '../components/BearProgressBar';
 import { AzurePronunciationPanel } from '../components/lab2027/AzurePronunciationPanel';
+import { MicRoomPreCheck } from '../components/lab2027/MicRoomPreCheck';
 import {
   VoiceRecordTranscribeButton,
   stopAllVoiceRecorders,
@@ -1041,6 +1043,7 @@ export function ExaminerLab2027Page() {
             telemetry_sent_to_gemini: telemetrySentToGemini,
             mistake_count: mistakes.length,
             official_band_label: item.officialBandLabel.trim() || undefined,
+            quality_gate: backendRes.qualityGate,
           };
           setSessions(appendPerformanceSession(sessionRec));
           setPastMistakes(appendPastMistakes(sessId, mod, mistakes));
@@ -1353,6 +1356,7 @@ export function ExaminerLab2027Page() {
             raw_gemini_output: rawGeminiOutput,
             telemetry_sent_to_gemini: telemetrySentToGemini,
             mistake_count: mistakes.length,
+            quality_gate: backendRes.qualityGate,
           })
         );
         setPastMistakes(appendPastMistakes(sessId, mod, mistakes));
@@ -2029,6 +2033,9 @@ export function ExaminerLab2027Page() {
                 ))}
               </div>
             </div>
+
+            {/* Layer 1: 5-Second Mic & Room Pre-Check ($0 API Cost) */}
+            <MicRoomPreCheck />
 
             {/* 2-Speaker Official Benchmark Filter (Part 1, Part 3, Full Test) */}
             {(spPart === 'part1' || spPart === 'part3' || spPart === 'full_test') && (
@@ -3222,6 +3229,95 @@ export function ExaminerLab2027Page() {
          ========================================================= */}
       {tab === 'bank' && (
         <div className="stack-lg">
+          {/* Layer 3: Teacher Review Queue (Held Edge-Case Sessions) */}
+          {(() => {
+            const heldSessions = sessions.filter(
+              (s) => s.quality_gate?.status === 'HOLD_FOR_REVIEW' && !s.quality_gate?.resolved_action
+            );
+            if (heldSessions.length === 0) return null;
+            return (
+              <section className="lab-dnd-card stack-md" style={{ borderColor: '#f0c3ce' }}>
+                <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+                  <div>
+                    <span className="eyebrow" style={{ color: '#9c2d50' }}>
+                      Teacher Review Queue ({heldSessions.length} held)
+                    </span>
+                    <p className="muted" style={{ fontSize: 12.5, marginTop: 2 }}>
+                      Auto-held by Layer 2 Quality Gate so students never receive an unreliable score.
+                    </p>
+                  </div>
+                </div>
+                <div className="stack-sm">
+                  {heldSessions.map((hs) => (
+                    <div key={hs.session_id} className="lab-dnd-row stack-xs">
+                      <div className="row-between" style={{ gap: 8, flexWrap: 'wrap' }}>
+                        <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                          <span className="lab-tag-pink">{hs.module}</span>
+                          <strong style={{ fontSize: 13.5 }}>{hs.question.slice(0, 70)}</strong>
+                          {(hs.quality_gate?.reasons || []).map((r) => (
+                            <span key={r} className="pill pill-rose" style={{ fontSize: 11 }}>
+                              {r}
+                            </span>
+                          ))}
+                          {hs.overall_band !== undefined && (
+                            <span className="lab-tag-neutral">
+                              Held Band {hs.overall_band.toFixed(1)}
+                            </span>
+                          )}
+                        </div>
+                        <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                          <button
+                            type="button"
+                            className="lab-btn jades sm"
+                            onClick={() => {
+                              setSessions(resolveSessionQualityGate(hs.session_id, 'published'));
+                              showToast('Verified & published to student');
+                            }}
+                          >
+                            Verify & Publish
+                          </button>
+                          <button
+                            type="button"
+                            className="lab-btn-quiet"
+                            style={{ padding: '6px 12px', fontSize: 12 }}
+                            onClick={() => {
+                              setSessions(resolveSessionQualityGate(hs.session_id, 'retake_unlocked'));
+                              showToast('Free retake unlocked');
+                            }}
+                          >
+                            Unlock Free Retake
+                          </button>
+                          <button
+                            type="button"
+                            className="lab-btn-quiet"
+                            style={{ padding: '6px 12px', fontSize: 12 }}
+                            onClick={async () => {
+                              const blob = await loadSessionAudioBlob(hs.session_id);
+                              setSpPrompt(hs.question);
+                              setSpTranscript(hs.transcript_or_essay);
+                              if (blob) {
+                                setSpAudioBlob(blob);
+                              }
+                              setSessions(resolveSessionQualityGate(hs.session_id, 'rerun'));
+                              setTab('speaking_b');
+                              showToast('Loaded held session into Speaking Mock to rerun');
+                            }}
+                          >
+                            Load to Rerun
+                          </button>
+                        </div>
+                      </div>
+                      <p className="muted" style={{ fontSize: 12.5 }}>
+                        {hs.transcript_or_essay.slice(0, 180)}
+                        {hs.transcript_or_essay.length > 180 ? '...' : ''}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          })()}
+
           <section className="lab-dnd-card stack-md">
             <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
               <div>
