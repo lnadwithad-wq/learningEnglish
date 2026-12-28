@@ -333,7 +333,8 @@ def compute_praat_acoustics(
     int_p15 = float(np.percentile(int_vals, 15)) if len(int_vals) > 5 else 45.0
     int_p10 = float(np.percentile(int_vals, 10)) if len(int_vals) > 5 else 42.0
     snr_db = round(int_p90 - int_p15, 1)
-    silence_thresh_db = min(int_p90 - 8.0, max(int_p90 - 25.0, int_p10 + 6.0))
+    # Recalibrated Praat 250 ms silence floor for compressed MP3 audio (fixes PTR >= 92% / 0-pause collapse)
+    silence_thresh_db = min(int_p90 - 10.0, max(int_p90 - 18.0, int_p10 + 8.0))
 
     # Detect contiguous acoustic silence intervals >= 250 ms directly from Praat intensity
     pause_cutoff_ms = 250
@@ -1054,6 +1055,7 @@ class IeltsSpeechEngine:
             lfl_examples: List[Dict[str, Any]] = []
             word_scores: List[float] = []
             total_phonemes = 0
+            hfl_phoneme_count = 0
 
             raw_word_texts = [w["word"] for w in words]
             ipa_us_all = batch_espeak_ipa(raw_word_texts, "en-us") if accent in ("en-US", "auto") else []
@@ -1091,6 +1093,8 @@ class IeltsSpeechEngine:
                 word_scores.append(w_score)
                 for ph in ph_list:
                     total_phonemes += 1
+                    if str(ph.get("fl_tier", "")).startswith("HFL"):
+                        hfl_phoneme_count += 1
                     # Exact GOPMargin mismatch cutoff: accuracy_score < 66 corresponds to margin < 0.0
                     # (competing non-blank phoneme outside allophone group strictly beat the target)
                     if ph["accuracy_score"] < 66:
@@ -1183,23 +1187,26 @@ class IeltsSpeechEngine:
                         "lemmas": spacy_lemmas,
                     },
                     "fluency_metrics": fm,
+                    "diarization_audit": diarization_summary,
                     "azure_raw_averages": {
                         "accuracy": acc_avg,
                         "fluency": fluency_score,
                         "completeness": 100.0 if words else 0.0,
                         "prosody": prosody_score,
-                        "unexpected_breaks_gt_075": fm["mid_clause_pauses"],
+                        "mid_clause_pauses_250ms": fm["mid_clause_pauses"],
+                        "unexpected_breaks_gt_075": None,
                         "missing_breaks_gt_075": 0,
                     },
                     "phonetic_load_analysis": {
                         "total_phonemes": total_phonemes,
+                        "hfl_phoneme_count": hfl_phoneme_count,
                         "gop_margin_mean": gop_margin_mean,
                         "hfl_error_count": len(hfl_errors),
-                        "hfl_error_rate": round(len(hfl_errors) / max(1, total_phonemes), 4),
-                        # Above Band 6, 20-38% HFL is aligner/accent noise; >40% catches true Band 3-5 breakdowns
+                        "hfl_error_rate": round(len(hfl_errors) / max(1, hfl_phoneme_count), 4),
+                        # Above Band 6, <=40% HFL is aligner/accent noise; >40% catches true Band 3-5 breakdowns
                         "hfl_low_confidence": bool(
                             fm["AR_syll_per_min"] > 260.0
-                            or (len(hfl_errors) / max(1, total_phonemes)) <= 0.40
+                            or (len(hfl_errors) / max(1, hfl_phoneme_count)) <= 0.40
                         ),
                         "lfl_accent_only_count": len(lfl_examples),
                         "top_hfl_errors": hfl_errors[:10],

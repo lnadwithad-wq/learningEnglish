@@ -50,6 +50,7 @@ async function shrinkLargeAudioIfNeeded(blob: Blob): Promise<Blob> {
 export interface QualityGateResult2027 {
   status: 'PASS' | 'HOLD_FOR_REVIEW';
   reasons: string[];
+  warnings?: string[];
   student_message: string;
 }
 

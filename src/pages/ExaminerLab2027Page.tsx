@@ -928,7 +928,7 @@ export function ExaminerLab2027Page() {
 
         try {
           // 1. Acoustic + Neural STT pass (respects per-item stripExaminer toggle!)
-          const gpuPart: 'part1' | 'part2' | 'part3' = item.part === 'full_test' ? 'part3' : item.part;
+          const azurePart: 'part1' | 'part2' | 'part3' = item.part === 'full_test' ? 'part3' : item.part;
           let analysis: AudioAnalysisResult;
           if (speechEngine === 'custom_gpu') {
             if (!customGpuUrl.trim()) {
@@ -936,14 +936,14 @@ export function ExaminerLab2027Page() {
             }
             analysis = await analyzeWithCustomGpu({
               audioBlob: item.file,
-              part: gpuPart,
+              part: item.part,
               accent: accentTarget,
               stripExaminer: item.stripExaminer && item.part !== 'part2',
               swapSpeaker: swapSpeakerCluster,
               baseUrl: customGpuUrl.trim(),
             });
           } else {
-            analysis = await analyzeRecordedAudio({ audioBlob: item.file, part: gpuPart });
+            analysis = await analyzeRecordedAudio({ audioBlob: item.file, part: azurePart });
             setUsedAzureSec(azureQuotaController.getUsedSeconds());
           }
 

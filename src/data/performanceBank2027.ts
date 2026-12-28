@@ -55,6 +55,7 @@ export interface PerformanceSession2027 {
   quality_gate?: {
     status: 'PASS' | 'HOLD_FOR_REVIEW';
     reasons: string[];
+    warnings?: string[];
     student_message?: string;
     resolved_action?: 'published' | 'retake_unlocked' | 'rerun';
     resolved_at?: string;

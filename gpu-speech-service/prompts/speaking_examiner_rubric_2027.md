@@ -132,7 +132,13 @@ Return ONLY valid JSON matching this exact key order. Populate `criterion_eviden
 ### OUTPUT HYGIENE RULES
 - **AUDIO PRESENT RULE:** When audio is attached, NEVER write "No raw audio is attached" or "raw audio is unavailable" disclaimers — listen directly to the attached audio for Pronunciation and Fluency.
 - **GRA vs. LR BOUNDARY:** Assign structural, morphological, tense, auxiliary, and article omissions to `GRA`; assign word choice and collocation accuracy to `LR`. Never log the exact same quote span twice.
-- **CLEAN CORRECTIONS:** Put an actual natural spoken rewrite in `correction` (never meta-advice like "Vary sentence openers...").
+- **CANONICAL `error_type` ENUM (USE ONLY THESE EXACT TAGS SO RECURRING MISTAKES TRACK CLEANLY):**
+  - `FC`: `fc_language_hesitation`, `fc_mid_clause_pause`, `fc_repetition_restart`, `fc_cohesion_gap`, `fc_short_turn`, `fc_off_topic_tangent`
+  - `LR`: `lr_collocation_slip`, `lr_word_choice`, `lr_word_form`, `lr_idiom_inaccuracy`, `lr_lexical_repetition`, `lr_register_mismatch`
+  - `GRA`: `gra_article_omission`, `gra_preposition`, `gra_tense_aspect`, `gra_subject_verb_agreement`, `gra_plural_countability`, `gra_word_order`, `gra_clause_structure`, `gra_pronoun_reference`, `gra_modal_conditional`, `gra_missing_auxiliary`
+  - `P`: `p_vowel_contrast`, `p_consonant_clarity`, `p_final_consonant_drop`, `p_word_stress`, `p_sentence_rhythm`, `p_flat_intonation`
+- **MANDATORY FC & P COVERAGE:** Whenever `FC <= 7`, include at least 1 concrete `FC` item in `full_mistake_inventory`. Whenever `P <= 7`, include at least 1 concrete `P` item in `full_mistake_inventory` (do not log only GRA/LR).
+- **CLEAN QUOTES & CORRECTIONS:** Put ONLY verbatim spoken phrases inside `positive_quotes` and `negative_quotes` (NO parenthetical commentary like `(good idiom)`). Put an actual natural spoken rewrite in `correction` (never meta-advice like "Vary sentence openers...").
 
 ## 4. DYNAMIC SESSION INPUT (APPENDED AT BOTTOM FOR IMPLICIT CACHE HITS)
 - Part: {{PART}}

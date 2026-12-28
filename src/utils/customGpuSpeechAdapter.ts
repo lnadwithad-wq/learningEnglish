@@ -104,7 +104,7 @@ export async function pingCustomGpuEndpoint(baseUrl: string): Promise<{
 
 export async function analyzeWithCustomGpu(params: {
   audioBlob: Blob;
-  part: 'part1' | 'part2' | 'part3';
+  part: 'part1' | 'part2' | 'part3' | 'full_test';
   accent: AccentTargetMode;
   stripExaminer?: boolean;
   swapSpeaker?: boolean;

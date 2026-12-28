@@ -900,6 +900,30 @@ def _norm_span(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9'\s]", " ", (text or "").lower())).strip()
 
 
+def _strip_parentheticals(text: str) -> str:
+    return re.sub(r"\s*\([^)]*\)", "", (text or "")).strip()
+
+
+def _find_transcript_match(quote: str, transcript: str) -> Optional[str]:
+    """Match quote verbatim or with normalized punctuation/fillers against transcript."""
+    if not quote or not transcript:
+        return None
+    tr_lower = transcript.lower()
+    q_clean = _strip_parentheticals(quote).strip(' "\'')
+    if not q_clean:
+        return None
+    pos = tr_lower.find(q_clean.lower())
+    if pos != -1:
+        return transcript[pos : pos + len(q_clean)]
+    # Normalized token-sequence fallback (handles commas, contractions, and minor filler slips)
+    q_tokens = [t for t in _norm_span(q_clean).split() if t not in ("uh", "um", "er")]
+    if len(q_tokens) < 2:
+        return None
+    pattern = r"\b" + r"[\s,;:.!?'-]+".join(re.escape(tok) for tok in q_tokens) + r"\b"
+    m = re.search(pattern, transcript, flags=re.IGNORECASE)
+    return m.group(0) if m else None
+
+
 def _validate_and_clean_mistakes(
     mistakes: List[Dict[str, Any]],
     transcript: str,
@@ -911,18 +935,17 @@ def _validate_and_clean_mistakes(
       2. Drop no-ops where norm(quote) == norm(correction)
       3. Reject meta-advice in correction (instead of a real spoken rewrite)
       4. Suppress low-value style nitpicks on Band 8.5-9.0 outputs
-      5. Split `transcript_quote` (exact substring of ASR transcript) vs `audio_heard_quote`
+      5. Split `transcript_quote` (exact or punctuation-normalized substring) vs `audio_heard_quote`
     """
     if not isinstance(mistakes, list):
         return []
 
-    tr_lower = (transcript or "").lower()
     seen: Dict[str, Dict[str, Any]] = {}
 
     for raw in mistakes:
         if not isinstance(raw, dict):
             continue
-        quote = str(raw.get("quote") or "").strip()
+        quote = _strip_parentheticals(str(raw.get("quote") or ""))
         correction = str(raw.get("correction") or "").strip()
         if not quote:
             continue
@@ -948,9 +971,10 @@ def _validate_and_clean_mistakes(
 
         # 5. Split transcript_quote vs audio_heard_quote for clean UI highlighting
         item = dict(raw)
-        pos = tr_lower.find(quote.lower())
-        if pos != -1:
-            item["transcript_quote"] = (transcript or "")[pos : pos + len(quote)]
+        item["quote"] = quote
+        matched_tr = _find_transcript_match(quote, transcript)
+        if matched_tr:
+            item["transcript_quote"] = matched_tr
             item["audio_heard_quote"] = None
         else:
             item["transcript_quote"] = None
@@ -1084,8 +1108,8 @@ def grade_speaking_backend(
             ce = evidence.get(crit)
             if isinstance(ce, dict):
                 hol = str(ce.get("holistic_rationale") or "").strip()
-                pos = [str(x) for x in (ce.get("positive_quotes") or []) if x]
-                neg = [str(x) for x in (ce.get("negative_quotes") or []) if x]
+                pos = [_strip_parentheticals(str(x)) for x in (ce.get("positive_quotes") or []) if _strip_parentheticals(str(x))]
+                neg = [_strip_parentheticals(str(x)) for x in (ce.get("negative_quotes") or []) if _strip_parentheticals(str(x))]
                 parts_txt = [hol] if hol else []
                 if pos:
                     parts_txt.append("Credited: " + "; ".join(f'"{q}"' for q in pos[:3]))
@@ -1110,8 +1134,22 @@ def grade_speaking_backend(
         float(audited.get("overall_band") or 0.0),
     )
 
-    # Layer 2: Automatic Quality Gate (never publish garbage to a student!)
+    # Verify teacher_review_flags quotes against transcript (drop ghost non-P flags)
+    verified_flags: List[Dict[str, Any]] = []
+    for tf in (parsed.get("teacher_review_flags") or []):
+        if not isinstance(tf, dict):
+            continue
+        mid = str(tf.get("metric_id") or "")
+        q_txt = _strip_parentheticals(str(tf.get("quote") or ""))
+        if not q_txt or mid.upper().startswith("P") or _find_transcript_match(q_txt, transcript or ""):
+            tf_copy = dict(tf)
+            if q_txt:
+                tf_copy["quote"] = q_txt
+            verified_flags.append(tf_copy)
+
+    # Layer 2: Automatic Quality Gate + Stage 1 DSP Warnings
     gate_reasons: List[str] = []
+    dsp_warnings: List[str] = []
     if audio_bytes and len(audio_bytes) >= 1024 and not audio_attached:
         gate_reasons.append("AUDIO_DROP")
     snr_val = compact_telemetry.get("snr_db")
@@ -1128,9 +1166,20 @@ def grade_speaking_backend(
     if not all(float(crit_map.get(c) or 0) > 0 for c in ("FC", "LR", "GRA", "P")) or float(audited.get("overall_band") or 0) <= 0:
         gate_reasons.append("INVALID_SCHEMA")
 
+    # Stage 1 DSP audit warnings (logged cleanly without blocking clean student scores)
+    if isinstance(pla, dict) and pla.get("hfl_low_confidence"):
+        dsp_warnings.append("HFL_LOW_CONFIDENCE")
+    fm_cur = compact_telemetry.get("fluency_metrics") or {}
+    if dur_val > 20.0 and int(fm_cur.get("silent_pauses") or 0) == 0:
+        dsp_warnings.append("ZERO_PAUSES_LONG_CLIP")
+    raw_part = (telemetry or {}).get("part")
+    if raw_part and str(raw_part) != str(part):
+        dsp_warnings.append(f"PART_MISMATCH:{raw_part}!={part}")
+
     quality_gate = {
         "status": "HOLD_FOR_REVIEW" if gate_reasons else "PASS",
         "reasons": gate_reasons,
+        "warnings": dsp_warnings,
         "student_message": (
             "Your recording is under a quick quality check with your teacher so we can make sure your score is accurate. "
             "We'll notify you shortly, or give you a free retake if the audio didn't come through cleanly."
@@ -1146,7 +1195,7 @@ def grade_speaking_backend(
         "qualityGate": quality_gate,
         "audited": audited,
         "rationale": rationale_out,
-        "teacherReviewFlags": parsed.get("teacher_review_flags") or [],
+        "teacherReviewFlags": verified_flags,
         "mistakes": cleaned_mistakes,
         "upgraded_model_snippet": parsed.get("upgraded_model_snippet") or "",
         "rawGeminiOutput": parsed,
