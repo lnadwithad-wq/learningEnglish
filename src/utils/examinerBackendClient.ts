@@ -71,10 +71,11 @@ export interface BackendSpeakingGradeResponse {
 
 export const EXAMINER_LLM_MODELS = [
   { id: 'google/gemini-helium:flex', label: 'Gemini Helium Flex (OpenRouter 50% Off — Validated Speaking Default)' },
-  { id: 'aistudio:gemini-helium', label: 'Google AI Studio: Gemini Helium (Direct API Key)' },
-  { id: 'aistudio:gemini-3.8-flash', label: 'Google AI Studio: Gemini 3.8 Flash (Direct API Key — Fast & Cheap)' },
-  { id: 'aistudio:gemini-3.1-pro-preview', label: 'Google AI Studio: Gemini 3.1 Pro (Direct API Key — Audio + Vision)' },
-  { id: 'aistudio:gemini-3.1-flash-lite', label: 'Google AI Studio: Gemini 3.1 Flash Lite (Direct API Key — Ultra-Cheap)' },
+  { id: 'aistudio-paid:gemini-helium', label: 'Google AI Studio (Paid Key): Gemini Helium' },
+  { id: 'aistudio-paid:gemini-3.8-flash', label: 'Google AI Studio (Paid Key): Gemini 3.8 Flash' },
+  { id: 'aistudio-paid:gemini-3.1-pro-preview', label: 'Google AI Studio (Paid Key): Gemini 3.1 Pro (Audio + Vision)' },
+  { id: 'aistudio-paid:gemini-3.1-flash-lite', label: 'Google AI Studio (Paid Key): Gemini 3.1 Flash Lite' },
+  { id: 'aistudio-free:gemini-3.8-flash', label: 'Google AI Studio (Free Key): Gemini 3.8 Flash' },
   { id: 'google/gemini-helium:floor', label: 'Gemini Helium Auto-Floor (50% Off Flex + Auto-Fallback)' },
   { id: 'google/gemini-helium', label: 'Gemini Helium Standard ($1.50/$7.50)' },
   { id: 'google/gemini-4-neon', label: 'Gemini 4 Neon (Audio, Frontier)' },

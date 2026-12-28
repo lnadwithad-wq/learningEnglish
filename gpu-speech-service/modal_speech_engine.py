@@ -1274,6 +1274,7 @@ def web_api():
             "gpu": "NVIDIA T4 / L4 / A10G (auto-scheduled serverless)",
             "examiner_backend": True,
             "gemini_key_configured": bool(os.getenv("GEMINI_API_KEY")),
+            "gemini_paid_key_configured": bool(os.getenv("GEMINI_PAID_API_KEY")),
             "openrouter_key_configured": bool(os.getenv("OPENROUTER_API_KEY")),
         }
 

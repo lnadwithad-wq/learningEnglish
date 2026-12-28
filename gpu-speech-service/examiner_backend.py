@@ -699,14 +699,26 @@ def call_aistudio_json(
     model_id: str = "gemini-3.8-flash",
     audio_bytes: Optional[bytes] = None,
     audio_mime: str = "audio/webm",
+    use_paid_key: bool = True,
 ) -> Tuple[str, Dict[str, Any], bool, Optional[str]]:
     """
-    Call Google AI Studio (`generativelanguage.googleapis.com`) directly using GEMINI_API_KEY
-    from Modal secret `mandy-gemini-secret`.
+    Call Google AI Studio (`generativelanguage.googleapis.com`) directly.
+    - `use_paid_key=True`  -> uses `GEMINI_PAID_API_KEY` (Paid Tier key inside `mandy-gemini-secret`)
+    - `use_paid_key=False` -> uses `GEMINI_API_KEY` (Free Tier key inside `mandy-gemini-secret`)
     """
-    api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
-    if not api_key:
-        raise RuntimeError("Missing GEMINI_API_KEY in Modal secret 'mandy-gemini-secret'.")
+    if use_paid_key:
+        api_key = (os.getenv("GEMINI_PAID_API_KEY") or "").strip()
+        if not api_key:
+            raise RuntimeError(
+                "Missing GEMINI_PAID_API_KEY in Modal secret 'mandy-gemini-secret'. "
+                "Add your Paid Tier Google AI Studio key there (keep GEMINI_API_KEY for Free Tier)."
+            )
+        tier_tag = "aistudio-paid"
+    else:
+        api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+        if not api_key:
+            raise RuntimeError("Missing GEMINI_API_KEY in Modal secret 'mandy-gemini-secret'.")
+        tier_tag = "aistudio-free"
 
     parts: List[Dict[str, Any]] = []
     audio_attached = False
@@ -723,7 +735,7 @@ def call_aistudio_json(
                 }
             )
             audio_attached = True
-            audio_note = f"Google AI Studio attached {round(len(mp3_bytes) / 1024)} KB MP3 audio."
+            audio_note = f"Google AI Studio ({tier_tag}) attached {round(len(mp3_bytes) / 1024)} KB MP3 audio."
         elif len(audio_bytes) <= MAX_INLINE_AUDIO_BYTES:
             parts.append(
                 {
@@ -734,7 +746,7 @@ def call_aistudio_json(
                 }
             )
             audio_attached = True
-            audio_note = f"Google AI Studio attached {round(len(audio_bytes) / 1024)} KB raw audio."
+            audio_note = f"Google AI Studio ({tier_tag}) attached {round(len(audio_bytes) / 1024)} KB raw audio."
         else:
             audio_note = "Audio exceeded 15 MB limit - graded from telemetry."
     parts.append({"text": prompt})
@@ -749,7 +761,7 @@ def call_aistudio_json(
         },
     }
 
-    last_err = f"Google AI Studio ({actual_model}) failed."
+    last_err = f"Google AI Studio ({tier_tag}:{actual_model}) failed."
     for attempt in range(3):
         try:
             with httpx.Client(timeout=110.0 if audio_attached else 45.0) as client:
@@ -758,7 +770,7 @@ def call_aistudio_json(
                 time.sleep(2.5 * (attempt + 1))
                 continue
             if res.status_code != 200:
-                last_err = f"Google AI Studio ({actual_model}) HTTP {res.status_code}: {res.text[:220]}"
+                last_err = f"Google AI Studio ({tier_tag}:{actual_model}) HTTP {res.status_code}: {res.text[:220]}"
                 break
             data = res.json()
             cands = data.get("candidates") or []
@@ -767,11 +779,11 @@ def call_aistudio_json(
                 c_parts = (cands[0].get("content") or {}).get("parts") or []
                 raw_text = "".join(str(p.get("text") or "") for p in c_parts)
             if not raw_text:
-                last_err = f"Google AI Studio ({actual_model}) returned empty content."
+                last_err = f"Google AI Studio ({tier_tag}:{actual_model}) returned empty content."
                 break
-            return f"aistudio:{actual_model}", _extract_json_object(raw_text), audio_attached, audio_note
+            return f"{tier_tag}:{actual_model}", _extract_json_object(raw_text), audio_attached, audio_note
         except Exception as exc:
-            last_err = f"Google AI Studio ({actual_model}) error: {exc}"
+            last_err = f"Google AI Studio ({tier_tag}:{actual_model}) error: {exc}"
             if attempt < 2:
                 time.sleep(1.5)
 
@@ -788,9 +800,24 @@ def call_examiner_llm(
     has_or = bool((os.getenv("OPENROUTER_API_KEY") or "").strip())
     chosen = (llm_model or "").strip()
 
+    if chosen.startswith("aistudio-paid:"):
+        ai_model = chosen[len("aistudio-paid:") :].strip() or "gemini-3.8-flash"
+        return call_aistudio_json(
+            prompt, model_id=ai_model, audio_bytes=audio_bytes, audio_mime=audio_mime, use_paid_key=True
+        )
+
+    if chosen.startswith("aistudio-free:"):
+        ai_model = chosen[len("aistudio-free:") :].strip() or "gemini-3.8-flash"
+        return call_aistudio_json(
+            prompt, model_id=ai_model, audio_bytes=audio_bytes, audio_mime=audio_mime, use_paid_key=False
+        )
+
     if chosen.startswith("aistudio:"):
         ai_model = chosen[len("aistudio:") :].strip() or "gemini-3.8-flash"
-        return call_aistudio_json(prompt, model_id=ai_model, audio_bytes=audio_bytes, audio_mime=audio_mime)
+        has_paid = bool((os.getenv("GEMINI_PAID_API_KEY") or "").strip())
+        return call_aistudio_json(
+            prompt, model_id=ai_model, audio_bytes=audio_bytes, audio_mime=audio_mime, use_paid_key=has_paid
+        )
 
     if has_or and chosen != "direct_gemini":
         if not chosen or chosen == "auto":
