@@ -72,7 +72,6 @@ export interface BackendSpeakingGradeResponse {
 export const EXAMINER_LLM_MODELS = [
   { id: 'aistudio-paid:gemini-helium:flex', label: 'Google AI Studio (Paid Key): Gemini Helium Flex (50% Off — Default)' },
   { id: 'aistudio-paid:gemini-helium', label: 'Google AI Studio (Paid Key): Gemini Helium Standard' },
-  { id: 'aistudio-free:gemini-helium', label: 'Google AI Studio (Free Key): Gemini Helium' },
 ] as const;
 
 const LLM_MODEL_KEY = 'mandy_2027_examiner_llm_model';
