@@ -1,41 +1,55 @@
 """
 modal_speech_engine.py
 
-Mandy's 2027 Self-Hosted Serverless GPU Speech Assessment Microservice (Modal.com · NVIDIA L4)
+Mandy's 2027 Self-Hosted Serverless GPU Speech Assessment & Shadowing Microservice
+(Modal.com · NVIDIA T4 / L4 / A10G · 100% Commercially Permissible Stack)
 ----------------------------------------------------------------------------------------------
-Replaces Azure Speech S0 (~650,000-750,000 VND / 20h) with a 100% tweakable, IELTS-calibrated
-engine (~25,000-45,000 VND / 20h, sleeping at 0 VND when idle):
-
-  1. Audio Quality Gate (SNR & clipping check — SpeechRater TD filter)
-  2. Faster-Whisper large-v3-turbo (full 2-minute Part 2 speech in 1 pass, zero chunking,
-     disfluency-preserving prompt + exact word-level timestamps)
-  3. Praat / Parselmouth Research-Grade Acoustic Extractor:
-     - SR, AR, MLR, PTR, 250ms/200ms mid-clause vs. end-clause pauses
-     - F0 Median Pitch, Semitone Span (p05-p95), Monotone Flag, Brazil Tone Choice (Falling/Rising/Level)
-     - Stress-Timing Ratio (stressed vs. unstressed syllable duration)
-  4. Dual-Dialect wav2vec2 IPA Phoneme GOP (en-US + en-GB via espeak-ng):
-     - Supports American English, British English, and Auto (fair higher-of-US/UK matching)
-     - Applies Brown (1988) & Suzukida & Saito (2022) HFL vs. LFL Functional Load filter
-
-Deploy in 2 commands from your Surface Laptop 7:
-  pip install modal
-  modal setup
-  modal deploy gpu-speech-service/modal_speech_engine.py
+Patched v1.3 — Wave 4 + Wave 5 QC Fixes Applied:
+  1. REMOVED per-request `model_cache.commit()` (prevents Modal Volumes v1 commit throttling & inode cliff)
+  2. Exact per-chunk Wav2Vec2 frame tracking with `0.5s` left/right context padding trimmed via exact
+     stride=320 (20 ms) math — ZERO 180-580 ms timestamp drift on 2-min Part 2 monologues!
+  3. True `mode="scripted"` reference alignment (`_align_scripted_reference` via Levenshtein/Needleman-Wunsch):
+     explicitly detects Omissions & Insertions instead of trusting Whisper's `initial_prompt` autocomplete!
+  4. `torch.inference_mode()` + GPU `bfloat16`/`float16` autocast (`float32` logits for stability)
+  5. Cross-word lattice coupling (Rule 20 yod-coalescence consumes next word's `/j/`) + pre-sigmoid
+     log-margin arc penalties + compound rhotic equivalence (`ɑːɹ`, `ɛɹ`, `oːɹ`, `ʊɹ`)
+  6. Fixed HFL confidence policy (no more broken `<= 0.40` wipe on Band 4.5 speakers!)
+  7. In-memory LRU cache for `espeak-ng` word->IPA lookups + VAD-active speech RMS in `run_fast_audio_qa`
+  8. Preserves 2-speaker neural examiner-stripping (`strip_examiner`, `swap_speaker`, `diarization_audit`)
+     and `/health` key-status flags for full compatibility with Mandy's benchmark & frontend UI.
 """
 
-import io
+import hashlib
+import json
 import math
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import time
+from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any, Dict, List, Optional, Tuple
 
 import modal
 
-app = modal.App("mandy-ielts-2027-speech")
+if "/app" not in sys.path:
+    sys.path.insert(0, "/app")
+_LOCAL_DIR = os.path.dirname(os.path.abspath(__file__))
+if _LOCAL_DIR not in sys.path:
+    sys.path.insert(0, _LOCAL_DIR)
 
+from connected_speech_lattice import (
+    ALLOPHONE_EQUIV,
+    COMPOUND_RHOTIC_EQUIV,
+    DISFLUENCY_FILLERS,
+    ConnectedSpeechLatticeCompiler,
+    classify_contrast_pair_load,
+)
+
+app = modal.App("mandy-ielts-2027-speech")
+# Keep existing volume name & version compatibility (no hot-path model_cache.commit() calls!)
 model_cache = modal.Volume.from_name("mandy-speech-model-cache", create_if_missing=True)
 
 image = (
@@ -58,6 +72,10 @@ image = (
     .run_commands("python -m spacy download en_core_web_sm")
     .add_local_dir(os.path.join(os.path.dirname(__file__), "prompts"), remote_path="/app/prompts")
     .add_local_file(
+        os.path.join(os.path.dirname(__file__), "connected_speech_lattice.py"),
+        remote_path="/app/connected_speech_lattice.py",
+    )
+    .add_local_file(
         os.path.join(os.path.dirname(__file__), "examiner_backend.py"),
         remote_path="/app/examiner_backend.py",
     )
@@ -67,455 +85,10 @@ image = (
     )
 )
 
-# Brown (1988) & Catford (1987) Contrast-Pair Functional Load Confusion Matrix
-HFL_CONSONANTS = {
-    "p", "b", "m", "n", "l", "r", "ɹ", "f", "h", "t", "d", "k", "g", "ɡ", "s", "z", "v", "w", "ʃ"
-}
-
-# Confirmed LFL (Accent-Only) Contrast Pairs — NEVER cap IELTS Pronunciation at Band 6
-LFL_CONTRAST_PAIRS = {
-    frozenset({"θ", "ð"}),
-    frozenset({"f", "θ"}),
-    frozenset({"s", "θ"}),
-    frozenset({"t", "θ"}),
-    frozenset({"v", "ð"}),
-    frozenset({"d", "ð"}),
-    frozenset({"ð", "z"}),
-    frozenset({"v", "z"}),
-    frozenset({"ŋ", "ŋg"}),
-    frozenset({"ʃ", "ʒ"}),
-    frozenset({"ʊ", "uː"}),
-    frozenset({"ʊ", "u"}),
-}
-
-# Confirmed High Functional Load (HFL) Contrast Pairs — prioritize for intelligibility
-HFL_CONTRAST_PAIRS = {
-    frozenset({"p", "b"}),
-    frozenset({"t", "d"}),
-    frozenset({"k", "ɡ"}),
-    frozenset({"k", "g"}),
-    frozenset({"l", "r"}),
-    frozenset({"l", "ɹ"}),
-    frozenset({"l", "n"}),
-    frozenset({"f", "s"}),
-    frozenset({"f", "h"}),
-    frozenset({"s", "h"}),
-    frozenset({"s", "ʃ"}),
-    frozenset({"ʃ", "h"}),
-    frozenset({"iː", "ɪ"}),
-    frozenset({"i", "ɪ"}),
-    frozenset({"e", "æ"}),
-    frozenset({"ɛ", "æ"}),
-    frozenset({"æ", "ʌ"}),
-}
-
-# English Function Words & Natural Connected-Speech Weak-Form IPA Variants (P.3.2.1)
-# Native & Band 8-9 speakers reduce these to schwa/elided forms — NEVER penalize weak forms as HFL errors!
-WEAK_FORM_VARIANTS: Dict[str, List[List[str]]] = {
-    "a": [["ə"], ["eɪ"]],
-    "an": [["ə", "n"], ["n"], ["æ", "n"]],
-    "the": [["ð", "ə"], ["ð", "i"], ["d", "ə"]],
-    "and": [["ə", "n"], ["n"], ["ə", "n", "d"], ["æ", "n", "d"]],
-    "of": [["ə", "v"], ["ə"], ["ʌ", "v"]],
-    "to": [["t", "ə"], ["d", "ə"], ["t", "uː"]],
-    "for": [["f", "ə"], ["f", "ɚ"], ["f", "ɔː"]],
-    "are": [["ə"], ["ɚ"], ["ɑː"]],
-    "was": [["w", "ə", "z"], ["w", "ɒ", "z"]],
-    "were": [["w", "ə"], ["w", "ɚ"], ["w", "ɜː"]],
-    "do": [["d", "ə"], ["d", "u"], ["d", "uː"]],
-    "you": [["j", "ə"], ["j", "u"], ["j", "uː"]],
-    "your": [["j", "ə"], ["j", "ɚ"], ["j", "ɔː"]],
-    "have": [["h", "ə", "v"], ["ə", "v"], ["v"], ["h", "æ", "v"]],
-    "has": [["h", "ə", "z"], ["ə", "z"], ["z"], ["h", "æ", "z"]],
-    "had": [["h", "ə", "d"], ["ə", "d"], ["d"], ["h", "æ", "d"]],
-    "can": [["k", "ə", "n"], ["k", "n"], ["k", "æ", "n"]],
-    "could": [["k", "ə", "d"], ["k", "ʊ", "d"]],
-    "would": [["w", "ə", "d"], ["ə", "d"], ["w", "ʊ", "d"]],
-    "should": [["ʃ", "ə", "d"], ["ʃ", "ʊ", "d"]],
-    "at": [["ə", "t"], ["æ", "t"]],
-    "from": [["f", "r", "ə", "m"], ["f", "r", "ɒ", "m"]],
-    "as": [["ə", "z"], ["æ", "z"]],
-    "that": [["ð", "ə", "t"], ["ð", "æ", "t"]],
-    "than": [["ð", "ə", "n"], ["ð", "æ", "n"]],
-    "some": [["s", "ə", "m"], ["s", "ʌ", "m"]],
-    "but": [["b", "ə", "t"], ["b", "ʌ", "t"]],
-    "or": [["ə"], ["ɚ"], ["ɔː"]],
-    "because": [["b", "ɪ", "k", "ə", "z"], ["k", "ə", "z"], ["b", "ɪ", "k", "ɒ", "z"]],
-    "actually": [
-        ["æ", "k", "tʃ", "u", "ə", "l", "i"],
-        ["æ", "k", "ʃ", "ə", "l", "i"],
-        ["æ", "k", "ʃ", "l", "i"],
-        ["æ", "k", "tʃ", "ə", "l", "i"],
-    ],
-    "probably": [
-        ["p", "r", "ɒ", "b", "ə", "b", "l", "i"],
-        ["p", "r", "ɑ", "b", "l", "i"],
-        ["p", "r", "ɒ", "b", "l", "i"],
-    ],
-    "different": [
-        ["d", "ɪ", "f", "r", "ə", "n", "t"],
-        ["d", "ɪ", "f", "ə", "r", "ə", "n", "t"],
-    ],
-    "every": [["ɛ", "v", "r", "i"], ["ɛ", "v", "ə", "r", "i"]],
-    "into": [["ɪ", "n", "t", "ə"], ["ɪ", "n", "t", "uː"]],
-    "in": [["ɪ", "n"], ["ə", "n"]],
-    "on": [["ɒ", "n"], ["ɑ", "n"], ["ə", "n"]],
-    "what": [["w", "ʌ", "t"], ["w", "ɒ", "t"], ["w", "ə", "t"]],
-    "them": [["ð", "ə", "m"], ["ə", "m"], ["ð", "ɛ", "m"]],
-    "will": [["w", "ɪ", "l"], ["w", "ə", "l"], ["l"]],
-    "is": [["ɪ", "z"], ["ə", "z"], ["z"], ["s"]],
-    "they": [["ð", "eɪ"], ["ð", "ə"]],
-    "we": [["w", "iː"], ["w", "ɪ"]],
-    "he": [["h", "iː"], ["iː"], ["h", "ɪ"]],
-    "she": [["ʃ", "iː"], ["ʃ", "ɪ"]],
-}
-
 CLAUSE_BOUNDARY_WORDS = {
     "and", "but", "or", "so", "because", "although", "though", "while", "when",
     "if", "which", "who", "that", "however", "therefore", "actually", "well",
 }
-
-
-def classify_contrast_pair_load(target_ipa: str, realized_ipa: Optional[str] = None) -> str:
-    """Classify functional load using Brown (1988) & Catford (1987) contrast-pair matrix."""
-    t = (target_ipa or "").strip().lower()
-    r = (realized_ipa or "").strip().lower()
-    if t and r and t != r:
-        pair = frozenset({t, r})
-        if pair in LFL_CONTRAST_PAIRS:
-            return "LFL_ACCENT"
-        if pair in HFL_CONTRAST_PAIRS:
-            return "HFL_VOWEL" if any(v in t for v in ("i", "ɪ", "e", "ɛ", "æ", "ʌ", "ɑ", "ɒ", "ɔ", "ə", "ɜ")) else "HFL_CONSONANT"
-    if t in ("θ", "ð", "ʒ"):
-        return "LFL_ACCENT"
-    if t in HFL_CONSONANTS:
-        return "HFL_CONSONANT"
-    if any(v in t for v in ("i", "ɪ", "e", "ɛ", "æ", "ʌ", "ɑ", "ɒ", "ɔ", "ə", "ɜ")):
-        return "HFL_VOWEL"
-    return "NEUTRAL"
-
-
-def extract_spacy_clause_boundary_indices(words: List[Dict[str, Any]], nlp: Any) -> set:
-    """
-    Strip ASR punctuation (periods/commas) and use spaCy dependency parsing to locate
-    true syntactic clause boundaries (root, advcl, ccomp, xcomp, relcl, clausal conj, SCONJ/CCONJ).
-    Returns set of word indices in `words` that start a new syntactic clause.
-    """
-    if not words or nlp is None:
-        return set()
-    cleaned_words = [re.sub(r"[^a-zA-Z0-9']", "", (w.get("word") or "")) for w in words]
-    text_no_punct = " ".join(cw for cw in cleaned_words if cw)
-    if not text_no_punct:
-        return set()
-    doc = nlp(text_no_punct)
-    clause_deps = {"ROOT", "advcl", "ccomp", "xcomp", "relcl", "conj"}
-    boundary_token_texts: Dict[int, bool] = {}
-    alpha_idx = 0
-    for tok in doc:
-        if not tok.is_alpha and not tok.like_num:
-            continue
-        is_clause_start = (
-            tok.dep_ in clause_deps
-            or tok.pos_ in ("SCONJ", "CCONJ")
-            or tok.lower_ in CLAUSE_BOUNDARY_WORDS
-        )
-        if is_clause_start:
-            boundary_token_texts[alpha_idx] = True
-        alpha_idx += 1
-
-    boundaries = set()
-    w_alpha_idx = 0
-    for i, cw in enumerate(cleaned_words):
-        if not cw:
-            continue
-        if boundary_token_texts.get(w_alpha_idx):
-            boundaries.add(i)
-        w_alpha_idx += 1
-    return boundaries
-
-
-def convert_to_16k_mono_wav(raw_bytes: bytes) -> Tuple[str, float]:
-    """Decode any browser WebM/Opus/MP4/WAV blob to 16 kHz mono 16-bit WAV."""
-    in_tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".input")
-    out_tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".wav")
-    in_tmp.write(raw_bytes)
-    in_tmp.close()
-    out_tmp.close()
-    try:
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-i", in_tmp.name,
-                "-ac", "1", "-ar", "16000", "-sample_fmt", "s16",
-                out_tmp.name,
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        import soundfile as sf
-        info = sf.info(out_tmp.name)
-        return out_tmp.name, float(info.duration)
-    finally:
-        if os.path.exists(in_tmp.name):
-            os.remove(in_tmp.name)
-
-
-def batch_espeak_ipa(words_list: List[str], voice: str = "en-us") -> List[List[str]]:
-    """
-    Fast batched IPA phonemization via phonemizer (espeak-ng backend).
-    Returns exact space-separated individual IPA phonemes for every word in ~0.05s total!
-    """
-    from phonemizer import phonemize
-    from phonemizer.separator import Separator
-
-    cleaned = [re.sub(r"[^a-zA-Z'-]", "", w).strip() or "a" for w in words_list]
-    if not cleaned:
-        return []
-    try:
-        sep = Separator(phone=" ", word=None, syllable="")
-        out = phonemize(
-            cleaned,
-            language=voice,
-            backend="espeak",
-            separator=sep,
-            strip=True,
-            preserve_punctuation=False,
-            with_stress=False,
-            njobs=1,
-        )
-        results: List[List[str]] = []
-        for orig, ph_str in zip(words_list, out):
-            if not re.sub(r"[^a-zA-Z'-]", "", orig).strip():
-                results.append([])
-                continue
-            toks = [t.strip() for t in ph_str.split() if t.strip()]
-            results.append(toks)
-        return results
-    except Exception:
-        return [[] for _ in words_list]
-
-
-def compute_praat_acoustics(
-    wav_path: str,
-    words: List[Dict[str, Any]],
-    part: str,
-    clause_boundary_indices: Optional[set] = None,
-) -> Dict[str, Any]:
-    """
-    Extract research-grade F0 pitch, Praat acoustic 250ms silences + spaCy syntactic clause pauses,
-    and prominence metrics. Tier-A invalid proxies (dur_word/n_syll nPVI-V & stress_timing_ratio) removed.
-    """
-    import numpy as np
-    import parselmouth
-
-    snd = parselmouth.Sound(wav_path)
-    duration = float(snd.get_total_duration())
-    pitch = snd.to_pitch(time_step=0.02, pitch_floor=75.0, pitch_ceiling=450.0)
-    f0_vals = pitch.selected_array["frequency"]
-    voiced = f0_vals[f0_vals > 0]
-
-    if len(voiced) >= 5:
-        f05 = float(np.percentile(voiced, 5))
-        f50 = float(np.percentile(voiced, 50))
-        f95 = float(np.percentile(voiced, 95))
-        semitone_span = round(12.0 * math.log2(max(1.0, f95) / max(1.0, f05)), 2)
-        voiced_ratio = round(len(voiced) / max(1, len(f0_vals)), 2)
-    else:
-        f50 = None
-        semitone_span = 0.0
-        voiced_ratio = 0.0
-
-    # Audio intensity & adaptive acoustic silence detection (250 ms unified cutoff per De Jong & Bosker 2013; Kahng 2018)
-    # Adaptive noise-floor clamp max(P90 - 25, P10 + 6 dB) prevents zero-pause failure on noisy phone recordings!
-    intensity = snd.to_intensity(time_step=0.01)
-    int_vals = intensity.values[0]
-    int_p90 = float(np.percentile(int_vals, 90)) if len(int_vals) > 5 else 65.0
-    int_p15 = float(np.percentile(int_vals, 15)) if len(int_vals) > 5 else 45.0
-    int_p10 = float(np.percentile(int_vals, 10)) if len(int_vals) > 5 else 42.0
-    snr_db = round(int_p90 - int_p15, 1)
-    # Recalibrated Praat 250 ms silence floor for compressed MP3 audio (fixes PTR >= 92% / 0-pause collapse)
-    silence_thresh_db = min(int_p90 - 10.0, max(int_p90 - 18.0, int_p10 + 8.0))
-
-    # Detect contiguous acoustic silence intervals >= 250 ms directly from Praat intensity
-    pause_cutoff_ms = 250
-    acoustic_silences: List[Tuple[float, float]] = []
-    if len(int_vals) > 5:
-        dt = float(intensity.dx)
-        t_start_int = float(intensity.x1)
-        in_sil = False
-        sil_start = 0.0
-        for k, iv in enumerate(int_vals):
-            t_cur = t_start_int + k * dt
-            if iv < silence_thresh_db:
-                if not in_sil:
-                    in_sil = True
-                    sil_start = t_cur
-            else:
-                if in_sil:
-                    if (t_cur - sil_start) * 1000.0 >= pause_cutoff_ms:
-                        acoustic_silences.append((sil_start, t_cur))
-                    in_sil = False
-        if in_sil:
-            t_end_all = t_start_int + len(int_vals) * dt
-            if (t_end_all - sil_start) * 1000.0 >= pause_cutoff_ms:
-                acoustic_silences.append((sil_start, t_end_all))
-
-    silent_pauses = 0
-    silent_pause_ms = 0.0
-    mid_clause_pauses = 0
-    end_clause_pauses = 0
-    long_breakdown_pauses_500ms = 0
-
-    endings = {"falling": 0, "rising": 0, "level": 0}
-    run_start_idx = 0
-
-    def classify_ending(t_end: float) -> None:
-        t0 = max(0.0, t_end - 0.28)
-        ts = np.linspace(t0, t_end, 12)
-        ys = []
-        for t in ts:
-            v = pitch.get_value_at_time(float(t))
-            if v and not math.isnan(v) and v > 0:
-                ys.append(float(v))
-        if len(ys) < 3:
-            return
-        ref = ys[0]
-        st = [12.0 * math.log2(y / ref) for y in ys]
-        delta = st[-1] - st[0]
-        if delta <= -1.2:
-            endings["falling"] += 1
-        elif delta >= 1.2:
-            endings["rising"] += 1
-        else:
-            endings["level"] += 1
-
-    total_syllables = 0
-    cb_set = clause_boundary_indices or set()
-
-    def _acoustic_gap_ms_between(t_a: float, t_b: float) -> float:
-        """Return max of Whisper word gap or overlapping Praat acoustic silence >= 250ms."""
-        whisper_gap = max(0.0, (t_b - t_a) * 1000.0)
-        best = whisper_gap
-        for s0, s1 in acoustic_silences:
-            mid = 0.5 * (s0 + s1)
-            if (t_a - 0.12) <= mid <= (t_b + 0.12):
-                best = max(best, (s1 - s0) * 1000.0)
-        return best
-
-    for i, w in enumerate(words):
-        w_text = (w.get("word") or "").strip()
-        sylls = max(1, len(re.findall(r"[aeiouy]+", re.sub(r"[^a-z]", "", w_text.lower()))))
-        total_syllables += sylls
-
-        if i < len(words) - 1:
-            nxt = words[i + 1]
-            gap_ms = _acoustic_gap_ms_between(float(w["end"]), float(nxt["start"]))
-            if gap_ms >= pause_cutoff_ms:
-                silent_pauses += 1
-                silent_pause_ms += gap_ms
-                if gap_ms >= 500.0:
-                    long_breakdown_pauses_500ms += 1
-                classify_ending(float(w["end"]))
-                nxt_clean = re.sub(r"[^a-z]", "", (nxt.get("word") or "").lower())
-                # Classify via spaCy syntactic clause boundary (not noisy Whisper commas/periods)
-                if (i + 1) in cb_set or nxt_clean in CLAUSE_BOUNDARY_WORDS:
-                    end_clause_pauses += 1
-                else:
-                    mid_clause_pauses += 1
-                run_start_idx = i + 1
-
-    if words and run_start_idx < len(words):
-        classify_ending(float(words[-1]["end"]))
-
-    total_endings = endings["falling"] + endings["rising"] + endings["level"]
-    level_share_pct = round((endings["level"] / total_endings) * 100) if total_endings > 0 else 0
-
-    # P.2.2.1 Prominence Pace & P.2.2.2 Prominence Space (F0 + Intensity above local moving average)
-    word_f0_means: List[Optional[float]] = []
-    word_int_means: List[Optional[float]] = []
-    for w in words:
-        ws = float(w["start"])
-        we = max(ws + 0.02, float(w["end"]))
-        ts = np.linspace(ws, we, 6)
-        f0s = []
-        ints = []
-        for t in ts:
-            fv = pitch.get_value_at_time(float(t))
-            if fv and not math.isnan(fv) and fv > 0:
-                f0s.append(float(fv))
-            iv = intensity.get_value(float(t))
-            if iv and not math.isnan(iv):
-                ints.append(float(iv))
-        word_f0_means.append(float(np.mean(f0s)) if f0s else None)
-        word_int_means.append(float(np.mean(ints)) if ints else None)
-
-    prominent_word_count = 0
-    for i in range(len(words)):
-        lo = max(0, i - 4)
-        hi = min(len(words), i + 5)
-        local_f0 = [x for x in word_f0_means[lo:hi] if x is not None]
-        local_int = [x for x in word_int_means[lo:hi] if x is not None]
-        wf0 = word_f0_means[i]
-        wint = word_int_means[i]
-        if wf0 is not None and wint is not None and local_f0 and local_int:
-            if wf0 > float(np.mean(local_f0)) * 1.03 and wint > float(np.mean(local_int)) + 1.0:
-                prominent_word_count += 1
-
-    phonation_sec = max(0.1, duration - (silent_pause_ms / 1000.0))
-    ar = (total_syllables / phonation_sec) * 60.0
-    sr = (total_syllables / max(0.1, duration)) * 60.0
-    mlr = total_syllables / (silent_pauses + 1)
-    ptr = (phonation_sec / max(0.1, duration)) * 100.0
-
-    prominence_pace_per_min = round(prominent_word_count / max(0.05, phonation_sec / 60.0), 1)
-    prominence_space_ratio = round(prominent_word_count / max(1, len(words)), 3)
-    flat_overstressing_flag = prominence_space_ratio > 0.58
-
-    return {
-        "duration_sec": round(duration, 2),
-        "phonation_sec": round(phonation_sec, 2),
-        "total_words": len(words),
-        "total_syllables": total_syllables,
-        "snr_db": snr_db,
-        "stress_timing_ratio": None,
-        "npvi_v": None,
-        "varco_v": None,
-        "prominence_metrics": {
-            "prominent_word_count": prominent_word_count,
-            "prominence_pace_per_min": prominence_pace_per_min,
-            "prominence_space_ratio": prominence_space_ratio,
-            "flat_overstressing_flag": flat_overstressing_flag,
-        },
-        "rapid_speech_rhythm_collapse_proxy": False,
-        "fluency_metrics": {
-            "pause_cutoff_ms": pause_cutoff_ms,
-            "AR_syll_per_min": round(ar, 1),
-            "SR_syll_per_min": round(sr, 1),
-            "MLR_syll_per_run": round(mlr, 2),
-            "PTR_pct": round(ptr, 1),
-            "silent_pauses": silent_pauses,
-            "long_breakdown_pauses_500ms": long_breakdown_pauses_500ms,
-            "mid_clause_pauses": mid_clause_pauses,
-            "mid_clause_pauses_per_min": round(mid_clause_pauses / max(0.25, duration / 60.0), 1),
-            "mid_clause_pauses_per_100_syll": round((mid_clause_pauses / max(1, total_syllables)) * 100.0, 2),
-            "end_clause_pauses": end_clause_pauses,
-            # Logged silently for diagnostics; excluded from LLM prompt & Fluency composite
-            "mid_clause_pause_ratio": (
-                round(mid_clause_pauses / silent_pauses, 2) if silent_pauses >= 8 else None
-            ),
-        },
-        "pitch_telemetry": {
-            "voiced_ratio": voiced_ratio,
-            "median_f0_hz": round(f50, 1) if f50 is not None else None,
-            "semitone_span_p05_p95": semitone_span,
-            "monotone_flag": semitone_span < 4.0,
-            "tone_unit_endings": {
-                **endings,
-                "level_share_pct": level_share_pct,
-            },
-        },
-    }
-
 
 EXAMINER_CUE_REGEX = re.compile(
     r"(\?|\b(?:good morning|good afternoon|my name is|can you tell me|tell me about|let's talk about|"
@@ -524,12 +97,81 @@ EXAMINER_CUE_REGEX = re.compile(
     re.IGNORECASE,
 )
 
+MAX_CHUNK_SEC = 12.0
+MAX_CHUNK_PHONES = 240
+CHUNK_PAD_SEC = 0.50
+W2V_STRIDE_SAMPLES = 320  # 20 ms at 16 kHz
+
+
+@dataclass
+class ChunkLogits:
+    t_core_start: float
+    t_core_end: float
+    t_pad_start: float
+    logits: Any  # np.ndarray [T_chunk, V]
+
+
+# ============================================================================
+# FAST AUDIO QA GATE (Active-speech RMS + duration >= 2.0s narrowband guard)
+# ============================================================================
+
+def run_fast_audio_qa(wav_path: str) -> Dict[str, Any]:
+    import numpy as np
+    import soundfile as sf
+
+    audio, sr = sf.read(wav_path, dtype="float32")
+    if audio.ndim > 1:
+        audio = np.mean(audio, axis=1)
+    duration = float(len(audio) / max(1, sr))
+    flags: List[str] = []
+
+    if duration < 0.35:
+        flags.append("TOO_SHORT")
+
+    # Compute RMS on active top-50% energy frames so quiet speakers with pauses aren't falsely rejected
+    frame_len = max(160, int(0.025 * sr))
+    n_frames = len(audio) // frame_len
+    if n_frames >= 4:
+        framed = audio[: n_frames * frame_len].reshape(n_frames, frame_len)
+        f_rms = np.sqrt(np.mean(framed ** 2, axis=1) + 1e-12)
+        active = f_rms[f_rms >= np.percentile(f_rms, 50)]
+        rms = float(np.mean(active)) if len(active) else float(np.sqrt(np.mean(audio ** 2)) + 1e-12)
+    else:
+        rms = float(np.sqrt(np.mean(audio ** 2)) + 1e-12)
+    rms_db = round(20.0 * math.log10(max(1e-12, rms)), 1)
+    if rms_db < -48.0:
+        flags.append("NEAR_SILENT")
+
+    clip_ratio = float(np.mean(np.abs(audio) >= 0.995))
+    if clip_ratio > 0.01:
+        flags.append("CLIPPING")
+
+    hf_ratio_db = 0.0
+    if duration >= 2.0 and sr >= 16000 and len(audio) >= 2048:
+        spec = np.abs(np.fft.rfft(audio * np.hanning(len(audio)))) ** 2
+        freqs = np.fft.rfftfreq(len(audio), d=1.0 / sr)
+        low_e = float(np.sum(spec[(freqs >= 100) & (freqs <= 3400)]) + 1e-12)
+        high_e = float(np.sum(spec[(freqs > 4000) & (freqs <= 7500)]) + 1e-12)
+        hf_ratio_db = round(10.0 * math.log10(high_e / low_e), 1)
+        if hf_ratio_db < -35.0:
+            flags.append("NARROWBAND_LOW_HF")
+
+    hard_fail = any(f in ("TOO_SHORT", "NEAR_SILENT") for f in flags)
+    return {
+        "status": "FAIL" if hard_fail else ("WARN" if flags else "PASS"),
+        "duration_sec": round(duration, 2),
+        "rms_db": rms_db,
+        "clip_ratio": round(clip_ratio, 4),
+        "hf_ratio_db": hf_ratio_db,
+        "flags": flags,
+    }
+
+
+# ============================================================================
+# 2-SPEAKER NEURAL EXAMINER-STRIPPING FILTER (BENCHMARK MODE)
+# ============================================================================
 
 def _split_segments_at_sentences(raw_segments: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """
-    Split Whisper segments at sentence boundaries (. ? !) using word timestamps so glued
-    Examiner Question + Candidate Answer turns never get stuck in the same segment!
-    """
     utterances: List[Dict[str, Any]] = []
     for seg in raw_segments:
         words = seg.get("words") or []
@@ -568,14 +210,6 @@ def filter_candidate_only_audio(
     total_audio_sec: float,
     swap_speaker: bool = False,
 ) -> Tuple[str, float, List[Dict[str, Any]], str, Dict[str, Any], str]:
-    """
-    Neural 2-Speaker Examiner-Stripping Filter for Official IELTS Part 1, Part 3 & Full Tests.
-    1. Splits Whisper segments at sentence boundaries (. ? !) so glued Q+A turns separate cleanly.
-    2. Extracts 1024-dim neural speaker embeddings from wav2vec2-Large early transformer layers (2-4),
-       which separate even same-gender speakers (e.g. female Examiner + female Candidate) cleanly!
-    3. Runs cosine 2-means clustering + Examiner-question cue scoring + >30% word-count sanity guard.
-    4. Splices Candidate-only WAV and returns a base64 preview so Mandy can HEAR the cut audio!
-    """
     import base64
     import numpy as np
     import soundfile as sf
@@ -604,9 +238,6 @@ def filter_candidate_only_audio(
         feats.append(vec / norm)
 
     X = np.stack(feats, axis=0)
-
-    # Cosine 2-means clustering with farthest-pair deterministic initialization
-    # Weight initialization towards longer utterances (>= 1.2s) so tiny 0.2s noise bursts aren't centroids
     long_idxs = [i for i, u in enumerate(utterances) if (u["end"] - u["start"]) >= 1.0]
     pool = long_idxs if len(long_idxs) >= 2 else list(range(n))
     best_dist = -1.0
@@ -614,7 +245,6 @@ def filter_candidate_only_audio(
     for i_pos in range(len(pool)):
         for j_pos in range(i_pos + 1, len(pool)):
             a, b = pool[i_pos], pool[j_pos]
-            # Cosine distance = 1 - dot
             d = 1.0 - float(np.dot(X[a], X[b]))
             if d > best_dist:
                 best_dist = d
@@ -623,10 +253,7 @@ def filter_candidate_only_audio(
     c0, c1 = X[c0_idx].copy(), X[c1_idx].copy()
     labels = [0] * n
     for _ in range(15):
-        new_labels = [
-            0 if float(np.dot(X[i], c0)) >= float(np.dot(X[i], c1)) else 1
-            for i in range(n)
-        ]
+        new_labels = [0 if float(np.dot(X[i], c0)) >= float(np.dot(X[i], c1)) else 1 for i in range(n)]
         if new_labels == labels:
             break
         labels = new_labels
@@ -639,7 +266,6 @@ def filter_candidate_only_audio(
             v1 = np.mean(X[idx1], axis=0)
             c1 = v1 / (float(np.linalg.norm(v1)) or 1.0)
 
-    # Score each cluster for Examiner likelihood: question-mark & examiner-phrase density + shorter total speaking time
     def cluster_examiner_score(cid: int) -> Tuple[float, float]:
         segs = [utterances[i] for i, l in enumerate(labels) if l == cid]
         if not segs:
@@ -648,9 +274,7 @@ def filter_candidate_only_audio(
         total_dur = sum(max(0.1, s["end"] - s["start"]) for s in segs)
         return (cue_hits / len(segs), -total_dur)
 
-    score0 = cluster_examiner_score(0)
-    score1 = cluster_examiner_score(1)
-    examiner_cluster = 0 if score0 >= score1 else 1
+    examiner_cluster = 0 if cluster_examiner_score(0) >= cluster_examiner_score(1) else 1
     candidate_cluster = 1 - examiner_cluster
     if swap_speaker:
         candidate_cluster, examiner_cluster = examiner_cluster, candidate_cluster
@@ -675,10 +299,9 @@ def filter_candidate_only_audio(
             "examiner_preview": [],
         }, ""
 
-    # Splice Candidate-only audio with clean 140ms turn gaps and remap word timestamps
     gap_samples = int(0.14 * sr)
     silence = np.zeros(gap_samples, dtype="float32")
-    chunks = []
+    chunks_arr = []
     cand_words: List[Dict[str, Any]] = []
     cand_texts: List[str] = []
     cursor_sec = 0.0
@@ -687,8 +310,8 @@ def filter_candidate_only_audio(
         s0 = max(0, int(seg["start"] * sr))
         s1 = min(len(audio_np), max(s0 + 160, int(seg["end"] * sr)))
         clip = audio_np[s0:s1]
-        chunks.append(clip)
-        chunks.append(silence)
+        chunks_arr.append(clip)
+        chunks_arr.append(silence)
         seg_offset = cursor_sec - seg["start"]
         for w in seg["words"]:
             cand_words.append({
@@ -700,21 +323,18 @@ def filter_candidate_only_audio(
         cand_texts.append(seg["text"])
         cursor_sec += (len(clip) + gap_samples) / float(sr)
 
-    out_audio = np.concatenate(chunks)
+    out_audio = np.concatenate(chunks_arr)
     tmp_cand = tempfile.NamedTemporaryFile(suffix="_cand.wav", delete=False)
     tmp_cand.close()
     sf.write(tmp_cand.name, out_audio, sr)
     cand_dur = len(out_audio) / float(sr)
 
-    # Encode a lightweight playable MP3 (32 kbps mono -> ~240 KB/min!) so Mandy can HEAR the cut audio in the UI!
     cand_preview_b64 = ""
     tmp_mp3 = tmp_cand.name.replace(".wav", ".mp3")
     try:
         subprocess.run(
             ["ffmpeg", "-y", "-i", tmp_cand.name, "-ac", "1", "-b:a", "32k", tmp_mp3],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         with open(tmp_mp3, "rb") as fh:
             cand_preview_b64 = base64.b64encode(fh.read()).decode("ascii")
@@ -734,6 +354,421 @@ def filter_candidate_only_audio(
     }, cand_preview_b64
 
 
+# ============================================================================
+# SCRIPTED-MODE REFERENCE ALIGNMENT (OMISSION & INSERTION DETECTION)
+# ============================================================================
+
+def _align_scripted_reference(
+    reference_text: str,
+    asr_words: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    """
+    Needleman-Wunsch / edit-distance alignment between `reference_text` tokens and ASR words.
+    Explicitly flags Omission (skipped reference word) and Insertion (extra spoken word)
+    so Whisper's `initial_prompt` can never hide skipped words in scripted drills!
+    """
+    ref_raw = [t for t in (reference_text or "").strip().split() if re.sub(r"[^a-zA-Z0-9']", "", t)]
+    if not ref_raw:
+        return asr_words
+
+    def _norm(tok: str) -> str:
+        return re.sub(r"[^a-z0-9']", "", (tok or "").lower())
+
+    m, n = len(ref_raw), len(asr_words)
+    sub_cost = 1.5
+    dp = [[0.0] * (n + 1) for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        dp[i][0] = float(i)
+    for j in range(1, n + 1):
+        dp[0][j] = float(j)
+    for i in range(1, m + 1):
+        ri = _norm(ref_raw[i - 1])
+        for j in range(1, n + 1):
+            aj = _norm(asr_words[j - 1].get("word", ""))
+            cost = 0.0 if ri == aj else sub_cost
+            dp[i][j] = min(dp[i - 1][j - 1] + cost, dp[i - 1][j] + 1.0, dp[i][j - 1] + 1.0)
+
+    ops: List[Tuple[str, Optional[int], Optional[int]]] = []
+    i, j = m, n
+    while i > 0 or j > 0:
+        if i > 0 and j > 0:
+            cost = 0.0 if _norm(ref_raw[i - 1]) == _norm(asr_words[j - 1].get("word", "")) else sub_cost
+            if abs(dp[i][j] - (dp[i - 1][j - 1] + cost)) < 1e-9:
+                ops.append(("MATCH" if cost == 0.0 else "SUB", i - 1, j - 1))
+                i -= 1
+                j -= 1
+                continue
+        if i > 0 and abs(dp[i][j] - (dp[i - 1][j] + 1.0)) < 1e-9:
+            ops.append(("OMISSION", i - 1, None))
+            i -= 1
+        else:
+            ops.append(("INSERTION", None, j - 1))
+            j -= 1
+    ops.reverse()
+
+    aligned: List[Dict[str, Any]] = []
+    for kind, ri, aj in ops:
+        if kind == "OMISSION" and ri is not None:
+            aligned.append({
+                "word": ref_raw[ri],
+                "start": None,
+                "end": None,
+                "prob": 0.0,
+                "script_status": "Omission",
+            })
+        elif kind == "INSERTION" and aj is not None:
+            w = dict(asr_words[aj])
+            w["script_status"] = "Insertion"
+            aligned.append(w)
+        elif ri is not None and aj is not None:
+            w = dict(asr_words[aj])
+            w["word"] = ref_raw[ri]
+            w["asr_heard_word"] = asr_words[aj].get("word", "")
+            w["script_status"] = "Match" if kind == "MATCH" else "Substitution"
+            aligned.append(w)
+    return aligned
+
+
+# ============================================================================
+# PROSOGRAM-STYLE SEMITONE DTW SHADOWING SCORER
+# ============================================================================
+
+def _extract_semitone_contour(wav_path: str, time_step: float = 0.02) -> Tuple[List[float], float, float]:
+    import numpy as np
+    import parselmouth
+
+    snd = parselmouth.Sound(wav_path)
+    p1 = snd.to_pitch(time_step=time_step, pitch_floor=65.0, pitch_ceiling=500.0)
+    f0_1 = p1.selected_array["frequency"]
+    v1 = f0_1[f0_1 > 0]
+    if len(v1) >= 5:
+        floor = max(55.0, min(140.0, 0.72 * float(np.percentile(v1, 25))))
+        ceil = min(550.0, max(260.0, 1.85 * float(np.percentile(v1, 75))))
+        f0 = snd.to_pitch(time_step=time_step, pitch_floor=floor, pitch_ceiling=ceil).selected_array["frequency"]
+    else:
+        f0 = f0_1
+
+    voiced = f0[f0 > 0]
+    voiced_ratio = float(len(voiced) / max(1, len(f0)))
+    if len(voiced) < 4:
+        return [], float(snd.get_total_duration()), voiced_ratio
+    med = float(np.median(voiced))
+    st = [12.0 * math.log2(float(x) / med) for x in voiced]
+    return st, float(snd.get_total_duration()), voiced_ratio
+
+
+def compute_shadowing_dtw(student_wav: str, ref_wav: str) -> Dict[str, Any]:
+    """Semitone pitch DTW + tempo + pause/voiced-ratio penalty for mode='shadowing'."""
+    import numpy as np
+
+    st_stu, dur_stu, vr_stu = _extract_semitone_contour(student_wav)
+    st_ref, dur_ref, vr_ref = _extract_semitone_contour(ref_wav)
+    if len(st_stu) < 4 or len(st_ref) < 4:
+        return {"shadowing_score": 0.0, "pitch_dtw_mae_st": None, "tempo_ratio": round(dur_stu / max(0.1, dur_ref), 2), "status": "INSUFFICIENT_VOICED_FRAMES"}
+
+    max_pts = min(300, max(len(st_stu), len(st_ref)))
+    if len(st_stu) > max_pts:
+        st_stu = [st_stu[i] for i in np.linspace(0, len(st_stu) - 1, max_pts).astype(int)]
+    if len(st_ref) > max_pts:
+        st_ref = [st_ref[i] for i in np.linspace(0, len(st_ref) - 1, max_pts).astype(int)]
+
+    M, N = len(st_stu), len(st_ref)
+    band = max(3, int(0.25 * max(M, N)), abs(M - N) + 2)
+    dp = np.full((M + 1, N + 1), np.inf, dtype=np.float64)
+    dp[0, 0] = 0.0
+    for i in range(1, M + 1):
+        for j in range(max(1, i - band), min(N, i + band) + 1):
+            dp[i, j] = abs(st_stu[i - 1] - st_ref[j - 1]) + min(dp[i - 1, j], dp[i, j - 1], dp[i - 1, j - 1])
+
+    mae_st = float(dp[M, N] / max(1, max(M, N)))
+    pitch_score = max(0.0, min(100.0, 100.0 - mae_st * 18.0))
+    tempo_ratio = dur_stu / max(0.1, dur_ref)
+    tempo_pen = min(35.0, abs(1.0 - tempo_ratio) * 60.0)
+    pause_mismatch = abs(vr_stu - vr_ref)
+    pause_pen = min(20.0, max(0.0, (pause_mismatch - 0.08) * 65.0))
+    overall = round(max(0.0, min(100.0, 0.70 * pitch_score + 0.20 * max(0.0, 100.0 - tempo_pen) + 0.10 * max(0.0, 100.0 - pause_pen * 5.0))), 1)
+    return {
+        "shadowing_score": overall,
+        "pitch_match_score": round(pitch_score, 1),
+        "pitch_dtw_mae_st": round(mae_st, 2),
+        "tempo_ratio": round(tempo_ratio, 2),
+        "pause_ratio_delta": round(pause_mismatch, 3),
+        "status": "OK",
+    }
+
+
+# ============================================================================
+# SHARED HELPERS (LRU-CACHED ESPEAK, SPACY, PRAAT, BOUNDARY-SAFE CHUNKS)
+# ============================================================================
+
+@lru_cache(maxsize=16384)
+def _espeak_single_cached(word_clean: str, voice: str) -> Tuple[str, ...]:
+    from phonemizer import phonemize
+    from phonemizer.separator import Separator
+
+    try:
+        sep = Separator(phone=" ", word=None, syllable="")
+        out = phonemize([word_clean], language=voice, backend="espeak", separator=sep, strip=True, preserve_punctuation=False, with_stress=False, njobs=1)
+        return tuple(t.strip() for t in (out[0] if out else "").split() if t.strip())
+    except Exception:
+        return ()
+
+
+def batch_espeak_ipa(words_list: List[str], voice: str = "en-us") -> List[List[str]]:
+    """Fast LRU-cached IPA phonemization (avoids redundant espeak-ng subprocess overhead)."""
+    results: List[List[str]] = []
+    for orig in words_list:
+        cleaned = re.sub(r"[^a-zA-Z'-]", "", orig or "").strip().lower()
+        results.append(list(_espeak_single_cached(cleaned, voice)) if cleaned else [])
+    return results
+
+
+def extract_spacy_clause_boundary_indices(words: List[Dict[str, Any]], nlp: Any) -> set:
+    if not words or nlp is None:
+        return set()
+    cleaned_words = [re.sub(r"[^a-zA-Z0-9']", "", (w.get("word") or "")) for w in words]
+    text_no_punct = " ".join(cw for cw in cleaned_words if cw)
+    if not text_no_punct:
+        return set()
+    doc = nlp(text_no_punct)
+    clause_deps = {"ROOT", "advcl", "ccomp", "xcomp", "relcl", "conj"}
+    boundary_token_texts: Dict[int, bool] = {}
+    alpha_idx = 0
+    for tok in doc:
+        if not tok.is_alpha and not tok.like_num:
+            continue
+        if tok.dep_ in clause_deps or tok.pos_ in ("SCONJ", "CCONJ") or tok.lower_ in CLAUSE_BOUNDARY_WORDS:
+            boundary_token_texts[alpha_idx] = True
+        alpha_idx += 1
+    boundaries = set()
+    w_alpha_idx = 0
+    for i, cw in enumerate(cleaned_words):
+        if not cw:
+            continue
+        if boundary_token_texts.get(w_alpha_idx):
+            boundaries.add(i)
+        w_alpha_idx += 1
+    return boundaries
+
+
+def convert_to_16k_mono_wav(raw_bytes: bytes) -> Tuple[str, float]:
+    in_tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".input")
+    out_tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".wav")
+    in_tmp.write(raw_bytes)
+    in_tmp.close()
+    out_tmp.close()
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", in_tmp.name, "-ac", "1", "-ar", "16000", "-sample_fmt", "s16", out_tmp.name],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        import soundfile as sf
+        return out_tmp.name, float(sf.info(out_tmp.name).duration)
+    finally:
+        if os.path.exists(in_tmp.name):
+            os.remove(in_tmp.name)
+
+
+def compute_praat_acoustics(wav_path: str, words: List[Dict[str, Any]], part: str, clause_boundary_indices: Optional[set] = None) -> Dict[str, Any]:
+    import numpy as np
+    import parselmouth
+
+    snd = parselmouth.Sound(wav_path)
+    duration = float(snd.get_total_duration())
+
+    p1 = snd.to_pitch(time_step=0.02, pitch_floor=65.0, pitch_ceiling=500.0)
+    v1 = p1.selected_array["frequency"][p1.selected_array["frequency"] > 0]
+    if len(v1) >= 5:
+        floor = max(55.0, min(140.0, 0.72 * float(np.percentile(v1, 25))))
+        ceil = min(550.0, max(260.0, 1.85 * float(np.percentile(v1, 75))))
+        pitch = snd.to_pitch(time_step=0.02, pitch_floor=floor, pitch_ceiling=ceil)
+    else:
+        pitch = p1
+
+    f0_vals = pitch.selected_array["frequency"]
+    voiced = f0_vals[f0_vals > 0]
+    if len(voiced) >= 5:
+        f05, f50, f95 = float(np.percentile(voiced, 5)), float(np.percentile(voiced, 50)), float(np.percentile(voiced, 95))
+        semitone_span = round(12.0 * math.log2(max(1.0, f95) / max(1.0, f05)), 2)
+        voiced_ratio = round(len(voiced) / max(1, len(f0_vals)), 2)
+    else:
+        f50, semitone_span, voiced_ratio = None, 0.0, 0.0
+
+    intensity = snd.to_intensity(time_step=0.01)
+    int_vals = intensity.values[0]
+    int_p90 = float(np.percentile(int_vals, 90)) if len(int_vals) > 5 else 65.0
+    int_p15 = float(np.percentile(int_vals, 15)) if len(int_vals) > 5 else 45.0
+    int_p10 = float(np.percentile(int_vals, 10)) if len(int_vals) > 5 else 42.0
+    snr_db = round(int_p90 - int_p15, 1)
+    silence_thresh_db = min(int_p90 - 10.0, max(int_p90 - 18.0, int_p10 + 8.0))
+
+    pause_cutoff_ms = 250
+    acoustic_silences: List[Tuple[float, float]] = []
+    if len(int_vals) > 5:
+        dt, t_start_int = float(intensity.dx), float(intensity.x1)
+        in_sil, sil_start = False, 0.0
+        for k, iv in enumerate(int_vals):
+            t_cur = t_start_int + k * dt
+            if iv < silence_thresh_db and not in_sil:
+                in_sil, sil_start = True, t_cur
+            elif iv >= silence_thresh_db and in_sil:
+                if (t_cur - sil_start) * 1000.0 >= pause_cutoff_ms:
+                    acoustic_silences.append((sil_start, t_cur))
+                in_sil = False
+        if in_sil and (t_start_int + len(int_vals) * dt - sil_start) * 1000.0 >= pause_cutoff_ms:
+            acoustic_silences.append((sil_start, t_start_int + len(int_vals) * dt))
+
+    silent_pauses = mid_clause_pauses = end_clause_pauses = long_breakdown_pauses_500ms = unexpected_breaks_gt_075 = 0
+    silent_pause_ms = 0.0
+    pause_after_word_idx: set = set()
+    endings = {"falling": 0, "rising": 0, "level": 0}
+    run_start_idx = 0
+
+    def classify_ending(t_end: float) -> None:
+        t0 = max(0.0, t_end - 0.35)
+        ts = np.linspace(t0, t_end, 16)
+        xs, ys = [], []
+        for idx_t, t in enumerate(ts):
+            v = pitch.get_value_at_time(float(t))
+            if v and not math.isnan(v) and v > 0:
+                xs.append(float(idx_t))
+                ys.append(float(v))
+        if len(ys) < 4:
+            return
+        ref = float(np.median(ys))
+        st = np.array([12.0 * math.log2(y / ref) for y in ys], dtype=np.float64)
+        total_delta = float(np.polyfit(np.array(xs, dtype=np.float64), st, 1)[0]) * (xs[-1] - xs[0])
+        if total_delta <= -1.2:
+            endings["falling"] += 1
+        elif total_delta >= 1.2:
+            endings["rising"] += 1
+        else:
+            endings["level"] += 1
+
+    timed_words = [w for w in words if w.get("start") is not None and w.get("end") is not None]
+    total_syllables = 0
+    cb_set = clause_boundary_indices or set()
+
+    for i, w in enumerate(timed_words):
+        total_syllables += max(1, len(re.findall(r"[aeiouy]+", re.sub(r"[^a-z]", "", (w.get("word") or "").lower()))))
+        if i < len(timed_words) - 1:
+            t_a, t_b = float(w["end"]), float(timed_words[i + 1]["start"])
+            gap_ms = max(0.0, (t_b - t_a) * 1000.0)
+            for s0, s1 in acoustic_silences:
+                if (t_a - 0.12) <= 0.5 * (s0 + s1) <= (t_b + 0.12):
+                    gap_ms = max(gap_ms, (s1 - s0) * 1000.0)
+            if gap_ms >= pause_cutoff_ms:
+                silent_pauses += 1
+                silent_pause_ms += gap_ms
+                pause_after_word_idx.add(i)
+                if gap_ms >= 500.0:
+                    long_breakdown_pauses_500ms += 1
+                classify_ending(t_a)
+                nxt_clean = re.sub(r"[^a-z]", "", (timed_words[i + 1].get("word") or "").lower())
+                if (i + 1) in cb_set or nxt_clean in CLAUSE_BOUNDARY_WORDS:
+                    end_clause_pauses += 1
+                else:
+                    mid_clause_pauses += 1
+                    if gap_ms >= 750.0:
+                        unexpected_breaks_gt_075 += 1
+                run_start_idx = i + 1
+
+    if timed_words and run_start_idx < len(timed_words):
+        classify_ending(float(timed_words[-1]["end"]))
+
+    total_endings = endings["falling"] + endings["rising"] + endings["level"]
+    level_share_pct = round((endings["level"] / total_endings) * 100) if total_endings > 0 else 0
+
+    word_f0_means, word_int_means = [], []
+    for w in timed_words:
+        ts = np.linspace(float(w["start"]), max(float(w["start"]) + 0.02, float(w["end"])), 6)
+        f0s = [float(pitch.get_value_at_time(float(t))) for t in ts if pitch.get_value_at_time(float(t)) and not math.isnan(pitch.get_value_at_time(float(t))) and pitch.get_value_at_time(float(t)) > 0]
+        ints = [float(intensity.get_value(float(t))) for t in ts if intensity.get_value(float(t)) and not math.isnan(intensity.get_value(float(t)))]
+        word_f0_means.append(float(np.mean(f0s)) if f0s else None)
+        word_int_means.append(float(np.mean(ints)) if ints else None)
+
+    prominent_word_count = 0
+    for i in range(len(timed_words)):
+        lf0 = [x for x in word_f0_means[max(0, i - 4) : min(len(timed_words), i + 5)] if x is not None]
+        lint = [x for x in word_int_means[max(0, i - 4) : min(len(timed_words), i + 5)] if x is not None]
+        if word_f0_means[i] is not None and word_int_means[i] is not None and lf0 and lint:
+            if word_f0_means[i] > float(np.mean(lf0)) * 1.03 and word_int_means[i] > float(np.mean(lint)) + 1.0:
+                prominent_word_count += 1
+
+    phonation_sec = max(0.1, duration - (silent_pause_ms / 1000.0))
+    ar = (total_syllables / phonation_sec) * 60.0
+    sr_val = (total_syllables / max(0.1, duration)) * 60.0
+    mlr = total_syllables / (silent_pauses + 1)
+    ptr = (phonation_sec / max(0.1, duration)) * 100.0
+    prom_space = round(prominent_word_count / max(1, len(timed_words)), 3)
+
+    return {
+        "duration_sec": round(duration, 2),
+        "phonation_sec": round(phonation_sec, 2),
+        "total_words": len(timed_words),
+        "total_syllables": total_syllables,
+        "snr_db": snr_db,
+        "pause_after_word_idx": pause_after_word_idx,
+        "unexpected_breaks_gt_075": unexpected_breaks_gt_075,
+        "stress_timing_ratio": None,
+        "npvi_v": None,
+        "varco_v": None,
+        "prominence_metrics": {
+            "prominent_word_count": prominent_word_count,
+            "prominence_pace_per_min": round(prominent_word_count / max(0.05, phonation_sec / 60.0), 1),
+            "prominence_space_ratio": prom_space,
+            "flat_overstressing_flag": prom_space > 0.58,
+        },
+        "rapid_speech_rhythm_collapse_proxy": False,
+        "fluency_metrics": {
+            "pause_cutoff_ms": pause_cutoff_ms,
+            "AR_syll_per_min": round(ar, 1),
+            "SR_syll_per_min": round(sr_val, 1),
+            "MLR_syll_per_run": round(mlr, 2),
+            "PTR_pct": round(ptr, 1),
+            "silent_pauses": silent_pauses,
+            "long_breakdown_pauses_500ms": long_breakdown_pauses_500ms,
+            "unexpected_breaks_gt_075": unexpected_breaks_gt_075,
+            "mid_clause_pauses": mid_clause_pauses,
+            "mid_clause_pauses_per_min": round(mid_clause_pauses / max(0.25, duration / 60.0), 1),
+            "mid_clause_pauses_per_100_syll": round((mid_clause_pauses / max(1, total_syllables)) * 100.0, 2),
+            "end_clause_pauses": end_clause_pauses,
+            "mid_clause_pause_ratio": round(mid_clause_pauses / silent_pauses, 2) if silent_pauses >= 8 else None,
+        },
+        "pitch_telemetry": {
+            "voiced_ratio": voiced_ratio,
+            "median_f0_hz": round(f50, 1) if f50 is not None else None,
+            "semitone_span_p05_p95": semitone_span,
+            "monotone_flag": semitone_span < 4.0,
+            "tone_unit_endings": {**endings, "level_share_pct": level_share_pct},
+        },
+    }
+
+
+def _plan_boundary_safe_chunks(words: List[Dict[str, Any]], total_audio_sec: float) -> List[Tuple[float, float]]:
+    timed = [w for w in words if w.get("start") is not None and w.get("end") is not None]
+    if not timed or total_audio_sec <= MAX_CHUNK_SEC:
+        return [(0.0, max(0.05, total_audio_sec))]
+    chunks: List[Tuple[float, float]] = []
+    cur_start, cur_phones = 0.0, 0
+    for idx, w in enumerate(timed):
+        est_ph = max(2, len(re.sub(r"[^a-z]", "", (w.get("word") or "").lower())))
+        w_end = float(w["end"])
+        if idx > 0 and ((w_end - cur_start) > MAX_CHUNK_SEC or (cur_phones + est_ph) > MAX_CHUNK_PHONES):
+            cut_t = min(total_audio_sec, max(cur_start + 0.5, 0.5 * (float(timed[idx - 1]["end"]) + float(w["start"]))))
+            chunks.append((cur_start, cut_t))
+            cur_start, cur_phones = cut_t, est_ph
+        else:
+            cur_phones += est_ph
+    if cur_start < total_audio_sec:
+        chunks.append((cur_start, total_audio_sec))
+    return chunks
+
+
+# ============================================================================
+# MODAL GPU SPEECH ENGINE (NO PER-REQUEST VOLUME COMMIT!)
+# ============================================================================
+
 @app.cls(
     gpu=["T4", "L4", "A10G"],
     image=image,
@@ -744,14 +779,20 @@ def filter_candidate_only_audio(
 class IeltsSpeechEngine:
     @modal.enter()
     def load_models(self):
+        import spacy
         import torch
         from faster_whisper import WhisperModel
-        from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+        from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC, Wav2Vec2PhonemeCTCTokenizer
 
         os.environ["HF_HOME"] = "/cache/huggingface"
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        # Use bfloat16 on Ampere+ (L4/A10G), float16 on T4
+        if self.device == "cuda":
+            major_cc = torch.cuda.get_device_capability()[0]
+            self.autocast_dtype = torch.bfloat16 if major_cc >= 8 else torch.float16
+        else:
+            self.autocast_dtype = torch.float32
 
-        # 1. Faster-Whisper large-v3-turbo (fast, accurate, full 2-min speech in 1 pass)
         self.whisper = WhisperModel(
             "large-v3-turbo",
             device=self.device,
@@ -759,180 +800,162 @@ class IeltsSpeechEngine:
             download_root="/cache/whisper",
         )
 
-        # 2. wav2vec2 IPA acoustic model for Dual US/UK Phoneme GOP scoring
         phoneme_model_id = "facebook/wav2vec2-lv-60-espeak-cv-ft"
-        self.w2v_processor = Wav2Vec2Processor.from_pretrained(phoneme_model_id)
+        self.w2v_feature_extractor = Wav2Vec2FeatureExtractor.from_pretrained(phoneme_model_id)
+        self.w2v_tokenizer = Wav2Vec2PhonemeCTCTokenizer.from_pretrained(phoneme_model_id, do_phonemize=False)
         self.w2v_model = Wav2Vec2ForCTC.from_pretrained(phoneme_model_id).to(self.device)
         self.w2v_model.eval()
-        self.vocab = self.w2v_processor.tokenizer.get_vocab()
-        self.inv_vocab = {v: k for k, v in self.vocab.items()}
-        self.special_ids = {
-            self.vocab[k]
-            for k in ("<pad>", "<s>", "</s>", "<unk>", "|")
-            if k in self.vocab
-        }
-        self.non_blank_mask = None
 
-        # 3. Lightweight spaCy en_core_web_sm (~15 ms on CPU) with parser enabled for syntactic clause boundaries + PROPN exclusion
-        import spacy
+        self.vocab = self.w2v_tokenizer.get_vocab()
+        self.inv_vocab = {v: k for k, v in self.vocab.items()}
+        self.vocab_sha256 = hashlib.sha256(
+            json.dumps(self.vocab, sort_keys=True, ensure_ascii=False).encode("utf-8")
+        ).hexdigest()[:16]
+        self.special_ids = {self.vocab[k] for k in ("<pad>", "<s>", "</s>", "<unk>", "|") if k in self.vocab}
+        self.non_blank_mask = None
         self.nlp = spacy.load("en_core_web_sm", disable=["ner"])
+
+    def _run_w2v_chunked_with_offsets(
+        self,
+        audio_np: Any,
+        sr: int,
+        words: List[Dict[str, Any]],
+    ) -> List[ChunkLogits]:
+        """
+        P0 FIX: Exact per-chunk Wav2Vec2 inference with 0.50s left/right context padding,
+        GPU bf16/fp16 autocast, float32 logits, and exact stride=320 frame coordinates.
+        ZERO cumulative timestamp drift on long 2-minute Part 2 monologues!
+        """
+        import numpy as np
+        import torch
+
+        total_sec = len(audio_np) / float(sr)
+        chunk_spans = _plan_boundary_safe_chunks(words, total_sec)
+        results: List[ChunkLogits] = []
+
+        for t0, t1 in chunk_spans:
+            t_pad0 = max(0.0, t0 - CHUNK_PAD_SEC)
+            t_pad1 = min(total_sec, t1 + CHUNK_PAD_SEC)
+            s0 = int(t_pad0 * sr)
+            s1 = int(t_pad1 * sr)
+            piece = audio_np[s0:s1]
+            if len(piece) < 400:
+                piece = np.pad(piece, (0, 400 - len(piece)), mode="constant")
+            inp = self.w2v_feature_extractor(piece, sampling_rate=sr, return_tensors="pt", padding=True)
+            with torch.inference_mode():
+                if self.device == "cuda":
+                    with torch.autocast("cuda", dtype=self.autocast_dtype):
+                        logits = self.w2v_model(inp.input_values.to(self.device)).logits
+                else:
+                    logits = self.w2v_model(inp.input_values).logits
+                logits_np = logits[0].float().cpu().numpy()
+            results.append(ChunkLogits(t_core_start=t0, t_core_end=t1, t_pad_start=t_pad0, logits=logits_np))
+        return results
+
+    def _slice_word_logits(self, chunks: List[ChunkLogits], w_start: float, w_end: float, sr: int = 16000) -> Any:
+        """Select the exact owning chunk and compute local frame indices using stride=320 samples."""
+        w_mid = 0.5 * (w_start + w_end)
+        owner = chunks[0]
+        for ch in chunks:
+            if ch.t_core_start <= w_mid <= ch.t_core_end:
+                owner = ch
+                break
+        num_frames = owner.logits.shape[0]
+        f0 = max(0, int(((w_start - owner.t_pad_start) * sr) / W2V_STRIDE_SAMPLES) - 3)
+        f1 = min(num_frames, max(f0 + 2, int(((w_end - owner.t_pad_start) * sr) / W2V_STRIDE_SAMPLES) + 6))
+        return owner.logits[f0:f1]
 
     def _score_word_gop(
         self,
-        logits_np: Any,
-        total_audio_sec: float,
-        w_start: float,
-        w_end: float,
+        window: Any,
         target_ipa_tokens: List[str],
         is_weak_form_word: bool = False,
-    ) -> Tuple[float, List[Dict[str, Any]]]:
+        margin_penalty: float = 0.0,
+    ) -> Tuple[float, float, List[Dict[str, Any]]]:
         """
-        Compute Pre-Softmax Logit Margin GOP (GOPMargin; Parikh et al., Interspeech 2025)
-        with 3-frame smoothing, strict-monotonic Viterbi alignment, and Brown/Catford contrast-pair FL.
-        Breaks CTC softmax saturation by computing:
-            margin(ph, t) = logit[t, ph] - max_{v != ph, v in V_nb} logit[t, v]
+        Pre-Softmax Logit Margin GOP with:
+          - Compound rhotic equivalence (`ɑːɹ`, `ɛɹ`, `oːɹ`, `ʊɹ`)
+          - Pre-sigmoid `margin_penalty` subtracted BEFORE logistic mapping
+          - Length-aware deletion protection
+        Returns `(penalized_word_score_0_100, penalized_mean_margin, per_phone_list)`.
         """
         import numpy as np
 
-        num_frames = logits_np.shape[0]
-        f0 = max(0, int((w_start / max(0.01, total_audio_sec)) * num_frames) - 3)
-        # Trailing +6 frame (+120 ms) collar prevents Whisper early cutoffs from clipping word-final /i, z, s, t, d/
-        f1 = min(num_frames, max(f0 + 2, int((w_end / max(0.01, total_audio_sec)) * num_frames) + 6))
-        window = logits_np[f0:f1]  # [T_word, V] raw pre-softmax logits
-
         if not target_ipa_tokens or window.shape[0] == 0:
-            return 90.0, []
+            return 90.0, 2.0, []
 
         if self.non_blank_mask is None:
-            mask = np.ones(logits_np.shape[1], dtype=bool)
+            mask = np.ones(window.shape[1], dtype=bool)
             for sid in self.special_ids:
                 mask[sid] = False
             self.non_blank_mask = mask
 
         T = window.shape[0]
-        n_ph = len(target_ipa_tokens)
-        sub_nb_all = window[:, self.non_blank_mask]  # [T, V_nb]
+        sub_nb_all = window[:, self.non_blank_mask]
         nb_indices = np.where(self.non_blank_mask)[0]
-
-        # Top-1 and Top-2 competing non-blank logits per frame for exact pre-softmax GOPMargin
         top2_pos = np.argpartition(sub_nb_all, -2, axis=1)[:, -2:]
         t_arange = np.arange(T)
-        v_a = sub_nb_all[t_arange, top2_pos[:, 0]]
-        v_b = sub_nb_all[t_arange, top2_pos[:, 1]]
+        v_a, v_b = sub_nb_all[t_arange, top2_pos[:, 0]], sub_nb_all[t_arange, top2_pos[:, 1]]
         b_wins = v_b >= v_a
         best1_nb_pos = np.where(b_wins, top2_pos[:, 1], top2_pos[:, 0])
         best1_logit = np.where(b_wins, v_b, v_a)
         best2_logit = np.where(b_wins, v_a, v_b)
         best1_vocab_id = nb_indices[best1_nb_pos]
 
-        # Build 3-frame smoothed per-phoneme pre-softmax GOPMargin matrix [n_ph, T]
-        # Decompose compound r-colored / centering / syllabic IPA tokens that CTC splits across 2 frames
-        COMPOUND_SPLIT = {
-            "ɛɹ": ["ɛ", "ɹ"],
-            "eɹ": ["ɛ", "ɹ"],
-            "ɪə": ["ɪ", "ə"],
-            "iə": ["i", "ə"],
-            "ʊə": ["ʊ", "ə"],
-            "əl": ["ə", "l"],
-            "ən": ["ə", "n"],
-            "ɑɹ": ["ɑ", "ɹ"],
-            "ɔɹ": ["ɔ", "ɹ"],
-        }
-        # Length-mark / narrow-transcription allophone equivalence (prevents /ɔ/ from penalizing /ɔː/,
-        # while keeping true HFL contrasts like /iː/-/ɪ/, /e/-/æ/, /æ/-/ʌ/ 100% strict!)
-        ALLOPHONE_EQUIV: Dict[str, List[str]] = {
-            "ɔː": ["ɔː", "ɔ", "ɒ"],
-            "ɑː": ["ɑː", "ɑ", "a"],
-            "iː": ["iː", "i"],
-            "uː": ["uː", "u"],
-            "ɜː": ["ɜː", "ɜ", "ɚ", "ɝ"],
-            "oʊ": ["oʊ", "o", "əʊ"],
-            "əʊ": ["əʊ", "oʊ", "o"],
-            "eɪ": ["eɪ", "e"],
-            "aɪ": ["aɪ", "a"],
-            "aʊ": ["aʊ", "a"],
-            "ɔɪ": ["ɔɪ", "ɔ"],
-        }
-
-        expanded_tokens: List[str] = []
-        for ph in target_ipa_tokens:
-            if ph in COMPOUND_SPLIT:
-                expanded_tokens.extend(COMPOUND_SPLIT[ph])
-            else:
-                expanded_tokens.append(ph)
-        target_ipa_tokens = expanded_tokens
         n_ph = len(target_ipa_tokens)
-
         gop_mat = np.full((n_ph, T), -2.5, dtype=np.float32)
+
         for i, ph in enumerate(target_ipa_tokens):
-            cand_syms = ALLOPHONE_EQUIV.get(ph, [ph])
-            cand_tids = []
-            for sym in cand_syms:
-                t_id = self.vocab.get(sym)
-                if t_id is not None and self.non_blank_mask[t_id] and t_id not in cand_tids:
-                    cand_tids.append(t_id)
-            if not cand_tids and len(ph) > 1:
-                t_id = self.vocab.get(ph[0])
-                if t_id is not None and self.non_blank_mask[t_id]:
-                    cand_tids.append(t_id)
+            cand_syms = list(ALLOPHONE_EQUIV.get(ph, [ph]))
+            if i + 1 < n_ph and (ph, target_ipa_tokens[i + 1]) in COMPOUND_RHOTIC_EQUIV:
+                cand_syms.extend(COMPOUND_RHOTIC_EQUIV[(ph, target_ipa_tokens[i + 1])])
+            cand_tids = [self.vocab[s] for s in cand_syms if s in self.vocab and self.non_blank_mask[self.vocab[s]]]
+            if not cand_tids and len(ph) > 1 and ph[0] in self.vocab and self.non_blank_mask[self.vocab[ph[0]]]:
+                cand_tids = [self.vocab[ph[0]]]
 
             if cand_tids:
-                # Target logit = best match among narrow length/allophone variants
                 target_lp = np.max(window[:, cand_tids], axis=1)
-                # Competing logit = best non-blank phoneme OUTSIDE the allophone group
                 is_in_group = np.isin(best1_vocab_id, cand_tids)
                 competing = np.where(is_in_group, best2_logit, best1_logit)
                 raw_margin = target_lp - competing
                 if T >= 3:
                     padded = np.pad(raw_margin, (1, 1), mode="edge")
                     smoothed = (padded[:-2] + padded[1:-1] + padded[2:]) / 3.0
-                    # Avoid 3-frame smear crushing crisp word-final short vowels/consonants (/i, ɪ, z, s, t, d/)
-                    if i == n_ph - 1 and ph in ("i", "ɪ", "z", "s", "t", "d"):
-                        gop_mat[i] = np.maximum(smoothed, raw_margin)
-                    else:
-                        gop_mat[i] = smoothed
+                    gop_mat[i] = np.maximum(smoothed, raw_margin) if (i == n_ph - 1 and ph in ("i", "ɪ", "z", "s", "t", "d")) else smoothed
                 else:
                     gop_mat[i] = raw_margin
             else:
                 gop_mat[i] = -0.5
 
-        # Strictly monotonic Viterbi DP (t_0 < t_1 < ... when T >= n_ph)
         dp = np.full((n_ph, T), -1e9, dtype=np.float32)
         back = np.zeros((n_ph, T), dtype=np.int32)
         dp[0] = gop_mat[0]
         strict_step = 1 if T >= n_ph else 0
         for i in range(1, n_ph):
-            running_max = -1e9
-            running_arg = 0
+            running_max, running_arg = -1e9, 0
             for t in range(T):
                 prev_t = t - strict_step
                 if prev_t >= 0 and dp[i - 1, prev_t] > running_max:
-                    running_max = dp[i - 1, prev_t]
-                    running_arg = prev_t
+                    running_max, running_arg = dp[i - 1, prev_t], prev_t
                 if running_max > -1e8:
                     dp[i, t] = running_max + gop_mat[i, t]
                     back[i, t] = running_arg
 
-        best_t = int(np.argmax(dp[n_ph - 1]))
         aligned_frames = [0] * n_ph
-        aligned_frames[n_ph - 1] = best_t
+        aligned_frames[n_ph - 1] = int(np.argmax(dp[n_ph - 1]))
         for i in range(n_ph - 2, -1, -1):
             aligned_frames[i] = int(back[i + 1, aligned_frames[i + 1]])
 
         ph_results: List[Dict[str, Any]] = []
+        raw_margins: List[float] = []
         scores: List[float] = []
         for idx, ph in enumerate(target_ipa_tokens):
             t_peak = aligned_frames[idx]
             margin = float(gop_mat[idx, t_peak])
-            # Smooth logistic map from pre-softmax logit margin -> [0, 100]
-            # margin=+5 -> 94, +2 -> 82, 0 -> 66, -1.5 -> 51, -4 -> 27
             pct = 100.0 / (1.0 + math.exp(-0.42 * max(-20.0, min(20.0, margin + 1.6))))
             heard_tok = self.inv_vocab.get(int(best1_vocab_id[t_peak]), "")
-            load_cls = (
-                "NEUTRAL"
-                if is_weak_form_word
-                else classify_contrast_pair_load(ph, heard_tok if heard_tok != ph else None)
-            )
+            load_cls = "NEUTRAL" if is_weak_form_word else classify_contrast_pair_load(ph, heard_tok if heard_tok != ph else None)
+            raw_margins.append(margin)
             scores.append(pct)
             ph_results.append({
                 "phoneme": ph,
@@ -940,9 +963,110 @@ class IeltsSpeechEngine:
                 "gop_margin": round(margin, 2),
                 "heard": heard_tok if (heard_tok and heard_tok != ph and pct < 75) else None,
                 "load": load_cls,
+                "fl_tier": load_cls,
             })
 
-        return round(float(np.mean(scores)), 1), ph_results
+        raw_mean_margin = float(np.mean(raw_margins))
+        eff_word_margin = raw_mean_margin - float(margin_penalty)
+        word_score = 100.0 / (1.0 + math.exp(-0.42 * max(-20.0, min(20.0, eff_word_margin + 1.6))))
+        return round(word_score, 1), round(eff_word_margin, 3), ph_results
+
+    def _score_utterance_under_accent(
+        self,
+        words: List[Dict[str, Any]],
+        ipa_all: List[List[str]],
+        chunks: List[ChunkLogits],
+        accent_profile: str,
+        pause_after_word_idx: set,
+        propn_set: set,
+        mode: str,
+    ) -> Tuple[float, List[Dict[str, Any]]]:
+        """Score words sequentially with cross-word boundary coupling (Rule 20 consumed_onset)."""
+        compiler = ConnectedSpeechLatticeCompiler(accent_profile=accent_profile)
+        per_word_out: List[Dict[str, Any]] = []
+        scored_vals: List[float] = []
+        next_consumed_onset: Optional[str] = None
+        n_words = len(words)
+
+        for i_w, w in enumerate(words):
+            w_text = w["word"]
+            w_clean = re.sub(r"[^a-z']", "", w_text.lower())
+            w_prob = float(w.get("prob", 1.0))
+
+            script_status = w.get("script_status")
+            if script_status == "Omission":
+                per_word_out.append({
+                    "word": w_text, "accuracy_score": 0, "error_type": "Omission",
+                    "asr_prob": 0.0, "unexpected_break": False, "missing_break": False, "phonemes": [],
+                })
+                scored_vals.append(0.0)
+                next_consumed_onset = None
+                continue
+            if script_status == "Insertion":
+                per_word_out.append({
+                    "word": w_text, "accuracy_score": None, "error_type": "Insertion",
+                    "asr_prob": round(w_prob, 3), "unexpected_break": False, "missing_break": False, "phonemes": [],
+                })
+                continue
+
+            skip_reason = None
+            if mode == "free_speech":
+                if w_clean in DISFLUENCY_FILLERS:
+                    skip_reason = "FILLER_GATED"
+                elif w_text in propn_set or w_clean in propn_set:
+                    skip_reason = "PROPN_GATED"
+                elif w_prob < 0.45:
+                    skip_reason = "LOW_ASR_CONF_GATED"
+            if skip_reason or w.get("start") is None or w.get("end") is None:
+                per_word_out.append({
+                    "word": w_text, "accuracy_score": None, "error_type": "Gated",
+                    "gated_reason": skip_reason or "NO_TIMESTAMP", "asr_prob": round(w_prob, 3),
+                    "unexpected_break": False, "missing_break": False, "phonemes": [],
+                })
+                next_consumed_onset = None
+                continue
+
+            followed_by_pause = (i_w in pause_after_word_idx) or (i_w == n_words - 1)
+            cands = compiler.build_word_candidates(
+                word_text=w_text,
+                canonical_ipa=ipa_all[i_w],
+                prev_word=words[i_w - 1]["word"] if i_w > 0 else None,
+                prev_ipa=ipa_all[i_w - 1] if i_w > 0 else None,
+                next_word=words[i_w + 1]["word"] if i_w + 1 < n_words else None,
+                next_ipa=ipa_all[i_w + 1] if i_w + 1 < n_words else None,
+                followed_by_pause=followed_by_pause,
+                is_phrase_final=followed_by_pause,
+                consumed_onset=next_consumed_onset,
+            )
+
+            window = self._slice_word_logits(chunks, float(w["start"]), float(w["end"]))
+            best_score, best_margin, best_phs, best_rules, best_consume = -1.0, -99.0, [], ["canonical"], None
+            for cand in cands:
+                sc, mg, phs = self._score_word_gop(
+                    window, cand.tokens, is_weak_form_word=cand.is_weak_form, margin_penalty=cand.margin_penalty
+                )
+                if sc > best_score:
+                    best_score, best_margin, best_phs, best_rules = sc, mg, phs, cand.rules_applied
+                    best_consume = cand.consume_next_onset
+
+            next_consumed_onset = best_consume
+            if best_score < 0:
+                best_score = 90.0
+            scored_vals.append(best_score)
+            per_word_out.append({
+                "word": w_text,
+                "accuracy_score": round(best_score),
+                "gop_margin_mean": best_margin,
+                "error_type": "Mispronunciation" if best_score < 68 else "None",
+                "script_status": script_status,
+                "lattice_rules": best_rules,
+                "asr_prob": round(w_prob, 3),
+                "unexpected_break": False,
+                "missing_break": False,
+                "phonemes": best_phs,
+            })
+
+        return (float(sum(scored_vals) / max(1, len(scored_vals))) if scored_vals else 0.0), per_word_out
 
     @modal.method()
     def analyze_audio_bytes(
@@ -952,6 +1076,9 @@ class IeltsSpeechEngine:
         accent: str = "auto",
         strip_examiner: bool = False,
         swap_speaker: bool = False,
+        mode: str = "free_speech",
+        reference_text: Optional[str] = None,
+        reference_audio_bytes: Optional[bytes] = None,
     ) -> Dict[str, Any]:
         import numpy as np
         import soundfile as sf
@@ -960,15 +1087,19 @@ class IeltsSpeechEngine:
         t0 = time.time()
         wav_path, duration_sec = convert_to_16k_mono_wav(raw_bytes)
         cand_wav_path: Optional[str] = None
+        ref_wav_path: Optional[str] = None
         diarization_summary: Optional[Dict[str, Any]] = None
+        candidate_audio_mp3_b64 = ""
         try:
-            # 1. Faster-Whisper full-pass transcription (disfluency-preserving prompt)
+            audio_qa = run_fast_audio_qa(wav_path)
+
             segments_gen, _info = self.whisper.transcribe(
                 wav_path,
                 language="en",
                 word_timestamps=True,
                 vad_filter=True,
                 condition_on_previous_text=False,
+                # Do NOT bias Whisper with reference_text in scripted mode (prevents hiding minimal-pair errors!)
                 initial_prompt="Um, uh, honestly, I mean, pretty much, like, you know...",
             )
             raw_segments: List[Dict[str, Any]] = []
@@ -980,44 +1111,31 @@ class IeltsSpeechEngine:
                 seg_words: List[Dict[str, Any]] = []
                 if seg.words:
                     for w in seg.words:
-                        wobj = {
-                            "word": w.word.strip(),
-                            "start": float(w.start),
-                            "end": float(w.end),
-                            "prob": float(w.probability),
-                        }
+                        wobj = {"word": w.word.strip(), "start": float(w.start), "end": float(w.end), "prob": float(w.probability)}
                         seg_words.append(wobj)
                         words.append(wobj)
-                raw_segments.append({
-                    "start": float(seg.start),
-                    "end": float(seg.end),
-                    "text": seg_txt,
-                    "words": seg_words,
-                })
-
+                raw_segments.append({"start": float(seg.start), "end": float(seg.end), "text": seg_txt, "words": seg_words})
             transcript = " ".join(text_parts).strip()
             active_wav_path = wav_path
-            candidate_audio_mp3_b64 = ""
 
             # Optional Neural 2-Speaker Examiner-Stripping mode for official Part 1 / Part 3 / Full Tests
-            if strip_examiner and len(raw_segments) >= 1:
+            if strip_examiner and mode == "free_speech" and len(raw_segments) >= 1:
                 full_audio_np, full_sr = sf.read(wav_path, dtype="float32")
-                # Chunked wav2vec2 early-layer (layers 2-4) forward pass for 1024-dim neural speaker embeddings
-                chunk_len = int(full_sr * 60)  # 60s chunks to keep GPU VRAM lean on long full tests
+                chunk_len = int(full_sr * 60)
                 emb_chunks = []
                 for start_idx in range(0, len(full_audio_np), chunk_len):
                     piece = full_audio_np[start_idx : start_idx + chunk_len]
                     if len(piece) < 400:
                         continue
-                    inp = self.w2v_processor(piece, sampling_rate=full_sr, return_tensors="pt", padding=True)
-                    with torch.no_grad():
-                        out = self.w2v_model(
-                            inp.input_values.to(self.device),
-                            output_hidden_states=True,
-                        )
-                        # Mean of transformer layers 2, 3, 4 (strongest speaker identity representation)
+                    inp = self.w2v_feature_extractor(piece, sampling_rate=full_sr, return_tensors="pt", padding=True)
+                    with torch.inference_mode():
+                        if self.device == "cuda":
+                            with torch.autocast("cuda", dtype=self.autocast_dtype):
+                                out = self.w2v_model(inp.input_values.to(self.device), output_hidden_states=True)
+                        else:
+                            out = self.w2v_model(inp.input_values, output_hidden_states=True)
                         hs = (out.hidden_states[2] + out.hidden_states[3] + out.hidden_states[4]) / 3.0
-                        emb_chunks.append(hs[0].cpu().numpy())
+                        emb_chunks.append(hs[0].float().cpu().numpy())
                 if emb_chunks:
                     speaker_embs = np.concatenate(emb_chunks, axis=0)
                     cand_wav_path, duration_sec, words, transcript, diarization_summary, candidate_audio_mp3_b64 = (
@@ -1031,183 +1149,126 @@ class IeltsSpeechEngine:
                     )
                     active_wav_path = cand_wav_path
 
-            # 2. spaCy syntactic clause boundaries + Praat acoustic 250ms silences & prosody extraction
+            # Scripted mode: explicit Needleman-Wunsch alignment detects omissions/insertions/substitutions
+            if mode == "scripted" and reference_text and reference_text.strip():
+                words = _align_scripted_reference(reference_text, words)
+
             clause_boundaries = extract_spacy_clause_boundary_indices(words, self.nlp)
+            proper_nouns, spacy_lemmas, propn_set = [], [], set()
+            if transcript:
+                for tok in self.nlp(transcript):
+                    if not tok.is_alpha:
+                        continue
+                    if tok.pos_ == "PROPN" and tok.text not in propn_set:
+                        propn_set.add(tok.text)
+                        propn_set.add(tok.text.lower())
+                        proper_nouns.append(tok.text)
+                    elif tok.pos_ != "PROPN":
+                        spacy_lemmas.append({"lemma": tok.lemma_.lower(), "pos": tok.pos_, "is_stop": bool(tok.is_stop)})
+
             praat = compute_praat_acoustics(active_wav_path, words, part, clause_boundary_indices=clause_boundaries)
-
-            # 3. wav2vec2 IPA raw pre-softmax logits (chunked for long audios so VRAM never OOMs!)
             audio_np, sr = sf.read(active_wav_path, dtype="float32")
-            chunk_len = int(sr * 60)
-            logit_chunks = []
-            for start_idx in range(0, len(audio_np), chunk_len):
-                piece = audio_np[start_idx : start_idx + chunk_len]
-                if len(piece) < 400:
-                    continue
-                inputs = self.w2v_processor(piece, sampling_rate=sr, return_tensors="pt", padding=True)
-                with torch.no_grad():
-                    logits = self.w2v_model(inputs.input_values.to(self.device)).logits
-                    logit_chunks.append(logits[0].cpu().numpy())
-            raw_logits = np.concatenate(logit_chunks, axis=0) if logit_chunks else np.zeros((1, len(self.vocab)), dtype="float32")
-
-            # 4. Dual-Dialect (en-US / en-GB / Auto) Batched Word & Phoneme GOP Scoring (~0.05s!)
-            word_heatmap: List[Dict[str, Any]] = []
-            hfl_errors: List[Dict[str, Any]] = []
-            lfl_examples: List[Dict[str, Any]] = []
-            word_scores: List[float] = []
-            total_phonemes = 0
-            hfl_phoneme_count = 0
+            chunk_logits = self._run_w2v_chunked_with_offsets(audio_np, sr, words)
 
             raw_word_texts = [w["word"] for w in words]
-            ipa_us_all = batch_espeak_ipa(raw_word_texts, "en-us") if accent in ("en-US", "auto") else []
-            ipa_uk_all = batch_espeak_ipa(raw_word_texts, "en-gb") if accent in ("en-GB", "auto") else []
+            profile_voice_map = {"en-US": "en-us", "en-GB": "en-gb", "en-AU": "en-gb-x-rp"}
+            profiles_to_eval = [accent] if accent in profile_voice_map else ["en-US", "en-GB"]
 
-            for i_w, w in enumerate(words):
-                w_text = w["word"]
-                w_clean = re.sub(r"[^a-z']", "", w_text.lower())
-                weak_variants = WEAK_FORM_VARIANTS.get(w_clean)
+            best_profile, best_utt_score, word_heatmap = profiles_to_eval[0], -1.0, []
+            for prof in profiles_to_eval:
+                ipa_seq_all = batch_espeak_ipa(raw_word_texts, profile_voice_map[prof])
+                utt_sc, heatmap_cand = self._score_utterance_under_accent(
+                    words=words, ipa_all=ipa_seq_all, chunks=chunk_logits, accent_profile=prof,
+                    pause_after_word_idx=praat["pause_after_word_idx"], propn_set=propn_set, mode=mode,
+                )
+                if utt_sc > best_utt_score:
+                    best_utt_score, best_profile, word_heatmap = utt_sc, prof, heatmap_cand
 
-                # Build candidate IPA variants (en-US, en-GB, plus natural weak/connected-speech forms!)
-                candidate_ipas: List[Tuple[List[str], bool]] = []
-                if accent == "en-GB":
-                    candidate_ipas.append((ipa_uk_all[i_w], False))
-                elif accent == "en-US":
-                    candidate_ipas.append((ipa_us_all[i_w], False))
-                else:
-                    candidate_ipas.append((ipa_us_all[i_w], False))
-                    candidate_ipas.append((ipa_uk_all[i_w], False))
-                if weak_variants:
-                    for wv in weak_variants:
-                        candidate_ipas.append((wv, True))
-
-                best_score = -1.0
-                best_ph_list: List[Dict[str, Any]] = []
-                for ipa_seq, is_wf in candidate_ipas:
-                    sc, phs = self._score_word_gop(
-                        raw_logits, duration_sec, w["start"], w["end"], ipa_seq, is_weak_form_word=is_wf
-                    )
-                    if sc > best_score:
-                        best_score = sc
-                        best_ph_list = phs
-                w_score, ph_list = best_score, best_ph_list
-
-                word_scores.append(w_score)
-                for ph in ph_list:
+            hfl_errors, lfl_examples, word_scores = [], [], []
+            total_phonemes = hfl_phoneme_count = 0
+            for wh in word_heatmap:
+                if wh.get("accuracy_score") is not None:
+                    word_scores.append(float(wh["accuracy_score"]))
+                for ph in wh.get("phonemes") or []:
                     total_phonemes += 1
-                    if str(ph.get("fl_tier", "")).startswith("HFL"):
+                    tier = str(ph.get("fl_tier") or ph.get("load") or "NEUTRAL")
+                    if tier.startswith("HFL"):
                         hfl_phoneme_count += 1
-                    # Exact GOPMargin mismatch cutoff: accuracy_score < 66 corresponds to margin < 0.0
-                    # (competing non-blank phoneme outside allophone group strictly beat the target)
                     if ph["accuracy_score"] < 66:
-                        err_obj = {
-                            "word": w_text,
-                            "target": ph["phoneme"],
-                            "realized": ph["heard"],
-                            "score": ph["accuracy_score"],
-                            "load": ph["load"],
-                        }
-                        if ph["load"] == "LFL_ACCENT":
+                        err_obj = {"word": wh["word"], "target": ph["phoneme"], "realized": ph["heard"], "score": ph["accuracy_score"], "load": tier}
+                        if tier == "LFL_ACCENT":
                             lfl_examples.append(err_obj)
-                        elif ph["load"] in ("HFL_CONSONANT", "HFL_VOWEL"):
+                        elif tier in ("HFL_CONSONANT", "HFL_VOWEL"):
                             hfl_errors.append(err_obj)
 
-                word_heatmap.append({
-                    "word": w_text,
-                    "accuracy_score": round(w_score),
-                    "error_type": "Mispronunciation" if w_score < 68 else "None",
-                    "unexpected_break": False,
-                    "missing_break": False,
-                    "phonemes": ph_list,
-                })
-
-            # Composite 0-100 UI sub-scores (Tier-A fixed: removed -24*mid_ratio and invalid dur_word/n_syll nPVI)
             acc_avg = round(float(np.mean(word_scores)), 1) if word_scores else 0.0
             all_margins = [ph.get("gop_margin", 0.0) for w_h in word_heatmap for ph in (w_h.get("phonemes") or [])]
             gop_margin_mean = round(float(np.mean(all_margins)), 2) if all_margins else 0.0
+            hfl_error_rate = round(len(hfl_errors) / max(1, hfl_phoneme_count), 4)
 
             fm = praat["fluency_metrics"]
-            mid_per_100 = float(fm["mid_clause_pauses_per_100_syll"])
-            mlr_pts = min(20.0, float(fm["MLR_syll_per_run"]) * 0.9)
-            sr_pts = min(18.0, max(0.0, (float(fm["SR_syll_per_min"]) - 110.0) * 0.16))
-            mid_100_pen = min(38.0, mid_per_100 * 6.5)
-            fluency_score = round(max(35.0, min(97.0, 62.0 + mlr_pts + sr_pts - mid_100_pen)), 1)
-
+            fluency_score = round(max(35.0, min(97.0, 62.0 + min(20.0, float(fm["MLR_syll_per_run"]) * 0.9) + min(18.0, max(0.0, (float(fm["SR_syll_per_min"]) - 110.0) * 0.16)) - min(38.0, float(fm["mid_clause_pauses_per_100_syll"]) * 6.5))), 1)
             pt = praat["pitch_telemetry"]
-            # Candidate-only pitch span + prominence space (raw 280ms level_share & invalid nPVI removed from composite)
-            span_pts = min(55.0, max(0.0, (pt["semitone_span_p05_p95"] - 2.0) * 5.0))
             prom_space = float(praat["prominence_metrics"]["prominence_space_ratio"])
-            # Ideal prominence space ~ 0.15-0.42; flat overstressing (>0.55) penalized
-            prom_pts = 40.0 if prom_space <= 0.45 else max(10.0, 40.0 - (prom_space - 0.45) * 120.0)
-            prosody_score = round(max(35.0, min(96.0, span_pts + prom_pts)), 1)
+            prosody_score = round(max(35.0, min(96.0, min(55.0, max(0.0, (pt["semitone_span_p05_p95"] - 2.0) * 5.0)) + (40.0 if prom_space <= 0.45 else max(10.0, 40.0 - (prom_space - 0.45) * 120.0)))), 1)
+
+            shadowing_result = None
+            if mode == "shadowing" and reference_audio_bytes:
+                ref_wav_path, _ = convert_to_16k_mono_wav(reference_audio_bytes)
+                shadowing_result = compute_shadowing_dtw(active_wav_path, ref_wav_path)
 
             hfl_errors.sort(key=lambda x: x["score"])
+            # Single-source calibrated confidence flag (matches examiner_backend.evaluate_hfl_confidence)
+            hfl_low_conf = bool(
+                fm["AR_syll_per_min"] > 260.0
+                or hfl_phoneme_count < 20
+                or hfl_error_rate > 0.60
+                or (hfl_error_rate < 0.04 and gop_margin_mean > 1.5)
+            )
 
-            # 4. spaCy POS-aware lemmatization & Proper Noun (PROPN) exclusion for exact LR.1.1.1
-            proper_nouns: List[str] = []
-            spacy_lemmas: List[Dict[str, Any]] = []
-            if transcript:
-                doc = self.nlp(transcript)
-                seen_propn = set()
-                for tok in doc:
-                    if not tok.is_alpha:
-                        continue
-                    if tok.pos_ == "PROPN":
-                        if tok.text not in seen_propn:
-                            seen_propn.add(tok.text)
-                            proper_nouns.append(tok.text)
-                    else:
-                        spacy_lemmas.append({
-                            "lemma": tok.lemma_.lower(),
-                            "pos": tok.pos_,
-                            "is_stop": bool(tok.is_stop),
-                        })
-
-            compute_ms = round((time.time() - t0) * 1000)
-
-            result_payload = {
+            return {
+                "schema_version": "2027.1.2",
                 "provider": "custom_gpu",
+                "mode": mode,
                 "accent_mode": accent,
-                "compute_ms": compute_ms,
+                "locked_accent_profile": best_profile,
+                "accent_profile_note": "en-AU currently uses en-gb-x-rp base (beta)" if best_profile == "en-AU" else None,
+                "vocab_sha256": self.vocab_sha256,
+                "compute_ms": round((time.time() - t0) * 1000),
+                "audio_qa": audio_qa,
                 "transcript": transcript,
                 "duration_sec": praat["duration_sec"],
                 "snr_db": praat["snr_db"],
-                "stress_timing_ratio": praat["stress_timing_ratio"],
+                "stress_timing_ratio": None,
                 "diarization_summary": diarization_summary,
                 "candidate_audio_mp3_b64": candidate_audio_mp3_b64,
                 "pitch_telemetry": pt,
+                "shadowing_metrics": shadowing_result,
                 "speaking_telemetry": {
                     "part": part,
+                    "mode": mode,
+                    "locked_accent_profile": best_profile,
                     "duration_sec": praat["duration_sec"],
                     "phonation_sec": praat["phonation_sec"],
                     "total_words": praat["total_words"],
                     "total_syllables": praat["total_syllables"],
                     "prominence_metrics": praat["prominence_metrics"],
-                    "rapid_speech_rhythm_collapse_proxy": praat["rapid_speech_rhythm_collapse_proxy"],
-                    "spacy_lexical": {
-                        "proper_nouns": proper_nouns[:30],
-                        "lemmas": spacy_lemmas,
-                    },
+                    "rapid_speech_rhythm_collapse_proxy": False,
+                    "spacy_lexical": {"proper_nouns": proper_nouns[:30], "lemmas": spacy_lemmas},
                     "fluency_metrics": fm,
                     "diarization_audit": diarization_summary,
                     "azure_raw_averages": {
-                        "accuracy": acc_avg,
-                        "fluency": fluency_score,
-                        "completeness": 100.0 if words else 0.0,
-                        "prosody": prosody_score,
-                        "mid_clause_pauses_250ms": fm["mid_clause_pauses"],
-                        "unexpected_breaks_gt_075": None,
-                        "missing_breaks_gt_075": 0,
+                        "accuracy": acc_avg, "fluency": fluency_score, "completeness": 100.0 if words else 0.0,
+                        "prosody": prosody_score, "mid_clause_pauses_250ms": fm["mid_clause_pauses"],
+                        "unexpected_breaks_gt_075": praat["unexpected_breaks_gt_075"], "missing_breaks_gt_075": 0,
                     },
                     "phonetic_load_analysis": {
                         "total_phonemes": total_phonemes,
                         "hfl_phoneme_count": hfl_phoneme_count,
                         "gop_margin_mean": gop_margin_mean,
                         "hfl_error_count": len(hfl_errors),
-                        "hfl_error_rate": round(len(hfl_errors) / max(1, hfl_phoneme_count), 4),
-                        # Above Band 6, <=40% HFL is aligner/accent noise; >40% catches true Band 3-5 breakdowns
-                        "hfl_low_confidence": bool(
-                            fm["AR_syll_per_min"] > 260.0
-                            or (len(hfl_errors) / max(1, hfl_phoneme_count)) <= 0.40
-                        ),
+                        "hfl_error_rate": hfl_error_rate,
+                        "hfl_low_confidence": hfl_low_conf,
                         "lfl_accent_only_count": len(lfl_examples),
                         "top_hfl_errors": hfl_errors[:10],
                         "lfl_accent_examples": lfl_examples[:5],
@@ -1216,32 +1277,13 @@ class IeltsSpeechEngine:
                     "pitch_telemetry": pt,
                 },
             }
-
-            # Persist result to Modal Volume so a completed GPU run is NEVER lost!
-            try:
-                import json as _json
-                hist_dir = "/cache/history"
-                os.makedirs(hist_dir, exist_ok=True)
-                fname = f"{int(time.time())}_{part}.json"
-                with open(os.path.join(hist_dir, fname), "w", encoding="utf-8") as fh:
-                    _json.dump(result_payload, fh)
-                # Keep only latest 40 files
-                files = sorted(os.listdir(hist_dir))
-                for old_f in files[:-40]:
+        finally:
+            for p in (wav_path, cand_wav_path, ref_wav_path):
+                if p and os.path.exists(p):
                     try:
-                        os.remove(os.path.join(hist_dir, old_f))
+                        os.remove(p)
                     except OSError:
                         pass
-                model_cache.commit()
-            except Exception:
-                pass
-
-            return result_payload
-        finally:
-            if os.path.exists(wav_path):
-                os.remove(wav_path)
-            if cand_wav_path and cand_wav_path != wav_path and os.path.exists(cand_wav_path):
-                os.remove(cand_wav_path)
 
 
 @app.function(
@@ -1254,52 +1296,27 @@ class IeltsSpeechEngine:
 )
 @modal.asgi_app()
 def web_api():
-    import json
-    import sys
-    if "/app" not in sys.path:
-        sys.path.insert(0, "/app")
     from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
     from fastapi.middleware.cors import CORSMiddleware
     import examiner_backend as eb
 
     api = FastAPI(title="Mandy 2027 IELTS Examiner & Speech Backend")
-    api.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
-
+    api.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
     engine = IeltsSpeechEngine()
 
     @api.get("/health")
     async def health():
         return {
             "status": "ok",
-            "engine": "Faster-Whisper large-v3-turbo + Praat + Dual US/UK wav2vec2 GOP + spaCy",
-            "gpu": "NVIDIA T4 / L4 / A10G (auto-scheduled serverless)",
-            "examiner_backend": True,
+            "schema_version": "2027.1.2",
+            "engine": "Faster-Whisper large-v3-turbo + Adaptive Praat + 35-Rule Composed Lattice wav2vec2 GOP + spaCy",
+            "modes": ["free_speech", "scripted", "shadowing"],
+            "gpu": "NVIDIA T4 / L4 / A10G (bf16/fp16 autocast)",
+            "volume_commits_on_hot_path": False,
             "gemini_key_configured": bool(os.getenv("GEMINI_API_KEY")),
             "gemini_paid_key_configured": bool(os.getenv("GEMINI_PAID_API_KEY")),
             "openrouter_key_configured": bool(os.getenv("OPENROUTER_API_KEY")),
         }
-
-    @api.get("/recent-results")
-    async def recent_results(limit: int = 15):
-        model_cache.reload()
-        hist_dir = "/cache/history"
-        if not os.path.exists(hist_dir):
-            return {"count": 0, "results": []}
-        files = sorted(os.listdir(hist_dir), reverse=True)[: max(1, min(40, limit))]
-        out = []
-        for fn in files:
-            try:
-                with open(os.path.join(hist_dir, fn), "r", encoding="utf-8") as fh:
-                    out.append({"file": fn, "data": json.load(fh)})
-            except Exception:
-                continue
-        return {"count": len(out), "results": out}
 
     @api.post("/analyze")
     async def analyze(
@@ -1308,39 +1325,31 @@ def web_api():
         accent: str = Form("auto"),
         strip_examiner: str = Form("false"),
         swap_speaker: str = Form("false"),
+        mode: str = Form("free_speech"),
+        reference_text: Optional[str] = Form(None),
+        reference_audio: Optional[UploadFile] = File(None),
     ):
         raw_bytes = await audio.read()
+        ref_bytes = await reference_audio.read() if reference_audio is not None else None
         return await engine.analyze_audio_bytes.remote.aio(
-            raw_bytes,
-            part=part,
-            accent=accent,
+            raw_bytes, part=part, accent=accent,
             strip_examiner=(strip_examiner.lower() == "true"),
             swap_speaker=(swap_speaker.lower() == "true"),
+            mode=mode, reference_text=reference_text, reference_audio_bytes=ref_bytes,
         )
 
     @api.post("/grade/speaking")
     async def grade_speaking(
-        part: str = Form("part2"),
-        question: str = Form(""),
-        transcript: str = Form(""),
-        telemetry_json: str = Form("{}"),
-        past_mistakes_json: str = Form("[]"),
-        llm_model: str = Form("google/gemini-helium"),
-        audio: Optional[UploadFile] = File(None),
+        part: str = Form("part2"), question: str = Form(""), transcript: str = Form(""),
+        telemetry_json: str = Form("{}"), past_mistakes_json: str = Form("[]"),
+        llm_model: str = Form("google/gemini-helium"), audio: Optional[UploadFile] = File(None),
     ):
         try:
-            telemetry = json.loads(telemetry_json or "{}")
-            past_mistakes = json.loads(past_mistakes_json or "[]")
-            audio_bytes = await audio.read() if audio is not None else None
-            audio_mime = (audio.content_type or "audio/webm") if audio is not None else "audio/webm"
             return eb.grade_speaking_backend(
-                part=part,
-                question=question,
-                transcript=transcript,
-                telemetry=telemetry,
-                past_mistakes=past_mistakes,
-                audio_bytes=audio_bytes,
-                audio_mime=audio_mime,
+                part=part, question=question, transcript=transcript,
+                telemetry=json.loads(telemetry_json or "{}"), past_mistakes=json.loads(past_mistakes_json or "[]"),
+                audio_bytes=(await audio.read() if audio is not None else None),
+                audio_mime=((audio.content_type or "audio/webm") if audio is not None else "audio/webm"),
                 llm_model=llm_model,
             )
         except Exception as exc:
@@ -1351,10 +1360,8 @@ def web_api():
         try:
             body = await request.json()
             return eb.grade_writing_backend(
-                task_type=body.get("task_type", "task2"),
-                prompt_text=body.get("prompt_text", ""),
-                essay_text=body.get("essay_text", ""),
-                past_mistakes=body.get("past_mistakes", []),
+                task_type=body.get("task_type", "task2"), prompt_text=body.get("prompt_text", ""),
+                essay_text=body.get("essay_text", ""), past_mistakes=body.get("past_mistakes", []),
                 llm_model=body.get("llm_model"),
             )
         except Exception as exc:
@@ -1365,12 +1372,9 @@ def web_api():
         try:
             body = await request.json()
             return eb.grade_family_a_backend(
-                mode=body.get("mode", "sentence_reconstruction"),
-                original_text=body.get("original_text", ""),
-                user_answer=body.get("user_answer", ""),
-                target_vocab=body.get("target_vocab", []),
-                context_prompt=body.get("context_prompt", ""),
-                llm_model=body.get("llm_model"),
+                mode=body.get("mode", "sentence_reconstruction"), original_text=body.get("original_text", ""),
+                user_answer=body.get("user_answer", ""), target_vocab=body.get("target_vocab", []),
+                context_prompt=body.get("context_prompt", ""), llm_model=body.get("llm_model"),
             )
         except Exception as exc:
             raise HTTPException(status_code=500, detail=str(exc))
@@ -1380,9 +1384,7 @@ def web_api():
         try:
             body = await request.json()
             return eb.run_longitudinal_backend(
-                sessions=body.get("sessions", []),
-                past_mistakes=body.get("past_mistakes", []),
-                llm_model=body.get("llm_model"),
+                sessions=body.get("sessions", []), past_mistakes=body.get("past_mistakes", []), llm_model=body.get("llm_model"),
             )
         except Exception as exc:
             raise HTTPException(status_code=500, detail=str(exc))
