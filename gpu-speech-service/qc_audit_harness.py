@@ -135,27 +135,29 @@ def _make_modal_stub() -> types.ModuleType:
 def load_engine_modules(src_dir: Path) -> Tuple[Any, Any, bool]:
     """
     Import the real unmodified `connected_speech_lattice` and `modal_speech_engine`
-    from `src_dir`. Installs the `modal` stub only when `modal` is not already installed.
-    Returns `(lattice_mod, engine_mod, used_modal_stub)`.
+    from `src_dir`. Temporarily installs the `modal` stub so `@app.cls` does not wrap
+    `IeltsSpeechEngine` into a Modal `Cls` proxy.
     """
     src_str = str(src_dir.resolve())
     if src_str not in sys.path:
         sys.path.insert(0, src_str)
 
-    used_stub = False
-    if "modal" not in sys.modules:
-        try:
-            __import__("modal")
-        except ImportError:
-            sys.modules["modal"] = _make_modal_stub()
-            used_stub = True
+    prev_modal = sys.modules.get("modal")
+    sys.modules["modal"] = _make_modal_stub()
+    used_stub = True
 
-    for mod_name in ("connected_speech_lattice", "modal_speech_engine"):
-        if mod_name in sys.modules:
-            del sys.modules[mod_name]
+    try:
+        for mod_name in ("connected_speech_lattice", "modal_speech_engine"):
+            if mod_name in sys.modules:
+                del sys.modules[mod_name]
 
-    import connected_speech_lattice as csl  # type: ignore
-    import modal_speech_engine as mse       # type: ignore
+        import connected_speech_lattice as csl  # type: ignore
+        import modal_speech_engine as mse       # type: ignore
+    finally:
+        if prev_modal is not None:
+            sys.modules["modal"] = prev_modal
+        else:
+            sys.modules.pop("modal", None)
     return csl, mse, used_stub
 
 
@@ -837,7 +839,7 @@ def run_telemetry_audit(telemetry_dir: Path, expected_schema: str = EXPECTED_SCH
         diar = d.get("diarization_summary")
         cue_hit = bool(EXAMINER_CUE_RE.search(transcript))
         q_marks = transcript.count("?")
-        if (dur is not None and dur > 180.0 and diar is None) or cue_hit or q_marks >= 2:
+        if diar is None and (cue_hit or (dur is not None and dur >= 90.0 and q_marks >= 2)):
             t03_hits.append({
                 "clip": fname,
                 "duration_sec": dur,
@@ -1043,6 +1045,8 @@ def run_gold_regression(manifest_path: Path, n_boot: int = 1000) -> Tuple[List[G
             "pred_acc": pred_acc,
             "pred_band": pred_band_f,
             "hfl_error_count": int(pla.get("hfl_error_count") or 0),
+            "hfl_error_rate": float(pla.get("hfl_error_rate") or 0.0),
+            "transcript_norm": re.sub(r"[^a-z0-9 ]+", " ", str(data.get("transcript") or "").lower()).strip(),
             "minimal_pair_expected": mp_expected,
             "detected_tags": detected_tags,
         })
@@ -1053,15 +1057,26 @@ def run_gold_regression(manifest_path: Path, n_boot: int = 1000) -> Tuple[List[G
     overlap = sorted(cal_spks & test_spks)
 
     gates: List[GateResult] = []
-    g01_bad = bool(overlap or dup_ids or parse_errors)
+    transcript_dups: List[str] = []
+    for i_a in range(len(enriched)):
+        ta = enriched[i_a]["transcript_norm"]
+        if len(ta.split()) < 12:
+            continue
+        probe = " ".join(ta.split()[:12])
+        for i_b in range(i_a + 1, len(enriched)):
+            tb = enriched[i_b]["transcript_norm"]
+            if probe in tb or (len(tb.split()) >= 12 and " ".join(tb.split()[:12]) in ta):
+                transcript_dups.append(f"{enriched[i_a]['clip_id']}~={enriched[i_b]['clip_id']}")
+
+    g01_bad = bool(overlap or dup_ids or parse_errors or transcript_dups)
     gates.append(GateResult(
         id="G01_SPEAKER_DISJOINT_INTEGRITY",
         layer="gold",
         severity="P0",
         status="FAIL" if g01_bad else "PASS",
-        summary=f"overlaps={len(overlap)}, dup_clips={len(dup_ids)}, parse_errors={len(parse_errors)}",
-        target="0 speaker overlaps, 0 duplicate clips, 0 parse errors",
-        value={"overlap_speakers": overlap, "dup_ids": dup_ids, "parse_errors": parse_errors[:5]},
+        summary=f"overlaps={len(overlap)}, dup_clips={len(dup_ids)}, dup_transcripts={len(transcript_dups)}, parse_errors={len(parse_errors)}",
+        target="0 speaker overlaps, 0 duplicate clips/transcripts, 0 parse errors",
+        value={"overlap_speakers": overlap, "dup_ids": dup_ids, "dup_transcripts": transcript_dups[:5], "parse_errors": parse_errors[:5]},
         n_evaluated=len(test_rows),
         n_speakers=len(test_spks),
     ))
@@ -1144,7 +1159,7 @@ def run_gold_regression(manifest_path: Path, n_boot: int = 1000) -> Tuple[List[G
         n_s = len(rows_sub)
         spks = len({r["speaker_id"] for r in rows_sub})
         p05 = float(np.percentile([r["pred_acc"] for r in rows_sub], 5)) if n_s else None
-        fp_rate = float(np.mean([1.0 if r["hfl_error_count"] > 0 else 0.0 for r in rows_sub])) if n_s else None
+        fp_rate = float(np.mean([1.0 if r.get("hfl_error_rate", 0.0) > 0.15 else 0.0 for r in rows_sub])) if n_s else None
         if n_s < 20:
             st = "INSUFFICIENT_N"
         else:

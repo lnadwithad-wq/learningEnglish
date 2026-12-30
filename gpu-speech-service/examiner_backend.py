@@ -118,8 +118,8 @@ def evaluate_hfl_confidence(
 
     if audio_qa_status == "FAIL":
         return True, "AUDIO_QA_FAIL"
-    if snr_db is not None and float(snr_db) < 10.0:
-        return True, "LOW_SNR_LT_10DB"
+    if snr_db is not None and float(snr_db) < 18.0:
+        return True, "LOW_SNR_LT_18DB"
     if hfl_n < 20:
         return True, "INSUFFICIENT_HFL_DENOMINATOR"
     if hfl_r > 0.60:
@@ -782,7 +782,8 @@ def _validate_and_clean_mistakes(
         if not quote:
             continue
         nq, nc = _norm_span(quote), _norm_span(correction)
-        if not nq or (nc and nq == nc) or (correction and _META_ADVICE_RE.match(correction)):
+        is_pron_item = str(raw.get("criterion") or "").strip().upper() == "P"
+        if not nq or (nc and nq == nc and not is_pron_item) or (correction and _META_ADVICE_RE.match(correction)):
             continue
         sev = int(raw.get("severity_rank") or 5)
         if overall_band >= 8.5 and sev < 6:
@@ -856,6 +857,11 @@ def grade_speaking_backend(
         if is_low_conf:
             pla_clean["top_hfl_errors"] = []
             pla_clean["hfl_note"] = f"HFL gated ({conf_reason}) - rely on direct audio listening for Pronunciation."
+        elif fm_ar > 300.0:
+            pla_clean["fast_speech_gop_caveat"] = (
+                f"Rapid spontaneous speech (AR={round(fm_ar, 1)} syll/min > 300): forced-aligned GOP may over-flag "
+                "normal connected-speech reductions; prioritize direct audio intelligibility."
+            )
         compact_telemetry["phonetic_load_analysis"] = pla_clean
 
     prompt = render_template(rubric, {
@@ -906,10 +912,13 @@ def grade_speaking_backend(
             continue
         mid = str(tf.get("metric_id") or "")
         q_txt = _strip_parentheticals(str(tf.get("quote") or ""))
-        if not q_txt or mid.upper().startswith("P") or _find_transcript_match(q_txt, transcript or ""):
+        matched_tr_flag = bool(_find_transcript_match(q_txt, transcript or "")) if q_txt else True
+        if not q_txt or mid.upper().startswith("P") or matched_tr_flag or audio_attached:
             tf_copy = dict(tf)
             if q_txt:
                 tf_copy["quote"] = q_txt
+            if q_txt and not matched_tr_flag and audio_attached:
+                tf_copy["audio_verified_only"] = True
             verified_flags.append(tf_copy)
 
     gate_reasons: List[str] = []

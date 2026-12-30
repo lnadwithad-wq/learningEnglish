@@ -123,6 +123,12 @@ LFL_CONTRAST_PAIRS = {
     frozenset({"oʊ", "əʊ"}),
     frozenset({"oʊ", "o"}),
     frozenset({"əʊ", "o"}),
+    # Cross-dialect native US/GB/AU THOUGHT/LOT/STRUT correspondences (safe for VI L1):
+    frozenset({"ɔː", "oʊ"}),
+    frozenset({"ɔ", "oʊ"}),
+    frozenset({"ɔ", "ʌ"}),
+    frozenset({"ɔː", "ʌ"}),
+    frozenset({"ɒ", "ʌ"}),
 }
 
 AU_ACCENT_LFL_PAIRS = {
@@ -132,7 +138,18 @@ AU_ACCENT_LFL_PAIRS = {
     frozenset({"aɪ", "ɔɪ"}),
     frozenset({"ɑː", "ʌ"}),
     frozenset({"ɑ", "ʌ"}),
+    # Australian FLEECE onglide diphthongization (distinct from VI HFL /iː-ɪ/ which stays HFL):
+    frozenset({"iː", "eɪ"}),
+    frozenset({"i", "eɪ"}),
 }
+
+# Unstressed function words where rapid connected speech naturally elides coda /t, d, n, l/.
+# NEVER includes content words or word-final sibilants/fricatives (/s, z, ʃ, tʃ, dʒ/) to preserve VI L1 recall.
+FAST_SPEECH_FUNCTION_ELISION_WORDS: Set[str] = {
+    "that", "it", "just", "but", "not", "what", "don't", "want", "all",
+    "like", "and", "can't", "didn't", "won't", "wouldn't", "couldn't", "shouldn't",
+}
+FAST_SPEECH_ELIDABLE_CODAS: Set[str] = {"t", "d", "n", "l"}
 
 HFL_CONTRAST_PAIRS = {
     frozenset({"p", "b"}),

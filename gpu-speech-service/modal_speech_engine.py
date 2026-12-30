@@ -4,16 +4,12 @@ modal_speech_engine.py
 Mandy's 2027 Self-Hosted Serverless GPU Speech Assessment & Shadowing Microservice
 (Modal.com · NVIDIA T4 / L4 / A10G · 100% Commercially Permissible Stack)
 ----------------------------------------------------------------------------------------------
-Upgraded v2.2 (QC-Patched) — Calibrated Native-Safe CTC-GOP, Chunked Fast-Speech Alignment & Multi-Accent Fix:
-  - QC-01: zero_infinity=False, _ctc_min_frames pre-filtering, float('inf') NumPy parity, except ImportError
-  - QC-03: Explicit empty frame lists when T < min_frames (no fabricated linear frames)
-  - QC-04: Smooth C-infinity _calibrated_phoneme_accuracy (0.35 * p^0.80 + 0.65 * sigmoid(0.90 * pp_af))
-  - QC-05: Removed low_asr_conf survivorship drop from word_scores, added low_conf_rate > 0.25 to hfl_low_conf,
-           fixed prosody_score ceiling (95.0)
-  - QC-06: HFL-safe en-AU override (no longer strict superset of en-GB) + defense-in-depth HFL filter
-  - QC-08: Expanded _int_to_words (million/billion) & _normalize_token_for_espeak (hyphens, slashes, negatives, £/€, 3pm)
-  - QC-09: margin_penalty * 4.0 applied consistently; pp_af_gop retained for canonical_coupled, R00_*, R31_*
-  - QC-10: Mirrored snr_db & audio_qa into speaking_telemetry, pp_af_global=(None,None), prev_max_frame chunk clamp
+Upgraded v2.3 (QC-Patched + Provisional Ridge-4 Calibration):
+  - QC-01..QC-10: zero_infinity=False, explicit empty frames, smooth C-infinity accuracy,
+    survivorship/guard fixes, HFL-safe en-AU, numeric normalizer, cross-file contract.
+  - v2.3: Evaluates all 3 accents (en-US, en-GB, en-AU) + logs accent_scores & accent_lock_margin,
+    adjacent-phoneme bleed & fast-speech function-word coda <DEL> filter, SNR < 18 dB gate,
+    and provisional 4-feature Ridge calibration (pp_af_mean, low_conf_rate, AR, MLR).
   - Preserves existing Modal Volume, 2-speaker neural examiner-stripping, and /health Gemini key flags.
 """
 
@@ -43,6 +39,8 @@ from connected_speech_lattice import (
     ALLOPHONE_EQUIV,
     COMPOUND_RHOTIC_EQUIV,
     DISFLUENCY_FILLERS,
+    FAST_SPEECH_ELIDABLE_CODAS,
+    FAST_SPEECH_FUNCTION_ELISION_WORDS,
     ConnectedSpeechLatticeCompiler,
     classify_contrast_pair_load,
     normalize_espeak_ipa,
@@ -2033,7 +2031,7 @@ class IeltsSpeechEngine:
 
             raw_word_texts = [w["word"] for w in words]
             profile_voice_map = {"en-US": "en-us", "en-GB": "en-gb", "en-AU": "en-gb"}
-            profiles_to_eval = [accent] if accent in profile_voice_map else ["en-US", "en-GB"]
+            profiles_to_eval = [accent] if accent in profile_voice_map else ["en-US", "en-GB", "en-AU"]
 
             best_profile, best_sel_score, word_heatmap, best_extra = profiles_to_eval[0], -1e9, [], {}
             profile_scores: Dict[str, float] = {}
@@ -2050,28 +2048,11 @@ class IeltsSpeechEngine:
                     pause_resolver=pause_resolver,
                 )
                 sel_sc = float(extra_cand.get("accent_selection_score", extra_cand.get("mean_utt_ctc_lp", -1e9)))
-                profile_scores[prof] = sel_sc
+                profile_scores[prof] = round(sel_sc, 4)
                 if sel_sc > best_sel_score:
                     best_sel_score, best_profile, word_heatmap, best_extra = sel_sc, prof, heatmap_cand, extra_cand
-
-            if accent not in profile_voice_map:
-                us_sc = profile_scores.get("en-US", -1e9)
-                gb_sc = profile_scores.get("en-GB", -1e9)
-                if gb_sc >= us_sc - 0.12:
-                    ipa_au = batch_espeak_ipa(raw_word_texts, profile_voice_map["en-AU"], accent_profile="en-AU")
-                    _utt_sc, heatmap_au, extra_au = self._score_utterance_v2_global(
-                        words=words,
-                        ipa_all=ipa_au,
-                        full_logits=full_logits,
-                        accent_profile="en-AU",
-                        pause_after_word_idx=init_pauses,
-                        propn_set=propn_set,
-                        mode=mode,
-                        pause_resolver=pause_resolver,
-                    )
-                    au_sc = float(extra_au.get("accent_selection_score", extra_au.get("mean_utt_ctc_lp", -1e9)))
-                    if au_sc > best_sel_score:
-                        best_sel_score, best_profile, word_heatmap, best_extra = au_sc, "en-AU", heatmap_au, extra_au
+            sorted_prof_scores = sorted(profile_scores.values(), reverse=True)
+            accent_lock_margin = round(sorted_prof_scores[0] - sorted_prof_scores[1], 4) if len(sorted_prof_scores) >= 2 else None
 
             praat = (
                 initial_praat
@@ -2088,9 +2069,11 @@ class IeltsSpeechEngine:
             total_phonemes = hfl_phoneme_count = 0
             for wh in word_heatmap:
                 is_low_conf = bool(wh.get("low_asr_conf"))
+                w_clean_hfl = re.sub(r"[^a-z']", "", str(wh.get("word") or "").lower())
                 if wh.get("accuracy_score") is not None:
                     word_scores.append(float(wh["accuracy_score"]))
-                for ph in wh.get("phonemes") or []:
+                wh_phs = wh.get("phonemes") or []
+                for p_i, ph in enumerate(wh_phs):
                     total_phonemes += 1
                     all_max_logits.append(float(ph.get("gop_max_logit", 0.0)))
                     all_ctc_lps.append(float(ph.get("gop_ctc_align_lp", -2.0)))
@@ -2104,10 +2087,22 @@ class IeltsSpeechEngine:
                         hfl_phoneme_count += 1
                     is_err = (float(pp_val) < 0.0) if (pp_val is not None) else (ph.get("heard") is not None)
                     if is_err:
+                        target_ph = str(ph.get("phoneme") or "")
+                        realized_ph = ph.get("heard") or ph.get("pp_af_alt")
+                        prev_ph = str(wh_phs[p_i - 1].get("phoneme") or "") if p_i > 0 else ""
+                        next_ph = str(wh_phs[p_i + 1].get("phoneme") or "") if p_i + 1 < len(wh_phs) else ""
+                        if realized_ph and realized_ph not in ("<DEL>", target_ph) and realized_ph in (prev_ph, next_ph):
+                            continue
+                        if (
+                            realized_ph == "<DEL>"
+                            and w_clean_hfl in FAST_SPEECH_FUNCTION_ELISION_WORDS
+                            and target_ph in FAST_SPEECH_ELIDABLE_CODAS
+                        ):
+                            continue
                         err_obj = {
                             "word": wh["word"],
-                            "target": ph["phoneme"],
-                            "realized": ph.get("heard") or ph.get("pp_af_alt"),
+                            "target": target_ph,
+                            "realized": realized_ph,
                             "score": ph["accuracy_score"],
                             "pp_af_gop": pp_val,
                             "load": tier,
@@ -2140,16 +2135,38 @@ class IeltsSpeechEngine:
 
             hfl_errors.sort(key=lambda x: (x["pp_af_gop"] if x["pp_af_gop"] is not None else 0.0, x["score"]))
             low_conf_rate_val = best_extra.get("low_conf_rate")
+            ar_val = float(fm.get("AR_syll_per_min") or 0.0)
+            mlr_val = float(fm.get("MLR_syll_per_run") or 0.0)
+            rapid_speech_proxy = bool(ar_val > 300.0)
             hfl_low_conf = bool(
                 audio_qa["status"] == "FAIL"
-                or praat["snr_db"] < 10.0
+                or praat["snr_db"] < 18.0
                 or hfl_phoneme_count < 20
                 or hfl_error_rate > 0.60
                 or (low_conf_rate_val is not None and float(low_conf_rate_val) > 0.25)
             )
 
+            # Provisional 4-feature Ridge calibration (pp_af_mean, low_conf_rate, AR, MLR; NO snr_db).
+            if pp_af_mean is not None:
+                lc_for_cal = float(low_conf_rate_val) if low_conf_rate_val is not None else 0.0
+                cal_raw = (
+                    31.196691
+                    + 9.570390 * float(pp_af_mean)
+                    - 340.362595 * lc_for_cal
+                    + 0.098758 * min(360.0, max(80.0, ar_val))
+                    + 0.045935 * min(45.0, max(0.0, mlr_val))
+                )
+                calibrated_pron_acc = round(max(0.0, min(100.0, cal_raw)), 1)
+                calibrated_pron_band = round((1.0 + 8.0 * calibrated_pron_acc / 100.0) * 2.0) / 2.0
+            else:
+                calibrated_pron_acc = acc_avg
+                calibrated_pron_band = round((1.0 + 8.0 * acc_avg / 100.0) * 2.0) / 2.0
+
             calibration_features = {
-                "calibration_status": "calibrated_v2_2_native_safe",
+                "calibration_status": "calibrated_v2_3_provisional_ridge4",
+                "calibrated_pron_acc_0_100": calibrated_pron_acc,
+                "calibrated_pron_band": calibrated_pron_band,
+                "raw_word_accuracy": acc_avg,
                 "transcript_source": transcript_source,
                 "gop_max_logit_mean": gop_max_logit_mean,
                 "gop_max_logit_p10": gop_max_logit_p10,
@@ -2179,6 +2196,8 @@ class IeltsSpeechEngine:
                 "transcript_source": transcript_source,
                 "accent_mode": accent,
                 "locked_accent_profile": best_profile,
+                "accent_scores": profile_scores,
+                "accent_lock_margin": accent_lock_margin,
                 "accent_profile_note": "en-AU uses en-gb non-rhotic base + AU flapping/vowel profile" if best_profile == "en-AU" else None,
                 "vocab_sha256": self.vocab_sha256,
                 "compute_ms": round((time.time() - t0) * 1000),
@@ -2197,6 +2216,8 @@ class IeltsSpeechEngine:
                     "mode": mode,
                     "transcript_source": transcript_source,
                     "locked_accent_profile": best_profile,
+                    "accent_scores": profile_scores,
+                    "accent_lock_margin": accent_lock_margin,
                     "duration_sec": praat["duration_sec"],
                     "snr_db": praat["snr_db"],
                     "audio_qa": audio_qa,
@@ -2207,13 +2228,13 @@ class IeltsSpeechEngine:
                     "npvi_v": rhythm_metrics.get("npvi_v"),
                     "varco_v": rhythm_metrics.get("varco_v"),
                     "prominence_metrics": praat["prominence_metrics"],
-                    "rapid_speech_rhythm_collapse_proxy": False,
+                    "rapid_speech_rhythm_collapse_proxy": rapid_speech_proxy,
                     "spacy_lexical": {"proper_nouns": proper_nouns[:30], "lemmas": spacy_lemmas},
                     "fluency_metrics": fm,
                     "diarization_audit": diarization_summary,
                     "calibration_features": calibration_features,
                     "azure_raw_averages": {
-                        "accuracy": acc_avg, "fluency": fluency_score, "completeness": 100.0 if words else 0.0,
+                        "accuracy": calibrated_pron_acc, "raw_word_accuracy": acc_avg, "fluency": fluency_score, "completeness": 100.0 if words else 0.0,
                         "prosody": prosody_score, "mid_clause_pauses_250ms": fm["mid_clause_pauses"],
                         "unexpected_breaks_gt_075": praat["unexpected_breaks_gt_075"], "missing_breaks_gt_075": 0,
                     },
