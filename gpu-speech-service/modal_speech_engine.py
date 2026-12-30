@@ -4,16 +4,17 @@ modal_speech_engine.py
 Mandy's 2027 Self-Hosted Serverless GPU Speech Assessment & Shadowing Microservice
 (Modal.com · NVIDIA T4 / L4 / A10G · 100% Commercially Permissible Stack)
 ----------------------------------------------------------------------------------------------
-Patched v1.3 — Wave 4 + Wave 5 QC Fixes Applied:
+Upgraded v2.0 — Research-Grounded CTC-GOP, Global Forced Alignment & Rhythm Extractor:
   1. REMOVED per-request `model_cache.commit()` (prevents Modal Volumes v1 commit throttling & inode cliff)
   2. Exact per-chunk Wav2Vec2 frame tracking with `0.5s` left/right context padding trimmed via exact
      stride=320 (20 ms) math — ZERO 180-580 ms timestamp drift on 2-min Part 2 monologues!
   3. True `mode="scripted"` reference alignment (`_align_scripted_reference` via Levenshtein/Needleman-Wunsch):
      explicitly detects Omissions & Insertions instead of trusting Whisper's `initial_prompt` autocomplete!
   4. `torch.inference_mode()` + GPU `bfloat16`/`float16` autocast (`float32` logits for stability)
-  5. Cross-word lattice coupling (Rule 20 yod-coalescence consumes next word's `/j/`) + pre-sigmoid
-     log-margin arc penalties + compound rhotic equivalence (`ɑːɹ`, `ɛɹ`, `oːɹ`, `ʊɹ`)
-  6. Fixed HFL confidence policy (no more broken `<= 0.40` wipe on Band 4.5 speakers!)
+  5. Global CTC Forced Alignment (`torchaudio.functional.forced_align` + pure-NumPy fallback),
+     unsmoothed `GOP_MaxLogit`, alignment-free RPS PP-AF GOP, and CTC inter-spike midpoint rhythm
+     (`%V`, `VarcoV`, `VarcoC`, `nPVI-V`, `nPVI-C`) + `override_transcript` support
+  6. Fixed HFL confidence policy + `calibration_features` export
   7. In-memory LRU cache for `espeak-ng` word->IPA lookups + VAD-active speech RMS in `run_fast_audio_qa`
   8. Preserves 2-speaker neural examiner-stripping (`strip_examiner`, `swap_speaker`, `diarization_audit`)
      and `/health` key-status flags for full compatibility with Mandy's benchmark & frontend UI.
@@ -64,6 +65,7 @@ image = (
         "praat-parselmouth==0.4.5",
         "faster-whisper==1.1.0",
         "torch==2.5.1",
+        "torchaudio==2.5.1",
         "transformers==4.47.1",
         "phonemizer==3.3.0",
         "spacy==3.8.3",
@@ -128,7 +130,6 @@ def run_fast_audio_qa(wav_path: str) -> Dict[str, Any]:
     if duration < 0.35:
         flags.append("TOO_SHORT")
 
-    # Compute RMS on active top-50% energy frames so quiet speakers with pauses aren't falsely rejected
     frame_len = max(160, int(0.025 * sr))
     n_frames = len(audio) // frame_len
     if n_frames >= 4:
@@ -362,11 +363,6 @@ def _align_scripted_reference(
     reference_text: str,
     asr_words: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
-    """
-    Needleman-Wunsch / edit-distance alignment between `reference_text` tokens and ASR words.
-    Explicitly flags Omission (skipped reference word) and Insertion (extra spoken word)
-    so Whisper's `initial_prompt` can never hide skipped words in scripted drills!
-    """
     ref_raw = [t for t in (reference_text or "").strip().split() if re.sub(r"[^a-zA-Z0-9']", "", t)]
     if not ref_raw:
         return asr_words
@@ -458,7 +454,6 @@ def _extract_semitone_contour(wav_path: str, time_step: float = 0.02) -> Tuple[L
 
 
 def compute_shadowing_dtw(student_wav: str, ref_wav: str) -> Dict[str, Any]:
-    """Semitone pitch DTW + tempo + pause/voiced-ratio penalty for mode='shadowing'."""
     import numpy as np
 
     st_stu, dur_stu, vr_stu = _extract_semitone_contour(student_wav)
@@ -515,7 +510,6 @@ def _espeak_single_cached(word_clean: str, voice: str) -> Tuple[str, ...]:
 
 
 def batch_espeak_ipa(words_list: List[str], voice: str = "en-us") -> List[List[str]]:
-    """Fast LRU-cached IPA phonemization (avoids redundant espeak-ng subprocess overhead)."""
     results: List[List[str]] = []
     for orig in words_list:
         cleaned = re.sub(r"[^a-zA-Z'-]", "", orig or "").strip().lower()
@@ -766,6 +760,321 @@ def _plan_boundary_safe_chunks(words: List[Dict[str, Any]], total_audio_sec: flo
 
 
 # ============================================================================
+# V2.0 RESEARCH-GROUNDED CTC-GOP, GLOBAL FORCED ALIGNMENT & RHYTHM METRICS
+# ============================================================================
+
+IPA_VOWEL_CHARS = set("aɑæɐɒeɛɜəɚiɪoɔøœuʊʌyɨʉ")
+
+# Restricted Phoneme Substitutions (RPS) confusion map (Parikh et al., 2025b):
+# 3-5 phonologically confusable competitors per English phoneme for fast batched PP-AF GOP.
+RPS_CONFUSION_MAP: Dict[str, List[str]] = {
+    "iː": ["ɪ", "i", "eɪ", "ɛ"],
+    "i": ["ɪ", "iː", "eɪ", "ɛ"],
+    "ɪ": ["iː", "i", "ɛ", "ə"],
+    "uː": ["ʊ", "u", "oʊ", "ʌ"],
+    "u": ["ʊ", "uː", "oʊ", "ʌ"],
+    "ʊ": ["uː", "u", "ʌ", "ɔː"],
+    "æ": ["ɛ", "eɪ", "ɑː", "ʌ"],
+    "ɛ": ["æ", "ɪ", "eɪ", "ə"],
+    "eɪ": ["ɛ", "æ", "aɪ", "iː"],
+    "ɑː": ["ʌ", "ɔː", "æ", "oʊ"],
+    "ɑ": ["ʌ", "ɔː", "æ", "oʊ"],
+    "ʌ": ["ɑː", "ə", "ɔː", "ʊ"],
+    "ɔː": ["ɑː", "oʊ", "ʌ", "ʊ"],
+    "ɔ": ["ɑː", "oʊ", "ʌ", "ʊ"],
+    "oʊ": ["ɔː", "ɑː", "uː", "aʊ"],
+    "əʊ": ["ɔː", "ɑː", "uː", "aʊ"],
+    "aɪ": ["eɪ", "ɑː", "æ", "ɔɪ"],
+    "aʊ": ["oʊ", "ɑː", "ʌ", "uː"],
+    "ɔɪ": ["ɔː", "aɪ", "oʊ", "ɪ"],
+    "ə": ["ʌ", "ɪ", "ɛ", "ɜː"],
+    "ɜː": ["ə", "ʌ", "ɛ", "ɔː"],
+    "ɚ": ["ə", "ɜː", "ɹ", "ʌ"],
+    "θ": ["t", "s", "f", "ð"],
+    "ð": ["d", "z", "v", "θ"],
+    "s": ["z", "ʃ", "θ", "t"],
+    "z": ["s", "ʒ", "ð", "d"],
+    "ʃ": ["s", "tʃ", "ʒ", "z"],
+    "ʒ": ["ʃ", "dʒ", "z", "s"],
+    "tʃ": ["ʃ", "dʒ", "t", "s"],
+    "dʒ": ["tʃ", "ʒ", "d", "z"],
+    "t": ["d", "k", "p", "θ"],
+    "d": ["t", "g", "b", "ð"],
+    "p": ["b", "t", "k", "f"],
+    "b": ["p", "v", "d", "m"],
+    "k": ["g", "t", "p", "h"],
+    "g": ["k", "d", "b", "ŋ"],
+    "f": ["v", "p", "θ", "h"],
+    "v": ["f", "b", "w", "ð"],
+    "ɹ": ["l", "w", "j", "ɚ"],
+    "r": ["l", "w", "j", "ɹ"],
+    "l": ["ɹ", "w", "n", "d"],
+    "w": ["v", "ɹ", "l", "uː"],
+    "j": ["iː", "dʒ", "l", "w"],
+    "n": ["m", "ŋ", "l", "d"],
+    "m": ["n", "b", "p", "ŋ"],
+    "ŋ": ["n", "k", "g", "m"],
+    "h": ["f", "k", "s", "ə"],
+}
+
+
+def _is_ipa_vowel(ph: str) -> bool:
+    if not ph:
+        return False
+    return any(ch in IPA_VOWEL_CHARS for ch in ph)
+
+
+def _tokenize_override_transcript(text: str) -> List[Dict[str, Any]]:
+    raw_tokens = re.findall(r"[A-Za-z0-9']+[.,!?;:]*", (text or "").strip())
+    return [
+        {"word": tok, "start": None, "end": None, "prob": None}
+        for tok in raw_tokens
+        if re.sub(r"[^a-zA-Z0-9']", "", tok)
+    ]
+
+
+def _log_softmax_np(logits: Any) -> Any:
+    import numpy as np
+    x = np.asarray(logits, dtype=np.float32)
+    m = np.max(x, axis=-1, keepdims=True)
+    shifted = x - m
+    lse = np.log(np.sum(np.exp(shifted), axis=-1, keepdims=True) + 1e-12)
+    return shifted - lse
+
+
+def _ctc_viterbi_forced_align_numpy(
+    log_probs: Any,
+    targets: List[int],
+    blank: int = 0,
+) -> Tuple[List[int], List[List[int]]]:
+    import numpy as np
+
+    T = int(log_probs.shape[0])
+    L = len(targets)
+    if T == 0 or L == 0:
+        return [blank] * T, [[] for _ in range(L)]
+
+    S = 2 * L + 1
+    states = [blank if (s % 2 == 0) else int(targets[s // 2]) for s in range(S)]
+
+    neg_inf = -1e18
+    dp = np.full((T, S), neg_inf, dtype=np.float64)
+    back = np.zeros((T, S), dtype=np.int32)
+
+    dp[0, 0] = float(log_probs[0, blank])
+    if S > 1:
+        dp[0, 1] = float(log_probs[0, states[1]])
+
+    for t in range(1, T):
+        lp_t = log_probs[t]
+        for s in range(S):
+            best_prev = dp[t - 1, s]
+            best_idx = s
+            if s - 1 >= 0 and dp[t - 1, s - 1] > best_prev:
+                best_prev = dp[t - 1, s - 1]
+                best_idx = s - 1
+            if s - 2 >= 0 and states[s] != blank and states[s] != states[s - 2]:
+                if dp[t - 1, s - 2] > best_prev:
+                    best_prev = dp[t - 1, s - 2]
+                    best_idx = s - 2
+            if best_prev > -1e17:
+                dp[t, s] = best_prev + float(lp_t[states[s]])
+                back[t, s] = best_idx
+
+    end_s = S - 1
+    if S >= 2 and dp[T - 1, S - 2] > dp[T - 1, S - 1]:
+        end_s = S - 2
+
+    state_path = [0] * T
+    state_path[T - 1] = end_s
+    for t in range(T - 1, 0, -1):
+        state_path[t - 1] = int(back[t, state_path[t]])
+
+    frame_tokens = [states[s] for s in state_path]
+    per_target_frames: List[List[int]] = [[] for _ in range(L)]
+    for t, s in enumerate(state_path):
+        if s % 2 == 1:
+            per_target_frames[s // 2].append(t)
+    return frame_tokens, per_target_frames
+
+
+def _path_to_target_frames(
+    aligned_tokens: List[int],
+    targets: List[int],
+    blank: int = 0,
+) -> List[List[int]]:
+    L = len(targets)
+    per_target: List[List[int]] = [[] for _ in range(L)]
+    if L == 0:
+        return per_target
+
+    cur_idx = -1
+    saw_blank = True
+    for t, tok in enumerate(aligned_tokens):
+        tok_i = int(tok)
+        if tok_i == blank:
+            saw_blank = True
+            continue
+        if cur_idx == -1:
+            if tok_i == targets[0]:
+                cur_idx = 0
+                per_target[cur_idx].append(t)
+                saw_blank = False
+            continue
+        if tok_i != targets[cur_idx]:
+            if cur_idx + 1 < L and tok_i == targets[cur_idx + 1]:
+                cur_idx += 1
+                per_target[cur_idx].append(t)
+                saw_blank = False
+        else:
+            if saw_blank and cur_idx + 1 < L and targets[cur_idx + 1] == tok_i:
+                cur_idx += 1
+            per_target[cur_idx].append(t)
+            saw_blank = False
+    return per_target
+
+
+def _ctc_forward_loss_numpy(log_probs: Any, targets: List[int], blank: int = 0) -> float:
+    import numpy as np
+
+    T = int(log_probs.shape[0])
+    L = len(targets)
+    if T == 0:
+        return 0.0
+    if L == 0:
+        return float(-np.sum(log_probs[:, blank]))
+
+    S = 2 * L + 1
+    states = [blank if (s % 2 == 0) else int(targets[s // 2]) for s in range(S)]
+    neg_inf = -1e18
+    alpha = np.full(S, neg_inf, dtype=np.float64)
+    alpha[0] = float(log_probs[0, blank])
+    if S > 1:
+        alpha[1] = float(log_probs[0, states[1]])
+
+    for t in range(1, T):
+        lp_t = log_probs[t]
+        nxt = np.full(S, neg_inf, dtype=np.float64)
+        for s in range(S):
+            cands = [alpha[s]]
+            if s - 1 >= 0:
+                cands.append(alpha[s - 1])
+            if s - 2 >= 0 and states[s] != blank and states[s] != states[s - 2]:
+                cands.append(alpha[s - 2])
+            m = max(cands)
+            if m > -1e17:
+                nxt[s] = m + math.log(sum(math.exp(c - m) for c in cands)) + float(lp_t[states[s]])
+        alpha = nxt
+
+    end_cands = [alpha[S - 1]]
+    if S >= 2:
+        end_cands.append(alpha[S - 2])
+    m = max(end_cands)
+    if m <= -1e17:
+        return 1e6
+    log_p = m + math.log(sum(math.exp(c - m) for c in end_cands))
+    return float(-log_p)
+
+
+def compute_ctc_rhythm_metrics(
+    word_phone_entries: List[Dict[str, Any]],
+    pause_after_word_idx: set,
+    frame_sec: float = 0.020,
+    max_edge_sec: float = 0.15,
+) -> Dict[str, Any]:
+    """
+    Compute rate-normalized L2 rhythm metrics (%V, VarcoV, VarcoC, nPVI-V, nPVI-C)
+    directly from CTC-aligned phoneme peaks using inter-spike midpoint segmentation
+    strictly within pause-free IPUs (prevents CTC 20ms spike collapse & pause distortion).
+    """
+    import numpy as np
+
+    ipus: List[List[Tuple[float, bool]]] = []
+    cur_ipu: List[Tuple[float, bool]] = []
+    for w_idx, entry in enumerate(word_phone_entries):
+        for ph_info in entry.get("aligned_phones") or []:
+            peak_f = ph_info.get("peak_frame")
+            if peak_f is not None:
+                cur_ipu.append((float(peak_f) * frame_sec, _is_ipa_vowel(str(ph_info.get("phoneme", "")))))
+        if w_idx in pause_after_word_idx:
+            if cur_ipu:
+                ipus.append(cur_ipu)
+                cur_ipu = []
+    if cur_ipu:
+        ipus.append(cur_ipu)
+
+    all_v_durs: List[float] = []
+    all_c_durs: List[float] = []
+    npvi_v_terms: List[float] = []
+    npvi_c_terms: List[float] = []
+
+    for ipu in ipus:
+        if len(ipu) < 2:
+            continue
+        ipu.sort(key=lambda x: x[0])
+        n = len(ipu)
+        durs: List[Tuple[float, bool]] = []
+        for i in range(n):
+            t_cur, is_v = ipu[i]
+            if i == 0:
+                right_mid = 0.5 * (t_cur + ipu[i + 1][0])
+                half = min(max_edge_sec, max(frame_sec, right_mid - t_cur))
+                left_b = t_cur - half
+                right_b = right_mid
+            elif i == n - 1:
+                left_mid = 0.5 * (ipu[i - 1][0] + t_cur)
+                half = min(max_edge_sec, max(frame_sec, t_cur - left_mid))
+                left_b = left_mid
+                right_b = t_cur + half
+            else:
+                left_b = 0.5 * (ipu[i - 1][0] + t_cur)
+                right_b = 0.5 * (t_cur + ipu[i + 1][0])
+            dur = max(frame_sec, min(0.60, right_b - left_b))
+            durs.append((dur, is_v))
+
+        ipu_v: List[float] = []
+        ipu_c: List[float] = []
+        cur_dur, cur_v = durs[0]
+        for dur, is_v in durs[1:]:
+            if is_v == cur_v:
+                cur_dur += dur
+            else:
+                (ipu_v if cur_v else ipu_c).append(cur_dur)
+                cur_dur, cur_v = dur, is_v
+        (ipu_v if cur_v else ipu_c).append(cur_dur)
+
+        all_v_durs.extend(ipu_v)
+        all_c_durs.extend(ipu_c)
+        for k in range(len(ipu_v) - 1):
+            denom = 0.5 * (ipu_v[k] + ipu_v[k + 1])
+            if denom > 1e-6:
+                npvi_v_terms.append(abs(ipu_v[k] - ipu_v[k + 1]) / denom)
+        for k in range(len(ipu_c) - 1):
+            denom = 0.5 * (ipu_c[k] + ipu_c[k + 1])
+            if denom > 1e-6:
+                npvi_c_terms.append(abs(ipu_c[k] - ipu_c[k + 1]) / denom)
+
+    sum_v = float(sum(all_v_durs))
+    sum_c = float(sum(all_c_durs))
+    pct_v = round(100.0 * sum_v / (sum_v + sum_c), 1) if (sum_v + sum_c) > 1e-6 else None
+    varco_v = round(100.0 * float(np.std(all_v_durs, ddof=1)) / float(np.mean(all_v_durs)), 1) if len(all_v_durs) >= 3 and np.mean(all_v_durs) > 1e-6 else None
+    varco_c = round(100.0 * float(np.std(all_c_durs, ddof=1)) / float(np.mean(all_c_durs)), 1) if len(all_c_durs) >= 3 and np.mean(all_c_durs) > 1e-6 else None
+    npvi_v = round(100.0 * float(np.mean(npvi_v_terms)), 1) if len(npvi_v_terms) >= 2 else None
+    npvi_c = round(100.0 * float(np.mean(npvi_c_terms)), 1) if len(npvi_c_terms) >= 2 else None
+
+    return {
+        "pct_v": pct_v,
+        "varco_v": varco_v,
+        "varco_c": varco_c,
+        "npvi_v": npvi_v,
+        "npvi_c": npvi_c,
+        "n_vocalic": len(all_v_durs),
+        "n_consonantal": len(all_c_durs),
+        "duration_method": "ctc_interspike_midpoint",
+    }
+
+
+# ============================================================================
 # MODAL GPU SPEECH ENGINE (NO PER-REQUEST VOLUME COMMIT!)
 # ============================================================================
 
@@ -786,7 +1095,6 @@ class IeltsSpeechEngine:
 
         os.environ["HF_HOME"] = "/cache/huggingface"
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        # Use bfloat16 on Ampere+ (L4/A10G), float16 on T4
         if self.device == "cuda":
             major_cc = torch.cuda.get_device_capability()[0]
             self.autocast_dtype = torch.bfloat16 if major_cc >= 8 else torch.float16
@@ -815,33 +1123,31 @@ class IeltsSpeechEngine:
         self.non_blank_mask = None
         self.nlp = spacy.load("en_core_web_sm", disable=["ner"])
 
-    def _run_w2v_chunked_with_offsets(
-        self,
-        audio_np: Any,
-        sr: int,
-        words: List[Dict[str, Any]],
-    ) -> List[ChunkLogits]:
-        """
-        P0 FIX: Exact per-chunk Wav2Vec2 inference with 0.50s left/right context padding,
-        GPU bf16/fp16 autocast, float32 logits, and exact stride=320 frame coordinates.
-        ZERO cumulative timestamp drift on long 2-minute Part 2 monologues!
-        """
+    def _stitch_full_utterance_logits(self, audio_np: Any, sr: int) -> Any:
         import numpy as np
         import torch
 
         total_sec = len(audio_np) / float(sr)
-        chunk_spans = _plan_boundary_safe_chunks(words, total_sec)
-        results: List[ChunkLogits] = []
+        if total_sec <= 0.0:
+            return np.zeros((1, len(self.vocab)), dtype=np.float32)
 
+        chunk_spans: List[Tuple[float, float]] = []
+        t = 0.0
+        while t < total_sec:
+            t_next = min(total_sec, t + MAX_CHUNK_SEC)
+            chunk_spans.append((t, t_next))
+            t = t_next
+
+        pieces: List[Any] = []
         for t0, t1 in chunk_spans:
             t_pad0 = max(0.0, t0 - CHUNK_PAD_SEC)
             t_pad1 = min(total_sec, t1 + CHUNK_PAD_SEC)
-            s0 = int(t_pad0 * sr)
-            s1 = int(t_pad1 * sr)
-            piece = audio_np[s0:s1]
-            if len(piece) < 400:
-                piece = np.pad(piece, (0, 400 - len(piece)), mode="constant")
-            inp = self.w2v_feature_extractor(piece, sampling_rate=sr, return_tensors="pt", padding=True)
+            s0 = int(round(t_pad0 * sr))
+            s1 = int(round(t_pad1 * sr))
+            seg = audio_np[s0:s1]
+            if len(seg) < 400:
+                seg = np.pad(seg, (0, 400 - len(seg)), mode="constant")
+            inp = self.w2v_feature_extractor(seg, sampling_rate=sr, return_tensors="pt", padding=True)
             with torch.inference_mode():
                 if self.device == "cuda":
                     with torch.autocast("cuda", dtype=self.autocast_dtype):
@@ -849,164 +1155,342 @@ class IeltsSpeechEngine:
                 else:
                     logits = self.w2v_model(inp.input_values).logits
                 logits_np = logits[0].float().cpu().numpy()
-            results.append(ChunkLogits(t_core_start=t0, t_core_end=t1, t_pad_start=t_pad0, logits=logits_np))
+
+            left_trim = int(round(((t0 - t_pad0) * sr) / W2V_STRIDE_SAMPLES))
+            core_frames = max(1, int(round(((t1 - t0) * sr) / W2V_STRIDE_SAMPLES)))
+            right_end = min(logits_np.shape[0], left_trim + core_frames)
+            if left_trim < right_end:
+                pieces.append(logits_np[left_trim:right_end])
+            elif logits_np.shape[0] > 0:
+                pieces.append(logits_np[-1:])
+
+        return np.concatenate(pieces, axis=0) if pieces else np.zeros((1, len(self.vocab)), dtype=np.float32)
+
+    def _resolve_ipa_to_vocab_id(self, ph: str) -> Optional[int]:
+        if not ph:
+            return None
+        blank_id = self.vocab.get("<pad>", 0)
+        if ph in self.vocab and self.vocab[ph] != blank_id and self.vocab[ph] not in self.special_ids:
+            return int(self.vocab[ph])
+        for cand in ALLOPHONE_EQUIV.get(ph, []):
+            if cand in self.vocab and self.vocab[cand] != blank_id and self.vocab[cand] not in self.special_ids:
+                return int(self.vocab[cand])
+        if len(ph) > 1 and ph[0] in self.vocab and self.vocab[ph[0]] != blank_id and self.vocab[ph[0]] not in self.special_ids:
+            return int(self.vocab[ph[0]])
+        return None
+
+    def _get_equiv_vocab_ids(self, ph: str, next_ph: Optional[str] = None) -> List[int]:
+        blank_id = self.vocab.get("<pad>", 0)
+        cand_syms = list(ALLOPHONE_EQUIV.get(ph, [ph]))
+        if next_ph is not None and (ph, next_ph) in COMPOUND_RHOTIC_EQUIV:
+            cand_syms.extend(COMPOUND_RHOTIC_EQUIV[(ph, next_ph)])
+        ids = [
+            int(self.vocab[s])
+            for s in cand_syms
+            if s in self.vocab and self.vocab[s] != blank_id and self.vocab[s] not in self.special_ids
+        ]
+        if not ids:
+            fallback = self._resolve_ipa_to_vocab_id(ph)
+            if fallback is not None:
+                ids = [fallback]
+        return sorted(set(ids))
+
+    def _run_global_ctc_forced_align(
+        self,
+        log_probs_np: Any,
+        target_ids: List[int],
+    ) -> List[List[int]]:
+        blank_id = int(self.vocab.get("<pad>", 0))
+        T = int(log_probs_np.shape[0])
+        L = len(target_ids)
+        if T == 0 or L == 0:
+            return [[] for _ in range(L)]
+
+        min_frames = L + sum(1 for i in range(1, L) if target_ids[i] == target_ids[i - 1])
+        if T < min_frames:
+            out: List[List[int]] = []
+            for i in range(L):
+                f = min(T - 1, int(round((i / max(1, L - 1)) * (T - 1)))) if L > 1 else 0
+                out.append([f])
+            return out
+
+        try:
+            import torch
+            import torchaudio
+
+            lp_t = torch.from_numpy(log_probs_np).unsqueeze(0).to(dtype=torch.float32)
+            tgt_t = torch.tensor([target_ids], dtype=torch.int32)
+            if self.device == "cuda" and torch.cuda.is_available():
+                lp_t = lp_t.to(self.device)
+                tgt_t = tgt_t.to(self.device)
+            aligned, _scores = torchaudio.functional.forced_align(lp_t, tgt_t, blank=blank_id)
+            path = aligned[0].cpu().tolist()
+            return _path_to_target_frames(path, target_ids, blank=blank_id)
+        except Exception:
+            _, per_target = _ctc_viterbi_forced_align_numpy(log_probs_np, target_ids, blank=blank_id)
+            return per_target
+
+    def _compute_rps_pp_af_gop(
+        self,
+        ipu_log_probs_np: Any,
+        ipu_ipa_tokens: List[str],
+        ipu_target_ids: List[int],
+    ) -> List[Tuple[float, Optional[str]]]:
+        blank_id = int(self.vocab.get("<pad>", 0))
+        L = len(ipu_target_ids)
+        T = int(ipu_log_probs_np.shape[0])
+        if L == 0 or T == 0:
+            return []
+
+        pert_specs: List[Tuple[int, str, List[int]]] = []
+        for idx in range(L):
+            if L > 1:
+                del_seq = ipu_target_ids[:idx] + ipu_target_ids[idx + 1 :]
+                pert_specs.append((idx, "<DEL>", del_seq))
+            ph = ipu_ipa_tokens[idx]
+            seen_ids = {ipu_target_ids[idx]}
+            for comp_ph in RPS_CONFUSION_MAP.get(ph, [])[:5]:
+                cid = self._resolve_ipa_to_vocab_id(comp_ph)
+                if cid is not None and cid not in seen_ids:
+                    seen_ids.add(cid)
+                    sub_seq = ipu_target_ids[:idx] + [cid] + ipu_target_ids[idx + 1 :]
+                    pert_specs.append((idx, comp_ph, sub_seq))
+
+        if not pert_specs:
+            return [(0.0, None) for _ in range(L)]
+
+        try:
+            import torch
+            import torch.nn.functional as F
+
+            all_seqs = [ipu_target_ids] + [s[2] for s in pert_specs]
+            B = len(all_seqs)
+            dev = self.device if (self.device == "cuda" and torch.cuda.is_available()) else "cpu"
+            lp_base = torch.from_numpy(ipu_log_probs_np).to(device=dev, dtype=torch.float32)
+            lp_batch = lp_base.unsqueeze(1).expand(T, B, -1).contiguous()
+            flat_targets = torch.tensor([tid for seq in all_seqs for tid in seq], dtype=torch.long, device=dev)
+            input_lengths = torch.full((B,), T, dtype=torch.long, device=dev)
+            target_lengths = torch.tensor([len(seq) for seq in all_seqs], dtype=torch.long, device=dev)
+            losses = F.ctc_loss(
+                lp_batch, flat_targets, input_lengths, target_lengths,
+                blank=blank_id, reduction="none", zero_infinity=True,
+            ).detach().cpu().tolist()
+            l_orig = float(losses[0])
+            pert_losses = losses[1:]
+        except Exception:
+            l_orig = _ctc_forward_loss_numpy(ipu_log_probs_np, ipu_target_ids, blank=blank_id)
+            pert_losses = [_ctc_forward_loss_numpy(ipu_log_probs_np, s[2], blank=blank_id) for s in pert_specs]
+
+        best_per_pos: Dict[int, Tuple[float, str]] = {}
+        for (pos_idx, alt_lbl, _), p_loss in zip(pert_specs, pert_losses):
+            if pos_idx not in best_per_pos or p_loss < best_per_pos[pos_idx][0]:
+                best_per_pos[pos_idx] = (float(p_loss), alt_lbl)
+
+        results: List[Tuple[float, Optional[str]]] = []
+        for idx in range(L):
+            if idx in best_per_pos:
+                min_pert, alt_lbl = best_per_pos[idx]
+                diff = round(min_pert - l_orig, 3)
+                results.append((diff, alt_lbl if diff < 0.0 else None))
+            else:
+                results.append((0.0, None))
         return results
 
-    def _slice_word_logits(self, chunks: List[ChunkLogits], w_start: float, w_end: float, sr: int = 16000) -> Any:
-        """Select the exact owning chunk and compute local frame indices using stride=320 samples."""
-        w_mid = 0.5 * (w_start + w_end)
-        owner = chunks[0]
-        for ch in chunks:
-            if ch.t_core_start <= w_mid <= ch.t_core_end:
-                owner = ch
-                break
-        num_frames = owner.logits.shape[0]
-        f0 = max(0, int(((w_start - owner.t_pad_start) * sr) / W2V_STRIDE_SAMPLES) - 3)
-        f1 = min(num_frames, max(f0 + 2, int(((w_end - owner.t_pad_start) * sr) / W2V_STRIDE_SAMPLES) + 6))
-        return owner.logits[f0:f1]
-
-    def _score_word_gop(
+    def _score_word_span_unsmoothed(
         self,
-        window: Any,
+        window_logits: Any,
+        window_log_probs: Any,
         target_ipa_tokens: List[str],
         is_weak_form_word: bool = False,
         margin_penalty: float = 0.0,
-    ) -> Tuple[float, float, List[Dict[str, Any]]]:
-        """
-        Pre-Softmax Logit Margin GOP with:
-          - Compound rhotic equivalence (`ɑːɹ`, `ɛɹ`, `oːɹ`, `ʊɹ`)
-          - Pre-sigmoid `margin_penalty` subtracted BEFORE logistic mapping
-          - Length-aware deletion protection
-        Returns `(penalized_word_score_0_100, penalized_mean_margin, per_phone_list)`.
-        """
+        fixed_nonblank_frames: Optional[List[List[int]]] = None,
+    ) -> Tuple[float, float, float, List[Dict[str, Any]]]:
         import numpy as np
 
-        if not target_ipa_tokens or window.shape[0] == 0:
-            return 90.0, 2.0, []
+        if not target_ipa_tokens or window_logits.shape[0] == 0:
+            return 85.0, 4.0, -0.5, []
 
         if self.non_blank_mask is None:
-            mask = np.ones(window.shape[1], dtype=bool)
+            mask = np.ones(window_logits.shape[1], dtype=bool)
             for sid in self.special_ids:
                 mask[sid] = False
             self.non_blank_mask = mask
 
-        T = window.shape[0]
-        sub_nb_all = window[:, self.non_blank_mask]
+        T = int(window_logits.shape[0])
+        n_ph = len(target_ipa_tokens)
+        sub_nb = window_logits[:, self.non_blank_mask]
         nb_indices = np.where(self.non_blank_mask)[0]
-        top2_pos = np.argpartition(sub_nb_all, -2, axis=1)[:, -2:]
-        t_arange = np.arange(T)
-        v_a, v_b = sub_nb_all[t_arange, top2_pos[:, 0]], sub_nb_all[t_arange, top2_pos[:, 1]]
-        b_wins = v_b >= v_a
-        best1_nb_pos = np.where(b_wins, top2_pos[:, 1], top2_pos[:, 0])
-        best1_logit = np.where(b_wins, v_b, v_a)
-        best2_logit = np.where(b_wins, v_a, v_b)
+        best1_nb_pos = np.argmax(sub_nb, axis=1)
         best1_vocab_id = nb_indices[best1_nb_pos]
 
-        n_ph = len(target_ipa_tokens)
-        gop_mat = np.full((n_ph, T), -2.5, dtype=np.float32)
-
-        for i, ph in enumerate(target_ipa_tokens):
-            cand_syms = list(ALLOPHONE_EQUIV.get(ph, [ph]))
-            if i + 1 < n_ph and (ph, target_ipa_tokens[i + 1]) in COMPOUND_RHOTIC_EQUIV:
-                cand_syms.extend(COMPOUND_RHOTIC_EQUIV[(ph, target_ipa_tokens[i + 1])])
-            cand_tids = [self.vocab[s] for s in cand_syms if s in self.vocab and self.non_blank_mask[self.vocab[s]]]
-            if not cand_tids and len(ph) > 1 and ph[0] in self.vocab and self.non_blank_mask[self.vocab[ph[0]]]:
-                cand_tids = [self.vocab[ph[0]]]
-
-            if cand_tids:
-                target_lp = np.max(window[:, cand_tids], axis=1)
-                is_in_group = np.isin(best1_vocab_id, cand_tids)
-                competing = np.where(is_in_group, best2_logit, best1_logit)
-                raw_margin = target_lp - competing
-                if T >= 3:
-                    padded = np.pad(raw_margin, (1, 1), mode="edge")
-                    smoothed = (padded[:-2] + padded[1:-1] + padded[2:]) / 3.0
-                    gop_mat[i] = np.maximum(smoothed, raw_margin) if (i == n_ph - 1 and ph in ("i", "ɪ", "z", "s", "t", "d")) else smoothed
-                else:
-                    gop_mat[i] = raw_margin
-            else:
-                gop_mat[i] = -0.5
-
-        dp = np.full((n_ph, T), -1e9, dtype=np.float32)
-        back = np.zeros((n_ph, T), dtype=np.int32)
-        dp[0] = gop_mat[0]
-        strict_step = 1 if T >= n_ph else 0
-        for i in range(1, n_ph):
-            running_max, running_arg = -1e9, 0
-            for t in range(T):
-                prev_t = t - strict_step
-                if prev_t >= 0 and dp[i - 1, prev_t] > running_max:
-                    running_max, running_arg = dp[i - 1, prev_t], prev_t
-                if running_max > -1e8:
-                    dp[i, t] = running_max + gop_mat[i, t]
-                    back[i, t] = running_arg
-
-        aligned_frames = [0] * n_ph
-        aligned_frames[n_ph - 1] = int(np.argmax(dp[n_ph - 1]))
-        for i in range(n_ph - 2, -1, -1):
-            aligned_frames[i] = int(back[i + 1, aligned_frames[i + 1]])
+        if fixed_nonblank_frames is not None and len(fixed_nonblank_frames) == n_ph:
+            phone_frames = fixed_nonblank_frames
+        else:
+            cand_ids = [self._resolve_ipa_to_vocab_id(ph) for ph in target_ipa_tokens]
+            valid_ids = [cid if cid is not None else 1 for cid in cand_ids]
+            phone_frames = self._run_global_ctc_forced_align(window_log_probs, valid_ids)
 
         ph_results: List[Dict[str, Any]] = []
-        raw_margins: List[float] = []
-        scores: List[float] = []
+        max_logits: List[float] = []
+        ctc_align_lps: List[float] = []
+
         for idx, ph in enumerate(target_ipa_tokens):
-            t_peak = aligned_frames[idx]
-            margin = float(gop_mat[idx, t_peak])
-            pct = 100.0 / (1.0 + math.exp(-0.42 * max(-20.0, min(20.0, margin + 1.6))))
+            next_ph = target_ipa_tokens[idx + 1] if idx + 1 < n_ph else None
+            equiv_ids = self._get_equiv_vocab_ids(ph, next_ph=next_ph)
+            frames = [f for f in (phone_frames[idx] if idx < len(phone_frames) else []) if 0 <= f < T]
+            if not frames:
+                if equiv_ids:
+                    best_f = int(np.argmax(np.max(window_logits[:, equiv_ids], axis=1)))
+                    frames = [best_f]
+                else:
+                    frames = [min(T - 1, int(round((idx / max(1, n_ph - 1)) * (T - 1)))) if n_ph > 1 else 0]
+
+            if equiv_ids:
+                frame_target_logits = np.max(window_logits[frames][:, equiv_ids], axis=1)
+                frame_target_lps = np.max(window_log_probs[frames][:, equiv_ids], axis=1)
+                best_local = int(np.argmax(frame_target_logits))
+                t_peak = frames[best_local]
+                max_logit = float(frame_target_logits[best_local])
+                ctc_align_lp = float(np.mean(frame_target_lps))
+            else:
+                t_peak = frames[0]
+                max_logit = 0.0
+                ctc_align_lp = -3.0
+
+            pct = 100.0 / (1.0 + math.exp(-0.55 * max(-20.0, min(20.0, max_logit - 1.5))))
             heard_tok = self.inv_vocab.get(int(best1_vocab_id[t_peak]), "")
-            load_cls = "NEUTRAL" if is_weak_form_word else classify_contrast_pair_load(ph, heard_tok if heard_tok != ph else None)
-            raw_margins.append(margin)
-            scores.append(pct)
+            is_equiv_heard = (heard_tok == ph) or (int(best1_vocab_id[t_peak]) in equiv_ids)
+            load_cls = "NEUTRAL" if is_weak_form_word else classify_contrast_pair_load(ph, None if is_equiv_heard else heard_tok)
+
+            max_logits.append(max_logit)
+            ctc_align_lps.append(ctc_align_lp)
             ph_results.append({
                 "phoneme": ph,
                 "accuracy_score": round(pct),
-                "gop_margin": round(margin, 2),
-                "heard": heard_tok if (heard_tok and heard_tok != ph and pct < 75) else None,
+                "gop_max_logit": round(max_logit, 3),
+                "gop_ctc_align_lp": round(ctc_align_lp, 3),
+                "gop_margin": round(max_logit, 2),
+                "peak_frame_local": int(t_peak),
+                "heard": None if (is_equiv_heard or pct >= 72) else heard_tok,
                 "load": load_cls,
                 "fl_tier": load_cls,
             })
 
-        raw_mean_margin = float(np.mean(raw_margins))
-        eff_word_margin = raw_mean_margin - float(margin_penalty)
-        word_score = 100.0 / (1.0 + math.exp(-0.42 * max(-20.0, min(20.0, eff_word_margin + 1.6))))
-        return round(word_score, 1), round(eff_word_margin, 3), ph_results
+        eff_max_logit = float(np.mean(max_logits)) - float(margin_penalty)
+        mean_ctc_lp = float(np.mean(ctc_align_lps))
+        word_score = 100.0 / (1.0 + math.exp(-0.55 * max(-20.0, min(20.0, eff_max_logit - 1.5))))
+        return round(word_score, 1), round(eff_max_logit, 3), round(mean_ctc_lp, 3), ph_results
 
-    def _score_utterance_under_accent(
+    def _score_utterance_v2_global(
         self,
         words: List[Dict[str, Any]],
         ipa_all: List[List[str]],
-        chunks: List[ChunkLogits],
+        full_logits: Any,
         accent_profile: str,
         pause_after_word_idx: set,
         propn_set: set,
         mode: str,
-    ) -> Tuple[float, List[Dict[str, Any]]]:
-        """Score words sequentially with cross-word boundary coupling (Rule 20 consumed_onset)."""
+    ) -> Tuple[float, List[Dict[str, Any]], Dict[str, Any]]:
+        import numpy as np
+
+        log_probs = _log_softmax_np(full_logits)
+        T_total = int(full_logits.shape[0])
+        frame_sec = W2V_STRIDE_SAMPLES / 16000.0
+
+        global_targets: List[int] = []
+        global_ipa_strs: List[str] = []
+        word_target_ranges: List[Tuple[int, int]] = []
+        for i_w, w in enumerate(words):
+            if w.get("script_status") == "Omission":
+                word_target_ranges.append((len(global_targets), len(global_targets)))
+                continue
+            start_idx = len(global_targets)
+            for ph in ipa_all[i_w]:
+                tid = self._resolve_ipa_to_vocab_id(ph)
+                if tid is not None:
+                    global_targets.append(tid)
+                    global_ipa_strs.append(ph)
+            word_target_ranges.append((start_idx, len(global_targets)))
+
+        global_phone_frames = self._run_global_ctc_forced_align(log_probs, global_targets)
+
+        word_frame_bounds: List[Tuple[int, int]] = []
+        for i_w, (t_s, t_e) in enumerate(word_target_ranges):
+            frames_w = [f for idx in range(t_s, t_e) for f in global_phone_frames[idx]]
+            if frames_w:
+                f0, f1 = min(frames_w), max(frames_w) + 1
+                word_frame_bounds.append((f0, f1))
+                if words[i_w].get("start") is None:
+                    words[i_w]["start"] = round(f0 * frame_sec, 3)
+                if words[i_w].get("end") is None:
+                    words[i_w]["end"] = round(f1 * frame_sec, 3)
+            else:
+                word_frame_bounds.append((0, 0))
+
+        pp_af_global: List[Tuple[float, Optional[str]]] = [(0.0, None)] * len(global_targets)
+        ipu_word_groups: List[List[int]] = []
+        cur_grp: List[int] = []
+        for i_w in range(len(words)):
+            cur_grp.append(i_w)
+            if i_w in pause_after_word_idx or i_w == len(words) - 1:
+                if cur_grp:
+                    ipu_word_groups.append(cur_grp)
+                    cur_grp = []
+
+        for grp in ipu_word_groups:
+            t_start = word_target_ranges[grp[0]][0]
+            t_end = word_target_ranges[grp[-1]][1]
+            if t_end <= t_start:
+                continue
+            grp_frames = [f for idx in range(t_start, t_end) for f in global_phone_frames[idx]]
+            if not grp_frames:
+                continue
+            f_ipu0 = max(0, min(grp_frames) - 2)
+            f_ipu1 = min(T_total, max(grp_frames) + 3)
+            if f_ipu1 <= f_ipu0:
+                continue
+            ipu_scores = self._compute_rps_pp_af_gop(
+                log_probs[f_ipu0:f_ipu1],
+                global_ipa_strs[t_start:t_end],
+                global_targets[t_start:t_end],
+            )
+            for offset, val in enumerate(ipu_scores):
+                pp_af_global[t_start + offset] = val
+
         compiler = ConnectedSpeechLatticeCompiler(accent_profile=accent_profile)
         per_word_out: List[Dict[str, Any]] = []
         scored_vals: List[float] = []
+        rhythm_entries: List[Dict[str, Any]] = []
         next_consumed_onset: Optional[str] = None
         n_words = len(words)
+
+        low_conf_words = 0
+        normal_word_count = 0
+        has_whisper_probs = any(w.get("prob") is not None for w in words)
 
         for i_w, w in enumerate(words):
             w_text = w["word"]
             w_clean = re.sub(r"[^a-z']", "", w_text.lower())
-            w_prob = float(w.get("prob", 1.0))
-
+            w_prob = w.get("prob")
+            w_prob_val = float(w_prob) if w_prob is not None else None
             script_status = w.get("script_status")
+
             if script_status == "Omission":
                 per_word_out.append({
                     "word": w_text, "accuracy_score": 0, "error_type": "Omission",
                     "asr_prob": 0.0, "unexpected_break": False, "missing_break": False, "phonemes": [],
                 })
                 scored_vals.append(0.0)
+                rhythm_entries.append({"aligned_phones": []})
                 next_consumed_onset = None
                 continue
             if script_status == "Insertion":
                 per_word_out.append({
                     "word": w_text, "accuracy_score": None, "error_type": "Insertion",
-                    "asr_prob": round(w_prob, 3), "unexpected_break": False, "missing_break": False, "phonemes": [],
+                    "asr_prob": round(w_prob_val, 3) if w_prob_val is not None else None,
+                    "unexpected_break": False, "missing_break": False, "phonemes": [],
                 })
+                rhythm_entries.append({"aligned_phones": []})
                 continue
 
             skip_reason = None
@@ -1015,16 +1499,44 @@ class IeltsSpeechEngine:
                     skip_reason = "FILLER_GATED"
                 elif w_text in propn_set or w_clean in propn_set:
                     skip_reason = "PROPN_GATED"
-                elif w_prob < 0.45:
-                    skip_reason = "LOW_ASR_CONF_GATED"
-            if skip_reason or w.get("start") is None or w.get("end") is None:
+
+            if skip_reason:
                 per_word_out.append({
                     "word": w_text, "accuracy_score": None, "error_type": "Gated",
-                    "gated_reason": skip_reason or "NO_TIMESTAMP", "asr_prob": round(w_prob, 3),
+                    "gated_reason": skip_reason,
+                    "asr_prob": round(w_prob_val, 3) if w_prob_val is not None else None,
                     "unexpected_break": False, "missing_break": False, "phonemes": [],
                 })
+                rhythm_entries.append({"aligned_phones": []})
                 next_consumed_onset = None
                 continue
+
+            normal_word_count += 1
+            if w_prob_val is not None and w_prob_val < 0.45:
+                low_conf_words += 1
+
+            t_s, t_e = word_target_ranges[i_w]
+            f0, f1 = word_frame_bounds[i_w]
+            if f1 <= f0:
+                per_word_out.append({
+                    "word": w_text, "accuracy_score": None, "error_type": "Gated",
+                    "gated_reason": "NO_CTC_FRAMES",
+                    "asr_prob": round(w_prob_val, 3) if w_prob_val is not None else None,
+                    "unexpected_break": False, "missing_break": False, "phonemes": [],
+                })
+                rhythm_entries.append({"aligned_phones": []})
+                next_consumed_onset = None
+                continue
+
+            w_f0 = max(0, f0 - 1)
+            w_f1 = min(T_total, f1 + 1)
+            win_logits = full_logits[w_f0:w_f1]
+            win_lps = log_probs[w_f0:w_f1]
+
+            canon_local_frames = [
+                [f - w_f0 for f in global_phone_frames[idx] if w_f0 <= f < w_f1]
+                for idx in range(t_s, t_e)
+            ]
 
             followed_by_pause = (i_w in pause_after_word_idx) or (i_w == n_words - 1)
             cands = compiler.build_word_candidates(
@@ -1039,34 +1551,61 @@ class IeltsSpeechEngine:
                 consumed_onset=next_consumed_onset,
             )
 
-            window = self._slice_word_logits(chunks, float(w["start"]), float(w["end"]))
-            best_score, best_margin, best_phs, best_rules, best_consume = -1.0, -99.0, [], ["canonical"], None
-            for cand in cands:
-                sc, mg, phs = self._score_word_gop(
-                    window, cand.tokens, is_weak_form_word=cand.is_weak_form, margin_penalty=cand.margin_penalty
+            best_score, best_ml, best_lp, best_phs, best_rules, best_consume = -1.0, -99.0, -99.0, [], ["canonical"], None
+            for c_idx, cand in enumerate(cands):
+                use_fixed = canon_local_frames if (c_idx == 0 and len(cand.tokens) == len(canon_local_frames)) else None
+                sc, ml, lp_avg, phs = self._score_word_span_unsmoothed(
+                    win_logits, win_lps, cand.tokens,
+                    is_weak_form_word=cand.is_weak_form,
+                    margin_penalty=cand.margin_penalty,
+                    fixed_nonblank_frames=use_fixed,
                 )
                 if sc > best_score:
-                    best_score, best_margin, best_phs, best_rules = sc, mg, phs, cand.rules_applied
+                    best_score, best_ml, best_lp, best_phs, best_rules = sc, ml, lp_avg, phs, cand.rules_applied
                     best_consume = cand.consume_next_onset
 
+            aligned_for_rhythm: List[Dict[str, Any]] = []
+            for p_idx, ph_obj in enumerate(best_phs):
+                g_idx = t_s + p_idx
+                if g_idx < t_e:
+                    pp_val, pp_alt = pp_af_global[g_idx]
+                    ph_obj["pp_af_gop"] = pp_val
+                    ph_obj["pp_af_alt"] = pp_alt
+                    if pp_val < 0.0 and pp_alt == "<DEL>" and ph_obj["heard"] is None:
+                        ph_obj["heard"] = "<DEL>"
+                g_peak = w_f0 + int(ph_obj.pop("peak_frame_local", 0))
+                aligned_for_rhythm.append({"phoneme": ph_obj["phoneme"], "peak_frame": g_peak})
+
+            rhythm_entries.append({"aligned_phones": aligned_for_rhythm})
             next_consumed_onset = best_consume
             if best_score < 0:
-                best_score = 90.0
+                best_score = 85.0
             scored_vals.append(best_score)
             per_word_out.append({
                 "word": w_text,
                 "accuracy_score": round(best_score),
-                "gop_margin_mean": best_margin,
-                "error_type": "Mispronunciation" if best_score < 68 else "None",
+                "gop_max_logit_mean": best_ml,
+                "gop_ctc_align_lp_mean": best_lp,
+                "gop_margin_mean": best_ml,
+                "error_type": "Mispronunciation" if best_score < 65 else "None",
                 "script_status": script_status,
                 "lattice_rules": best_rules,
-                "asr_prob": round(w_prob, 3),
+                "asr_prob": round(w_prob_val, 3) if w_prob_val is not None else None,
+                "low_asr_conf": bool(w_prob_val is not None and w_prob_val < 0.45),
                 "unexpected_break": False,
                 "missing_break": False,
                 "phonemes": best_phs,
             })
 
-        return (float(sum(scored_vals) / max(1, len(scored_vals))) if scored_vals else 0.0), per_word_out
+        rhythm_metrics = compute_ctc_rhythm_metrics(rhythm_entries, pause_after_word_idx, frame_sec=frame_sec)
+        low_conf_rate = round(low_conf_words / max(1, normal_word_count), 4) if (has_whisper_probs and normal_word_count > 0) else None
+        extra_meta = {
+            "rhythm_metrics": rhythm_metrics,
+            "low_conf_word_count": low_conf_words if has_whisper_probs else None,
+            "low_conf_rate": low_conf_rate,
+            "normal_word_count": normal_word_count,
+        }
+        return (float(sum(scored_vals) / max(1, len(scored_vals))) if scored_vals else 0.0), per_word_out, extra_meta
 
     @modal.method()
     def analyze_audio_bytes(
@@ -1079,6 +1618,7 @@ class IeltsSpeechEngine:
         mode: str = "free_speech",
         reference_text: Optional[str] = None,
         reference_audio_bytes: Optional[bytes] = None,
+        override_transcript: Optional[str] = None,
     ) -> Dict[str, Any]:
         import numpy as np
         import soundfile as sf
@@ -1092,64 +1632,68 @@ class IeltsSpeechEngine:
         candidate_audio_mp3_b64 = ""
         try:
             audio_qa = run_fast_audio_qa(wav_path)
-
-            segments_gen, _info = self.whisper.transcribe(
-                wav_path,
-                language="en",
-                word_timestamps=True,
-                vad_filter=True,
-                condition_on_previous_text=False,
-                # Do NOT bias Whisper with reference_text in scripted mode (prevents hiding minimal-pair errors!)
-                initial_prompt="Um, uh, honestly, I mean, pretty much, like, you know...",
-            )
+            transcript_source = "faster_whisper"
             raw_segments: List[Dict[str, Any]] = []
-            words: List[Dict[str, Any]] = []
-            text_parts: List[str] = []
-            for seg in segments_gen:
-                seg_txt = seg.text.strip()
-                text_parts.append(seg_txt)
-                seg_words: List[Dict[str, Any]] = []
-                if seg.words:
-                    for w in seg.words:
-                        wobj = {"word": w.word.strip(), "start": float(w.start), "end": float(w.end), "prob": float(w.probability)}
-                        seg_words.append(wobj)
-                        words.append(wobj)
-                raw_segments.append({"start": float(seg.start), "end": float(seg.end), "text": seg_txt, "words": seg_words})
-            transcript = " ".join(text_parts).strip()
             active_wav_path = wav_path
 
-            # Optional Neural 2-Speaker Examiner-Stripping mode for official Part 1 / Part 3 / Full Tests
-            if strip_examiner and mode == "free_speech" and len(raw_segments) >= 1:
-                full_audio_np, full_sr = sf.read(wav_path, dtype="float32")
-                chunk_len = int(full_sr * 60)
-                emb_chunks = []
-                for start_idx in range(0, len(full_audio_np), chunk_len):
-                    piece = full_audio_np[start_idx : start_idx + chunk_len]
-                    if len(piece) < 400:
-                        continue
-                    inp = self.w2v_feature_extractor(piece, sampling_rate=full_sr, return_tensors="pt", padding=True)
-                    with torch.inference_mode():
-                        if self.device == "cuda":
-                            with torch.autocast("cuda", dtype=self.autocast_dtype):
-                                out = self.w2v_model(inp.input_values.to(self.device), output_hidden_states=True)
-                        else:
-                            out = self.w2v_model(inp.input_values, output_hidden_states=True)
-                        hs = (out.hidden_states[2] + out.hidden_states[3] + out.hidden_states[4]) / 3.0
-                        emb_chunks.append(hs[0].float().cpu().numpy())
-                if emb_chunks:
-                    speaker_embs = np.concatenate(emb_chunks, axis=0)
-                    cand_wav_path, duration_sec, words, transcript, diarization_summary, candidate_audio_mp3_b64 = (
-                        filter_candidate_only_audio(
-                            wav_path,
-                            raw_segments,
-                            speaker_embs,
-                            total_audio_sec=len(full_audio_np) / float(full_sr),
-                            swap_speaker=swap_speaker,
-                        )
-                    )
-                    active_wav_path = cand_wav_path
+            if override_transcript and override_transcript.strip():
+                transcript_source = "override_transcript"
+                transcript = override_transcript.strip()
+                words = _tokenize_override_transcript(transcript)
+            else:
+                segments_gen, _info = self.whisper.transcribe(
+                    wav_path,
+                    language="en",
+                    word_timestamps=True,
+                    vad_filter=True,
+                    condition_on_previous_text=False,
+                    initial_prompt="Um, uh, honestly, I mean, pretty much, like, you know...",
+                )
+                words = []
+                text_parts: List[str] = []
+                for seg in segments_gen:
+                    seg_txt = seg.text.strip()
+                    text_parts.append(seg_txt)
+                    seg_words: List[Dict[str, Any]] = []
+                    if seg.words:
+                        for w in seg.words:
+                            wobj = {"word": w.word.strip(), "start": float(w.start), "end": float(w.end), "prob": float(w.probability)}
+                            seg_words.append(wobj)
+                            words.append(wobj)
+                    raw_segments.append({"start": float(seg.start), "end": float(seg.end), "text": seg_txt, "words": seg_words})
+                transcript = " ".join(text_parts).strip()
 
-            # Scripted mode: explicit Needleman-Wunsch alignment detects omissions/insertions/substitutions
+                # Optional Neural 2-Speaker Examiner-Stripping mode for official Part 1 / Part 3 / Full Tests
+                if strip_examiner and mode == "free_speech" and len(raw_segments) >= 1:
+                    full_audio_np, full_sr = sf.read(wav_path, dtype="float32")
+                    chunk_len = int(full_sr * 60)
+                    emb_chunks = []
+                    for start_idx in range(0, len(full_audio_np), chunk_len):
+                        piece = full_audio_np[start_idx : start_idx + chunk_len]
+                        if len(piece) < 400:
+                            continue
+                        inp = self.w2v_feature_extractor(piece, sampling_rate=full_sr, return_tensors="pt", padding=True)
+                        with torch.inference_mode():
+                            if self.device == "cuda":
+                                with torch.autocast("cuda", dtype=self.autocast_dtype):
+                                    out = self.w2v_model(inp.input_values.to(self.device), output_hidden_states=True)
+                            else:
+                                out = self.w2v_model(inp.input_values, output_hidden_states=True)
+                            hs = (out.hidden_states[2] + out.hidden_states[3] + out.hidden_states[4]) / 3.0
+                            emb_chunks.append(hs[0].float().cpu().numpy())
+                    if emb_chunks:
+                        speaker_embs = np.concatenate(emb_chunks, axis=0)
+                        cand_wav_path, duration_sec, words, transcript, diarization_summary, candidate_audio_mp3_b64 = (
+                            filter_candidate_only_audio(
+                                wav_path,
+                                raw_segments,
+                                speaker_embs,
+                                total_audio_sec=len(full_audio_np) / float(full_sr),
+                                swap_speaker=swap_speaker,
+                            )
+                        )
+                        active_wav_path = cand_wav_path
+
             if mode == "scripted" and reference_text and reference_text.strip():
                 words = _align_scripted_reference(reference_text, words)
 
@@ -1166,44 +1710,79 @@ class IeltsSpeechEngine:
                     elif tok.pos_ != "PROPN":
                         spacy_lemmas.append({"lemma": tok.lemma_.lower(), "pos": tok.pos_, "is_stop": bool(tok.is_stop)})
 
-            praat = compute_praat_acoustics(active_wav_path, words, part, clause_boundary_indices=clause_boundaries)
             audio_np, sr = sf.read(active_wav_path, dtype="float32")
-            chunk_logits = self._run_w2v_chunked_with_offsets(audio_np, sr, words)
+            full_logits = self._stitch_full_utterance_logits(audio_np, sr)
+
+            initial_praat = (
+                compute_praat_acoustics(active_wav_path, words, part, clause_boundary_indices=clause_boundaries)
+                if transcript_source == "faster_whisper"
+                else None
+            )
+            init_pauses = initial_praat["pause_after_word_idx"] if initial_praat else set()
 
             raw_word_texts = [w["word"] for w in words]
             profile_voice_map = {"en-US": "en-us", "en-GB": "en-gb", "en-AU": "en-gb-x-rp"}
             profiles_to_eval = [accent] if accent in profile_voice_map else ["en-US", "en-GB"]
 
-            best_profile, best_utt_score, word_heatmap = profiles_to_eval[0], -1.0, []
+            best_profile, best_utt_score, word_heatmap, best_extra = profiles_to_eval[0], -1.0, [], {}
             for prof in profiles_to_eval:
                 ipa_seq_all = batch_espeak_ipa(raw_word_texts, profile_voice_map[prof])
-                utt_sc, heatmap_cand = self._score_utterance_under_accent(
-                    words=words, ipa_all=ipa_seq_all, chunks=chunk_logits, accent_profile=prof,
-                    pause_after_word_idx=praat["pause_after_word_idx"], propn_set=propn_set, mode=mode,
+                utt_sc, heatmap_cand, extra_cand = self._score_utterance_v2_global(
+                    words=words,
+                    ipa_all=ipa_seq_all,
+                    full_logits=full_logits,
+                    accent_profile=prof,
+                    pause_after_word_idx=init_pauses,
+                    propn_set=propn_set,
+                    mode=mode,
                 )
                 if utt_sc > best_utt_score:
-                    best_utt_score, best_profile, word_heatmap = utt_sc, prof, heatmap_cand
+                    best_utt_score, best_profile, word_heatmap, best_extra = utt_sc, prof, heatmap_cand, extra_cand
+
+            praat = (
+                initial_praat
+                if initial_praat is not None
+                else compute_praat_acoustics(active_wav_path, words, part, clause_boundary_indices=clause_boundaries)
+            )
+            rhythm_metrics = best_extra.get("rhythm_metrics") or {}
 
             hfl_errors, lfl_examples, word_scores = [], [], []
+            all_max_logits, all_ctc_lps, all_pp_af = [], [], []
             total_phonemes = hfl_phoneme_count = 0
             for wh in word_heatmap:
                 if wh.get("accuracy_score") is not None:
                     word_scores.append(float(wh["accuracy_score"]))
                 for ph in wh.get("phonemes") or []:
                     total_phonemes += 1
+                    all_max_logits.append(float(ph.get("gop_max_logit", 0.0)))
+                    all_ctc_lps.append(float(ph.get("gop_ctc_align_lp", -2.0)))
+                    if "pp_af_gop" in ph:
+                        all_pp_af.append(float(ph["pp_af_gop"]))
                     tier = str(ph.get("fl_tier") or ph.get("load") or "NEUTRAL")
                     if tier.startswith("HFL"):
                         hfl_phoneme_count += 1
-                    if ph["accuracy_score"] < 66:
-                        err_obj = {"word": wh["word"], "target": ph["phoneme"], "realized": ph["heard"], "score": ph["accuracy_score"], "load": tier}
+                    is_err = (ph["accuracy_score"] < 62) or (ph.get("pp_af_gop", 0.0) < -0.5)
+                    if is_err:
+                        err_obj = {
+                            "word": wh["word"],
+                            "target": ph["phoneme"],
+                            "realized": ph.get("heard") or ph.get("pp_af_alt"),
+                            "score": ph["accuracy_score"],
+                            "pp_af_gop": ph.get("pp_af_gop"),
+                            "load": tier,
+                        }
                         if tier == "LFL_ACCENT":
                             lfl_examples.append(err_obj)
                         elif tier in ("HFL_CONSONANT", "HFL_VOWEL"):
                             hfl_errors.append(err_obj)
 
             acc_avg = round(float(np.mean(word_scores)), 1) if word_scores else 0.0
-            all_margins = [ph.get("gop_margin", 0.0) for w_h in word_heatmap for ph in (w_h.get("phonemes") or [])]
-            gop_margin_mean = round(float(np.mean(all_margins)), 2) if all_margins else 0.0
+            gop_max_logit_mean = round(float(np.mean(all_max_logits)), 3) if all_max_logits else 0.0
+            gop_max_logit_p10 = round(float(np.percentile(all_max_logits, 10)), 3) if all_max_logits else 0.0
+            gop_ctc_align_mean = round(float(np.mean(all_ctc_lps)), 3) if all_ctc_lps else 0.0
+            pp_af_mean = round(float(np.mean(all_pp_af)), 3) if all_pp_af else None
+            pp_af_p10 = round(float(np.percentile(all_pp_af, 10)), 3) if all_pp_af else None
+            pp_af_neg_rate = round(sum(1 for x in all_pp_af if x < 0.0) / max(1, len(all_pp_af)), 4) if all_pp_af else None
             hfl_error_rate = round(len(hfl_errors) / max(1, hfl_phoneme_count), 4)
 
             fm = praat["fluency_metrics"]
@@ -1218,18 +1797,41 @@ class IeltsSpeechEngine:
                 shadowing_result = compute_shadowing_dtw(active_wav_path, ref_wav_path)
 
             hfl_errors.sort(key=lambda x: x["score"])
-            # Single-source calibrated confidence flag (matches examiner_backend.evaluate_hfl_confidence)
             hfl_low_conf = bool(
                 fm["AR_syll_per_min"] > 260.0
                 or hfl_phoneme_count < 20
                 or hfl_error_rate > 0.60
-                or (hfl_error_rate < 0.04 and gop_margin_mean > 1.5)
+                or (hfl_error_rate < 0.04 and gop_max_logit_mean > 5.0)
             )
 
+            calibration_features = {
+                "calibration_status": "uncalibrated_v2_extractor",
+                "transcript_source": transcript_source,
+                "gop_max_logit_mean": gop_max_logit_mean,
+                "gop_max_logit_p10": gop_max_logit_p10,
+                "gop_ctc_align_mean": gop_ctc_align_mean,
+                "pp_af_mean": pp_af_mean,
+                "pp_af_p10": pp_af_p10,
+                "pp_af_neg_rate": pp_af_neg_rate,
+                "hfl_error_rate": hfl_error_rate,
+                "low_conf_rate": best_extra.get("low_conf_rate"),
+                "low_conf_word_count": best_extra.get("low_conf_word_count"),
+                "pct_v": rhythm_metrics.get("pct_v"),
+                "npvi_v": rhythm_metrics.get("npvi_v"),
+                "varco_v": rhythm_metrics.get("varco_v"),
+                "npvi_c": rhythm_metrics.get("npvi_c"),
+                "varco_c": rhythm_metrics.get("varco_c"),
+                "AR_syll_per_min": fm["AR_syll_per_min"],
+                "MLR_syll_per_run": fm["MLR_syll_per_run"],
+                "mid_clause_pauses_per_100_syll": fm["mid_clause_pauses_per_100_syll"],
+                "semitone_span_p05_p95": pt["semitone_span_p05_p95"],
+            }
+
             return {
-                "schema_version": "2027.1.2",
+                "schema_version": "2027.2.0",
                 "provider": "custom_gpu",
                 "mode": mode,
+                "transcript_source": transcript_source,
                 "accent_mode": accent,
                 "locked_accent_profile": best_profile,
                 "accent_profile_note": "en-AU currently uses en-gb-x-rp base (beta)" if best_profile == "en-AU" else None,
@@ -1242,21 +1844,27 @@ class IeltsSpeechEngine:
                 "stress_timing_ratio": None,
                 "diarization_summary": diarization_summary,
                 "candidate_audio_mp3_b64": candidate_audio_mp3_b64,
+                "rhythm_metrics": rhythm_metrics,
                 "pitch_telemetry": pt,
                 "shadowing_metrics": shadowing_result,
                 "speaking_telemetry": {
                     "part": part,
                     "mode": mode,
+                    "transcript_source": transcript_source,
                     "locked_accent_profile": best_profile,
                     "duration_sec": praat["duration_sec"],
                     "phonation_sec": praat["phonation_sec"],
                     "total_words": praat["total_words"],
                     "total_syllables": praat["total_syllables"],
+                    "rhythm_metrics": rhythm_metrics,
+                    "npvi_v": rhythm_metrics.get("npvi_v"),
+                    "varco_v": rhythm_metrics.get("varco_v"),
                     "prominence_metrics": praat["prominence_metrics"],
                     "rapid_speech_rhythm_collapse_proxy": False,
                     "spacy_lexical": {"proper_nouns": proper_nouns[:30], "lemmas": spacy_lemmas},
                     "fluency_metrics": fm,
                     "diarization_audit": diarization_summary,
+                    "calibration_features": calibration_features,
                     "azure_raw_averages": {
                         "accuracy": acc_avg, "fluency": fluency_score, "completeness": 100.0 if words else 0.0,
                         "prosody": prosody_score, "mid_clause_pauses_250ms": fm["mid_clause_pauses"],
@@ -1265,7 +1873,12 @@ class IeltsSpeechEngine:
                     "phonetic_load_analysis": {
                         "total_phonemes": total_phonemes,
                         "hfl_phoneme_count": hfl_phoneme_count,
-                        "gop_margin_mean": gop_margin_mean,
+                        "gop_margin_mean": gop_max_logit_mean,
+                        "gop_max_logit_mean": gop_max_logit_mean,
+                        "gop_ctc_align_mean": gop_ctc_align_mean,
+                        "pp_af_mean": pp_af_mean,
+                        "pp_af_neg_rate": pp_af_neg_rate,
+                        "low_conf_rate": best_extra.get("low_conf_rate"),
                         "hfl_error_count": len(hfl_errors),
                         "hfl_error_rate": hfl_error_rate,
                         "hfl_low_confidence": hfl_low_conf,
@@ -1308,8 +1921,8 @@ def web_api():
     async def health():
         return {
             "status": "ok",
-            "schema_version": "2027.1.2",
-            "engine": "Faster-Whisper large-v3-turbo + Adaptive Praat + 35-Rule Composed Lattice wav2vec2 GOP + spaCy",
+            "schema_version": "2027.2.0",
+            "engine": "Faster-Whisper large-v3-turbo + Adaptive Praat + Global CTC-GOP (MaxLogit + RPS PP-AF) + CTC Rhythm + spaCy",
             "modes": ["free_speech", "scripted", "shadowing"],
             "gpu": "NVIDIA T4 / L4 / A10G (bf16/fp16 autocast)",
             "volume_commits_on_hot_path": False,
@@ -1328,6 +1941,7 @@ def web_api():
         mode: str = Form("free_speech"),
         reference_text: Optional[str] = Form(None),
         reference_audio: Optional[UploadFile] = File(None),
+        override_transcript: Optional[str] = Form(None),
     ):
         raw_bytes = await audio.read()
         ref_bytes = await reference_audio.read() if reference_audio is not None else None
@@ -1335,7 +1949,7 @@ def web_api():
             raw_bytes, part=part, accent=accent,
             strip_examiner=(strip_examiner.lower() == "true"),
             swap_speaker=(swap_speaker.lower() == "true"),
-            mode=mode, reference_text=reference_text, reference_audio_bytes=ref_bytes,
+            mode=mode, reference_text=reference_text, reference_audio_bytes=ref_bytes, override_transcript=override_transcript,
         )
 
     @api.post("/grade/speaking")
