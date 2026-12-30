@@ -4,28 +4,16 @@ modal_speech_engine.py
 Mandy's 2027 Self-Hosted Serverless GPU Speech Assessment & Shadowing Microservice
 (Modal.com · NVIDIA T4 / L4 / A10G · 100% Commercially Permissible Stack)
 ----------------------------------------------------------------------------------------------
-Upgraded v2.2 — Calibrated Native-Safe CTC-GOP, Chunked Fast-Speech Alignment & Multi-Accent Fix:
-  1. REMOVED per-request `model_cache.commit()` (prevents Modal Volumes v1 commit throttling & inode cliff)
-  2. Exact per-chunk Wav2Vec2 frame tracking with `0.5s` left/right context padding trimmed via exact
-     stride=320 (20 ms) math — ZERO 180-580 ms timestamp drift on 2-min Part 2 monologues!
-  3. True `mode="scripted"` reference alignment (`_align_scripted_reference` via Levenshtein/Needleman-Wunsch):
-     explicitly detects Omissions & Insertions instead of trusting Whisper's `initial_prompt` autocomplete!
-  4. `torch.inference_mode()` + GPU `bfloat16`/`float16` autocast (`float32` logits for stability)
-  5. v2.2 Native-Safe Accuracy & HFL Fixes (preserving Band 5 sensitivity):
-     - Digit-to-words normalization (`"80"` -> `"eighty"`, `"40"` -> `"forty"`, ordinals, years, `%`)
-       before eSpeak G2P so numbers never trigger `NO_CTC_FRAMES` alignment drift.
-     - eSpeak IPA normalization (`normalize_espeak_ipa`) applied BEFORE global forced alignment & PP-AF.
-     - Pause-anchored chunked CTC forced alignment for Whisper-timed speech + ±1 peak-frame pooling so
-       350+ syll/min fast monologues & 12-min full tests never cascade-collapse.
-     - Allophone-aware RPS PP-AF GOP (never pits allophones against their own target; skips fake `<DEL>`
-       on cross-word degemination pairs like `likes something`).
-     - Calibrated 0-100 phoneme/word accuracy blending temperature-scaled peak `gop_ctc_align_lp` and
-       alignment-free `pp_af_gop` (raw `gop_ctc_align_lp`, `gop_max_logit`, `pp_af_gop` preserved verbatim).
-     - `low_asr_conf` words stay in `word_heatmap` & `low_conf_rate` (no Band 5 survivorship bias) but
-       are gated out of `hfl_errors` / `hfl_phoneme_count` so ASR glitches never pollute phoneme diagnostics.
-     - Accent auto-selection evaluates `en-US`, `en-GB`, and `en-AU` using rhotic-diagnostic + overall LP.
-  6. Preserves 2-speaker neural examiner-stripping (`strip_examiner`, `swap_speaker`, `diarization_audit`)
-     and `/health` key-status flags for full compatibility with Mandy's benchmark & frontend UI.
+Upgraded v2.2 (QC-Patched) — Calibrated Native-Safe CTC-GOP, Chunked Fast-Speech Alignment & Multi-Accent Fix:
+  - QC-01: zero_infinity=False, _ctc_min_frames pre-filtering, float('inf') NumPy parity, except ImportError
+  - QC-03: Explicit empty frame lists when T < min_frames (no fabricated linear frames)
+  - QC-04: Smooth C-infinity _calibrated_phoneme_accuracy (0.35 * p^0.80 + 0.65 * sigmoid(0.90 * pp_af))
+  - QC-05: Removed low_asr_conf survivorship drop from word_scores, added low_conf_rate > 0.25 to hfl_low_conf,
+           fixed prosody_score ceiling (95.0)
+  - QC-06: HFL-safe en-AU override (no longer strict superset of en-GB) + defense-in-depth HFL filter
+  - QC-08: Expanded _int_to_words (million/billion) & _normalize_token_for_espeak (hyphens, slashes, negatives, £/€, 3pm)
+  - QC-09: margin_penalty * 4.0 applied consistently; pp_af_gop retained for canonical_coupled, R00_*, R31_*
+  - Preserves existing Modal Volume, 2-speaker neural examiner-stripping, and /health Gemini key flags.
 """
 
 import hashlib
@@ -50,6 +38,7 @@ if _LOCAL_DIR not in sys.path:
     sys.path.insert(0, _LOCAL_DIR)
 
 from connected_speech_lattice import (
+    HFL_CONTRAST_PAIRS,
     ALLOPHONE_EQUIV,
     COMPOUND_RHOTIC_EQUIV,
     DISFLUENCY_FILLERS,
@@ -59,7 +48,6 @@ from connected_speech_lattice import (
 )
 
 app = modal.App("mandy-ielts-2027-speech")
-# Keep existing volume name & version compatibility (no hot-path model_cache.commit() calls!)
 model_cache = modal.Volume.from_name("mandy-speech-model-cache", create_if_missing=True)
 
 image = (
@@ -113,7 +101,7 @@ MAX_CHUNK_PHONES = 240
 MAX_ALIGN_CHUNK_SEC = 14.0
 MAX_ALIGN_CHUNK_WORDS = 45
 ALIGN_CHUNK_PAD_SEC = 0.35
-MAX_PP_AF_IPU_PHONES = 80  # Caps F.ctc_loss batch size to prevent T4 CUDA OOM on long pause-free runs
+MAX_PP_AF_IPU_PHONES = 80
 CHUNK_PAD_SEC = 0.50
 W2V_STRIDE_SAMPLES = 320  # 20 ms at 16 kHz
 
@@ -123,12 +111,8 @@ class ChunkLogits:
     t_core_start: float
     t_core_end: float
     t_pad_start: float
-    logits: Any  # np.ndarray [T_chunk, V]
+    logits: Any
 
-
-# ============================================================================
-# FAST AUDIO QA GATE (Active-speech RMS + duration >= 2.0s narrowband guard)
-# ============================================================================
 
 def run_fast_audio_qa(wav_path: str) -> Dict[str, Any]:
     import numpy as np
@@ -180,10 +164,6 @@ def run_fast_audio_qa(wav_path: str) -> Dict[str, Any]:
         "flags": flags,
     }
 
-
-# ============================================================================
-# 2-SPEAKER NEURAL EXAMINER-STRIPPING FILTER (BENCHMARK MODE)
-# ============================================================================
 
 def _split_segments_at_sentences(raw_segments: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     utterances: List[Dict[str, Any]] = []
@@ -368,10 +348,6 @@ def filter_candidate_only_audio(
     }, cand_preview_b64
 
 
-# ============================================================================
-# SCRIPTED-MODE REFERENCE ALIGNMENT (OMISSION & INSERTION DETECTION)
-# ============================================================================
-
 def _align_scripted_reference(
     reference_text: str,
     asr_words: List[Dict[str, Any]],
@@ -438,10 +414,6 @@ def _align_scripted_reference(
     return aligned
 
 
-# ============================================================================
-# PROSOGRAM-STYLE SEMITONE DTW SHADOWING SCORER
-# ============================================================================
-
 def _extract_semitone_contour(wav_path: str, time_step: float = 0.02) -> Tuple[List[float], float, float]:
     import numpy as np
     import parselmouth
@@ -505,10 +477,6 @@ def compute_shadowing_dtw(student_wav: str, ref_wav: str) -> Dict[str, Any]:
     }
 
 
-# ============================================================================
-# SHARED HELPERS (DIGIT NORMALIZER, LRU-CACHED ESPEAK, SPACY, PRAAT)
-# ============================================================================
-
 _ONES = [
     "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
     "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
@@ -542,11 +510,16 @@ def _int_to_words(n: int) -> str:
     if n < 1_000_000:
         th, r = divmod(n, 1000)
         return f"{_int_to_words(th)} thousand" if r == 0 else f"{_int_to_words(th)} thousand {_int_to_words(r)}"
+    if n < 1_000_000_000:
+        mil, r = divmod(n, 1_000_000)
+        return f"{_int_to_words(mil)} million" if r == 0 else f"{_int_to_words(mil)} million {_int_to_words(r)}"
+    if n < 1_000_000_000_000:
+        bil, r = divmod(n, 1_000_000_000)
+        return f"{_int_to_words(bil)} billion" if r == 0 else f"{_int_to_words(bil)} billion {_int_to_words(r)}"
     return " ".join(_ONES[int(ch)] for ch in str(n))
 
 
 def _normalize_token_for_espeak(orig: str) -> str:
-    """Convert numeric tokens (`80`, `40%`, `1st`, `2026`, `80s`, `$50`) into spoken English words."""
     raw = (orig or "").strip()
     if not raw:
         return ""
@@ -554,15 +527,37 @@ def _normalize_token_for_espeak(orig: str) -> str:
         return re.sub(r"[^a-zA-Z'-]", "", raw).strip().lower()
 
     stripped = re.sub(r"^[(\[\"'“]+|[)\],.!?;:\"'”]+$", "", raw)
-    has_dollar = stripped.startswith("$")
-    if has_dollar:
+    if not stripped:
+        return ""
+
+    if "/" in stripped:
+        parts = [_normalize_token_for_espeak(p) for p in stripped.split("/") if p.strip()]
+        return " ".join(p for p in parts if p)
+
+    if stripped.startswith("-") and len(stripped) > 1 and stripped[1].isdigit() and "-" not in stripped[1:]:
+        sub = _normalize_token_for_espeak(stripped[1:])
+        return f"minus {sub}" if sub else ""
+
+    if "-" in stripped:
+        parts = [_normalize_token_for_espeak(p) for p in stripped.split("-") if p.strip()]
+        return " ".join(p for p in parts if p)
+
+    currency_suffix = ""
+    if stripped.startswith("$"):
+        currency_suffix = " dollars"
         stripped = stripped[1:]
+    elif stripped.startswith("£"):
+        currency_suffix = " pounds"
+        stripped = stripped[1:]
+    elif stripped.startswith("€"):
+        currency_suffix = " euros"
+        stripped = stripped[1:]
+
     has_pct = stripped.endswith("%")
     if has_pct:
         stripped = stripped[:-1]
     clean_num = stripped.replace(",", "")
 
-    # Decade forms like "80s", "1990s"
     m_dec = re.fullmatch(r"(\d+)'?s", clean_num, flags=re.IGNORECASE)
     if m_dec:
         base = _int_to_words(int(m_dec.group(1)))
@@ -570,7 +565,6 @@ def _normalize_token_for_espeak(orig: str) -> str:
             return base[:-1] + "ies"
         return base + "s"
 
-    # Ordinals like "1st", "2nd", "3rd", "21st"
     m_ord = re.fullmatch(r"(\d+)(st|nd|rd|th)", clean_num, flags=re.IGNORECASE)
     if m_ord:
         parts = _int_to_words(int(m_ord.group(1))).split()
@@ -583,7 +577,12 @@ def _normalize_token_for_espeak(orig: str) -> str:
             parts[-1] = last + "th"
         return " ".join(parts)
 
-    # Decimals like "5.5"
+    m_unit = re.fullmatch(r"(\d+(?:\.\d+)?)([a-zA-Z]+)", clean_num)
+    if m_unit:
+        num_words = _normalize_token_for_espeak(m_unit.group(1))
+        unit_str = m_unit.group(2).lower()
+        return f"{num_words} {unit_str}".strip()
+
     m_flt = re.fullmatch(r"(\d+)\.(\d+)", clean_num)
     if m_flt:
         left = _int_to_words(int(m_flt.group(1)))
@@ -592,12 +591,13 @@ def _normalize_token_for_espeak(orig: str) -> str:
     elif clean_num.isdigit():
         out = _int_to_words(int(clean_num))
     else:
-        return re.sub(r"[^a-zA-Z'-]", "", raw).strip().lower()
+        expanded = re.sub(r"\d+", lambda m: " " + _int_to_words(int(m.group(0))) + " ", clean_num)
+        return re.sub(r"\s+", " ", re.sub(r"[^a-zA-Z'\s]", " ", expanded)).strip().lower()
 
     if has_pct:
         out += " percent"
-    elif has_dollar:
-        out += " dollars"
+    elif currency_suffix:
+        out += currency_suffix
     return out
 
 
@@ -871,10 +871,6 @@ def _plan_boundary_safe_chunks(words: List[Dict[str, Any]], total_audio_sec: flo
     return chunks
 
 
-# ============================================================================
-# V2.2 RESEARCH-GROUNDED CTC-GOP, CHUNKED FORCED ALIGNMENT & RHYTHM METRICS
-# ============================================================================
-
 IPA_VOWEL_CHARS = set("aɑæɐɒeɛɜəɚiɪoɔøœuʊʌyɨʉᵻ")
 
 RPS_CONFUSION_MAP: Dict[str, List[str]] = {
@@ -928,7 +924,6 @@ RPS_CONFUSION_MAP: Dict[str, List[str]] = {
     "h": ["f", "k", "s", "ə"],
 }
 
-# Diagnostic words where non-rhotic (en-GB/en-AU) vs rhotic (en-US) differ cleanly
 RHOTIC_DIAGNOSTIC_WORDS = {
     "for", "or", "more", "four", "your", "you're", "where", "there", "their", "they're",
     "here", "near", "year", "years", "clear", "car", "far", "hard", "part", "start",
@@ -939,20 +934,10 @@ RHOTIC_DIAGNOSTIC_WORDS = {
 
 
 def _calibrated_phoneme_accuracy(ctc_align_lp: float, pp_af_gop: Optional[float] = None) -> float:
-    """
-    Calibrated 0-100 phoneme accuracy blending temperature-scaled peak CTC log-prob
-    and alignment-free RPS PP-AF GOP.
-      - Native clear phones (lp ~ -0.05 to -0.35, pp_af ~ +2 to +6) -> 92-99%
-      - Compound rhotics with high pp_af (+5 to +12) -> 85-98%
-      - Genuine Band 5 errors (pp_af < 0, lp < -1.5) -> 5-45%
-    """
-    p_lp = 100.0 * math.exp(max(-10.0, min(0.0, ctc_align_lp)) * 0.46)
+    p_lp = 100.0 * math.exp(max(-10.0, min(0.0, ctc_align_lp)) * 0.80)
     if pp_af_gop is not None:
-        p_pp = 100.0 / (1.0 + math.exp(-0.90 * (max(-12.0, min(12.0, pp_af_gop)) + 1.0)))
-        if pp_af_gop >= 0.0:
-            sc = 0.40 * p_lp + 0.60 * p_pp
-        else:
-            sc = min(p_lp, 0.30 * p_lp + 0.70 * p_pp)
+        p_pp = 100.0 / (1.0 + math.exp(-0.90 * max(-12.0, min(12.0, pp_af_gop))))
+        sc = 0.35 * p_lp + 0.65 * p_pp
     else:
         sc = p_lp
     return max(0.0, min(100.0, sc))
@@ -1111,9 +1096,16 @@ def _ctc_forward_loss_numpy(log_probs: Any, targets: List[int], blank: int = 0) 
         end_cands.append(alpha[S - 2])
     m = max(end_cands)
     if m <= -1e17:
-        return 1e6
+        return float("inf")
     log_p = m + math.log(sum(math.exp(c - m) for c in end_cands))
     return float(-log_p)
+
+
+def _ctc_min_frames(targets: List[int]) -> int:
+    L = len(targets)
+    if L == 0:
+        return 0
+    return L + sum(1 for i in range(1, L) if targets[i] == targets[i - 1])
 
 
 def compute_ctc_rhythm_metrics(
@@ -1208,10 +1200,6 @@ def compute_ctc_rhythm_metrics(
         "duration_method": "ctc_interspike_midpoint",
     }
 
-
-# ============================================================================
-# MODAL GPU SPEECH ENGINE (NO PER-REQUEST VOLUME COMMIT!)
-# ============================================================================
 
 @app.cls(
     gpu=["T4", "L4", "A10G"],
@@ -1325,14 +1313,17 @@ class IeltsSpeechEngine:
         if next_ph is not None and (ph, next_ph) in COMPOUND_RHOTIC_EQUIV:
             cand_syms.extend(COMPOUND_RHOTIC_EQUIV[(ph, next_ph)])
         if accent_profile == "en-AU":
-            au_extra = {
-                "oʊ": ["əʊ", "aʊ", "o"],
-                "əʊ": ["oʊ", "aʊ", "o"],
-                "ɑː": ["ɑ", "a", "ʌ"],
-                "iː": ["i", "ɪ"],
+            au_override = {
+                "oʊ": ["oʊ", "əʊ", "aʊ"],
+                "əʊ": ["əʊ", "aʊ"],
+                "ɑː": ["ɑː", "ɑ", "a"],
             }
-            if ph in au_extra:
-                cand_syms.extend(au_extra[ph])
+            if ph in au_override:
+                cand_syms = list(au_override[ph])
+        cand_syms = [
+            s for s in cand_syms
+            if s == ph or frozenset({ph, s}) not in HFL_CONTRAST_PAIRS
+        ]
         ids = [
             int(self.vocab[s])
             for s in cand_syms
@@ -1357,11 +1348,7 @@ class IeltsSpeechEngine:
 
         min_frames = L + sum(1 for i in range(1, L) if target_ids[i] == target_ids[i - 1])
         if T < min_frames:
-            out: List[List[int]] = []
-            for i in range(L):
-                f = min(T - 1, int(round((i / max(1, L - 1)) * (T - 1)))) if L > 1 else 0
-                out.append([f])
-            return out
+            return [[] for _ in range(L)]
 
         try:
             import torch
@@ -1388,11 +1375,6 @@ class IeltsSpeechEngine:
         pause_after_word_idx: Optional[set],
         frame_sec: float,
     ) -> List[List[int]]:
-        """
-        Anchor CTC forced alignment to pause-bounded / time-bounded chunks when Whisper
-        word timestamps are available, preventing cascading drift on 350+ syll/min or
-        10+ minute recordings. Falls back to global alignment when timestamps are absent.
-        """
         T_total = int(log_probs_np.shape[0])
         if not global_targets or T_total == 0:
             return [[] for _ in range(len(global_targets))]
@@ -1452,12 +1434,14 @@ class IeltsSpeechEngine:
         ipu_target_ids: List[int],
         accent_profile: str = "en-US",
         geminate_positions: Optional[set] = None,
-    ) -> List[Tuple[float, Optional[str]]]:
+    ) -> List[Tuple[Optional[float], Optional[str]]]:
         blank_id = int(self.vocab.get("<pad>", 0))
         L = len(ipu_target_ids)
         T = int(ipu_log_probs_np.shape[0])
         if L == 0 or T == 0:
             return []
+        if T < _ctc_min_frames(ipu_target_ids):
+            return [(None, None) for _ in range(L)]
 
         gem_set = geminate_positions or set()
         pert_specs: List[Tuple[int, str, List[int]]] = []
@@ -1469,7 +1453,8 @@ class IeltsSpeechEngine:
             )
             if L > 1 and not is_adj_geminate:
                 del_seq = ipu_target_ids[:idx] + ipu_target_ids[idx + 1 :]
-                pert_specs.append((idx, "<DEL>", del_seq))
+                if T >= _ctc_min_frames(del_seq):
+                    pert_specs.append((idx, "<DEL>", del_seq))
             ph = ipu_ipa_tokens[idx]
             next_ph = ipu_ipa_tokens[idx + 1] if idx + 1 < L else None
             seen_ids = set(self._get_equiv_vocab_ids(ph, next_ph=next_ph, accent_profile=accent_profile))
@@ -1479,10 +1464,11 @@ class IeltsSpeechEngine:
                 if cid is not None and cid not in seen_ids:
                     seen_ids.add(cid)
                     sub_seq = ipu_target_ids[:idx] + [cid] + ipu_target_ids[idx + 1 :]
-                    pert_specs.append((idx, comp_ph, sub_seq))
+                    if T >= _ctc_min_frames(sub_seq):
+                        pert_specs.append((idx, comp_ph, sub_seq))
 
         if not pert_specs:
-            return [(0.0, None) for _ in range(L)]
+            return [(None, None) for _ in range(L)]
 
         try:
             import torch
@@ -1498,27 +1484,33 @@ class IeltsSpeechEngine:
             target_lengths = torch.tensor([len(seq) for seq in all_seqs], dtype=torch.long, device=dev)
             losses = F.ctc_loss(
                 lp_batch, flat_targets, input_lengths, target_lengths,
-                blank=blank_id, reduction="none", zero_infinity=True,
+                blank=blank_id, reduction="none", zero_infinity=False,
             ).detach().cpu().tolist()
             l_orig = float(losses[0])
             pert_losses = losses[1:]
-        except Exception:
+        except ImportError:
             l_orig = _ctc_forward_loss_numpy(ipu_log_probs_np, ipu_target_ids, blank=blank_id)
             pert_losses = [_ctc_forward_loss_numpy(ipu_log_probs_np, s[2], blank=blank_id) for s in pert_specs]
 
+        if not math.isfinite(l_orig):
+            return [(None, None) for _ in range(L)]
+
         best_per_pos: Dict[int, Tuple[float, str]] = {}
         for (pos_idx, alt_lbl, _), p_loss in zip(pert_specs, pert_losses):
-            if pos_idx not in best_per_pos or p_loss < best_per_pos[pos_idx][0]:
-                best_per_pos[pos_idx] = (float(p_loss), alt_lbl)
+            pf = float(p_loss)
+            if not math.isfinite(pf):
+                continue
+            if pos_idx not in best_per_pos or pf < best_per_pos[pos_idx][0]:
+                best_per_pos[pos_idx] = (pf, alt_lbl)
 
-        results: List[Tuple[float, Optional[str]]] = []
+        results: List[Tuple[Optional[float], Optional[str]]] = []
         for idx in range(L):
             if idx in best_per_pos:
                 min_pert, alt_lbl = best_per_pos[idx]
                 diff = round(min_pert - l_orig, 3)
                 results.append((diff, alt_lbl if diff < 0.0 else None))
             else:
-                results.append((0.0, None))
+                results.append((None, None))
         return results
 
     def _score_word_span_unsmoothed(
@@ -1572,7 +1564,6 @@ class IeltsSpeechEngine:
                     frames = [min(T - 1, int(round((idx / max(1, n_ph - 1)) * (T - 1)))) if n_ph > 1 else 0]
 
             if equiv_ids:
-                # ±1 neighbor pooling prevents 20ms fast-speech spike-shift collapse
                 f_lo = max(0, min(frames) - 1)
                 f_hi = min(T, max(frames) + 2)
                 pooled_frames = list(range(f_lo, f_hi))
@@ -1581,7 +1572,6 @@ class IeltsSpeechEngine:
                 best_local = int(np.argmax(frame_target_logits))
                 t_peak = pooled_frames[best_local]
                 max_logit = float(frame_target_logits[best_local])
-                # Peak frame log-prob (avoids transition-frame drag inherent to CTC spikes)
                 ctc_align_lp = float(np.max(frame_target_lps))
             else:
                 t_peak = frames[0]
@@ -1615,7 +1605,8 @@ class IeltsSpeechEngine:
 
         eff_max_logit = float(np.mean(max_logits)) - float(margin_penalty)
         mean_ctc_lp = float(np.mean(ctc_align_lps))
-        word_score = float(np.mean([p["accuracy_score"] for p in ph_results])) if ph_results else 85.0
+        raw_word_score = float(np.mean([p["accuracy_score"] for p in ph_results])) if ph_results else 85.0
+        word_score = max(0.0, min(100.0, raw_word_score - max(0.0, float(margin_penalty)) * 4.0))
         return round(word_score, 1), round(eff_max_logit, 3), round(mean_ctc_lp, 3), ph_results
 
     def _score_utterance_v2_global(
@@ -1677,7 +1668,6 @@ class IeltsSpeechEngine:
             else:
                 pause_after_word_idx = set()
 
-        # Identify cross-word geminate boundary positions (e.g. `likes something` s+s)
         global_geminates: set = set()
         for i_w in range(len(words) - 1):
             if i_w in pause_after_word_idx:
@@ -1688,7 +1678,7 @@ class IeltsSpeechEngine:
                 global_geminates.add(e_a - 1)
                 global_geminates.add(s_b)
 
-        pp_af_global: List[Tuple[float, Optional[str]]] = [(0.0, None)] * len(global_targets)
+        pp_af_global: List[Tuple[Optional[float], Optional[str]]] = [(0.0, None)] * len(global_targets)
         ipu_word_groups: List[List[int]] = []
         cur_grp: List[int] = []
         cur_grp_phones = 0
@@ -1823,7 +1813,7 @@ class IeltsSpeechEngine:
                 consumed_onset=next_consumed_onset,
             )
 
-            best_score, best_ml, best_lp, best_phs, best_rules, best_consume = -1.0, -1e9, -1e9, [], ["canonical"], None
+            best_score, best_ml, best_lp, best_phs, best_rules, best_consume, best_margin_pen = -1.0, -1e9, -1e9, [], ["canonical"], None, 0.0
             for c_idx, cand in enumerate(cands):
                 use_fixed = canon_local_frames if (c_idx == 0 and len(cand.tokens) == len(canon_local_frames)) else None
                 sc, ml, lp_avg, phs = self._score_word_span_unsmoothed(
@@ -1836,8 +1826,15 @@ class IeltsSpeechEngine:
                 if ml > best_ml:
                     best_score, best_ml, best_lp, best_phs, best_rules = sc, ml, lp_avg, phs, cand.rules_applied
                     best_consume = cand.consume_next_onset
+                    best_margin_pen = float(cand.margin_penalty)
 
-            is_canonical_aligned = (best_rules == ["canonical"]) and (len(best_phs) == (t_e - t_s))
+            is_canonical_aligned = (
+                len(best_phs) == (t_e - t_s)
+                and all(
+                    r in ("canonical", "canonical_coupled") or r.startswith(("R00_", "R31_"))
+                    for r in best_rules
+                )
+            )
             aligned_for_rhythm: List[Dict[str, Any]] = []
             for p_idx, ph_obj in enumerate(best_phs):
                 is_wf = bool(ph_obj.pop("_is_weak_form", False))
@@ -1847,7 +1844,7 @@ class IeltsSpeechEngine:
                     ph_obj["pp_af_gop"] = pp_val
                     ph_obj["pp_af_alt"] = pp_alt
                     ph_obj["accuracy_score"] = round(_calibrated_phoneme_accuracy(ph_obj["gop_ctc_align_lp"], pp_val))
-                    if pp_val < 0.0 and pp_alt is not None and ph_obj["heard"] is None:
+                    if pp_val is not None and pp_val < 0.0 and pp_alt is not None and ph_obj["heard"] is None:
                         ph_obj["heard"] = pp_alt
                     if ph_obj["heard"] is not None:
                         new_load = (
@@ -1864,7 +1861,8 @@ class IeltsSpeechEngine:
                 aligned_for_rhythm.append({"phoneme": ph_obj["phoneme"], "peak_frame": g_peak})
 
             if best_phs:
-                best_score = round(float(np.mean([p["accuracy_score"] for p in best_phs])), 1)
+                raw_best = float(np.mean([p["accuracy_score"] for p in best_phs]))
+                best_score = round(max(0.0, min(100.0, raw_best - max(0.0, best_margin_pen) * 4.0)), 1)
             elif best_score < 0:
                 best_score = 85.0
 
@@ -1967,7 +1965,6 @@ class IeltsSpeechEngine:
                     raw_segments.append({"start": float(seg.start), "end": float(seg.end), "text": seg_txt, "words": seg_words})
                 transcript = " ".join(text_parts).strip()
 
-                # Optional Neural 2-Speaker Examiner-Stripping mode for official Part 1 / Part 3 / Full Tests
                 if strip_examiner and mode == "free_speech" and len(raw_segments) >= 1:
                     full_audio_np, full_sr = sf.read(wav_path, dtype="float32")
                     chunk_len = int(full_sr * 60)
@@ -2052,7 +2049,6 @@ class IeltsSpeechEngine:
                 if sel_sc > best_sel_score:
                     best_sel_score, best_profile, word_heatmap, best_extra = sel_sc, prof, heatmap_cand, extra_cand
 
-            # In auto mode, also evaluate en-AU whenever non-rhotic en-GB wins or is within 0.12 LP of en-US
             if accent not in profile_voice_map:
                 us_sc = profile_scores.get("en-US", -1e9)
                 gb_sc = profile_scores.get("en-GB", -1e9)
@@ -2087,7 +2083,7 @@ class IeltsSpeechEngine:
             total_phonemes = hfl_phoneme_count = 0
             for wh in word_heatmap:
                 is_low_conf = bool(wh.get("low_asr_conf"))
-                if wh.get("accuracy_score") is not None and not is_low_conf:
+                if wh.get("accuracy_score") is not None:
                     word_scores.append(float(wh["accuracy_score"]))
                 for ph in wh.get("phonemes") or []:
                     total_phonemes += 1
@@ -2130,7 +2126,7 @@ class IeltsSpeechEngine:
             fluency_score = round(max(35.0, min(97.0, 62.0 + min(20.0, float(fm["MLR_syll_per_run"]) * 0.9) + min(18.0, max(0.0, (float(fm["SR_syll_per_min"]) - 110.0) * 0.16)) - min(38.0, float(fm["mid_clause_pauses_per_100_syll"]) * 6.5))), 1)
             pt = praat["pitch_telemetry"]
             prom_space = float(praat["prominence_metrics"]["prominence_space_ratio"])
-            prosody_score = round(max(35.0, min(96.0, min(55.0, max(0.0, (pt["semitone_span_p05_p95"] - 2.0) * 5.0)) + (40.0 if prom_space <= 0.45 else max(10.0, 40.0 - (prom_space - 0.45) * 120.0)))), 1)
+            prosody_score = round(max(35.0, min(95.0, min(55.0, max(0.0, (pt["semitone_span_p05_p95"] - 2.0) * 5.0)) + (40.0 if prom_space <= 0.45 else max(10.0, 40.0 - (prom_space - 0.45) * 120.0)))), 1)
 
             shadowing_result = None
             if mode == "shadowing" and reference_audio_bytes:
@@ -2138,11 +2134,13 @@ class IeltsSpeechEngine:
                 shadowing_result = compute_shadowing_dtw(active_wav_path, ref_wav_path)
 
             hfl_errors.sort(key=lambda x: (x["pp_af_gop"] if x["pp_af_gop"] is not None else 0.0, x["score"]))
+            low_conf_rate_val = best_extra.get("low_conf_rate")
             hfl_low_conf = bool(
                 audio_qa["status"] == "FAIL"
                 or praat["snr_db"] < 10.0
                 or hfl_phoneme_count < 20
                 or hfl_error_rate > 0.60
+                or (low_conf_rate_val is not None and float(low_conf_rate_val) > 0.25)
             )
 
             calibration_features = {

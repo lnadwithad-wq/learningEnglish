@@ -6,28 +6,19 @@ Exhaustive Tier-1A (35 discrete WFST connected-speech & positional allophony rul
 + Bounded 2-rule composition + Cross-word boundary coupling (Rule 20 yod-coalescence / Rule 9 degemination)
 + Vietnamese L2 False-Negative Guardrails for Mandy 2027 Pronunciation Engine.
 
-v2.2 Fixes:
+v2.2 Fixes (QC-Patched):
   - Normalized eSpeak-ng composite / reduced tokens (`iə`, `aɪə`, `aʊə`, `aɪɚ`, `aʊɚ`, `ᵻ`,
     spurious coda `/h/` in `yeah`, eSpeak-emitted `ʔ` -> `t`) BEFORE forced alignment & lattice.
   - Added compound rhotic & reduced-vowel allophone equivalences (`ɔːɹ`, `oːɹ`, `ɑːɹ`, `ɛɹ`,
     `ɪɹ`, `ʊɹ`, `ə↔ɐ`, `i↔iː`, `ᵻ↔ɪ`, `ʔ↔t`) plus accent-aware equivalences (US cot-caught &
     Mary-marry-merry; non-rhotic UK/AU centering diphthongs & AU accent vowel shifts).
+  - Removed HFL collisions (`{æ, ɛ}` from `AU_ACCENT_LFL_PAIRS`, global diphthong monophthongization
+    from `ALLOPHONE_EQUIV`, `ʔ` NEUTRAL loophole, and non-suffix root `-ing` words from `R35_ing_alveolar`).
   - Added Stratum-1 zero-penalty `HETERONYM_AND_VARIANT_LEXICON` (`live`, `read`, `use`/`uses`,
     `route`, `schedule`, `close`, `lead`, `minute`, `often`, `either`, `neither`, `data`, etc.).
   - Expanded `SYNCOPE_LEXICON` (`vegetables`, `definitely`, `usually`, `similar`, `necessary`,
     `basically`, `favorite`, `especially`, `generally`, `really`, etc.) and `WEAK_FORM_LEXICON`
     (`our`, `your`, `a`).
-  - Improved `R35_ing_alveolar` for vowel-stem `-ing` words (`trying`, `going`, `being`, `doing`)
-    and lowered `R09_degemination` margin penalty so natural cross-word degemination wins cleanly.
-
-Verified against `facebook/wav2vec2-lv-60-espeak-cv-ft` 392-token vocab.json:
-  - IN VOCAB: `ɾ` (15), `ʔ` (80), `əl` (61), `l̩` (243), `n̩` (169), `ɚ` (43), `ɡ` (35),
-              `ɹ` (27), `ŋ` (42), `ʃ` (38), `ʒ` (65), `θ` (52), `ð` (22), `tʃ` (66), `dʒ` (60),
-              `iː` (30), `uː` (46), `ɑː` (41), `ɔː` (67), `ɜː` (63), `oʊ` (49), `əʊ` (207),
-              `eɪ` (44), `aɪ` (37), `aʊ` (53), `ɔɪ` (100).
-  - OOV (REMOVED / REMAPPED): `ən` -> ["ə", "n"], `m̩` -> ["ə", "m"], `ɝ` -> ["ɜː", "ɹ"] (US) / ["ɜː"] (UK).
-  - Penalties live in PRE-SIGMOID LOGIT-MARGIN space (`margin_penalty`) so deletions
-    cannot hide behind flat 0-100 noise.
 """
 
 from __future__ import annotations
@@ -40,7 +31,6 @@ from typing import Dict, List, Optional, Sequence, Set, Tuple
 # VOCAB-SAFE NORMALIZATION & PHONEME SETS (Brown 1988; Catford 1987)
 # ============================================================================
 
-# Tokens confirmed absent or systematically mis-prioritized in wav2vec2-lv-60-espeak-cv-ft
 OOV_REMAP_US: Dict[str, List[str]] = {
     "ən": ["ə", "n"],
     "m̩": ["ə", "m"],
@@ -64,7 +54,6 @@ OOV_REMAP_NON_RHOTIC: Dict[str, List[str]] = {
     "ᵻ": ["ɪ"],
 }
 
-# Direct eSpeak-ng word-level G2P fixes (applied before forced alignment)
 ESPEAK_WORD_FIXUP_US: Dict[str, List[str]] = {
     "yeah": ["j", "æ"],
     "gonna": ["ɡ", "ʌ", "n", "ə"],
@@ -82,7 +71,6 @@ ESPEAK_WORD_FIXUP_NON_RHOTIC: Dict[str, List[str]] = {
     "sorta": ["s", "ɔː", "t", "ə"],
 }
 
-# Compound rhotic tokens confirmed present in wav2vec2-lv-60-espeak-cv-ft vocab
 COMPOUND_RHOTIC_EQUIV: Dict[Tuple[str, str], List[str]] = {
     ("ɑː", "ɹ"): ["ɑːɹ", "ɑɹ"],
     ("ɑ", "ɹ"): ["ɑːɹ", "ɑɹ"],
@@ -119,7 +107,6 @@ LFL_CONTRAST_PAIRS = {
     frozenset({"ʃ", "ʒ"}),
     frozenset({"ʊ", "uː"}),
     frozenset({"ʊ", "u"}),
-    # Native North American cot-caught merger & UK/AU LOT-THOUGHT dialect variation (accent-neutral in IELTS)
     frozenset({"ɔː", "ɑː"}),
     frozenset({"ɔ", "ɑː"}),
     frozenset({"ɔː", "ɑ"}),
@@ -128,7 +115,6 @@ LFL_CONTRAST_PAIRS = {
     frozenset({"ɒ", "ɑ"}),
     frozenset({"ɒ", "ɔː"}),
     frozenset({"ɒ", "ɔ"}),
-    # Unstressed reduced-vowel & length variation (accent/register-neutral)
     frozenset({"iː", "i"}),
     frozenset({"ə", "ɐ"}),
     frozenset({"ʌ", "ɐ"}),
@@ -139,7 +125,6 @@ LFL_CONTRAST_PAIRS = {
     frozenset({"əʊ", "o"}),
 }
 
-# Accent-specific LFL vowel shift pairs (only applied when that accent profile is locked)
 AU_ACCENT_LFL_PAIRS = {
     frozenset({"oʊ", "aʊ"}),
     frozenset({"əʊ", "aʊ"}),
@@ -147,7 +132,6 @@ AU_ACCENT_LFL_PAIRS = {
     frozenset({"aɪ", "ɔɪ"}),
     frozenset({"ɑː", "ʌ"}),
     frozenset({"ɑ", "ʌ"}),
-    frozenset({"æ", "ɛ"}),
 }
 
 HFL_CONTRAST_PAIRS = {
@@ -201,7 +185,6 @@ POST_NASAL_T_LEXICON: Dict[str, List[str]] = {
     "international": ["ɪ", "n", "ɚ", "n", "æ", "ʃ", "ə", "n", "əl"],
 }
 
-# Zero-penalty standard heteronyms & dual-standard lexical variants (US/UK/AU)
 HETERONYM_AND_VARIANT_LEXICON: Dict[str, List[List[str]]] = {
     "live": [["l", "ɪ", "v"], ["l", "aɪ", "v"]],
     "lives": [["l", "ɪ", "v", "z"], ["l", "aɪ", "v", "z"]],
@@ -276,7 +259,6 @@ SYNCOPE_LEXICON: Dict[str, List[List[str]]] = {
     "tonight": [["t", "n", "aɪ", "t"]],
 }
 
-# Rule 21: Word-internal yod-coalescence lexical allowlist (AusE/SSBE/casual GenAm)
 INTERNAL_YOD_COALESCENCE_LEXICON: Dict[str, List[str]] = {
     "tuesday": ["tʃ", "uː", "z", "d", "eɪ"],
     "tune": ["tʃ", "uː", "n"],
@@ -415,18 +397,16 @@ ALLOPHONE_EQUIV: Dict[str, List[str]] = {
     "ᵻ": ["ᵻ", "ɪ", "ə", "i"],
     "oʊ": ["oʊ", "o", "əʊ"],
     "əʊ": ["əʊ", "oʊ", "o"],
-    "eɪ": ["eɪ", "e"],
-    "aɪ": ["aɪ", "a"],
-    "aʊ": ["aʊ", "a"],
-    "ɔɪ": ["ɔɪ", "ɔ"],
-    # Compound rhotics emitted as single tokens by eSpeak-ng en-us
+    "eɪ": ["eɪ"],
+    "aɪ": ["aɪ"],
+    "aʊ": ["aʊ"],
+    "ɔɪ": ["ɔɪ"],
     "ɔːɹ": ["ɔːɹ", "oːɹ", "ɔɹ", "ɔː", "ɔ"],
     "oːɹ": ["oːɹ", "ɔːɹ", "ɔɹ", "ɔː", "ɔ"],
     "ɑːɹ": ["ɑːɹ", "ɑɹ", "ɑː", "ɑ"],
     "ɛɹ": ["ɛɹ", "ɛ", "eɪ", "æ"],
     "ɪɹ": ["ɪɹ", "ɪə", "ɪ", "iː", "i"],
     "ʊɹ": ["ʊɹ", "ʊə", "ʊ", "uː", "ɚ", "ɔːɹ"],
-    # Non-rhotic centering diphthongs (en-GB / en-AU)
     "ɪə": ["ɪə", "ɪɹ", "ɪ", "iː", "i"],
     "ɛə": ["ɛə", "ɛɹ", "ɛ", "eɪ"],
     "ʊə": ["ʊə", "ʊɹ", "ʊ", "ɔː"],
@@ -434,9 +414,7 @@ ALLOPHONE_EQUIV: Dict[str, List[str]] = {
     "ɹ": ["ɹ", "r"],
     "g": ["g", "ɡ"],
     "ɡ": ["ɡ", "g"],
-    # Glottal stop / flap safety (Wav2Vec2 rarely emits `ʔ` directly)
     "ʔ": ["ʔ", "t", "ɾ"],
-    # Native vocab tokens: `əl` (61), `l̩` (243), `n̩` (169) — NO OOV `ən`/`m̩`/`ɝ`!
     "əl": ["əl", "l̩", "l"],
     "l̩": ["l̩", "əl", "l"],
     "n̩": ["n̩", "n"],
@@ -444,7 +422,6 @@ ALLOPHONE_EQUIV: Dict[str, List[str]] = {
 
 
 def normalize_to_vocab(tokens: Sequence[str], is_non_rhotic: bool = False) -> List[str]:
-    """Eliminate OOV or systematically mismatched composite symbols before acoustic GOP scoring."""
     remap = OOV_REMAP_NON_RHOTIC if is_non_rhotic else OOV_REMAP_US
     out: List[str] = []
     for tok in tokens:
@@ -460,11 +437,6 @@ def normalize_espeak_ipa(
     tokens: Sequence[str],
     accent_profile: str = "en-US",
 ) -> List[str]:
-    """
-    Normalize raw eSpeak-ng IPA output for a word BEFORE global forced alignment & lattice.
-    Fixes word-specific eSpeak quirks (e.g. `yeah` -> `j ɛ h`, eSpeak-emitted `ʔ` -> `t`)
-    and splits composite tokens (`iə`, `aɪɚ`, `ᵻ`, `ən`, `m̩`, `ɝ`).
-    """
     is_non_rhotic = accent_profile in ("en-GB", "en-AU")
     w_clean = re.sub(r"[^a-z']", "", (word_text or "").lower())
     fixups = ESPEAK_WORD_FIXUP_NON_RHOTIC if is_non_rhotic else ESPEAK_WORD_FIXUP_US
@@ -483,22 +455,22 @@ def classify_contrast_pair_load(
     realized_ipa: Optional[str] = None,
     accent_profile: str = "en-US",
 ) -> str:
-    """
-    Classify functional load using Brown (1988) & Catford (1987).
-    Schwa, reduced vowels, and syllabic sonorants are strictly NEUTRAL.
-    """
     t = (target_ipa or "").strip().lower()
     r = (realized_ipa or "").strip().lower()
-    if t in ("ə", "ɚ", "ɐ", "ᵻ", "əl", "l̩", "n̩", "ʔ"):
+    if t in ("ə", "ɚ", "ɐ", "ᵻ", "əl", "l̩", "n̩"):
         return "NEUTRAL"
+    if t == "ʔ":
+        if r in ("", "ʔ", "t", "ɾ"):
+            return "LFL_ACCENT"
+        return "HFL_CONSONANT"
     if t and r and t != r:
         pair = frozenset({t, r})
+        if pair in HFL_CONTRAST_PAIRS:
+            return "HFL_VOWEL" if is_vowel_phone(t) else "HFL_CONSONANT"
         if pair in LFL_CONTRAST_PAIRS:
             return "LFL_ACCENT"
         if accent_profile == "en-AU" and pair in AU_ACCENT_LFL_PAIRS:
             return "LFL_ACCENT"
-        if pair in HFL_CONTRAST_PAIRS:
-            return "HFL_VOWEL" if is_vowel_phone(t) else "HFL_CONSONANT"
     if t in ("θ", "ð", "ʒ"):
         return "LFL_ACCENT"
     if t in HFL_CONSONANTS:
@@ -511,20 +483,15 @@ def classify_contrast_pair_load(
 @dataclass
 class LatticeCandidate:
     tokens: List[str]
-    margin_penalty: float = 0.0  # pre-sigmoid logit-margin penalty (0.20 .. 1.60)
-    arc_penalty: float = 0.0     # optional UI display equivalent
+    margin_penalty: float = 0.0
+    arc_penalty: float = 0.0
     rules_applied: List[str] = field(default_factory=list)
     is_weak_form: bool = False
-    consume_next_onset: Optional[str] = None  # Cross-word Rule 20 coupling (e.g. "j" for `did you`)
-    degeminated_with_next: bool = False       # Cross-word Rule 9 coupling (e.g. `black coffee`)
+    consume_next_onset: Optional[str] = None
+    degeminated_with_next: bool = False
 
 
 class ConnectedSpeechLatticeCompiler:
-    """
-    Ordered 2-stratum compiler supporting bounded multi-rule composition (max 2 rules/word),
-    cross-word boundary coupling, vocab-safe token output, and Vietnamese L2 guardrails.
-    """
-
     def __init__(self, accent_profile: str = "en-US", register: str = "ielts_standard"):
         self.accent_profile = accent_profile
         self.register = register
@@ -544,12 +511,10 @@ class ConnectedSpeechLatticeCompiler:
         is_phrase_final: bool = False,
         consumed_onset: Optional[str] = None,
     ) -> List[LatticeCandidate]:
-        """Return deduplicated, vocab-safe, multi-rule composed candidates for a word in context."""
         canon = normalize_espeak_ipa(word_text, canonical_ipa, accent_profile=self.accent_profile)
         if not canon:
             return []
 
-        # Cross-word coupling from previous word (e.g., Rule 20 yod-coalescence consumed leading /j/)
         if consumed_onset and canon[0] == consumed_onset and len(canon) >= 2:
             canon_coupled = list(canon[1:])
         else:
@@ -560,7 +525,6 @@ class ConnectedSpeechLatticeCompiler:
         nxt_first = next_ipa[0] if (next_ipa and len(next_ipa) > 0 and not followed_by_pause) else None
         prev_last = prev_ipa[-1] if (prev_ipa and len(prev_ipa) > 0) else None
 
-        # --- STRATUM 1: Word-internal / Lexicalized / Weak-form variants ---
         stratum1: List[LatticeCandidate] = [
             LatticeCandidate(
                 tokens=canon_coupled,
@@ -576,17 +540,14 @@ class ConnectedSpeechLatticeCompiler:
             if norm:
                 stratum1.append(LatticeCandidate(tokens=norm, margin_penalty=m_pen, rules_applied=[rule], is_weak_form=wf))
 
-        # Rule 0: Zero-penalty standard heteronyms & dual-standard lexical variants
         if w_clean in HETERONYM_AND_VARIANT_LEXICON:
             for var_seq in HETERONYM_AND_VARIANT_LEXICON[w_clean]:
                 add_s1(list(var_seq), m_pen=0.0, rule="R00_heteronym_variant")
 
-        # Rule 30: Closed-class Weak Forms
         if w_clean in WEAK_FORM_LEXICON and not is_phrase_final:
             for wf_seq in WEAK_FORM_LEXICON[w_clean]:
                 add_s1(list(wf_seq), m_pen=0.15, rule="R30_weak_form", wf=True)
 
-        # Rule 31: Syllabic consonant alternation (vocab-safe `əl` and `n̩`, never OOV `ən`)
         if len(canon_coupled) >= 2 and canon_coupled[-2] == "ə":
             if canon_coupled[-1] == "l":
                 add_s1(list(canon_coupled[:-2]) + ["əl"], m_pen=0.0, rule="R31_syllabic_l")
@@ -597,44 +558,34 @@ class ConnectedSpeechLatticeCompiler:
         if canon_coupled[-1] == "n̩":
             add_s1(list(canon_coupled[:-1]) + ["ə", "n"], m_pen=0.0, rule="R31_syllabic_n_split")
 
-        # Rule 2: Post-nasal /t/ deletion (GenAm/GenCan allowlist)
         if self.allows_flapping and w_clean in POST_NASAL_T_LEXICON:
             add_s1(list(POST_NASAL_T_LEXICON[w_clean]), m_pen=0.45, rule="R02_post_nasal_t")
 
-        # Rule 5: Function-word initial /h/ drop
         if w_clean in H_DROP_FUNCTION_WORDS and prev_last is not None and len(canon_coupled) >= 2 and canon_coupled[0] == "h":
             add_s1(list(canon_coupled[1:]), m_pen=0.35, rule="R05_func_h_drop", wf=True)
 
-        # Rules 6 & 7: Pre-stress & medial schwa syncope
         if w_clean in SYNCOPE_LEXICON:
             for seq in SYNCOPE_LEXICON[w_clean]:
                 add_s1(list(seq), m_pen=0.25, rule="R06_07_syncope")
 
-        # Rule 8: Complex coda medial drop ONLY
         if w_clean in COMPLEX_CODA_MEDIAL_DROP:
             add_s1(list(COMPLEX_CODA_MEDIAL_DROP[w_clean]), m_pen=0.50, rule="R08_complex_coda_medial")
 
-        # Rule 11: Function-word initial /ð/ elision after alveolar (high penalty)
         if w_clean in DH_ELISION_WORDS and prev_last in ALVEOLAR_TRIGGERS and len(canon_coupled) >= 2 and canon_coupled[0] == "ð":
             add_s1(list(canon_coupled[1:]), m_pen=0.95, rule="R11_dh_elision", wf=True)
 
-        # Rule 12: Lexicalized casual multi-word reductions
         if (w_clean, next_clean) in CASUAL_MULTIWORD_REDUCTIONS and not followed_by_pause:
             add_s1(list(CASUAL_MULTIWORD_REDUCTIONS[(w_clean, next_clean)]), m_pen=0.55, rule="R12_casual_merge", wf=True)
 
-        # Rule 13: Rhotic dissimilation / haplology
         if w_clean in RHOTIC_HAPLOLOGY_LEXICON:
             add_s1(list(RHOTIC_HAPLOLOGY_LEXICON[w_clean]), m_pen=0.40, rule="R13_rhotic_haplology")
 
-        # Rule 21: Word-internal yod-coalescence (Tuesday, educate, situation, graduate)
         if w_clean in INTERNAL_YOD_COALESCENCE_LEXICON:
             add_s1(list(INTERNAL_YOD_COALESCENCE_LEXICON[w_clean]), m_pen=0.25, rule="R21_internal_yod")
 
-        # Rule 22: Sibilant retraction before /tɹ/ (street -> ʃtɹiːt)
         if len(canon_coupled) >= 3 and canon_coupled[0] == "s" and canon_coupled[1] == "t" and canon_coupled[2] in ("r", "ɹ"):
             add_s1(["ʃ"] + list(canon_coupled[1:]), m_pen=0.60, rule="R22_str_retraction")
 
-        # Rule 23: Word-internal nasal -> velar before /k, g/
         for idx in range(len(canon_coupled) - 1):
             if canon_coupled[idx] == "n" and canon_coupled[idx + 1] in VELARS:
                 mut = list(canon_coupled)
@@ -642,7 +593,6 @@ class ConnectedSpeechLatticeCompiler:
                 add_s1(mut, m_pen=0.25, rule="R23_internal_velar_nasal")
                 break
 
-        # Rule 28: Homorganic epenthetic stop in nasal/lateral + voiceless fricative
         for idx in range(len(canon_coupled) - 1):
             c_left, c_right = canon_coupled[idx], canon_coupled[idx + 1]
             if c_right in ("s", "θ", "ʃ", "f"):
@@ -652,13 +602,11 @@ class ConnectedSpeechLatticeCompiler:
                     add_s1(mut, m_pen=0.30, rule="R28_epenthetic_stop")
                     break
 
-        # Rule 29: Resonant schwa epenthesis allowlist
         if w_clean in RESONANT_SCHWA_EPENTHESIS:
             add_s1(list(RESONANT_SCHWA_EPENTHESIS[w_clean]), m_pen=0.30, rule="R29_resonant_schwa")
 
-        # --- STRATUM 2: Cross-word & Positional Allophony (COMPOSED over Stratum 1, max 2 rules total) ---
         all_candidates: List[LatticeCandidate] = list(stratum1)
-        for base in stratum1[:6]:  # Bound branching factor for speed & precision
+        for base in stratum1[:6]:
             seq = base.tokens
             if not seq:
                 continue
@@ -688,7 +636,6 @@ class ConnectedSpeechLatticeCompiler:
                     )
                 )
 
-            # Rule 1: 3-Consonant Cluster /t, d/ Elision (strict VN guardrail + high-freq /w/ allowance)
             if (
                 len(seq) >= 3
                 and seq[-1] in ("t", "d")
@@ -702,7 +649,6 @@ class ConnectedSpeechLatticeCompiler:
                 elif nxt_first == "w" and w_clean in HIGH_FREQ_W_ELISION_WORDS:
                     add_s2(list(seq[:-1]), m_pen=0.80, rule="R01_cluster_td_before_w")
 
-            # Rule 3: Negative clitic n't /t/ drop before consonant
             if (
                 w_clean in NEGATIVE_CLITICS
                 and len(seq) >= 2
@@ -713,60 +659,48 @@ class ConnectedSpeechLatticeCompiler:
             ):
                 add_s2(list(seq[:-1]), m_pen=0.35, rule="R03_neg_clitic_t_drop", wf=True)
 
-            # Rule 4: Preposition 'of' coda /v/ drop before consonant
             if w_clean == "of" and nxt_first is not None and not is_vowel_phone(nxt_first):
                 add_s2(["ə"], m_pen=0.25, rule="R04_of_v_drop", wf=True)
 
-            # Rule 9: Cross-word degemination (coupled flag!)
             if nxt_first is not None and not is_vowel_phone(nxt_first) and seq[-1] == nxt_first and len(seq) >= 2:
                 add_s2(list(seq[:-1]), m_pen=0.25, rule="R09_degemination", degem=True)
 
-            # Rule 10: 'and' / 'with' coda reduction
             if w_clean == "and" and nxt_first is not None and not is_vowel_phone(nxt_first):
                 add_s2(["ə", "n"], m_pen=0.25, rule="R10_and_drop", wf=True)
             elif w_clean == "with" and nxt_first is not None and not is_vowel_phone(nxt_first):
                 add_s2(["w", "ɪ"], m_pen=0.85, rule="R10_with_drop", wf=True)
 
-            # Rule 14: Regressive place assimilation -> Bilabial before /p, b, m/
             if nxt_first in BILABIALS and seq[-1] in ("t", "d", "n"):
                 add_s2(list(seq[:-1]) + [{"t": "p", "d": "b", "n": "m"}[seq[-1]]], m_pen=0.35, rule="R14_assim_bilabial")
 
-            # Rule 15: Regressive place assimilation -> Velar before /k, g/ (STRICT trigger)
             if nxt_first in VELARS and seq[-1] in ("t", "d", "n"):
                 add_s2(list(seq[:-1]) + [{"t": "k", "d": "ɡ", "n": "ŋ"}[seq[-1]]], m_pen=0.35, rule="R15_assim_velar")
 
-            # Rule 16: Sibilant retraction /s, z/ -> /ʃ, ʒ/ before /ʃ, j/
             if nxt_first in ("ʃ", "j") and seq[-1] in ("s", "z"):
                 add_s2(list(seq[:-1]) + [{"s": "ʃ", "z": "ʒ"}[seq[-1]]], m_pen=0.35, rule="R16_assim_sibilant")
 
-            # Rule 17: Plosive -> Nasal before /n, m/ (casual allowlist)
             if nxt_first in ("n", "m") and seq[-1] in ("d", "t") and w_clean in ("good", "that", "bad"):
                 add_s2(list(seq[:-1]) + [nxt_first], m_pen=0.80, rule="R17_plosive_to_nasal")
 
-            # Rule 18: Fixed regressive devoicing modals/phrases ONLY
             if (w_clean, next_clean) in FIXED_DEVOICING_BIGRAMS and not followed_by_pause:
                 add_s2(list(FIXED_DEVOICING_BIGRAMS[(w_clean, next_clean)]), m_pen=0.35, rule="R18_fixed_devoicing")
 
-            # Rule 20: Cross-word Yod-coalescence (COUPLED: consumes word i+1's leading /j/!)
             if nxt_first == "j" and seq[-1] in ("t", "d", "s", "z"):
                 yod_map = {"t": "tʃ", "d": "dʒ", "s": "ʃ", "z": "ʒ"}
                 add_s2(list(seq[:-1]) + [yod_map[seq[-1]]], m_pen=0.30, rule="R20_yod_coalescence", consume_next="j")
 
-            # Rules 24 & 25: Linking /r/ & Intrusive /r/ (non-rhotic accents before V)
             if self.is_non_rhotic and nxt_first is not None and is_vowel_phone(nxt_first):
                 if w_clean.endswith(("r", "re")) and seq[-1] not in ("r", "ɹ"):
                     add_s2(list(seq) + ["ɹ"], m_pen=0.20, rule="R24_linking_r")
                 elif seq[-1] in ("ə", "ɪə", "ɑː", "ɔː"):
                     add_s2(list(seq) + ["ɹ"], m_pen=0.45, rule="R25_intrusive_r")
 
-            # Rule 26: Palatal /j/ & Labiovelar /w/ glide intrusion
             if nxt_first is not None and is_vowel_phone(nxt_first) and is_vowel_phone(seq[-1]):
                 if seq[-1] in ("iː", "i", "ɪ", "eɪ", "aɪ", "ɔɪ"):
                     add_s2(list(seq) + ["j"], m_pen=0.30, rule="R26_glide_j")
                 elif seq[-1] in ("uː", "u", "ʊ", "oʊ", "əʊ", "aʊ"):
                     add_s2(list(seq) + ["w"], m_pen=0.30, rule="R26_glide_w")
 
-            # Rule 32: Intervocalic / post-sonorant alveolar flapping (/t, d/ -> /ɾ/)
             if self.allows_flapping:
                 for idx in range(1, len(seq) - 1):
                     if seq[idx] in ("t", "d") and (is_vowel_phone(seq[idx - 1]) or seq[idx - 1] in ("r", "ɹ", "n")) and is_vowel_phone(seq[idx + 1]):
@@ -777,7 +711,6 @@ class ConnectedSpeechLatticeCompiler:
                 if len(seq) >= 2 and seq[-1] in ("t", "d") and is_vowel_phone(seq[-2]) and nxt_first is not None and is_vowel_phone(nxt_first):
                     add_s2(list(seq[:-1]) + ["ɾ"], m_pen=0.20, rule="R32_crossword_flap")
 
-            # Rule 33: Pre-nasal / pre-C T-glottaling ONLY (high margin penalty guards against VN coda drop!)
             if len(seq) >= 2 and seq[-1] == "t" and nxt_first is not None and not is_vowel_phone(nxt_first) and not followed_by_pause:
                 add_s2(list(seq[:-1]) + ["ʔ"], m_pen=0.95, rule="R33_preC_glottal_t")
             for idx in range(1, len(seq) - 1):
@@ -787,18 +720,32 @@ class ConnectedSpeechLatticeCompiler:
                     add_s2(mut, m_pen=0.75, rule="R33_prenasal_glottal_t")
                     break
 
-            # Rule 34: Coda L-vocalization (SSBE/AusE ONLY, strict penalty guards against VN coda /l/ drop)
             if self.allows_l_vocalization and len(seq) >= 2 and seq[-1] == "l" and is_vowel_phone(seq[-2]):
                 add_s2(list(seq[:-1]) + ["ʊ"], m_pen=1.10, rule="R34_l_vocalization")
 
-            # Rule 35: Casual -ing alveolarization (verbal suffix only; includes vowel-stem reduction like trying/going)
-            if w_clean.endswith("ing") and len(w_clean) >= 5 and len(seq) >= 3 and seq[-2] in ("ɪ", "ə") and seq[-1] == "ŋ":
+            _NON_SUFFIX_ING = {
+                "thing", "bring", "spring", "string", "sing", "ring", "king", "wing",
+                "swing", "sting", "cling", "fling", "sling", "wring", "bling", "zing",
+                "anything", "something", "nothing", "everything", "plaything", "offspring",
+                "hamstring", "shoestring", "heartstring", "drawstring", "bowstring",
+                "ceiling", "morning", "evening", "sibling", "darling", "sterling", "shilling",
+            }
+            _has_stem_vowel = any(is_vowel_phone(p) for p in seq[:-2])
+            if (
+                w_clean.endswith("ing")
+                and w_clean not in _NON_SUFFIX_ING
+                and not w_clean.endswith("thing")
+                and len(w_clean) >= 5
+                and len(seq) >= 3
+                and _has_stem_vowel
+                and seq[-2] in ("ɪ", "ə")
+                and seq[-1] == "ŋ"
+            ):
                 add_s2(list(seq[:-1]) + ["n"], m_pen=0.55, rule="R35_ing_alveolar")
                 if is_vowel_phone(seq[-3]):
                     add_s2(list(seq[:-2]) + ["n̩"], m_pen=0.60, rule="R35_ing_alveolar")
                     add_s2(list(seq[:-2]) + ["ə", "n"], m_pen=0.55, rule="R35_ing_alveolar")
 
-        # Deduplicate keeping lowest margin_penalty per (tokens, consume_next_onset)
         best_by_key: Dict[Tuple[Tuple[str, ...], Optional[str]], LatticeCandidate] = {}
         for cand in all_candidates:
             key = (tuple(cand.tokens), cand.consume_next_onset)

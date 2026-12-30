@@ -124,6 +124,9 @@ def evaluate_hfl_confidence(
         return True, "INSUFFICIENT_HFL_DENOMINATOR"
     if hfl_r > 0.60:
         return True, "ALIGNMENT_COLLAPSE_GT_60PCT"
+    low_conf_rate = pla.get("low_conf_rate")
+    if low_conf_rate is not None and float(low_conf_rate) > 0.25:
+        return True, "HIGH_LOW_ASR_CONF_RATE"
     return False, "RELIABLE"
 
 
