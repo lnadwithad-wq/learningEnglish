@@ -102,27 +102,28 @@ def combine_ielts_writing_tasks(task1_band: float, task2_band: float) -> Dict[st
     }
 
 
-def evaluate_hfl_confidence(pla: Dict[str, Any], ar_syll_per_min: float = 0.0) -> Tuple[bool, str]:
+def evaluate_hfl_confidence(
+    pla: Dict[str, Any],
+    ar_syll_per_min: float = 0.0,
+    snr_db: Optional[float] = None,
+    audio_qa_status: Optional[str] = None,
+) -> Tuple[bool, str]:
     """
-    Single-source calibrated HFL confidence policy (replaces broken <= 0.40 wipe!).
-      - Low denominator (`< 20` HFL phonemes): insufficient sample -> low confidence
-      - Ultra-fast speech (`AR > 260 syll/min`): aligner drift risk -> low confidence
-      - Alignment collapse (`error_rate > 0.60`): likely ASR/alignment failure -> low confidence
-      - Clean high-margin noise floor (`error_rate < 0.04` AND `gop_margin_mean > 1.5`): suppress noise
-      - Otherwise (e.g. Band 4.5 with 25/150 = 16.7% HFL errors): TRUST & SHOW HFL errors!
+    Aligned v2.1 HFL confidence policy:
+      - Trigger low-confidence ONLY on genuine acoustic or sample-size failures
+        (never on clean Band 9 or fast clear Band 8 speech!).
     """
     hfl_n = int(pla.get("hfl_phoneme_count") or 0)
     hfl_r = float(pla.get("hfl_error_rate") or 0.0)
-    margin_mean = float(pla.get("gop_margin_mean") or 0.0)
 
-    if ar_syll_per_min > 260.0:
-        return True, "ULTRA_FAST_SPEECH"
+    if audio_qa_status == "FAIL":
+        return True, "AUDIO_QA_FAIL"
+    if snr_db is not None and float(snr_db) < 10.0:
+        return True, "LOW_SNR_LT_10DB"
     if hfl_n < 20:
         return True, "INSUFFICIENT_HFL_DENOMINATOR"
     if hfl_r > 0.60:
         return True, "ALIGNMENT_COLLAPSE_GT_60PCT"
-    if hfl_r < 0.04 and margin_mean > 1.5:
-        return True, "LOW_NOISE_FLOOR_LT_4PCT"
     return False, "RELIABLE"
 
 
@@ -834,11 +835,18 @@ def grade_speaking_backend(
         compact_telemetry["short_clip"] = True
         compact_telemetry["short_clip_note"] = "Short trimmed clip (<75s): AR/SR naturally runs higher without interviewer turns."
 
-    # P0 FIX: Single-source calibrated HFL confidence policy (no more broken <= 0.40 wipe!)
+    # Aligned v2.1 HFL confidence policy (never flags clean Band 9 or fast clear speech!)
     pla = compact_telemetry.get("phonetic_load_analysis")
     if isinstance(pla, dict):
         fm_ar = float((compact_telemetry.get("fluency_metrics") or {}).get("AR_syll_per_min") or 0.0)
-        is_low_conf, conf_reason = evaluate_hfl_confidence(pla, ar_syll_per_min=fm_ar)
+        snr_raw = compact_telemetry.get("snr_db")
+        qa_st = ((telemetry or {}).get("audio_qa") or {}).get("status")
+        is_low_conf, conf_reason = evaluate_hfl_confidence(
+            pla,
+            ar_syll_per_min=fm_ar,
+            snr_db=float(snr_raw) if snr_raw is not None else None,
+            audio_qa_status=qa_st,
+        )
         pla_clean = dict(pla)
         pla_clean["hfl_low_confidence"] = is_low_conf
         pla_clean["hfl_confidence_reason"] = conf_reason

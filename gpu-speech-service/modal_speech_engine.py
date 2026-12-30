@@ -4,19 +4,18 @@ modal_speech_engine.py
 Mandy's 2027 Self-Hosted Serverless GPU Speech Assessment & Shadowing Microservice
 (Modal.com · NVIDIA T4 / L4 / A10G · 100% Commercially Permissible Stack)
 ----------------------------------------------------------------------------------------------
-Upgraded v2.0 — Research-Grounded CTC-GOP, Global Forced Alignment & Rhythm Extractor:
+Upgraded v2.1 — Audited CTC-GOP, Scale-Free Scoring, Lattice Guard & IPU OOM Safety:
   1. REMOVED per-request `model_cache.commit()` (prevents Modal Volumes v1 commit throttling & inode cliff)
   2. Exact per-chunk Wav2Vec2 frame tracking with `0.5s` left/right context padding trimmed via exact
      stride=320 (20 ms) math — ZERO 180-580 ms timestamp drift on 2-min Part 2 monologues!
   3. True `mode="scripted"` reference alignment (`_align_scripted_reference` via Levenshtein/Needleman-Wunsch):
      explicitly detects Omissions & Insertions instead of trusting Whisper's `initial_prompt` autocomplete!
   4. `torch.inference_mode()` + GPU `bfloat16`/`float16` autocast (`float32` logits for stability)
-  5. Global CTC Forced Alignment (`torchaudio.functional.forced_align` + pure-NumPy fallback),
-     unsmoothed `GOP_MaxLogit`, alignment-free RPS PP-AF GOP, and CTC inter-spike midpoint rhythm
-     (`%V`, `VarcoV`, `VarcoC`, `nPVI-V`, `nPVI-C`) + `override_transcript` support
-  6. Fixed HFL confidence policy + `calibration_features` export
-  7. In-memory LRU cache for `espeak-ng` word->IPA lookups + VAD-active speech RMS in `run_fast_audio_qa`
-  8. Preserves 2-speaker neural examiner-stripping (`strip_examiner`, `swap_speaker`, `diarization_audit`)
+  5. Scale-free provisional accuracy `100 * exp(gop_ctc_align_lp)`, canonical-only `pp_af_global` guard,
+     null-safe error boundary (`pp_af_gop < 0.0` or peak-frame argmax outside equiv_ids), LFL contrast
+     re-classification, `override_transcript` pause_resolver, 80-phone IPU OOM cap, non-mutating
+     ML accent auto-selection, and fixed `hfl_low_confidence` + `gop_ctc_align_p10`.
+  6. Preserves 2-speaker neural examiner-stripping (`strip_examiner`, `swap_speaker`, `diarization_audit`)
      and `/health` key-status flags for full compatibility with Mandy's benchmark & frontend UI.
 """
 
@@ -101,6 +100,7 @@ EXAMINER_CUE_REGEX = re.compile(
 
 MAX_CHUNK_SEC = 12.0
 MAX_CHUNK_PHONES = 240
+MAX_PP_AF_IPU_PHONES = 80  # Caps F.ctc_loss batch size to prevent T4 CUDA OOM on long pause-free runs
 CHUNK_PAD_SEC = 0.50
 W2V_STRIDE_SAMPLES = 320  # 20 ms at 16 kHz
 
@@ -760,13 +760,11 @@ def _plan_boundary_safe_chunks(words: List[Dict[str, Any]], total_audio_sec: flo
 
 
 # ============================================================================
-# V2.0 RESEARCH-GROUNDED CTC-GOP, GLOBAL FORCED ALIGNMENT & RHYTHM METRICS
+# V2.1 RESEARCH-GROUNDED CTC-GOP, GLOBAL FORCED ALIGNMENT & RHYTHM METRICS
 # ============================================================================
 
 IPA_VOWEL_CHARS = set("aɑæɐɒeɛɜəɚiɪoɔøœuʊʌyɨʉ")
 
-# Restricted Phoneme Substitutions (RPS) confusion map (Parikh et al., 2025b):
-# 3-5 phonologically confusable competitors per English phoneme for fast batched PP-AF GOP.
 RPS_CONFUSION_MAP: Dict[str, List[str]] = {
     "iː": ["ɪ", "i", "eɪ", "ɛ"],
     "i": ["ɪ", "iː", "eɪ", "ɛ"],
@@ -982,11 +980,6 @@ def compute_ctc_rhythm_metrics(
     frame_sec: float = 0.020,
     max_edge_sec: float = 0.15,
 ) -> Dict[str, Any]:
-    """
-    Compute rate-normalized L2 rhythm metrics (%V, VarcoV, VarcoC, nPVI-V, nPVI-C)
-    directly from CTC-aligned phoneme peaks using inter-spike midpoint segmentation
-    strictly within pause-free IPUs (prevents CTC 20ms spike collapse & pause distortion).
-    """
     import numpy as np
 
     ipus: List[List[Tuple[float, bool]]] = []
@@ -1357,10 +1350,11 @@ class IeltsSpeechEngine:
                 max_logit = 0.0
                 ctc_align_lp = -3.0
 
-            pct = 100.0 / (1.0 + math.exp(-0.55 * max(-20.0, min(20.0, max_logit - 1.5))))
+            pct = 100.0 * math.exp(max(-10.0, min(0.0, ctc_align_lp)))
             heard_tok = self.inv_vocab.get(int(best1_vocab_id[t_peak]), "")
             is_equiv_heard = (heard_tok == ph) or (int(best1_vocab_id[t_peak]) in equiv_ids)
-            load_cls = "NEUTRAL" if is_weak_form_word else classify_contrast_pair_load(ph, None if is_equiv_heard else heard_tok)
+            realized_tok = None if is_equiv_heard else heard_tok
+            load_cls = "NEUTRAL" if is_weak_form_word else classify_contrast_pair_load(ph, realized_tok)
 
             max_logits.append(max_logit)
             ctc_align_lps.append(ctc_align_lp)
@@ -1371,14 +1365,15 @@ class IeltsSpeechEngine:
                 "gop_ctc_align_lp": round(ctc_align_lp, 3),
                 "gop_margin": round(max_logit, 2),
                 "peak_frame_local": int(t_peak),
-                "heard": None if (is_equiv_heard or pct >= 72) else heard_tok,
+                "heard": realized_tok,
                 "load": load_cls,
                 "fl_tier": load_cls,
+                "_is_weak_form": bool(is_weak_form_word),
             })
 
         eff_max_logit = float(np.mean(max_logits)) - float(margin_penalty)
         mean_ctc_lp = float(np.mean(ctc_align_lps))
-        word_score = 100.0 / (1.0 + math.exp(-0.55 * max(-20.0, min(20.0, eff_max_logit - 1.5))))
+        word_score = 100.0 * math.exp(max(-10.0, min(0.0, mean_ctc_lp)))
         return round(word_score, 1), round(eff_max_logit, 3), round(mean_ctc_lp, 3), ph_results
 
     def _score_utterance_v2_global(
@@ -1387,15 +1382,18 @@ class IeltsSpeechEngine:
         ipa_all: List[List[str]],
         full_logits: Any,
         accent_profile: str,
-        pause_after_word_idx: set,
+        pause_after_word_idx: Optional[set],
         propn_set: set,
         mode: str,
+        pause_resolver: Any = None,
     ) -> Tuple[float, List[Dict[str, Any]], Dict[str, Any]]:
         import numpy as np
 
         log_probs = _log_softmax_np(full_logits)
         T_total = int(full_logits.shape[0])
         frame_sec = W2V_STRIDE_SAMPLES / 16000.0
+
+        words = [dict(w) for w in words]
 
         global_targets: List[int] = []
         global_ipa_strs: List[str] = []
@@ -1427,15 +1425,31 @@ class IeltsSpeechEngine:
             else:
                 word_frame_bounds.append((0, 0))
 
+        resolved_praat = None
+        if pause_after_word_idx is None:
+            if pause_resolver is not None:
+                resolved_praat = pause_resolver(words)
+                pause_after_word_idx = resolved_praat["pause_after_word_idx"]
+            else:
+                pause_after_word_idx = set()
+
         pp_af_global: List[Tuple[float, Optional[str]]] = [(0.0, None)] * len(global_targets)
         ipu_word_groups: List[List[int]] = []
         cur_grp: List[int] = []
+        cur_grp_phones = 0
         for i_w in range(len(words)):
+            w_ph_cnt = word_target_ranges[i_w][1] - word_target_ranges[i_w][0]
+            if cur_grp and (cur_grp_phones + w_ph_cnt > MAX_PP_AF_IPU_PHONES):
+                ipu_word_groups.append(cur_grp)
+                cur_grp = []
+                cur_grp_phones = 0
             cur_grp.append(i_w)
+            cur_grp_phones += w_ph_cnt
             if i_w in pause_after_word_idx or i_w == len(words) - 1:
                 if cur_grp:
                     ipu_word_groups.append(cur_grp)
                     cur_grp = []
+                    cur_grp_phones = 0
 
         for grp in ipu_word_groups:
             t_start = word_target_ranges[grp[0]][0]
@@ -1551,7 +1565,7 @@ class IeltsSpeechEngine:
                 consumed_onset=next_consumed_onset,
             )
 
-            best_score, best_ml, best_lp, best_phs, best_rules, best_consume = -1.0, -99.0, -99.0, [], ["canonical"], None
+            best_score, best_ml, best_lp, best_phs, best_rules, best_consume = -1.0, -1e9, -1e9, [], ["canonical"], None
             for c_idx, cand in enumerate(cands):
                 use_fixed = canon_local_frames if (c_idx == 0 and len(cand.tokens) == len(canon_local_frames)) else None
                 sc, ml, lp_avg, phs = self._score_word_span_unsmoothed(
@@ -1560,19 +1574,28 @@ class IeltsSpeechEngine:
                     margin_penalty=cand.margin_penalty,
                     fixed_nonblank_frames=use_fixed,
                 )
-                if sc > best_score:
+                if ml > best_ml:
                     best_score, best_ml, best_lp, best_phs, best_rules = sc, ml, lp_avg, phs, cand.rules_applied
                     best_consume = cand.consume_next_onset
 
+            is_canonical_aligned = (best_rules == ["canonical"]) and (len(best_phs) == (t_e - t_s))
             aligned_for_rhythm: List[Dict[str, Any]] = []
             for p_idx, ph_obj in enumerate(best_phs):
+                is_wf = bool(ph_obj.pop("_is_weak_form", False))
                 g_idx = t_s + p_idx
-                if g_idx < t_e:
+                if is_canonical_aligned and g_idx < t_e and ph_obj["phoneme"] == global_ipa_strs[g_idx]:
                     pp_val, pp_alt = pp_af_global[g_idx]
                     ph_obj["pp_af_gop"] = pp_val
                     ph_obj["pp_af_alt"] = pp_alt
-                    if pp_val < 0.0 and pp_alt == "<DEL>" and ph_obj["heard"] is None:
-                        ph_obj["heard"] = "<DEL>"
+                    if pp_val < 0.0 and pp_alt is not None and ph_obj["heard"] is None:
+                        ph_obj["heard"] = pp_alt
+                    if ph_obj["heard"] is not None:
+                        new_load = "NEUTRAL" if is_wf else classify_contrast_pair_load(ph_obj["phoneme"], ph_obj["heard"])
+                        ph_obj["load"] = new_load
+                        ph_obj["fl_tier"] = new_load
+                else:
+                    ph_obj["pp_af_gop"] = None
+                    ph_obj["pp_af_alt"] = None
                 g_peak = w_f0 + int(ph_obj.pop("peak_frame_local", 0))
                 aligned_for_rhythm.append({"phoneme": ph_obj["phoneme"], "peak_frame": g_peak})
 
@@ -1599,11 +1622,16 @@ class IeltsSpeechEngine:
 
         rhythm_metrics = compute_ctc_rhythm_metrics(rhythm_entries, pause_after_word_idx, frame_sec=frame_sec)
         low_conf_rate = round(low_conf_words / max(1, normal_word_count), 4) if (has_whisper_probs and normal_word_count > 0) else None
+        all_word_lps = [float(w["gop_ctc_align_lp_mean"]) for w in per_word_out if w.get("gop_ctc_align_lp_mean") is not None]
+        mean_utt_ctc_lp = float(sum(all_word_lps) / max(1, len(all_word_lps))) if all_word_lps else -1e9
         extra_meta = {
             "rhythm_metrics": rhythm_metrics,
             "low_conf_word_count": low_conf_words if has_whisper_probs else None,
             "low_conf_rate": low_conf_rate,
             "normal_word_count": normal_word_count,
+            "mean_utt_ctc_lp": mean_utt_ctc_lp,
+            "resolved_words": words,
+            "resolved_praat": resolved_praat,
         }
         return (float(sum(scored_vals) / max(1, len(scored_vals))) if scored_vals else 0.0), per_word_out, extra_meta
 
@@ -1718,16 +1746,21 @@ class IeltsSpeechEngine:
                 if transcript_source == "faster_whisper"
                 else None
             )
-            init_pauses = initial_praat["pause_after_word_idx"] if initial_praat else set()
+            init_pauses = initial_praat["pause_after_word_idx"] if initial_praat is not None else None
+            pause_resolver = (
+                None
+                if initial_praat is not None
+                else (lambda w_list: compute_praat_acoustics(active_wav_path, w_list, part, clause_boundary_indices=clause_boundaries))
+            )
 
             raw_word_texts = [w["word"] for w in words]
             profile_voice_map = {"en-US": "en-us", "en-GB": "en-gb", "en-AU": "en-gb-x-rp"}
             profiles_to_eval = [accent] if accent in profile_voice_map else ["en-US", "en-GB"]
 
-            best_profile, best_utt_score, word_heatmap, best_extra = profiles_to_eval[0], -1.0, [], {}
+            best_profile, best_ml_lp, word_heatmap, best_extra = profiles_to_eval[0], -1e9, [], {}
             for prof in profiles_to_eval:
                 ipa_seq_all = batch_espeak_ipa(raw_word_texts, profile_voice_map[prof])
-                utt_sc, heatmap_cand, extra_cand = self._score_utterance_v2_global(
+                _utt_sc, heatmap_cand, extra_cand = self._score_utterance_v2_global(
                     words=words,
                     ipa_all=ipa_seq_all,
                     full_logits=full_logits,
@@ -1735,14 +1768,19 @@ class IeltsSpeechEngine:
                     pause_after_word_idx=init_pauses,
                     propn_set=propn_set,
                     mode=mode,
+                    pause_resolver=pause_resolver,
                 )
-                if utt_sc > best_utt_score:
-                    best_utt_score, best_profile, word_heatmap, best_extra = utt_sc, prof, heatmap_cand, extra_cand
+                cand_ml_lp = float(extra_cand.get("mean_utt_ctc_lp", -1e9))
+                if cand_ml_lp > best_ml_lp:
+                    best_ml_lp, best_profile, word_heatmap, best_extra = cand_ml_lp, prof, heatmap_cand, extra_cand
 
             praat = (
                 initial_praat
                 if initial_praat is not None
-                else compute_praat_acoustics(active_wav_path, words, part, clause_boundary_indices=clause_boundaries)
+                else (
+                    best_extra.get("resolved_praat")
+                    or compute_praat_acoustics(active_wav_path, best_extra.get("resolved_words") or words, part, clause_boundary_indices=clause_boundaries)
+                )
             )
             rhythm_metrics = best_extra.get("rhythm_metrics") or {}
 
@@ -1756,19 +1794,20 @@ class IeltsSpeechEngine:
                     total_phonemes += 1
                     all_max_logits.append(float(ph.get("gop_max_logit", 0.0)))
                     all_ctc_lps.append(float(ph.get("gop_ctc_align_lp", -2.0)))
-                    if "pp_af_gop" in ph:
-                        all_pp_af.append(float(ph["pp_af_gop"]))
+                    pp_val = ph.get("pp_af_gop")
+                    if pp_val is not None:
+                        all_pp_af.append(float(pp_val))
                     tier = str(ph.get("fl_tier") or ph.get("load") or "NEUTRAL")
                     if tier.startswith("HFL"):
                         hfl_phoneme_count += 1
-                    is_err = (ph["accuracy_score"] < 62) or (ph.get("pp_af_gop", 0.0) < -0.5)
+                    is_err = (float(pp_val) < 0.0) if (pp_val is not None) else (ph.get("heard") is not None)
                     if is_err:
                         err_obj = {
                             "word": wh["word"],
                             "target": ph["phoneme"],
                             "realized": ph.get("heard") or ph.get("pp_af_alt"),
                             "score": ph["accuracy_score"],
-                            "pp_af_gop": ph.get("pp_af_gop"),
+                            "pp_af_gop": pp_val,
                             "load": tier,
                         }
                         if tier == "LFL_ACCENT":
@@ -1780,6 +1819,7 @@ class IeltsSpeechEngine:
             gop_max_logit_mean = round(float(np.mean(all_max_logits)), 3) if all_max_logits else 0.0
             gop_max_logit_p10 = round(float(np.percentile(all_max_logits, 10)), 3) if all_max_logits else 0.0
             gop_ctc_align_mean = round(float(np.mean(all_ctc_lps)), 3) if all_ctc_lps else 0.0
+            gop_ctc_align_p10 = round(float(np.percentile(all_ctc_lps, 10)), 3) if all_ctc_lps else 0.0
             pp_af_mean = round(float(np.mean(all_pp_af)), 3) if all_pp_af else None
             pp_af_p10 = round(float(np.percentile(all_pp_af, 10)), 3) if all_pp_af else None
             pp_af_neg_rate = round(sum(1 for x in all_pp_af if x < 0.0) / max(1, len(all_pp_af)), 4) if all_pp_af else None
@@ -1796,20 +1836,21 @@ class IeltsSpeechEngine:
                 ref_wav_path, _ = convert_to_16k_mono_wav(reference_audio_bytes)
                 shadowing_result = compute_shadowing_dtw(active_wav_path, ref_wav_path)
 
-            hfl_errors.sort(key=lambda x: x["score"])
+            hfl_errors.sort(key=lambda x: (x["pp_af_gop"] if x["pp_af_gop"] is not None else 0.0, x["score"]))
             hfl_low_conf = bool(
-                fm["AR_syll_per_min"] > 260.0
+                audio_qa["status"] == "FAIL"
+                or praat["snr_db"] < 10.0
                 or hfl_phoneme_count < 20
                 or hfl_error_rate > 0.60
-                or (hfl_error_rate < 0.04 and gop_max_logit_mean > 5.0)
             )
 
             calibration_features = {
-                "calibration_status": "uncalibrated_v2_extractor",
+                "calibration_status": "uncalibrated_v2_1_scale_free",
                 "transcript_source": transcript_source,
                 "gop_max_logit_mean": gop_max_logit_mean,
                 "gop_max_logit_p10": gop_max_logit_p10,
                 "gop_ctc_align_mean": gop_ctc_align_mean,
+                "gop_ctc_align_p10": gop_ctc_align_p10,
                 "pp_af_mean": pp_af_mean,
                 "pp_af_p10": pp_af_p10,
                 "pp_af_neg_rate": pp_af_neg_rate,
@@ -1828,7 +1869,7 @@ class IeltsSpeechEngine:
             }
 
             return {
-                "schema_version": "2027.2.0",
+                "schema_version": "2027.2.1",
                 "provider": "custom_gpu",
                 "mode": mode,
                 "transcript_source": transcript_source,
@@ -1921,8 +1962,8 @@ def web_api():
     async def health():
         return {
             "status": "ok",
-            "schema_version": "2027.2.0",
-            "engine": "Faster-Whisper large-v3-turbo + Adaptive Praat + Global CTC-GOP (MaxLogit + RPS PP-AF) + CTC Rhythm + spaCy",
+            "schema_version": "2027.2.1",
+            "engine": "Faster-Whisper large-v3-turbo + Adaptive Praat + Scale-Free Global CTC-GOP (MaxLogit + RPS PP-AF) + CTC Rhythm + spaCy",
             "modes": ["free_speech", "scripted", "shadowing"],
             "gpu": "NVIDIA T4 / L4 / A10G (bf16/fp16 autocast)",
             "volume_commits_on_hot_path": False,
