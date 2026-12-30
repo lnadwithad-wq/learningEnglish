@@ -13,6 +13,7 @@ Upgraded v2.2 (QC-Patched) — Calibrated Native-Safe CTC-GOP, Chunked Fast-Spee
   - QC-06: HFL-safe en-AU override (no longer strict superset of en-GB) + defense-in-depth HFL filter
   - QC-08: Expanded _int_to_words (million/billion) & _normalize_token_for_espeak (hyphens, slashes, negatives, £/€, 3pm)
   - QC-09: margin_penalty * 4.0 applied consistently; pp_af_gop retained for canonical_coupled, R00_*, R31_*
+  - QC-10: Mirrored snr_db & audio_qa into speaking_telemetry, pp_af_global=(None,None), prev_max_frame chunk clamp
   - Preserves existing Modal Volume, 2-speaker neural examiner-stripping, and /health Gemini key flags.
 """
 
@@ -1409,6 +1410,7 @@ class IeltsSpeechEngine:
             chunks.append(cur)
 
         all_frames: List[List[int]] = [[] for _ in range(len(global_targets))]
+        prev_max_frame = -1
         for grp in chunks:
             t_s = word_target_ranges[grp[0]][0]
             t_e = word_target_ranges[grp[-1]][1]
@@ -1418,13 +1420,16 @@ class IeltsSpeechEngine:
             ends = [float(words[i]["end"]) for i in grp if words[i].get("end") is not None]
             if not starts or not ends:
                 continue
-            f0 = max(0, int(round(min(starts) / frame_sec)) - pad_frames)
+            f0 = max(prev_max_frame + 1, int(round(min(starts) / frame_sec)) - pad_frames)
             f1 = min(T_total, int(round(max(ends) / frame_sec)) + pad_frames + 1)
             if f1 <= f0:
                 continue
             local_frames = self._run_global_ctc_forced_align(log_probs_np[f0:f1], global_targets[t_s:t_e])
             for offset, flist in enumerate(local_frames):
-                all_frames[t_s + offset] = [f0 + f for f in flist]
+                mapped = [f0 + f for f in flist]
+                all_frames[t_s + offset] = mapped
+                if mapped and mapped[-1] > prev_max_frame:
+                    prev_max_frame = mapped[-1]
         return all_frames
 
     def _compute_rps_pp_af_gop(
@@ -1678,7 +1683,7 @@ class IeltsSpeechEngine:
                 global_geminates.add(e_a - 1)
                 global_geminates.add(s_b)
 
-        pp_af_global: List[Tuple[Optional[float], Optional[str]]] = [(0.0, None)] * len(global_targets)
+        pp_af_global: List[Tuple[Optional[float], Optional[str]]] = [(None, None)] * len(global_targets)
         ipu_word_groups: List[List[int]] = []
         cur_grp: List[int] = []
         cur_grp_phones = 0
@@ -2193,6 +2198,8 @@ class IeltsSpeechEngine:
                     "transcript_source": transcript_source,
                     "locked_accent_profile": best_profile,
                     "duration_sec": praat["duration_sec"],
+                    "snr_db": praat["snr_db"],
+                    "audio_qa": audio_qa,
                     "phonation_sec": praat["phonation_sec"],
                     "total_words": praat["total_words"],
                     "total_syllables": praat["total_syllables"],

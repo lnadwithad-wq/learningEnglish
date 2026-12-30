@@ -638,7 +638,7 @@ def call_aistudio_json(
             audio_attached = True
             audio_note = f"Google AI Studio ({tier_tag}) attached {round(len(mp3_bytes) / 1024)} KB MP3 audio."
         elif 1024 <= len(audio_bytes) <= MAX_INLINE_AUDIO_BYTES:
-            parts.append({"inlineData": {"mimeType": audio_mime or "audio/webm", "data": base64.b64encode(audio_bytes).decode("ascii")}})
+            parts.append({"inlineData": {"mimeType": _normalize_audio_mime(audio_mime), "data": base64.b64encode(audio_bytes).decode("ascii")}})
             audio_attached = True
             audio_note = f"Google AI Studio ({tier_tag}) attached {round(len(audio_bytes) / 1024)} KB raw audio."
         else:
@@ -932,8 +932,9 @@ def grade_speaking_backend(
     if not all(float(crit_map.get(c) or 0) > 0 for c in ("FC", "LR", "GRA", "P")) or float(audited.get("overall_band") or 0) <= 0:
         gate_reasons.append("INVALID_SCHEMA")
 
-    if isinstance(pla, dict) and pla.get("hfl_low_confidence"):
-        dsp_warnings.append(f"HFL_LOW_CONFIDENCE:{pla.get('hfl_confidence_reason')}")
+    pla_out = compact_telemetry.get("phonetic_load_analysis")
+    if isinstance(pla_out, dict) and pla_out.get("hfl_low_confidence"):
+        dsp_warnings.append(f"HFL_LOW_CONFIDENCE:{pla_out.get('hfl_confidence_reason')}")
     fm_cur = compact_telemetry.get("fluency_metrics") or {}
     if dur_val > 20.0 and int(fm_cur.get("silent_pauses") or 0) == 0:
         dsp_warnings.append("ZERO_PAUSES_LONG_CLIP")

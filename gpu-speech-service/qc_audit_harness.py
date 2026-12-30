@@ -4,10 +4,10 @@ qc_audit_harness.py — Automated Quality-Control & Release-Gate Harness
 for Mandy 2027 Custom GPU Speech Engine (`modal_speech_engine.py` & `connected_speech_lattice.py`).
 
 Three composable audit layers in one offline-safe CLI (stdlib + numpy + scipy only):
-  1. Static & Unit Code Gates (QC-01 .. QC-09):
+  1. Static & Unit Code Gates (QC-01 .. QC-10):
      Imports the REAL unmodified `modal_speech_engine.py` and `connected_speech_lattice.py`
      using a minimal in-memory `modal` stub (no GPU, Modal auth, Whisper, or Praat required)
-     and runs deterministic mathematical, phonological, alignment, and AST checks.
+     and runs deterministic mathematical, phonological, alignment, cross-file contract, and AST checks.
   2. Live Telemetry JSON Audit (`--telemetry-dir`):
      Scans saved Modal GPU output files (`*.json` or JSON-formatted `*.txt`, BOM-safe)
      for survivorship bias, weak-form dilution, examiner contamination, score saturation,
@@ -181,7 +181,7 @@ def make_test_engine(mse: Any, tokens: Sequence[str]) -> Any:
 
 
 # ============================================================================
-# LAYER 1: STATIC & UNIT CODE GATES (QC-01 .. QC-09)
+# LAYER 1: STATIC & UNIT CODE GATES (QC-01 .. QC-10)
 # ============================================================================
 
 def _has_torch() -> Tuple[bool, bool]:
@@ -643,6 +643,62 @@ def run_code_gates(csl: Any, mse: Any, src_dir: Path, vocab_json: Optional[Path]
         target="margin_penalty reflected consistently; canonical_coupled retains pp_af_gop",
         value=len(qc09_issues),
         details={"issues": qc09_issues},
+    ))
+
+    # ------------------------------------------------------------------
+    # QC-10: Cross-File Contract (`modal_speech_engine` <-> `examiner_backend`)
+    # ------------------------------------------------------------------
+    qc10_issues: List[str] = []
+    st_idx = mse_src.find('"speaking_telemetry": {')
+    st_block = mse_src[st_idx : st_idx + 2500] if st_idx != -1 else ""
+    if '"snr_db"' not in st_block:
+        qc10_issues.append("`speaking_telemetry` in `modal_speech_engine.py` omits `snr_db` (disables examiner LOW_SNR gates).")
+    if '"audio_qa"' not in st_block:
+        qc10_issues.append("`speaking_telemetry` in `modal_speech_engine.py` omits `audio_qa` (disables examiner AUDIO_QA_FAIL gate).")
+    if "[(0.0, None)] * len(global_targets)" in mse_src:
+        qc10_issues.append("`pp_af_global` initializes to `(0.0, None)` instead of `(None, None)`, fabricating 50% toss-up on skipped IPUs.")
+    chunk_src = inspect.getsource(mse.IeltsSpeechEngine._run_chunked_ctc_forced_align)
+    if "prev_max_frame" not in chunk_src:
+        qc10_issues.append("`_run_chunked_ctc_forced_align` does not clamp `f0` against `prev_max_frame` across adjacent chunks.")
+
+    eb_path = src_dir / "examiner_backend.py"
+    eb_checked = False
+    if eb_path.exists():
+        eb_checked = True
+        eb_src = eb_path.read_text(encoding="utf-8")
+        if 'if isinstance(pla, dict) and pla.get("hfl_low_confidence"):' in eb_src:
+            qc10_issues.append("`examiner_backend.py` reads stale `pla` instead of updated `pla_clean`/`pla_out` in `dsp_warnings`.")
+        if '"mimeType": audio_mime or "audio/webm"' in eb_src:
+            qc10_issues.append("`call_aistudio_json` passes raw `audio_mime` without `_normalize_audio_mime(...)`.")
+        # Functional sync check on evaluate_hfl_confidence
+        try:
+            import importlib.util
+            if "httpx" not in sys.modules:
+                try:
+                    __import__("httpx")
+                except ImportError:
+                    sys.modules["httpx"] = types.ModuleType("httpx")
+            spec_eb = importlib.util.spec_from_file_location("_qc_examiner_backend", eb_path)
+            eb_mod = importlib.util.module_from_spec(spec_eb)  # type: ignore[arg-type]
+            spec_eb.loader.exec_module(eb_mod)  # type: ignore[union-attr]
+            if not eb_mod.evaluate_hfl_confidence({"hfl_phoneme_count": 50, "hfl_error_rate": 0.1, "low_conf_rate": 0.30})[0]:
+                qc10_issues.append("`evaluate_hfl_confidence` failed to flag `low_conf_rate > 0.25`.")
+            if not eb_mod.evaluate_hfl_confidence({"hfl_phoneme_count": 50, "hfl_error_rate": 0.1}, snr_db=9.0)[0]:
+                qc10_issues.append("`evaluate_hfl_confidence` failed to flag `snr_db < 10.0`.")
+            if not eb_mod.evaluate_hfl_confidence({"hfl_phoneme_count": 50, "hfl_error_rate": 0.1}, audio_qa_status="FAIL")[0]:
+                qc10_issues.append("`evaluate_hfl_confidence` failed to flag `audio_qa_status == 'FAIL'`.")
+        except Exception as exc:
+            qc10_issues.append(f"Failed to import/test `examiner_backend.py`: {exc}")
+
+    results.append(GateResult(
+        id="QC-10_CROSS_FILE_CONTRACT",
+        layer="code",
+        severity="P0",
+        status="FAIL" if qc10_issues else "PASS",
+        summary=f"{len(qc10_issues)} cross-file contract defect(s) found" if qc10_issues else "Cross-file engine/examiner contract & chunk clamp verified",
+        target="speaking_telemetry carries snr_db/audio_qa, pp_af_global=(None,None), chunk clamp, live pla_out",
+        value=len(qc10_issues),
+        details={"issues": qc10_issues, "examiner_backend_checked": eb_checked},
     ))
 
     return results
