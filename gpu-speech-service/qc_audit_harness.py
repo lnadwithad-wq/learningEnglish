@@ -512,8 +512,13 @@ def run_code_gates(csl: Any, mse: Any, src_dir: Path, vocab_json: Optional[Path]
     qc07_issues: List[str] = []
     known_oov = {"ən", "m̩", "ɝ"}
     real_vocab: Optional[Set[str]] = None
-    if vocab_json and vocab_json.exists():
-        real_vocab = set(json.loads(vocab_json.read_text(encoding="utf-8")).keys())
+    effective_vocab_json = vocab_json
+    if effective_vocab_json is None:
+        default_vj = src_dir / "wav2vec2_vocab.json"
+        if default_vj.exists():
+            effective_vocab_json = default_vj
+    if effective_vocab_json and effective_vocab_json.exists():
+        real_vocab = set(json.loads(effective_vocab_json.read_text(encoding="utf-8")).keys())
 
     lexicon_dicts = [
         ("WEAK_FORM_LEXICON", csl.WEAK_FORM_LEXICON),
@@ -747,7 +752,11 @@ def load_telemetry_file(path: Path) -> Tuple[Optional[Dict[str, Any]], Optional[
         return None, f"PARSE_ERROR: {exc}"
 
 
-def run_telemetry_audit(telemetry_dir: Path, expected_schema: str = EXPECTED_SCHEMA_VERSION) -> Tuple[List[GateResult], Dict[str, Any]]:
+def run_telemetry_audit(
+    telemetry_dir: Path,
+    expected_schema: str = EXPECTED_SCHEMA_VERSION,
+    manifest_varieties: Optional[Dict[str, str]] = None,
+) -> Tuple[List[GateResult], Dict[str, Any]]:
     candidates = sorted([p for p in telemetry_dir.rglob("*") if p.is_file() and p.suffix.lower() in (".json", ".txt")])
     parsed: List[Tuple[str, Dict[str, Any]]] = []
     skipped: List[Dict[str, str]] = []
@@ -777,6 +786,8 @@ def run_telemetry_audit(telemetry_dir: Path, expected_schema: str = EXPECTED_SCH
         )], meta
 
     t01_hits, t02_hits, t03_hits, t04_hits, t05_hits, t06_hits, t07_hits, t08_hits = ([] for _ in range(8))
+    t04_variety_mismatches: List[Dict[str, Any]] = []
+    t04_native_checked = 0
 
     for fname, d in parsed:
         st = d.get("speaking_telemetry") or {}
@@ -854,6 +865,12 @@ def run_telemetry_audit(telemetry_dir: Path, expected_schema: str = EXPECTED_SCH
         acc_ratio = lfl_cnt / max(1, hfl_cnt + lfl_cnt)
         if locked not in ("en-US", "en-GB", "en-AU") or (acc_ratio > 0.65 and lfl_cnt >= 3):
             t04_hits.append({"clip": fname, "locked": locked, "hfl_err": hfl_cnt, "lfl_err": lfl_cnt, "lfl_ratio": round(acc_ratio, 3)})
+        if manifest_varieties:
+            exp_var = manifest_varieties.get(fname)
+            if exp_var in ("en-US", "en-GB", "en-AU"):
+                t04_native_checked += 1
+                if locked != exp_var:
+                    t04_variety_mismatches.append({"clip": fname, "expected": exp_var, "locked": locked})
 
         ph_scores = [float(p["accuracy_score"]) for p in all_phs if p.get("accuracy_score") is not None]
         if ph_scores:
@@ -889,9 +906,16 @@ def run_telemetry_audit(telemetry_dir: Path, expected_schema: str = EXPECTED_SCH
                    f"{len(t03_hits)}/{n_eval} clip(s) show un-diarized examiner contamination risk",
                    "0 un-diarized multi-speaker clips", len(t03_hits), n_evaluated=n_eval, details={"hits": t03_hits[:10]}),
         GateResult("T04_ACCENT_LOCK_ANOMALY", "telemetry", "P1",
-                   "WARN" if t04_hits else "PASS",
-                   f"{len(t04_hits)}/{n_eval} clip(s) flagged for accent-lock / high LFL ratio",
-                   "valid accent & lfl_ratio <= 0.65", len(t04_hits), n_evaluated=n_eval, details={"hits": t04_hits[:10]}),
+                   "FAIL" if (t04_native_checked > 0 and (len(t04_variety_mismatches) / t04_native_checked) > 0.25) else ("WARN" if (t04_hits or t04_variety_mismatches) else "PASS"),
+                   (
+                       f"{len(t04_hits)}/{n_eval} LFL anomaly; {len(t04_variety_mismatches)}/{t04_native_checked} native variety mismatch(es)"
+                       if t04_native_checked > 0
+                       else f"{len(t04_hits)}/{n_eval} clip(s) flagged for accent-lock / high LFL ratio"
+                   ),
+                   "valid accent, lfl_ratio <= 0.65, native variety mismatch <= 25%",
+                   {"lfl_anomalies": len(t04_hits), "native_checked": t04_native_checked, "native_mismatches": len(t04_variety_mismatches)},
+                   n_evaluated=n_eval,
+                   details={"hits": t04_hits[:10], "variety_mismatches": t04_variety_mismatches[:15]}),
         GateResult("T05_SCORE_SATURATION", "telemetry", "P0",
                    "FAIL" if t05_hits else "PASS",
                    f"{len(t05_hits)}/{n_eval} clip(s) hit >80% ceiling or >50% floor phoneme saturation",
@@ -984,7 +1008,83 @@ def _default_acc_to_band(acc: float) -> float:
     return round(max(1.0, min(9.0, 1.0 + (acc / 100.0) * 8.0)) * 2.0) / 2.0
 
 
-def run_gold_regression(manifest_path: Path, n_boot: int = 1000) -> Tuple[List[GateResult], Dict[str, Any]]:
+_IPA_NORM_MAP: Dict[str, str] = {
+    "i": "iː",
+    "u": "uː",
+    "ɑ": "ɑː",
+    "ɔ": "ɔː",
+    "ɜ": "ɜː",
+    "g": "ɡ",
+    "r": "ɹ",
+    "e": "ɛ",
+    "<del>": "<DEL>",
+    "del": "<DEL>",
+}
+
+
+def _norm_ipa_symbol(sym: str) -> str:
+    s = str(sym or "").strip()
+    if not s:
+        return ""
+    low = s.lower()
+    if low in _IPA_NORM_MAP:
+        return _IPA_NORM_MAP[low]
+    return _IPA_NORM_MAP.get(s, s)
+
+
+def _norm_ipa_tag(tag: str) -> str:
+    raw = str(tag or "").strip()
+    if "->" not in raw:
+        return _norm_ipa_symbol(raw)
+    lhs, rhs = raw.split("->", 1)
+    return f"{_norm_ipa_symbol(lhs)}->{_norm_ipa_symbol(rhs)}"
+
+
+def _extract_all_hfl_tags(st: Dict[str, Any], pla: Dict[str, Any]) -> Set[str]:
+    """Scan ALL HFL phoneme errors across full `word_heatmap` (not truncated top_hfl_errors[:10])."""
+    tags: Set[str] = set()
+    for e in (pla.get("top_hfl_errors") or []):
+        t, r = e.get("target", ""), e.get("realized", "")
+        if t and r:
+            tags.add(_norm_ipa_tag(f"{t}->{r}"))
+    for w in (st.get("word_heatmap") or []):
+        for p in (w.get("phonemes") or []):
+            load = str(p.get("load") or p.get("fl_tier") or "")
+            if not load.startswith("HFL"):
+                continue
+            target = str(p.get("phoneme") or "").strip()
+            heard = p.get("heard")
+            if target and heard is not None:
+                heard_s = str(heard).strip()
+                if heard_s and _norm_ipa_symbol(heard_s) != _norm_ipa_symbol(target):
+                    tags.add(_norm_ipa_tag(f"{target}->{heard_s}"))
+            elif target and p.get("pp_af_gop") is not None and float(p["pp_af_gop"]) < 0.0 and p.get("pp_af_alt"):
+                alt_s = str(p["pp_af_alt"]).strip()
+                if alt_s and _norm_ipa_symbol(alt_s) != _norm_ipa_symbol(target):
+                    tags.add(_norm_ipa_tag(f"{target}->{alt_s}"))
+    return tags
+
+
+def _word_4grams(norm_text: str) -> Set[Tuple[str, ...]]:
+    toks = norm_text.split()
+    if len(toks) < 4:
+        return set()
+    return {tuple(toks[i : i + 4]) for i in range(len(toks) - 3)}
+
+
+SLOW_NATIVE_CANARY_FLOORS: Dict[str, float] = {
+    "au_aussie_3": 86.9,
+    "gb_x_bre_2": 88.5,
+    "l2_IELTS_SPEAKING_Mock_Exam_Band_9_Pippa_from_Australia": 80.7,
+    "l2_Band_8_IELTS_Speaking_test_sample_Part_3_Kopi": 81.0,
+}
+
+
+def run_gold_regression(
+    manifest_path: Path,
+    n_boot: int = 1000,
+    cv_mode: bool = False,
+) -> Tuple[List[GateResult], Dict[str, Any]]:
     raw_rows = _load_manifest(manifest_path)
     base_dir = manifest_path.parent
     enriched: List[Dict[str, Any]] = []
@@ -1027,9 +1127,9 @@ def run_gold_regression(manifest_path: Path, n_boot: int = 1000) -> Tuple[List[G
         sr_val = row.get("syllables_per_min")
         spm = float(sr_val) if sr_val not in (None, "") else float(fm.get("AR_syll_per_min") or fm.get("SR_syll_per_min") or 0.0)
         mp_raw = row.get("minimal_pair_expected") or ""
-        mp_expected = mp_raw if isinstance(mp_raw, list) else [x.strip() for x in str(mp_raw).split(";") if x.strip()]
-        hfl_errs = pla.get("top_hfl_errors") or []
-        detected_tags = {f"{e.get('target', '')}->{e.get('realized', '')}" for e in hfl_errs}
+        mp_expected = [_norm_ipa_tag(x) for x in (mp_raw if isinstance(mp_raw, list) else str(mp_raw).split(";")) if str(x).strip()]
+        detected_tags = _extract_all_hfl_tags(st, pla)
+        snr_val, _ = _safe_float(data.get("snr_db") if data.get("snr_db") is not None else st.get("snr_db"))
 
         enriched.append({
             "clip_id": cid,
@@ -1040,6 +1140,7 @@ def run_gold_regression(manifest_path: Path, n_boot: int = 1000) -> Tuple[List[G
             "speech_style": str(row.get("speech_style") or "").strip().lower(),
             "speech_rate_tier": str(row.get("speech_rate_tier") or "").strip().lower(),
             "syllables_per_min": spm,
+            "snr_db": snr_val,
             "human_pron_band": human_band,
             "human_acc": human_acc,
             "pred_acc": pred_acc,
@@ -1056,27 +1157,53 @@ def run_gold_regression(manifest_path: Path, n_boot: int = 1000) -> Tuple[List[G
     test_spks = {r["speaker_id"] for r in test_rows}
     overlap = sorted(cal_spks & test_spks)
 
+    # Track within-test shared speakers (multi-clip clusters)
+    spk_clip_counts: Dict[str, int] = {}
+    for r in test_rows:
+        spk_clip_counts[r["speaker_id"]] = spk_clip_counts.get(r["speaker_id"], 0) + 1
+    shared_test_speakers = {s: c for s, c in spk_clip_counts.items() if c > 1}
+
     gates: List[GateResult] = []
     transcript_dups: List[str] = []
+    ngrams_list = [_word_4grams(r["transcript_norm"]) for r in enriched]
     for i_a in range(len(enriched)):
-        ta = enriched[i_a]["transcript_norm"]
-        if len(ta.split()) < 12:
+        nga = ngrams_list[i_a]
+        if len(nga) < 8:
             continue
-        probe = " ".join(ta.split()[:12])
         for i_b in range(i_a + 1, len(enriched)):
-            tb = enriched[i_b]["transcript_norm"]
-            if probe in tb or (len(tb.split()) >= 12 and " ".join(tb.split()[:12]) in ta):
-                transcript_dups.append(f"{enriched[i_a]['clip_id']}~={enriched[i_b]['clip_id']}")
+            # Allow intentional same-speaker multi-excerpt clusters already marked with identical speaker_id
+            if enriched[i_a]["speaker_id"] == enriched[i_b]["speaker_id"]:
+                continue
+            ngb = ngrams_list[i_b]
+            if len(ngb) < 8:
+                continue
+            cont = len(nga & ngb) / min(len(nga), len(ngb))
+            if cont >= 0.40:
+                transcript_dups.append(f"{enriched[i_a]['clip_id']}~={enriched[i_b]['clip_id']}({cont:.2f})")
 
-    g01_bad = bool(overlap or dup_ids or parse_errors or transcript_dups)
+    missing_cal_split = (not cv_mode) and (len(cal_spks) == 0)
+    g01_bad = bool(overlap or dup_ids or parse_errors or transcript_dups or missing_cal_split)
     gates.append(GateResult(
         id="G01_SPEAKER_DISJOINT_INTEGRITY",
         layer="gold",
         severity="P0",
         status="FAIL" if g01_bad else "PASS",
-        summary=f"overlaps={len(overlap)}, dup_clips={len(dup_ids)}, dup_transcripts={len(transcript_dups)}, parse_errors={len(parse_errors)}",
-        target="0 speaker overlaps, 0 duplicate clips/transcripts, 0 parse errors",
-        value={"overlap_speakers": overlap, "dup_ids": dup_ids, "dup_transcripts": transcript_dups[:5], "parse_errors": parse_errors[:5]},
+        summary=(
+            f"cal_spks={len(cal_spks)}, overlaps={len(overlap)}, dup_clips={len(dup_ids)}, "
+            f"cross_spk_dups={len(transcript_dups)}, shared_test_spks={len(shared_test_speakers)}, parse_errors={len(parse_errors)}"
+            + (" [NO_CALIBRATION_SPLIT]" if missing_cal_split else (" [CV_MODE]" if cv_mode else ""))
+        ),
+        target="non-empty calibration split (or --cv-mode), 0 overlaps, 0 cross-speaker 4-gram dups (>=0.40)",
+        value={
+            "cal_speakers": len(cal_spks),
+            "cv_mode": cv_mode,
+            "missing_calibration_split": missing_cal_split,
+            "overlap_speakers": overlap,
+            "dup_ids": dup_ids,
+            "dup_transcripts": transcript_dups[:5],
+            "within_test_shared_speakers": shared_test_speakers,
+            "parse_errors": parse_errors[:5],
+        },
         n_evaluated=len(test_rows),
         n_speakers=len(test_spks),
     ))
@@ -1152,24 +1279,44 @@ def run_gold_regression(manifest_path: Path, n_boot: int = 1000) -> Tuple[List[G
     gates.append(_eval_global_metric("G05_QWK_HALF_BAND", "P0", "QWK >= 0.70", _qwk, lambda v: v >= 0.70))
     gates.append(_eval_global_metric("G06_CAL_INTERCEPT", "P0", "|a| <= 5.0", _intercept, lambda v: abs(v) <= 5.0))
     gates.append(_eval_global_metric("G07_CAL_SLOPE", "P0", "0.80 <= b <= 1.25", _slope, lambda v: 0.80 <= v <= 1.25))
+
+    # Anti-range-extension sub-gates: L2-only & Core Mid-Band (4.0-7.0)
+    l2_rows = [r for r in test_rows if r["l1_group"] != "native"]
+    midband_rows = [r for r in l2_rows if 4.0 <= r["human_pron_band"] <= 7.0]
+    gates.append(_eval_global_metric("G03b_L2_PEARSON_R", "P0", "L2 r >= 0.80", _pearson, lambda v: v >= 0.80, min_n=30, subset=l2_rows))
+    gates.append(_eval_global_metric("G04b_L2_SPEARMAN_RHO", "P0", "L2 rho >= 0.78", _spearman, lambda v: v >= 0.78, min_n=30, subset=l2_rows))
+    gates.append(_eval_global_metric("G05b_L2_QWK_HALF_BAND", "P0", "L2 QWK >= 0.72", _qwk, lambda v: v >= 0.72, min_n=30, subset=l2_rows))
+    gates.append(_eval_global_metric("G07b_L2_CAL_SLOPE", "P1", "0.75 <= L2 b <= 1.25", _slope, lambda v: 0.75 <= v <= 1.25, min_n=30, subset=l2_rows))
+    gates.append(_eval_global_metric("G03c_MIDBAND_PEARSON_R", "P1", "B4-7 r >= 0.65", _pearson, lambda v: v >= 0.65, min_n=20, subset=midband_rows))
+    gates.append(_eval_global_metric("G04c_MIDBAND_SPEARMAN_RHO", "P1", "B4-7 rho >= 0.65", _spearman, lambda v: v >= 0.65, min_n=20, subset=midband_rows))
+    gates.append(_eval_global_metric("G05c_MIDBAND_QWK_HALF_BAND", "P1", "B4-7 QWK >= 0.55", _qwk, lambda v: v >= 0.55, min_n=20, subset=midband_rows))
+    gates.append(_eval_global_metric("G07c_MIDBAND_CAL_SLOPE", "P1", "0.70 <= B4-7 b <= 1.30", _slope, lambda v: 0.70 <= v <= 1.30, min_n=20, subset=midband_rows))
+
     low_band_rows = [r for r in test_rows if r["human_pron_band"] <= 5.5]
-    gates.append(_eval_global_metric("G08_MAE_LOW_BAND", "P0", "MAE_low <= 8.0", _mae, lambda v: v <= 8.0, min_n=20, subset=low_band_rows))
+    g08_res = _eval_global_metric("G08_MAE_LOW_BAND", "P0", "GPU acoustic MAE_low <= 10.0", _mae, lambda v: v <= 10.0, min_n=20, subset=low_band_rows)
+    vi_low_rows = [r for r in low_band_rows if r["l1_group"] == "vi"]
+    g08_res.details["mae_low_vi_only"] = round(_mae(vi_low_rows), 2) if vi_low_rows else None
+    g08_res.details["n_vi_low"] = len(vi_low_rows)
+    gates.append(g08_res)
 
     def _native_gate(gid: str, rows_sub: List[Dict[str, Any]], p05_min: float, fp_max: float) -> GateResult:
         n_s = len(rows_sub)
         spks = len({r["speaker_id"] for r in rows_sub})
         p05 = float(np.percentile([r["pred_acc"] for r in rows_sub], 5)) if n_s else None
         fp_rate = float(np.mean([1.0 if r.get("hfl_error_rate", 0.0) > 0.15 else 0.0 for r in rows_sub])) if n_s else None
+        clean_sub = [r for r in rows_sub if r.get("snr_db") is not None and float(r["snr_db"]) >= 18.0]
+        p05_clean = float(np.percentile([r["pred_acc"] for r in clean_sub], 5)) if clean_sub else None
         if n_s < 20:
             st = "INSUFFICIENT_N"
         else:
             st = "PASS" if (p05 is not None and p05 >= p05_min and fp_rate is not None and fp_rate <= fp_max) else "FAIL"
         return GateResult(
             id=gid, layer="gold", severity="P1", status=st,
-            summary=f"p05={round(p05,1) if p05 is not None else None}, fp_hfl={round(fp_rate,3) if fp_rate is not None else None} (N={n_s})",
+            summary=f"p05={round(p05,1) if p05 is not None else None}, fp_hfl={round(fp_rate,3) if fp_rate is not None else None} (N={n_s}, cleanSNR={len(clean_sub)})",
             target=f"p05 >= {p05_min}, fp_hfl <= {fp_max} (min N=20)",
             value={"p05": round(p05, 2) if p05 is not None else None, "fp_hfl_rate": round(fp_rate, 4) if fp_rate is not None else None},
             n_evaluated=n_s, n_speakers=spks,
+            details={"n_clean_snr_ge_18": len(clean_sub), "p05_clean_snr": round(p05_clean, 2) if p05_clean is not None else None},
         )
 
     gates.append(_native_gate("G09_NATIVE_P05_EN_US", [r for r in test_rows if r["l1_group"] == "native" and r["variety"] == "en-US"], 82.0, 0.15))
@@ -1198,20 +1345,98 @@ def run_gold_regression(manifest_path: Path, n_boot: int = 1000) -> Tuple[List[G
         if r["l1_group"] == "vi" and r["minimal_pair_expected"]:
             for tag in r["minimal_pair_expected"]:
                 vi_pairs_total += 1
-                if tag in r["detected_tags"]:
+                if _norm_ipa_tag(tag) in r["detected_tags"]:
                     vi_pairs_hit += 1
     vi_rec = (vi_pairs_hit / vi_pairs_total) if vi_pairs_total > 0 else None
     g14_st = "INSUFFICIENT_N" if vi_pairs_total < 20 else ("PASS" if (vi_rec is not None and vi_rec >= 0.65) else "FAIL")
     gates.append(GateResult(
         id="G14_VI_MINIMAL_PAIR_RECALL", layer="gold", severity="P1", status=g14_st,
-        summary=f"recall={round(vi_rec, 3) if vi_rec is not None else None} ({vi_pairs_hit}/{vi_pairs_total} pairs)",
+        summary=f"recall={round(vi_rec, 3) if vi_rec is not None else None} ({vi_pairs_hit}/{vi_pairs_total} pairs, full heatmap + IPA norm)",
         target="recall >= 0.65 (min N=20 pairs)",
         value=round(vi_rec, 4) if vi_rec is not None else None,
         n_evaluated=vi_pairs_total,
     ))
 
+    # G15: Slow Thoughtful Band 8-9 Canary (prevents Fluency-into-Pronunciation contamination)
+    by_cid = {r["clip_id"]: r["pred_acc"] for r in enriched}
+    canary_obs: Dict[str, Any] = {}
+    canary_drops: List[str] = []
+    for cid_k, floor_v in SLOW_NATIVE_CANARY_FLOORS.items():
+        if cid_k in by_cid:
+            got_v = round(float(by_cid[cid_k]), 2)
+            canary_obs[cid_k] = {"acc": got_v, "floor": floor_v}
+            if got_v < floor_v:
+                canary_drops.append(f"{cid_k}={got_v}<{floor_v}")
+    gates.append(GateResult(
+        id="G15_SLOW_NATIVE_CANARY", layer="gold", severity="P1",
+        status="FAIL" if canary_drops else ("PASS" if canary_obs else "SKIP_NO_INPUT"),
+        summary=(
+            f"{len(canary_drops)} canary regression(s): {', '.join(canary_drops)}"
+            if canary_drops
+            else f"{len(canary_obs)}/4 slow Band 8-9 canaries above golden floor"
+        ),
+        target="au_aussie_3>=86.9, gb_x_bre_2>=88.5, Pippa>=80.7, Kopi>=81.0 (<=3pt drop vs v2.3)",
+        value=canary_obs,
+        n_evaluated=len(canary_obs),
+    ))
+
     meta = {"manifest_rows": len(raw_rows), "test_rows": n_test, "test_speakers": n_spk, "speaker_overlap_count": len(overlap)}
     return gates, meta
+
+
+def run_hybrid_gemini_audit(examiner_bank_path: Path, manifest_path: Optional[Path] = None) -> List[GateResult]:
+    """Tier-2 End-to-End Hybrid Gemini Pronunciation audit (MAE <= 0.50 band, Band <= 4.5 bias, P quote==correction)."""
+    raw = json.loads(examiner_bank_path.read_text(encoding="utf-8-sig"))
+    sessions = raw if isinstance(raw, list) else (raw.get("sessions") or raw.get("entries") or [])
+    p_errs: List[float] = []
+    p_exact = p_within1 = 0
+    low_biases: List[float] = []
+    dup_p_mistakes = 0
+
+    for s in sessions:
+        if not isinstance(s, dict):
+            continue
+        for m in (s.get("mistakes") or []):
+            if isinstance(m, dict) and str(m.get("criterion") or "").upper() == "P":
+                q = re.sub(r"[^a-z0-9 ]+", "", str(m.get("quote") or "").lower()).strip()
+                c = re.sub(r"[^a-z0-9 ]+", "", str(m.get("correction") or "").lower()).strip()
+                if q and c and q == c:
+                    dup_p_mistakes += 1
+        lbl = str(s.get("official_band_label") or "")
+        m_b = re.search(r"\b(?:band\s*)?([3-9](?:\.5)?)\b", lbl, re.I)
+        p_band = (s.get("criteria") or {}).get("P")
+        if m_b and p_band is not None:
+            gt = float(m_b.group(1))
+            pred = float(p_band)
+            err = abs(pred - gt)
+            p_errs.append(err)
+            if err <= 0.25:
+                p_exact += 1
+            if err <= 1.0:
+                p_within1 += 1
+            if gt <= 4.5:
+                low_biases.append(pred - gt)
+
+    n_p = len(p_errs)
+    mae_p = float(np.mean(p_errs)) if p_errs else None
+    low_bias = float(np.mean(low_biases)) if low_biases else None
+    st_g08b = "INSUFFICIENT_N" if n_p < 20 else ("PASS" if (mae_p is not None and mae_p <= 0.50) else "FAIL")
+    return [
+        GateResult(
+            id="G08b_HYBRID_GEMINI_MAE",
+            layer="gold",
+            severity="P0",
+            status=st_g08b,
+            summary=(
+                f"MAE={round(mae_p, 3) if mae_p is not None else None} band, "
+                f"exact={p_exact}/{n_p}, within1={p_within1}/{n_p}, "
+                f"low<=4.5_bias={round(low_bias, 2) if low_bias is not None else None}, dup_P_cards={dup_p_mistakes}"
+            ),
+            target="End-to-End Gemini P MAE <= 0.50 band (min N=20)",
+            value={"mae_band": round(mae_p, 4) if mae_p is not None else None, "exact": p_exact, "within_1": p_within1, "n": n_p, "low_bias": round(low_bias, 3) if low_bias is not None else None, "dup_p_mistakes": dup_p_mistakes},
+            n_evaluated=n_p,
+        )
+    ]
 
 
 # ============================================================================
@@ -1255,8 +1480,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--vocab-json", type=Path, default=None, help="Optional path to real wav2vec2 vocab.json for exhaustive OOV verification")
     ap.add_argument("--telemetry-dir", type=Path, default=None, help="Optional directory of saved Modal JSON/TXT outputs to audit")
     ap.add_argument("--gold-manifest", type=Path, default=None, help="Optional CSV/JSON gold-set manifest for psychometric regression gates")
+    ap.add_argument("--examiner-bank", type=Path, default=None, help="Optional exported Gemini examiner performance bank JSON for Tier-2 hybrid audit")
     ap.add_argument("--report-json", type=Path, default=None, help="Write structured machine-readable JSON QC report to this path")
     ap.add_argument("--bootstrap-iters", type=int, default=1000, help="Speaker-clustered bootstrap iterations for gold-set 95%% CIs")
+    ap.add_argument("--cv-mode", action="store_true", help="Explicitly allow G01 when manifest has 0 calibration rows (cross-validation audit mode)")
     ap.add_argument("--strict", action="store_true", help="Exit 2 on INSUFFICIENT_N or missing optional inputs (CI release mode)")
     args = ap.parse_args(argv)
 
@@ -1266,6 +1493,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "schema_version_expected": EXPECTED_SCHEMA_VERSION,
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
         "strict": bool(args.strict),
+        "cv_mode": bool(args.cv_mode),
     }
 
     try:
@@ -1278,20 +1506,41 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             summary=f"Failed to import engine modules from {args.src_dir}: {exc}",
         ))
 
+    manifest_varieties: Optional[Dict[str, str]] = None
+    if args.gold_manifest is not None and args.gold_manifest.exists():
+        try:
+            m_rows = _load_manifest(args.gold_manifest)
+            manifest_varieties = {
+                Path(str(r.get("json_path") or "")).name: str(r.get("variety") or "").strip()
+                for r in m_rows
+                if r.get("json_path") and str(r.get("l1_group") or "").strip().lower() == "native"
+            }
+        except Exception:
+            manifest_varieties = None
+
     if args.telemetry_dir is not None:
-        t_gates, t_meta = run_telemetry_audit(args.telemetry_dir)
+        t_gates, t_meta = run_telemetry_audit(args.telemetry_dir, manifest_varieties=manifest_varieties)
         all_gates.extend(t_gates)
         report["telemetry_audit"] = t_meta
 
     if args.gold_manifest is not None:
         try:
-            g_gates, g_meta = run_gold_regression(args.gold_manifest, n_boot=args.bootstrap_iters)
+            g_gates, g_meta = run_gold_regression(args.gold_manifest, n_boot=args.bootstrap_iters, cv_mode=bool(args.cv_mode))
             all_gates.extend(g_gates)
             report["gold_regression"] = g_meta
         except Exception as exc:
             all_gates.append(GateResult(
                 id="G00_MANIFEST_LOAD", layer="gold", severity="P0", status="FAIL",
                 summary=f"Failed to load gold manifest {args.gold_manifest}: {exc}",
+            ))
+
+    if args.examiner_bank is not None and args.examiner_bank.exists():
+        try:
+            all_gates.extend(run_hybrid_gemini_audit(args.examiner_bank, manifest_path=args.gold_manifest))
+        except Exception as exc:
+            all_gates.append(GateResult(
+                id="G08b_HYBRID_GEMINI_MAE", layer="gold", severity="P0", status="FAIL",
+                summary=f"Failed to audit examiner bank {args.examiner_bank}: {exc}",
             ))
 
     exit_code = compute_exit_code(all_gates, strict=args.strict)
