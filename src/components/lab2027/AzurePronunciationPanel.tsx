@@ -156,9 +156,11 @@ function ScoreGauge({
 export function AzurePronunciationPanel({
   analysis,
   isSamplePreview = false,
+  suppressHflCards = false,
 }: {
   analysis: AudioAnalysisResult | null;
   isSamplePreview?: boolean;
+  suppressHflCards?: boolean;
 }) {
   const [showHeatmap, setShowHeatmap] = useState(true);
   const [selectedWord, setSelectedWord] = useState<WordHeatmapItem | null>(null);
@@ -385,7 +387,12 @@ export function AzurePronunciationPanel({
             </span>
           </div>
 
-          {ph.top_hfl_errors.length > 0 ? (
+          {suppressHflCards ? (
+            <div className="pill pill-green" style={{ width: 'fit-content', fontSize: 12.5 }}>
+              <CheckCircle2 size={13} />
+              High intelligibility confirmed by Examiner (Band 7+): accent-sensitive phoneme alerts suppressed.
+            </div>
+          ) : ph.top_hfl_errors.length > 0 ? (
             <div className="stack-xs">
               {ph.top_hfl_errors.slice(0, 5).map((err, i) => (
                 <div

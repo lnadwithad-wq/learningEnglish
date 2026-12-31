@@ -44,12 +44,14 @@ import {
   type TeacherReviewFlag2027,
 } from '../utils/ieltsMvpEngine';
 import {
+  BATCH_FLEX_EXAMINER_MODEL,
   EXAMINER_LLM_MODELS,
   getPreferredExaminerModel,
   gradeFamilyAViaBackend,
   gradeSpeakingViaBackend,
   gradeWritingViaBackend,
   setPreferredExaminerModel,
+  type QualityGateResult2027,
 } from '../utils/examinerBackendClient';
 import {
   analyzeRecordedAudio,
@@ -673,7 +675,7 @@ export function ExaminerLab2027Page() {
   const [spAudioBlob, setSpAudioBlob] = useState<Blob | null>(null);
   const [spAudioName, setSpAudioName] = useState<string | null>(null);
   const [spAudioUrl, setSpAudioUrl] = useState<string | null>(null);
-  const [stripExaminerVoice, setStripExaminerVoice] = useState<boolean>(true);
+  const [stripExaminerVoice, setStripExaminerVoice] = useState<boolean>(false);
   const [swapSpeakerCluster, setSwapSpeakerCluster] = useState<boolean>(false);
   const audioUploadRef = useRef<HTMLInputElement | null>(null);
 
@@ -716,12 +718,20 @@ export function ExaminerLab2027Page() {
     modelUsed: string;
     audioAttached: boolean;
     audioAttachNote?: string;
+    qualityGate?: QualityGateResult2027;
+    suppressHflPhonemeCards?: boolean;
     transcriptUsed: string;
     transcriptSource: 'custom_gpu' | 'azure_stt' | 'web_speech_or_typed';
     rawGeminiOutput: unknown;
     telemetrySentToGemini: unknown;
     textTelemetry: ReturnType<typeof extractSpeakingTextTelemetry>;
-    audited: ReturnType<typeof applySpeakingBandGates>;
+    audited: {
+      criteria: { FC: number | null; LR: number | null; GRA: number | null; P: number | null };
+      raw_average: number | null;
+      overall_band: number | null;
+      borderline_flag: boolean;
+      gates_applied: string[];
+    };
     rationale: Record<string, string>;
     teacherReviewFlags: TeacherReviewFlag2027[];
     mistakes: MistakeItem2027[];
@@ -886,7 +896,7 @@ export function ExaminerLab2027Page() {
         file,
         part: meta.part,
         officialBandLabel: meta.officialBandLabel,
-        stripExaminer: stripExaminerVoice && meta.part !== 'part2',
+        stripExaminer: stripExaminerVoice && meta.part !== 'part1' && meta.part !== 'part2',
         status: 'pending',
       };
     });
@@ -938,7 +948,7 @@ export function ExaminerLab2027Page() {
               audioBlob: item.file,
               part: item.part,
               accent: accentTarget,
-              stripExaminer: item.stripExaminer && item.part !== 'part2',
+              stripExaminer: item.stripExaminer && item.part !== 'part1' && item.part !== 'part2',
               swapSpeaker: swapSpeakerCluster,
               baseUrl: customGpuUrl.trim(),
             });
@@ -972,10 +982,10 @@ export function ExaminerLab2027Page() {
           } = telemetry;
 
           setBatchStatusMsg(
-            `[${i + 1}/${targets.length}] Grading ${item.file.name} with ${examinerModel}...`
+            `[${i + 1}/${targets.length}] Grading ${item.file.name} with ${BATCH_FLEX_EXAMINER_MODEL}...`
           );
 
-          // 3. Examiner LLM Grading (Blind prompt: NEVER leak filename, L1, or band label to Gemini!)
+          // 3. Examiner LLM Grading (Offline batch always uses :flex 50% off + blind prompt!)
           // Pass Candidate-only stripped MP3 whenever Examiner Stripper ran so Gemini hears ONLY the Candidate!
           const candidateOnlyAudio = b64Mp3ToBlob(analysis.candidateAudioMp3B64);
           const effectivePrompt = `Official IELTS ${item.part.toUpperCase()} Speaking Recording`;
@@ -986,7 +996,7 @@ export function ExaminerLab2027Page() {
             telemetry: compactTelemetry,
             pastMistakes: [],
             audioBlob: candidateOnlyAudio || item.file,
-            llmModel: examinerModel,
+            llmModel: BATCH_FLEX_EXAMINER_MODEL,
             baseUrl: customGpuUrl.trim() || undefined,
           });
 
@@ -1001,6 +1011,13 @@ export function ExaminerLab2027Page() {
             rawGeminiOutput,
             telemetrySentToGemini,
           } = backendRes;
+          const safeOverall = audited.overall_band ?? 0;
+          const safeCriteria: Record<string, number> = {
+            FC: audited.criteria.FC ?? 0,
+            LR: audited.criteria.LR ?? 0,
+            GRA: audited.criteria.GRA ?? 0,
+            P: audited.criteria.P ?? 0,
+          };
 
           const sessId = `sess_${Date.now()}_${item.part}`;
           const mod =
@@ -1027,9 +1044,9 @@ export function ExaminerLab2027Page() {
             provider_detail: analysis.regionUsed,
             model_used: modelUsed,
             audio_sent_to_gemini: audioAttached,
-            overall_band: audited.overall_band,
+            overall_band: safeOverall,
             raw_scores_before_gates: rawGeminiOutput?.raw_scores,
-            criteria: audited.criteria,
+            criteria: safeCriteria,
             criterion_rationale: rationale,
             gates_applied: audited.gates_applied,
             teacher_review_flags: teacherReviewFlags,
@@ -1055,8 +1072,8 @@ export function ExaminerLab2027Page() {
                 ? {
                     ...q,
                     status: 'done',
-                    overallBand: audited.overall_band,
-                    criteria: audited.criteria,
+                    overallBand: safeOverall,
+                    criteria: safeCriteria,
                     sessionId: sessId,
                     sessionRecord: sessionRec,
                   }
@@ -1097,7 +1114,7 @@ export function ExaminerLab2027Page() {
         audioBlob: blob,
         part: partKey,
         accent: accentTarget,
-        stripExaminer: stripExaminerVoice && partKey !== 'part2',
+        stripExaminer: stripExaminerVoice && partKey !== 'part1' && partKey !== 'part2',
         swapSpeaker: swapSpeakerCluster,
         baseUrl: customGpuUrl.trim(),
       });
@@ -1314,6 +1331,8 @@ export function ExaminerLab2027Page() {
           modelUsed,
           audioAttached,
           audioAttachNote,
+          qualityGate: backendRes.qualityGate,
+          suppressHflPhonemeCards: backendRes.suppressHflPhonemeCards,
           transcriptUsed: effectiveTranscript,
           transcriptSource,
           rawGeminiOutput,
@@ -1325,6 +1344,15 @@ export function ExaminerLab2027Page() {
           mistakes,
           upgraded_model_snippet,
         });
+
+        const safeOverallSingle = audited.overall_band ?? 0;
+        const safeCriteriaSingle: Record<string, number> = {
+          FC: audited.criteria.FC ?? 0,
+          LR: audited.criteria.LR ?? 0,
+          GRA: audited.criteria.GRA ?? 0,
+          P: audited.criteria.P ?? 0,
+        };
+        const isHeldForReview = backendRes.qualityGate?.status === 'HOLD_FOR_REVIEW';
 
         setSessions(
           appendPerformanceSession({
@@ -1341,9 +1369,9 @@ export function ExaminerLab2027Page() {
             provider_detail: analysis?.regionUsed,
             model_used: modelUsed,
             audio_sent_to_gemini: audioAttached,
-            overall_band: audited.overall_band,
+            overall_band: safeOverallSingle,
             raw_scores_before_gates: rawGeminiOutput?.raw_scores,
-            criteria: audited.criteria,
+            criteria: safeCriteriaSingle,
             criterion_rationale: rationale,
             gates_applied: audited.gates_applied,
             teacher_review_flags: teacherReviewFlags,
@@ -1361,7 +1389,11 @@ export function ExaminerLab2027Page() {
         );
         setPastMistakes(appendPastMistakes(sessId, mod, mistakes));
         playCorrect();
-        showToast(`Examiner graded: Band ${audited.overall_band.toFixed(1)} (saved to Bank)`);
+        showToast(
+          isHeldForReview
+            ? 'Recording sent to teacher quality check (score held safely)'
+            : `Examiner graded: Band ${safeOverallSingle.toFixed(1)} (saved to Bank)`
+        );
       });
     } catch (e) {
       setLabErr(String(e instanceof Error ? e.message : e));
@@ -2733,7 +2765,22 @@ export function ExaminerLab2027Page() {
           )}
 
           {/* Speaking Examiner Results Card */}
-          {spGradeResult && (
+          {spGradeResult && spGradeResult.qualityGate?.status === 'HOLD_FOR_REVIEW' && (
+            <section className="lab-dnd-card stack-md" style={{ borderColor: 'rgba(200, 138, 46, 0.45)', background: '#FFFBF2' }}>
+              <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
+                <span className="pill pill-gold" style={{ fontSize: 13.5, fontWeight: 700 }}>
+                  Quality Check in Progress (Score Held)
+                </span>
+                <span className="muted" style={{ fontSize: 12 }}>
+                  Flags: {(spGradeResult.qualityGate.reasons || []).join(', ') || 'REVIEW_REQUIRED'}
+                </span>
+              </div>
+              <p style={{ fontSize: 14.5, lineHeight: 1.55, margin: 0 }}>
+                {spGradeResult.qualityGate.student_message}
+              </p>
+            </section>
+          )}
+          {spGradeResult && spGradeResult.qualityGate?.status !== 'HOLD_FOR_REVIEW' && (
             <section className="lab-dnd-card stack-md">
               <div className="row-between" style={{ gap: 10, flexWrap: 'wrap' }}>
                 <div className="row" style={{ gap: 10 }}>
@@ -2741,7 +2788,7 @@ export function ExaminerLab2027Page() {
                     className="lab-tag-pill"
                     style={{ fontSize: 16, padding: '6px 16px' }}
                   >
-                    Overall Band {spGradeResult.audited.overall_band.toFixed(1)}
+                    Overall Band {(spGradeResult.audited.overall_band ?? 0).toFixed(1)}
                   </span>
                   {spGradeResult.audited.borderline_flag && (
                     <span className="pill pill-gold" style={{ fontSize: 11.5 }}>
@@ -2844,7 +2891,13 @@ export function ExaminerLab2027Page() {
                 )}
 
                 {/* Full Azure Pronunciation & Prosody + Pure-JS YIN Pitch Breakdown */}
-                <AzurePronunciationPanel analysis={spAudioAnalysis} />
+                <AzurePronunciationPanel
+                  analysis={spAudioAnalysis}
+                  suppressHflCards={Boolean(
+                    spGradeResult.suppressHflPhonemeCards ||
+                      (spGradeResult.audited.criteria.P ?? 0) >= 7
+                  )}
+                />
 
               {/* Wave 1 Deterministic Text & Lexical Telemetry Strip */}
               {spGradeResult.textTelemetry && (

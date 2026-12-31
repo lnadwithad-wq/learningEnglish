@@ -13,6 +13,7 @@ Patched with all P0/P1 QC fixes:
 
 import base64
 import json
+import logging
 import math
 import os
 import re
@@ -24,6 +25,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
+
+logger = logging.getLogger("mandy.examiner_backend")
 
 PROMPTS_DIR = Path("/app/prompts") if Path("/app/prompts").exists() else Path(__file__).parent / "prompts"
 
@@ -201,8 +204,9 @@ def apply_speaking_band_gates(
                 gra = min(gra, floor_cap)
                 p = min(p, floor_cap)
                 gates_applied.append(f"BAND_0_3_FLOOR_CAP: Non-scorable / minimal output capped all criteria at {floor_cap}")
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.warning("scoring_calibration_engine.evaluate_band_0_to_3_cap failed: %s", exc)
+        gates_applied.append(f"BAND_0_3_CAP_CHECK_WARNING: {type(exc).__name__}")
 
     rounded = round_ielts_speaking(fc, lr, gra, p)
     return {
@@ -673,7 +677,8 @@ def call_aistudio_json(
         }
         if use_flex:
             payload["service_tier"] = "flex"
-        req_timeout = 300.0 if use_flex else (110.0 if audio_attached else 45.0)
+        # Live student Standard calls use a strict 60s timeout; offline batch :flex keeps 300s budget.
+        req_timeout = 300.0 if use_flex else 60.0
         err_msg = f"Google AI Studio ({tier_tag}:{model_id}) failed."
         for attempt in range(3):
             try:
@@ -884,15 +889,21 @@ def _prepare_speaking_telemetry_for_gemini(
         compact_telemetry["fluency_metrics"] = {k: v for k, v in compact_telemetry["fluency_metrics"].items() if k != "mid_clause_pause_ratio"}
     if isinstance(compact_telemetry.get("pitch_telemetry"), dict):
         compact_telemetry["pitch_telemetry"] = {k: v for k, v in compact_telemetry["pitch_telemetry"].items() if k != "tone_unit_endings"}
+    raw_cal_acc = (
+        (telemetry or {}).get("azure_raw_averages", {}).get("accuracy")
+        if isinstance((telemetry or {}).get("azure_raw_averages"), dict)
+        else None
+    )
     if isinstance(compact_telemetry.get("azure_raw_averages"), dict):
+        # P0 #3: Strip GPU band/score anchors so Gemini judges audio without numeric anchoring bias.
         compact_telemetry["azure_raw_averages"] = {
             k: v for k, v in compact_telemetry["azure_raw_averages"].items()
-            if k not in ("prosody", "raw_word_accuracy")
+            if k not in ("prosody", "raw_word_accuracy", "accuracy")
         }
     if isinstance(compact_telemetry.get("calibration_features"), dict):
         compact_telemetry["calibration_features"] = {
             k: v for k, v in compact_telemetry["calibration_features"].items()
-            if k != "raw_word_accuracy"
+            if k not in ("raw_word_accuracy", "calibrated_pron_acc_0_100", "calibrated_pron_band", "calibration_status")
         }
     tt = compact_telemetry.get("text_telemetry")
     if isinstance(tt, dict) and isinstance(tt.get("lexical_profile"), dict):
@@ -935,22 +946,22 @@ def _prepare_speaking_telemetry_for_gemini(
                 f"Rapid spontaneous speech (AR={round(fm_ar, 1)} syll/min > 300): forced-aligned GOP may over-flag "
                 "normal connected-speech reductions; prioritize direct audio intelligibility."
             )
-        # Strict AND trigger (clean audio + acc < 48 + hfl >= 20%): mandatory Band 3-4 listener-strain audit (NOT a hard cap)
-        cal_acc_val = (compact_telemetry.get("azure_raw_averages") or {}).get("accuracy")
+        # Strict AND trigger (clean audio + raw calibrated acc < 48 + hfl >= 20%):
+        # mandatory Band 3-4 listener-strain audit phrased in diagnostic cues only (no numeric score anchor).
         hfl_rate_val = pla_clean.get("hfl_error_rate")
         if (
             not is_low_conf
             and snr_raw is not None
             and float(snr_raw) >= 18.0
-            and cal_acc_val is not None
-            and float(cal_acc_val) < 48.0
+            and raw_cal_acc is not None
+            and float(raw_cal_acc) < 48.0
             and hfl_rate_val is not None
             and float(hfl_rate_val) >= 0.20
         ):
             pla_clean["band_3_4_listener_strain_audit"] = (
                 "CLEAN-AUDIO SEVERE HFL SIGNAL (mandatory listener-strain audit, not a hard cap): "
                 f"SNR={round(float(snr_raw), 1)} dB (>= 18), hfl_low_confidence=false, "
-                f"calibrated accuracy={round(float(cal_acc_val), 1)} (< 48) AND hfl_error_rate={round(float(hfl_rate_val) * 100, 1)}% (>= 20%). "
+                f"hfl_error_rate={round(float(hfl_rate_val) * 100, 1)}% (>= 20%) with low phoneme-clarity margin. "
                 "Audit raw audio strictly for Band 3-4 listener strain and HFL consonant/vowel breakdown before considering Band 5+. "
                 "Only award Band 5+ if direct listening genuinely confirms sustained Band 5 intelligibility with low listener strain."
             )
@@ -985,7 +996,7 @@ def _evaluate_speaking_quality_gate(
     if ((telemetry or {}).get("audio_qa") or {}).get("status") == "FAIL":
         gate_reasons.append("AUDIO_QA_FAIL")
     tr_words = len((transcript or "").strip().split())
-    if dur_val >= 15.0 and (tr_words / (dur_val / 60.0)) < 20.0:
+    if (dur_val >= 5.0 and tr_words < 3) or (dur_val >= 25.0 and (tr_words / (dur_val / 60.0)) < 15.0):
         gate_reasons.append("EMPTY_TRANSCRIPT")
     crit_map = audited.get("criteria") or {}
     if not all(float(crit_map.get(c) or 0) > 0 for c in ("FC", "LR", "GRA", "P")) or float(audited.get("overall_band") or 0) <= 0:
@@ -1009,6 +1020,60 @@ def _evaluate_speaking_quality_gate(
             "We'll notify you shortly, or give you a free retake if the audio didn't come through cleanly."
             if gate_reasons else "Quality check passed."
         ),
+    }
+
+
+def _build_speaking_response(
+    *,
+    model_used: str,
+    audio_attached: bool,
+    audio_note: Optional[str],
+    quality_gate: Dict[str, Any],
+    audited: Dict[str, Any],
+    rationale: Dict[str, str],
+    teacher_review_flags: List[Dict[str, Any]],
+    mistakes: List[Dict[str, Any]],
+    upgraded_model_snippet: str,
+    raw_gemini_output: Dict[str, Any],
+    compact_telemetry: Dict[str, Any],
+) -> Dict[str, Any]:
+    # P0 #2: Server-side redaction whenever HOLD_FOR_REVIEW fires so unverified scores can never leak to students.
+    if quality_gate.get("status") == "HOLD_FOR_REVIEW":
+        return {
+            "modelUsed": model_used,
+            "audioAttached": audio_attached,
+            "audioAttachNote": audio_note,
+            "qualityGate": quality_gate,
+            "suppressHflPhonemeCards": True,
+            "audited": {
+                "criteria": {"FC": None, "LR": None, "GRA": None, "P": None},
+                "raw_average": None,
+                "overall_band": None,
+                "borderline_flag": False,
+                "gates_applied": ["HELD_FOR_TEACHER_REVIEW"],
+            },
+            "rationale": {},
+            "teacherReviewFlags": teacher_review_flags,
+            "mistakes": [],
+            "upgraded_model_snippet": "",
+            "rawGeminiOutput": None,
+            "telemetrySentToGemini": compact_telemetry,
+        }
+
+    p_score = (audited.get("criteria") or {}).get("P")
+    return {
+        "modelUsed": model_used,
+        "audioAttached": audio_attached,
+        "audioAttachNote": audio_note,
+        "qualityGate": quality_gate,
+        "suppressHflPhonemeCards": bool(p_score is not None and float(p_score) >= 7.0),
+        "audited": audited,
+        "rationale": rationale,
+        "teacherReviewFlags": teacher_review_flags,
+        "mistakes": mistakes,
+        "upgraded_model_snippet": upgraded_model_snippet,
+        "rawGeminiOutput": raw_gemini_output,
+        "telemetrySentToGemini": compact_telemetry,
     }
 
 
@@ -1096,13 +1161,19 @@ def grade_speaking_backend(
         audio_attached=audio_attached,
     )
 
-    return {
-        "modelUsed": model_used, "audioAttached": audio_attached, "audioAttachNote": audio_note,
-        "qualityGate": quality_gate, "audited": audited, "rationale": rationale_out,
-        "teacherReviewFlags": verified_flags, "mistakes": cleaned_mistakes,
-        "upgraded_model_snippet": parsed.get("upgraded_model_snippet") or "",
-        "rawGeminiOutput": parsed, "telemetrySentToGemini": compact_telemetry,
-    }
+    return _build_speaking_response(
+        model_used=model_used,
+        audio_attached=audio_attached,
+        audio_note=audio_note,
+        quality_gate=quality_gate,
+        audited=audited,
+        rationale=rationale_out,
+        teacher_review_flags=verified_flags,
+        mistakes=cleaned_mistakes,
+        upgraded_model_snippet=parsed.get("upgraded_model_snippet") or "",
+        raw_gemini_output=parsed,
+        compact_telemetry=compact_telemetry,
+    )
 
 
 def grade_writing_backend(task_type: str, prompt_text: str, essay_text: str, past_mistakes: List[str], llm_model: Optional[str] = None) -> Dict[str, Any]:

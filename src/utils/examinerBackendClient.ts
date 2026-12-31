@@ -59,10 +59,11 @@ export interface BackendSpeakingGradeResponse {
   audioAttached: boolean;
   audioAttachNote?: string;
   qualityGate?: QualityGateResult2027;
+  suppressHflPhonemeCards?: boolean;
   audited: {
-    criteria: { FC: number; LR: number; GRA: number; P: number };
-    raw_average: number;
-    overall_band: number;
+    criteria: { FC: number | null; LR: number | null; GRA: number | null; P: number | null };
+    raw_average: number | null;
+    overall_band: number | null;
     borderline_flag: boolean;
     gates_applied: string[];
   };
@@ -73,13 +74,15 @@ export interface BackendSpeakingGradeResponse {
   rawGeminiOutput: {
     raw_scores?: { FC: number; LR: number; GRA: number; P: number };
     [k: string]: unknown;
-  };
+  } | null;
   telemetrySentToGemini: unknown;
 }
 
+export const BATCH_FLEX_EXAMINER_MODEL = 'aistudio-paid:gemini-helium:flex';
+
 export const EXAMINER_LLM_MODELS = [
-  { id: 'aistudio-paid:gemini-helium:flex', label: 'Google AI Studio (Paid Key): Gemini Helium Flex (50% Off — Default)' },
-  { id: 'aistudio-paid:gemini-helium', label: 'Google AI Studio (Paid Key): Gemini Helium Standard' },
+  { id: 'aistudio-paid:gemini-helium', label: 'Google AI Studio (Paid Key): Gemini Helium Standard (Live Default, Fast 60s)' },
+  { id: 'aistudio-paid:gemini-helium:flex', label: 'Google AI Studio (Paid Key): Gemini Helium Flex (50% Off, Offline Batch)' },
 ] as const;
 
 const LLM_MODEL_KEY = 'mandy_2027_examiner_llm_model';
@@ -92,7 +95,7 @@ export function getPreferredExaminerModel(): string {
   } catch {
     // ignore
   }
-  return 'aistudio-paid:gemini-helium:flex';
+  return 'aistudio-paid:gemini-helium';
 }
 
 export function setPreferredExaminerModel(modelId: string): void {

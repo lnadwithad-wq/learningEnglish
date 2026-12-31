@@ -727,18 +727,25 @@ def run_code_gates(csl: Any, mse: Any, src_dir: Path, vocab_json: Optional[Path]
             for leak_k in ("l1_group", "speaker_name", "gender", "official_band_label"):
                 if leak_k in comp_tel:
                     qc10_issues.append(f"Phase 3 metadata leak: `{leak_k}` survived in compact_telemetry.")
-            # Path A checks: raw_word_accuracy stripped + strict AND band_3_4_listener_strain_audit
+            # Path A + P0 #3 checks: GPU band/accuracy anchors stripped + strict AND band_3_4_listener_strain_audit
             tel_hit, _ = eb_mod._prepare_speaking_telemetry_for_gemini(
                 {
                     "snr_db": 26.4,
-                    "azure_raw_averages": {"accuracy": 31.5, "raw_word_accuracy": 47.6},
-                    "calibration_features": {"hfl_error_rate": 0.435, "raw_word_accuracy": 47.6},
+                    "azure_raw_averages": {"accuracy": 31.5, "raw_word_accuracy": 47.6, "fluency": 50.0},
+                    "calibration_features": {
+                        "hfl_error_rate": 0.435, "raw_word_accuracy": 47.6,
+                        "calibrated_pron_acc_0_100": 31.5, "calibrated_pron_band": 3.5, "pp_af_mean": 1.2,
+                    },
                     "phonetic_load_analysis": {"hfl_phoneme_count": 80, "hfl_error_count": 35, "hfl_error_rate": 0.435, "top_hfl_errors": []},
                 },
                 "part3",
             )
-            if "raw_word_accuracy" in (tel_hit.get("azure_raw_averages") or {}) or "raw_word_accuracy" in (tel_hit.get("calibration_features") or {}):
-                qc10_issues.append("Path A check failed: `raw_word_accuracy` leaked into compact_telemetry.")
+            az_out = tel_hit.get("azure_raw_averages") or {}
+            cf_out = tel_hit.get("calibration_features") or {}
+            if any(k in az_out for k in ("accuracy", "raw_word_accuracy", "prosody")):
+                qc10_issues.append(f"P0 #3 check failed: GPU score anchor leaked in azure_raw_averages: {list(az_out.keys())}")
+            if any(k in cf_out for k in ("calibrated_pron_band", "calibrated_pron_acc_0_100", "raw_word_accuracy")):
+                qc10_issues.append(f"P0 #3 check failed: GPU band anchor leaked in calibration_features: {list(cf_out.keys())}")
             if not (tel_hit.get("phonetic_load_analysis") or {}).get("band_3_4_listener_strain_audit"):
                 qc10_issues.append("Path A check failed: `band_3_4_listener_strain_audit` did not trigger on clean acc=31.5 & hfl=43.5%.")
             tel_b6, _ = eb_mod._prepare_speaking_telemetry_for_gemini(
@@ -751,6 +758,36 @@ def run_code_gates(csl: Any, mse: Any, src_dir: Path, vocab_json: Optional[Path]
             )
             if (tel_b6.get("phonetic_load_analysis") or {}).get("band_3_4_listener_strain_audit"):
                 qc10_issues.append("Path A check failed: `band_3_4_listener_strain_audit` falsely triggered on Band 6 (acc=75.3, hfl=20.5%).")
+            # P0 #2 check: HOLD_FOR_REVIEW redacts scores server-side
+            held_resp = eb_mod._build_speaking_response(
+                model_used="aistudio-paid:gemini-helium", audio_attached=True, audio_note="ok",
+                quality_gate={"status": "HOLD_FOR_REVIEW", "reasons": ["LOW_SNR"], "warnings": [], "student_message": "Held."},
+                audited={"criteria": {"FC": 6, "LR": 6, "GRA": 6, "P": 6}, "raw_average": 6.0, "overall_band": 6.0, "borderline_flag": False, "gates_applied": []},
+                rationale={"P": "leaked"}, teacher_review_flags=[], mistakes=[{"quote": "a", "correction": "b"}],
+                upgraded_model_snippet="leaked", raw_gemini_output={"raw_scores": {"P": 6}}, compact_telemetry={},
+            )
+            if held_resp["audited"]["overall_band"] is not None or any(v is not None for v in held_resp["audited"]["criteria"].values()) or held_resp["mistakes"] or held_resp["rationale"] or held_resp["rawGeminiOutput"] is not None:
+                qc10_issues.append("P0 #2 check failed: HOLD_FOR_REVIEW leaked unverified scores/mistakes/rationale.")
+            # P1 short Part 1 EMPTY_TRANSCRIPT check (5 words in 15s should PASS; 2 words in 10s should HOLD)
+            qg_p1_ok = eb_mod._evaluate_speaking_quality_gate(
+                telemetry={"snr_db": 24.0}, compact_telemetry={"snr_db": 24.0}, part="part1",
+                transcript="I really like playing football", dur_val=15.0,
+                audited={"criteria": {"FC": 4, "LR": 4, "GRA": 4, "P": 4}, "overall_band": 4.0},
+                audio_bytes=b"x" * 2048, audio_attached=True,
+            )
+            if "EMPTY_TRANSCRIPT" in qg_p1_ok.get("reasons", []):
+                qc10_issues.append("P1 check failed: valid 5-word 15s Part 1 answer wrongly hit EMPTY_TRANSCRIPT.")
+            qg_empty = eb_mod._evaluate_speaking_quality_gate(
+                telemetry={"snr_db": 24.0}, compact_telemetry={"snr_db": 24.0}, part="part1",
+                transcript="uh yes", dur_val=10.0,
+                audited={"criteria": {"FC": 4, "LR": 4, "GRA": 4, "P": 4}, "overall_band": 4.0},
+                audio_bytes=b"x" * 2048, audio_attached=True,
+            )
+            if "EMPTY_TRANSCRIPT" not in qg_empty.get("reasons", []):
+                qc10_issues.append("P1 check failed: 2-word 10s clip missed EMPTY_TRANSCRIPT.")
+            # P0 #1 async non-blocking check on modal_speech_engine.py
+            if "asyncio.to_thread" not in mse_src:
+                qc10_issues.append("P0 #1 check failed: `modal_speech_engine.py` /grade/* endpoints do not offload blocking LLM calls via `asyncio.to_thread`.")
             q_san = eb_mod._sanitize_question_for_examiner("[Batch Benchmark: x viet 5 probably band 6.mp3] Official IELTS PART2 Speaking Recording", "part2")
             if "viet" in q_san.lower() or "band 6" in q_san.lower() or ".mp3" in q_san.lower():
                 qc10_issues.append(f"Phase 3 question sanitizer leaked benchmark filename/L1/band: {q_san!r}")

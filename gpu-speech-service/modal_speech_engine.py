@@ -2401,6 +2401,7 @@ class IeltsSpeechEngine:
 )
 @modal.asgi_app()
 def web_api():
+    import asyncio
     from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
     from fastapi.middleware.cors import CORSMiddleware
     import examiner_backend as eb
@@ -2448,15 +2449,16 @@ def web_api():
     async def grade_speaking(
         part: str = Form("part2"), question: str = Form(""), transcript: str = Form(""),
         telemetry_json: str = Form("{}"), past_mistakes_json: str = Form("[]"),
-        llm_model: str = Form("google/gemini-helium"), audio: Optional[UploadFile] = File(None),
+        llm_model: str = Form("aistudio-paid:gemini-helium"), audio: Optional[UploadFile] = File(None),
     ):
         try:
-            return eb.grade_speaking_backend(
+            audio_raw = await audio.read() if audio is not None else None
+            audio_mime = (audio.content_type or "audio/webm") if audio is not None else "audio/webm"
+            return await asyncio.to_thread(
+                eb.grade_speaking_backend,
                 part=part, question=question, transcript=transcript,
                 telemetry=json.loads(telemetry_json or "{}"), past_mistakes=json.loads(past_mistakes_json or "[]"),
-                audio_bytes=(await audio.read() if audio is not None else None),
-                audio_mime=((audio.content_type or "audio/webm") if audio is not None else "audio/webm"),
-                llm_model=llm_model,
+                audio_bytes=audio_raw, audio_mime=audio_mime, llm_model=llm_model,
             )
         except Exception as exc:
             raise HTTPException(status_code=500, detail=str(exc))
@@ -2465,7 +2467,8 @@ def web_api():
     async def grade_writing(request: Request):
         try:
             body = await request.json()
-            return eb.grade_writing_backend(
+            return await asyncio.to_thread(
+                eb.grade_writing_backend,
                 task_type=body.get("task_type", "task2"), prompt_text=body.get("prompt_text", ""),
                 essay_text=body.get("essay_text", ""), past_mistakes=body.get("past_mistakes", []),
                 llm_model=body.get("llm_model"),
@@ -2477,7 +2480,8 @@ def web_api():
     async def grade_family_a(request: Request):
         try:
             body = await request.json()
-            return eb.grade_family_a_backend(
+            return await asyncio.to_thread(
+                eb.grade_family_a_backend,
                 mode=body.get("mode", "sentence_reconstruction"), original_text=body.get("original_text", ""),
                 user_answer=body.get("user_answer", ""), target_vocab=body.get("target_vocab", []),
                 context_prompt=body.get("context_prompt", ""), llm_model=body.get("llm_model"),
@@ -2489,7 +2493,8 @@ def web_api():
     async def grade_longitudinal(request: Request):
         try:
             body = await request.json()
-            return eb.run_longitudinal_backend(
+            return await asyncio.to_thread(
+                eb.run_longitudinal_backend,
                 sessions=body.get("sessions", []), past_mistakes=body.get("past_mistakes", []), llm_model=body.get("llm_model"),
             )
         except Exception as exc:
