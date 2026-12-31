@@ -683,7 +683,7 @@ def call_aistudio_json(
                     time.sleep(3.0 * (attempt + 1))
                     continue
                 if res.status_code != 200:
-                    return None, {}, f"Google AI Studio ({tier_tag}:{model_id}) HTTP {res.status_code}: {res.text[:260]}"
+                    return None, {}, f"Google AI Studio ({tier_tag}:{model_id}) HTTP {res.status_code}: {res.text[:800]}"
                 data = res.json()
                 um = data.get("usageMetadata") or {}
                 usage_stats = {
@@ -708,9 +708,10 @@ def call_aistudio_json(
         raise RuntimeError(last_err)
 
     def _fmt_tier(u: Dict[str, int]) -> str:
+        tl = thinking_level.upper() if thinking_level else "DEFAULT"
         return (
             f" [{'service_tier=flex' if use_flex else 'standard'}"
-            f"|in={u.get('in', 0)}|out={u.get('out', 0)}|think={u.get('think', 0)}|cached_tokens={u.get('cached', 0)}]"
+            f"|think_lvl={tl}|in={u.get('in', 0)}|out={u.get('out', 0)}|think={u.get('think', 0)}|cached_tokens={u.get('cached', 0)}]"
         )
 
     suffix = ":flex" if use_flex else ""
@@ -734,10 +735,11 @@ def call_examiner_llm(
     audio_bytes: Optional[bytes] = None,
     audio_mime: str = "audio/webm",
     fast_mode: bool = False,
+    thinking_level: Optional[str] = None,
 ) -> Tuple[str, Dict[str, Any], bool, Optional[str]]:
     has_or = bool((os.getenv("OPENROUTER_API_KEY") or "").strip())
     chosen = (llm_model or "").strip()
-    t_level = "LOW" if fast_mode else None
+    t_level = thinking_level or ("LOW" if fast_mode else None)
 
     if chosen.startswith("aistudio-paid:"):
         return call_aistudio_json(prompt, model_id=chosen[len("aistudio-paid:"):].strip() or "gemini-3.8-flash", audio_bytes=audio_bytes, audio_mime=audio_mime, use_paid_key=True, thinking_level=t_level)
@@ -883,7 +885,15 @@ def _prepare_speaking_telemetry_for_gemini(
     if isinstance(compact_telemetry.get("pitch_telemetry"), dict):
         compact_telemetry["pitch_telemetry"] = {k: v for k, v in compact_telemetry["pitch_telemetry"].items() if k != "tone_unit_endings"}
     if isinstance(compact_telemetry.get("azure_raw_averages"), dict):
-        compact_telemetry["azure_raw_averages"] = {k: v for k, v in compact_telemetry["azure_raw_averages"].items() if k != "prosody"}
+        compact_telemetry["azure_raw_averages"] = {
+            k: v for k, v in compact_telemetry["azure_raw_averages"].items()
+            if k not in ("prosody", "raw_word_accuracy")
+        }
+    if isinstance(compact_telemetry.get("calibration_features"), dict):
+        compact_telemetry["calibration_features"] = {
+            k: v for k, v in compact_telemetry["calibration_features"].items()
+            if k != "raw_word_accuracy"
+        }
     tt = compact_telemetry.get("text_telemetry")
     if isinstance(tt, dict) and isinstance(tt.get("lexical_profile"), dict):
         tt_clean = dict(tt)
@@ -924,6 +934,25 @@ def _prepare_speaking_telemetry_for_gemini(
             pla_clean["fast_speech_gop_caveat"] = (
                 f"Rapid spontaneous speech (AR={round(fm_ar, 1)} syll/min > 300): forced-aligned GOP may over-flag "
                 "normal connected-speech reductions; prioritize direct audio intelligibility."
+            )
+        # Strict AND trigger (clean audio + acc < 48 + hfl >= 20%): mandatory Band 3-4 listener-strain audit (NOT a hard cap)
+        cal_acc_val = (compact_telemetry.get("azure_raw_averages") or {}).get("accuracy")
+        hfl_rate_val = pla_clean.get("hfl_error_rate")
+        if (
+            not is_low_conf
+            and snr_raw is not None
+            and float(snr_raw) >= 18.0
+            and cal_acc_val is not None
+            and float(cal_acc_val) < 48.0
+            and hfl_rate_val is not None
+            and float(hfl_rate_val) >= 0.20
+        ):
+            pla_clean["band_3_4_listener_strain_audit"] = (
+                "CLEAN-AUDIO SEVERE HFL SIGNAL (mandatory listener-strain audit, not a hard cap): "
+                f"SNR={round(float(snr_raw), 1)} dB (>= 18), hfl_low_confidence=false, "
+                f"calibrated accuracy={round(float(cal_acc_val), 1)} (< 48) AND hfl_error_rate={round(float(hfl_rate_val) * 100, 1)}% (>= 20%). "
+                "Audit raw audio strictly for Band 3-4 listener strain and HFL consonant/vowel breakdown before considering Band 5+. "
+                "Only award Band 5+ if direct listening genuinely confirms sustained Band 5 intelligibility with low listener strain."
             )
         compact_telemetry["phonetic_load_analysis"] = pla_clean
 
@@ -1001,7 +1030,9 @@ def grade_speaking_backend(
         "PART": part, "QUESTION": json.dumps(clean_question), "TRANSCRIPT": json.dumps(transcript),
         "TELEMETRY": json.dumps(compact_telemetry), "PAST_MISTAKES": json.dumps((past_mistakes or [])[:10]),
     })
-    model_used, parsed, audio_attached, audio_note = call_examiner_llm(prompt, llm_model=llm_model, audio_bytes=audio_bytes, audio_mime=audio_mime)
+    model_used, parsed, audio_attached, audio_note = call_examiner_llm(
+        prompt, llm_model=llm_model, audio_bytes=audio_bytes, audio_mime=audio_mime, thinking_level="MEDIUM"
+    )
 
     tt_full = compact_telemetry.get("text_telemetry") or {}
     l1_obj = tt_full.get("l1_code_switching") or {}

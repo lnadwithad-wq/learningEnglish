@@ -727,6 +727,30 @@ def run_code_gates(csl: Any, mse: Any, src_dir: Path, vocab_json: Optional[Path]
             for leak_k in ("l1_group", "speaker_name", "gender", "official_band_label"):
                 if leak_k in comp_tel:
                     qc10_issues.append(f"Phase 3 metadata leak: `{leak_k}` survived in compact_telemetry.")
+            # Path A checks: raw_word_accuracy stripped + strict AND band_3_4_listener_strain_audit
+            tel_hit, _ = eb_mod._prepare_speaking_telemetry_for_gemini(
+                {
+                    "snr_db": 26.4,
+                    "azure_raw_averages": {"accuracy": 31.5, "raw_word_accuracy": 47.6},
+                    "calibration_features": {"hfl_error_rate": 0.435, "raw_word_accuracy": 47.6},
+                    "phonetic_load_analysis": {"hfl_phoneme_count": 80, "hfl_error_count": 35, "hfl_error_rate": 0.435, "top_hfl_errors": []},
+                },
+                "part3",
+            )
+            if "raw_word_accuracy" in (tel_hit.get("azure_raw_averages") or {}) or "raw_word_accuracy" in (tel_hit.get("calibration_features") or {}):
+                qc10_issues.append("Path A check failed: `raw_word_accuracy` leaked into compact_telemetry.")
+            if not (tel_hit.get("phonetic_load_analysis") or {}).get("band_3_4_listener_strain_audit"):
+                qc10_issues.append("Path A check failed: `band_3_4_listener_strain_audit` did not trigger on clean acc=31.5 & hfl=43.5%.")
+            tel_b6, _ = eb_mod._prepare_speaking_telemetry_for_gemini(
+                {
+                    "snr_db": 25.9,
+                    "azure_raw_averages": {"accuracy": 75.3, "raw_word_accuracy": 81.0},
+                    "phonetic_load_analysis": {"hfl_phoneme_count": 80, "hfl_error_count": 16, "hfl_error_rate": 0.205, "top_hfl_errors": []},
+                },
+                "part3",
+            )
+            if (tel_b6.get("phonetic_load_analysis") or {}).get("band_3_4_listener_strain_audit"):
+                qc10_issues.append("Path A check failed: `band_3_4_listener_strain_audit` falsely triggered on Band 6 (acc=75.3, hfl=20.5%).")
             q_san = eb_mod._sanitize_question_for_examiner("[Batch Benchmark: x viet 5 probably band 6.mp3] Official IELTS PART2 Speaking Recording", "part2")
             if "viet" in q_san.lower() or "band 6" in q_san.lower() or ".mp3" in q_san.lower():
                 qc10_issues.append(f"Phase 3 question sanitizer leaked benchmark filename/L1/band: {q_san!r}")
