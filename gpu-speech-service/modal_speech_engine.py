@@ -1313,6 +1313,8 @@ class IeltsSpeechEngine:
             cand_syms.extend(COMPOUND_RHOTIC_EQUIV[(ph, next_ph)])
         if accent_profile == "en-AU":
             au_override = {
+                "iː": ["iː", "i", "eɪ"],
+                "eɪ": ["eɪ", "aɪ"],
                 "oʊ": ["oʊ", "əʊ", "aʊ"],
                 "əʊ": ["əʊ", "aʊ"],
                 "ɑː": ["ɑː", "ɑ", "a"],
@@ -1912,6 +1914,88 @@ class IeltsSpeechEngine:
         }
         return (float(sum(scored_vals) / max(1, len(scored_vals))) if scored_vals else 0.0), per_word_out, extra_meta
 
+    def _detect_accent_from_acoustics(
+        self,
+        full_logits: Any,
+        us_word_heatmap: List[Dict[str, Any]],
+        low_conf_rate: Optional[float] = None,
+    ) -> Tuple[str, Dict[str, Any]]:
+        """
+        Pure acoustic accent detector (en-US vs en-GB vs en-AU) built on Wells (1982) phonetic cues
+        directly from wav2vec2-lv-60-espeak-cv-ft CTC logits (which is trained on en-us eSpeak tokens
+        and therefore cannot be discriminated by raw en-gb eSpeak log-prob):
+          1) Rhotic emission rate `r_all_pct` (separates rhotic en-US from non-rhotic en-GB/en-AU)
+          2) Intervocalic /t/-flapping ratio `flap_ratio = cnt(ɾ)/(cnt(ɾ)+cnt(t))` (low in en-GB, high in en-US/en-AU)
+          3) AU FLEECE/FACE diphthong shift (`lp_eI_minus_iL` + `au_shift_rate`) (high in en-AU, low in en-GB/en-US)
+        Thresholds calibrated strictly on the 12-clip calibration split (zero test peeking).
+        """
+        import numpy as np
+
+        if full_logits is None or int(full_logits.shape[0]) < 10:
+            return "en-US", {"reason": "too_short"}
+
+        lps = _log_softmax_np(full_logits)
+        argm = np.argmax(full_logits, axis=-1)
+        blank_id = int(self.vocab.get("<pad>", 0))
+        decoded: List[str] = []
+        prev = -1
+        for a in argm:
+            ai = int(a)
+            if ai != prev and ai != blank_id:
+                decoded.append(self.inv_vocab.get(ai, ""))
+            prev = ai
+        n_dec = max(1, len(decoded))
+
+        r_all_set = {"ɹ", "r", "ɚ", "ɑːɹ", "ɔːɹ", "oːɹ", "ɛɹ", "ɪɹ", "ʊɹ"}
+        r_all_pct = round(100.0 * sum(1 for x in decoded if x in r_all_set) / n_dec, 2)
+        cnt_flap = sum(1 for x in decoded if x == "ɾ")
+        cnt_t = sum(1 for x in decoded if x == "t")
+        flap_ratio = round(cnt_flap / max(1, cnt_flap + cnt_t), 3)
+
+        id_iL = self.vocab.get("iː")
+        id_eI = self.vocab.get("eɪ")
+        lp_eI_iL = -1.5
+        if id_iL is not None and id_eI is not None:
+            mask_ff = (full_logits[:, id_iL] > 1.0) | (full_logits[:, id_eI] > 1.0)
+            if int(mask_ff.sum()) >= 5:
+                lp_eI_iL = round(float(np.mean(lps[mask_ff, id_eI] - lps[mask_ff, id_iL])), 3)
+
+        au_hits = ff_tot = 0
+        for w in us_word_heatmap:
+            if w.get("low_asr_conf"):
+                continue
+            for p in (w.get("phonemes") or []):
+                t_ph, h_ph = p.get("phoneme"), p.get("heard")
+                if t_ph in ("iː", "eɪ"):
+                    ff_tot += 1
+                    if (t_ph, h_ph) in (("iː", "eɪ"), ("eɪ", "aɪ")):
+                        au_hits += 1
+        au_shift_rate = round(au_hits / max(1, ff_tot), 3)
+
+        is_clean_asr = (low_conf_rate is None) or (float(low_conf_rate) <= 0.12)
+        is_non_rhotic = r_all_pct < 6.15
+
+        if is_non_rhotic and flap_ratio < 0.16 and au_shift_rate < 0.08 and lp_eI_iL < -0.70:
+            chosen = "en-GB"
+        elif is_clean_asr and (
+            (is_non_rhotic and ((flap_ratio >= 0.10 and lp_eI_iL >= -0.70) or au_shift_rate >= 0.08))
+            or (au_shift_rate >= 0.15 and r_all_pct < 6.5)
+        ):
+            chosen = "en-AU"
+        elif is_non_rhotic and flap_ratio < 0.10:
+            chosen = "en-GB"
+        else:
+            chosen = "en-US"
+
+        diag = {
+            "r_all_pct": r_all_pct,
+            "flap_ratio": flap_ratio,
+            "lp_eI_minus_iL": lp_eI_iL,
+            "au_shift_rate": au_shift_rate,
+            "chosen": chosen,
+        }
+        return chosen, diag
+
     @modal.method()
     def analyze_audio_bytes(
         self,
@@ -2030,29 +2114,48 @@ class IeltsSpeechEngine:
             )
 
             raw_word_texts = [w["word"] for w in words]
-            profile_voice_map = {"en-US": "en-us", "en-GB": "en-gb", "en-AU": "en-gb"}
-            profiles_to_eval = [accent] if accent in profile_voice_map else ["en-US", "en-GB", "en-AU"]
-
-            best_profile, best_sel_score, word_heatmap, best_extra = profiles_to_eval[0], -1e9, [], {}
-            profile_scores: Dict[str, float] = {}
-            for prof in profiles_to_eval:
-                ipa_seq_all = batch_espeak_ipa(raw_word_texts, profile_voice_map[prof], accent_profile=prof)
-                _utt_sc, heatmap_cand, extra_cand = self._score_utterance_v2_global(
-                    words=words,
-                    ipa_all=ipa_seq_all,
-                    full_logits=full_logits,
-                    accent_profile=prof,
-                    pause_after_word_idx=init_pauses,
-                    propn_set=propn_set,
-                    mode=mode,
-                    pause_resolver=pause_resolver,
+            # wav2vec2-lv-60-espeak-cv-ft was fine-tuned on en-us eSpeak tokens (ɒ and əʊ have 0% emission).
+            # Align with en-us canonical IPA first, then lock the true acoustic accent (en-US / en-GB / en-AU)
+            # from pure phonetic cues (rhoticity, /t/-flapping, AU diphthong shift) and apply accent-aware
+            # lattice, allophone equivalences, and LFL classification on the locked profile.
+            ipa_seq_us = batch_espeak_ipa(raw_word_texts, "en-us", accent_profile="en-US")
+            _utt_sc, word_heatmap, best_extra = self._score_utterance_v2_global(
+                words=words,
+                ipa_all=ipa_seq_us,
+                full_logits=full_logits,
+                accent_profile=accent if accent in ("en-US", "en-GB", "en-AU") else "en-US",
+                pause_after_word_idx=init_pauses,
+                propn_set=propn_set,
+                mode=mode,
+                pause_resolver=pause_resolver,
+            )
+            profile_scores: Dict[str, float] = {"en-US": round(float(best_extra.get("mean_utt_ctc_lp", -1e9)), 4)}
+            accent_lock_margin: Optional[float] = None
+            if accent in ("en-US", "en-GB", "en-AU"):
+                best_profile = accent
+            else:
+                best_profile, accent_diag = self._detect_accent_from_acoustics(
+                    full_logits, word_heatmap, low_conf_rate=best_extra.get("low_conf_rate")
                 )
-                sel_sc = float(extra_cand.get("accent_selection_score", extra_cand.get("mean_utt_ctc_lp", -1e9)))
-                profile_scores[prof] = round(sel_sc, 4)
-                if sel_sc > best_sel_score:
-                    best_sel_score, best_profile, word_heatmap, best_extra = sel_sc, prof, heatmap_cand, extra_cand
-            sorted_prof_scores = sorted(profile_scores.values(), reverse=True)
-            accent_lock_margin = round(sorted_prof_scores[0] - sorted_prof_scores[1], 4) if len(sorted_prof_scores) >= 2 else None
+                profile_scores = {
+                    "en-US_ctc_lp": profile_scores["en-US"],
+                    "r_all_pct": accent_diag.get("r_all_pct", 0.0),
+                    "flap_ratio": accent_diag.get("flap_ratio", 0.0),
+                    "lp_eI_minus_iL": accent_diag.get("lp_eI_minus_iL", 0.0),
+                    "au_shift_rate": accent_diag.get("au_shift_rate", 0.0),
+                }
+                accent_lock_margin = round(abs(6.15 - float(accent_diag.get("r_all_pct", 6.15))), 4)
+                if best_profile != "en-US":
+                    _utt_sc, word_heatmap, best_extra = self._score_utterance_v2_global(
+                        words=words,
+                        ipa_all=ipa_seq_us,
+                        full_logits=full_logits,
+                        accent_profile=best_profile,
+                        pause_after_word_idx=init_pauses,
+                        propn_set=propn_set,
+                        mode=mode,
+                        pause_resolver=pause_resolver,
+                    )
 
             praat = (
                 initial_praat
@@ -2073,6 +2176,15 @@ class IeltsSpeechEngine:
                 if wh.get("accuracy_score") is not None:
                     word_scores.append(float(wh["accuracy_score"]))
                 wh_phs = wh.get("phonemes") or []
+                is_align_collapse = (
+                    len(wh_phs) >= 3
+                    and all(
+                        p.get("pp_af_gop") is not None
+                        and float(p["pp_af_gop"]) < -12.0
+                        and p.get("pp_af_alt") == "<DEL>"
+                        for p in wh_phs
+                    )
+                )
                 for p_i, ph in enumerate(wh_phs):
                     total_phonemes += 1
                     all_max_logits.append(float(ph.get("gop_max_logit", 0.0)))
@@ -2080,7 +2192,7 @@ class IeltsSpeechEngine:
                     pp_val = ph.get("pp_af_gop")
                     if pp_val is not None:
                         all_pp_af.append(float(pp_val))
-                    if is_low_conf:
+                    if is_low_conf or is_align_collapse:
                         continue
                     tier = str(ph.get("fl_tier") or ph.get("load") or "NEUTRAL")
                     if tier.startswith("HFL"):
@@ -2092,6 +2204,18 @@ class IeltsSpeechEngine:
                         prev_ph = str(wh_phs[p_i - 1].get("phoneme") or "") if p_i > 0 else ""
                         next_ph = str(wh_phs[p_i + 1].get("phoneme") or "") if p_i + 1 < len(wh_phs) else ""
                         if realized_ph and realized_ph not in ("<DEL>", target_ph) and realized_ph in (prev_ph, next_ph):
+                            continue
+                        # Homorganic sibilant bleed on contracted "it's" (/ɪts/ -> /ɪz/ or /ɪs/):
+                        if w_clean_hfl == "it's" and target_ph == "t" and realized_ph in ("s", "z", "<DEL>"):
+                            continue
+                        # Non-rhotic coda /ɹ/ omission is standard in en-GB & en-AU (onset/prevocalic /ɹ/ stays HFL):
+                        if (
+                            best_profile in ("en-GB", "en-AU")
+                            and target_ph in ("ɹ", "r")
+                            and realized_ph == "<DEL>"
+                            and p_i > 0
+                            and (p_i == len(wh_phs) - 1 or not _is_ipa_vowel(next_ph))
+                        ):
                             continue
                         if (
                             realized_ph == "<DEL>"

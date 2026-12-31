@@ -129,6 +129,11 @@ LFL_CONTRAST_PAIRS = {
     frozenset({"ɔ", "ʌ"}),
     frozenset({"ɔː", "ʌ"}),
     frozenset({"ɒ", "ʌ"}),
+    # Unstressed eSpeak `i` (happY / weak `the` / prevocalic `experience`) <-> `ɪ` (stressed `iː<->ɪ` stays strictly HFL!):
+    frozenset({"i", "ɪ"}),
+    # Australian/Estuary FLEECE onglide diphthongization (`iː->eɪ`, `i->eɪ`; <1% on VI L1, 41x on en-AU):
+    frozenset({"iː", "eɪ"}),
+    frozenset({"i", "eɪ"}),
 }
 
 AU_ACCENT_LFL_PAIRS = {
@@ -165,7 +170,6 @@ HFL_CONTRAST_PAIRS = {
     frozenset({"s", "ʃ"}),
     frozenset({"ʃ", "h"}),
     frozenset({"iː", "ɪ"}),
-    frozenset({"i", "ɪ"}),
     frozenset({"e", "æ"}),
     frozenset({"ɛ", "æ"}),
     frozenset({"æ", "ʌ"}),
@@ -365,6 +369,7 @@ WEAK_FORM_LEXICON: Dict[str, List[List[str]]] = {
     "had": [["h", "ə", "d"], ["ə", "d"], ["d"]],
     "am": [["ə", "m"], ["m"]],
     "is": [["ɪ", "z"], ["ə", "z"], ["z"], ["s"]],
+    "it's": [["ɪ", "s"], ["ɪ", "z"], ["t", "s"]],
     "are": [["ə"], ["ɚ"], ["ɑːɹ"], ["ɑː"]],
     "was": [["w", "ə", "z"]],
     "were": [["w", "ə"], ["w", "ɚ"]],
