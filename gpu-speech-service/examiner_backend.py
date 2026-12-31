@@ -585,20 +585,22 @@ def call_openrouter_json(
         audio_note = f"Attached {round(mp3_size_bytes / 1024)} KB MP3 audio."
 
     parsed, err = _post_openrouter(actual_model, content_parts if audio_attached else prompt, 110.0 if audio_attached else 45.0, service_tier=req_tier)
+    if audio_attached and _looks_like_silent_audio_drop(parsed) and req_tier != "flex":
+        std_model = model_id.split(":")[0]
+        parsed_retry, err_retry = _post_openrouter(std_model, content_parts, 110.0, service_tier=None)
+        if parsed_retry is not None and not _looks_like_silent_audio_drop(parsed_retry):
+            return f"openrouter:{std_model}", parsed_retry, True, "Silent audio drop detected - auto-retried Standard."
+        return f"openrouter:{model_id}", parsed_retry or parsed, False, f"WARNING: Audio stripped ({err_retry[:60]})."
     if parsed is not None:
         if audio_attached and _looks_like_silent_audio_drop(parsed):
-            std_model = model_id.split(":")[0]
-            parsed_retry, err_retry = _post_openrouter(std_model, content_parts, 110.0, service_tier=None)
-            if parsed_retry is not None and not _looks_like_silent_audio_drop(parsed_retry):
-                return f"openrouter:{std_model}", parsed_retry, True, f"Silent audio drop detected - auto-retried Standard."
-            return f"openrouter:{model_id}", parsed_retry or parsed, False, f"WARNING: Audio stripped ({err_retry[:60]})."
+            return f"openrouter:{model_id}", parsed, False, "WARNING: Audio stripped on flex tier (no Standard fallback)."
         return f"openrouter:{model_id}", parsed, audio_attached, audio_note
 
-    if req_tier == "flex" or model_id.endswith(":floor"):
+    if model_id.endswith(":floor") and req_tier != "flex":
         std_model = model_id.split(":")[0]
         parsed_std, err_std = _post_openrouter(std_model, content_parts if audio_attached else prompt, 110.0 if audio_attached else 45.0, service_tier=None)
         if parsed_std is not None:
-            return f"openrouter:{std_model}", parsed_std, audio_attached, (audio_note + " | " if audio_note else "") + "Flex busy - fell back to Standard."
+            return f"openrouter:{std_model}", parsed_std, audio_attached, (audio_note + " | " if audio_note else "") + "Floor busy - fell back to Standard."
         err = f"{err} | Standard retry: {err_std}"
 
     if audio_attached:
@@ -658,7 +660,7 @@ def call_aistudio_json(
         blob_txt = json.dumps({"ev": obj.get("criterion_evidence") or obj.get("criterion_rationale") or "", "flags": obj.get("teacher_review_flags") or []})
         return bool(re.search(r"\bno\s+(?:raw\s+)?audio\b|\bwithout\s+(?:raw\s+)?audio\b|\b(?:raw\s+)?audio\s+(?:file\s+)?is\s+(?:not\s+attached|unavailable)\b", blob_txt, re.I))
 
-    def _post_aistudio(req_parts: List[Dict[str, Any]]) -> Tuple[Optional[Dict[str, Any]], int, str]:
+    def _post_aistudio(req_parts: List[Dict[str, Any]]) -> Tuple[Optional[Dict[str, Any]], Dict[str, int], str]:
         gen_cfg: Dict[str, Any] = {
             "temperature": _default_temperature_for_model(actual_model),
             "responseMimeType": "application/json",
@@ -681,34 +683,46 @@ def call_aistudio_json(
                     time.sleep(3.0 * (attempt + 1))
                     continue
                 if res.status_code != 200:
-                    return None, 0, f"Google AI Studio ({tier_tag}:{model_id}) HTTP {res.status_code}: {res.text[:260]}"
+                    return None, {}, f"Google AI Studio ({tier_tag}:{model_id}) HTTP {res.status_code}: {res.text[:260]}"
                 data = res.json()
-                cached_tokens = int((data.get("usageMetadata") or {}).get("cachedContentTokenCount") or 0)
+                um = data.get("usageMetadata") or {}
+                usage_stats = {
+                    "in": int(um.get("promptTokenCount") or 0),
+                    "out": int(um.get("candidatesTokenCount") or 0),
+                    "think": int(um.get("thoughtsTokenCount") or 0),
+                    "cached": int(um.get("cachedContentTokenCount") or 0),
+                }
                 cands = data.get("candidates") or []
                 raw_text = "".join(str(p.get("text") or "") for p in ((cands[0].get("content") or {}).get("parts") or [])) if cands else ""
                 if not raw_text:
-                    return None, cached_tokens, f"Google AI Studio ({tier_tag}:{model_id}) returned empty content."
-                return _extract_json_object(raw_text), cached_tokens, ""
+                    return None, usage_stats, f"Google AI Studio ({tier_tag}:{model_id}) returned empty content."
+                return _extract_json_object(raw_text), usage_stats, ""
             except Exception as exc:
                 err_msg = f"Google AI Studio ({tier_tag}:{model_id}) error: {exc}"
                 if attempt < 2:
                     time.sleep(2.0)
-        return None, 0, err_msg
+        return None, {}, err_msg
 
-    parsed_obj, cached_toks, last_err = _post_aistudio(parts)
+    parsed_obj, usage_stats, last_err = _post_aistudio(parts)
     if parsed_obj is None:
         raise RuntimeError(last_err)
 
+    def _fmt_tier(u: Dict[str, int]) -> str:
+        return (
+            f" [{'service_tier=flex' if use_flex else 'standard'}"
+            f"|in={u.get('in', 0)}|out={u.get('out', 0)}|think={u.get('think', 0)}|cached_tokens={u.get('cached', 0)}]"
+        )
+
     suffix = ":flex" if use_flex else ""
-    tier_confirm = f" [{'service_tier=flex' if use_flex else 'standard'}|cached_tokens={cached_toks}]"
+    tier_confirm = _fmt_tier(usage_stats)
 
     if audio_attached and _looks_like_aistudio_audio_drop(parsed_obj):
         retry_parts = list(parts[:-1]) + [
             {"text": "CRITICAL: The candidate's MP3 audio IS attached in the inlineData part above. Listen directly to that audio.\n\n" + prompt}
         ]
-        parsed_retry, cached_toks2, _ = _post_aistudio(retry_parts)
+        parsed_retry, usage_stats2, _ = _post_aistudio(retry_parts)
         if parsed_retry is not None and not _looks_like_aistudio_audio_drop(parsed_retry):
-            return f"{tier_tag}:{actual_model}{suffix}", parsed_retry, True, f"{audio_note or ''} [retried audio-drop]{tier_confirm}".strip()
+            return f"{tier_tag}:{actual_model}{suffix}", parsed_retry, True, f"{audio_note or ''} [retried audio-drop]{_fmt_tier(usage_stats2)}".strip()
         return f"{tier_tag}:{actual_model}{suffix}", parsed_obj, False, f"{audio_note or ''} [WARNING: model ignored audio]{tier_confirm}".strip()
 
     return f"{tier_tag}:{actual_model}{suffix}", parsed_obj, audio_attached, f"{audio_note or ''}{tier_confirm}".strip()
@@ -738,14 +752,46 @@ def call_examiner_llm(
 
 
 _META_ADVICE_RE = re.compile(r"^(?:vary|avoid|use more|try to|consider|add more|make sure|remember to|focus on|improve|reduce)\b", re.I)
+_IPA_SLASH_RE = re.compile(r"/[^/\n]{1,32}/")
+_BENCHMARK_PREFIX_RE = re.compile(
+    r"^\s*\[(?:batch\s*benchmark|benchmark|clip|file|test\s*file|audio)\s*:[^\]]*\]\s*",
+    re.IGNORECASE,
+)
+_AUDIO_FILENAME_RE = re.compile(r"\b[^\s\[\]()\"']+\.(?:mp3|wav|m4a|webm|ogg|flac|mp4)\b", re.IGNORECASE)
+
+_BLOCKED_TELEMETRY_KEYS = {
+    "word_heatmap", "spacy_lexical", "rapid_speech_rhythm_collapse_proxy",
+    "stress_timing_ratio", "npvi_v", "varco_v",
+    # Demographic, identity, and ground-truth keys must NEVER leak to Gemini (arXiv:2606.15325)
+    "l1", "l1_group", "native_language", "nationality", "country",
+    "speaker_id", "speaker_name", "student_name", "candidate_name", "name",
+    "gender", "sex", "age", "clip_id", "filename", "file_name", "audio_path",
+    "official_band_label", "human_pron_band", "human_acc_0_100", "ground_truth",
+}
 
 
 def _norm_span(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9'\s]", " ", (text or "").lower())).strip()
 
 
+def _alnum_span(text: str) -> str:
+    return re.sub(r"[^a-z0-9 ]+", "", (text or "").lower()).strip()
+
+
 def _strip_parentheticals(text: str) -> str:
     return re.sub(r"\s*\([^)]*\)", "", (text or "")).strip()
+
+
+def _sanitize_question_for_examiner(question: str, part: str = "part2") -> str:
+    """Strip benchmark wrappers and raw audio filenames so L1/name/gender/band labels never reach Gemini."""
+    q = (question or "").strip()
+    q = _BENCHMARK_PREFIX_RE.sub("", q).strip()
+    q = _AUDIO_FILENAME_RE.sub("", q).strip()
+    q = re.sub(r"\s{2,}", " ", q).strip(" -:|")
+    if not q:
+        part_label = (part or "part2").strip().upper()
+        return f"Official IELTS {part_label} Speaking Recording"
+    return q
 
 
 def _find_transcript_match(quote: str, transcript: str) -> Optional[str]:
@@ -779,17 +825,35 @@ def _validate_and_clean_mistakes(
             continue
         quote = _strip_parentheticals(str(raw.get("quote") or ""))
         correction = str(raw.get("correction") or "").strip()
+        why_txt = str(raw.get("why") or "").strip()
         if not quote:
             continue
         nq, nc = _norm_span(quote), _norm_span(correction)
+        qa, ca = _alnum_span(quote), _alnum_span(correction)
         is_pron_item = str(raw.get("criterion") or "").strip().upper() == "P"
-        if not nq or (nc and nq == nc and not is_pron_item) or (correction and _META_ADVICE_RE.match(correction)):
+        if not nq:
             continue
+        if is_pron_item:
+            # Never emit identical quote == correction cards on Pronunciation items.
+            # Require a distinct phonetic/delivery target; synthesize from `why` if Gemini echoed bare spelling.
+            if not correction or (qa and ca == qa):
+                ipa_hits = _IPA_SLASH_RE.findall(why_txt)
+                if ipa_hits:
+                    correction = f"Target {ipa_hits[0]} in '{quote}'"
+                elif len(why_txt.split()) >= 4:
+                    cue = re.split(r"[.;!?]", why_txt)[0].strip()[:70].rstrip(" ,;:-")
+                    correction = f"Articulate '{quote}': {cue}"
+                else:
+                    continue
+        else:
+            if (nc and nq == nc) or (correction and _META_ADVICE_RE.match(correction)):
+                continue
         sev = int(raw.get("severity_rank") or 5)
         if overall_band >= 8.5 and sev < 6:
             continue
         item = dict(raw)
         item["quote"] = quote
+        item["correction"] = correction
         matched_tr = _find_transcript_match(quote, transcript)
         item["transcript_quote"] = matched_tr
         item["audio_heard_quote"] = None if matched_tr else quote
@@ -806,20 +870,13 @@ def _validate_and_clean_mistakes(
     return cleaned
 
 
-def grade_speaking_backend(
-    part: str,
-    question: str,
-    transcript: str,
+def _prepare_speaking_telemetry_for_gemini(
     telemetry: Dict[str, Any],
-    past_mistakes: List[str],
-    audio_bytes: Optional[bytes] = None,
-    audio_mime: str = "audio/webm",
-    llm_model: Optional[str] = None,
-) -> Dict[str, Any]:
-    rubric = load_rubric_md("speaking_examiner_rubric_2027.md")
+    part: str,
+) -> Tuple[Dict[str, Any], float]:
     compact_telemetry = {
         k: v for k, v in (telemetry or {}).items()
-        if k not in ("word_heatmap", "spacy_lexical", "rapid_speech_rhythm_collapse_proxy", "stress_timing_ratio", "npvi_v", "varco_v")
+        if str(k).lower() not in _BLOCKED_TELEMETRY_KEYS
     }
     if isinstance(compact_telemetry.get("fluency_metrics"), dict):
         compact_telemetry["fluency_metrics"] = {k: v for k, v in compact_telemetry["fluency_metrics"].items() if k != "mid_clause_pause_ratio"}
@@ -856,7 +913,13 @@ def grade_speaking_backend(
         pla_clean["hfl_confidence_reason"] = conf_reason
         if is_low_conf:
             pla_clean["top_hfl_errors"] = []
+            pla_clean["hfl_error_count"] = None
+            pla_clean["hfl_error_rate"] = None
             pla_clean["hfl_note"] = f"HFL gated ({conf_reason}) - rely on direct audio listening for Pronunciation."
+            if isinstance(compact_telemetry.get("calibration_features"), dict):
+                cal_clean = dict(compact_telemetry["calibration_features"])
+                cal_clean["hfl_error_rate"] = None
+                compact_telemetry["calibration_features"] = cal_clean
         elif fm_ar > 300.0:
             pla_clean["fast_speech_gop_caveat"] = (
                 f"Rapid spontaneous speech (AR={round(fm_ar, 1)} syll/min > 300): forced-aligned GOP may over-flag "
@@ -864,8 +927,78 @@ def grade_speaking_backend(
             )
         compact_telemetry["phonetic_load_analysis"] = pla_clean
 
+    return compact_telemetry, dur_val
+
+
+def _evaluate_speaking_quality_gate(
+    *,
+    telemetry: Dict[str, Any],
+    compact_telemetry: Dict[str, Any],
+    part: str,
+    transcript: str,
+    dur_val: float,
+    audited: Dict[str, Any],
+    audio_bytes: Optional[bytes],
+    audio_attached: bool,
+) -> Dict[str, Any]:
+    gate_reasons: List[str] = []
+    dsp_warnings: List[str] = []
+    if audio_bytes and len(audio_bytes) >= 1024 and not audio_attached:
+        gate_reasons.append("AUDIO_DROP")
+    snr_val = compact_telemetry.get("snr_db")
+    if snr_val is not None:
+        try:
+            snr_f = float(snr_val)
+            if math.isfinite(snr_f) and snr_f < 15.0:
+                gate_reasons.append("LOW_SNR")
+        except (TypeError, ValueError):
+            pass
+    if ((telemetry or {}).get("audio_qa") or {}).get("status") == "FAIL":
+        gate_reasons.append("AUDIO_QA_FAIL")
+    tr_words = len((transcript or "").strip().split())
+    if dur_val >= 15.0 and (tr_words / (dur_val / 60.0)) < 20.0:
+        gate_reasons.append("EMPTY_TRANSCRIPT")
+    crit_map = audited.get("criteria") or {}
+    if not all(float(crit_map.get(c) or 0) > 0 for c in ("FC", "LR", "GRA", "P")) or float(audited.get("overall_band") or 0) <= 0:
+        gate_reasons.append("INVALID_SCHEMA")
+
+    pla_out = compact_telemetry.get("phonetic_load_analysis")
+    if isinstance(pla_out, dict) and pla_out.get("hfl_low_confidence"):
+        dsp_warnings.append(f"HFL_LOW_CONFIDENCE:{pla_out.get('hfl_confidence_reason')}")
+    fm_cur = compact_telemetry.get("fluency_metrics") or {}
+    if dur_val > 20.0 and int(fm_cur.get("silent_pauses") or 0) == 0:
+        dsp_warnings.append("ZERO_PAUSES_LONG_CLIP")
+    if (telemetry or {}).get("part") and str((telemetry or {}).get("part")) != str(part):
+        dsp_warnings.append(f"PART_MISMATCH:{telemetry.get('part')}!={part}")
+
+    return {
+        "status": "HOLD_FOR_REVIEW" if gate_reasons else "PASS",
+        "reasons": gate_reasons,
+        "warnings": dsp_warnings,
+        "student_message": (
+            "Your recording is under a quick quality check with your teacher so we can make sure your score is accurate. "
+            "We'll notify you shortly, or give you a free retake if the audio didn't come through cleanly."
+            if gate_reasons else "Quality check passed."
+        ),
+    }
+
+
+def grade_speaking_backend(
+    part: str,
+    question: str,
+    transcript: str,
+    telemetry: Dict[str, Any],
+    past_mistakes: List[str],
+    audio_bytes: Optional[bytes] = None,
+    audio_mime: str = "audio/webm",
+    llm_model: Optional[str] = None,
+) -> Dict[str, Any]:
+    rubric = load_rubric_md("speaking_examiner_rubric_2027.md")
+    compact_telemetry, dur_val = _prepare_speaking_telemetry_for_gemini(telemetry, part)
+    clean_question = _sanitize_question_for_examiner(question, part)
+
     prompt = render_template(rubric, {
-        "PART": part, "QUESTION": json.dumps(question), "TRANSCRIPT": json.dumps(transcript),
+        "PART": part, "QUESTION": json.dumps(clean_question), "TRANSCRIPT": json.dumps(transcript),
         "TELEMETRY": json.dumps(compact_telemetry), "PAST_MISTAKES": json.dumps((past_mistakes or [])[:10]),
     })
     model_used, parsed, audio_attached, audio_note = call_examiner_llm(prompt, llm_model=llm_model, audio_bytes=audio_bytes, audio_mime=audio_mime)
@@ -921,45 +1054,16 @@ def grade_speaking_backend(
                 tf_copy["audio_verified_only"] = True
             verified_flags.append(tf_copy)
 
-    gate_reasons: List[str] = []
-    dsp_warnings: List[str] = []
-    if audio_bytes and len(audio_bytes) >= 1024 and not audio_attached:
-        gate_reasons.append("AUDIO_DROP")
-    snr_val = compact_telemetry.get("snr_db")
-    if snr_val is not None:
-        try:
-            if 0.0 < float(snr_val) < 15.0:
-                gate_reasons.append("LOW_SNR")
-        except (TypeError, ValueError):
-            pass
-    if ((telemetry or {}).get("audio_qa") or {}).get("status") == "FAIL":
-        gate_reasons.append("AUDIO_QA_FAIL")
-    tr_words = len((transcript or "").strip().split())
-    if dur_val >= 15.0 and (tr_words / (dur_val / 60.0)) < 20.0:
-        gate_reasons.append("EMPTY_TRANSCRIPT")
-    crit_map = audited.get("criteria") or {}
-    if not all(float(crit_map.get(c) or 0) > 0 for c in ("FC", "LR", "GRA", "P")) or float(audited.get("overall_band") or 0) <= 0:
-        gate_reasons.append("INVALID_SCHEMA")
-
-    pla_out = compact_telemetry.get("phonetic_load_analysis")
-    if isinstance(pla_out, dict) and pla_out.get("hfl_low_confidence"):
-        dsp_warnings.append(f"HFL_LOW_CONFIDENCE:{pla_out.get('hfl_confidence_reason')}")
-    fm_cur = compact_telemetry.get("fluency_metrics") or {}
-    if dur_val > 20.0 and int(fm_cur.get("silent_pauses") or 0) == 0:
-        dsp_warnings.append("ZERO_PAUSES_LONG_CLIP")
-    if (telemetry or {}).get("part") and str((telemetry or {}).get("part")) != str(part):
-        dsp_warnings.append(f"PART_MISMATCH:{telemetry.get('part')}!={part}")
-
-    quality_gate = {
-        "status": "HOLD_FOR_REVIEW" if gate_reasons else "PASS",
-        "reasons": gate_reasons,
-        "warnings": dsp_warnings,
-        "student_message": (
-            "Your recording is under a quick quality check with your teacher so we can make sure your score is accurate. "
-            "We'll notify you shortly, or give you a free retake if the audio didn't come through cleanly."
-            if gate_reasons else "Quality check passed."
-        ),
-    }
+    quality_gate = _evaluate_speaking_quality_gate(
+        telemetry=telemetry,
+        compact_telemetry=compact_telemetry,
+        part=part,
+        transcript=transcript,
+        dur_val=dur_val,
+        audited=audited,
+        audio_bytes=audio_bytes,
+        audio_attached=audio_attached,
+    )
 
     return {
         "modelUsed": model_used, "audioAttached": audio_attached, "audioAttachNote": audio_note,

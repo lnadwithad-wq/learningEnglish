@@ -694,6 +694,52 @@ def run_code_gates(csl: Any, mse: Any, src_dir: Path, vocab_json: Optional[Path]
                 qc10_issues.append("`evaluate_hfl_confidence` failed to flag `snr_db < 10.0`.")
             if not eb_mod.evaluate_hfl_confidence({"hfl_phoneme_count": 50, "hfl_error_rate": 0.1}, audio_qa_status="FAIL")[0]:
                 qc10_issues.append("`evaluate_hfl_confidence` failed to flag `audio_qa_status == 'FAIL'`.")
+            # Phase 3 checks: P quote==correction, HFL low-conf hiding count/rate, SNR<=0.0 gate, zero metadata leakage, Flex lock
+            p_clean = eb_mod._validate_and_clean_mistakes(
+                [
+                    {"criterion": "P", "error_type": "p_consonant_clarity", "quote": "savory soups", "correction": "savory soups", "why": "The /v/ sound is devoiced toward /f/.", "severity_rank": 7},
+                    {"criterion": "P", "error_type": "p_consonant_clarity", "quote": "she", "correction": "she", "why": "", "severity_rank": 6},
+                ],
+                "I love savory soups and she agrees.",
+                6.0,
+            )
+            if len(p_clean) != 1:
+                qc10_issues.append(f"Phase 3 P-card cleaner expected 1 valid card (dropped empty-why no-op), got {len(p_clean)}.")
+            elif re.sub(r"[^a-z0-9 ]+", "", p_clean[0]["quote"].lower()).strip() == re.sub(r"[^a-z0-9 ]+", "", p_clean[0]["correction"].lower()).strip():
+                qc10_issues.append("Phase 3 P-card cleaner still emitted identical quote == correction.")
+            comp_tel, _ = eb_mod._prepare_speaking_telemetry_for_gemini(
+                {
+                    "snr_db": 12.0,
+                    "l1_group": "vi",
+                    "speaker_name": "Nguyen",
+                    "gender": "female",
+                    "official_band_label": "band 5",
+                    "calibration_features": {"hfl_error_rate": 0.42, "pp_af_mean": 1.2},
+                    "phonetic_load_analysis": {"hfl_phoneme_count": 60, "hfl_error_count": 25, "hfl_error_rate": 0.42, "top_hfl_errors": [{"word": "test"}]},
+                },
+                "part2",
+            )
+            pla_c = comp_tel.get("phonetic_load_analysis") or {}
+            if not pla_c.get("hfl_low_confidence") or pla_c.get("hfl_error_count") is not None or pla_c.get("hfl_error_rate") is not None or pla_c.get("top_hfl_errors"):
+                qc10_issues.append("Phase 3 HFL low-confidence gate failed to suppress hfl_error_count/hfl_error_rate/top_hfl_errors.")
+            if (comp_tel.get("calibration_features") or {}).get("hfl_error_rate") is not None:
+                qc10_issues.append("Phase 3 HFL low-confidence gate leaked hfl_error_rate inside calibration_features.")
+            for leak_k in ("l1_group", "speaker_name", "gender", "official_band_label"):
+                if leak_k in comp_tel:
+                    qc10_issues.append(f"Phase 3 metadata leak: `{leak_k}` survived in compact_telemetry.")
+            q_san = eb_mod._sanitize_question_for_examiner("[Batch Benchmark: x viet 5 probably band 6.mp3] Official IELTS PART2 Speaking Recording", "part2")
+            if "viet" in q_san.lower() or "band 6" in q_san.lower() or ".mp3" in q_san.lower():
+                qc10_issues.append(f"Phase 3 question sanitizer leaked benchmark filename/L1/band: {q_san!r}")
+            for bad_snr in (0.0, -3.5):
+                qg_bad = eb_mod._evaluate_speaking_quality_gate(
+                    telemetry={"snr_db": bad_snr}, compact_telemetry={"snr_db": bad_snr}, part="part2",
+                    transcript="word " * 40, dur_val=30.0, audited={"criteria": {"FC": 6, "LR": 6, "GRA": 6, "P": 6}, "overall_band": 6.0},
+                    audio_bytes=b"x" * 2048, audio_attached=True,
+                )
+                if "LOW_SNR" not in qg_bad.get("reasons", []):
+                    qc10_issues.append(f"Phase 3 quality gate missed LOW_SNR on extreme noise snr_db={bad_snr}.")
+            if "Flex busy - fell back to Standard" in eb_src:
+                qc10_issues.append("`examiner_backend.py` still contains a silent Flex -> Standard fallback.")
         except Exception as exc:
             qc10_issues.append(f"Failed to import/test `examiner_backend.py`: {exc}")
 

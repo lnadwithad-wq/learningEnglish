@@ -975,10 +975,10 @@ export function ExaminerLab2027Page() {
             `[${i + 1}/${targets.length}] Grading ${item.file.name} with ${examinerModel}...`
           );
 
-          // 3. Examiner LLM Grading (Modal Backend + OpenRouter Flex 50% off)
+          // 3. Examiner LLM Grading (Blind prompt: NEVER leak filename, L1, or band label to Gemini!)
           // Pass Candidate-only stripped MP3 whenever Examiner Stripper ran so Gemini hears ONLY the Candidate!
           const candidateOnlyAudio = b64Mp3ToBlob(analysis.candidateAudioMp3B64);
-          const effectivePrompt = `[Batch Benchmark: ${item.file.name}] Official IELTS ${item.part.toUpperCase()} Speaking Recording`;
+          const effectivePrompt = `Official IELTS ${item.part.toUpperCase()} Speaking Recording`;
           const backendRes = await gradeSpeakingViaBackend({
             part: item.part,
             question: effectivePrompt,
