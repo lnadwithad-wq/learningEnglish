@@ -2313,6 +2313,37 @@ class IeltsSpeechEngine:
                 "semitone_span_p05_p95": pt["semitone_span_p05_p95"],
             }
 
+            low_conf_asr_words = [
+                {"word": str(wh.get("word") or ""), "prob": round(float(wh["asr_prob"]), 2)}
+                for wh in word_heatmap
+                if wh.get("asr_prob") is not None and float(wh["asr_prob"]) < 0.55
+            ][:25]
+            content_word_types = len({
+                str(x.get("lemma") or "").lower()
+                for x in spacy_lemmas
+                if isinstance(x, dict) and not x.get("is_stop") and x.get("lemma")
+            })
+            non_ascii_tokens = [tok for tok in (transcript or "").split() if any(ord(ch) > 127 for ch in tok)]
+            clause_splits = [
+                c.strip()
+                for c in re.split(r"[.!?]+|\b(?:because|although|though|while|whereas|if|when|which|that|who|but|and|so)\b", transcript or "", flags=re.I)
+                if len(c.strip().split()) >= 3
+            ]
+            est_clause_count = max(len(clause_splits), 1 if len((transcript or "").split()) >= 4 else 0)
+            text_telemetry_out = {
+                "lexical_profile": {
+                    "content_word_types": content_word_types,
+                    "proper_nouns_excluded": proper_nouns[:30],
+                },
+                "fluency_text_signals": {
+                    "estimated_clause_count": est_clause_count,
+                },
+                "l1_code_switching": {
+                    "non_ascii_token_count": len(non_ascii_tokens),
+                    "examples": non_ascii_tokens[:10],
+                },
+            }
+
             return {
                 "schema_version": "2027.2.2",
                 "provider": "custom_gpu",
@@ -2354,6 +2385,8 @@ class IeltsSpeechEngine:
                     "prominence_metrics": praat["prominence_metrics"],
                     "rapid_speech_rhythm_collapse_proxy": rapid_speech_proxy,
                     "spacy_lexical": {"proper_nouns": proper_nouns[:30], "lemmas": spacy_lemmas},
+                    "text_telemetry": text_telemetry_out,
+                    "low_conf_asr_words": low_conf_asr_words,
                     "fluency_metrics": fm,
                     "diarization_audit": diarization_summary,
                     "calibration_features": calibration_features,

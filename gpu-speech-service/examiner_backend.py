@@ -137,6 +137,7 @@ def apply_speaking_band_gates(
     raw_scores: Dict[str, Any],
     telemetry: Optional[Dict[str, Any]] = None,
     flags: Optional[Dict[str, Any]] = None,
+    validated_mistakes: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     telemetry = telemetry or {}
     flags = flags or {}
@@ -161,9 +162,17 @@ def apply_speaking_band_gates(
         lr = min(lr, 5)
         gra = min(gra, 5)
 
-    if gra == 9 and flags.get("hasNonNativeGraError"):
+    has_validated_band_limiting_gra = True
+    if validated_mistakes is not None:
+        has_validated_band_limiting_gra = any(
+            str(m.get("criterion") or "").strip().upper() == "GRA"
+            and int(m.get("severity_rank") or 0) >= 6
+            and str(m.get("impact_tier") or "band_limiting").strip().lower() != "coaching_polish"
+            for m in validated_mistakes
+        )
+    if gra == 9 and flags.get("hasNonNativeGraError") and has_validated_band_limiting_gra:
         gra = 8
-        gates_applied.append("GRA_BAND9_CEILING: Non-native grammatical error detected; capped GRA at 8")
+        gates_applied.append("GRA_BAND9_CEILING: Validated band-limiting (sev >= 6) non-native GRA error detected; capped GRA at 8")
 
     if gra < 6 and flags.get("wideComplexRange") and flags.get("rarelyImpedes"):
         gra = 6
@@ -439,7 +448,7 @@ def _convert_bytes_to_light_mp3(audio_bytes: bytes) -> Optional[bytes]:
     out_tmp.close()
     try:
         subprocess.run(
-            ["ffmpeg", "-y", "-i", in_tmp.name, "-ac", "1", "-ar", "16000", "-b:a", "32k", out_tmp.name],
+            ["ffmpeg", "-y", "-i", in_tmp.name, "-ac", "1", "-ar", "16000", "-b:a", "64k", out_tmp.name],
             check=True,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
@@ -856,11 +865,19 @@ def _validate_and_clean_mistakes(
             if (nc and nq == nc) or (correction and _META_ADVICE_RE.match(correction)):
                 continue
         sev = int(raw.get("severity_rank") or 5)
-        if overall_band >= 8.5 and sev < 6:
+        crit_upper = str(raw.get("criterion") or "").strip().upper()
+        raw_tier = str(raw.get("impact_tier") or "").strip().lower()
+        if raw_tier not in ("band_limiting", "coaching_polish"):
+            raw_tier = "coaching_polish" if (crit_upper == "GRA" and sev <= 5) else "band_limiting"
+        if raw_tier == "coaching_polish" and sev > 5:
+            sev = 5
+        if overall_band >= 8.5 and (sev < 6 or raw_tier == "coaching_polish"):
             continue
         item = dict(raw)
         item["quote"] = quote
         item["correction"] = correction
+        item["severity_rank"] = sev
+        item["impact_tier"] = raw_tier
         matched_tr = _find_transcript_match(quote, transcript)
         item["transcript_quote"] = matched_tr
         item["audio_heard_quote"] = None if matched_tr else quote
@@ -868,23 +885,93 @@ def _validate_and_clean_mistakes(
         if prev is None or int(prev.get("severity_rank") or 0) < sev:
             seen[nq] = item
     cleaned = sorted(seen.values(), key=lambda m: int(m.get("severity_rank") or 0), reverse=True)
-    if overall_band >= 8.5:
-        rat_blob = " ".join(str(v or "") for v in (rationale_map or {}).values()).lower()
-        if re.search(r"\b(error[- ]free|no errors|zero errors|virtually no slips)\b", rat_blob):
-            cleaned = [m for m in cleaned if int(m.get("severity_rank") or 0) >= 8][:1]
-        else:
-            cleaned = cleaned[:2]
-    return cleaned
+    return _apply_top_band_mistake_cap(cleaned, overall_band, rationale_map)
+
+
+def _apply_top_band_mistake_cap(
+    mistakes: List[Dict[str, Any]],
+    overall_band: float,
+    rationale_map: Optional[Dict[str, str]] = None,
+) -> List[Dict[str, Any]]:
+    if overall_band < 8.5:
+        return mistakes
+    filtered = [
+        m for m in mistakes
+        if int(m.get("severity_rank") or 0) >= 6
+        and str(m.get("impact_tier") or "band_limiting").strip().lower() != "coaching_polish"
+    ]
+    rat_blob = " ".join(str(v or "") for v in (rationale_map or {}).values()).lower()
+    if re.search(r"\b(error[- ]free|no errors|zero errors|virtually no slips)\b", rat_blob):
+        return [m for m in filtered if int(m.get("severity_rank") or 0) >= 8][:1]
+    return filtered[:2]
+
+
+_BASIC_STOPWORDS = {
+    "i", "me", "my", "you", "your", "he", "him", "his", "she", "her", "it", "its", "we", "us", "our", "they", "them", "their",
+    "a", "an", "the", "and", "or", "but", "so", "because", "if", "when", "while", "that", "which", "who", "in", "on", "at", "to",
+    "for", "of", "with", "from", "by", "about", "as", "is", "am", "are", "was", "were", "be", "been", "being", "have", "has", "had",
+    "do", "does", "did", "will", "would", "can", "could", "should", "may", "might", "this", "these", "those", "there", "here",
+    "uh", "um", "er", "ah", "yeah", "yes", "no", "ok", "okay", "like", "just", "very", "really", "also", "too", "not",
+}
+
+
+def _synthesize_fallback_text_telemetry(transcript: str, telemetry: Dict[str, Any]) -> Dict[str, Any]:
+    raw_txt = (transcript or "").strip()
+    spacy_lex = telemetry.get("spacy_lexical") if isinstance(telemetry.get("spacy_lexical"), dict) else {}
+    propn = list(spacy_lex.get("proper_nouns") or [])[:30]
+    lemmas = spacy_lex.get("lemmas") or []
+    if lemmas:
+        content_types = len({str(x.get("lemma") or "").lower() for x in lemmas if isinstance(x, dict) and not x.get("is_stop") and x.get("lemma")})
+    else:
+        toks = re.findall(r"[a-z']+", raw_txt.lower())
+        content_types = len({t for t in toks if len(t) >= 3 and t not in _BASIC_STOPWORDS})
+    # Estimate finite clauses from punctuation boundaries + subordinating/coordinating clause markers
+    clause_splits = [c.strip() for c in re.split(r"[.!?]+|\b(?:because|although|though|while|whereas|if|when|which|that|who|but|and|so)\b", raw_txt, flags=re.I) if len(c.strip().split()) >= 3]
+    est_clauses = max(len(clause_splits), 1 if len(raw_txt.split()) >= 4 else 0)
+    non_ascii = [w for w in raw_txt.split() if any(ord(ch) > 127 for ch in w)]
+    return {
+        "lexical_profile": {
+            "content_word_types": content_types,
+            "proper_nouns_excluded": propn,
+        },
+        "fluency_text_signals": {
+            "estimated_clause_count": est_clauses,
+        },
+        "l1_code_switching": {
+            "non_ascii_token_count": len(non_ascii),
+            "examples": non_ascii[:10],
+        },
+    }
 
 
 def _prepare_speaking_telemetry_for_gemini(
     telemetry: Dict[str, Any],
     part: str,
+    transcript: str = "",
 ) -> Tuple[Dict[str, Any], float]:
     compact_telemetry = {
         k: v for k, v in (telemetry or {}).items()
         if str(k).lower() not in _BLOCKED_TELEMETRY_KEYS
     }
+    # Preserve or extract compact low_conf_asr_words (asr_prob < 0.55) before word_heatmap is stripped
+    low_conf_words = compact_telemetry.get("low_conf_asr_words")
+    if not isinstance(low_conf_words, list):
+        wh_raw = (telemetry or {}).get("word_heatmap")
+        if isinstance(wh_raw, list):
+            extracted_lc = []
+            for w in wh_raw:
+                if not isinstance(w, dict):
+                    continue
+                prob = w.get("asr_prob")
+                if prob is not None:
+                    try:
+                        pf = float(prob)
+                        if pf < 0.55:
+                            extracted_lc.append({"word": str(w.get("word") or ""), "prob": round(pf, 2)})
+                    except (TypeError, ValueError):
+                        pass
+            if extracted_lc:
+                compact_telemetry["low_conf_asr_words"] = extracted_lc[:25]
     if isinstance(compact_telemetry.get("fluency_metrics"), dict):
         compact_telemetry["fluency_metrics"] = {k: v for k, v in compact_telemetry["fluency_metrics"].items() if k != "mid_clause_pause_ratio"}
     if isinstance(compact_telemetry.get("pitch_telemetry"), dict):
@@ -910,12 +997,17 @@ def _prepare_speaking_telemetry_for_gemini(
         tt_clean = dict(tt)
         tt_clean["lexical_profile"] = {k: v for k, v in tt["lexical_profile"].items() if k not in ("k1_pct", "k2_pct", "awl_pct", "off_list_pct")}
         compact_telemetry["text_telemetry"] = tt_clean
+    elif transcript or (telemetry or {}).get("spacy_lexical"):
+        compact_telemetry["text_telemetry"] = _synthesize_fallback_text_telemetry(transcript, telemetry or {})
     compact_telemetry["part"] = part
 
     dur_val = float(compact_telemetry.get("duration_sec") or (compact_telemetry.get("fluency_metrics") or {}).get("duration_sec") or 0.0)
     if 0.0 < dur_val < 75.0:
         compact_telemetry["short_clip"] = True
-        compact_telemetry["short_clip_note"] = "Short trimmed clip (<75s): AR/SR naturally runs higher without interviewer turns."
+        compact_telemetry["short_clip_note"] = (
+            "Short clip (<75s): AR/SR naturally runs higher without interviewer turns, and a short sample window "
+            "limits how many complex GRA structures or rare LR items can naturally appear; evaluate GRA/LR proportionally to speech volume."
+        )
 
     # Aligned v2.1 HFL confidence policy (never flags clean Band 9 or fast clear speech!)
     pla = compact_telemetry.get("phonetic_load_analysis")
@@ -944,7 +1036,7 @@ def _prepare_speaking_telemetry_for_gemini(
         elif fm_ar > 300.0:
             pla_clean["fast_speech_gop_caveat"] = (
                 f"Rapid spontaneous speech (AR={round(fm_ar, 1)} syll/min > 300): forced-aligned GOP may over-flag "
-                "normal connected-speech reductions; prioritize direct audio intelligibility."
+                "normal connected-speech reductions and ASR may miss reduced -s/-ed/article morphemes; verify Pronunciation and GRA directly from audio."
             )
         # Strict AND trigger (clean audio + raw calibrated acc < 48 + hfl >= 20%):
         # mandatory Band 3-4 listener-strain audit phrased in diagnostic cues only (no numeric score anchor).
@@ -1088,7 +1180,7 @@ def grade_speaking_backend(
     llm_model: Optional[str] = None,
 ) -> Dict[str, Any]:
     rubric = load_rubric_md("speaking_examiner_rubric_2027.md")
-    compact_telemetry, dur_val = _prepare_speaking_telemetry_for_gemini(telemetry, part)
+    compact_telemetry, dur_val = _prepare_speaking_telemetry_for_gemini(telemetry, part, transcript=transcript)
     clean_question = _sanitize_question_for_examiner(question, part)
 
     prompt = render_template(rubric, {
@@ -1130,9 +1222,15 @@ def grade_speaking_backend(
         {crit: evidence[crit].get("band", 0) for crit in ("FC", "LR", "GRA", "P") if isinstance(evidence.get(crit), dict)}
         if isinstance(evidence, dict) else {}
     )
-    audited = apply_speaking_band_gates(raw_scores_in, compact_telemetry, merged_flags)
-    cleaned_mistakes = _validate_and_clean_mistakes(
-        parsed.get("full_mistake_inventory") or [], transcript or "", float(audited.get("overall_band") or 0.0), rationale_map=rationale_out
+    # Validate mistakes BEFORE band gates so rejected or coaching_polish (sev <= 5) items never trigger GRA_BAND9_CEILING
+    pre_cleaned_mistakes = _validate_and_clean_mistakes(
+        parsed.get("full_mistake_inventory") or [], transcript or "", 0.0, rationale_map=rationale_out
+    )
+    audited = apply_speaking_band_gates(
+        raw_scores_in, compact_telemetry, merged_flags, validated_mistakes=pre_cleaned_mistakes
+    )
+    cleaned_mistakes = _apply_top_band_mistake_cap(
+        pre_cleaned_mistakes, float(audited.get("overall_band") or 0.0), rationale_map=rationale_out
     )
 
     verified_flags: List[Dict[str, Any]] = []

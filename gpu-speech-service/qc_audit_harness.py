@@ -788,6 +788,41 @@ def run_code_gates(csl: Any, mse: Any, src_dir: Path, vocab_json: Optional[Path]
             # P0 #1 async non-blocking check on modal_speech_engine.py
             if "asyncio.to_thread" not in mse_src:
                 qc10_issues.append("P0 #1 check failed: `modal_speech_engine.py` /grade/* endpoints do not offload blocking LLM calls via `asyncio.to_thread`.")
+            # GRA guide checks: 64k MP3, coaching_polish does NOT trigger GRA_BAND9_CEILING, low_conf_asr_words & text_telemetry emitted
+            if '"-b:a", "64k"' not in eb_src:
+                qc10_issues.append("GRA check failed: `_convert_bytes_to_light_mp3` must use 64k bitrate (not 32k).")
+            if '"low_conf_asr_words"' not in mse_src or '"text_telemetry"' not in mse_src:
+                qc10_issues.append("GRA check failed: `modal_speech_engine.py` must emit `low_conf_asr_words` and `text_telemetry`.")
+            g9_polish = eb_mod.apply_speaking_band_gates(
+                {"FC": 9, "LR": 9, "GRA": 9, "P": 9},
+                {"duration_sec": 60.0},
+                {"hasNonNativeGraError": True},
+                validated_mistakes=[{"criterion": "GRA", "severity_rank": 4, "impact_tier": "coaching_polish"}],
+            )
+            if g9_polish["criteria"]["GRA"] != 9:
+                qc10_issues.append("GRA check failed: `coaching_polish` (sev<=5) triggered GRA_BAND9_CEILING.")
+            g9_real = eb_mod.apply_speaking_band_gates(
+                {"FC": 9, "LR": 9, "GRA": 9, "P": 9},
+                {"duration_sec": 60.0},
+                {"hasNonNativeGraError": True},
+                validated_mistakes=[{"criterion": "GRA", "severity_rank": 7, "impact_tier": "band_limiting"}],
+            )
+            if g9_real["criteria"]["GRA"] != 8:
+                qc10_issues.append("GRA check failed: validated `band_limiting` (sev>=6) GRA error failed to trigger GRA_BAND9_CEILING.")
+            tel_gra, _ = eb_mod._prepare_speaking_telemetry_for_gemini(
+                {
+                    "duration_sec": 45.0,
+                    "word_heatmap": [{"word": "probably", "asr_prob": 0.42}, {"word": "hello", "asr_prob": 0.98}],
+                },
+                "part2",
+                transcript="Although I love reading, I rarely have enough time during the week.",
+            )
+            if not tel_gra.get("low_conf_asr_words") or tel_gra["low_conf_asr_words"][0]["word"] != "probably":
+                qc10_issues.append("GRA check failed: `_prepare_speaking_telemetry_for_gemini` did not extract `low_conf_asr_words`.")
+            if not (tel_gra.get("text_telemetry") or {}).get("fluency_text_signals", {}).get("estimated_clause_count"):
+                qc10_issues.append("GRA check failed: `_prepare_speaking_telemetry_for_gemini` did not populate fallback `text_telemetry`.")
+            if "GRA/LR" not in str(tel_gra.get("short_clip_note") or ""):
+                qc10_issues.append("GRA check failed: `short_clip_note` missing GRA/LR sample-window caveat.")
             q_san = eb_mod._sanitize_question_for_examiner("[Batch Benchmark: x viet 5 probably band 6.mp3] Official IELTS PART2 Speaking Recording", "part2")
             if "viet" in q_san.lower() or "band 6" in q_san.lower() or ".mp3" in q_san.lower():
                 qc10_issues.append(f"Phase 3 question sanitizer leaked benchmark filename/L1/band: {q_san!r}")
